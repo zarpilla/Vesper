@@ -51,7 +51,7 @@ npm run build -w vesper              # vol/dist/, amb camins relatius (serveix p
 | Mapa | `Tab` | `Back` | Botó «Mapa» |
 | Pausa | `Esc` | `Start` | Botó `II` |
 
-`Y` inverteix l'eix vertical. Les fletxes també apunten.
+`Y` inverteix l'eix vertical. Les fletxes també apunten. `N` apaga i encén el so.
 
 ## Què hi ha
 
@@ -69,6 +69,10 @@ npm run build -w vesper              # vol/dist/, amb camins relatius (serveix p
 - **Atracar i acoblar-se**: a plataformes (el moll de l'Estació Rovell, l'hangar de la Draga) cal entrar-hi i posar-se
   a sobre a poc a poc. La Cantimplora no et fica a dins: deixa anar una **mànega de repostatge** ([manega.ts](vol/src/manega.ts))
   amb una cistella, i cal ficar-hi el morro a poc a poc i alineat, aturada o en vol.
+- **El so** ([so.ts](vol/src/so.ts)): tot sintetitzat amb Web Audio, sense fitxers. El motor segueix el gas i la
+  velocitat; el turbo, el creuer i l'aire de la mànega tenen el seu so; quan una guarda et busca a prop, batega un to
+  greu. I efectes: anells, peces, trets de les guardes (amb distància i costat), cops, xocs, alarma, el clic de la
+  ràdio, les vàlvules, aterrar i acoblar-se.
 - **La ràdio**: l'Iri, la Vet, en Tomàs i la Kessel, amb text (encara sense veus).
 - **El món** ([world.ts](vol/src/world.ts)): Ferrum (amb les llums de les mines a la banda de nit), la Lluna Tèbia amb
   l'aire que se n'escapa cap a una xucladora mare, Hèlix amb els anells i la Lluna Gris, Terra-2 molt lluny, el far i el
@@ -179,7 +183,7 @@ g.closeTria(0);                                       // tria la primera opció 
 ## Què falta (per ordre)
 
 1. Que una persona hi jugui i digui si és divertit: el vol, atracar, la mànega, amagar-se de les guardes.
-2. So: motors, trets de les guardes, la ràdio. I veus.
+2. Música, i veus per a la ràdio.
 3. Més models: la nau de la Juana, en Sis de debò, la càpsula i el remolc d'en Tomàs, les patrulles amb llanterna.
 4. Validar les missions amb un esquema, com fa `tools/validate.ts` amb els altres jocs.
 5. La missió 8 de la temporada; més llocs on aterrar (la Lluna Tèbia, Hèlix); més sales de Blender.

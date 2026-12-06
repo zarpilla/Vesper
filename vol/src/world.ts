@@ -471,8 +471,9 @@ export class Far {
 }
 
 /**
- * Una ruta d'anells de llum de la Junta (un corredor): s'han de passar en ordre. L'anell que toca brilla i batega;
- * els passats s'apaguen.
+ * Una ruta d'anells de llum de la Junta (un corredor): s'han de passar en ordre. L'anell que toca brilla i té un arc
+ * obert que hi gira al voltant (no batega: sense referències al costat, un anell que creix i es fa petit fa semblar que
+ * acceleres i frenes); els passats s'apaguen.
  */
 export class Ruta {
   readonly group = new THREE.Group();
@@ -482,6 +483,10 @@ export class Ruta {
   vmax = Infinity;
   private readonly rings: THREE.Mesh[] = [];
   private readonly mats: THREE.MeshBasicMaterial[] = [];
+  /** Els arcs que giren: un de gran i un de petit, en sentits contraris, a l'anell que toca. */
+  private readonly arcs = new THREE.Group();
+  private readonly arcA: THREE.Mesh;
+  private readonly arcB: THREE.Mesh;
   static readonly RADI = 22;
 
   constructor(readonly id: string, punts: THREE.Vector3[]) {
@@ -498,6 +503,14 @@ export class Ruta {
       this.rings.push(ring);
       this.mats.push(mat);
     });
+    const arcMat = new THREE.MeshBasicMaterial({ color: '#b8fff0', transparent: true, opacity: 0.85 });
+    this.arcA = new THREE.Mesh(new THREE.TorusGeometry(Ruta.RADI + 3.2, 0.7, 6, 32, Math.PI * 0.9), arcMat);
+    this.arcB = new THREE.Mesh(new THREE.TorusGeometry(Ruta.RADI + 3.2, 0.7, 6, 32, Math.PI * 0.9), arcMat);
+    this.arcB.rotation.z = Math.PI;
+    const arcs2 = new THREE.Group();
+    arcs2.add(this.arcA, this.arcB);
+    this.arcs.add(arcs2);
+    this.group.add(this.arcs);
     this.group.visible = false;
   }
 
@@ -527,12 +540,17 @@ export class Ruta {
     this.mats.forEach((m, i) => {
       if (i < this.passats) m.opacity = 0.08;
       else if (i === this.passats) {
-        m.opacity = 0.75 + Math.sin(t * 6) * 0.25;
+        m.opacity = 0.85;
         m.color.set('#b8fff0');
       } else m.opacity = i === this.passats + 1 ? 0.45 : 0.22;
     });
     const r = this.rings[this.passats];
-    if (r) r.scale.setScalar(1 + Math.sin(t * 6) * 0.04);
+    this.arcs.visible = !!r;
+    if (r) {
+      this.arcs.position.copy(r.position);
+      this.arcs.quaternion.copy(r.quaternion);
+      this.arcs.children[0]!.rotation.z = t * 1.6;
+    }
   }
 }
 

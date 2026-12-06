@@ -20,6 +20,7 @@ import { MissionRunner, trobaCond } from './mission';
 import type { Fase, MissionHost, Missio, Tria } from './mission';
 import { loadModels } from './models';
 import { Sala } from './sala';
+import { So } from './so';
 import type { Estat, SalaArt, SalaDef } from './sala';
 import { EscortBrain, GuideBrain, HunterBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, WatchBrain, XucladoraBrain, makeShip, modelObjecte } from './ships';
 import type { BrainCtx, Kind, Ship } from './ships';
@@ -113,6 +114,8 @@ class Radio {
   private queue: string[] = [];
   private until = 0;
   current: string | null = null;
+  /** Quan comença una línia (el clic de la ràdio). */
+  onLine: (() => void) | null = null;
   constructor(private readonly hud: Hud) {}
   /** Una línia urgent (un rescat, una alarma) talla la que sona i passa davant. */
   say(ids: string[], urgent = false) {
@@ -143,6 +146,7 @@ class Radio {
     this.current = next;
     this.until = now + Math.max(2.4, text.length * 0.06);
     this.hud.radio(who?.nom ?? next, who?.color ?? '#fff', text);
+    this.onLine?.();
   }
 }
 
@@ -176,7 +180,7 @@ const CONTROLS_HTML = `
   <div><h3>Ratolí i teclat</h3>El ratolí apunta: com més lluny del centre, més gira.<br>
   <kbd>W</kbd> <kbd>S</kbd> gas · <kbd>A</kbd> <kbd>D</kbd> rodolar<br>
   Clic dret o <kbd>Maj</kbd> turbo · <kbd>E</kbd> activa<br><kbd>C</kbd> creuer · <kbd>Tab</kbd> mapa · <kbd>Esc</kbd> pausa<br>
-  <kbd>M</kbd> ratolí sí/no · <kbd>Y</kbd> inverteix</div>
+  <kbd>M</kbd> ratolí sí/no · <kbd>Y</kbd> inverteix · <kbd>N</kbd> so</div>
   <div><h3>Comandament</h3>Palanca esquerra apunta<br>Palanca dreta rodola<br>
   <kbd>LT</kbd> o <kbd>RT</kbd> turbo · <kbd>LB</kbd> <kbd>RB</kbd> gas<br><kbd>A</kbd> activa · <kbd>Y</kbd> creuer · <kbd>Back</kbd> mapa</div>
   <div><h3>Pantalla tàctil</h3>Un dit a l'esquerra apunta<br>Botons a la dreta: turbo, activa, creuer i mapa</div>`;
@@ -187,6 +191,7 @@ class Game {
   readonly world = new World();
   readonly hud = new Hud();
   readonly radio = new Radio(this.hud);
+  readonly so = new So();
   readonly weapons: Weapons;
   readonly effects: Effects;
   readonly input: Input;
@@ -267,6 +272,16 @@ class Game {
     this.world.scene.add(this.cable);
 
     this.buildMenus();
+    this.radio.onLine = () => this.so.radio();
+    // El so només pot començar després d'un gest; N l'apaga i l'encén.
+    const desperta = () => this.so.desperta();
+    addEventListener('pointerdown', desperta, true);
+    addEventListener('keydown', (e) => {
+      desperta();
+      if (e.code !== 'KeyN' || e.repeat) return;
+      this.hud.banner(this.so.toggleMute() ? 'So apagat (N)' : 'So encès (N)');
+      this.bannerFins = this.now + 1.4;
+    }, true);
     addEventListener('resize', () => this.resize());
     this.resize();
     requestAnimationFrame(() => this.frame());
@@ -494,6 +509,7 @@ class Game {
       reward: (r) => Object.assign(this.rewards, r),
       completed: () => {
         this.completedAt = this.now;
+        this.so.fi();
       },
       anells: (id) => {
         const r = this.world.rutes[id];
@@ -616,7 +632,9 @@ class Game {
   private faseFeta(f: Fase) {
     const p = this.player;
     const at = trobaCond(f.fetQuan, 'atraca');
+    if (!f.fi) this.so.fase();
     if (at) {
+      this.so.aterra();
       const l = this.world.llocs[at.atraca];
       if (l) p.pos.lerp(l.pos, 0.6);
       p.speed = 0;
@@ -806,9 +824,11 @@ class Game {
   togglePause() {
     if (this.state === 'joc') {
       this.state = 'pausa';
+      this.so.pausa(true);
       $('pausa').classList.remove('hidden');
     } else if (this.state === 'pausa') {
       this.state = 'joc';
+      this.so.pausa(false);
       $('pausa').classList.add('hidden');
       this.input.reset();
     }
@@ -844,6 +864,7 @@ class Game {
       return;
     }
     if (this.state !== 'joc') {
+      this.so.continu(null);
       if (this.state === 'pausa' && this.input.read(0).pause) this.togglePause();
       if (this.state === 'tria') this.stepTria();
       if (this.dibuixa) this.renderer.render(this.world.scene, this.camera);
@@ -854,7 +875,10 @@ class Game {
       this.togglePause();
       return;
     }
-    if (f.mapa) this.mapa.toggle();
+    if (f.mapa) {
+      this.mapa.toggle();
+      this.so.clic();
+    }
     this.now += dt;
     const now = this.now, p = this.player;
 
@@ -889,6 +913,7 @@ class Game {
       dir.y += (Math.random() - 0.5) * sp * 2;
       dir.z += (Math.random() - 0.5) * sp * 2;
       this.weapons.fire(s, dir.normalize());
+      this.soA(s.pos, (d, pan) => this.so.tret(d, pan));
       s.fireCd = s.spec.fireInterval * (0.8 + Math.random() * 0.6);
     }
     this.weapons.update(
@@ -898,6 +923,7 @@ class Game {
         target.hit(_bolt.dmg, now);
         this.effects.spawn(at, '#9fd8ff', 4, 0.25, 2);
         if (target === p) {
+          this.so.cop();
           this.shake = Math.min(1.2, this.shake + 0.35);
           this.hud.hurt();
           if (p.cruising) this.paraCreuer('T\'han tocat: creuer aturat');
@@ -929,12 +955,17 @@ class Game {
     let avisRuta: string | null = null;
     if (ruta && p.alive) {
       const r = ruta.check(p.pos, p.speed);
+      if (r === 'ok') this.so.anell();
+      if (r === 'rapid') this.so.anellRapid();
       if (r === 'ok') this.effects.spawn(p.pos.clone().addScaledVector(p.forward(), 10), '#7ef0d0', 30, 0.5, 1.2);
       if (r === 'rapid') avisRuta = `Massa de pressa: l'anell no compta (cal menys de ${ruta.vmax}). Frena amb S i torna-hi.`;
     }
     const peces = this.peces ? this.world.peces[this.peces] : undefined;
     const agafada = peces && p.alive ? peces.check(p.pos) : null;
-    if (agafada) this.effects.spawn(agafada, '#ffd166', 30, 0.5, 1.2);
+    if (agafada) {
+      this.effects.spawn(agafada, '#ffd166', 30, 0.5, 1.2);
+      this.so.peca();
+    }
     this.updateRemolc(dt, f.interact);
     const avisManega = this.updateManega(dt);
     if (this.pendingTria && !this.radio.busy) {
@@ -970,6 +1001,8 @@ class Game {
       avis = `${this.how} ${t(this.mission?.current?.accio ?? 'accio.far')}`;
       if (f.interact) {
         this.mission!.interact(wi);
+        if (wi === 'far-ferrum-anell') this.so.far();
+        else this.so.feina(/valvula|mestra/.test(wi));
         if (wi === 'far-ferrum-anell') this.effects.spawn(this.far.lampPos, '#7ef0d0', 120, 1.4, 3);
         else this.effects.spawn(zone.pos, '#7ef0d0', 14, 0.8, 2);
         if (/valvula|mestra/.test(wi)) {
@@ -1015,11 +1048,35 @@ class Game {
     this.world.update(dt, now, this.camera);
     this.effects.update(dt);
     this.radio.update(now);
+    this.updateSo();
     this.updateCamera(dt);
     this.updateHud();
     if (this.dibuixa) this.renderer.render(this.world.scene, this.camera);
 
     if (this.mission && this.completedAt !== null && now > this.completedAt + 2 && !this.radio.busy) this.end();
+  }
+
+  /** Un so a un lloc de l'espai: la distància a la càmera i el costat (−1 esquerra, 1 dreta). */
+  private soA(pos: THREE.Vector3, fes: (dist: number, pan: number) => void) {
+    const rel = pos.clone().sub(this.camera.position);
+    const dist = rel.length();
+    const dreta = new THREE.Vector3(1, 0, 0).applyQuaternion(this.camera.quaternion);
+    fes(dist, dist > 1 ? rel.dot(dreta) / dist : 0);
+  }
+
+  /** El motor, el creuer, l'aire de la mànega i la tensió (com d'a prop et busquen les guardes). */
+  private updateSo() {
+    const p = this.player;
+    let tensio = 0;
+    for (const s of this.ships) {
+      if (!s.alive || !(s.brain instanceof HunterBrain) || s.brain.perduda) continue;
+      tensio = Math.max(tensio, 1 - s.pos.distanceTo(p.pos) / 900);
+    }
+    this.so.continu(
+      p.alive
+        ? { gas: p.controls.throttle, vel: p.speed, turbo: p.boosting, creuer: p.cruising, aire: [...this.manegues.values()].some((m) => m.enganxada !== null), tensio }
+        : null,
+    );
   }
 
   /** Una patrulla ha vist la jugadora: es posa a caçar, i la ràdio ho diu. */
@@ -1032,6 +1089,7 @@ class Game {
     if (this.now - this.lastAlarm > 12) {
       this.lastAlarm = this.now;
       this.radio.say(['kessel-alarma', 'vet-alarma'], true);
+      this.so.alarma();
       this.hud.banner('T\'han vist!');
       this.bannerFins = this.now + 1.6;
     }
@@ -1056,6 +1114,7 @@ class Game {
     const p = this.player;
     if (!p.cruising) return;
     p.cruising = false;
+    this.so.creuer(false);
     p.speed = Math.min(p.speed, p.spec.boostSpeed);
     this.input.throttle = Math.max(this.input.throttle, 0.7);
     if (motiu) this.avisCreuer = { text: motiu, until: this.now + 2.5 };
@@ -1072,6 +1131,7 @@ class Game {
         if (no) this.avisCreuer = { text: no, until: this.now + 2.5 };
         else {
           p.cruising = true;
+          this.so.creuer(true);
           this.avisCreuer = null;
         }
       }
@@ -1126,6 +1186,7 @@ class Game {
 
   /** Tapa la boca d'una xucladora (escuma de la Junta): ja no xucla, i se'n va. */
   private tapa(s: Ship) {
+    this.so.tapa();
     s.tapada = true;
     s.draining = false;
     if (s.beam) s.beam.visible = false;
@@ -1173,6 +1234,7 @@ class Game {
       const align = p.forward().dot(m.dir);
       if (d < 3 && rel < 14 && align > 0.8) {
         m.enganxada = 0;
+        this.so.acobla();
         this.effects.spawn(m.punta, '#ffd166', 16, 0.6, 2);
         continue;
       }
@@ -1231,6 +1293,7 @@ class Game {
   // ─── Xocs, càpsula, bots ───────────────────────────────────────────────────────
 
   private die(s: Ship) {
+    this.soA(s.pos, (d) => this.so.explosio(d));
     this.effects.explosion(s.pos, s.spec.radius * 2.2);
     s.obj.visible = false;
     s.draining = false;
@@ -1315,6 +1378,7 @@ class Game {
     p.vel.reflect(n).multiplyScalar(0.35);
     p.speed *= 0.35;
     if (p.cruising) this.paraCreuer('Creuer aturat: has xocat');
+    this.so.xoc(hard);
     if (hard && this.now - this.lastBump > 0.6) {
       this.lastBump = this.now;
       p.hit(dmg, this.now);
