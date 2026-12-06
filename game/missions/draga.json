@@ -2,6 +2,8 @@
   "id": "draga",
   "temporada": "respira",
   "numero": 7,
+  "tipus": "historia",
+  "estacio": "far",
   "titol": "missio.draga.titol",
   "resum": "missio.draga.resum",
   "trobada": "escull-entrada",
@@ -19,7 +21,8 @@
     ]
   },
   "nau": {
-    "nivell": 1
+    "nivell": 1,
+    "midaMax": "mitjana"
   },
   "cadires": [
     {
@@ -244,7 +247,8 @@
     {
       "dona": {
         "credits": 300,
-        "merit": 4
+        "merit": 4,
+        "modul": "turbo-net"
       }
     }
   ]

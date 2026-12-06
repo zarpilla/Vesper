@@ -2,6 +2,8 @@
   "id": "far-ferrum",
   "temporada": "respira",
   "numero": 6,
+  "tipus": "historia",
+  "estacio": "rovell",
   "titol": "missio.far-ferrum.titol",
   "resum": "missio.far-ferrum.resum",
   "inici": {
@@ -15,7 +17,8 @@
     ]
   },
   "nau": {
-    "nivell": 1
+    "nivell": 1,
+    "midaMax": "mitjana"
   },
   "cadires": [
     {

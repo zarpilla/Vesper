@@ -17,6 +17,13 @@ export interface Punt {
   llanterna?: THREE.Vector3;
 }
 
+/** Una estació al mapa: el nom i quantes missions hi té al tauler. */
+export interface EstacioMapa {
+  pos: THREE.Vector3;
+  label: string;
+  missions: number;
+}
+
 const FONT = "600 12px 'IBM Plex Sans', sans-serif";
 
 /** El mapa: de -5500 a 9000 en X i de -11000 a 3500 en Z (Terra-2 i Hèlix en surten per les vores). */
@@ -34,7 +41,7 @@ export class Mapa {
     this.box.classList.toggle('hidden', !on);
   }
 
-  draw(world: World, player: Ship, desti: { pos: THREE.Vector3; label: string } | null, punts: Punt[], titol: string, t: number) {
+  draw(world: World, player: Ship, desti: { pos: THREE.Vector3; label: string } | null, punts: Punt[], titol: string, t: number, estacions: EstacioMapa[] = []) {
     if (!this.obert) return;
     const cv = this.cv;
     const dpr = Math.min(devicePixelRatio, 2);
@@ -111,17 +118,21 @@ export class Mapa {
     g.fill();
     // Els llocs fixos: el far, l'estació, la Draga.
     const lloc = (p: THREE.Vector3, color: string, label: string, r = 4) => {
+      // (el que queda fora del mapa, com el Moll 7 de Terra-2, es dibuixa a la vora, amb una fletxa)
+      const [x, y, fora] = clampP(px(p.x), py(p.z), 40);
       g.fillStyle = color;
       g.beginPath();
-      g.arc(px(p.x), py(p.z), r, 0, Math.PI * 2);
+      g.arc(x, y, r, 0, Math.PI * 2);
       g.fill();
       g.fillStyle = 'rgba(236, 232, 246, 0.9)';
-      g.textAlign = 'left';
-      g.fillText(label, px(p.x) + r + 5, py(p.z));
+      const dreta = x > W - 160;
+      g.textAlign = dreta ? 'right' : 'left';
+      g.fillText(`${label}${fora ? ' ›' : ''}`, x + (dreta ? -(r + 5) : r + 5), y);
     };
     lloc(world.fars['far-ferrum']!.anell, '#7ef0d0', 'Far de Ferrum', 5);
-    if (world.llocs['estacio']) lloc(world.llocs['estacio'].pos, '#ece8f6', 'Estació Rovell');
     if (world.llocs['draga']) lloc(world.llocs['draga'].pos, '#ff6a5a', 'La Draga', 5);
+    // Les estacions de la Junta (amb les missions que hi ha al tauler).
+    for (const e of estacions) lloc(e.pos, '#ece8f6', e.missions ? `${e.label} · ${e.missions} ${e.missions === 1 ? 'missió' : 'missions'}` : e.label, e.missions ? 5 : 4);
     for (const p of punts) {
       if (!p.label) continue;
       lloc(p.pos, p.color, p.label, 3.5);

@@ -1,0 +1,29 @@
+{
+  "moll7": {
+    "lloc": "moll7", "aprop": "moll7-aprop",
+    "plataformes": ["moll7-pad1", "moll7-pad2", "moll7-pad3"],
+    "naus": [
+      { "nau": "gavina" },
+      { "nau": "vespa", "merit": 6 },
+      { "nau": "tortuga", "merit": 8 }
+    ]
+  },
+  "rovell": {
+    "lloc": "estacio", "aprop": "estacio-aprop",
+    "plataformes": ["estacio-pad1", "estacio-pad2", "estacio-pad3"],
+    "naus": [
+      { "nau": "mula" },
+      { "nau": "cigonya", "merit": 2 },
+      { "nau": "escarabat", "merit": 3 }
+    ]
+  },
+  "far": {
+    "lloc": "far-ferrum", "aprop": "far-ferrum",
+    "plataformes": ["far-pad"],
+    "naus": [
+      { "nau": "falzia" },
+      { "nau": "llavor" },
+      { "nau": "mussol", "merit": 5 }
+    ]
+  }
+}

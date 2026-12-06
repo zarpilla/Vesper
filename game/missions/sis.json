@@ -2,6 +2,8 @@
   "id": "sis",
   "temporada": "respira",
   "numero": 4,
+  "tipus": "historia",
+  "estacio": "far",
   "titol": "missio.sis.titol",
   "resum": "missio.sis.resum",
   "inici": {
@@ -15,7 +17,11 @@
     ]
   },
   "nau": {
-    "nivell": 1
+    "nivell": 1,
+    "cal": [
+      "remolc"
+    ],
+    "midaMax": "mitjana"
   },
   "cadires": [
     {
@@ -273,7 +279,8 @@
     {
       "dona": {
         "credits": 150,
-        "merit": 2
+        "merit": 2,
+        "modul": "cable-llarg"
       }
     }
   ],

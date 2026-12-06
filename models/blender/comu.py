@@ -407,4 +407,10 @@ def paleta():
         'far_llum': material('far_llum', '#9ff7e0', 0.4, 0, '#7ef0d0', 3),
         'far_bombetes': material('far_bombetes', '#7ef0d0', 0.4, 0, '#7ef0d0', 2),
         'placa': material('placa', '#2c4590', 0.25, 0.5),
+        # La flota de la Junta
+        'groc': material('groc', '#ffc94a', 0.45, 0.05),
+        'mat': material('mat', '#2a2342', 0.95, 0.0),
+        'mat2': material('mat2', '#3b3260', 0.9, 0.0),
+        'senyal': material('senyal', '#ffd9a0', 0.4, 0, '#ffb27a', 2.5),
+        'contenidor': material('contenidor', '#c9a06a', 0.6, 0.05),
     }

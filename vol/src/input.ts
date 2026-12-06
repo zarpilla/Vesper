@@ -29,10 +29,10 @@ export class Input {
   throttle = 0.6;
   device: Device = 'teclat';
   private readonly stick = { id: -1, ox: 0, oy: 0, x: 0, y: 0 };
-  private readonly touchBtn = { boost: false, interact: false };
+  private readonly touchBtn = { boost: false, interact: false, fire: false };
   private padPrev: boolean[] = [];
 
-  constructor(el: HTMLElement, touch: { base: HTMLElement; knob: HTMLElement; boost: HTMLElement; act: HTMLElement; creuer: HTMLElement; mapa: HTMLElement }) {
+  constructor(el: HTMLElement, touch: { base: HTMLElement; knob: HTMLElement; boost: HTMLElement; act: HTMLElement; creuer: HTMLElement; mapa: HTMLElement; fiblo?: HTMLElement }) {
     addEventListener('keydown', (e) => {
       if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
       if (!e.repeat) this.edges.add(e.code);
@@ -105,7 +105,7 @@ export class Input {
       });
     tap(touch.creuer, 'touch-creuer');
     tap(touch.mapa, 'touch-mapa');
-    const hold = (b: HTMLElement, key: 'boost' | 'interact') => {
+    const hold = (b: HTMLElement, key: 'boost' | 'interact' | 'fire') => {
       b.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
         this.touchBtn[key] = true;
@@ -122,6 +122,7 @@ export class Input {
     };
     hold(touch.boost, 'boost');
     hold(touch.act, 'interact');
+    if (touch.fiblo) hold(touch.fiblo, 'fire');
   }
 
   /** Esborra els tocs pendents (en sortir del menú, que el clic de «Vola» no compti). */
@@ -143,6 +144,7 @@ export class Input {
     if (k.has('ArrowUp')) f.pitch += 1;
     if (k.has('ArrowDown')) f.pitch -= 1;
     if (k.has('ShiftLeft') || k.has('ShiftRight') || this.mouse.boost) f.boost = true;
+    if (k.has('Space') || this.mouse.fire) f.fire = true;
     if (this.mouseSteer && this.mouse.active && this.device === 'teclat') {
       f.yaw += dead(this.mouse.x, 0.06);
       f.pitch -= dead(this.mouse.y, 0.06);
@@ -162,6 +164,7 @@ export class Input {
       f.pitch -= ly;
       f.roll += rx;
       if (bv(7) > 0.3 || bv(6) > 0.3) f.boost = true;
+      if (bt(2)) f.fire = true;
       if (bt(5)) this.throttle = clamp(this.throttle + dt * 0.8, 0, 1);
       if (bt(4)) this.throttle = clamp(this.throttle - dt * 0.8, 0, 1);
       f.throttle = this.throttle;
@@ -179,6 +182,7 @@ export class Input {
       f.pitch -= this.stick.y;
       f.throttle = 0.75;
       f.boost ||= this.touchBtn.boost;
+      f.fire ||= this.touchBtn.fire;
     }
 
     f.throttle = this.device === 'tactil' ? f.throttle : this.throttle;

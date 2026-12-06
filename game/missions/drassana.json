@@ -1,0 +1,229 @@
+{
+  "id": "drassana",
+  "temporada": "respira",
+  "numero": 8,
+  "tipus": "historia",
+  "estacio": "rovell",
+  "titol": "missio.drassana.titol",
+  "resum": "missio.drassana.resum",
+  "trobada": "drassana-aprop",
+  "crida": [
+    "juana-dr-crida",
+    "vet-dr-crida"
+  ],
+  "inici": {
+    "lloc": "drassana-aprop",
+    "mirant": "drassana-entrada",
+    "radio": [
+      "iri-dr-hola",
+      "vet-dr-canons",
+      "iri-dr-pla"
+    ]
+  },
+  "nau": {
+    "nivell": 1,
+    "cal": [
+      "canons"
+    ],
+    "midaMax": "mitjana"
+  },
+  "cadires": [
+    {
+      "rol": "pilot",
+      "bot": null
+    }
+  ],
+  "armes": true,
+  "blancs": [
+    {
+      "id": "hangar1",
+      "lloc": "drassana-hangar1",
+      "nom": "Hangar 1",
+      "vida": 90,
+      "radi": 17
+    },
+    {
+      "id": "hangar2",
+      "lloc": "drassana-hangar2",
+      "nom": "Hangar 2",
+      "vida": 90,
+      "radi": 17
+    },
+    {
+      "id": "hangar3",
+      "lloc": "drassana-hangar3",
+      "nom": "Hangar 3",
+      "vida": 90,
+      "radi": 17
+    },
+    {
+      "id": "hangar4",
+      "lloc": "drassana-hangar4",
+      "nom": "Hangar 4",
+      "vida": 90,
+      "radi": 17
+    },
+    {
+      "id": "compressor",
+      "lloc": "drassana-compressor",
+      "nom": "Compressor",
+      "vida": 260,
+      "radi": 14
+    }
+  ],
+  "reaparicio": "drassana-aprop",
+  "fases": [
+    {
+      "id": "porta",
+      "objectiu": "missio.drassana.obj.porta",
+      "onades": [
+        {
+          "als": 2,
+          "naus": {
+            "guarda": 2
+          },
+          "des_de": "drassana-entrada"
+        }
+      ],
+      "durant": [
+        {
+          "als": 4,
+          "radio": [
+            "kessel-dr-visita"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "zona": "drassana-entrada",
+        "qui": "jugador"
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "vet-dr-dins"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tunel",
+      "objectiu": "missio.drassana.obj.tunel",
+      "anells": "drassana",
+      "durant": [
+        {
+          "quan": {
+            "destruits": "hangar",
+            "almenys": 1
+          },
+          "radio": [
+            "iri-dr-un"
+          ]
+        },
+        {
+          "quan": {
+            "destruits": "hangar",
+            "almenys": 3
+          },
+          "radio": [
+            "kessel-dr-hangars"
+          ]
+        },
+        {
+          "quan": {
+            "anells": "drassana",
+            "almenys": 2
+          },
+          "radio": [
+            "vet-dr-estret"
+          ]
+        },
+        {
+          "als": 70,
+          "radio": [
+            "iri-dr-pista"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "all": [
+          {
+            "anells": "drassana"
+          },
+          {
+            "destruits": "hangar"
+          }
+        ]
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "vet-dr-compressor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compressor",
+      "objectiu": "missio.drassana.obj.compressor",
+      "fetQuan": {
+        "destruits": "compressor"
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "kessel-dr-alarma",
+            "vet-dr-fuig"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fugir",
+      "objectiu": "missio.drassana.obj.fugir",
+      "onades": [
+        {
+          "als": 3,
+          "naus": {
+            "guarda": 4
+          },
+          "des_de": "drassana-guardes"
+        }
+      ],
+      "durant": [
+        {
+          "als": 8,
+          "radio": [
+            "iri-dr-tunel"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "amagada": 12
+      },
+      "fi": true,
+      "enAcabar": [
+        {
+          "radio": [
+            "vet-dr-perdut"
+          ]
+        }
+      ]
+    }
+  ],
+  "enAcabar": [
+    {
+      "radio": [
+        "juana-dr-fi",
+        "kessel-dr-cost",
+        "iri-dr-fi"
+      ]
+    },
+    {
+      "dona": {
+        "credits": 350,
+        "merit": 4,
+        "modul": "canons-dobles"
+      }
+    }
+  ]
+}

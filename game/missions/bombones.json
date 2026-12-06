@@ -2,6 +2,8 @@
   "id": "bombones",
   "temporada": "respira",
   "numero": 3,
+  "tipus": "historia",
+  "estacio": "far",
   "titol": "missio.bombones.titol",
   "resum": "missio.bombones.resum",
   "inici": {
@@ -14,7 +16,8 @@
     ]
   },
   "nau": {
-    "nivell": 1
+    "nivell": 1,
+    "midaMax": "mitjana"
   },
   "cadires": [
     {

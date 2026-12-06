@@ -1,0 +1,128 @@
+{
+  "id": "antenes",
+  "temporada": "respira",
+  "numero": 0,
+  "tipus": "encarrec",
+  "estacio": "far",
+  "titol": "missio.antenes.titol",
+  "resum": "missio.antenes.resum",
+  "requereix": {
+    "missions": [
+      "drassana"
+    ]
+  },
+  "trobada": "escull-entrada",
+  "crida": [
+    "mar-an-crida"
+  ],
+  "inici": {
+    "lloc": "escull-entrada",
+    "mirant": "kessel-antena1",
+    "radio": [
+      "mar-an-hola"
+    ]
+  },
+  "nau": {
+    "nivell": 2,
+    "cal": [
+      "canons"
+    ]
+  },
+  "cadires": [
+    {
+      "rol": "pilot",
+      "bot": null
+    }
+  ],
+  "armes": true,
+  "blancs": [
+    {
+      "id": "antena1",
+      "lloc": "kessel-antena1",
+      "nom": "Antena 1",
+      "vida": 60,
+      "radi": 14,
+      "model": "antena"
+    },
+    {
+      "id": "antena2",
+      "lloc": "kessel-antena2",
+      "nom": "Antena 2",
+      "vida": 60,
+      "radi": 14,
+      "model": "antena"
+    },
+    {
+      "id": "antena3",
+      "lloc": "kessel-antena3",
+      "nom": "Antena 3",
+      "vida": 60,
+      "radi": 14,
+      "model": "antena"
+    }
+  ],
+  "reaparicio": "escull-entrada",
+  "fases": [
+    {
+      "id": "antenes",
+      "objectiu": "missio.antenes.obj.antenes",
+      "onades": [
+        {
+          "als": 1,
+          "naus": {
+            "guarda": 3
+          },
+          "des_de": "draga-guardes",
+          "actitud": "patrulla"
+        }
+      ],
+      "durant": [
+        {
+          "quan": {
+            "destruits": "antena",
+            "almenys": 1
+          },
+          "radio": [
+            "kessel-an-cega"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "destruits": "antena"
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "mar-an-fet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tornar",
+      "objectiu": "missio.antenes.obj.tornar",
+      "fetQuan": {
+        "all": [
+          {
+            "amagada": 8
+          },
+          {
+            "not": {
+              "zona": "draga-guardes",
+              "qui": "jugador"
+            }
+          }
+        ]
+      },
+      "fi": true
+    }
+  ],
+  "enAcabar": [
+    {
+      "dona": {
+        "credits": 180,
+        "merit": 2
+      }
+    }
+  ]
+}

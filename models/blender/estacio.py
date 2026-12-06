@@ -126,6 +126,8 @@ for k in range(5):
 marker('boca_moll', (0, Y1, cz))
 # El nom de l'estació, damunt la boca.
 text('nom', 'ROVELL', 14, JUNTA, (0, Y1 + 0.5, Z1 + 10), (math.pi / 2, 0, math.pi), depth=0.6)
+# El mateix model és també el Moll 7 de Terra-2: el joc ensenya un rètol o l'altre (`nom` / `nom_moll7`).
+text('nom_moll7', 'MOLL 7', 14, JUNTA, (0, Y1 + 0.5, Z1 + 10), (math.pi / 2, 0, math.pi), depth=0.6)
 box('retol_fons', (0, Y1 - 1, Z1 + 10), (96, 2, 20), FOSC, 0.3)
 # Un tub que lliga el moll amb el pal.
 box('coll_moll', (0, 10, -71), (30, 22, 30), GRIS, 0.6)

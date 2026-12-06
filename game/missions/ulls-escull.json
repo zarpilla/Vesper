@@ -1,0 +1,105 @@
+{
+  "id": "ulls-escull",
+  "temporada": "respira",
+  "numero": 0,
+  "tipus": "encarrec",
+  "estacio": "far",
+  "titol": "missio.ulls-escull.titol",
+  "resum": "missio.ulls-escull.resum",
+  "requereix": {
+    "missions": [
+      "sis"
+    ]
+  },
+  "trobada": "escull-entrada",
+  "crida": [
+    "vet-u-crida"
+  ],
+  "inici": {
+    "lloc": "escull-entrada",
+    "mirant": "draga"
+  },
+  "nau": {
+    "nivell": 2,
+    "classes": [
+      "mussol"
+    ]
+  },
+  "cadires": [
+    {
+      "rol": "pilot",
+      "bot": null
+    }
+  ],
+  "reaparicio": "escull-entrada",
+  "fases": [
+    {
+      "id": "mirador",
+      "objectiu": "missio.ulls-escull.obj.mirador",
+      "onades": [
+        {
+          "als": 1,
+          "naus": {
+            "guarda": 4
+          },
+          "des_de": "draga-guardes",
+          "actitud": "patrulla"
+        }
+      ],
+      "fetQuan": {
+        "zona": "draga-mirador",
+        "qui": "jugador"
+      }
+    },
+    {
+      "id": "mirar",
+      "objectiu": "missio.ulls-escull.obj.mirar",
+      "accio": "accio.observa",
+      "fetQuan": {
+        "mesura": "draga-mirador",
+        "segons": 15
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "vet-u-dades"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tornar",
+      "objectiu": "missio.ulls-escull.obj.tornar",
+      "fetQuan": {
+        "all": [
+          {
+            "amagada": 10
+          },
+          {
+            "not": {
+              "zona": "draga-guardes",
+              "qui": "jugador"
+            }
+          }
+        ]
+      },
+      "fi": true,
+      "enAcabar": [
+        {
+          "radio": [
+            "iri-u-fet"
+          ]
+        }
+      ]
+    }
+  ],
+  "enAcabar": [
+    {
+      "dona": {
+        "credits": 150,
+        "merit": 2,
+        "modul": "pintura-mat"
+      }
+    }
+  ]
+}

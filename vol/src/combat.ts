@@ -52,7 +52,17 @@ export class Weapons {
   }
 
   /** `tapa`: si un tret topa amb alguna cosa (una roca, la Draga) entre dos punts, s'hi queda. */
-  update(dt: number, ships: Ship[], onHit: (target: Ship, bolt: { owner: Ship | null; dmg: number }, at: THREE.Vector3) => void, tapa?: (a: THREE.Vector3, b: THREE.Vector3) => boolean) {
+  /**
+   * `tapa`: si un tret topa amb alguna cosa (una roca, la Draga) entre dos punts, s'hi queda. `blancs`: esferes que
+   * reben els trets de la jugadora (els hangars, les antenes); es miren abans que `tapa`, perquè són a les parets.
+   */
+  update(
+    dt: number,
+    ships: Ship[],
+    onHit: (target: Ship, bolt: { owner: Ship | null; dmg: number }, at: THREE.Vector3) => void,
+    tapa?: (a: THREE.Vector3, b: THREE.Vector3) => boolean,
+    blancs?: { pos: THREE.Vector3; radi: number; owner: Ship; hit: (dmg: number, at: THREE.Vector3) => void }[],
+  ) {
     for (const b of this.bolts) {
       if (b.life <= 0) continue;
       b.life -= dt;
@@ -60,6 +70,21 @@ export class Weapons {
       b.mesh.position.addScaledVector(b.vel, dt);
       this.seg.subVectors(b.mesh.position, this.prev);
       const len2 = this.seg.lengthSq();
+      for (const bl of blancs ?? []) {
+        if (b.owner !== bl.owner) continue;
+        this.rel.subVectors(bl.pos, this.prev);
+        const t = THREE.MathUtils.clamp(this.rel.dot(this.seg) / len2, 0, 1);
+        const closest = this.prev.clone().addScaledVector(this.seg, t);
+        if (closest.distanceToSquared(bl.pos) < bl.radi * bl.radi) {
+          bl.hit(b.dmg, closest);
+          b.life = 0;
+          break;
+        }
+      }
+      if (b.life <= 0) {
+        b.mesh.visible = false;
+        continue;
+      }
       if (tapa && tapa(this.prev, b.mesh.position)) {
         b.life = 0;
         b.mesh.visible = false;

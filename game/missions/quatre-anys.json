@@ -2,6 +2,8 @@
   "id": "quatre-anys",
   "temporada": "respira",
   "numero": 1,
+  "tipus": "historia",
+  "estacio": "moll7",
   "titol": "missio.quatre-anys.titol",
   "resum": "missio.quatre-anys.resum",
   "sala": "terra2-hangar",
@@ -20,7 +22,8 @@
     ]
   },
   "nau": {
-    "nivell": 1
+    "nivell": 1,
+    "midaMax": "mitjana"
   },
   "cadires": [
     {

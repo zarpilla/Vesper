@@ -2,6 +2,8 @@
   "id": "rovell",
   "temporada": "respira",
   "numero": 5,
+  "tipus": "historia",
+  "estacio": "far",
   "titol": "missio.rovell.titol",
   "resum": "missio.rovell.resum",
   "trobada": "estacio-aprop",
@@ -19,7 +21,8 @@
     ]
   },
   "nau": {
-    "nivell": 1
+    "nivell": 1,
+    "midaMax": "mitjana"
   },
   "cadires": [
     {
@@ -149,7 +152,8 @@
     {
       "dona": {
         "credits": 120,
-        "merit": 2
+        "merit": 2,
+        "modul": "escut-rapid"
       }
     }
   ]

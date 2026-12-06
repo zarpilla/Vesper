@@ -49,6 +49,7 @@
     <button id="tcreuer" type="button">Creuer</button>
     <button id="tmapa" type="button">Mapa</button>
     <button id="tact" type="button">Activa</button>
+    <button id="tfiblo" type="button" class="hidden">Fibló</button>
     <button id="tpause" type="button" aria-label="Pausa">II</button>
   </div>
 
@@ -59,7 +60,7 @@
       <h2 id="menutitle"></h2>
       <p id="menuresum"></p>
       <div id="seats"></div>
-      <div id="temporada"></div>
+      <details id="diarimenu"><summary>Diari de missions</summary><div id="diari"></div></details>
       <div class="controls" id="controls"></div>
       <div class="botons"><button class="go" id="go" type="button">Vola</button><button class="link" id="reinicia" type="button">Torna a començar la temporada</button></div>
       <details id="prova"><summary>Prova una missió sola</summary><div id="missions" role="group" aria-label="Missions"></div></details>
@@ -78,6 +79,32 @@
       <h2 id="triaq"></h2>
       <div id="triaops"></div>
       <p class="note">Tria amb el ratolí, amb les tecles <kbd>1</kbd> <kbd>2</kbd>, o amb la palanca i <kbd>A</kbd>.</p>
+    </div>
+  </div>
+
+  <div id="hangar" class="hidden" role="dialog" aria-labelledby="hgnom">
+    <header class="hghead">
+      <div><p class="sub">Hangar</p><h1 id="hgnom"></h1></div>
+      <div id="hgcompte"></div>
+      <button class="go" id="hgsurt" type="button">Enlaira't</button>
+    </header>
+    <p id="hgavis" class="hidden"></p>
+    <div class="hgcos">
+      <section class="hgnau">
+        <canvas id="hgcv" aria-label="La nau, en gran (arrossega per girar-la)"></canvas>
+        <div class="hgfitxa">
+          <h2 id="hgnaunom"></h2>
+          <p class="sub" id="hgnaurol"></p>
+          <p id="hgnaudesc"></p>
+          <div id="hgbarres"></div>
+          <div id="hgcaps"></div>
+          <div id="hgranures"></div>
+        </div>
+      </section>
+      <section class="hgdreta">
+        <nav id="hgtabs" role="tablist" aria-label="Hangar"></nav>
+        <div id="hgpanel"></div>
+      </section>
     </div>
   </div>
 

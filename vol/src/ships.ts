@@ -71,7 +71,7 @@ export function specFor(kind: Kind, nivell: number): Spec {
   }
 }
 
-interface Model {
+export interface Model {
   group: THREE.Group;
   engines: THREE.Sprite[];
   beam?: THREE.Mesh;
@@ -100,6 +100,93 @@ function modelBlender(name: ModelName, scale: number, flame: string, flameSize: 
     return e;
   });
   return { group: g, engines, muzzles: markers(obj, 'cano'), mouth: markers(obj, 'boca')[0] };
+}
+
+/**
+ * El model d'una nau de la flota (la jugadora): el de Blender de la classe, amb el corall del seu color, i una peça per
+ * cada mòdul que porta (vegeu `decoraModuls`).
+ */
+export function modelNau(model: ModelName, escala: number, flama: number, moduls: string[] = []): Model {
+  const m = modelBlender(model, escala, '#ffb27a', flama, { coral: PILOT_COLOR.jugador! }) ?? modelCaca('#d9d3ee', PILOT_COLOR.jugador!);
+  decoraModuls(m, moduls);
+  return m;
+}
+
+/**
+ * Els mòduls es veuen: cada un posa una peça a la nau, a un lloc que es calcula amb la mida del model (així serveix
+ * per a totes): el motor afinat, uns anells a les toveres; el turbo net, la flama verda; les aletes fines, dues
+ * aletes a les puntes; l'escut reflector, una antena parabòlica al llom; l'escut ràpid, dos condensadors; el buc
+ * doble, una placa a la panxa; la pintura mat, la nau fosca; el cable fort, un torn a la cua; la bodega de més, un
+ * contenidor a sota; els canons dobles, dos canons més.
+ */
+export function decoraModuls(m: Model, moduls: string[]) {
+  if (!moduls.length) return;
+  const g = m.group;
+  g.updateMatrixWorld(true);
+  const bb = new THREE.Box3();
+  g.traverse((o) => {
+    if ((o as THREE.Mesh).isMesh) bb.expandByObject(o);
+  });
+  if (bb.isEmpty()) return;
+  const sz = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
+  const u = Math.min(sz.x, sz.z) / 10;
+  const acer = flat('#9a93bf'), fosc = flat('#2e2850'), menta = flat('#7ef0d0', '#7ef0d0', 1.2), coral = flat(PILOT_COLOR.jugador!);
+  const posa = (geo: THREE.BufferGeometry, mat: THREE.Material, x: number, y: number, z: number, rx = 0, rz = 0) => {
+    const o = new THREE.Mesh(geo, mat);
+    o.position.set(x, y, z);
+    o.rotation.set(rx, 0, rz);
+    g.add(o);
+    return o;
+  };
+  for (const mod of moduls) {
+    if (mod === 'motor-fi')
+      for (const e of m.engines) {
+        const p = g.worldToLocal(e.getWorldPosition(new THREE.Vector3()));
+        posa(new THREE.TorusGeometry(u * 0.55, u * 0.12, 6, 14), menta, p.x, p.y, p.z - u * 0.6);
+      }
+    if (mod === 'turbo-net') for (const e of m.engines) (e.material as THREE.SpriteMaterial).color.set('#9ff7e0');
+    if (mod === 'aletes-fines')
+      for (const s of [-1, 1]) posa(new THREE.BoxGeometry(u * 0.15, u * 1.3, u * 1.6), coral, c.x + s * (sz.x / 2 - u * 0.1), c.y + u * 0.6, c.z + sz.z * 0.2);
+    if (mod === 'escut-reflector') {
+      posa(new THREE.CylinderGeometry(u * 0.9, u * 0.3, u * 0.35, 12), acer, c.x, bb.max.y + u * 0.35, c.z + sz.z * 0.1, -0.5);
+      posa(new THREE.SphereGeometry(u * 0.18, 8, 6), menta, c.x, bb.max.y + u * 0.6, c.z + sz.z * 0.1 - u * 0.2);
+    }
+    if (mod === 'escut-rapid')
+      for (const s of [-1, 1]) {
+        posa(new THREE.CylinderGeometry(u * 0.3, u * 0.3, sz.z * 0.28, 8), fosc, c.x + s * u * 1.1, bb.max.y - u * 0.1, c.z + sz.z * 0.15, Math.PI / 2);
+        posa(new THREE.TorusGeometry(u * 0.33, u * 0.06, 4, 10), menta, c.x + s * u * 1.1, bb.max.y - u * 0.1, c.z + sz.z * 0.15);
+      }
+    if (mod === 'buc-doble') posa(new THREE.BoxGeometry(sz.x * 0.3, u * 0.35, sz.z * 0.5), fosc, c.x, bb.min.y + u * 0.1, c.z);
+    if (mod === 'pintura-mat') {
+      const mat = new Map<THREE.Material, THREE.Material>();
+      g.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        const mm = mesh.material as THREE.MeshStandardMaterial | undefined;
+        if (!mesh.isMesh || !mm || mm.name !== 'casc') return;
+        let x = mat.get(mm);
+        if (!x) {
+          const n = mm.clone();
+          n.color.set('#4a4166');
+          n.roughness = 1;
+          mat.set(mm, (x = n));
+        }
+        mesh.material = x;
+      });
+    }
+    if (mod === 'cable-llarg') {
+      posa(new THREE.CylinderGeometry(u * 0.5, u * 0.5, u * 1.4, 10), fosc, c.x, bb.min.y + u * 0.3, bb.max.z - u * 0.9, 0, Math.PI / 2);
+      posa(new THREE.TorusGeometry(u * 0.3, u * 0.08, 4, 8), acer, c.x, bb.min.y + u * 0.1, bb.max.z - u * 0.1, Math.PI / 2);
+    }
+    if (mod === 'bodega-extra') posa(new THREE.BoxGeometry(u * 1.6, u * 1.1, sz.z * 0.32), flat('#c9a06a'), c.x, bb.min.y - u * 0.4, c.z + sz.z * 0.05);
+    if (mod === 'canons-dobles')
+      for (const s of [-1, 1]) {
+        const can = posa(new THREE.CylinderGeometry(u * 0.13, u * 0.13, sz.z * 0.38, 6), acer, c.x + s * u * 0.9, bb.min.y + u * 0.2, bb.min.z + sz.z * 0.3, Math.PI / 2);
+        const mk = new THREE.Object3D();
+        mk.position.set(0, sz.z * 0.19, 0);
+        can.add(mk);
+        m.muzzles = [...(m.muzzles ?? []), mk];
+      }
+  }
 }
 
 function modelFor(kind: Kind): Model {
@@ -233,10 +320,10 @@ export class Ship {
   readonly obj: THREE.Group;
   readonly vel = new THREE.Vector3();
   readonly controls = emptyControls();
-  readonly spec: Spec;
-  readonly engines: THREE.Sprite[];
+  spec: Spec;
+  engines: THREE.Sprite[];
   readonly beam?: THREE.Mesh;
-  readonly muzzles: THREE.Object3D[];
+  muzzles: THREE.Object3D[];
   readonly mouth?: THREE.Object3D;
   speed = 0;
   shield: number;
@@ -263,6 +350,10 @@ export class Ship {
   tapada = false;
   /** Una guarda de patrulla, amb la llanterna (el con de la vista). */
   llanterna?: THREE.Mesh;
+  /** 0..1: com costa de veure (la jugadora amb el Mussol, la pintura mat). */
+  sigil = 0;
+  /** Fins quan té els motors apagats (el fibló de la Vespa): va a la deriva, no veu ni dispara. */
+  inhibida = 0;
   private pr = 0;
   private yr = 0;
   private rr = 0;
@@ -281,6 +372,18 @@ export class Ship {
 
   get pos(): THREE.Vector3 {
     return this.obj.position;
+  }
+
+  /** Canvia de nau (la jugadora, a l'hangar): un altre model i unes altres xifres. Torna sencera. */
+  equipa(model: Model, spec: Spec) {
+    this.obj.clear();
+    for (const c of [...model.group.children]) this.obj.add(c);
+    this.engines = model.engines;
+    this.muzzles = model.muzzles ?? [];
+    this.spec = spec;
+    this.shield = spec.shield;
+    this.hull = spec.hull;
+    this.obj.updateMatrixWorld(true);
   }
 
   forward(out = new THREE.Vector3()): THREE.Vector3 {
@@ -341,7 +444,8 @@ export class Ship {
     this.fireCd -= dt;
     const glow = 1.2 + (this.speed / s.maxSpeed) * 1.6 + (this.boosting ? 1.8 : 0);
     const base = this.kind === 'xucladora' || this.kind === 'cantimplora' ? 4 : this.kind === 'guarda' ? 1.4 : 1.5;
-    for (const e of this.engines) e.scale.setScalar(base * glow * ((e.userData.k as number | undefined) ?? 1));
+    const apagat = this.inhibida > now ? 0.15 : 1;
+    for (const e of this.engines) e.scale.setScalar(base * glow * apagat * ((e.userData.k as number | undefined) ?? 1));
   }
 
   hit(dmg: number, now: number) {
@@ -454,7 +558,8 @@ export class HunterBrain implements Brain {
       // De prop i encara amb la pista, la veu en qualsevol direcció; si l'ha perduda, només pel davant.
       const toP = p.pos.clone().sub(ship.pos).normalize();
       const front = ship.forward().dot(toP) > 0.35;
-      this.sees = p.alive && d < (recent ? 750 : 480) && (recent || front) && ctx.veu(ship.pos, p.pos);
+      // (el sigil de la jugadora: la veuen de més a prop)
+      this.sees = p.alive && d < (recent ? 750 : 480) * (1 - p.sigil * 0.6) && (recent || front) && ctx.veu(ship.pos, p.pos);
       if (this.sees) {
         this.seenAt = ctx.now;
         this.last.copy(p.pos);
@@ -519,7 +624,7 @@ export class PatrolBrain implements Brain {
     this.look = 0.15;
     const to = p.pos.clone().sub(ship.pos);
     const d = to.length();
-    if (d < PatrolBrain.ABAST && ship.forward().angleTo(to) < PatrolBrain.CON && ctx.veu(ship.pos, p.pos)) ctx.alarma(ship);
+    if (d < PatrolBrain.ABAST * (1 - p.sigil * 0.6) && ship.forward().angleTo(to) < PatrolBrain.CON && ctx.veu(ship.pos, p.pos)) ctx.alarma(ship);
   }
 }
 
@@ -658,6 +763,77 @@ export function modelObjecte(name: string): THREE.Group {
     eye.position.set(0, 1.2, -3);
     eye.name = 'ull';
     g.add(eye);
+  }
+  if (name === 'capsula') {
+    // Una càpsula de miners a la deriva (una Llavor groga), amb la balisa d'auxili.
+    const m = instance('llavor', { coral: '#ffd166' });
+    if (m) {
+      m.scale.setScalar(0.9);
+      g.add(m);
+    } else g.add(new THREE.Mesh(new THREE.SphereGeometry(1.4, 10, 8), flat('#ece8f6')));
+    const sos = glowSprite('#ff6a5a', 5);
+    sos.position.set(0, 2, 0);
+    sos.name = 'ull';
+    g.add(sos);
+  }
+  if (name === 'diposit') {
+    // Un dipòsit d'aire abandonat: un cilindre gros amb cèrcols (l'Escarabat el pot arrossegar).
+    const tank = new THREE.Mesh(new THREE.CapsuleGeometry(3.2, 9, 4, 12), flat('#9a93bf'));
+    tank.rotation.x = Math.PI / 2;
+    g.add(tank);
+    for (const z of [-3.2, 0, 3.2]) {
+      const c = new THREE.Mesh(new THREE.TorusGeometry(3.3, 0.28, 6, 18), flat('#2e2850'));
+      c.position.z = z;
+      g.add(c);
+    }
+    const llum = glowSprite('#7ef0d0', 4);
+    llum.position.set(0, 3.6, 0);
+    llum.name = 'ull';
+    g.add(llum);
+  }
+  if (name === 'antena') {
+    // Una antena de la Kessel (els seus ulls a l'espai): un pal, una parabòlica i un llum vermell.
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(4, 5, 3, 8), flat('#5c1c27'));
+    g.add(base);
+    const pal = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.9, 26, 6), flat('#8a8296'));
+    pal.position.y = 14;
+    g.add(pal);
+    const plat = new THREE.Mesh(new THREE.SphereGeometry(7, 14, 6, 0, Math.PI * 2, 0, Math.PI / 3), flat('#c9c2d8'));
+    (plat.material as THREE.Material).side = THREE.DoubleSide;
+    plat.position.set(0, 20, 0);
+    plat.rotation.x = -Math.PI / 2.4;
+    g.add(plat);
+    for (const sx of [-1, 1]) {
+      const placa = new THREE.Mesh(new THREE.BoxGeometry(9, 0.4, 4), flat('#2e2850'));
+      placa.position.set(sx * 7, 8, 0);
+      g.add(placa);
+    }
+    const llum = glowSprite('#ff6a5a', 6);
+    llum.position.set(0, 28, 0);
+    llum.name = 'ull';
+    g.add(llum);    // (el lloc és el mig del pal: on s'apunta)
+    for (const c of g.children) c.position.y -= 12;
+  }
+  if (name === 'bomba') {
+    // Una bomba de la gola de la Draga: un cilindre gros, amb anells que fan llum vermella i una canonada.
+    const cos = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 22, 12), flat('#6b2430'));
+    cos.rotation.x = Math.PI / 2;
+    g.add(cos);
+    for (const z of [-7, 0, 7]) {
+      const c = new THREE.Mesh(new THREE.TorusGeometry(9.3, 0.7, 6, 20), new THREE.MeshBasicMaterial({ color: '#ff6a5a' }));
+      c.position.z = z;
+      g.add(c);
+    }
+    for (const sz of [-1, 1]) {
+      const tapa = new THREE.Mesh(new THREE.CylinderGeometry(6, 9, 3, 12), flat('#2e2850'));
+      tapa.rotation.x = Math.PI / 2;
+      tapa.position.z = sz * 12.5;
+      tapa.scale.y = sz;
+      g.add(tapa);
+    }
+    const llum = glowSprite('#ff6a5a', 10);
+    llum.name = 'ull';
+    g.add(llum);
   }
   return g;
 }

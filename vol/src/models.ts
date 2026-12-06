@@ -9,8 +9,18 @@ import farUrl from '../../models/far.glb?url';
 import gavinaUrl from '../../models/gavina.glb?url';
 import guardaUrl from '../../models/guarda.glb?url';
 import xucladoraUrl from '../../models/xucladora.glb?url';
+import falziaUrl from '../../models/falzia.glb?url';
+import llavorUrl from '../../models/llavor.glb?url';
+import mussolUrl from '../../models/mussol.glb?url';
+import mulaUrl from '../../models/mula.glb?url';
+import cigonyaUrl from '../../models/cigonya.glb?url';
+import escarabatUrl from '../../models/escarabat.glb?url';
+import vespaUrl from '../../models/vespa.glb?url';
+import tortugaUrl from '../../models/tortuga.glb?url';
+import drassanaUrl from '../../models/drassana.glb?url';
 
-const URLS = { gavina: gavinaUrl, xucladora: xucladoraUrl, guarda: guardaUrl, far: farUrl, cantimplora: cantimploraUrl, estacio: estacioUrl, draga: dragaUrl };
+const URLS = { gavina: gavinaUrl, xucladora: xucladoraUrl, guarda: guardaUrl, far: farUrl, cantimplora: cantimploraUrl, estacio: estacioUrl, draga: dragaUrl,
+  falzia: falziaUrl, llavor: llavorUrl, mussol: mussolUrl, mula: mulaUrl, cigonya: cigonyaUrl, escarabat: escarabatUrl, vespa: vespaUrl, tortuga: tortugaUrl, drassana: drassanaUrl };
 export type ModelName = keyof typeof URLS;
 
 const loaded = new Map<ModelName, THREE.Object3D>();

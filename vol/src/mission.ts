@@ -6,6 +6,7 @@
  * `all`/`any`/`not` les combinen), amb les de l'espai: `zona`, `onadesAcabades`, `interaccio`, `llumFar`, `anells`,
  * `peces`, `mesura`, `atraca`, `acobla`, `amagada`, `remolcant` i `estat`.
  */
+import type { Capacitat, Mida } from './flota';
 import type { Estat } from './sala';
 
 export type Cond =
@@ -29,6 +30,12 @@ export type Cond =
   | { remolcant: string }
   /** Un valor de l'estat (el que s'ha triat): que hi sigui, o que sigui `es`. */
   | { estat: string; es?: string }
+  /** Fa almenys tants segons que ha començat la fase (per a `fallaQuan`: un encàrrec amb pressa). */
+  | { temps: number }
+  /** Les guardes que la jugadora ha deixat sense motors amb el fibló (la Vespa) durant la fase. */
+  | { inhibides: number }
+  /** Els blancs destruïts (els de la missió que comencen per `destruits`): tots, o `almenys` tants. */
+  | { destruits: string; almenys?: number }
   | { all: Cond[] }
   | { any: Cond[] }
   | { not: Cond };
@@ -54,6 +61,24 @@ export interface Onada {
    * prop, però no disparen. `patrulla`: fan voltes al voltant del lloc amb la llanterna, i si la veuen donen l'alarma.
    */
   actitud?: 'ataca' | 'mira' | 'patrulla';
+}
+
+/**
+ * Una cosa de la Kessel que es pot destruir (missions amb `armes`): un hangar, una antena, el compressor. `lloc` és un
+ * lloc del món; si hi ha `model`, el joc el posa (`antena`); si no, és una peça d'un model del món (les portes dels
+ * hangars de la drassana: la marca `blanc_*`, que el món apunta al lloc).
+ */
+export interface Blanc {
+  id: string;
+  lloc: string;
+  nom: string;
+  /** Quants trets aguanta (en punts de mal). */
+  vida: number;
+  /** Fins on toquen els trets (per defecte, 14). */
+  radi?: number;
+  model?: string;
+  /** Cap on mira l'objecte que posa el joc (un lloc): les bombes de la Draga, de cara a la boca. */
+  mirant?: string;
 }
 
 /** Una decisió en ple vol: la pregunta i les opcions. La fase s'acaba quan se'n tria una. */
@@ -131,8 +156,14 @@ export interface Cadira {
 export interface Missio {
   id: string;
   temporada: string;
-  /** El número dins la temporada. */
+  /** El número dins la temporada (les de la història); els encàrrecs, 0. */
   numero: number;
+  /** `historia` (per defecte): les de la temporada, en ordre. `encarrec`: feines d'una estació, amb una nau d'allà. */
+  tipus?: 'historia' | 'encarrec';
+  /** L'estació on surt al tauler (game/estacions.json). */
+  estacio?: string;
+  /** Què cal per veure-la al tauler: haver fet unes missions, i un mèrit. */
+  requereix?: { missions?: string[]; merit?: number };
   titol: string;
   /** Un text curt per al menú. */
   resum: string;
@@ -145,8 +176,16 @@ export interface Missio {
   trobada?: string;
   crida?: string[];
   inici: { lloc: string; mirant: string; radio?: string[]; efectes?: Efecte[] };
-  nau: { nivell: number };
+  /**
+   * Les condicions de la nau: `nivell` per als bots i les guardes; `classes` (les naus que hi serveixen), `cal` (el que
+   * ha de saber fer) i `midaMax` (fins a quina mida) per a la de la jugadora.
+   */
+  nau: { nivell: number; classes?: string[]; cal?: Capacitat[]; midaMax?: Mida };
   cadires: Cadira[];
+  /** Una missió de disparar: els canons es poden fer servir sempre (no cal que t'hagin disparat abans). */
+  armes?: boolean;
+  /** Les coses que es poden destruir (vegeu `Blanc`). */
+  blancs?: Blanc[];
   aparcades?: Aparcada[];
   objectes?: Objecte[];
   fases: Fase[];
@@ -178,6 +217,10 @@ export interface MissionHost {
   acoblada(nau: string): number;
   /** Els segons que fa que cap guarda no veu la jugadora. */
   amagada(): number;
+  /** Quantes guardes ha deixat sense motors la jugadora durant la fase. */
+  inhibides(): number;
+  /** Quants blancs destruïts tenen un id que comença així, i quants n'hi ha. */
+  destruits(prefix: string): { fets: number; total: number };
   /** Comença una fase: les guardes de les fases d'abans se'n van (les que vigilen, no), i la vista torna a zero. */
   novaFase(run: number): void;
   /** S'ha acabat una fase (p. ex. si era una atracada, la nau es queda quieta a la plataforma). */
@@ -297,6 +340,12 @@ export class MissionRunner {
       return all && this.host.amagada() >= c.amagada;
     }
     if ('remolcant' in c) return this.host.remolcant(c.remolcant);
+    if ('temps' in c) return this.phaseTime >= c.temps;
+    if ('inhibides' in c) return this.host.inhibides() >= c.inhibides;
+    if ('destruits' in c) {
+      const d = this.host.destruits(c.destruits);
+      return d.fets >= (c.almenys ?? d.total);
+    }
     if ('estat' in c) {
       const v = this.host.estat(c.estat);
       return c.es === undefined ? !!v : v === c.es;

@@ -76,6 +76,19 @@ export class Solid {
     return this.obj.position;
   }
 
+  /** Treu (o torna a posar) les caixes de xoc amb aquest nom (el compressor de la drassana, un cop destruït). */
+  private readonly trets = new Map<string, (typeof this.caixes)[number][]>();
+  treu(nom: string, treu = true) {
+    if (treu && !this.trets.has(nom)) {
+      const fora = this.caixes.filter((b) => b.o.name.startsWith(nom));
+      this.trets.set(nom, fora);
+      for (const b of fora) this.caixes.splice(this.caixes.indexOf(b), 1);
+    } else if (!treu && this.trets.has(nom)) {
+      this.caixes.push(...this.trets.get(nom)!);
+      this.trets.delete(nom);
+    }
+  }
+
   update() {
     for (const b of this.caixes) {
       b.o.matrixWorld.decompose(b.c, b.q, b.half);
@@ -546,9 +559,10 @@ export class Ruta {
   private readonly arcB: THREE.Mesh;
   static readonly RADI = 22;
 
-  constructor(readonly id: string, punts: THREE.Vector3[]) {
+  /** `radi`: la mida dels anells (els de la drassana, petits, per passar per les comportes). */
+  constructor(readonly id: string, punts: THREE.Vector3[], readonly radi = Ruta.RADI) {
     this.punts = punts;
-    const geo = new THREE.TorusGeometry(Ruta.RADI, 1.3, 8, 40);
+    const geo = new THREE.TorusGeometry(radi, radi < 12 ? 0.7 : 1.3, 8, 40);
     punts.forEach((p, i) => {
       const mat = new THREE.MeshBasicMaterial({ color: '#7ef0d0', transparent: true, opacity: 0.5 });
       const ring = new THREE.Mesh(geo, mat);
@@ -561,8 +575,8 @@ export class Ruta {
       this.mats.push(mat);
     });
     const arcMat = new THREE.MeshBasicMaterial({ color: '#b8fff0', transparent: true, opacity: 0.85 });
-    this.arcA = new THREE.Mesh(new THREE.TorusGeometry(Ruta.RADI + 3.2, 0.7, 6, 32, Math.PI * 0.9), arcMat);
-    this.arcB = new THREE.Mesh(new THREE.TorusGeometry(Ruta.RADI + 3.2, 0.7, 6, 32, Math.PI * 0.9), arcMat);
+    this.arcA = new THREE.Mesh(new THREE.TorusGeometry(radi + (radi < 12 ? 1.8 : 3.2), 0.7, 6, 32, Math.PI * 0.9), arcMat);
+    this.arcB = new THREE.Mesh(new THREE.TorusGeometry(radi + (radi < 12 ? 1.8 : 3.2), 0.7, 6, 32, Math.PI * 0.9), arcMat);
     this.arcB.rotation.z = Math.PI;
     const arcs2 = new THREE.Group();
     arcs2.add(this.arcA, this.arcB);
@@ -583,7 +597,7 @@ export class Ruta {
   /** Mira si la nau ha passat per l'anell que toca: 'ok' si l'ha passat, 'rapid' si hi ha passat massa de pressa. */
   check(pos: THREE.Vector3, speed = 0): 'ok' | 'rapid' | null {
     const n = this.seguent;
-    if (!n || pos.distanceTo(n) > Ruta.RADI + 4) return null;
+    if (!n || pos.distanceTo(n) > this.radi + 4) return null;
     if (speed > this.vmax) return 'rapid';
     this.passats++;
     return 'ok';
@@ -697,7 +711,12 @@ export class World {
   /** Les roques del cinturó que giren: on són dins les malles instanciades, i com giren. */
   private readonly spin: { mesh: THREE.InstancedMesh; i: number; pos: THREE.Vector3; q: THREE.Quaternion; sc: THREE.Vector3; dq: THREE.Quaternion }[] = [];
   private readonly rockMeshes: THREE.InstancedMesh[] = [];
-  private anellEstacio: THREE.Object3D | null = null;
+  private readonly anellsEstacio: THREE.Object3D[] = [];
+  /**
+   * Les peces de models del món que es poden destruir (les missions amb `blancs`): pel nom del lloc, la peça (es
+   * destrueix amagant-la) i les caixes de xoc que s'hi treuen (`col_*` del sòlid).
+   */
+  readonly blancsModel: Record<string, { objs: THREE.Object3D[]; solid: Solid; xoc?: string }> = {};
   private bocaDraga: THREE.Mesh | null = null;
 
   constructor() {
@@ -850,40 +869,25 @@ export class World {
     const sis = new THREE.Vector3(-760, 40, -420);
     this.llocs['sis-senyal'] = { pos: sis, radi: 90 };
     this.llocs['sis-guardes'] = { pos: new THREE.Vector3(-1500, 200, -1300), radi: 120 };
+    // Els encàrrecs: el camí de Rovell al far (hi patrulla la Kessel), la càpsula dels miners i el dipòsit perdut.
+    this.llocs['cami-rovell'] = { pos: new THREE.Vector3(-1050, -90, -760), radi: 320 };
+    this.llocs['capsula-deriva'] = { pos: new THREE.Vector3(560, -40, 1180), radi: 60 };
+    this.llocs['diposit-perdut'] = { pos: new THREE.Vector3(-380, 70, 1240), radi: 60 };
 
     // L'Estació Rovell, a l'òrbita de Ferrum, amb la boca del moll mirant cap al far.
     const estPos = new THREE.Vector3(-2000, -200, -1500);
-    const est = instance('estacio');
-    if (est) {
-      est.position.copy(estPos);
-      est.lookAt(0, estPos.y, 0);
-      est.rotateY(Math.PI);
-      s.add(est);
-      this.anellEstacio = est.getObjectByName('anell') ?? null;
-      this.solids.push(new Solid('estacio', est));
-      const at = (n: string) => markers(est, n)[0]?.getWorldPosition(new THREE.Vector3()) ?? estPos.clone();
-      const boca = at('boca_moll');
-      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(est.quaternion);
-      for (const k of [1, 2, 3]) {
-        this.llocs[`estacio-pad${k}`] = { pos: at(`pad${k}`), radi: 6 };
-        this.plataformes[`estacio-pad${k}`] = plataforma(markers(est, `pad${k}`)[0], at(`pad${k}`));
-      }
-      this.llocs['estacio-boca'] = { pos: boca, radi: 30 };
-      // Les llums de dins del moll (les del model fan llum però no il·luminen).
-      for (const k of [20, 62]) {
-        const l = new THREE.PointLight('#e8f2ff', 650, 170, 1.6);
-        l.position.copy(boca).addScaledVector(fwd, -k).add(new THREE.Vector3(0, 12, 0));
-        s.add(l);
-      }
-      this.llocs['estacio-aprop'] = { pos: boca.clone().addScaledVector(fwd, 420), radi: 160 };
-      this.llocs['estacio-fora'] = { pos: boca.clone().addScaledVector(fwd, 240), radi: 70 };
+    const rov = this.estacio('estacio', estPos, new THREE.Vector3(0, estPos.y, 0));
+    if (rov) {
+      const { boca, fwd } = rov;
       const ruta = new Ruta('aproximacio-rovell', [300, 220, 150, 90, 35, -22].map((k) => boca.clone().addScaledVector(fwd, k).add(new THREE.Vector3(0, k < 0 ? -6 : 0, 0))));
       s.add(ruta.group);
       this.rutes[ruta.id] = ruta;
       // La Cantimplora hi fa voltes a prop (missió 5): el centre del seu cercle.
       this.llocs['rovell-cantimplora'] = { pos: boca.clone().addScaledVector(fwd, 900).add(new THREE.Vector3(0, 120, 0)), radi: 80 };
     }
-    this.llocs['estacio'] = { pos: estPos.clone(), radi: 450 };
+    // El Moll 7, a l'òrbita de Terra-2: la base, on comença tot (el mateix model, mirant cap a Ferrum).
+    const m7Pos = terra2.position.clone().add(new THREE.Vector3(-0.3, -0.2, -1).normalize().multiplyScalar(2300));
+    this.estacio('moll7', m7Pos, new THREE.Vector3(0, m7Pos.y, 0));
 
     // La Draga, bevent-se la Lluna Gris (la boca cap a la lluna, i el raig de l'aire que xucla).
     const dragaPos = new THREE.Vector3(4400, 650, -7700);
@@ -914,8 +918,26 @@ export class World {
       raig.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), cap);
       s.add(raig);
       this.bocaDraga = raig;
+      // La gola de la Draga (missió 9): el fons de la boca, que xucla. Si es destrueix, el raig s'apaga.
+      const gola = draga.getObjectByName('gola');
+      const solidDraga = this.solids.find((x) => x.id === 'draga')!;
+      if (gola) {
+        // (la malla té l'origen al centre de la Draga: el disc és a y = 202 de Blender)
+        this.llocs['draga-gola'] = { pos: draga.localToWorld(new THREE.Vector3(0, 0, -206)), radi: 40 };
+        this.blancsModel['draga-gola'] = { objs: [gola, raig], solid: solidDraga };
+      }
+      // Les quatre bombes de la gola, a fora de la vora de la boca (les posa el joc: llocs draga-bomba1..4).
+      for (let k = 0; k < 4; k++) {
+        const a = (Math.PI / 2) * k + Math.PI / 4;
+        // (Blender x, y, z → glTF x, z, -y)
+        const p = draga.localToWorld(new THREE.Vector3(Math.cos(a) * 92, Math.sin(a) * 92, -222));
+        this.llocs[`draga-bomba${k + 1}`] = { pos: p, radi: 30 };
+      }
+      this.llocs['draga-davant'] = { pos: boca.clone().add(gris.position.clone().sub(boca).normalize().multiplyScalar(220)), radi: 90 };
     }
     this.llocs['draga'] = { pos: dragaPos.clone(), radi: 380 };
+    // La drassana de la Kessel: al costat de la Draga, amb la boca cap a Ferrum (missió 8).
+    this.drassana(dragaPos);
     // L'escull: roques davant de la Draga, per on s'hi pot arribar d'amagat (i fugir-ne).
     const toDraga = dragaPos.clone().sub(new THREE.Vector3(3700, 590, -7050)).normalize();
     const escull = dragaPos.clone().addScaledVector(toDraga, -960);
@@ -925,6 +947,12 @@ export class World {
     this.llocs['escull-entrada'] = { pos: escull.clone().addScaledVector(toDraga, -560), radi: 150 };
     this.llocs['gris-cantimplora'] = { pos: escull.clone().addScaledVector(toDraga, -820).add(new THREE.Vector3(0, 60, 0)), radi: 80 };
     this.llocs['draga-guardes'] = { pos: dragaPos.clone().add(new THREE.Vector3(0, 120, 0)), radi: 360 };
+    // Els encàrrecs de les estacions: on espia el Mussol (de cara a la Draga, des de l'escull).
+    this.llocs['draga-mirador'] = { pos: dragaPos.clone().addScaledVector(toDraga, -650).add(new THREE.Vector3(0, 80, 0)), radi: 90 };
+    // Les antenes de la Kessel (un encàrrec): per damunt de l'escull, on vigilen el camí de la Draga.
+    const perp = new THREE.Vector3(-toDraga.z, 0, toDraga.x).normalize();
+    for (const [k, along, side, up] of [[1, -1250, 260, 200], [2, -820, -340, 230], [3, -420, 300, 260]] as const)
+      this.llocs[`kessel-antena${k}`] = { pos: dragaPos.clone().addScaledVector(toDraga, along).addScaledVector(perp, side).add(new THREE.Vector3(0, up, 0)), radi: 40 };
 
     // El cinturó de roques al voltant del far, sense tapar el camí d'arribada. Sis formes de roca (lila, gris i de
     // ferro amb rovell), cadascuna en una malla instanciada; les roques giren a poc a poc.
@@ -1045,9 +1073,106 @@ export class World {
   obstacle(p: THREE.Vector3, dir: THREE.Vector3, lluny: number): string | null {
     const end = p.clone().addScaledVector(dir, lluny);
     for (const r of this.roques) if (segEsfera(p, end, r.pos, r.r + 25)) return 'roques';
-    for (const so of this.solids) if (segEsfera(p, end, so.centre, so.radi + 60)) return so.id === 'draga' ? 'la Draga' : 'l\'estació';
+    for (const so of this.solids) if (segEsfera(p, end, so.centre, so.radi + 60)) return so.id === 'draga' ? 'la Draga' : so.id === 'far' ? 'el far' : so.id === 'drassana' ? 'la drassana' : 'l\'estació';
     for (const pl of this.planetes) if (segEsfera(p, end, pl.pos, pl.r * 1.06)) return pl.nom;
     return null;
+  }
+
+  /**
+   * La drassana de la Kessel (models/drassana.glb): un túnel tancat amb quatre comportes estretes i quatre hangars.
+   * Llocs: `drassana` (el centre), `-aprop` i `-entrada` (davant de la boca), `-sortida` (a fora, per l'altra boca),
+   * `-porta1..4` (les obertures), `-hangar1..4` i `-compressor` (els blancs), `-guardes` (on surten les guardes en
+   * fugir). La ruta `drassana` passa per les quatre comportes.
+   */
+  private drassana(dragaPos: THREE.Vector3) {
+    const perp = new THREE.Vector3(0.68, 0, 0.73).normalize();
+    const pos = dragaPos.clone().addScaledVector(perp, 900);
+    const d = instance('drassana');
+    const s = this.scene;
+    if (!d) {
+      this.llocs['drassana'] = { pos, radi: 400 };
+      return;
+    }
+    d.position.copy(pos);
+    // La boca (el model va cap a -Z) mira cap al far de Ferrum.
+    d.lookAt(new THREE.Vector3(0, pos.y, 0));
+    s.add(d);
+    d.updateMatrixWorld(true);
+    const solid = new Solid('drassana', d);
+    this.solids.push(solid);
+    const at = (n: string) => markers(d, n)[0]?.getWorldPosition(new THREE.Vector3()) ?? pos.clone();
+    const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(d.quaternion);
+    const entrada = at('entrada'), sortida = at('sortida');
+    this.llocs['drassana'] = { pos: pos.clone().addScaledVector(fwd, 320), radi: 420 };
+    this.llocs['drassana-entrada'] = { pos: entrada, radi: 40 };
+    this.llocs['drassana-aprop'] = { pos: entrada.clone().addScaledVector(fwd, -300).add(new THREE.Vector3(0, 40, 0)), radi: 120 };
+    this.llocs['drassana-sortida'] = { pos: sortida, radi: 70 };
+    this.llocs['drassana-guardes'] = { pos: sortida.clone().addScaledVector(fwd, 260).add(new THREE.Vector3(0, 80, 0)), radi: 200 };
+    const portes: THREE.Vector3[] = [];
+    for (const k of [1, 2, 3, 4]) {
+      const p = at(`porta${k}`);
+      this.llocs[`drassana-porta${k}`] = { pos: p, radi: 10 };
+      // L'anell, just davant de la comporta (es veu abans d'arribar-hi).
+      portes.push(p.clone().addScaledVector(fwd, -5));
+    }
+    const ruta = new Ruta('drassana', portes, 7);
+    s.add(ruta.group);
+    this.rutes[ruta.id] = ruta;
+    // Els blancs: el centre de la peça, una mica cap a dins del túnel (perquè els trets hi arribin abans de la paret).
+    const centre = pos.clone().addScaledVector(fwd, 320);
+    for (const o of markers(d, 'blanc_')) {
+      const nom = o.name.replace(/^blanc_/, '').replace(/\.\d+$/, '');
+      const p = o.getWorldPosition(new THREE.Vector3());
+      const cap = centre.clone().sub(p).projectOnPlane(fwd).normalize();
+      const id = `drassana-${nom}`;
+      this.llocs[id] = { pos: nom.startsWith('hangar') ? p.clone().addScaledVector(cap, 3) : p, radi: 30 };
+      this.blancsModel[id] = { objs: [o], solid, xoc: nom === 'compressor' ? 'col_compressor' : undefined };
+    }
+    for (const k of [1, 3]) {
+      const l = new THREE.PointLight('#ffc89a', 900, 320, 1.4);
+      l.position.copy(at(`llum${k}`)).addScaledVector(fwd, -60);
+      s.add(l);
+    }
+  }
+
+  /**
+   * Una estació de la Junta (el model de l'Estació Rovell): el moll amb tres plataformes i els llocs `<id>-pad1..3`,
+   * `<id>-boca`, `<id>-aprop`, `<id>-fora` i `<id>` (el centre). La boca del moll mira cap a `mira`.
+   */
+  private estacio(id: string, pos: THREE.Vector3, mira: THREE.Vector3): { boca: THREE.Vector3; fwd: THREE.Vector3 } | null {
+    this.llocs[id] = { pos: pos.clone(), radi: 450 };
+    const est = instance('estacio');
+    if (!est) return null;
+    const s = this.scene;
+    est.position.copy(pos);
+    est.lookAt(mira);
+    est.rotateY(Math.PI);
+    s.add(est);
+    est.updateMatrixWorld(true);
+    // El rètol: ROVELL o MOLL 7.
+    const nom = est.getObjectByName('nom'), nom7 = est.getObjectByName('nom_moll7');
+    if (nom) nom.visible = id !== 'moll7';
+    if (nom7) nom7.visible = id === 'moll7';
+    const anell = est.getObjectByName('anell');
+    if (anell) this.anellsEstacio.push(anell);
+    this.solids.push(new Solid(id, est));
+    const at = (n: string) => markers(est, n)[0]?.getWorldPosition(new THREE.Vector3()) ?? pos.clone();
+    const boca = at('boca_moll');
+    const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(est.quaternion);
+    for (const k of [1, 2, 3]) {
+      this.llocs[`${id}-pad${k}`] = { pos: at(`pad${k}`), radi: 6 };
+      this.plataformes[`${id}-pad${k}`] = plataforma(markers(est, `pad${k}`)[0], at(`pad${k}`));
+    }
+    this.llocs[`${id}-boca`] = { pos: boca, radi: 30 };
+    // Les llums de dins del moll (les del model fan llum però no il·luminen).
+    for (const k of [20, 62]) {
+      const l = new THREE.PointLight('#e8f2ff', 650, 170, 1.6);
+      l.position.copy(boca).addScaledVector(fwd, -k).add(new THREE.Vector3(0, 12, 0));
+      s.add(l);
+    }
+    this.llocs[`${id}-aprop`] = { pos: boca.clone().addScaledVector(fwd, 420), radi: 160 };
+    this.llocs[`${id}-fora`] = { pos: boca.clone().addScaledVector(fwd, 240), radi: 70 };
+    return { boca, fwd };
   }
 
   update(dt: number, t: number, camera: THREE.Camera) {
@@ -1056,8 +1181,8 @@ export class World {
     for (const r of Object.values(this.rutes)) r.update(t);
     for (const p of Object.values(this.peces)) if (p.group.visible) p.update(dt);
     this.helix.rotation.y += dt * 0.004;
-    if (this.anellEstacio) this.anellEstacio.rotation.y += dt * 0.05;
-    for (const so of this.solids) if (so.id === 'estacio') so.update();
+    for (const a of this.anellsEstacio) a.rotation.y += dt * 0.05;
+    for (const so of this.solids) if (so.id !== 'draga' && so.id !== 'far' && so.id !== 'drassana') so.update();
     if (this.bocaDraga) (this.bocaDraga.material as THREE.MeshBasicMaterial).opacity = 0.12 + Math.sin(t * 3) * 0.04;
     for (const [o, w] of this.giren) o.rotation.y += dt * w;
     sunView.value.copy(SUN_DIR).transformDirection(camera.matrixWorldInverse);

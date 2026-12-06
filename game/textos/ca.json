@@ -8,7 +8,7 @@
     "lloc.far-ferrum": "Far de Ferrum",
     "nau.xucladora": "Xucladora",
     "nau.guarda": "Guarda",
-    "missio.far-ferrum.resum": "La Draga vol apagar el far de Ferrum amb xucladores. No tens armes: acosta't a cada xucladora i tapa-li la boca. Les guardes et dispararan; la Vet et cobreix i en Tomàs et recull.",
+    "missio.far-ferrum.resum": "La Draga vol apagar el far de Ferrum amb xucladores. Acosta't a cada xucladora i tapa-li la boca (E). No disparem mai primer: però si les guardes et disparen, defensa't. Una guarda tocada no explota, s'avaria i se'n va. La Vet et cobreix i en Tomàs et recull.",
     "missio.quatre-anys.titol": "Quatre anys després",
     "missio.quatre-anys.resum": "Comences al moll 7 de Terra-2, on t'esperen l'Iri, la Vet i la teva Gavina nova. Després, a l'òrbita, segueixes la Cantimplora pel corredor de la Junta.",
     "missio.quatre-anys.obj.corredor": "Segueix la Cantimplora: passa pel mig dels anells del corredor",
@@ -54,7 +54,7 @@
     "missio.rovell.obj.descarrega": "Queda't a la plataforma mentre descarreguen les peces de la Vet",
     "missio.rovell.obj.sortir": "Surt del moll (a poc a poc: les parets piquen)",
     "missio.rovell.obj.acoblar": "La Cantimplora fa voltes davant l'estació: acobla't a la mànega en ple vol. Iguala-li la velocitat",
-    "missio.far-ferrum.obj.tapar": "Tapa les xucladores: acosta-t'hi i prem E. Les guardes disparen: posa roques entremig",
+    "missio.far-ferrum.obj.tapar": "Tapa les xucladores: acosta-t'hi i prem E. Si les guardes et disparen, defensa't (clic o Espai), o posa roques entremig",
     "missio.draga.titol": "Vuit vàlvules",
     "missio.draga.resum": "La Draga és a la Lluna Gris, amb vuit dipòsits plens de l'aire de la Lluna Tèbia. Arriba-hi d'amagat per l'escull, obre les vàlvules sense que les patrulles et vegin, entra a l'hangar per la vàlvula mestra, i fuig entre les roques fins a la Cantimplora.",
     "missio.draga.obj.escull": "Travessa l'escull fins a la Draga. Les patrulles porten llanterna: no t'hi posis davant",
@@ -90,7 +90,147 @@
     "lloc.draga-valvula5": "Vàlvula 5",
     "lloc.draga-valvula6": "Vàlvula 6",
     "lloc.draga-valvula7": "Vàlvula 7",
-    "lloc.draga-valvula8": "Vàlvula 8"
+    "lloc.draga-valvula8": "Vàlvula 8",
+    "missio.aire-en-caixes.titol": "Aire en caixes",
+    "missio.aire-en-caixes.resum": "El far de Ferrum s'ha quedat sense aire de reserva. Carrega sis contenidors a la Mula, a la plataforma 1 de Rovell, i porta'ls al far. La Kessel patrulla el camí: la Mula és lenta i no té canons, així que no t'hi posis davant.",
+    "missio.aire-en-caixes.obj.carregar": "Aterra a la plataforma 1 de Rovell: hi carreguen l'aire",
+    "missio.aire-en-caixes.obj.carrega": "Queda't a la plataforma mentre et carreguen els contenidors",
+    "missio.aire-en-caixes.obj.portar": "Porta l'aire al far de Ferrum i aterra a la plataforma. Les patrulles porten llanterna: no t'hi posis davant",
+    "missio.aire-en-caixes.obj.descarrega": "Queda't a la plataforma mentre la Mar descarrega",
+    "missio.respiradors.titol": "Respiradors",
+    "missio.respiradors.resum": "Una càpsula de miners va a la deriva al cinturó de Ferrum i se'ls acaba l'aire. Agafa la Cigonya, estabilitza-la (queda't al costat mentre els passes aire) i remolca-la fins a Rovell.",
+    "missio.respiradors.obj.trobar": "Troba la càpsula: el senyal vermell, al cinturó de Ferrum",
+    "missio.respiradors.obj.aire": "Queda't al costat de la càpsula mentre la Cigonya els passa aire",
+    "missio.respiradors.obj.remolcar": "Enganxa la càpsula al cable (E) i porta-la a l'Estació Rovell",
+    "missio.correu.titol": "Correu urgent",
+    "missio.correu.resum": "Un paquet de la Junta ha d'arribar al far de seguida. Agafa la Falzia, ves fins a l'inici del corredor i passa'l sencer en menys de 45 segons. Després, aterra al far.",
+    "missio.correu.obj.sortida": "Ves a l'inici del corredor de la Junta (el primer anell, lluny del far)",
+    "missio.correu.obj.corredor": "Passa tots els anells del corredor en menys de 45 segons",
+    "missio.correu.obj.lliura": "Lliura el paquet: aterra a la plataforma del far",
+    "missio.ulls-escull.titol": "Ulls a l'escull",
+    "missio.ulls-escull.resum": "La Junta vol saber quantes guardes té la Draga. Amb el Mussol (mat, fosc, gairebé no es veu) acosta't per l'escull, mira la Draga quinze segons des del mirador, i torna sense que et vegin.",
+    "missio.ulls-escull.obj.mirador": "Travessa l'escull fins al mirador, davant la Draga. Les patrulles porten llanterna",
+    "missio.ulls-escull.obj.mirar": "Queda't al mirador mentre el Mussol compta les guardes",
+    "missio.ulls-escull.obj.tornar": "Ja ho tens. Surt de l'escull i que no et vegin (10 segons amagada)",
+    "missio.diposit.titol": "El dipòsit perdut",
+    "missio.diposit.resum": "Al cinturó hi ha un dipòsit d'aire de la Junta que es va perdre fa anys, i encara és ple. Amb l'Escarabat (el remolcador) enganxa'l i porta'l a Rovell. La Kessel diu que és seu.",
+    "missio.diposit.obj.trobar": "Troba el dipòsit, al cinturó de Ferrum (el llum verd)",
+    "missio.diposit.obj.portar": "Enganxa'l (E) i porta'l a l'Estació Rovell. Si et disparen, defensa't",
+    "missio.fiblo.titol": "Fibló",
+    "missio.fiblo.resum": "Les xucladores tornen al far de Ferrum, i aquesta vegada amb més guardes. Amb la Vespa, el fibló apaga els motors d'una guarda uns segons (no la destrueix). Tapa les xucladores i deixa sense motors almenys quatre guardes.",
+    "missio.fiblo.obj.defensa": "Tapa les xucladores (E) i apaga els motors de quatre guardes amb el fibló (clic o Espai)",
+    "missio.tortuga-aire.titol": "La Tortuga",
+    "missio.tortuga-aire.resum": "La Lluna Tèbia s'està quedant sense aire, i la Junta hi porta una Tortuga plena. És enorme i lenta: porta-la fins al punt de mesura 1, queda't-hi mentre descarreguen, i torna a Rovell. La Draga mira.",
+    "missio.tortuga-aire.obj.anar": "Porta la Tortuga fins al punt de mesura 1 de la Lluna Tèbia",
+    "missio.tortuga-aire.obj.descarrega": "Queda't al punt mentre descarreguen l'aire",
+    "missio.tortuga-aire.obj.tornar": "Torna a l'Estació Rovell",
+    "accio.carrega": "Et carreguen els contenidors",
+    "accio.aire": "La Cigonya passa aire a la càpsula",
+    "accio.observa": "El Mussol compta les guardes",
+    "estacio.moll7": "Moll 7 · Terra-2",
+    "estacio.rovell": "Estació Rovell",
+    "estacio.far": "Far de Ferrum",
+    "lloc.moll7-pad1": "Moll 7 · plataforma 1",
+    "lloc.moll7-pad2": "Moll 7 · plataforma 2",
+    "lloc.moll7-pad3": "Moll 7 · plataforma 3",
+    "lloc.moll7": "Moll 7",
+    "lloc.moll7-aprop": "Moll 7",
+    "lloc.estacio": "Estació Rovell",
+    "lloc.capsula": "Càpsula 3",
+    "lloc.diposit": "Dipòsit 14",
+    "lloc.draga-mirador": "Mirador de l'escull",
+    "lloc.corredor-ferrum": "Inici del corredor",
+    "nau.gavina": "Gavina",
+    "nau.gavina.rol": "Polivalent",
+    "nau.gavina.desc": "La Gavina de la Junta: ni la més ràpida ni la més forta, però ho fa tot bé. Té cable de remolc i dos canons (només per defensar-se).",
+    "nau.falzia": "Falzia",
+    "nau.falzia.rol": "Ràpida",
+    "nau.falzia.desc": "Ales de falç i un sol motor gros. Correu, missatges, carreres. Gairebé no té escut: que no t'agafin.",
+    "nau.llavor": "Llavor",
+    "nau.llavor.rol": "Càpsula",
+    "nau.llavor.desc": "Una plaça i res més. Molt petita i molt àgil: passa per on no hi cap res. Si et toquen, et toquen.",
+    "nau.mussol": "Mussol",
+    "nau.mussol.rol": "Sigil",
+    "nau.mussol.desc": "Mat i fosca, sense llums. Les guardes i les patrulles et veuen de molt més a prop.",
+    "nau.vespa": "Vespa",
+    "nau.vespa.rol": "Fibló",
+    "nau.vespa.desc": "La que pica. El fibló apaga els motors d'una guarda uns segons, sense destruir-la. Es pot fer servir sempre.",
+    "nau.cigonya": "Cigonya",
+    "nau.cigonya.rol": "Mèdica",
+    "nau.cigonya.desc": "Porta lliteres i l'anell de cura: recarrega l'escut de qui vola al teu costat i passa aire a les càpsules.",
+    "nau.mula": "Mula",
+    "nau.mula.rol": "Càrrega",
+    "nau.mula.desc": "Sis contenidors i quatre motors. Lenta com un armari, però no la tomba res.",
+    "nau.escarabat": "Escarabat",
+    "nau.escarabat.rol": "Remolcador",
+    "nau.escarabat.desc": "Pinces al davant i un torn al darrere: arrossega coses grosses gairebé sense frenar.",
+    "nau.tortuga": "Tortuga",
+    "nau.tortuga.rol": "Gran",
+    "nau.tortuga.desc": "La nau grossa de la Junta: dotze contenidors, dipòsits d'aire i una mànega. No cap a les plataformes: s'amarra a fora de les estacions.",
+    "modul.motor-fi": "Motor afinat",
+    "modul.turbo-net": "Turbo net",
+    "modul.aletes-fines": "Aletes fines",
+    "modul.escut-rapid": "Escut ràpid",
+    "modul.buc-doble": "Buc doble",
+    "modul.pintura-mat": "Pintura mat",
+    "modul.cable-llarg": "Cable fort",
+    "modul.bodega-extra": "Bodega de més",
+    "estacio.moll7.de": "del Moll 7",
+    "estacio.moll7.a": "al Moll 7",
+    "estacio.rovell.de": "de l'Estació Rovell",
+    "estacio.rovell.a": "a l'Estació Rovell",
+    "estacio.far.de": "del far de Ferrum",
+    "estacio.far.a": "al far de Ferrum",
+    "nau.gavina.art": "la Gavina",
+    "nau.falzia.art": "la Falzia",
+    "nau.llavor.art": "la Llavor",
+    "nau.mussol.art": "el Mussol",
+    "nau.vespa.art": "la Vespa",
+    "nau.cigonya.art": "la Cigonya",
+    "nau.mula.art": "la Mula",
+    "nau.escarabat.art": "l'Escarabat",
+    "nau.tortuga.art": "la Tortuga",
+    "modul.canons-dobles": "Canons dobles",
+    "missio.drassana.titol": "La drassana",
+    "missio.drassana.resum": "Al costat de la Draga, la Kessel té una drassana: un túnel llarg on fa i repara les guardes. La Junta ha decidit que n'hi ha prou. Aquest cop els canons es poden fer servir: entra pel túnel, passa per les comportes (estretes), destrueix els quatre hangars i el compressor del fons, i fuig.",
+    "missio.drassana.obj.porta": "Arriba a la boca de la drassana. Les guardes de la porta ja et disparen: ara pots disparar tu (clic o Espai)",
+    "missio.drassana.obj.tunel": "Passa per les obertures de les comportes i destrueix els quatre hangars (les portes vermelles de les parets)",
+    "missio.drassana.obj.compressor": "Destrueix el compressor, al fons del túnel",
+    "missio.drassana.obj.fugir": "Fuig! Surt de la drassana i perd les guardes (12 segons sense que et vegin). El túnel també amaga",
+    "missio.gola.titol": "La gola",
+    "missio.gola.resum": "La Draga encara xucla l'aire de la Lluna Gris. Ho fa amb la gola, al fons de la boca, i quatre bombes al voltant de la vora. Destrueix les bombes, després la gola, i que la Draga no torni a xuclar res. La Cantimplora t'espera darrere l'escull.",
+    "missio.gola.obj.escull": "Travessa l'escull fins a la Draga. Les patrulles porten llanterna",
+    "missio.gola.obj.bombes": "Destrueix les quatre bombes que hi ha al voltant de la boca de la Draga",
+    "missio.gola.obj.gola": "Ara la gola: dispara cap al fons de la boca",
+    "missio.gola.obj.fugir": "Fuig a l'escull i amaga't fins que et perdin",
+    "missio.gola.obj.acoblar": "La Cantimplora t'espera darrere l'escull: acobla't a la mànega",
+    "missio.antenes.titol": "Antenes",
+    "missio.antenes.resum": "La Kessel ha posat tres antenes damunt de l'escull per vigilar qui va i qui ve del far. La Mar vol que el camí torni a ser fosc. Amb una nau amb canons, destrueix les tres antenes i surt-ne sense que et vegin.",
+    "missio.antenes.obj.antenes": "Destrueix les tres antenes de la Kessel, damunt de l'escull. Hi ha patrulles",
+    "missio.antenes.obj.tornar": "Fet. Allunya't de la Draga i amaga't (8 segons sense que et vegin)",
+    "lloc.drassana": "La drassana",
+    "lloc.drassana-aprop": "Davant de la drassana",
+    "lloc.drassana-entrada": "La boca de la drassana",
+    "lloc.drassana-sortida": "La sortida de la drassana",
+    "lloc.drassana-guardes": "La sortida de la drassana",
+    "lloc.drassana-compressor": "El compressor",
+    "lloc.draga-gola": "La gola de la Draga",
+    "lloc.draga-davant": "Davant de la boca de la Draga",
+    "lloc.drassana-porta1": "Comporta 1",
+    "lloc.drassana-hangar1": "Hangar 1",
+    "lloc.draga-bomba1": "Bomba 1",
+    "lloc.drassana-porta2": "Comporta 2",
+    "lloc.drassana-hangar2": "Hangar 2",
+    "lloc.draga-bomba2": "Bomba 2",
+    "lloc.drassana-porta3": "Comporta 3",
+    "lloc.drassana-hangar3": "Hangar 3",
+    "lloc.draga-bomba3": "Bomba 3",
+    "lloc.drassana-porta4": "Comporta 4",
+    "lloc.drassana-hangar4": "Hangar 4",
+    "lloc.draga-bomba4": "Bomba 4",
+    "lloc.kessel-antena1": "Antena 1",
+    "lloc.kessel-antena2": "Antena 2",
+    "lloc.kessel-antena3": "Antena 3"
   },
   "radio": {
     "iri-hola": {
@@ -692,6 +832,290 @@
     "vet-d-per-si": {
       "qui": "vet",
       "text": "He guardat una roda groga. Per si de cas."
+    },
+    "control-ac-crida": {
+      "qui": "control",
+      "text": "Rovell a {indicatiu}: tenim sis contenidors d'aire per al far. La Mula és a la plataforma 1."
+    },
+    "control-ac-fet": {
+      "qui": "control",
+      "text": "Carregat. Sis caixes. Si en perds una, la Mar t'ho dirà."
+    },
+    "mar-ac-espera": {
+      "qui": "mar",
+      "text": "Aquí la Mar, des del far. T'espero. Ves amb compte pel camí: aquests dies hi passen guardes."
+    },
+    "vet-ac-mula": {
+      "qui": "vet",
+      "text": "La Mula gira com un armari. Pensa els girs abans."
+    },
+    "mar-ac-gracies": {
+      "qui": "mar",
+      "text": "Sis. Totes sis. Gràcies, {indicatiu}. Aquesta nit el far no s'apaga."
+    },
+    "control-r2-crida": {
+      "qui": "control",
+      "text": "Rovell a {indicatiu}: senyal d'auxili al cinturó. Una càpsula de miners, sense aire. La Cigonya és a punt."
+    },
+    "miner-r-hola": {
+      "qui": "miner",
+      "text": "Sou de la Junta? Som tres aquí dins i ja respirem a mitges."
+    },
+    "miner-r-respira": {
+      "qui": "miner",
+      "text": "Ja entra! Ja entra. L'Anselm torna a dir bestieses: bon senyal."
+    },
+    "control-r2-rebuda": {
+      "qui": "control",
+      "text": "Us tenim. Deixeu-la a fora, que ja la recollim."
+    },
+    "miner-r-gracies": {
+      "qui": "miner",
+      "text": "Quan baixis a les mines, pregunta per la Càpsula 3. Et convidem a sopar."
+    },
+    "mar-c-crida": {
+      "qui": "mar",
+      "text": "{indicatiu}, la Falzia és la nau més ràpida que tinc. Hi ha un paquet que no pot esperar."
+    },
+    "mar-c-ara": {
+      "qui": "mar",
+      "text": "Ara! Compto des del primer anell."
+    },
+    "mar-c-tard": {
+      "qui": "mar",
+      "text": "Massa lent. Torna a l'inici i torna-hi. La Falzia pot més."
+    },
+    "mar-c-fet": {
+      "qui": "mar",
+      "text": "Ja és aquí. No em preguntis què hi ha a dins: no ho sé ni jo."
+    },
+    "vet-u-crida": {
+      "qui": "vet",
+      "text": "T'he deixat el Mussol al far. No fa soroll, no brilla, no et veuen. Bé, gairebé."
+    },
+    "vet-u-dades": {
+      "qui": "vet",
+      "text": "Vint-i-dues guardes, tres patrulles, i una cuina. Una cuina! Quin luxe."
+    },
+    "iri-u-fet": {
+      "qui": "iri",
+      "text": "Bona feina, {indicatiu}. Ara sabem el que hi ha."
+    },
+    "control-d-crida": {
+      "qui": "control",
+      "text": "Rovell a {indicatiu}: hem trobat el dipòsit 14, el que vam perdre. Ple. L'Escarabat el pot portar."
+    },
+    "kessel-d-nostre": {
+      "qui": "kessel",
+      "text": "Aquest dipòsit és en territori de Kessel S.A. Per tant, és de Kessel S.A."
+    },
+    "vet-d-escarabat": {
+      "qui": "vet",
+      "text": "Tu tira. L'Escarabat no nota el pes. Si et disparen, respon: ets tu qui porta l'aire."
+    },
+    "control-d-fet": {
+      "qui": "control",
+      "text": "Dipòsit 14, a casa. Hi ha aire per a tot un mes al barri de baix."
+    },
+    "moll-fb-crida": {
+      "qui": "moll",
+      "text": "Moll 7 a {indicatiu}: la Vespa és teva si la vols. El far de Ferrum torna a tenir visita."
+    },
+    "vet-fb-fiblo": {
+      "qui": "vet",
+      "text": "El fibló no rebenta res: apaga. Pica, i que vagin a la deriva una estona."
+    },
+    "kessel-fb-pica": {
+      "qui": "kessel",
+      "text": "Kessel S.A. denuncia l'ús d'insectes contra la seva flota."
+    },
+    "mar-fb-apagat": {
+      "qui": "mar",
+      "text": "El far s'ha apagat. El torno a encendre: tornem-hi."
+    },
+    "moll-t-crida": {
+      "qui": "moll",
+      "text": "Moll 7 a {indicatiu}: tenim una Tortuga plena d'aire per a la Lluna Tèbia. Es pilota amb paciència."
+    },
+    "juana-t-hola": {
+      "qui": "juana",
+      "text": "Una Tortuga! Fa anys que no en veia una de plena."
+    },
+    "juana-t-fet": {
+      "qui": "juana",
+      "text": "Aire per a la colònia fins a l'hivern. Tu no ho saps, però avui has fet molta gent feliç."
+    },
+    "kessel-t-mira": {
+      "qui": "kessel",
+      "text": "Kessel S.A. pren nota de l'aire no autoritzat."
+    },
+    "kessel-control": {
+      "qui": "kessel",
+      "text": "Control de Kessel S.A. Nau de la Junta: atureu els motors per a una inspecció."
+    },
+    "vet-control": {
+      "qui": "vet",
+      "text": "Ni cas. Si et disparen, defensa't. Amaga't entre les roques o vés cap a una estació."
+    },
+    "vet-control-fora": {
+      "qui": "vet",
+      "text": "Ja t'han perdut. Res, una inspecció de no res."
+    },
+    "juana-dr-crida": {
+      "qui": "juana",
+      "text": "La Junta s'ha reunit. Ho han votat. Hem de parlar de la drassana de la Kessel."
+    },
+    "vet-dr-crida": {
+      "qui": "vet",
+      "text": "Vine a la drassana, al costat de la Draga. I porta els canons a punt. Sí, ho he dit jo."
+    },
+    "iri-dr-hola": {
+      "qui": "iri",
+      "text": "Allò és la drassana. Hi fan les guardes que ens disparen."
+    },
+    "vet-dr-canons": {
+      "qui": "vet",
+      "text": "Avui els canons van lliures. No cal esperar que et disparin. Però a les persones, no: a les màquines."
+    },
+    "iri-dr-pla": {
+      "qui": "iri",
+      "text": "A dins hi ha quatre comportes amb un forat petit. Passa pel forat. Si toques la paret, et fas mal."
+    },
+    "kessel-dr-visita": {
+      "qui": "kessel",
+      "text": "Visita no programada a la drassana 2. Guàrdies de porta: atenció."
+    },
+    "vet-dr-dins": {
+      "qui": "vet",
+      "text": "Ja hi ets. Els hangars tenen la porta vermella, a les parets. Dispara-hi."
+    },
+    "iri-dr-un": {
+      "qui": "iri",
+      "text": "Un hangar menys! Les guardes que hi havia a dins ja no surten."
+    },
+    "vet-dr-estret": {
+      "qui": "vet",
+      "text": "Les obertures fan llum. Frena abans, apunta, i passa. No cal córrer."
+    },
+    "kessel-dr-hangars": {
+      "qui": "kessel",
+      "text": "Els hangars tenen assegurança. Vosaltres, no."
+    },
+    "iri-dr-pista": {
+      "qui": "iri",
+      "text": "Si te n'has deixat un, gira: el túnel és prou ample per fer mitja volta."
+    },
+    "vet-dr-compressor": {
+      "qui": "vet",
+      "text": "Al fons hi ha el compressor: la columna amb anells vermells. Sense ell, la drassana no fa res."
+    },
+    "kessel-dr-alarma": {
+      "qui": "kessel",
+      "text": "Alarma a la drassana 2. Totes les guardes de la Draga, cap allà."
+    },
+    "vet-dr-fuig": {
+      "qui": "vet",
+      "text": "Molt bé! Ara surt per l'altra boca, o torna al túnel. Que no et vegin."
+    },
+    "iri-dr-tunel": {
+      "qui": "iri",
+      "text": "Les parets del túnel no deixen veure res. Fes-les servir."
+    },
+    "vet-dr-perdut": {
+      "qui": "vet",
+      "text": "T'han perdut. Torna a casa, que avui has fet molt."
+    },
+    "juana-dr-fi": {
+      "qui": "juana",
+      "text": "Sense drassana, la Kessel no pot fer guardes noves. Les que té, les haurà de cuidar."
+    },
+    "kessel-dr-cost": {
+      "qui": "kessel",
+      "text": "Cost operatiu, segona part. Ho apuntaré al vostre nom. En lletra grossa."
+    },
+    "iri-dr-fi": {
+      "qui": "iri",
+      "text": "I ningú no ha pres mal. Només les màquines. Així sí."
+    },
+    "juana-g-crida": {
+      "qui": "juana",
+      "text": "La Draga encara xucla la Lluna Gris. Ja sé com aturar-la per sempre."
+    },
+    "iri-g-hola": {
+      "qui": "iri",
+      "text": "La gola és al fons de la boca. Quatre bombes al voltant la fan anar."
+    },
+    "vet-g-pla": {
+      "qui": "vet",
+      "text": "Primer passa l'escull sense que et vegin. A la Draga, ja podràs disparar."
+    },
+    "vet-g-bombes": {
+      "qui": "vet",
+      "text": "Les bombes són els cilindres vermells, al voltant de la boca. Totes quatre."
+    },
+    "kessel-g-bomba": {
+      "qui": "kessel",
+      "text": "Aquesta bomba era nova. Bé: era."
+    },
+    "iri-g-una": {
+      "qui": "iri",
+      "text": "Una més i la gola es queda sense força."
+    },
+    "vet-g-gola": {
+      "qui": "vet",
+      "text": "Ara, la gola. Posa't davant de la boca, però no gaire a prop: encara xucla."
+    },
+    "kessel-g-no": {
+      "qui": "kessel",
+      "text": "No. No, no. Això no està en cap pressupost."
+    },
+    "juana-g-raig": {
+      "qui": "juana",
+      "text": "El raig s'ha apagat! La Lluna Gris ja no perd aire!"
+    },
+    "vet-g-fuig": {
+      "qui": "vet",
+      "text": "I ara corre cap a l'escull. Venen totes."
+    },
+    "kessel-g-ultima": {
+      "qui": "kessel",
+      "text": "Totes les guardes. Totes. Les que queden."
+    },
+    "vet-g-perdut": {
+      "qui": "vet",
+      "text": "Ja no et veuen. La Cantimplora és darrere l'escull."
+    },
+    "juana-g-fi": {
+      "qui": "juana",
+      "text": "Sense gola, la Draga és una ampolla buida molt gran."
+    },
+    "kessel-g-fi": {
+      "qui": "kessel",
+      "text": "La Kessel S.A. es retira d'aquest sistema. Per ara. Us enviarem la factura."
+    },
+    "iri-g-fi": {
+      "qui": "iri",
+      "text": "Que l'enviï. La pagarem amb aire."
+    },
+    "vet-g-fi": {
+      "qui": "vet",
+      "text": "Dues llunes respiren. I no hem disparat a ningú. Només a coses."
+    },
+    "mar-an-crida": {
+      "qui": "mar",
+      "text": "La Kessel ha posat antenes damunt de l'escull. Ens veuen arribar d'una hora lluny."
+    },
+    "mar-an-hola": {
+      "qui": "mar",
+      "text": "Són tres. Pal, plat i un llum vermell. Fes-les callar."
+    },
+    "kessel-an-cega": {
+      "qui": "kessel",
+      "text": "Hem perdut un ull. Patrulles: mireu bé on mireu."
+    },
+    "mar-an-fet": {
+      "qui": "mar",
+      "text": "Ja no ens veuen. El camí del far torna a ser fosc, com ha de ser."
     }
   },
   "qui": {
@@ -722,6 +1146,18 @@
     "control": {
       "nom": "Control de Rovell",
       "color": "#9fd8ff"
+    },
+    "mar": {
+      "nom": "Mar (farera)",
+      "color": "#7ef0d0"
+    },
+    "moll": {
+      "nom": "Moll 7",
+      "color": "#ffd9a0"
+    },
+    "miner": {
+      "nom": "Càpsula 3",
+      "color": "#ffd166"
     }
   }
 }

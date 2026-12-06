@@ -1,0 +1,109 @@
+{
+  "id": "respiradors",
+  "temporada": "respira",
+  "numero": 0,
+  "tipus": "encarrec",
+  "estacio": "rovell",
+  "titol": "missio.respiradors.titol",
+  "resum": "missio.respiradors.resum",
+  "trobada": "estacio",
+  "crida": [
+    "control-r2-crida"
+  ],
+  "inici": {
+    "lloc": "estacio-fora",
+    "mirant": "estacio-boca"
+  },
+  "nau": {
+    "nivell": 1,
+    "classes": [
+      "cigonya"
+    ]
+  },
+  "cadires": [
+    {
+      "rol": "pilot",
+      "bot": null
+    }
+  ],
+  "objectes": [
+    {
+      "id": "capsula",
+      "model": "capsula",
+      "lloc": "capsula-deriva",
+      "nom": "Càpsula 3",
+      "dit": "la càpsula"
+    }
+  ],
+  "reaparicio": "estacio-aprop",
+  "fases": [
+    {
+      "id": "trobar",
+      "objectiu": "missio.respiradors.obj.trobar",
+      "fetQuan": {
+        "zona": "capsula",
+        "qui": "jugador"
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "miner-r-hola"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aire",
+      "objectiu": "missio.respiradors.obj.aire",
+      "accio": "accio.aire",
+      "fetQuan": {
+        "mesura": "capsula",
+        "segons": 10
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "miner-r-respira"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remolcar",
+      "objectiu": "missio.respiradors.obj.remolcar",
+      "remolca": "capsula",
+      "fetQuan": {
+        "all": [
+          {
+            "zona": "estacio-aprop",
+            "qui": "jugador"
+          },
+          {
+            "remolcant": "capsula"
+          }
+        ]
+      },
+      "fi": true,
+      "enAcabar": [
+        {
+          "amaga": "capsula"
+        },
+        {
+          "radio": [
+            "control-r2-rebuda",
+            "miner-r-gracies"
+          ]
+        }
+      ]
+    }
+  ],
+  "enAcabar": [
+    {
+      "dona": {
+        "credits": 120,
+        "merit": 2,
+        "modul": "escut-reflector"
+      }
+    }
+  ]
+}

@@ -2,6 +2,8 @@
   "id": "per-si-de-cas",
   "temporada": "respira",
   "numero": 2,
+  "tipus": "historia",
+  "estacio": "far",
   "titol": "missio.per-si-de-cas.titol",
   "resum": "missio.per-si-de-cas.resum",
   "inici": {
@@ -14,7 +16,8 @@
     ]
   },
   "nau": {
-    "nivell": 1
+    "nivell": 1,
+    "midaMax": "mitjana"
   },
   "cadires": [
     {
@@ -130,7 +133,8 @@
     },
     {
       "dona": {
-        "merit": 1
+        "merit": 1,
+        "modul": "motor-fi"
       }
     }
   ],
