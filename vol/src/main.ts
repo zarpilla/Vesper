@@ -1,0 +1,1522 @@
+/**
+ * Vesper · prototip de vol. La temporada «Respira»: missions llegides de JSON (game/missions/), i entre missió i
+ * missió es viatja pel sistema (amb el mapa, el radar i el creuer). La Gavina no té armes: es fuig, s'amaga entre les
+ * roques, s'atraca (a plataformes, a la mànega de la Cantimplora) i es fa la feina (tapar xucladores, obrir vàlvules).
+ * L'Iri i la Vet volen al teu costat; la Vet et recarrega l'escut.
+ *
+ * Amb `?missio=<id>` es prova una missió sola, sense el viatge.
+ */
+import './style.css';
+import * as THREE from 'three';
+import textosJson from '../../game/textos/ca.json';
+import { Effects, Weapons } from './combat';
+import { Hud } from './hud';
+import type { Marker } from './hud';
+import { Input } from './input';
+import { Manega } from './manega';
+import { Mapa, Radar } from './mapa';
+import type { Punt } from './mapa';
+import { MissionRunner, trobaCond } from './mission';
+import type { Fase, MissionHost, Missio, Tria } from './mission';
+import { loadModels } from './models';
+import { Sala } from './sala';
+import type { Estat, SalaArt, SalaDef } from './sala';
+import { EscortBrain, GuideBrain, HunterBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, WatchBrain, XucladoraBrain, makeShip, modelObjecte } from './ships';
+import type { BrainCtx, Kind, Ship } from './ships';
+import { World, glowSprite } from './world';
+
+interface Textos {
+  textos: Record<string, string>;
+  radio: Record<string, { qui: string; text: string }>;
+  qui: Record<string, { nom: string; color: string }>;
+}
+const TX = textosJson as Textos;
+const t = (k: string) => TX.textos[k] ?? k;
+const $ = (id: string) => document.getElementById(id) as HTMLElement;
+
+// Les missions (game/missions/*.json), per ordre. Amb ?missio=<id>, només aquella (per provar-la).
+const MISSIONS = Object.values(import.meta.glob('../../game/missions/*.json', { eager: true, import: 'default' }) as Record<string, Missio>)
+  .sort((a, b) => a.numero - b.numero);
+const PROVA = MISSIONS.find((m) => m.id === new URLSearchParams(location.search).get('missio')) ?? null;
+
+// Les sales: el contingut (game/sales/<sala>.json) i l'art (game/sales/<sala>/, el fa games/vesper/sales/blender/).
+const SALES = import.meta.glob('../../game/sales/*.json', { eager: true, import: 'default' }) as Record<string, SalaDef>;
+const SALES_ART = import.meta.glob('../../game/sales/*/sala.json', { eager: true, import: 'default' }) as Record<string, Omit<SalaArt, 'sprites'> & { fons: string }>;
+const SALES_PNG = import.meta.glob('../../game/sales/*/**/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const SPRITES = import.meta.glob('../../game/sales/*/personatges/*.json', { eager: true, import: 'default' }) as Record<string, Omit<SalaArt['sprites'][string], 'url'>>;
+
+function salaArt(id: string): SalaArt | null {
+  const dir = `../../game/sales/${id}`;
+  const a = SALES_ART[`${dir}/sala.json`];
+  if (!a) return null;
+  const png = (f: string) => SALES_PNG[`${dir}/${f}`] ?? '';
+  const sprites: SalaArt['sprites'] = {};
+  for (const who of Object.keys(a.gent)) {
+    const sp = SPRITES[`${dir}/personatges/${who}.json`];
+    if (sp) sprites[who] = { ...sp, url: png(`personatges/${who}.png`) };
+  }
+  const anims: SalaArt['anims'] = {};
+  for (const [k, an] of Object.entries(a.anims as Record<string, { frames: number; ms: number }>)) anims[k] = { ...an, url: png(`${k}.png`) };
+  return { ...a, fons: png(a.fons), anims, sprites };
+}
+
+/** El que la jugadora ha triat (l'indicatiu, què s'ha endut, què ha fet amb en Sis...): es guarda al navegador. */
+const ESTAT_KEY = 'vesper.estat';
+const load = <T>(k: string, def: T): T => {
+  try {
+    return (JSON.parse(localStorage.getItem(k) ?? 'null') as T | null) ?? def;
+  } catch {
+    return def;
+  }
+};
+const save = (k: string, v: unknown) => {
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+  } catch {
+    /* sense desar: no passa res */
+  }
+};
+const estat: Estat = load<Estat>(ESTAT_KEY, {});
+const saveEstat = () => save(ESTAT_KEY, estat);
+
+/** La temporada: quina missió toca, on era la nau, i el que s'ha guanyat. */
+interface Temporada {
+  seguent: number;
+  fetes: string[];
+  pos?: [number, number, number];
+  credits: number;
+  merit: number;
+  moduls: string[];
+}
+const TEMP_KEY = 'vesper.temporada';
+const temporada: Temporada = { seguent: 1, fetes: [], credits: 0, merit: 0, moduls: [], ...load<Partial<Temporada>>(TEMP_KEY, {}) };
+const saveTemporada = () => save(TEMP_KEY, temporada);
+
+const DEFAULTS: Record<string, string> = { indicatiu: 'pilot' };
+/** Posa els valors de l'estat als textos ({indicatiu}). Null si en falta algun (la línia no es diu). */
+function fill(s: string): string | null {
+  let missing = false;
+  const out = s.replace(/\{(\w+)\}/g, (_, k: string) => {
+    const v = estat[k] ?? DEFAULTS[k];
+    if (v === undefined || typeof v === 'boolean') {
+      missing = true;
+      return '';
+    }
+    return v;
+  });
+  if (missing) return null;
+  return out.charAt(0).toUpperCase() + out.slice(1);
+}
+
+/** La ràdio: una cua de línies, cadascuna el temps que cal per llegir-la. */
+class Radio {
+  private queue: string[] = [];
+  private until = 0;
+  current: string | null = null;
+  constructor(private readonly hud: Hud) {}
+  /** Una línia urgent (un rescat, una alarma) talla la que sona i passa davant. */
+  say(ids: string[], urgent = false) {
+    if (urgent) {
+      this.queue.unshift(...ids);
+      this.until = 0;
+    } else this.queue.push(...ids);
+  }
+  get busy() {
+    return this.current !== null || this.queue.length > 0;
+  }
+  clear() {
+    this.queue = [];
+    this.until = 0;
+  }
+  update(now: number) {
+    if (this.current && now < this.until) return;
+    let next: string | undefined, text: string | null = null;
+    // (les línies que necessiten un valor que no hi és, p. ex. què t'has endut, no es diuen)
+    while ((next = this.queue.shift()) !== undefined && (text = fill(TX.radio[next]?.text ?? next)) === null);
+    if (next === undefined || text === null) {
+      this.current = null;
+      this.hud.radio(null);
+      return;
+    }
+    const line = TX.radio[next];
+    const who = line ? TX.qui[line.qui] : undefined;
+    this.current = next;
+    this.until = now + Math.max(2.4, text.length * 0.06);
+    this.hud.radio(who?.nom ?? next, who?.color ?? '#fff', text);
+  }
+}
+
+interface Bot {
+  ship: Ship;
+  rol: string;
+  back: number | null;
+}
+
+/** Un objecte de la missió a l'espai (en Sis). */
+interface ObjecteViu {
+  obj: THREE.Group;
+  nom: string;
+  dit: string;
+}
+
+/** Una guarda de patrulla: on patrulla (per tornar-hi quan et perd). */
+interface Patrulla {
+  centre: THREE.Vector3;
+  radi: number;
+  alt: number;
+  k: number;
+}
+
+const BOTS = ['iri', 'vet', 'juana'];
+const ROLS: Record<string, string> = { pilot: 'Pilot', llanca: 'Esquer', escut: 'Escut', remolc: 'Remolc', guia: 'Guia', ajuda: 'Ajuda', mesura: 'Mesura' };
+/** Les línies de quan es tapa una xucladora (es van alternant). */
+const TAPA = ['vet-tapa-1', 'iri-tapa-2', 'vet-tapa-3', 'iri-tapa-4'];
+
+const CONTROLS_HTML = `
+  <div><h3>Ratolí i teclat</h3>El ratolí apunta: com més lluny del centre, més gira.<br>
+  <kbd>W</kbd> <kbd>S</kbd> gas · <kbd>A</kbd> <kbd>D</kbd> rodolar<br>
+  Clic dret o <kbd>Maj</kbd> turbo · <kbd>E</kbd> activa<br><kbd>C</kbd> creuer · <kbd>Tab</kbd> mapa · <kbd>Esc</kbd> pausa<br>
+  <kbd>M</kbd> ratolí sí/no · <kbd>Y</kbd> inverteix</div>
+  <div><h3>Comandament</h3>Palanca esquerra apunta<br>Palanca dreta rodola<br>
+  <kbd>LT</kbd> o <kbd>RT</kbd> turbo · <kbd>LB</kbd> <kbd>RB</kbd> gas<br><kbd>A</kbd> activa · <kbd>Y</kbd> creuer · <kbd>Back</kbd> mapa</div>
+  <div><h3>Pantalla tàctil</h3>Un dit a l'esquerra apunta<br>Botons a la dreta: turbo, activa, creuer i mapa</div>`;
+
+class Game {
+  readonly renderer: THREE.WebGLRenderer;
+  readonly camera = new THREE.PerspectiveCamera(70, 1, 0.5, 80000);
+  readonly world = new World();
+  readonly hud = new Hud();
+  readonly radio = new Radio(this.hud);
+  readonly weapons: Weapons;
+  readonly effects: Effects;
+  readonly input: Input;
+  readonly mapa = new Mapa();
+  readonly radar = new Radar();
+  readonly player: Ship;
+  readonly ships: Ship[] = [];
+  readonly bots = new Map<string, Bot>();
+  state: 'menu' | 'sala' | 'joc' | 'pausa' | 'tria' | 'fi' = 'menu';
+  readonly estat = estat;
+  readonly temporada = temporada;
+  sala: Sala | null = null;
+  /** La missió en marxa (null mentre es viatja). */
+  missio: Missio | null = null;
+  mission: MissionRunner | null = null;
+  /** Mentre es viatja: la missió que ve (on cal anar). */
+  viatge: Missio | null = null;
+  /** La missió de qui són les naus aparcades i els objectes que hi ha al món ara. */
+  private escena: Missio | null = null;
+  private ruta: string | null = null;
+  private peces: string | null = null;
+  /** Les naus de la Junta que esperen (la Cantimplora): s'hi xoca, i porten la mànega. */
+  private readonly parked: { ship: Ship; nom: string; orbita?: { centre: THREE.Vector3; radi: number; v: number; a: number } }[] = [];
+  readonly manegues = new Map<string, Manega>();
+  readonly objectes = new Map<string, ObjecteViu>();
+  /** L'objecte que la jugadora remolca, i si el du enganxat. */
+  remolc: { id: string; enganxat: boolean } | null = null;
+  private readonly cable: THREE.Line;
+  private triaSel = 0;
+  private triaNext = 0;
+  private pendingTria: { tr: Tria; done: (i: number) => void } | null = null;
+  private triaFi: ((i: number) => void) | null = null;
+  private readonly patrulles = new Map<Ship, Patrulla>();
+  /** Les vàlvules obertes: hi surt l'aire. */
+  private readonly plomalls: { pos: THREE.Vector3; dir: THREE.Vector3 }[] = [];
+  now = 0;
+  private missioT0 = 0;
+  deaths = 0;
+  rescues = 0;
+  vistes = 0;
+  tapades = 0;
+  /** L'últim cop que una guarda ha vist la jugadora (o que ha començat la fase: per comptar quanta estona fa que s'amaga). */
+  private lastSeen = -999;
+  /** L'últim cop que una guarda l'ha vista de debò. */
+  private vistaFa = -999;
+  private lastAlarm = -999;
+  completedAt: number | null = null;
+  rewards: { credits?: number; merit?: number; modul?: string } = {};
+  private capsule: { mesh: THREE.Group; until: number } | null = null;
+  private shake = 0;
+  private lastBump = 0;
+  private vetLine = 0;
+  private last = performance.now();
+  private menuT = 0;
+  private dibuixa = true;
+  private avisCreuer: { text: string; until: number } | null = null;
+  private lastThrottle = 0.6;
+
+  constructor() {
+    const canvas = $('c') as HTMLCanvasElement;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    this.weapons = new Weapons(this.world.scene);
+    this.effects = new Effects(this.world.scene);
+    this.input = new Input($('game'), { base: $('tbase'), knob: $('tknob'), boost: $('tboost'), act: $('tact'), creuer: $('tcreuer'), mapa: $('tmapa') });
+
+    this.player = makeShip('Tu', 'jugador', 'junta', 1);
+    this.addShip(this.player);
+    const r = this.world.llocs['far-ferrum-reaparicio']!;
+    this.player.place(r.pos, this.world.llocs['far-ferrum']!.pos);
+
+    this.cable = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+      new THREE.LineBasicMaterial({ color: '#7ef0d0', transparent: true, opacity: 0.8 }),
+    );
+    this.cable.visible = false;
+    this.cable.frustumCulled = false;
+    this.world.scene.add(this.cable);
+
+    this.buildMenus();
+    addEventListener('resize', () => this.resize());
+    this.resize();
+    requestAnimationFrame(() => this.frame());
+  }
+
+  private addShip(s: Ship) {
+    this.ships.push(s);
+    this.world.scene.add(s.obj);
+    if (s.beam) this.world.scene.add(s.beam);
+  }
+
+  private removeShip(s: Ship) {
+    this.world.scene.remove(s.obj);
+    if (s.beam) this.world.scene.remove(s.beam);
+    const i = this.ships.indexOf(s);
+    if (i >= 0) this.ships.splice(i, 1);
+    this.patrulles.delete(s);
+  }
+
+  private get far() {
+    return this.world.fars['far-ferrum']!;
+  }
+
+  /** La missió que toca a la temporada (null si ja s'han fet totes). */
+  private get properaMissio(): Missio | null {
+    return MISSIONS.find((m) => m.numero >= temporada.seguent) ?? null;
+  }
+
+  // ─── L'escena d'una missió: les naus que esperen i els objectes ───────────────
+
+  private netejaEscena() {
+    for (const p of this.parked) this.removeShip(p.ship);
+    this.parked.length = 0;
+    for (const m of this.manegues.values()) this.world.scene.remove(m.group);
+    this.manegues.clear();
+    for (const o of this.objectes.values()) this.world.scene.remove(o.obj);
+    this.objectes.clear();
+    this.remolc = null;
+    this.escena = null;
+  }
+
+  /** Posa les naus que esperen (la Cantimplora, amb la mànega) i els objectes d'una missió. */
+  private preparaEscena(m: Missio) {
+    if (this.escena === m) return;
+    this.netejaEscena();
+    this.escena = m;
+    for (const a of m.aparcades ?? []) {
+      const kind = a.nau as Kind;
+      const ship = makeShip(t(`nau.${a.nau}`), kind, 'junta', m.nau.nivell);
+      ship.place(this.world.llocs[a.lloc]!.pos, this.world.llocs[a.mirant]!.pos);
+      for (const e of ship.engines) e.visible = !!a.vol;
+      this.addShip(ship);
+      let orbita: (typeof this.parked)[number]['orbita'];
+      if (a.vol) {
+        // Fa voltes cap a la dreta: el centre és a la dreta de la nau.
+        const right = new THREE.Vector3(1, 0, 0).applyQuaternion(ship.obj.quaternion).setY(0).normalize();
+        const centre = ship.pos.clone().addScaledVector(right, a.vol.radi);
+        orbita = { centre, radi: a.vol.radi, v: a.vol.velocitat, a: Math.atan2(ship.pos.z - centre.z, ship.pos.x - centre.x) };
+      }
+      this.parked.push({ ship, nom: a.nau, orbita });
+      if (kind === 'cantimplora') {
+        const mg = new Manega(ship);
+        this.world.scene.add(mg.group);
+        this.manegues.set(a.nau, mg);
+      }
+      if (a.aprop) this.world.llocs[a.aprop] = { pos: ship.pos, radi: 160 };
+    }
+    for (const o of m.objectes ?? []) {
+      const obj = modelObjecte(o.model);
+      obj.position.copy(this.world.llocs[o.lloc]!.pos);
+      this.world.scene.add(obj);
+      this.objectes.set(o.id, { obj, nom: o.nom, dit: o.dit ?? o.nom });
+      this.world.llocs[o.id] = { pos: obj.position, radi: 70 };
+    }
+  }
+
+  /** Les naus de la Junta que esperen: les que volen fan voltes. */
+  private updateParked(dt: number) {
+    for (const p of this.parked) {
+      const o = p.orbita;
+      if (!o) continue;
+      o.a += (o.v / o.radi) * dt;
+      const pos = new THREE.Vector3(Math.cos(o.a) * o.radi, 0, Math.sin(o.a) * o.radi).add(o.centre);
+      const tan = new THREE.Vector3(-Math.sin(o.a), 0, Math.cos(o.a));
+      p.ship.vel.copy(tan).multiplyScalar(o.v);
+      p.ship.speed = o.v;
+      p.ship.obj.position.copy(pos);
+      p.ship.obj.lookAt(pos.clone().add(tan));
+      p.ship.obj.rotateY(Math.PI);
+      p.ship.obj.rotateZ(0.12);
+      p.ship.obj.updateMatrixWorld();
+    }
+    for (const m of this.manegues.values()) m.update(dt, this.now);
+  }
+
+  // ─── Començar i acabar missions; el viatge ─────────────────────────────────────
+
+  /** Comença una missió. `colloca`: posa la nau al seu lloc d'inici (si no, es comença on s'és: s'hi ha arribat volant). */
+  private iniciaMissio(m: Missio, colloca: boolean) {
+    this.viatge = null;
+    this.preparaEscena(m);
+    this.treuBots();
+    this.missio = m;
+    this.missioT0 = this.now;
+    this.deaths = this.rescues = this.vistes = this.tapades = 0;
+    this.completedAt = null;
+    this.rewards = {};
+    this.plomalls.length = 0;
+    const p = this.player;
+    if (colloca) {
+      p.place(this.world.llocs[m.inici.lloc]!.pos, this.world.llocs[m.inici.mirant]!.pos);
+      p.speed = 40;
+    }
+    p.cruising = false;
+    const slots: Record<string, THREE.Vector3> = {
+      iri: new THREE.Vector3(28, 3, -10),
+      vet: new THREE.Vector3(-28, 3, -10),
+      juana: new THREE.Vector3(0, 8, -45),
+    };
+    const rutaGuia = m.fases.find((f) => f.anells)?.anells;
+    const look = p.pos.clone().addScaledVector(p.forward(), 100);
+    for (const c of m.cadires) {
+      if (!c.bot || !BOTS.includes(c.bot)) continue;
+      const nom = TX.qui[c.bot]?.nom ?? c.bot;
+      const ship = makeShip(c.nau ? `${t(`nau.${c.nau}`)} (${nom})` : nom, (c.nau ?? c.bot) as Kind, 'junta', m.nau.nivell);
+      // La guia surt una mica davant, per marcar el camí (si és la Cantimplora, d'on acabes de sortir, més lluny).
+      const slot = c.rol === 'guia' ? new THREE.Vector3(10, 4, c.nau === 'cantimplora' ? -90 : -70) : slots[c.bot]!;
+      ship.brain =
+        c.rol === 'guia' && rutaGuia && this.world.rutes[rutaGuia]
+          ? new GuideBrain(this.world.rutes[rutaGuia]!)
+          : c.segueix === 'fase'
+            ? new PhaseGuideBrain(() => this.phaseTarget())
+            : new EscortBrain(slot);
+      ship.place(slot.clone().applyQuaternion(p.obj.quaternion).add(p.pos), look);
+      ship.speed = 40;
+      this.addShip(ship);
+      this.bots.set(c.bot, { ship, rol: c.rol, back: null });
+    }
+    this.buildCrew(m);
+    $('mtitle').textContent = `${m.numero} · ${t(m.titol)}`;
+    $('farbox').classList.toggle('hidden', !this.ambXucladores(m));
+    this.mission = new MissionRunner(m, this.host());
+    this.state = 'joc';
+    this.input.reset();
+    if (!colloca) this.hud.banner(`Missió ${m.numero} · ${t(m.titol)}`);
+    this.bannerFins = this.now + 3.5;
+    this.mission.start();
+  }
+
+  private bannerFins = 0;
+
+  private treuBots() {
+    for (const b of this.bots.values()) this.removeShip(b.ship);
+    this.bots.clear();
+  }
+
+  private ambXucladores(m: Missio) {
+    return m.fases.some((f) => f.onades?.some((o) => o.naus.xucladora));
+  }
+
+  /** A viatjar cap a la missió `m` (o lliure, si ja no en queda cap). */
+  private iniciaViatge(m: Missio | null) {
+    this.missio = null;
+    this.mission = null;
+    this.viatge = m;
+    this.treuBots();
+    for (const s of this.ships.filter((x) => x.equip === 'draga')) this.removeShip(s);
+    this.weapons.clear();
+    for (const [k, r] of Object.entries(this.world.rutes)) {
+      r.group.visible = false;
+      if (k !== 'corredor-ferrum') r.reset();
+    }
+    this.ruta = null;
+    this.peces = null;
+    for (const g of Object.values(this.world.peces)) g.group.visible = false;
+    this.completedAt = null;
+    this.hud.prompt(null);
+    $('farbox').classList.add('hidden');
+    this.buildCrew(null);
+    if (m) {
+      this.preparaEscena(m);
+      $('mtitle').textContent = `Cap a la missió ${m.numero} · ${t(m.titol)}`;
+      this.hud.objective(`Ves a: ${t(`lloc.${this.trobada(m)}`)}. Obre el mapa amb Tab; per anar lluny, el creuer (C).`);
+      if (m.crida) this.radio.say(m.crida);
+    } else {
+      this.netejaEscena();
+      $('mtitle').textContent = 'Fi de la temporada (de moment)';
+      this.hud.objective('Ja has fet totes les missions que hi ha. Vola lliure: les que vénen, aviat.');
+    }
+    this.state = 'joc';
+    this.input.reset();
+  }
+
+  private trobada(m: Missio) {
+    return m.trobada ?? m.inici.lloc;
+  }
+
+  // ─── El que la missió demana al món ────────────────────────────────────────────
+
+  private host(): MissionHost {
+    return {
+      inZona: (id, qui) => {
+        const l = this.world.llocs[id];
+        if (!l) return false;
+        const who = qui === 'jugador' ? [this.player] : this.ships.filter((s) => s.equip === 'junta');
+        return who.some((s) => s.alive && s.pos.distanceTo(l.pos) < l.radi);
+      },
+      llumFar: (id) => this.world.fars[id]?.llum ?? 0,
+      setLlumFar: (id, v) => {
+        const f = this.world.fars[id];
+        if (f) f.llum = THREE.MathUtils.clamp(v, 0, 100);
+      },
+      spawn: (tipus, desDe, tag, actitud) => this.spawn(tipus, desDe, tag, actitud),
+      // (les guardes no compten: no es poden abatre; quan s'acaba la fase, se'n van)
+      enemiesAlive: (tag) => this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === tag && s.kind !== 'guarda' && !s.tapada).length,
+      clearEnemies: () => {
+        for (const s of this.ships.filter((x) => x.equip === 'draga')) {
+          this.effects.spawn(s.pos, '#ff6a5a', 20, 0.6, 1);
+          this.removeShip(s);
+        }
+        this.weapons.clear();
+      },
+      radio: (ids) => this.radio.say(ids),
+      objective: (k) => this.hud.objective(k ? fill(t(k)) ?? t(k) : null),
+      reward: (r) => Object.assign(this.rewards, r),
+      completed: () => {
+        this.completedAt = this.now;
+      },
+      anells: (id) => {
+        const r = this.world.rutes[id];
+        return { passats: r?.passats ?? 0, total: r?.total ?? 0 };
+      },
+      mostraRuta: (id) => {
+        for (const [k, r] of Object.entries(this.world.rutes)) r.group.visible = k === id;
+        this.ruta = id;
+        const r = id ? this.world.rutes[id] : undefined;
+        if (r) r.vmax = this.mission?.current?.velocitatMax ?? Infinity;
+      },
+      peces: (id) => {
+        const g = this.world.peces[id];
+        return { agafades: g?.agafades ?? 0, total: g?.total ?? 0 };
+      },
+      mostraPeces: (id) => {
+        for (const [k, g] of Object.entries(this.world.peces)) g.group.visible = k === id;
+        this.peces = id;
+      },
+      atracada: (id, vel) => {
+        const l = this.world.llocs[id];
+        return !!l && this.player.alive && this.player.pos.distanceTo(l.pos) < l.radi && this.player.speed < vel;
+      },
+      acoblada: (nau) => this.manegues.get(nau)?.enganxada ?? 0,
+      amagada: () => this.now - this.lastSeen,
+      novaFase: (run) => {
+        this.lastSeen = this.now;
+        this.retira(run);
+      },
+      faseFeta: (f) => this.faseFeta(f),
+      estat: (k) => estat[k],
+      fixa: (e) => {
+        Object.assign(estat, e);
+        saveEstat();
+      },
+      amaga: (id) => {
+        const o = this.objectes.get(id);
+        if (!o) return;
+        this.effects.spawn(o.obj.position, '#ffd166', 40, 0.8, 1.6);
+        this.world.scene.remove(o.obj);
+        this.objectes.delete(id);
+        delete this.world.llocs[id];
+        if (this.remolc?.id === id) this.remolc = null;
+      },
+      remolca: (id) => {
+        const o = id ? this.objectes.get(id) : undefined;
+        this.remolc = id && o ? { id, enganxat: this.remolc?.id === id ? this.remolc.enganxat : o.obj.position.distanceTo(this.player.pos) < 90 } : null;
+      },
+      remolcant: (id) => this.remolc?.id === id && this.remolc.enganxat,
+      // (la decisió s'obre quan la ràdio calla, perquè es pugui sentir abans què passa)
+      tria: (tr, done) => {
+        this.pendingTria = { tr, done };
+      },
+    };
+  }
+
+  /** Fa sortir una nau de la Draga. */
+  private spawn(tipus: string, desDe: string, tag: number, actitud: 'ataca' | 'mira' | 'patrulla') {
+    const l = this.world.llocs[desDe]!;
+    const kind: Kind = tipus === 'guarda' ? 'guarda' : 'xucladora';
+    const s = makeShip(t(`nau.${tipus}`), kind, 'draga', this.missio?.nau.nivell ?? 1);
+    const p = l.pos.clone().add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(Math.min(l.radi, 200) * 2));
+    s.place(p, kind === 'xucladora' ? this.far.anell : this.player.pos);
+    s.speed = s.spec.maxSpeed * 0.7;
+    s.tag = tag;
+    if (actitud === 'mira') {
+      s.passive = true;
+      s.brain = new WatchBrain();
+    } else if (actitud === 'patrulla') {
+      const k = [...this.patrulles.values()].length;
+      const pt: Patrulla = { centre: l.pos.clone(), radi: l.radi, alt: (k % 3 - 1) * 70, k };
+      this.patrulles.set(s, pt);
+      this.posaPatrulla(s, pt);
+      const ang = k * 2.1;
+      s.place(new THREE.Vector3(Math.cos(ang) * pt.radi, pt.alt, Math.sin(ang) * pt.radi).add(pt.centre), pt.centre);
+    } else if (kind === 'xucladora') s.brain = new XucladoraBrain(this.far, p);
+    else s.brain = this.caçadora(this.player.pos);
+    this.addShip(s);
+    this.effects.spawn(p, '#ff6a5a', 40, 0.8, 1.5);
+  }
+
+  /** Una guarda que caça. Si era de patrulla i et perd, torna a la patrulla. */
+  private caçadora(seen: THREE.Vector3) {
+    return new HunterBrain(
+      (x) => {
+        const pt = this.patrulles.get(x);
+        if (pt) this.posaPatrulla(x, pt);
+      },
+      seen.clone(),
+      this.now,
+    );
+  }
+
+  private posaPatrulla(s: Ship, pt: Patrulla) {
+    s.brain = new PatrolBrain(pt.centre, pt.radi, pt.alt, pt.k);
+    if (!s.llanterna) {
+      const geo = new THREE.ConeGeometry(Math.tan(PatrolBrain.CON) * PatrolBrain.ABAST, PatrolBrain.ABAST, 20, 1, true);
+      // La punta a la guarda, i el con obert cap endavant (-Z).
+      geo.translate(0, -PatrolBrain.ABAST / 2, 0);
+      geo.rotateX(Math.PI / 2);
+      const cone = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#ffe6a0', transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+      s.obj.add(cone);
+      s.llanterna = cone;
+    }
+    s.llanterna.visible = true;
+    (s.llanterna.material as THREE.MeshBasicMaterial).color.set('#ffe6a0');
+  }
+
+  /** Comença una fase: les guardes de les fases d'abans se'n van (les patrulles i les que vigilen, no). */
+  private retira(run: number) {
+    for (const s of this.ships) {
+      if (s.equip !== 'draga' || s.tag >= run || s.passive || this.patrulles.has(s) || s.brain instanceof RetreatBrain) continue;
+      s.brain = new RetreatBrain(s.pos.clone().sub(this.player.pos).setY(0).normalize(), this.now);
+      s.draining = false;
+      if (s.beam) s.beam.visible = false;
+    }
+  }
+
+  /** S'ha acabat una fase: si era una atracada, la nau es queda quieta a la plataforma; si era a la mànega, se'n deslliga. */
+  private faseFeta(f: Fase) {
+    const p = this.player;
+    const at = trobaCond(f.fetQuan, 'atraca');
+    if (at) {
+      const l = this.world.llocs[at.atraca];
+      if (l) p.pos.lerp(l.pos, 0.6);
+      p.speed = 0;
+      p.vel.set(0, 0, 0);
+      this.input.throttle = 0;
+      this.effects.spawn(p.pos, '#7ef0d0', 30, 0.8, 2);
+    }
+    if (trobaCond(f.fetQuan, 'acobla')) {
+      for (const m of this.manegues.values()) {
+        if (m.enganxada === null) continue;
+        m.allibera();
+        p.pos.addScaledVector(m.dir, -6);
+        p.speed = m.nau.speed;
+      }
+    }
+  }
+
+  /** On ha d'anar la guia de fase (la Juana): el lloc de la fase d'ara. */
+  private phaseTarget(): THREE.Vector3 | null {
+    const c = this.mission?.current?.fetQuan;
+    const id = trobaCond(c, 'mesura')?.mesura ?? trobaCond(c, 'zona')?.zona ?? trobaCond(c, 'atraca')?.atraca;
+    return id ? (this.world.llocs[id]?.pos ?? null) : null;
+  }
+
+  // ─── Les decisions en ple vol ──────────────────────────────────────────────────
+
+  private openTria(tr: Tria, done: (i: number) => void) {
+    this.state = 'tria';
+    this.triaFi = done;
+    this.triaSel = 0;
+    $('triaq').textContent = t(tr.pregunta);
+    $('triaops').replaceChildren(
+      ...tr.opcions.map((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = `<kbd>${i + 1}</kbd> `;
+        b.append(document.createTextNode(fill(t(o.text)) ?? t(o.text)));
+        b.addEventListener('click', () => this.closeTria(i));
+        return b;
+      }),
+    );
+    this.markTria();
+    $('tria').classList.remove('hidden');
+    this.input.reset();
+  }
+
+  private markTria() {
+    [...$('triaops').children].forEach((b, i) => b.classList.toggle('sel', i === this.triaSel));
+  }
+
+  closeTria(i: number) {
+    if (this.state !== 'tria' || !this.triaFi) return;
+    $('tria').classList.add('hidden');
+    this.state = 'joc';
+    const done = this.triaFi;
+    this.triaFi = null;
+    this.input.reset();
+    done(i);
+  }
+
+  private stepTria() {
+    const f = this.input.read(0);
+    const n = $('triaops').children.length;
+    const now = performance.now() / 1000;
+    if (Math.abs(f.pitch) > 0.5 && now > this.triaNext) {
+      this.triaSel = (this.triaSel + (f.pitch > 0 ? n - 1 : 1)) % n;
+      this.triaNext = now + 0.3;
+      this.markTria();
+    }
+    if (f.interact) this.closeTria(this.triaSel);
+  }
+
+  // ─── Menús ─────────────────────────────────────────────────────────────────────
+
+  private buildMenus() {
+    const m = PROVA ?? this.properaMissio;
+    const fetes = new Set(temporada.fetes);
+    if (PROVA) {
+      $('menusub').textContent = `Prototip · prova de la missió ${PROVA.numero} (sense viatge)`;
+      $('go').textContent = PROVA.sala ? 'Comença' : 'Vola';
+      $('reinicia').textContent = 'Torna a la temporada';
+    } else {
+      $('menusub').textContent = 'Prototip · Temporada 1, «Respira»';
+      $('go').textContent = temporada.fetes.length || temporada.pos ? 'Continua' : 'Comença';
+      $('temporada').replaceChildren(
+        ...MISSIONS.map((x) => {
+          const sp = document.createElement('span');
+          sp.textContent = `${x.numero} · ${t(x.titol)}`;
+          sp.className = fetes.has(x.id) ? 'feta' : x === m ? 'ara' : '';
+          return sp;
+        }),
+      );
+    }
+    $('menutitle').textContent = m ? `${PROVA ? '' : 'Ara: '}${m.numero} · ${t(m.titol)}` : 'Fi de la temporada (de moment)';
+    $('menuresum').textContent = m ? t(m.resum) : 'Has fet totes les missions que hi ha. Pots volar lliure pel sistema, o tornar a començar.';
+    $('seats').innerHTML = (m?.cadires ?? [])
+      .map((c) => `<span>${ROLS[c.rol] ?? c.rol}: <b>${c.bot ? `${TX.qui[c.bot]?.nom ?? c.bot} (bot)` : 'tu'}</b></span>`)
+      .join('');
+    $('missions').replaceChildren(
+      ...MISSIONS.map((x) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = `${x.numero} · ${t(x.titol)}`;
+        b.setAttribute('aria-pressed', String(x === PROVA));
+        b.addEventListener('click', () => {
+          location.search = `?missio=${x.id}`;
+        });
+        return b;
+      }),
+    );
+    addEventListener('keydown', (e) => {
+      if (this.state !== 'tria') return;
+      const k = Number(e.key);
+      if (k >= 1 && k <= $('triaops').children.length) this.closeTria(k - 1);
+    });
+    $('controls').innerHTML = CONTROLS_HTML;
+    $('controls2').innerHTML = CONTROLS_HTML;
+    $('go').addEventListener('click', () => this.start());
+    $('reinicia').addEventListener('click', () => {
+      if (PROVA) {
+        location.search = '';
+        return;
+      }
+      if (!confirm('Tornar a començar la temporada? Es perd el que has fet (l\'indicatiu, les decisions, els crèdits).')) return;
+      localStorage.removeItem(TEMP_KEY);
+      localStorage.removeItem(ESTAT_KEY);
+      location.reload();
+    });
+    $('continua').addEventListener('click', () => this.togglePause());
+    $('tpause').addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      this.togglePause();
+    });
+    $('torna').addEventListener('click', () => {
+      location.search = '';
+    });
+    $('seguent').addEventListener('click', () => this.continuaViatge());
+  }
+
+  private buildCrew(m: Missio | null) {
+    const cad = m?.cadires ?? [{ rol: 'pilot', bot: null }];
+    $('crew').innerHTML = cad
+      .map((c) => `<div id="crew-${c.bot ?? 'tu'}"><span class="dot" style="--k:${c.bot ? TX.qui[c.bot]?.color : '#ffffff'}"></span><b>${ROLS[c.rol] ?? c.rol}</b><span>${c.bot ? TX.qui[c.bot]?.nom : 'Tu'}</span></div>`)
+      .join('');
+  }
+
+  /** Del menú: a la temporada, la sala de la primera missió o el viatge; en una prova, la missió. */
+  start() {
+    $('menu').classList.add('hidden');
+    $('hud').classList.remove('hidden');
+    const m = PROVA ?? this.properaMissio;
+    const ambSala = m?.sala && (PROVA || (!temporada.fetes.length && !temporada.pos));
+    if (m && ambSala) {
+      const def = SALES[`../../game/sales/${m.sala}.json`];
+      const art = salaArt(m.sala!);
+      if (def && art) {
+        $('hud').classList.add('hidden');
+        this.state = 'sala';
+        this.sala = new Sala(def, art, estat, TX.qui, saveEstat, (s) => fill(s) ?? s.replace(/\{\w+\}/g, ''));
+        this.sala.onExit = () => {
+          this.sala = null;
+          $('hud').classList.remove('hidden');
+          this.fly(m, true);
+        };
+        void this.sala.open();
+        return;
+      }
+    }
+    if (PROVA) return this.fly(PROVA, true);
+    // La temporada: es torna on era la nau, mirant cap on cal anar.
+    const p = this.player;
+    if (temporada.pos) p.place(new THREE.Vector3(...temporada.pos), m ? this.world.llocs[this.trobada(m)]!.pos : this.far.anell);
+    else if (m) p.place(this.world.llocs['far-ferrum-reaparicio']!.pos, this.world.llocs[this.trobada(m)]!.pos);
+    p.speed = 30;
+    this.camera.position.copy(p.pos).add(new THREE.Vector3(0, 30, 80));
+    this.iniciaViatge(m);
+  }
+
+  /** A volar: comença una missió a l'espai, al seu lloc d'inici. */
+  fly(m: Missio, colloca: boolean) {
+    $('menu').classList.add('hidden');
+    $('hud').classList.remove('hidden');
+    this.iniciaMissio(m, colloca);
+    this.camera.position.copy(this.player.pos).add(new THREE.Vector3(0, 30, 80));
+  }
+
+  togglePause() {
+    if (this.state === 'joc') {
+      this.state = 'pausa';
+      $('pausa').classList.remove('hidden');
+    } else if (this.state === 'pausa') {
+      this.state = 'joc';
+      $('pausa').classList.add('hidden');
+      this.input.reset();
+    }
+  }
+
+  private resize() {
+    const w = innerWidth, h = innerHeight;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+  }
+
+  private frame() {
+    const t0 = performance.now();
+    const dt = Math.min(0.05, (t0 - this.last) / 1000);
+    this.last = t0;
+    this.step(dt);
+    requestAnimationFrame(() => this.frame());
+  }
+
+  // ─── Un pas del joc ────────────────────────────────────────────────────────────
+
+  /** Un pas del joc (també el criden les proves, amb `__vesper.step`; `dibuixa` false hi va més de pressa). */
+  step(dt: number, dibuixa = true) {
+    this.dibuixa = dibuixa;
+    if (this.state === 'menu') {
+      this.menuT += dt;
+      const a = this.menuT * 0.06;
+      this.camera.position.set(Math.sin(a) * 260, 70 + Math.sin(a * 0.7) * 30, Math.cos(a) * 260);
+      this.camera.lookAt(0, 20, 0);
+      this.world.update(dt, this.menuT, this.camera);
+      if (this.dibuixa) this.renderer.render(this.world.scene, this.camera);
+      return;
+    }
+    if (this.state !== 'joc') {
+      if (this.state === 'pausa' && this.input.read(0).pause) this.togglePause();
+      if (this.state === 'tria') this.stepTria();
+      if (this.dibuixa) this.renderer.render(this.world.scene, this.camera);
+      return;
+    }
+    const f = this.input.read(dt);
+    if (f.pause) {
+      this.togglePause();
+      return;
+    }
+    if (f.mapa) this.mapa.toggle();
+    this.now += dt;
+    const now = this.now, p = this.player;
+
+    if (p.alive) Object.assign(p.controls, { pitch: f.pitch, yaw: f.yaw, roll: f.roll, throttle: f.throttle, boost: f.boost, fire: false });
+    this.updateCreuer(f.creuer, f.throttle);
+    const ctx: BrainCtx = {
+      now,
+      ships: this.ships,
+      player: p,
+      far: this.far,
+      veu: (a, b) => this.world.veu(a, b),
+      vista: () => {
+        this.lastSeen = this.vistaFa = this.now;
+      },
+      alarma: (g) => this.alarma(g),
+    };
+    for (const s of this.ships) if (s.alive && s.brain) s.brain.think(s, dt, ctx);
+    for (const s of this.ships) {
+      if (!s.alive || this.parked.some((x) => x.ship === s)) continue;
+      s.update(dt, now);
+      // Les altres naus tampoc no travessen l'estació ni la Draga.
+      if (s !== p) for (const so of this.world.solids) if (so.push(s.pos, s.spec.radius)) s.speed *= 0.9;
+    }
+    this.updateParked(dt);
+
+    // Els trets de les guardes (només si veuen la jugadora; les roques i la Draga paren els trets).
+    for (const s of this.ships) {
+      if (!s.alive || s.fireCd > 0 || !(s.brain instanceof HunterBrain) || !s.brain.wantsFire) continue;
+      const dir = s.brain.aim.clone().sub(s.pos).normalize();
+      const sp = s.spec.spread;
+      dir.x += (Math.random() - 0.5) * sp * 2;
+      dir.y += (Math.random() - 0.5) * sp * 2;
+      dir.z += (Math.random() - 0.5) * sp * 2;
+      this.weapons.fire(s, dir.normalize());
+      s.fireCd = s.spec.fireInterval * (0.8 + Math.random() * 0.6);
+    }
+    this.weapons.update(
+      dt,
+      this.ships,
+      (target, _bolt, at) => {
+        target.hit(_bolt.dmg, now);
+        this.effects.spawn(at, '#9fd8ff', 4, 0.25, 2);
+        if (target === p) {
+          this.shake = Math.min(1.2, this.shake + 0.35);
+          this.hud.hurt();
+          if (p.cruising) this.paraCreuer('T\'han tocat: creuer aturat');
+        }
+        if (!target.alive) this.die(target);
+      },
+      (a, b) => !this.world.veu(a, b),
+    );
+
+    // Les xucladores xuclen la llum del far.
+    for (const s of this.ships) {
+      if (s.kind !== 'xucladora' || !s.beam || s.passive) continue;
+      const on = s.alive && s.draining && !s.tapada;
+      s.beam.visible = on;
+      if (!on) continue;
+      this.far.llum -= 1.1 * dt;
+      const mouth = s.mouth ? s.mouth.getWorldPosition(new THREE.Vector3()) : s.obj.localToWorld(new THREE.Vector3(0, 0, -11));
+      const dir = this.far.lampPos.sub(mouth);
+      s.beam.position.copy(mouth);
+      s.beam.scale.set(1, dir.length(), 1);
+      s.beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+    }
+    this.updateFora();
+    // Una guarda que et busca molt a prop (encara que no et vegi) tampoc et deixa dir que t'has amagat.
+    for (const s of this.ships) if (s.brain instanceof HunterBrain && !s.brain.perduda && s.pos.distanceTo(p.pos) < 300) this.lastSeen = Math.max(this.lastSeen, now - 0.5);
+
+    if (p.alive) this.collide();
+    const ruta = this.ruta ? this.world.rutes[this.ruta] : undefined;
+    let avisRuta: string | null = null;
+    if (ruta && p.alive) {
+      const r = ruta.check(p.pos, p.speed);
+      if (r === 'ok') this.effects.spawn(p.pos.clone().addScaledVector(p.forward(), 10), '#7ef0d0', 30, 0.5, 1.2);
+      if (r === 'rapid') avisRuta = `Massa de pressa: l'anell no compta (cal menys de ${ruta.vmax}). Frena amb S i torna-hi.`;
+    }
+    const peces = this.peces ? this.world.peces[this.peces] : undefined;
+    const agafada = peces && p.alive ? peces.check(p.pos) : null;
+    if (agafada) this.effects.spawn(agafada, '#ffd166', 30, 0.5, 1.2);
+    this.updateRemolc(dt, f.interact);
+    const avisManega = this.updateManega(dt);
+    if (this.pendingTria && !this.radio.busy) {
+      const pt = this.pendingTria;
+      this.pendingTria = null;
+      this.openTria(pt.tr, pt.done);
+    }
+    this.vetSupport(dt);
+    this.updateBots();
+    this.updateCapsule();
+    if (this.mission && this.completedAt === null) this.mission.update(dt);
+    // El viatge: en arribar al lloc de la missió que ve, comença.
+    if (this.viatge && p.alive) {
+      const l = this.world.llocs[this.trobada(this.viatge)];
+      if (l && p.pos.distanceTo(l.pos) < Math.max(l.radi, 150)) this.iniciaMissio(this.viatge, false);
+    }
+    if (this.bannerFins && now > this.bannerFins && !this.capsule) {
+      this.bannerFins = 0;
+      this.hud.banner(null);
+    }
+    for (const v of this.plomalls) {
+      if (Math.random() > 0.22) continue;
+      const vel = v.dir.clone().multiplyScalar(18).add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(8));
+      this.effects.spawn(v.pos, '#5f9cc8', 3 + Math.random() * 3, 1.6, 2.5, vel);
+    }
+
+    // Les feines (prémer E), i els avisos del que s'està fent.
+    let avis: string | null = avisRuta ?? avisManega ?? this.remolcAvis;
+    let vermell = false;
+    for (const wi of this.mission?.waitingInteractions ?? []) {
+      const zone = this.world.llocs[wi];
+      if (!zone || !p.alive || p.pos.distanceTo(zone.pos) >= zone.radi) continue;
+      avis = `${this.how} ${t(this.mission?.current?.accio ?? 'accio.far')}`;
+      if (f.interact) {
+        this.mission!.interact(wi);
+        if (wi === 'far-ferrum-anell') this.effects.spawn(this.far.lampPos, '#7ef0d0', 120, 1.4, 3);
+        else this.effects.spawn(zone.pos, '#7ef0d0', 14, 0.8, 2);
+        if (/valvula|mestra/.test(wi)) {
+          // L'aire surt cap a fora del dipòsit (de la Draga enfora).
+          const so = this.world.solids.find((x) => x.id === 'draga');
+          const dir = so ? zone.pos.clone().sub(so.centre).setY(0).normalize().add(new THREE.Vector3(0, 0.6, 0)).normalize() : new THREE.Vector3(0, 1, 0);
+          this.plomalls.push({ pos: zone.pos.clone(), dir });
+        }
+      }
+      break;
+    }
+    const tapa = this.xucladoraATocar();
+    if (tapa) {
+      avis = `${this.how} per tapar-li la boca a la xucladora`;
+      if (f.interact) this.tapa(tapa);
+    }
+    const fq = this.fq;
+    const ms = this.mission?.mesura;
+    if (ms && p.alive) {
+      const inside = this.world.llocs[ms.lloc] && p.pos.distanceTo(this.world.llocs[ms.lloc]!.pos) < this.world.llocs[ms.lloc]!.radi;
+      avis = inside ? `${t(this.mission?.current?.accio ?? 'accio.mesura')}… ${Math.min(100, Math.round((ms.fet / ms.cal) * 100))}%` : 'Torna al punt: la feina s\'atura si te n\'allunyes';
+    }
+    const at = trobaCond(fq, 'atraca');
+    const atl = at ? this.world.llocs[at.atraca] : undefined;
+    if (at && atl && p.alive) {
+      const d = p.pos.distanceTo(atl.pos), vmax = at.velocitat ?? 8;
+      if (d < 160) avis = `${t(`lloc.${at.atraca}`)}: ${Math.max(0, Math.round(d - atl.radi))} m · velocitat ${Math.round(p.speed)} (cal menys de ${vmax}${p.speed >= vmax ? ': frena amb S' : ''})`;
+    }
+    const am = trobaCond(fq, 'amagada');
+    if (am && this.mission && p.alive) {
+      const vist = this.now - this.lastSeen;
+      const caçant = this.ships.some((s) => s.equip === 'draga' && s.brain instanceof HunterBrain && !s.brain.perduda);
+      if (this.now - this.vistaFa < 1) {
+        avis = 'Et veuen: posa roques entremig';
+        vermell = true;
+      } else if (caçant || vist < am.amagada) avis = `Amagada: ${Math.min(am.amagada, Math.floor(vist))} de ${am.amagada} s sense que et vegin`;
+    }
+    if (this.avisCreuer && now < this.avisCreuer.until) avis = this.avisCreuer.text;
+    else if (p.cruising) avis = `Creuer · ${this.how === 'Prem E' ? 'C' : this.input.device === 'comandament' ? 'Y' : 'Creuer'} per sortir-ne`;
+    this.hud.prompt(avis);
+    $('prompt').classList.toggle('avis', vermell);
+
+    this.world.update(dt, now, this.camera);
+    this.effects.update(dt);
+    this.radio.update(now);
+    this.updateCamera(dt);
+    this.updateHud();
+    if (this.dibuixa) this.renderer.render(this.world.scene, this.camera);
+
+    if (this.mission && this.completedAt !== null && now > this.completedAt + 2 && !this.radio.busy) this.end();
+  }
+
+  /** Una patrulla ha vist la jugadora: es posa a caçar, i la ràdio ho diu. */
+  private alarma(g: Ship) {
+    if (!this.patrulles.has(g) || g.brain instanceof HunterBrain) return;
+    g.brain = this.caçadora(this.player.pos);
+    if (g.llanterna) (g.llanterna.material as THREE.MeshBasicMaterial).color.set('#ff6a5a');
+    this.lastSeen = this.vistaFa = this.now;
+    this.vistes++;
+    if (this.now - this.lastAlarm > 12) {
+      this.lastAlarm = this.now;
+      this.radio.say(['kessel-alarma', 'vet-alarma'], true);
+      this.hud.banner('T\'han vist!');
+      this.bannerFins = this.now + 1.6;
+    }
+  }
+
+  // ─── El creuer ─────────────────────────────────────────────────────────────────
+
+  /** Per què ara no es pot anar en creuer (null si es pot). */
+  private noCreuer(): string | null {
+    const p = this.player;
+    if (!p.alive) return 'Ara no';
+    if (this.remolc?.enganxat) return 'Amb el cable enganxat no es pot anar en creuer';
+    if ([...this.manegues.values()].some((m) => m.enganxada !== null)) return 'Primer deslliga\'t de la mànega';
+    if (this.ships.some((s) => s.equip === 'draga' && !s.passive && s.alive && s.pos.distanceTo(p.pos) < 900 && !(s.brain instanceof RetreatBrain)))
+      return 'Hi ha guardes a prop: amb el creuer, et veurien de lluny';
+    const ob = this.world.obstacle(p.pos, p.forward(), 900);
+    if (ob) return `No: hi ha ${ob} al davant (gira'l cap a l'espai buit)`;
+    return null;
+  }
+
+  private paraCreuer(motiu: string | null) {
+    const p = this.player;
+    if (!p.cruising) return;
+    p.cruising = false;
+    p.speed = Math.min(p.speed, p.spec.boostSpeed);
+    this.input.throttle = Math.max(this.input.throttle, 0.7);
+    if (motiu) this.avisCreuer = { text: motiu, until: this.now + 2.5 };
+  }
+
+  private updateCreuer(prem: boolean, throttle: number) {
+    const p = this.player;
+    const baixa = throttle < this.lastThrottle - 0.02;
+    this.lastThrottle = throttle;
+    if (prem) {
+      if (p.cruising) this.paraCreuer(null);
+      else {
+        const no = this.noCreuer();
+        if (no) this.avisCreuer = { text: no, until: this.now + 2.5 };
+        else {
+          p.cruising = true;
+          this.avisCreuer = null;
+        }
+      }
+    }
+    if (!p.cruising) return;
+    if (baixa) return this.paraCreuer(null);
+    const ob = this.world.obstacle(p.pos, p.forward(), Math.max(400, p.speed * 1.5));
+    if (ob) return this.paraCreuer(`Creuer aturat: ${ob} al davant`);
+    const desti = this.destiActual();
+    if (desti && p.pos.distanceTo(desti.pos) < Math.max(500, p.speed * 1.2)) return this.paraCreuer(`Arribes: ${desti.label}`);
+    if (this.ships.some((s) => s.equip === 'draga' && !s.passive && s.alive && s.pos.distanceTo(p.pos) < 700 && !(s.brain instanceof RetreatBrain)))
+      this.paraCreuer('Creuer aturat: guardes a prop');
+  }
+
+  /** On cal anar ara (per al mapa, el radar i el creuer). */
+  private destiActual(): { pos: THREE.Vector3; label: string } | null {
+    if (this.viatge) {
+      const id = this.trobada(this.viatge);
+      const l = this.world.llocs[id];
+      return l ? { pos: l.pos, label: `${t(`lloc.${id}`)} · missió ${this.viatge.numero}` } : null;
+    }
+    const fq = this.fq;
+    const ac = trobaCond(fq, 'acobla');
+    if (ac) {
+      const m = this.manegues.get(ac.acobla);
+      if (m) return { pos: m.punta, label: 'La mànega de la Cantimplora' };
+    }
+    const ruta = this.ruta ? this.world.rutes[this.ruta] : undefined;
+    if (ruta?.seguent) return { pos: ruta.seguent, label: `Anell ${ruta.passats + 1} de ${ruta.total}` };
+    const id = trobaCond(fq, 'atraca')?.atraca ?? trobaCond(fq, 'mesura')?.mesura ?? (trobaCond(fq, 'zona')?.qui === 'jugador' ? trobaCond(fq, 'zona')?.zona : undefined);
+    if (id && this.world.llocs[id] && !this.objectes.has(id)) return { pos: this.world.llocs[id]!.pos, label: t(`lloc.${id}`) };
+    if (id && this.objectes.has(id)) return { pos: this.objectes.get(id)!.obj.position, label: this.objectes.get(id)!.nom };
+    return null;
+  }
+
+  // ─── Les feines: tapar xucladores, la mànega, el remolc ────────────────────────
+
+  private xucladoraATocar(): Ship | null {
+    const p = this.player;
+    if (!p.alive) return null;
+    let best: Ship | null = null, bd = 34;
+    for (const s of this.ships) {
+      if (s.kind !== 'xucladora' || !s.alive || s.tapada || s.passive) continue;
+      const d = s.pos.distanceTo(p.pos);
+      if (d < bd) {
+        bd = d;
+        best = s;
+      }
+    }
+    return best;
+  }
+
+  /** Tapa la boca d'una xucladora (escuma de la Junta): ja no xucla, i se'n va. */
+  private tapa(s: Ship) {
+    s.tapada = true;
+    s.draining = false;
+    if (s.beam) s.beam.visible = false;
+    s.brain = new RetreatBrain(s.pos.clone().sub(this.far.anell).normalize(), this.now);
+    const boca = s.mouth ? s.mouth.getWorldPosition(new THREE.Vector3()) : s.pos;
+    for (let i = 0; i < 6; i++) this.effects.spawn(boca, '#ece8f6', 8 + i * 2, 1.2, 1.5, new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(10));
+    this.radio.say([TAPA[this.tapades % TAPA.length]!]);
+    this.tapades++;
+  }
+
+  /** Les naus que se'n van: quan són lluny, desapareixen. */
+  private updateFora() {
+    for (const s of [...this.ships]) {
+      if (!(s.brain instanceof RetreatBrain)) continue;
+      if (s.pos.distanceTo(this.player.pos) > 1800 || this.now - s.brain.des > 30) this.removeShip(s);
+    }
+  }
+
+  /** La condició de la fase d'ara (res, si no hi ha missió o ja s'ha acabat). */
+  private get fq() {
+    return this.mission && !this.mission.done ? this.mission.current?.fetQuan : undefined;
+  }
+
+  /** La mànega: si la Gavina hi fica el morro (a poc a poc, i mirant-la), s'hi acobla. Torna l'avís del HUD. */
+  private updateManega(dt: number): string | null {
+    const p = this.player;
+    const ac = trobaCond(this.fq, 'acobla');
+    let avis: string | null = null;
+    for (const [nom, m] of this.manegues) {
+      const nose = p.pos.clone().addScaledVector(p.forward(), 3.6);
+      if (m.enganxada !== null) {
+        // Enganxada: la nau segueix la mànega.
+        const want = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), m.dir.clone().negate(), new THREE.Vector3(0, 1, 0)));
+        p.obj.quaternion.slerp(want, 1 - Math.exp(-dt * 4));
+        p.obj.position.copy(m.punta).addScaledVector(p.forward(), -3.2);
+        p.vel.copy(m.nau.vel);
+        p.speed = m.nau.speed;
+        p.obj.updateMatrixWorld();
+        if (ac?.acobla === nom) avis = `Acoblada: passa l'aire… ${Math.min(100, Math.round((m.enganxada / (ac.segons ?? 3)) * 100))}%`;
+        continue;
+      }
+      if (!ac || ac.acobla !== nom || !p.alive) continue;
+      const d = nose.distanceTo(m.punta);
+      const rel = p.vel.clone().sub(m.nau.vel).length();
+      const align = p.forward().dot(m.dir);
+      if (d < 3 && rel < 14 && align > 0.8) {
+        m.enganxada = 0;
+        this.effects.spawn(m.punta, '#ffd166', 16, 0.6, 2);
+        continue;
+      }
+      // A prop i ben encarada, la cistella l'estira una mica (com un imant).
+      if (d < 9 && align > 0.7 && rel < 22) p.obj.position.addScaledVector(m.punta.clone().sub(nose).normalize(), Math.min(d, 4 * dt));
+      if (d < 140) {
+        const vmax = 14;
+        avis = `Mànega: ${Math.round(d)} m · velocitat ${Math.round(rel)}${m.nau.speed > 1 ? ' respecte a la Cantimplora' : ''} (cal menys de ${vmax}) · ${align > 0.8 ? 'ben encarada' : 'encara-la: el morro cap a la mànega'}`;
+      }
+    }
+    return avis;
+  }
+
+  private get how() {
+    return this.input.device === 'comandament' ? 'Prem A' : this.input.device === 'tactil' ? 'Toca «Activa»' : 'Prem E';
+  }
+
+  private remolcAvis: string | null = null;
+
+  /** El remolc: l'objecte segueix la nau, lligat amb un cable, i la nau va més lenta. Si es deixa anar, E l'enganxa. */
+  private updateRemolc(dt: number, interact: boolean) {
+    const p = this.player;
+    this.remolcAvis = null;
+    for (const [id, o] of this.objectes) {
+      const towed = this.remolc?.id === id && this.remolc.enganxat;
+      if (!towed) {
+        o.obj.rotation.y += dt * 0.15;
+        o.obj.rotation.z = Math.sin(this.now * 0.5) * 0.3;
+      }
+      const ull = o.obj.getObjectByName('ull');
+      if (ull) ull.visible = Math.sin(this.now * 7) * Math.sin(this.now * 2.3) > -0.3;
+    }
+    const r = this.remolc, o = r ? this.objectes.get(r.id) : undefined;
+    p.limit = r?.enganxat && o ? 0.62 : 1;
+    this.cable.visible = false;
+    if (!r || !o || !p.alive) return;
+    if (!r.enganxat) {
+      if (p.pos.distanceTo(o.obj.position) < 45) {
+        this.remolcAvis = `${this.how} per enganxar ${o.dit} al cable`;
+        if (interact) r.enganxat = true;
+      } else this.remolcAvis = `Acosta't a ${o.dit} per enganxar-lo al cable`;
+      return;
+    }
+    const want = p.pos.clone().addScaledVector(p.forward(), -20);
+    o.obj.position.lerp(want, 1 - Math.exp(-dt * 2.2));
+    o.obj.lookAt(p.pos);
+    o.obj.rotateY(Math.PI);
+    const pos = this.cable.geometry.attributes.position as THREE.BufferAttribute;
+    const tail = p.pos.clone().addScaledVector(p.forward(), -3.5);
+    pos.setXYZ(0, tail.x, tail.y, tail.z);
+    pos.setXYZ(1, o.obj.position.x, o.obj.position.y, o.obj.position.z);
+    pos.needsUpdate = true;
+    this.cable.visible = true;
+  }
+
+  // ─── Xocs, càpsula, bots ───────────────────────────────────────────────────────
+
+  private die(s: Ship) {
+    this.effects.explosion(s.pos, s.spec.radius * 2.2);
+    s.obj.visible = false;
+    s.draining = false;
+    if (s.beam) s.beam.visible = false;
+    if (s.equip === 'draga') {
+      this.removeShip(s);
+      return;
+    }
+    if (s === this.player) {
+      this.deaths++;
+      this.shake = 1.5;
+      s.cruising = false;
+      const g = new THREE.Group();
+      const pod = new THREE.Mesh(new THREE.SphereGeometry(1.6, 10, 8), new THREE.MeshStandardMaterial({ color: '#f4f1fb', flatShading: true }));
+      g.add(pod, glowSprite('#7ef0d0', 8));
+      g.position.copy(s.pos);
+      this.world.scene.add(g);
+      this.capsule = { mesh: g, until: this.now + 6 };
+      if (this.remolc) this.remolc.enganxat = false;
+      for (const m of this.manegues.values()) m.allibera();
+      const rescue = this.missio?.cadires.some((c) => c.bot === 'tomas');
+      this.hud.banner(rescue ? 'Càpsula. En Tomàs et ve a remolcar.' : 'Càpsula. La Junta et recull.');
+      if (rescue) this.radio.say(['tomas-remolc'], true);
+      return;
+    }
+    for (const [id, b] of this.bots) {
+      if (b.ship !== s) continue;
+      b.back = this.now + 15;
+      this.radio.say([`${id}-retira`], true);
+    }
+  }
+
+  private updateCapsule() {
+    const c = this.capsule;
+    if (!c) return;
+    c.mesh.rotation.y += 0.02;
+    if (this.now < c.until) return;
+    this.world.scene.remove(c.mesh);
+    this.capsule = null;
+    const m = this.missio;
+    const r = this.world.llocs[m?.reaparicio ?? 'far-ferrum-reaparicio']!;
+    this.player.revive();
+    this.player.place(r.pos, m?.reaparicio ? this.world.llocs[m.inici.mirant]!.pos : this.far.anell.clone().add(new THREE.Vector3(0, 0, -400)));
+    this.player.speed = 30;
+    this.rescues++;
+    this.lastSeen = this.now - 999;
+    // Les guardes que la caçaven la perden.
+    for (const s of this.ships) {
+      if (!(s.brain instanceof HunterBrain)) continue;
+      const pt = this.patrulles.get(s);
+      if (pt) this.posaPatrulla(s, pt);
+      else s.brain = new RetreatBrain(s.pos.clone().sub(r.pos).normalize(), this.now);
+    }
+    this.hud.banner(null);
+    this.camera.position.copy(this.player.pos).add(new THREE.Vector3(0, 6, 30));
+  }
+
+  private updateBots() {
+    for (const b of this.bots.values()) {
+      if (b.back === null || this.now < b.back) continue;
+      b.back = null;
+      b.ship.revive();
+      const p = this.player;
+      b.ship.place(p.pos.clone().add(new THREE.Vector3(Math.random() * 60 - 30, 20, 40).applyQuaternion(p.obj.quaternion)), p.pos.clone().addScaledVector(p.forward(), 200));
+    }
+  }
+
+  /** La Vet fa d'escut: si és a prop, et recarrega l'escut. */
+  private vetSupport(dt: number) {
+    const vet = this.bots.get('vet')?.ship, p = this.player;
+    if (!vet || !vet.alive || !p.alive || p.shield >= p.spec.shield) return;
+    if (vet.pos.distanceTo(p.pos) > 160) return;
+    p.shield = Math.min(p.spec.shield, p.shield + 9 * dt);
+    if (this.now - this.vetLine > 70 && p.shield < p.spec.shield * 0.4) {
+      this.vetLine = this.now;
+      this.radio.say(['vet-escut'], true);
+    }
+  }
+
+  private bump(n: THREE.Vector3, hard: boolean, dmg: number) {
+    const p = this.player;
+    p.vel.reflect(n).multiplyScalar(0.35);
+    p.speed *= 0.35;
+    if (p.cruising) this.paraCreuer('Creuer aturat: has xocat');
+    if (hard && this.now - this.lastBump > 0.6) {
+      this.lastBump = this.now;
+      p.hit(dmg, this.now);
+      this.shake = 1;
+      this.hud.hurt();
+      if (!p.alive) this.die(p);
+    }
+  }
+
+  private collide() {
+    const p = this.player;
+    const coupled = [...this.manegues.values()].some((m) => m.enganxada !== null);
+    // Les naus que esperen: una càpsula al llarg de la nau. Si s'hi va a poc a poc, no fa mal.
+    for (const { ship: s } of this.parked) {
+      if (coupled) break;
+      const ax = s.forward(), half = s.spec.radius * 0.85, rad = s.spec.radius * 0.47;
+      const rel = p.pos.clone().sub(s.pos);
+      const c = s.pos.clone().addScaledVector(ax, THREE.MathUtils.clamp(rel.dot(ax), -half * 1.25, half));
+      const min = rad + p.spec.radius, d = p.pos.distanceTo(c);
+      if (d >= min) continue;
+      const n = p.pos.clone().sub(c).normalize();
+      p.pos.copy(c).addScaledVector(n, min);
+      this.bump(n, p.vel.clone().sub(s.vel).length() > 30, 8);
+    }
+    for (const r of this.world.roques) {
+      const min = r.r + p.spec.radius;
+      const d = p.pos.distanceTo(r.pos);
+      if (d >= min) continue;
+      const n = p.pos.clone().sub(r.pos).normalize();
+      p.pos.copy(r.pos).addScaledVector(n, min);
+      this.bump(n, true, 12);
+    }
+    // L'estació i la Draga: a poc a poc (a dins del moll) no fa mal.
+    for (const so of this.world.solids) {
+      const sp = p.speed;
+      const n = so.push(p.pos, p.spec.radius);
+      if (n) this.bump(n, sp > 30, Math.min(30, 6 + sp * 0.12));
+    }
+    for (const pl of this.world.planetes) {
+      const d = p.pos.distanceTo(pl.pos);
+      if (d >= pl.r + 20) continue;
+      const n = p.pos.clone().sub(pl.pos).normalize();
+      p.pos.copy(pl.pos).addScaledVector(n, pl.r + 20);
+      this.bump(n, true, 20);
+    }
+    p.obj.updateMatrixWorld();
+  }
+
+  private updateCamera(dt: number) {
+    const cam = this.camera, p = this.player;
+    if (p.alive) {
+      const off = new THREE.Vector3(0, 3.6, 15 + (p.boosting ? 3 : 0) + (p.cruising ? 5 : 0)).applyQuaternion(p.obj.quaternion).add(p.pos);
+      cam.position.addScaledVector(p.vel, dt);
+      cam.position.lerp(off, 1 - Math.exp(-dt * 8));
+      cam.quaternion.slerp(p.obj.quaternion, 1 - Math.exp(-dt * 6));
+    } else if (this.capsule) {
+      const a = this.now * 0.35;
+      const c = this.capsule.mesh.position;
+      cam.position.lerp(new THREE.Vector3(c.x + Math.sin(a) * 34, c.y + 12, c.z + Math.cos(a) * 34), 1 - Math.exp(-dt * 2));
+      cam.lookAt(c);
+    }
+    if (this.shake > 0.01) {
+      cam.position.add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(this.shake));
+      this.shake *= Math.exp(-dt * 6);
+    }
+    const fov = 68 + (p.boosting ? 12 : 0) + (p.cruising ? 18 : Math.min(1, p.speed / p.spec.maxSpeed) * 4);
+    cam.fov += (fov - cam.fov) * (1 - Math.exp(-dt * 4));
+    cam.updateProjectionMatrix();
+  }
+
+  private updateHud() {
+    const p = this.player, w = innerWidth, h = innerHeight;
+    this.hud.bars(p.shield / p.spec.shield, p.hull / p.spec.hull, p.boostEnergy, p.speed, p.controls.throttle);
+    this.hud.far(this.far.llum);
+    const list: Marker[] = [];
+    const punts: Punt[] = [];
+    if (this.missio && this.ambXucladores(this.missio)) list.push({ pos: this.far.anell, label: `Far de Ferrum`, cls: 'far' });
+    const peces = this.peces ? this.world.peces[this.peces] : undefined;
+    if (peces)
+      for (const q of peces.queden) {
+        list.push({ pos: q, label: 'Peça', cls: 'peca' });
+        punts.push({ pos: q, color: '#ffd166', forma: 'peca' });
+      }
+    for (const [id, o] of this.objectes)
+      if (!(this.remolc?.id === id && this.remolc.enganxat)) {
+        list.push({ pos: o.obj.position, label: o.nom, cls: 'objecte' });
+        punts.push({ pos: o.obj.position, color: '#ffd166' });
+      }
+    for (const { ship } of this.parked) punts.push({ pos: ship.pos, color: '#e67a28', forma: 'nau', label: ship.name });
+    const desti = this.completedAt === null ? this.destiActual() : null;
+    if (desti) {
+      list.push({ pos: desti.pos, label: desti.label, cls: 'desti' });
+      punts.push({ pos: desti.pos, color: '#ffd166', forma: 'desti' });
+    }
+    for (const wi of this.mission?.waitingInteractions ?? []) {
+      const l = this.world.llocs[wi];
+      if (!l || (desti && l.pos.equals(desti.pos))) continue;
+      list.push({ pos: l.pos, label: t(`lloc.${wi}`), cls: 'anell' });
+      punts.push({ pos: l.pos, color: '#b8fff0', forma: 'desti' });
+    }
+    for (const s of this.ships) {
+      if (!s.alive || s === p || this.parked.some((x) => x.ship === s)) continue;
+      if (s.equip === 'junta') {
+        list.push({ pos: s.pos, label: s.name, cls: 'ally' });
+        punts.push({ pos: s.pos, color: '#b9aeff' });
+        continue;
+      }
+      if (s.brain instanceof RetreatBrain) continue;
+      const veient = s.brain instanceof HunterBrain && s.brain.veient;
+      const patrulla = s.brain instanceof PatrolBrain;
+      list.push({ pos: s.pos, label: s.tapada ? 'Tapada' : s.name, cls: `enemy${s.draining ? ' drain' : ''}${s.passive ? ' passive' : ''}${veient ? ' veu' : ''}${patrulla ? ' patrulla' : ''}` });
+      punts.push({
+        pos: s.pos,
+        color: s.passive ? '#e0a29a' : patrulla ? '#ffe6a0' : '#ff6a5a',
+        forma: s.kind === 'guarda' ? 'guarda' : 'nau',
+        veu: veient,
+        llanterna: patrulla ? s.pos.clone().addScaledVector(s.forward(), 100) : undefined,
+      });
+    }
+    this.hud.markers(list, this.camera, p.pos, w, h);
+    if (p.alive) this.hud.crosshair(p.pos.clone().addScaledVector(p.forward(), 300), this.camera, w, h, false);
+    const m = this.input.mouse;
+    const r = Math.min(w, h) * 0.38;
+    this.hud.mouseReticle(this.input.mouseSteer && m.active && this.input.device === 'teclat' && p.alive ? w / 2 + m.x * r : null, h / 2 + m.y * r);
+    for (const [id, b] of this.bots) $(`crew-${id}`)?.classList.toggle('off', !b.ship.alive);
+    $('crew-tu')?.classList.toggle('off', !p.alive);
+    if (!this.dibuixa) return;
+    this.radar.draw(this.world, p, punts, desti?.pos ?? null);
+    const titol = this.missio ? `Missió ${this.missio.numero} · ${t(this.missio.titol)}` : this.viatge ? `De viatge: cap a la missió ${this.viatge.numero}` : 'Vesper';
+    this.mapa.draw(this.world, p, desti, punts.filter((x) => x.label), titol, this.now);
+  }
+
+  // ─── El final d'una missió ─────────────────────────────────────────────────────
+
+  private end() {
+    const m = this.missio!;
+    this.state = 'fi';
+    this.mapa.toggle(false);
+    $('hud').classList.add('hidden');
+    $('fititle').textContent = t(m.titol);
+    const temps = this.now - this.missioT0;
+    const mm = Math.floor(temps / 60), ss = Math.floor(temps % 60).toString().padStart(2, '0');
+    const rows: [string, string][] = [['Temps', `${mm}:${ss}`]];
+    if (m.cadires.some((c) => c.bot === 'tomas')) rows.push(['Rescats d\'en Tomàs', `${this.rescues}`]);
+    else if (this.deaths) rows.push(['Càpsules', `${this.deaths}`]);
+    if (this.ambXucladores(m)) {
+      rows.push(['Llum del far', `${Math.round(this.far.llum)}%`]);
+      rows.push(['Xucladores tapades', `${this.tapades}`]);
+    }
+    if (m.fases.some((f) => f.onades?.some((o) => o.actitud === 'patrulla'))) rows.push(['Cops que t\'han vist', `${this.vistes}`]);
+    const ruta = m.fases.find((f) => f.anells)?.anells;
+    if (ruta) rows.push(['Anells', `${this.world.rutes[ruta]?.passats ?? 0} de ${this.world.rutes[ruta]?.total ?? 0}`]);
+    if (m.sala && typeof estat.indicatiu === 'string') rows.push(['El teu indicatiu', estat.indicatiu]);
+    if (m.sala && typeof estat.objecteNom === 'string') rows.push(['Per si de cas', fill(estat.objecteNom) ?? '']);
+    const pg = m.fases.find((f) => f.peces)?.peces;
+    if (pg) rows.push(['Peces per a la Vet', `${this.world.peces[pg]?.agafades ?? 0} de ${this.world.peces[pg]?.total ?? 0}`]);
+    for (const x of m.mostra ?? []) {
+      const v = fill(x.valor);
+      if (v) rows.push([x.etiqueta, v]);
+    }
+    if (this.rewards.credits) rows.push(['Crèdits', `${this.rewards.credits} ₡`]);
+    if (this.rewards.merit) rows.push(['Mèrit', `${this.rewards.merit}`]);
+    if (this.rewards.modul) rows.push(['Mòdul nou', t(`modul.${this.rewards.modul}`)]);
+    if (!PROVA) {
+      // La temporada: es guarda ara (si es tanca la pestanya, ja hi és).
+      if (!temporada.fetes.includes(m.id)) {
+        temporada.fetes.push(m.id);
+        temporada.credits += this.rewards.credits ?? 0;
+        temporada.merit += this.rewards.merit ?? 0;
+        if (this.rewards.modul) temporada.moduls.push(this.rewards.modul);
+      }
+      temporada.seguent = m.numero + 1;
+      temporada.pos = [this.player.pos.x, this.player.pos.y, this.player.pos.z];
+      saveTemporada();
+      rows.push(['A la temporada', `${temporada.credits} ₡ · mèrit ${temporada.merit}`]);
+    }
+    const fs = $('fistats');
+    fs.replaceChildren();
+    for (const [k, v] of rows) {
+      const a = document.createElement('span');
+      a.textContent = k;
+      const b = document.createElement('b');
+      b.textContent = v;
+      fs.append(a, b);
+    }
+    const next = this.properaMissio;
+    $('seguent').classList.toggle('hidden', !!PROVA);
+    $('seguent').textContent = next ? `Continua el viatge` : 'Vola lliure';
+    $('finota').textContent = PROVA ? 'Era una prova: el que has fet no compta a la temporada.' : next ? `La següent: ${next.numero} · ${t(next.titol)}. S'hi va volant (el mapa, amb Tab).` : 'Has fet totes les missions que hi ha, de moment.';
+    $('fi').classList.remove('hidden');
+  }
+
+  private continuaViatge() {
+    $('fi').classList.add('hidden');
+    $('hud').classList.remove('hidden');
+    this.radio.clear();
+    this.iniciaViatge(this.properaMissio);
+  }
+}
+
+// Primer els models de Blender (si no carreguen, el joc fa servir formes simples), després el joc.
+void loadModels().then(() => {
+  const game = new Game();
+  (window as unknown as { __vesper: Game }).__vesper = game;
+});

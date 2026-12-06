@@ -1,0 +1,156 @@
+{
+  "id": "rovell",
+  "temporada": "respira",
+  "numero": 5,
+  "titol": "missio.rovell.titol",
+  "resum": "missio.rovell.resum",
+  "trobada": "estacio-aprop",
+  "crida": [
+    "juana-r-crida",
+    "iri-r-crida"
+  ],
+  "inici": {
+    "lloc": "estacio-aprop",
+    "mirant": "estacio-boca",
+    "radio": [
+      "control-r-hola",
+      "control-r-passadis",
+      "vet-r-anells"
+    ]
+  },
+  "nau": {
+    "nivell": 1
+  },
+  "cadires": [
+    {
+      "rol": "pilot",
+      "bot": null
+    }
+  ],
+  "aparcades": [
+    {
+      "nau": "cantimplora",
+      "lloc": "rovell-cantimplora",
+      "mirant": "estacio",
+      "aprop": "cantimplora-aprop",
+      "vol": {
+        "velocitat": 16,
+        "radi": 260
+      }
+    }
+  ],
+  "reaparicio": "estacio-aprop",
+  "fases": [
+    {
+      "id": "passadis",
+      "objectiu": "missio.rovell.obj.passadis",
+      "anells": "aproximacio-rovell",
+      "velocitatMax": 25,
+      "durant": [
+        {
+          "quan": {
+            "anells": "aproximacio-rovell",
+            "almenys": 3
+          },
+          "radio": [
+            "control-r-be"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "anells": "aproximacio-rovell"
+      }
+    },
+    {
+      "id": "aterrar",
+      "objectiu": "missio.rovell.obj.aterrar",
+      "durant": [
+        {
+          "als": 30,
+          "radio": [
+            "control-r-pista"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "atraca": "estacio-pad2",
+        "velocitat": 6
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "control-r-fet",
+            "juana-r-hola",
+            "juana-r-aire",
+            "juana-r-draga",
+            "juana-r-valvules",
+            "iri-r-algu",
+            "vet-r-clau"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "descarrega",
+      "objectiu": "missio.rovell.obj.descarrega",
+      "accio": "accio.descarrega",
+      "fetQuan": {
+        "mesura": "estacio-pad2",
+        "segons": 24
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "control-r-sortida"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sortir",
+      "objectiu": "missio.rovell.obj.sortir",
+      "fetQuan": {
+        "zona": "estacio-fora",
+        "qui": "jugador"
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "vet-r-acobla",
+            "vet-r-pista"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acoblar",
+      "objectiu": "missio.rovell.obj.acoblar",
+      "durant": [
+        {
+          "als": 40,
+          "radio": [
+            "iri-r-pista2"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "acobla": "cantimplora",
+        "segons": 3
+      }
+    }
+  ],
+  "enAcabar": [
+    {
+      "radio": [
+        "vet-r-ple",
+        "iri-r-anem"
+      ]
+    },
+    {
+      "dona": {
+        "credits": 120,
+        "merit": 2
+      }
+    }
+  ]
+}

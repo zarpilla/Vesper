@@ -1,0 +1,90 @@
+{
+  "id": "quatre-anys",
+  "temporada": "respira",
+  "numero": 1,
+  "titol": "missio.quatre-anys.titol",
+  "resum": "missio.quatre-anys.resum",
+  "sala": "terra2-hangar",
+  "inici": {
+    "lloc": "cantimplora",
+    "mirant": "corredor-ferrum",
+    "radio": [
+      "iri-q-surt",
+      "vet-q-anells"
+    ],
+    "efectes": [
+      {
+        "llumFar": "far-ferrum",
+        "posa": 100
+      }
+    ]
+  },
+  "nau": {
+    "nivell": 1
+  },
+  "cadires": [
+    {
+      "rol": "pilot",
+      "bot": null
+    },
+    {
+      "rol": "guia",
+      "bot": "iri",
+      "nau": "cantimplora"
+    }
+  ],
+  "fases": [
+    {
+      "id": "corredor",
+      "objectiu": "missio.quatre-anys.obj.corredor",
+      "anells": "corredor-ferrum",
+      "durant": [
+        {
+          "quan": {
+            "anells": "corredor-ferrum",
+            "almenys": 3
+          },
+          "radio": [
+            "iri-q-be"
+          ]
+        },
+        {
+          "quan": {
+            "anells": "corredor-ferrum",
+            "almenys": 5
+          },
+          "radio": [
+            "vet-q-draga",
+            "iri-q-mirem"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "anells": "corredor-ferrum"
+      }
+    },
+    {
+      "id": "far",
+      "objectiu": "missio.quatre-anys.obj.far",
+      "fetQuan": {
+        "zona": "far-ferrum",
+        "qui": "jugador"
+      }
+    }
+  ],
+  "enAcabar": [
+    {
+      "radio": [
+        "iri-q-far",
+        "vet-q-perara",
+        "vet-q-objecte",
+        "iri-q-benvinguda"
+      ]
+    },
+    {
+      "dona": {
+        "merit": 1
+      }
+    }
+  ]
+}

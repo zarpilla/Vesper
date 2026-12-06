@@ -1,0 +1,186 @@
+Joc d'espai en 3D al sistema de **Vesper**, quatre anys després d'[Aigua Verne](../aigua-verne/README.md): Kessel S.A., amb
+els diners dels inversors del Magnat, ha comprat els drets de l'aire; la seva Draga xucla l'aire de les llunes i apaga
+els fars de la Junta. La jugadora és una pilot nova; l'Iri i la Vet volen
+amb ella. Sense combat entre jugadors. La proposta sencera: [docs/idea-aire-kessel.html](../../docs/idea-aire-kessel.html).
+
+Ara mateix és un **prototip** amb set missions de la temporada 1, «Respira». **No hi ha armes**: a Mala Herba Soft
+no disparem contra naus. Les missions són de supervivència, de sabotatge contra la Draga i de fugir entre roques; les
+guardes et disparen, però només si et veuen, i les roques i les naus paren els trets.
+
+**La temporada és un viatge.** Entre missió i missió voles tu: el mapa (`Tab`) i el radar marquen on et criden, i la
+missió comença quan hi arribes. El creuer (`C`) fa els trajectes llargs i s'atura sol davant d'un obstacle, si hi ha
+guardes a prop o quan arribes. La partida es guarda al navegador (`vesper.temporada`). Amb `?missio=<id>` a l'adreça
+es prova una missió sola.
+
+- **1 · Quatre anys després** (`quatre-anys`): comença a terra, al hangar del moll 7 de Terra-2 (una sala feta amb
+  Blender), on tries l'indicatiu i la Vet et deixa una cosa «per si de cas». Després, seguir la Cantimplora pels anells
+  del corredor de la Junta. *Girar i accelerar.*
+- **2 · Per si de cas** (`per-si-de-cas`): sis peces per a la Vet entre les roques del cinturó, i acoblar-se a la
+  mànega de repostatge de la Cantimplora, a poc a poc. *Precisió i frenar.*
+- **3 · Bombones** (`bombones`): escortar la Juana mentre mesura l'aire de la Lluna Tèbia, amb l'Iri. Les guardes de la
+  Draga us vigilen de prop però no ataquen, i la Kessel parla. *Quedar-se al lloc; mirar la Draga.*
+- **4 · Sis** (`sis`): un dron avariat de la Draga demana auxili. Una decisió en ple vol (remolcar-lo o desmuntar-lo,
+  i es guarda); les guardes el venen a buscar i cal amagar-se entre les roques. *Remolc, decisió, amagar-se.*
+- **5 · Rovell** (`rovell`): passar pel corredor lent de l'Estació Rovell, aterrar a la plataforma 2 del moll,
+  descarregar, sortir i acoblar-se a la Cantimplora, que vola en òrbita. *Atracar de debò.*
+- **6 · El far de Ferrum** (`far-ferrum`): les xucladores es beuen la llum del far. Sense trets: t'hi acostes i els
+  tapes l'embut (`E`), i les guardes et busquen. *Sabotatge i esquivar.*
+- **7 · Vuit vàlvules** (`draga`): entrar per l'escull, esquivant les llanternes de les patrulles, obrir les vuit
+  vàlvules dels dipòsits de la Draga, aterrar a l'hangar de les guardes, obrir la mestra i fugir entre les roques.
+  *Sabotatge, sigil, fugida.*
+
+> No és un joc de Benne. És Three.js + TypeScript + Vite, a `vol/`, amb les seves pròpies dependències. No surt als
+> tests de l'arrel ni a `publica.yml`.
+
+## Com s'hi juga
+
+```bash
+cd games/vesper/vol && npm install   # la primera vegada
+npm run dev -w vesper                # des de l'arrel (o `npm run dev` dins vol/)
+npm run build -w vesper              # vol/dist/, amb camins relatius (serveix per a itch.io)
+```
+
+| | Ratolí i teclat | Comandament | Pantalla tàctil |
+|---|---|---|---|
+| Apuntar | El ratolí: com més lluny del centre, més gira (`M` l'apaga) | Palanca esquerra | Un dit a la meitat esquerra |
+| Rodolar | `A` `D` | Palanca dreta | — |
+| Gas | `W` `S`, roda | `LB` `RB` | Fix |
+| Turbo | Clic dret, `Maj` | `LT` | Botó «Turbo» |
+| Activar | `E` | `A` | Botó «Activa» |
+| Creuer | `C` | `Y` | Botó «Creuer» |
+| Mapa | `Tab` | `Back` | Botó «Mapa» |
+| Pausa | `Esc` | `Start` | Botó `II` |
+
+`Y` inverteix l'eix vertical. Les fletxes també apunten.
+
+## Què hi ha
+
+- **Vol 3D lliure d'arcade** ([ships.ts](vol/src/ships.ts)): la nau gira sobre els tres eixos i la velocitat segueix el
+  morro, amb una mica de lliscament. Turbo amb energia. Creuer a 700 per als viatges.
+- **Mapa i radar** ([mapa.ts](vol/src/mapa.ts)): el mapa de tot el sistema (planetes, estacions, la Draga, on et
+  criden) i un radar a la cantonada amb escala d'arrel quadrada (el que és a prop es veu bé, el que és lluny també hi surt).
+- **Les cadires** de la missió: la jugadora, i l'Iri i la Vet com a bots. Un bot i una persona piloten igual (omplen
+  uns `Controls`), així que una persona podrà ocupar la cadira d'un bot sense tocar la missió. La Vet et recarrega
+  l'escut si vola a prop.
+- **En Tomàs** (remolc): si et destrueixen, quedes en una càpsula, et remolca, i tornes amb la nau sencera.
+- **La Draga**: xucladores (lentes i grosses, es beuen la llum del far; si les tapes, se'n van), guardes que et cacen
+  (només disparen si et veuen; si et perden uns segons, et busquen i ho deixen córrer) i patrulles amb una llanterna:
+  si t'enfoca, salta l'alarma. La Draga mateixa és un model sencer, amb l'hangar obert.
+- **Atracar i acoblar-se**: a plataformes (el moll de l'Estació Rovell, l'hangar de la Draga) cal entrar-hi i posar-se
+  a sobre a poc a poc. La Cantimplora no et fica a dins: deixa anar una **mànega de repostatge** ([manega.ts](vol/src/manega.ts))
+  amb una cistella, i cal ficar-hi el morro a poc a poc i alineat, aturada o en vol.
+- **La ràdio**: l'Iri, la Vet, en Tomàs i la Kessel, amb text (encara sense veus).
+- **El món** ([world.ts](vol/src/world.ts)): Ferrum (amb les llums de les mines a la banda de nit), la Lluna Tèbia amb
+  l'aire que se n'escapa cap a una xucladora mare, Hèlix amb els anells i la Lluna Gris, Terra-2 molt lluny, el far i el
+  cinturó de roques (sis formes fetes amb soroll, que giren; fan mal si hi xoques). Les textures dels planetes les fa
+  [models/planetes.py](models/planetes.py) (`npm run planetes -w vesper`, uns 20 segons): soroll 3D sobre l'esfera,
+  cràters, bandes de gas i la tempesta d'Hèlix.
+
+## Models 3D (Blender, fet per la IA)
+
+Les naus es fan amb Blender **sense obrir-lo**: un programa en Python construeix el model i n'exporta un `.glb`.
+No cal saber Blender, però sí tenir-lo a l'ordinador on es fan els models (per jugar, no cal: els `.glb` són al
+repositori). Ara n'hi ha un de portable a `~/.local/opt/blender-5.2.5-linux-x64/` (si és en un altre lloc, `BLENDER=...`).
+
+```bash
+npm run models -w vesper              # tots els models
+RENDER=1 npm run models -w vesper     # i també un render de cada un (models/<nom>-render.jpg, per a portades)
+```
+
+| Model | Programa | Al joc |
+|---|---|---|
+| La Gavina | [gavina.py](models/blender/gavina.py) | La teva nau, i la de l'Iri i la Vet (amb el corall del seu color) |
+| Xucladora | [xucladora.py](models/blender/xucladora.py) | La nau grossa de la Draga, amb l'embut. En Sis (missió 4) és una de petita i grisa |
+| Guarda | [guarda.py](models/blender/guarda.py) | El caça de la Draga |
+| Far | [far.py](models/blender/far.py) | El far de Ferrum, amb l'anell que gira |
+| La Cantimplora | [cantimplora.py](models/blender/cantimplora.py) | La nau de l'Iri i la Vet (les proporcions del model canònic d'Aigua Verne). A la missió 1, la guia; a les altres, la mànega de repostatge; i al hangar de Terra-2 |
+| Estació Rovell | [estacio.py](models/blender/estacio.py) | L'estació de la Junta a l'òrbita de Ferrum: el pal, l'anell que gira i el moll amb tres plataformes (`pad1..3`, `boca_moll`) |
+| La Draga | [draga.py](models/blender/draga.py) | La nau gegant de la Kessel: la boca, els vuit dipòsits amb les vàlvules (`valvula1..8`), l'hangar de babord (`hangar`, `pad_hangar`, `valvula_mestra`) |
+
+Les peces comunes (paleta, bisells, booleans, perfils girats, tubs, rètols, l'ombra cuita als racons) són a
+[comu.py](models/blender/comu.py). El joc les carrega a [models.ts](vol/src/models.ts) i hi busca unes **marques**
+(objectes buits amb nom): `sortida*` (on posa la flama del motor), `cano*` (d'on surten els trets), `boca` (d'on surt el
+raig de la xucladora) i `anell` (el que gira al far). També toca uns materials pel nom: `coral` (el color de cada pilot),
+`far_llum` i `far_bombetes` (s'apaguen quan el far perd llum). Si un model no carrega, el joc fa servir les formes
+simples d'abans.
+
+**Xocs.** Els models grans (l'estació, la Draga) porten caixes i esferes de xoc buides: `col_*` (una caixa; l'escala
+és la meitat de cada mida) i `colesf_*` (una esfera; l'escala és el radi), que es fan amb `xoc()` i `xocesf()` de
+comu.py. El joc no hi deixa passar les naus, i també tallen la vista i els trets de les guardes.
+
+## Les sales (a terra)
+
+Les estacions, la Cantimplora i els planetes són **sales en 2D**, com les de les aventures d'Aigua Verne: s'hi mira,
+s'hi parla i s'hi tria, i el que es tria es guarda al navegador (`vesper.estat`) i surt després a la ràdio i al final
+(p. ex. l'indicatiu: «{indicatiu}, aquí l'Iri»). L'Iri i la Vet són els sprites d'Aigua Verne. El lector és
+[vol/src/sala.ts](vol/src/sala.ts).
+
+Cada sala té dues parts:
+
+- **L'art**, que fa un programa. Les sales noves es fan amb **Blender, pixelades a 48 colors**:
+  [sales/blender/terra2_hangar.py](sales/blender/terra2_hangar.py) construeix el hangar (amb els mateixos models de la
+  Cantimplora i la Gavina que surten a l'espai), en fa el render i apunta on queda cada cosa i la gent a la imatge
+  (peces comunes a [sala_comu.py](sales/blender/sala_comu.py)); [sales/blender/sala.py](sales/blender/sala.py) en fa
+  `game/sales/terra2-hangar/` (el fons pixelat, `sala.json` i els sprites). Tot plegat: `npm run sales -w vesper`
+  (un minut i mig). La previsualització amb la gent és a `sales/blender/sortida/<sala>/previa.png`.
+- **El contingut**, escrit a mà: [game/sales/terra2-hangar.json](game/sales/terra2-hangar.json). Les coses
+  (`nom`, `mira`, o `surt` per a la sortida), la gent (`parla`, cap on mira) i les converses: nodes amb `linies`
+  (`[qui, text]`, `null` és la narradora), `fixa` (valors a l'estat), `opcions` (amb `si`, `unCop`, `va`, `fi`) o `va`.
+
+## Una missió és un JSON
+
+[game/missions/far-ferrum.json](game/missions/far-ferrum.json), amb els textos a part a
+[game/textos/ca.json](game/textos/ca.json). El lector és [vol/src/mission.ts](vol/src/mission.ts).
+
+| Camp | Què és |
+|---|---|
+| `numero`, `resum` | L'ordre dins la temporada i el text del menú |
+| `trobada`, `crida` | On comença quan s'hi arriba volant (un lloc) i la ràdio que et crida cap allà. Sense `trobada`, comença on acaba l'anterior |
+| `sala` | Si comença a terra: la sala (game/sales/) abans de volar |
+| `inici` | On comença (`lloc`), cap on mira (`mirant`), les primeres línies de `radio` i `efectes` |
+| `nau.nivell` | Les condicions de la nau per a tothom qui hi entri |
+| `cadires` | Els rols; `bot` diu qui l'ocupa si no hi ha ningú (`null` és la jugadora): `iri`, `vet`, `juana`, `tomas`. Amb `nau`, una altra nau (l'Iri amb la Cantimplora); amb `segueix: "fase"`, el bot va al lloc de cada fase i s'hi espera (la Juana) |
+| `aparcades[]` | Naus aturades (la Cantimplora): `nau`, `lloc`, `mirant`, i els llocs que s'hi creen, `atrac` i `aprop`. Amb `vol` (`velocitat`, `radi`), la nau vola en cercle al voltant del lloc. Amb una mànega, s'hi acobla amb la condició `acobla` |
+| `objectes[]` | Coses de la missió a l'espai, que es poden remolcar: `id`, `model` (`sis`), `lloc`, `nom`, `dit` («en Sis») |
+| `reaparicio` | On tornes si et destrueixen (per defecte, al costat del far) |
+| `mostra[]` | Files de més a la pantalla final: `etiqueta` i `valor`, amb valors de l'estat («{sisNom}») |
+| `fases[]` | En ordre. Cadascuna té `objectiu` i `fetQuan`, i opcionalment `anells` (la ruta que es veu), `peces` (les que es poden recollir), `remolca` (un objecte, enganxat al cable), `accio` (el text de l'avís), `velocitatMax` (un límit, com al corredor de l'estació), `tria` (una decisió en vol), `onades`, `durant`, `fallaQuan`, `siFalla`, `enAcabar`, i `seguent` o `fi` (per a les branques) |
+| `tria` | `pregunta` i `opcions[]` (`text`, `fixa`, `radio`, `va`: la fase on es va). El joc s'atura fins que es tria, i s'obre quan la ràdio calla |
+| `onades[]` | `als` (segons des que comença la fase), `naus` (`{ "xucladora": 3 }`), `des_de` (un lloc), `actitud` (`mira`: vigilen sense atacar; `patrulla`: fan una ronda amb la llanterna i, si et veuen, donen l'alarma i et cacen) |
+| `durant[]` | Ràdio a un moment (`als`) o quan es compleix una condició (`quan`) |
+| `siFalla` | `radio`, `efectes` i `tornaA` (la fase on es torna) |
+| `enAcabar` | Efectes: `radio`, `llumFar` (`posa` o `suma`), `dona` (`credits`, `merit`, `modul`), `fixa` (a l'estat), `amaga` (un objecte) |
+
+Condicions, amb la forma de les del narrative-core: `zona` (+ `qui`: `jugador` o `qualsevol`), `onadesAcabades`,
+`interaccio`, `llumFar` (+ `menysDe` / `almenys`), `anells` (una ruta passada sencera, o `almenys` tants anells),
+`peces` (igual), `mesura` (un lloc i els `segons` que cal ser-hi: la feina avança només mentre hi ets, amb una barra),
+`atraca` (al punt d'atracada per sota d'una `velocitat`, per defecte 12), `acobla` (el morro a la cistella d'una
+mànega, lent i alineat, durant uns `segons`), `amagada` (tants segons sense que cap guarda et vegi ni en tingui cap a
+menys de 300), `remolcant` (un objecte, enganxat), `estat`
+(+ `es`: el que s'ha triat), i `all` / `any` / `not`. Les línies de ràdio poden dur valors de l'estat entre claus; si en falta un, la línia no es diu.
+
+Els llocs (`far-ferrum`, `cantimplora`, `cinturo-ferrum`, `lluna-tebia`, `estacio-aprop`, `estacio-pad2`,
+`escull-entrada`, `draga-pad`, `draga-valvula1`...), les rutes d'anells (`corredor-ferrum`) i els grups de peces (`cinturo-ferrum`) els defineix el món, a
+[world.ts](vol/src/world.ts).
+
+## Provar-lo sense jugar
+
+El joc es deixa a `window.__vesper`. Amb `__vesper.step(1/30)` avança un pas sense esperar el navegador (el navegador
+sense pantalla de `/revisa-joc` gairebé no fa córrer `requestAnimationFrame`):
+
+```js
+const g = __vesper; g.start();
+for (let i = 0; i < 30 * 60; i++) g.step(1 / 30);   // un minut de joc
+g.mission.phase; g.far.llum; g.radio.current;
+g.step(1 / 30, false);                                // sense dibuixar: molt més de pressa
+g.closeTria(0);                                       // tria la primera opció d'una decisió
+```
+
+## Què falta (per ordre)
+
+1. Que una persona hi jugui i digui si és divertit: el vol, atracar, la mànega, amagar-se de les guardes.
+2. So: motors, trets de les guardes, la ràdio. I veus.
+3. Més models: la nau de la Juana, en Sis de debò, la càpsula i el remolc d'en Tomàs, les patrulles amb llanterna.
+4. Validar les missions amb un esquema, com fa `tools/validate.ts` amb els altres jocs.
+5. La missió 8 de la temporada; més llocs on aterrar (la Lluna Tèbia, Hèlix); més sales de Blender.
+6. Que les decisions (en Sis, l'indicatiu, què t'endús) es notin a les missions següents.

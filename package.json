@@ -1,0 +1,13 @@
+{
+  "name": "vesper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run dev --prefix vol",
+    "build": "npm run build --prefix vol",
+    "models": "for m in gavina xucladora guarda far cantimplora estacio draga; do ${BLENDER:-$HOME/.local/opt/blender-5.2.5-linux-x64/blender} -b -P models/blender/$m.py -- ${RENDER:+--render} || exit 1; done",
+    "planetes": "python3 models/planetes.py",
+    "sales": "for s in terra2_hangar; do ${BLENDER:-$HOME/.local/opt/blender-5.2.5-linux-x64/blender} -b -P sales/blender/$s.py || exit 1; python3 sales/blender/sala.py $(echo $s | tr _ -) || exit 1; done"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "id": "far-ferrum",
+  "temporada": "respira",
+  "numero": 6,
+  "titol": "missio.far-ferrum.titol",
+  "resum": "missio.far-ferrum.resum",
+  "inici": {
+    "lloc": "ferrum-aproximacio",
+    "mirant": "far-ferrum",
+    "radio": [
+      "iri-hola",
+      "vet-vibracio",
+      "iri-revisio",
+      "vet-quatre"
+    ]
+  },
+  "nau": {
+    "nivell": 1
+  },
+  "cadires": [
+    {
+      "rol": "pilot",
+      "bot": null
+    },
+    {
+      "rol": "ajuda",
+      "bot": "iri"
+    },
+    {
+      "rol": "escut",
+      "bot": "vet"
+    },
+    {
+      "rol": "remolc",
+      "bot": "tomas"
+    }
+  ],
+  "fases": [
+    {
+      "id": "arribar",
+      "objectiu": "missio.far-ferrum.obj.arribar",
+      "fetQuan": {
+        "zona": "far-ferrum",
+        "qui": "jugador"
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "vet-perd-llum",
+            "iri-contactes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tapar",
+      "objectiu": "missio.far-ferrum.obj.tapar",
+      "onades": [
+        {
+          "als": 3,
+          "naus": {
+            "xucladora": 3
+          },
+          "des_de": "helix"
+        },
+        {
+          "als": 50,
+          "naus": {
+            "xucladora": 2,
+            "guarda": 3
+          },
+          "des_de": "helix"
+        }
+      ],
+      "durant": [
+        {
+          "als": 6,
+          "radio": [
+            "vet-f-taps"
+          ]
+        },
+        {
+          "als": 22,
+          "radio": [
+            "kessel-bon-dia",
+            "kessel-auditoria",
+            "iri-auditoria"
+          ]
+        },
+        {
+          "als": 53,
+          "radio": [
+            "vet-piquen",
+            "iri-vesper"
+          ]
+        },
+        {
+          "quan": {
+            "llumFar": "far-ferrum",
+            "menysDe": 35
+          },
+          "radio": [
+            "vet-mig-gas"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "onadesAcabades": true
+      },
+      "fallaQuan": {
+        "llumFar": "far-ferrum",
+        "menysDe": 1
+      },
+      "siFalla": {
+        "radio": [
+          "iri-apagat",
+          "vet-cargols"
+        ],
+        "efectes": [
+          {
+            "llumFar": "far-ferrum",
+            "posa": 60
+          }
+        ],
+        "tornaA": "tapar"
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "vet-net"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "encendre",
+      "objectiu": "missio.far-ferrum.obj.encendre",
+      "fetQuan": {
+        "interaccio": "far-ferrum-anell"
+      }
+    }
+  ],
+  "enAcabar": [
+    {
+      "llumFar": "far-ferrum",
+      "posa": 100
+    },
+    {
+      "radio": [
+        "iri-llum-verda",
+        "kessel-cost",
+        "vet-apuntat"
+      ]
+    },
+    {
+      "dona": {
+        "credits": 400,
+        "merit": 3,
+        "modul": "escut-reflector"
+      }
+    }
+  ],
+  "crida": [
+    "iri-f-crida"
+  ]
+}

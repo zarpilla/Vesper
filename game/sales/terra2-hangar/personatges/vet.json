@@ -1,0 +1,41 @@
+{
+ "w": 59,
+ "h": 104,
+ "feet": {
+  "x": 30,
+  "y": 100
+ },
+ "artScale": 1,
+ "tags": {
+  "IdleD": {
+   "from": 0,
+   "count": 4,
+   "ms": 100
+  },
+  "IdleDL": {
+   "from": 4,
+   "count": 4,
+   "ms": 100
+  },
+  "TalkD": {
+   "from": 8,
+   "count": 2,
+   "ms": 100
+  },
+  "TalkDL": {
+   "from": 10,
+   "count": 2,
+   "ms": 100
+  },
+  "BlinkD": {
+   "from": 12,
+   "count": 2,
+   "ms": 100
+  },
+  "BlinkDL": {
+   "from": 14,
+   "count": 2,
+   "ms": 100
+  }
+ }
+}

@@ -1,0 +1,145 @@
+/** La interfície damunt del 3D: tot és HTML, així es llegeix bé a qualsevol mida i es tradueix fàcil. */
+import * as THREE from 'three';
+
+const $ = (id: string) => document.getElementById(id) as HTMLElement;
+
+export interface Marker {
+  pos: THREE.Vector3;
+  label: string;
+  cls: string;
+}
+
+export class Hud {
+  private readonly objText = $('objtext');
+  private readonly obj = $('obj');
+  private readonly rname = $('rname');
+  private readonly rtext = $('rtext');
+  private readonly radioBox = $('radio');
+  private readonly farbar = $('farbar');
+  private readonly farpct = $('farpct');
+  private readonly shield = $('b-escut');
+  private readonly hull = $('b-buc');
+  private readonly boost = $('b-turbo');
+  private readonly speed = $('speed');
+  private readonly gas = $('gas');
+  private readonly cross = $('crosshair');
+  private readonly reticle = $('reticle');
+  private readonly promptEl = $('prompt');
+  private readonly bannerEl = $('banner');
+  private readonly vignette = $('vignette');
+  private readonly markersEl = $('markers');
+  private readonly pool: HTMLElement[] = [];
+  private readonly v = new THREE.Vector3();
+
+  objective(text: string | null) {
+    this.obj.classList.toggle('hidden', !text);
+    if (text) {
+      this.objText.textContent = text;
+      this.obj.classList.remove('flash');
+      void this.obj.offsetWidth;
+      this.obj.classList.add('flash');
+    }
+  }
+
+  radio(name: string | null, color = '', text = '') {
+    this.radioBox.classList.toggle('hidden', !name);
+    if (!name) return;
+    this.rname.textContent = name;
+    this.rname.style.color = color;
+    this.radioBox.style.borderColor = color;
+    this.rtext.textContent = text;
+  }
+
+  bars(shield: number, hull: number, boost: number, speed: number, gas: number) {
+    this.shield.style.width = `${shield * 100}%`;
+    this.hull.style.width = `${hull * 100}%`;
+    this.hull.classList.toggle('low', hull < 0.35);
+    this.boost.style.width = `${boost * 100}%`;
+    this.speed.textContent = `${Math.round(speed)}`;
+    this.gas.style.height = `${gas * 100}%`;
+  }
+
+  far(llum: number) {
+    this.farbar.style.width = `${llum}%`;
+    this.farbar.classList.toggle('low', llum < 35);
+    this.farpct.textContent = `${Math.round(llum)}%`;
+  }
+
+  /** Posa un element a la posició de pantalla d'un punt 3D. Torna si és visible. */
+  private project(p: THREE.Vector3, cam: THREE.Camera, w: number, h: number): { x: number; y: number; on: boolean } {
+    this.v.copy(p).project(cam);
+    let x = (this.v.x + 1) / 2 * w, y = (1 - this.v.y) / 2 * h;
+    const behind = this.v.z > 1;
+    if (behind) {
+      x = w - x;
+      y = h - y;
+    }
+    const m = 36;
+    const on = !behind && x > m && x < w - m && y > m && y < h - m;
+    if (!on) {
+      let dx = x - w / 2, dy = y - h / 2;
+      if (behind && Math.hypot(dx, dy) < 1) dy = 1;
+      const s = Math.min((w / 2 - m) / Math.abs(dx || 1e-6), (h / 2 - m) / Math.abs(dy || 1e-6));
+      x = w / 2 + dx * s;
+      y = h / 2 + dy * s;
+    }
+    return { x, y, on };
+  }
+
+  markers(list: Marker[], cam: THREE.Camera, from: THREE.Vector3, w: number, h: number) {
+    while (this.pool.length < list.length) {
+      const d = document.createElement('div');
+      d.className = 'mk';
+      d.innerHTML = '<i></i><span></span>';
+      this.markersEl.appendChild(d);
+      this.pool.push(d);
+    }
+    this.pool.forEach((d, i) => {
+      const m = list[i];
+      if (!m) {
+        d.style.display = 'none';
+        return;
+      }
+      const r = this.project(m.pos, cam, w, h);
+      d.style.display = '';
+      d.className = `mk ${m.cls}${r.on ? '' : ' edge'}`;
+      d.style.transform = `translate(${r.x}px, ${r.y}px)`;
+      const dist = Math.round(from.distanceTo(m.pos));
+      // A la vora només hi ha lloc per a la fletxa; el nom, només el del far (perquè no s'hi trepitgin).
+      (d.lastChild as HTMLElement).textContent = r.on ? `${m.label} · ${dist} m` : m.cls === 'far' ? m.label : '';
+    });
+  }
+
+  crosshair(p: THREE.Vector3, cam: THREE.Camera, w: number, h: number, locked: boolean) {
+    const r = this.project(p, cam, w, h);
+    this.cross.style.transform = `translate(${r.x}px, ${r.y}px)`;
+    this.cross.classList.toggle('lock', locked);
+  }
+
+  mouseReticle(x: number | null, y = 0) {
+    this.reticle.style.display = x === null ? 'none' : '';
+    if (x !== null) this.reticle.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  prompt(text: string | null) {
+    this.promptEl.classList.toggle('hidden', !text);
+    if (text) this.promptEl.textContent = text;
+  }
+
+  banner(text: string | null) {
+    this.bannerEl.classList.toggle('hidden', !text);
+    if (text) this.bannerEl.textContent = text;
+  }
+
+  hurt() {
+    this.vignette.classList.remove('hit');
+    void this.vignette.offsetWidth;
+    this.vignette.classList.add('hit');
+  }
+
+  hitConfirm() {
+    this.cross.classList.remove('hit');
+    void this.cross.offsetWidth;
+    this.cross.classList.add('hit');
+  }
+}

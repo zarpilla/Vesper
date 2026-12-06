@@ -1,0 +1,140 @@
+{
+  "id": "per-si-de-cas",
+  "temporada": "respira",
+  "numero": 2,
+  "titol": "missio.per-si-de-cas.titol",
+  "resum": "missio.per-si-de-cas.resum",
+  "inici": {
+    "lloc": "cantimplora-sortida",
+    "mirant": "cinturo-ferrum",
+    "radio": [
+      "vet-p-llista",
+      "iri-p-pont",
+      "vet-p-roques"
+    ]
+  },
+  "nau": {
+    "nivell": 1
+  },
+  "cadires": [
+    {
+      "rol": "pilot",
+      "bot": null
+    },
+    {
+      "rol": "ajuda",
+      "bot": "vet"
+    }
+  ],
+  "aparcades": [
+    {
+      "nau": "cantimplora",
+      "lloc": "cantimplora",
+      "mirant": "far-ferrum",
+      "aprop": "cantimplora-aprop"
+    }
+  ],
+  "reaparicio": "cantimplora-sortida",
+  "fases": [
+    {
+      "id": "peces",
+      "objectiu": "missio.per-si-de-cas.obj.peces",
+      "peces": "cinturo-ferrum",
+      "durant": [
+        {
+          "quan": {
+            "peces": "cinturo-ferrum",
+            "almenys": 1
+          },
+          "radio": [
+            "vet-p-una"
+          ]
+        },
+        {
+          "quan": {
+            "peces": "cinturo-ferrum",
+            "almenys": 3
+          },
+          "radio": [
+            "vet-p-tres",
+            "iri-p-tres"
+          ]
+        },
+        {
+          "quan": {
+            "peces": "cinturo-ferrum",
+            "almenys": 5
+          },
+          "radio": [
+            "vet-p-cinc"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "peces": "cinturo-ferrum"
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "vet-p-totes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tornar",
+      "objectiu": "missio.per-si-de-cas.obj.tornar",
+      "fetQuan": {
+        "zona": "cantimplora-aprop",
+        "qui": "jugador"
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "vet-p-manega",
+            "iri-p-pintura"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acoblar",
+      "objectiu": "missio.per-si-de-cas.obj.acoblar",
+      "durant": [
+        {
+          "als": 25,
+          "radio": [
+            "vet-p-pista"
+          ]
+        },
+        {
+          "als": 60,
+          "radio": [
+            "iri-p-pista2"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "acobla": "cantimplora",
+        "segons": 3
+      }
+    }
+  ],
+  "enAcabar": [
+    {
+      "radio": [
+        "vet-p-dins",
+        "iri-p-que-son",
+        "vet-p-per-si"
+      ]
+    },
+    {
+      "dona": {
+        "merit": 1
+      }
+    }
+  ],
+  "crida": [
+    "iri-p-crida"
+  ]
+}

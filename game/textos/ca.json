@@ -1,0 +1,725 @@
+{
+  "textos": {
+    "missio.far-ferrum.titol": "El far de Ferrum",
+    "missio.far-ferrum.obj.arribar": "Vola fins al far de Ferrum, el llum verd",
+    "missio.far-ferrum.obj.encendre": "Acosta't a l'anell del far i reencén-lo",
+    "modul.escut-reflector": "Escut reflector",
+    "lloc.far-ferrum": "Far de Ferrum",
+    "nau.xucladora": "Xucladora",
+    "nau.guarda": "Guarda",
+    "missio.far-ferrum.resum": "La Draga vol apagar el far de Ferrum amb xucladores. No tens armes: acosta't a cada xucladora i tapa-li la boca. Les guardes et dispararan; la Vet et cobreix i en Tomàs et recull.",
+    "missio.quatre-anys.titol": "Quatre anys després",
+    "missio.quatre-anys.resum": "Comences al moll 7 de Terra-2, on t'esperen l'Iri, la Vet i la teva Gavina nova. Després, a l'òrbita, segueixes la Cantimplora pel corredor de la Junta.",
+    "missio.quatre-anys.obj.corredor": "Segueix la Cantimplora: passa pel mig dels anells del corredor",
+    "missio.quatre-anys.obj.far": "Arriba al far de Ferrum",
+    "nau.cantimplora": "Cantimplora",
+    "missio.per-si-de-cas.titol": "Per si de cas",
+    "missio.per-si-de-cas.resum": "La Vet necessita peces del cinturó de Ferrum. Busca-les entre les roques i torna a la Cantimplora: t'hi acobles a la mànega de repostatge, a poc a poc.",
+    "missio.per-si-de-cas.obj.peces": "Recull les sis peces del cinturó, entre les roques",
+    "missio.per-si-de-cas.obj.tornar": "Torna a la Cantimplora",
+    "missio.bombones.titol": "Bombones",
+    "missio.bombones.resum": "La Juana vol mesurar quant aire li queda a la Lluna Tèbia. Escorta-la amb l'Iri. La Draga hi és, i mira.",
+    "missio.bombones.obj.anar": "Escorta la Juana fins al primer punt de mesura, a la Lluna Tèbia",
+    "missio.bombones.obj.mesura": "Queda't al punt mentre la Juana mesura l'aire",
+    "missio.bombones.obj.anar2": "Acompanya la Juana fins al raig de la Draga",
+    "missio.bombones.obj.mesura3": "L'últim punt: dalt de tot de la lluna",
+    "missio.bombones.obj.tornar": "Torna amb la Juana al far de Ferrum",
+    "missio.sis.titol": "Sis",
+    "missio.sis.resum": "Un dron avariat de la Draga demana ajuda per ràdio. Busca'l entre les roques i decideix què en fas. Després vindran les guardes: no tens armes, així que tocarà amagar-se.",
+    "missio.sis.obj.trobar": "Troba el senyal d'auxili, entre les roques del cinturó",
+    "missio.sis.obj.triar": "Decideix què en fas",
+    "missio.sis.tria": "Què en fas, d'en Sis?",
+    "missio.sis.tria.remolca": "Remolca'l fins a la Cantimplora (aniràs més lenta).",
+    "missio.sis.tria.desmunta": "Desmunta'l aquí mateix: la Vet en vol les peces.",
+    "missio.sis.obj.remolcar": "Les guardes venen a buscar en Sis. Fuig amb ell al cable i amaga't entre les roques fins que et perdin",
+    "missio.sis.obj.desmuntar": "Queda't al costat d'en Sis mentre la Vet el desmunta. Afanya't: venen guardes",
+    "accio.far": "per reencendre el far",
+    "accio.mesura": "La Juana mesura l'aire",
+    "accio.desmunta": "La Vet desmunta en Sis",
+    "lloc.cantimplora-aprop": "Cantimplora",
+    "lloc.lluna-mesura-1": "Punt de mesura 1",
+    "lloc.lluna-mesura-2": "Punt de mesura 2",
+    "lloc.lluna-mesura-3": "Punt de mesura 3",
+    "lloc.sis": "Sis",
+    "nau.juana": "Juana",
+    "missio.per-si-de-cas.obj.acoblar": "Acobla't a la mànega de la Cantimplora: el morro dins la cistella, recta i a poc a poc",
+    "missio.sis.obj.portar": "Porta en Sis fins a la Cantimplora",
+    "missio.sis.obj.fugir": "Guardes! Fuig i amaga't entre les roques fins que et perdin",
+    "missio.sis.obj.acoblar": "Torna a la Cantimplora i acobla't a la mànega",
+    "missio.rovell.titol": "El moll de Rovell",
+    "missio.rovell.resum": "La Juana t'espera a l'Estació Rovell, a l'òrbita de Ferrum. Entra al moll pel passadís de llums, a poc a poc, i atura't a la plataforma 2. Després, acobla't a la Cantimplora en ple vol.",
+    "missio.rovell.obj.passadis": "Entra al moll pel passadís d'anells, a menys de 25",
+    "missio.rovell.obj.aterrar": "Atura't damunt la plataforma 2 (a menys de 6)",
+    "missio.rovell.obj.descarrega": "Queda't a la plataforma mentre descarreguen les peces de la Vet",
+    "missio.rovell.obj.sortir": "Surt del moll (a poc a poc: les parets piquen)",
+    "missio.rovell.obj.acoblar": "La Cantimplora fa voltes davant l'estació: acobla't a la mànega en ple vol. Iguala-li la velocitat",
+    "missio.far-ferrum.obj.tapar": "Tapa les xucladores: acosta-t'hi i prem E. Les guardes disparen: posa roques entremig",
+    "missio.draga.titol": "Vuit vàlvules",
+    "missio.draga.resum": "La Draga és a la Lluna Gris, amb vuit dipòsits plens de l'aire de la Lluna Tèbia. Arriba-hi d'amagat per l'escull, obre les vàlvules sense que les patrulles et vegin, entra a l'hangar per la vàlvula mestra, i fuig entre les roques fins a la Cantimplora.",
+    "missio.draga.obj.escull": "Travessa l'escull fins a la Draga. Les patrulles porten llanterna: no t'hi posis davant",
+    "missio.draga.obj.valvules": "Obre les vuit vàlvules dels dipòsits (les rodes grogues). Si et veuen, amaga't",
+    "missio.draga.obj.hangar": "Entra a l'hangar de babord i atura't a la plataforma vermella (a menys de 6)",
+    "missio.draga.obj.mestra": "Obre la vàlvula mestra, al fons de l'hangar",
+    "missio.draga.obj.fugir": "Fuig! Surt de l'hangar i amaga't entre les roques de l'escull fins que et perdin",
+    "missio.draga.obj.acoblar": "La Cantimplora t'espera darrere l'escull: acobla't a la mànega",
+    "accio.valvula": "per obrir la vàlvula",
+    "accio.mestra": "per obrir la vàlvula mestra",
+    "accio.descarrega": "Descarreguen les peces de la Vet",
+    "lloc.cantimplora": "La Cantimplora",
+    "lloc.cantimplora-sortida": "La Cantimplora",
+    "lloc.lluna-cami": "Camí de la Lluna Tèbia",
+    "lloc.ferrum-aproximacio": "Far de Ferrum",
+    "lloc.estacio-aprop": "Estació Rovell",
+    "lloc.estacio-boca": "Boca del moll",
+    "lloc.estacio-fora": "Fora del moll",
+    "lloc.estacio-pad1": "Plataforma 1",
+    "lloc.estacio-pad2": "Plataforma 2",
+    "lloc.estacio-pad3": "Plataforma 3",
+    "lloc.escull-entrada": "L'escull de la Gris",
+    "lloc.escull-gris": "L'escull de la Gris",
+    "lloc.draga": "La Draga",
+    "lloc.draga-mestra": "Vàlvula mestra",
+    "lloc.draga-pad": "Plataforma de l'hangar",
+    "lloc.draga-hangar": "Hangar de la Draga",
+    "lloc.draga-valvula1": "Vàlvula 1",
+    "lloc.draga-valvula2": "Vàlvula 2",
+    "lloc.draga-valvula3": "Vàlvula 3",
+    "lloc.draga-valvula4": "Vàlvula 4",
+    "lloc.draga-valvula5": "Vàlvula 5",
+    "lloc.draga-valvula6": "Vàlvula 6",
+    "lloc.draga-valvula7": "Vàlvula 7",
+    "lloc.draga-valvula8": "Vàlvula 8"
+  },
+  "radio": {
+    "iri-hola": {
+      "qui": "iri",
+      "text": "{indicatiu}, aquí l'Iri, des de la Cantimplora. Aquell llum verd és el far de Ferrum: hi anem."
+    },
+    "vet-vibracio": {
+      "qui": "vet",
+      "text": "Si notes una vibració a l'esquerra, és normal. Si la notes a la dreta, avisa'm."
+    },
+    "iri-revisio": {
+      "qui": "iri",
+      "text": "La Vet t'ha revisat la nau tres vegades."
+    },
+    "vet-quatre": {
+      "qui": "vet",
+      "text": "Quatre."
+    },
+    "vet-perd-llum": {
+      "qui": "vet",
+      "text": "El far perd llum. Alguna cosa li xucla l'energia."
+    },
+    "iri-contactes": {
+      "qui": "iri",
+      "text": "Contactes des de Hèlix. Xucladores de la Draga. Que no s'acostin al far."
+    },
+    "kessel-bon-dia": {
+      "qui": "kessel",
+      "text": "Bon dia, pilots. Us parla Kessel S.A. Aquest far fa servir aire que no consta com a pagat."
+    },
+    "kessel-auditoria": {
+      "qui": "kessel",
+      "text": "No és res personal. És una auditoria."
+    },
+    "iri-auditoria": {
+      "qui": "iri",
+      "text": "Doncs l'auditem a taps."
+    },
+    "vet-piquen": {
+      "qui": "vet",
+      "text": "I ara guardes, que disparen. Posa roques entremig, i jo et recarrego l'escut."
+    },
+    "iri-vesper": {
+      "qui": "iri",
+      "text": "Vesper vol dir eixam de vespes. Les vespes no disparen: piquen on fa mal."
+    },
+    "vet-mig-gas": {
+      "qui": "vet",
+      "text": "El far és a mig gas! Les xucladores primer: tapa-les!"
+    },
+    "iri-apagat": {
+      "qui": "iri",
+      "text": "S'ha apagat. Tranquil·la: la Vet l'engega i tornem-hi."
+    },
+    "vet-cargols": {
+      "qui": "vet",
+      "text": "Tres cargols i paciència. Ja torna a fer llum."
+    },
+    "vet-net": {
+      "qui": "vet",
+      "text": "Net. Acosta't a l'anell del far i reencén-lo. Amb carinyo."
+    },
+    "iri-llum-verda": {
+      "qui": "iri",
+      "text": "Llum verda a Ferrum. Bona feina, pilot."
+    },
+    "kessel-cost": {
+      "qui": "kessel",
+      "text": "Interessant. Ho apuntaré com a cost operatiu."
+    },
+    "vet-apuntat": {
+      "qui": "vet",
+      "text": "...Ens ha apuntat."
+    },
+    "tomas-remolc": {
+      "qui": "tomas",
+      "text": "Càpsula localitzada! Et remolco fins al far. No miris els meus menús."
+    },
+    "vet-escut": {
+      "qui": "vet",
+      "text": "Et recarrego l'escut. No el gastis tot de cop."
+    },
+    "iri-retira": {
+      "qui": "iri",
+      "text": "M'han tocat. Me'n vaig a reparar, ara torno."
+    },
+    "vet-retira": {
+      "qui": "vet",
+      "text": "Em retiro un moment. Tinc un cargol a la mà i cap forat."
+    },
+    "iri-q-surt": {
+      "qui": "iri",
+      "text": "{indicatiu}, aquí l'Iri, des del pont de la Cantimplora. Tu darrere nostre, i passa pel mig dels anells."
+    },
+    "vet-q-anells": {
+      "qui": "vet",
+      "text": "Si et perds, busca l'anell que brilla més. O la nau verda i grossa: som nosaltres."
+    },
+    "iri-q-be": {
+      "qui": "iri",
+      "text": "Molt bé! Ara una mica més de gas. El corredor fa corbes."
+    },
+    "vet-q-draga": {
+      "qui": "vet",
+      "text": "Allò vermell que xucla la Lluna Tèbia és la Draga, de la Kessel."
+    },
+    "iri-q-mirem": {
+      "qui": "iri",
+      "text": "Avui només mirem. I ens en recordem."
+    },
+    "iri-q-far": {
+      "qui": "iri",
+      "text": "El far de Ferrum. Llum verda: tot en ordre."
+    },
+    "vet-q-perara": {
+      "qui": "vet",
+      "text": "Per ara."
+    },
+    "vet-q-objecte": {
+      "qui": "vet",
+      "text": "I {objecteNom}, me l'apunto. Per si de cas."
+    },
+    "iri-q-benvinguda": {
+      "qui": "iri",
+      "text": "Benvinguda a la Junta, {indicatiu}."
+    },
+    "vet-p-llista": {
+      "qui": "vet",
+      "text": "{indicatiu}, aquí la Vet. Necessito peces del cinturó de Ferrum. Sis. Ni una més."
+    },
+    "iri-p-pont": {
+      "qui": "iri",
+      "text": "Jo em quedo al pont. Algú ha de vigilar el cafè."
+    },
+    "vet-p-roques": {
+      "qui": "vet",
+      "text": "Les peces brillen groc. Les roques no brillen, però piquen. Compte."
+    },
+    "vet-p-una": {
+      "qui": "vet",
+      "text": "Una! És una vàlvula. O un formatge. Ja ho miraré."
+    },
+    "vet-p-tres": {
+      "qui": "vet",
+      "text": "La meitat. Aquesta fa soroll quan la sacseges. Bon senyal."
+    },
+    "iri-p-tres": {
+      "qui": "iri",
+      "text": "Per a què les vols, Vet?"
+    },
+    "vet-p-cinc": {
+      "qui": "vet",
+      "text": "Una més i tornem."
+    },
+    "vet-p-totes": {
+      "qui": "vet",
+      "text": "Totes sis. Torna a la Cantimplora, que ara ve el difícil."
+    },
+    "iri-p-pintura": {
+      "qui": "iri",
+      "text": "Si li dones un cop a la cistella, la Vet t'ho cobrarà en cargols."
+    },
+    "vet-p-pista": {
+      "qui": "vet",
+      "text": "Posa't darrere la Cantimplora, una mica per sota, mirant la mànega. Quan l'anell de llum sigui al mig, avança fluix."
+    },
+    "vet-p-dins": {
+      "qui": "vet",
+      "text": "Acoblada! Bona feina, {indicatiu}. Ja et passo l'aire."
+    },
+    "iri-p-que-son": {
+      "qui": "iri",
+      "text": "I doncs? Per a què són, totes aquestes peces?"
+    },
+    "vet-p-per-si": {
+      "qui": "vet",
+      "text": "Per si de cas."
+    },
+    "juana-b-hola": {
+      "qui": "juana",
+      "text": "Bon dia, {indicatiu}. Sóc la Juana, de la Junta. Avui mesurem aire."
+    },
+    "iri-b-juana": {
+      "qui": "iri",
+      "text": "La Juana va fundar la Junta amb en Ramon. Fa quatre anys, la vam ajudar a fer ploure."
+    },
+    "juana-b-mesura": {
+      "qui": "juana",
+      "text": "Tres punts a la Lluna Tèbia. Jo mesuro; tu vigila, i no t'allunyis."
+    },
+    "juana-b-punt1": {
+      "qui": "juana",
+      "text": "Primer punt. Quedeu-vos a prop mentre mesuro."
+    },
+    "iri-b-guardes": {
+      "qui": "iri",
+      "text": "Guardes de la Draga. Ens miren."
+    },
+    "iri-b-no-dispar": {
+      "qui": "iri",
+      "text": "Ni un tret, {indicatiu}. Avui només mirem. I ens en recordem."
+    },
+    "kessel-b-gratuit": {
+      "qui": "kessel",
+      "text": "Bon dia, Junta. Mesurar és gratuït. De moment."
+    },
+    "juana-b-dada1": {
+      "qui": "juana",
+      "text": "Aire a 0,7 atmosferes. L'any passat n'hi havia 1,1."
+    },
+    "iri-b-seguent": {
+      "qui": "iri",
+      "text": "El segon punt és al costat del raig. Allà on xuclen."
+    },
+    "juana-b-raig": {
+      "qui": "juana",
+      "text": "Ja hi som. No us acosteu més al raig: s'ho empassa tot."
+    },
+    "kessel-b-plaer": {
+      "qui": "kessel",
+      "text": "Senyora Juana. Quin plaer. Aquesta lluna és nostra des de dimarts."
+    },
+    "juana-b-ningu": {
+      "qui": "juana",
+      "text": "Les llunes no són de ningú."
+    },
+    "kessel-b-contracte": {
+      "qui": "kessel",
+      "text": "Ara sí. Hi ha un contracte. Els nostres inversors en tenen una còpia emmarcada."
+    },
+    "iri-b-mans": {
+      "qui": "iri",
+      "text": "Tranquil·la, {indicatiu}. Mans al pal, no al gallet."
+    },
+    "juana-b-dada2": {
+      "qui": "juana",
+      "text": "Aquí, 0,4. S'emporten l'aire a raig."
+    },
+    "iri-b-raig": {
+      "qui": "iri",
+      "text": "I el venen a 0,30 l'alè. Sortim d'aquí."
+    },
+    "juana-b-dalt": {
+      "qui": "juana",
+      "text": "L'últim punt, a dalt. Allà l'aire hauria de ser el més net."
+    },
+    "juana-b-dada3": {
+      "qui": "juana",
+      "text": "0,6. Encara en queda. Per ara."
+    },
+    "juana-b-dades": {
+      "qui": "juana",
+      "text": "Ja tinc les dades. Amb això, la Junta pot demostrar que la Kessel buida les llunes."
+    },
+    "iri-b-i-despres": {
+      "qui": "iri",
+      "text": "I després?"
+    },
+    "juana-b-escoltin": {
+      "qui": "juana",
+      "text": "Després, que ens escoltin. Sempre és la part difícil."
+    },
+    "kessel-b-gracies": {
+      "qui": "kessel",
+      "text": "Gràcies per les dades, Junta. Ens estalvieu un estudi."
+    },
+    "iri-b-ens-ha-dit": {
+      "qui": "iri",
+      "text": "...Ens ha donat les gràcies. Això no m'agrada gens."
+    },
+    "vet-s-senyal": {
+      "qui": "vet",
+      "text": "{indicatiu}, tinc un senyal estrany. Una veu de manual. Ve del cinturó."
+    },
+    "sis-s-auxili": {
+      "qui": "sis",
+      "text": "AUXILI. UNITAT D-6 AVARIADA. SI US PLAU, AVALUEU LA MEVA EXPERIÈNCIA DE RESCAT."
+    },
+    "vet-s-draga": {
+      "qui": "vet",
+      "text": "És de la Draga. Però demana ajuda."
+    },
+    "iri-s-ves": {
+      "qui": "iri",
+      "text": "Ves-hi tu, {indicatiu}. La Vet t'acompanya. Jo vigilo des del pont."
+    },
+    "sis-s-auxili2": {
+      "qui": "sis",
+      "text": "AUXILI. LA MEVA BATERIA ÉS AL 4 %. EL MEU OPTIMISME, AL 3 %."
+    },
+    "sis-s-hola": {
+      "qui": "sis",
+      "text": "HOLA. SÓC SIS. ABANS ERA D-6. M'HAN DONAT DE BAIXA."
+    },
+    "vet-s-petit": {
+      "qui": "vet",
+      "text": "És petit. I té un ull trencat."
+    },
+    "sis-s-baixa": {
+      "qui": "sis",
+      "text": "UNA EXTRACTORA QUE FA PREGUNTES NO ÉS RENDIBLE. AIXÒ DIU EL MEU INFORME."
+    },
+    "sis-s-gracies": {
+      "qui": "sis",
+      "text": "GRÀCIES. AFEGEIXO «GRÀCIES» AL MEU VOCABULARI."
+    },
+    "vet-s-cable": {
+      "qui": "vet",
+      "text": "T'he enganxat el cable. Vas més lenta, però va bé: ell no pesa gaire."
+    },
+    "vet-s-desmunta": {
+      "qui": "vet",
+      "text": "...D'acord. Queda't a prop. Primer el cervell, amb compte: aquest me'l quedo."
+    },
+    "sis-s-costos": {
+      "qui": "sis",
+      "text": "ENTENC. ESTALVI DE COSTOS."
+    },
+    "kessel-s-propietat": {
+      "qui": "kessel",
+      "text": "Aquesta unitat és propietat de Kessel S.A."
+    },
+    "kessel-s-pagueu": {
+      "qui": "kessel",
+      "text": "Retorneu-la. O pagueu-la. Totes dues opcions ens van bé."
+    },
+    "sis-s-bodega": {
+      "qui": "sis",
+      "text": "AQUESTA BODEGA TÉ MOLTES CAIXES. N'HI HA UNA DE BUIDA."
+    },
+    "vet-s-tres": {
+      "qui": "vet",
+      "text": "La (3). Era per si de cas."
+    },
+    "iri-s-benvingut": {
+      "qui": "iri",
+      "text": "Benvingut a la Cantimplora, Sis. Aquí no cal ser rendible."
+    },
+    "vet-s-cervell": {
+      "qui": "vet",
+      "text": "Fet. El cervell, a la caixa (3). Per si de cas."
+    },
+    "sis-s-dorm": {
+      "qui": "sis",
+      "text": "BONA NIT. AVALUEU... LA... MEVA..."
+    },
+    "vet-s-caixa": {
+      "qui": "vet",
+      "text": "He desat el cervell a la bodega. Fa una llumeta."
+    },
+    "iri-s-pregunta": {
+      "qui": "iri",
+      "text": "Vet. Per què te l'has quedat?"
+    },
+    "vet-s-per-si": {
+      "qui": "vet",
+      "text": "Per si de cas."
+    },
+    "kessel-alarma": {
+      "qui": "kessel",
+      "text": "Intrús al perímetre. Guardes, si us plau: amb educació i amb força."
+    },
+    "vet-alarma": {
+      "qui": "vet",
+      "text": "T'han vist! Posa roques entremig. Si no et veuen, no et poden seguir."
+    },
+    "vet-tapa-1": {
+      "qui": "vet",
+      "text": "Tapada! Escuma de la Junta: ja no xucla res."
+    },
+    "iri-tapa-2": {
+      "qui": "iri",
+      "text": "Una menys. Mira-la com marxa, amb el morro ple d'escuma."
+    },
+    "vet-tapa-3": {
+      "qui": "vet",
+      "text": "Aquesta l'has tapada amb estil. Jo li hauria posat un cargol, també."
+    },
+    "iri-tapa-4": {
+      "qui": "iri",
+      "text": "Tapada. La Kessel ho apuntarà com a avaria."
+    },
+    "iri-p-crida": {
+      "qui": "iri",
+      "text": "{indicatiu}, aquí l'Iri. Quan puguis, vine cap a la Cantimplora: la Vet té una llista."
+    },
+    "vet-p-manega": {
+      "qui": "vet",
+      "text": "Ara t'ensenyo a repostar. He tret la mànega per la popa: ves-hi i fica el morro a la cistella. Recta, i a poc a poc."
+    },
+    "iri-p-pista2": {
+      "qui": "iri",
+      "text": "Truc de pilot vella: no persegueixis la cistella. Deixa que vingui ella."
+    },
+    "juana-b-crida": {
+      "qui": "juana",
+      "text": "Aquí la Juana, de la Junta. Necessito escorta per anar a la Lluna Tèbia. Us espero al camí."
+    },
+    "iri-s-crida": {
+      "qui": "iri",
+      "text": "{indicatiu}, torna cap a la Cantimplora. La Vet ha sentit una cosa molt estranya per la ràdio."
+    },
+    "vet-s-fuig": {
+      "qui": "vet",
+      "text": "Guardes de la Draga! Venen per en Sis, i per tu. No tens armes: fuig!"
+    },
+    "vet-s-roques": {
+      "qui": "vet",
+      "text": "Fica't entre les roques. Si no et veuen, et perden. Una roca entremig val més que cent trets."
+    },
+    "vet-s-perdut": {
+      "qui": "vet",
+      "text": "Ens han perdut. Ara, a poc a poc, cap a casa."
+    },
+    "vet-s-afanya": {
+      "qui": "vet",
+      "text": "Afanya't no: m'afanyo jo. Tu vigila. Ja venen."
+    },
+    "vet-s-grua": {
+      "qui": "vet",
+      "text": "Ja el tinc. La grua de la bodega l'agafa. Amb compte, que té un ull trencat."
+    },
+    "juana-r-crida": {
+      "qui": "juana",
+      "text": "{indicatiu}, aquí la Juana. Tinc les dades de la lluna. Veniu a l'Estació Rovell, a l'òrbita de Ferrum: no ho vull dir per ràdio."
+    },
+    "iri-r-crida": {
+      "qui": "iri",
+      "text": "Rovell és lluny. Fes servir el creuer, amb la C. I obre el mapa amb Tab, que no et perdis."
+    },
+    "control-r-hola": {
+      "qui": "control",
+      "text": "Gavina {indicatiu}, aquí Control de Rovell. Teniu la plataforma 2."
+    },
+    "control-r-passadis": {
+      "qui": "control",
+      "text": "Entreu pel passadís d'anells, a menys de 25. Les parets del moll són de les velles: piquen."
+    },
+    "vet-r-anells": {
+      "qui": "vet",
+      "text": "Si passes un anell massa de pressa, no compta. Fluix, {indicatiu}. Fluix."
+    },
+    "control-r-be": {
+      "qui": "control",
+      "text": "Bona aproximació, Gavina. Continueu recte."
+    },
+    "control-r-pista": {
+      "qui": "control",
+      "text": "La plataforma 2 és la del mig. Atureu-vos-hi a sobre: gas a zero."
+    },
+    "control-r-fet": {
+      "qui": "control",
+      "text": "Atracada a la 2. Benvinguda a Rovell. L'aire d'aquí el paguem a la Kessel, no en gasteu gaire."
+    },
+    "juana-r-hola": {
+      "qui": "juana",
+      "text": "Ja ets aquí. Les dades: a la Lluna Tèbia li queda aire per a dos anys. Si la Draga no hi torna."
+    },
+    "juana-r-aire": {
+      "qui": "juana",
+      "text": "Però hi tornarà. La Draga ja té vuit dipòsits plens, i ara és a la Lluna Gris."
+    },
+    "juana-r-draga": {
+      "qui": "juana",
+      "text": "L'aire que hi ha en aquells dipòsits és de la Lluna Tèbia. El venen a 0,30 el respir."
+    },
+    "juana-r-valvules": {
+      "qui": "juana",
+      "text": "Cada dipòsit té una vàlvula. Si algú les obrís, l'aire tornaria cap a les llunes."
+    },
+    "iri-r-algu": {
+      "qui": "iri",
+      "text": "Algú."
+    },
+    "vet-r-clau": {
+      "qui": "vet",
+      "text": "Per si de cas, ja tinc la clau anglesa."
+    },
+    "control-r-sortida": {
+      "qui": "control",
+      "text": "Descàrrega feta. Podeu sortir, Gavina. Recta i a poc a poc."
+    },
+    "vet-r-acobla": {
+      "qui": "vet",
+      "text": "Som fora, fent voltes. Vine a repostar: avui ho farem volant."
+    },
+    "vet-r-pista": {
+      "qui": "vet",
+      "text": "Posa't darrere la mànega i iguala la velocitat de la Cantimplora. Després, entra recta."
+    },
+    "iri-r-pista2": {
+      "qui": "iri",
+      "text": "Mira la velocitat relativa, al rètol. Quan sigui petita, ja hi ets."
+    },
+    "vet-r-ple": {
+      "qui": "vet",
+      "text": "Acoblada en vol! Això no ho fan ni els de la Junta amb galons."
+    },
+    "iri-r-anem": {
+      "qui": "iri",
+      "text": "Bona feina. Ara descansa. Que la Lluna Gris és lluny, i ja hi pensarem."
+    },
+    "iri-f-crida": {
+      "qui": "iri",
+      "text": "{indicatiu}, el far de Ferrum perd llum! Hi ha xucladores de la Draga. Hi anem tots: vine!"
+    },
+    "vet-f-taps": {
+      "qui": "vet",
+      "text": "No tenim armes, però tenim taps. Acosta't a cada xucladora i prem E: escuma de la Junta, a la boca."
+    },
+    "juana-d-crida": {
+      "qui": "juana",
+      "text": "{indicatiu}, la Draga és a la Lluna Gris. Davant té un escull de roques: és el camí per arribar-hi sense que et vegin."
+    },
+    "vet-d-crida": {
+      "qui": "vet",
+      "text": "Nosaltres t'esperarem amb la Cantimplora darrere l'escull. Porta la clau anglesa. És broma: ja la porto jo."
+    },
+    "iri-d-hola": {
+      "qui": "iri",
+      "text": "Aquí és. La Draga. Mira quina boca. S'està bevent la Lluna Gris."
+    },
+    "vet-d-llanternes": {
+      "qui": "vet",
+      "text": "Les patrulles porten llanterna. On no hi arriba la llum, no et veuen. I les roques, i la mateixa Draga, també tapen."
+    },
+    "iri-d-pla": {
+      "qui": "iri",
+      "text": "No volem fer mal a ningú: només obrir aixetes. Que l'aire torni on era."
+    },
+    "vet-d-roques": {
+      "qui": "vet",
+      "text": "Ves de roca en roca. Mira el radar: el con groc és on mira cada patrulla."
+    },
+    "vet-d-valvules": {
+      "qui": "vet",
+      "text": "Ja hi ets. Els dipòsits són al llom. Cada un té una roda groga: acosta-t'hi i prem E."
+    },
+    "iri-d-una": {
+      "qui": "iri",
+      "text": "Una! Mira com surt l'aire. Ve de la Lluna Tèbia, i hi torna."
+    },
+    "kessel-d-pressio": {
+      "qui": "kessel",
+      "text": "Pont de la Draga: hi ha una pèrdua de pressió als dipòsits. Que algú ho miri, si us plau."
+    },
+    "vet-d-sona": {
+      "qui": "vet",
+      "text": "Ja ho saben. Però no saben on ets. No et deixis veure."
+    },
+    "iri-d-pista": {
+      "qui": "iri",
+      "text": "Les rodes grogues: quatre a cada banda dels dipòsits."
+    },
+    "vet-d-mestra": {
+      "qui": "vet",
+      "text": "Totes vuit! Ara la mestra: és dins de l'hangar de babord, al fons. Si l'obres, no la poden tancar."
+    },
+    "iri-d-hangar": {
+      "qui": "iri",
+      "text": "Entra a poc a poc i atura't a la plataforma vermella. Les guardes de dins dormen."
+    },
+    "vet-d-dins": {
+      "qui": "vet",
+      "text": "Dins de la Draga. Ningú ho ha fet mai. La mestra és la roda grossa del fons."
+    },
+    "kessel-d-alarma": {
+      "qui": "kessel",
+      "text": "Alarma general. Hi ha un intrús a l'hangar. Totes les guardes, ara. Ara."
+    },
+    "vet-d-fuig": {
+      "qui": "vet",
+      "text": "Fet! Ara surt d'aquí i fica't a l'escull. Corre!"
+    },
+    "iri-d-roques": {
+      "qui": "iri",
+      "text": "A les roques, {indicatiu}! Si no et veuen, no et poden seguir."
+    },
+    "kessel-d-inversors": {
+      "qui": "kessel",
+      "text": "Expliqueu-me com ho dic als inversors. No, de fet, no m'ho expliqueu."
+    },
+    "vet-d-perdut": {
+      "qui": "vet",
+      "text": "T'han perdut. Vine cap a la Cantimplora, darrere l'escull, i acobla't."
+    },
+    "juana-d-lluna": {
+      "qui": "juana",
+      "text": "La Lluna Tèbia ha recuperat aire. Molt. Les dades em fan pampallugues."
+    },
+    "kessel-d-cost": {
+      "qui": "kessel",
+      "text": "Interessant. Ho apuntaré com a cost operatiu. I us apuntaré a vosaltres."
+    },
+    "iri-d-fi": {
+      "qui": "iri",
+      "text": "Ens ha apuntat. Bé: així sabrà com ens diem."
+    },
+    "vet-d-per-si": {
+      "qui": "vet",
+      "text": "He guardat una roda groga. Per si de cas."
+    }
+  },
+  "qui": {
+    "iri": {
+      "nom": "Iri",
+      "color": "#7ef0d0"
+    },
+    "vet": {
+      "nom": "Vet",
+      "color": "#b9aeff"
+    },
+    "kessel": {
+      "nom": "Kessel S.A.",
+      "color": "#ff7a6b"
+    },
+    "tomas": {
+      "nom": "Tomàs",
+      "color": "#ffb27a"
+    },
+    "juana": {
+      "nom": "Juana",
+      "color": "#ffd166"
+    },
+    "sis": {
+      "nom": "Sis",
+      "color": "#d8d0ea"
+    },
+    "control": {
+      "nom": "Control de Rovell",
+      "color": "#9fd8ff"
+    }
+  }
+}

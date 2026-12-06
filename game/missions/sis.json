@@ -1,0 +1,289 @@
+{
+  "id": "sis",
+  "temporada": "respira",
+  "numero": 4,
+  "titol": "missio.sis.titol",
+  "resum": "missio.sis.resum",
+  "inici": {
+    "lloc": "cantimplora-sortida",
+    "mirant": "sis-senyal",
+    "radio": [
+      "vet-s-senyal",
+      "sis-s-auxili",
+      "vet-s-draga",
+      "iri-s-ves"
+    ]
+  },
+  "nau": {
+    "nivell": 1
+  },
+  "cadires": [
+    {
+      "rol": "pilot",
+      "bot": null
+    },
+    {
+      "rol": "escut",
+      "bot": "vet"
+    }
+  ],
+  "aparcades": [
+    {
+      "nau": "cantimplora",
+      "lloc": "cantimplora",
+      "mirant": "far-ferrum",
+      "aprop": "cantimplora-aprop"
+    }
+  ],
+  "objectes": [
+    {
+      "id": "sis",
+      "model": "sis",
+      "lloc": "sis-senyal",
+      "nom": "Sis",
+      "dit": "en Sis"
+    }
+  ],
+  "reaparicio": "cantimplora-sortida",
+  "fases": [
+    {
+      "id": "trobar",
+      "objectiu": "missio.sis.obj.trobar",
+      "durant": [
+        {
+          "als": 20,
+          "radio": [
+            "sis-s-auxili2"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "zona": "sis",
+        "qui": "jugador"
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "sis-s-hola",
+            "vet-s-petit",
+            "sis-s-baixa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triar",
+      "objectiu": "missio.sis.obj.triar",
+      "tria": {
+        "pregunta": "missio.sis.tria",
+        "opcions": [
+          {
+            "text": "missio.sis.tria.remolca",
+            "fixa": {
+              "sis": "remolcat",
+              "sisNom": "remolcat fins a la Cantimplora"
+            },
+            "radio": [
+              "sis-s-gracies",
+              "vet-s-cable"
+            ],
+            "va": "remolcar"
+          },
+          {
+            "text": "missio.sis.tria.desmunta",
+            "fixa": {
+              "sis": "desmuntat",
+              "sisNom": "desmuntat (el cervell, a la caixa 3)"
+            },
+            "radio": [
+              "vet-s-desmunta",
+              "sis-s-costos"
+            ],
+            "va": "desmuntar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "remolcar",
+      "objectiu": "missio.sis.obj.remolcar",
+      "remolca": "sis",
+      "onades": [
+        {
+          "als": 6,
+          "naus": {
+            "guarda": 3
+          },
+          "des_de": "sis-guardes"
+        }
+      ],
+      "durant": [
+        {
+          "als": 4,
+          "radio": [
+            "kessel-s-propietat",
+            "kessel-s-pagueu"
+          ]
+        },
+        {
+          "als": 8,
+          "radio": [
+            "vet-s-fuig",
+            "vet-s-roques"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "all": [
+          {
+            "remolcant": "sis"
+          },
+          {
+            "amagada": 12
+          }
+        ]
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "vet-s-perdut"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portar",
+      "objectiu": "missio.sis.obj.portar",
+      "remolca": "sis",
+      "fetQuan": {
+        "all": [
+          {
+            "zona": "cantimplora-aprop",
+            "qui": "jugador"
+          },
+          {
+            "remolcant": "sis"
+          }
+        ]
+      },
+      "fi": true,
+      "enAcabar": [
+        {
+          "amaga": "sis"
+        },
+        {
+          "radio": [
+            "vet-s-grua",
+            "sis-s-bodega",
+            "vet-s-tres",
+            "iri-s-benvingut"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desmuntar",
+      "objectiu": "missio.sis.obj.desmuntar",
+      "accio": "accio.desmunta",
+      "durant": [
+        {
+          "als": 3,
+          "radio": [
+            "kessel-s-propietat",
+            "kessel-s-pagueu",
+            "vet-s-afanya"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "mesura": "sis",
+        "segons": 10
+      },
+      "enAcabar": [
+        {
+          "amaga": "sis"
+        },
+        {
+          "radio": [
+            "vet-s-cervell",
+            "sis-s-dorm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fugir",
+      "objectiu": "missio.sis.obj.fugir",
+      "onades": [
+        {
+          "als": 1,
+          "naus": {
+            "guarda": 3
+          },
+          "des_de": "sis-guardes"
+        }
+      ],
+      "durant": [
+        {
+          "als": 2,
+          "radio": [
+            "vet-s-fuig",
+            "vet-s-roques"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "amagada": 12
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "vet-s-perdut"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tornar",
+      "objectiu": "missio.sis.obj.acoblar",
+      "durant": [
+        {
+          "als": 30,
+          "radio": [
+            "vet-p-pista"
+          ]
+        }
+      ],
+      "fetQuan": {
+        "acobla": "cantimplora",
+        "segons": 3
+      },
+      "enAcabar": [
+        {
+          "radio": [
+            "vet-s-caixa",
+            "iri-s-pregunta",
+            "vet-s-per-si"
+          ]
+        }
+      ]
+    }
+  ],
+  "enAcabar": [
+    {
+      "dona": {
+        "credits": 150,
+        "merit": 2
+      }
+    }
+  ],
+  "mostra": [
+    {
+      "etiqueta": "En Sis",
+      "valor": "{sisNom}"
+    }
+  ],
+  "crida": [
+    "iri-s-crida"
+  ]
+}

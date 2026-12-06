@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <title>Vesper · prototip de vol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+</head>
+<body>
+<div id="game">
+  <canvas id="c"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="markers"></div>
+    <div id="crosshair"><i></i></div>
+    <div id="reticle"></div>
+
+    <div id="obj" class="hidden"><div class="mt" id="mtitle"></div><div id="objtext"></div></div>
+
+    <div id="farbox">
+      <span>Far de Ferrum</span>
+      <div class="bar"><i id="farbar"></i></div>
+      <b id="farpct"></b>
+    </div>
+
+    <div id="crew"></div>
+
+    <div id="stats">
+      <div class="gas"><i id="gas"></i></div>
+      <div class="rows">
+        <div class="row"><span>Escut</span><div class="bar"><i id="b-escut" class="escut"></i></div></div>
+        <div class="row"><span>Buc</span><div class="bar"><i id="b-buc" class="buc"></i></div></div>
+        <div class="row"><span>Turbo</span><div class="bar"><i id="b-turbo" class="turbo"></i></div></div>
+      </div>
+      <div class="spd"><b id="speed">0</b><span>m/s</span></div>
+    </div>
+
+    <canvas id="radar" aria-label="Radar"></canvas>
+    <div id="radio" class="hidden"><b id="rname"></b><span id="rtext"></span></div>
+    <div id="prompt" class="hidden"></div>
+    <div id="banner" class="hidden"></div>
+    <div id="vignette"></div>
+  </div>
+
+  <div id="touch">
+    <div id="tbase"><div id="tknob"></div></div>
+    <button id="tboost" type="button">Turbo</button>
+    <button id="tcreuer" type="button">Creuer</button>
+    <button id="tmapa" type="button">Mapa</button>
+    <button id="tact" type="button">Activa</button>
+    <button id="tpause" type="button" aria-label="Pausa">II</button>
+  </div>
+
+  <div id="menu" class="overlay">
+    <div class="card">
+      <h1>Vesper</h1>
+      <p class="sub" id="menusub"></p>
+      <h2 id="menutitle"></h2>
+      <p id="menuresum"></p>
+      <div id="seats"></div>
+      <div id="temporada"></div>
+      <div class="controls" id="controls"></div>
+      <div class="botons"><button class="go" id="go" type="button">Vola</button><button class="link" id="reinicia" type="button">Torna a començar la temporada</button></div>
+      <details id="prova"><summary>Prova una missió sola</summary><div id="missions" role="group" aria-label="Missions"></div></details>
+    </div>
+  </div>
+
+  <div id="sala" class="hidden">
+    <div id="salanom"></div>
+    <div id="salawrap"><canvas id="salacv"></canvas><div id="salahover"></div></div>
+    <div id="salapanel"><div id="salatext"></div><div id="salaopcions" class="hidden"></div></div>
+  </div>
+
+  <div id="tria" class="overlay hidden">
+    <div class="card">
+      <p class="sub">Decideixes tu</p>
+      <h2 id="triaq"></h2>
+      <div id="triaops"></div>
+      <p class="note">Tria amb el ratolí, amb les tecles <kbd>1</kbd> <kbd>2</kbd>, o amb la palanca i <kbd>A</kbd>.</p>
+    </div>
+  </div>
+
+  <div id="mapa" class="hidden"><canvas id="mapacv"></canvas></div>
+
+  <div id="pausa" class="overlay hidden">
+    <div class="card">
+      <h2>Pausa</h2>
+      <div class="controls" id="controls2"></div>
+      <button class="go" id="continua" type="button">Continua</button>
+    </div>
+  </div>
+
+  <div id="fi" class="overlay hidden">
+    <div class="card">
+      <p class="sub">Missió completada</p>
+      <h1 id="fititle"></h1>
+      <div id="fistats"></div>
+      <p class="note" id="finota"></p>
+      <div class="botons"><button class="go" id="seguent" type="button">Continua el viatge</button><button class="link" id="torna" type="button">Torna al menú</button></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

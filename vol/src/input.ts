@@ -1,0 +1,197 @@
+/**
+ * Els controls, de tres maneres que es poden barrejar (la Gavina no té armes: no es dispara):
+ *  - ratolí i teclat: el ratolí apunta (com més lluny del centre, més gira), W/S gas, A/D rodolar, clic dret o Maj
+ *    turbo, E interactua, C creuer, Tab mapa;
+ *  - comandament: palanca esquerra apunta, palanca dreta (horitzontal) rodola, LT o RT turbo, LB/RB gas, A interactua,
+ *    Y creuer, Back mapa;
+ *  - pantalla tàctil: un dit a la meitat esquerra fa de palanca; botons a la dreta.
+ */
+import type { Controls } from './ships';
+
+export type Device = 'teclat' | 'comandament' | 'tactil';
+
+export interface Frame extends Controls {
+  interact: boolean;
+  pause: boolean;
+  creuer: boolean;
+  mapa: boolean;
+}
+
+const clamp = (v: number, a = -1, b = 1) => Math.max(a, Math.min(b, v));
+const dead = (v: number, d: number) => (Math.abs(v) < d ? 0 : (v - Math.sign(v) * d) / (1 - d));
+
+export class Input {
+  private readonly keys = new Set<string>();
+  private readonly edges = new Set<string>();
+  readonly mouse = { x: 0, y: 0, active: false, fire: false, boost: false };
+  mouseSteer = true;
+  invert = false;
+  throttle = 0.6;
+  device: Device = 'teclat';
+  private readonly stick = { id: -1, ox: 0, oy: 0, x: 0, y: 0 };
+  private readonly touchBtn = { boost: false, interact: false };
+  private padPrev: boolean[] = [];
+
+  constructor(el: HTMLElement, touch: { base: HTMLElement; knob: HTMLElement; boost: HTMLElement; act: HTMLElement; creuer: HTMLElement; mapa: HTMLElement }) {
+    addEventListener('keydown', (e) => {
+      if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+      if (!e.repeat) this.edges.add(e.code);
+      this.keys.add(e.code);
+      this.device = 'teclat';
+      if (e.code === 'KeyM' && !e.repeat) this.mouseSteer = !this.mouseSteer;
+      if (e.code === 'KeyY' && !e.repeat) this.invert = !this.invert;
+    });
+    addEventListener('keyup', (e) => this.keys.delete(e.code));
+    addEventListener('blur', () => {
+      this.keys.clear();
+      this.mouse.fire = this.mouse.boost = false;
+    });
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('wheel', (e) => {
+      this.throttle = clamp(this.throttle - Math.sign(e.deltaY) * 0.1, 0, 1);
+    }, { passive: true });
+
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse') {
+        const r = el.getBoundingClientRect();
+        const s = Math.min(r.width, r.height) * 0.38;
+        this.mouse.x = clamp((e.clientX - r.left - r.width / 2) / s);
+        this.mouse.y = clamp((e.clientY - r.top - r.height / 2) / s);
+        this.mouse.active = true;
+        this.device = 'teclat';
+      } else if (e.pointerId === this.stick.id) {
+        this.stick.x = clamp((e.clientX - this.stick.ox) / 60);
+        this.stick.y = clamp((e.clientY - this.stick.oy) / 60);
+        touch.knob.style.transform = `translate(${this.stick.x * 40}px, ${this.stick.y * 40}px)`;
+      }
+    });
+    el.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') {
+        if (e.button === 0) this.mouse.fire = true;
+        if (e.button === 2) this.mouse.boost = true;
+        return;
+      }
+      this.device = 'tactil';
+      document.body.classList.add('tactil');
+      if (e.clientX < innerWidth * 0.55 && this.stick.id < 0) {
+        this.stick.id = e.pointerId;
+        this.stick.ox = e.clientX;
+        this.stick.oy = e.clientY;
+        this.stick.x = this.stick.y = 0;
+        touch.base.style.left = `${e.clientX}px`;
+        touch.base.style.top = `${e.clientY}px`;
+        touch.base.classList.add('on');
+        el.setPointerCapture(e.pointerId);
+      }
+    });
+    const up = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') {
+        if (e.button === 0) this.mouse.fire = false;
+        if (e.button === 2) this.mouse.boost = false;
+      } else if (e.pointerId === this.stick.id) {
+        this.stick.id = -1;
+        this.stick.x = this.stick.y = 0;
+        touch.knob.style.transform = '';
+        touch.base.classList.remove('on');
+      }
+    };
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+
+    const tap = (b: HTMLElement, edge: string) =>
+      b.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        this.edges.add(edge);
+      });
+    tap(touch.creuer, 'touch-creuer');
+    tap(touch.mapa, 'touch-mapa');
+    const hold = (b: HTMLElement, key: 'boost' | 'interact') => {
+      b.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        this.touchBtn[key] = true;
+        if (key === 'interact') this.edges.add('touch-act');
+        b.classList.add('on');
+      });
+      const off = () => {
+        this.touchBtn[key] = false;
+        b.classList.remove('on');
+      };
+      b.addEventListener('pointerup', off);
+      b.addEventListener('pointercancel', off);
+      b.addEventListener('pointerleave', off);
+    };
+    hold(touch.boost, 'boost');
+    hold(touch.act, 'interact');
+  }
+
+  /** Esborra els tocs pendents (en sortir del menú, que el clic de «Vola» no compti). */
+  reset() {
+    this.edges.clear();
+    this.mouse.fire = false;
+  }
+
+  read(dt: number): Frame {
+    const k = this.keys;
+    const f: Frame = { pitch: 0, yaw: 0, roll: 0, throttle: this.throttle, boost: false, fire: false, interact: false, pause: false, creuer: false, mapa: false };
+
+    if (k.has('KeyW')) this.throttle = clamp(this.throttle + dt * 0.8, 0, 1);
+    if (k.has('KeyS')) this.throttle = clamp(this.throttle - dt * 0.8, 0, 1);
+    if (k.has('KeyA')) f.roll -= 1;
+    if (k.has('KeyD')) f.roll += 1;
+    if (k.has('ArrowLeft')) f.yaw -= 1;
+    if (k.has('ArrowRight')) f.yaw += 1;
+    if (k.has('ArrowUp')) f.pitch += 1;
+    if (k.has('ArrowDown')) f.pitch -= 1;
+    if (k.has('ShiftLeft') || k.has('ShiftRight') || this.mouse.boost) f.boost = true;
+    if (this.mouseSteer && this.mouse.active && this.device === 'teclat') {
+      f.yaw += dead(this.mouse.x, 0.06);
+      f.pitch -= dead(this.mouse.y, 0.06);
+    }
+
+    const pads = navigator.getGamepads?.() ?? [];
+    for (const p of pads) {
+      if (!p) continue;
+      const ax = (i: number) => p.axes[i] ?? 0;
+      const bt = (i: number) => p.buttons[i]?.pressed ?? false;
+      const bv = (i: number) => p.buttons[i]?.value ?? 0;
+      const lx = dead(ax(0), 0.15), ly = dead(ax(1), 0.15), rx = dead(ax(2), 0.2);
+      const any = lx || ly || rx || p.buttons.some((b) => b.pressed);
+      if (any) this.device = 'comandament';
+      if (this.device !== 'comandament') continue;
+      f.yaw += lx;
+      f.pitch -= ly;
+      f.roll += rx;
+      if (bv(7) > 0.3 || bv(6) > 0.3) f.boost = true;
+      if (bt(5)) this.throttle = clamp(this.throttle + dt * 0.8, 0, 1);
+      if (bt(4)) this.throttle = clamp(this.throttle - dt * 0.8, 0, 1);
+      f.throttle = this.throttle;
+      const now = p.buttons.map((b) => b.pressed);
+      if (now[0] && !this.padPrev[0]) f.interact = true;
+      if (now[9] && !this.padPrev[9]) f.pause = true;
+      if (now[3] && !this.padPrev[3]) f.creuer = true;
+      if (now[8] && !this.padPrev[8]) f.mapa = true;
+      this.padPrev = now;
+      break;
+    }
+
+    if (this.device === 'tactil') {
+      f.yaw += this.stick.x;
+      f.pitch -= this.stick.y;
+      f.throttle = 0.75;
+      f.boost ||= this.touchBtn.boost;
+    }
+
+    f.throttle = this.device === 'tactil' ? f.throttle : this.throttle;
+    if (this.invert) f.pitch = -f.pitch;
+    f.pitch = clamp(f.pitch);
+    f.yaw = clamp(f.yaw);
+    f.roll = clamp(f.roll);
+    const e = this.edges;
+    if (e.has('KeyE') || e.has('KeyF') || e.has('Enter') || e.has('touch-act')) f.interact = true;
+    if (e.has('Escape') || e.has('KeyP')) f.pause = true;
+    if (e.has('KeyC') || e.has('touch-creuer')) f.creuer = true;
+    if (e.has('Tab') || e.has('touch-mapa')) f.mapa = true;
+    e.clear();
+    return f;
+  }
+}

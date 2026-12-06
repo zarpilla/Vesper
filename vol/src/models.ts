@@ -1,0 +1,103 @@
+// Els models fets amb Blender (games/vesper/models/*.glb, vegeu models/blender/). Es carreguen abans de començar;
+// si un no carrega, el joc fa servir les formes simples de ships.ts i world.ts.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import cantimploraUrl from '../../models/cantimplora.glb?url';
+import dragaUrl from '../../models/draga.glb?url';
+import estacioUrl from '../../models/estacio.glb?url';
+import farUrl from '../../models/far.glb?url';
+import gavinaUrl from '../../models/gavina.glb?url';
+import guardaUrl from '../../models/guarda.glb?url';
+import xucladoraUrl from '../../models/xucladora.glb?url';
+
+const URLS = { gavina: gavinaUrl, xucladora: xucladoraUrl, guarda: guardaUrl, far: farUrl, cantimplora: cantimploraUrl, estacio: estacioUrl, draga: dragaUrl };
+export type ModelName = keyof typeof URLS;
+
+const loaded = new Map<ModelName, THREE.Object3D>();
+
+// Les textures dels planetes (les fa models/planetes.py): <nom>.jpg, <nom>-relleu.jpg i <nom>-llums.png.
+const TEX_URLS = import.meta.glob('../../models/planetes/*.{jpg,png}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const textures = new Map<string, THREE.Texture>();
+
+/** Una textura de planeta pel nom del fitxer (sense extensió: «ferrum», «ferrum-relleu»), o null. */
+export function planetTex(name: string): THREE.Texture | null {
+  return textures.get(name) ?? null;
+}
+
+export async function loadModels(): Promise<void> {
+  const loader = new GLTFLoader();
+  const tl = new THREE.TextureLoader();
+  await Promise.all([
+    ...Object.entries(TEX_URLS).map(async ([path, url]) => {
+      try {
+        const t = await tl.loadAsync(url);
+        const name = path.split('/').pop()!.replace(/\.(jpg|png)$/, '');
+        if (!name.endsWith('-relleu')) t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = 4;
+        textures.set(name, t);
+      } catch (err) {
+        console.warn(`No s'ha pogut carregar la textura ${path}`, err);
+      }
+    }),
+    ...(Object.keys(URLS) as ModelName[]).map(async (name) => {
+      try {
+        const gltf = await loader.loadAsync(URLS[name]);
+        gltf.scene.traverse((o) => {
+          const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+          if (!m || !('metalness' in m)) return;
+          // Sense mapa d'entorn, el metall de debò surt negre.
+          m.metalness = Math.min(m.metalness, 0.3);
+          m.flatShading = true;
+        });
+        loaded.set(name, gltf.scene);
+      } catch (err) {
+        console.warn(`No s'ha pogut carregar el model ${name}`, err);
+      }
+    }),
+  ]);
+}
+
+/**
+ * Una còpia del model, o null si no s'ha carregat. Les còpies comparteixen materials; `recolor` en canvia uns quants
+ * només per a aquesta còpia (p. ex. el corall de la Gavina pel color de cada pilot).
+ */
+export function instance(name: ModelName, recolor: Record<string, THREE.ColorRepresentation> = {}): THREE.Object3D | null {
+  const src = loaded.get(name);
+  if (!src) return null;
+  const obj = src.clone(true);
+  const fresh = new Map<THREE.Material, THREE.Material>();
+  obj.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const m = mesh.material as THREE.MeshStandardMaterial;
+    const c = recolor[m.name];
+    if (c === undefined) return;
+    let copy = fresh.get(m) as THREE.MeshStandardMaterial | undefined;
+    if (!copy) {
+      copy = m.clone();
+      copy.color.set(c);
+      fresh.set(m, copy);
+    }
+    mesh.material = copy;
+  });
+  return obj;
+}
+
+/** Les marques del model (objectes buits) que comencen per `prefix`, en ordre de nom. */
+export function markers(obj: THREE.Object3D, prefix: string): THREE.Object3D[] {
+  const out: THREE.Object3D[] = [];
+  obj.traverse((o) => {
+    if (o.name.startsWith(prefix) && !(o as THREE.Mesh).isMesh) out.push(o);
+  });
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Els materials del model amb aquest nom (els que el joc toca: far_llum, far_bombetes...). */
+export function materialsNamed(obj: THREE.Object3D, name: string): THREE.MeshStandardMaterial[] {
+  const out = new Set<THREE.MeshStandardMaterial>();
+  obj.traverse((o) => {
+    const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+    if (m && m.name === name) out.add(m);
+  });
+  return [...out];
+}
