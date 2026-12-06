@@ -185,8 +185,8 @@
         }
       ],
       "fetQuan": {
-        "zona": "far-ferrum",
-        "qui": "jugador"
+        "atraca": "far-pad",
+        "velocitat": 6
       }
     }
   ],

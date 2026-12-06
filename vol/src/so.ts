@@ -318,6 +318,13 @@ export class So {
     this.esclat(1200, 400, 0.12, 'bandpass', 0.2, 0, 0, 3);
   }
 
+  /** Entres al raig d'aproximació d'una plataforma: un acord que baixa i s'atura, com si t'agafessin. */
+  raig() {
+    this.to(880, 440, 0.9, 'sine', 0.1);
+    this.to(660, 330, 0.9, 'sine', 0.08, 0.05);
+    this.esclat(2500, 400, 1.1, 'bandpass', 0.06, 0, 0, 2);
+  }
+
   aterra() {
     this.to(110, 70, 0.4, 'sine', 0.4);
     this.esclat(700, 150, 0.3, 'lowpass', 0.25);

@@ -14,6 +14,18 @@ export interface Lloc {
   radi: number;
 }
 
+/** Una plataforma d'aterrar: on queda la nau (`pos`, ja a l'alçada de la nau) i cap on mira la coberta (`up`). */
+export interface Plataforma {
+  pos: THREE.Vector3;
+  up: THREE.Vector3;
+}
+
+/** La plataforma d'una marca d'un model: la posició i l'«amunt» de la marca, al món. */
+function plataforma(o: THREE.Object3D | undefined, fallback: THREE.Vector3): Plataforma {
+  if (!o) return { pos: fallback.clone(), up: new THREE.Vector3(0, 1, 0) };
+  return { pos: o.getWorldPosition(new THREE.Vector3()), up: new THREE.Vector3(0, 1, 0).applyQuaternion(o.getWorldQuaternion(new THREE.Quaternion())).normalize() };
+}
+
 export interface Roca {
   pos: THREE.Vector3;
   r: number;
@@ -255,37 +267,82 @@ function fbm3(x: number, y: number, z: number, oct = 4): number {
   return t / n;
 }
 
-/** Una roca: una esfera deformada amb soroll, amb un parell de cràters i un color per cara (fosc als clots). */
+/**
+ * Una roca: una esfera deformada amb soroll, amb cràters i dues o tres cares de fractura planes (com una pedra
+ * trencada), i un color per cara: fosc als clots i a les cares que fan pendent, clar a les crestes, unes capes de
+ * sediment, rovell, i alguna pedreta que brilla. Tot es calcula un cop, en carregar: dibuixar-la costa el mateix.
+ */
 function rockGeometry(seed: number, detail: number, fosc: string, clar: string, rovell: string): THREE.BufferGeometry {
   const g = new THREE.IcosahedronGeometry(1, detail);
   const p = g.attributes.position as THREE.BufferAttribute;
-  const v = new THREE.Vector3();
-  const craters = [0, 1].map((k) => new THREE.Vector3(hash(seed, k, 1) - 0.5, hash(seed, k, 2) - 0.5, hash(seed, k, 3) - 0.5).normalize());
+  const v = new THREE.Vector3(), u = new THREE.Vector3();
+  const dir = (k: number) => new THREE.Vector3(hash(seed, k, 1) - 0.5, hash(seed, k, 2) - 0.5, hash(seed, k, 3) - 0.5).normalize();
+  const craters = [0, 1, 2].map((k) => ({ c: dir(k), r: 0.3 + hash(seed, k, 4) * 0.35 }));
+  const talls = [5, 6, 7].slice(0, 2 + Math.floor(hash(seed, 9, 9) * 2)).map((k) => ({ n: dir(k), d: 0.78 + hash(seed, k, 8) * 0.2 }));
+  const capa = dir(11);
   const heights = new Float32Array(p.count);
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i).normalize();
-    let h = 0.72 + 0.62 * fbm3(v.x * 1.6 + seed * 3.1, v.y * 1.6, v.z * 1.6 + seed);
-    for (const c of craters) {
+    // La forma gran, i un relleu més fi i punxegut (soroll «ridged») a sobre.
+    let h = 0.78 + 0.52 * fbm3(v.x * 1.5 + seed * 3.1, v.y * 1.5, v.z * 1.5 + seed);
+    h += 0.07 * (1 - Math.abs(noise3(v.x * 6 + seed, v.y * 6, v.z * 6) * 2 - 1));
+    for (const { c, r } of craters) {
       const a = v.angleTo(c);
-      if (a < 0.5) h -= 0.16 * (1 - (a / 0.5) ** 2);
+      if (a < r) h -= 0.2 * (1 - (a / r) ** 2);
+      else if (a < r * 1.3) h += 0.04 * (1 - (a - r) / (r * 0.3)); // la vora, una mica aixecada
     }
-    heights[i] = h;
-    v.multiplyScalar(h);
-    p.setXYZ(i, v.x, v.y, v.z);
+    u.copy(v).multiplyScalar(h);
+    // Les cares de fractura: el que sobresurt d'un pla es talla a ran del pla.
+    for (const { n, d } of talls) {
+      const k = u.dot(n);
+      if (k > d) u.addScaledVector(n, d - k);
+    }
+    heights[i] = u.length();
+    p.setXYZ(i, u.x, u.y, u.z);
   }
   g.computeVertexNormals();
   const a = new THREE.Color(fosc), b = new THREE.Color(clar), r = new THREE.Color(rovell), c = new THREE.Color();
+  const brill = new THREE.Color('#e8e0ff');
   const cols = new Float32Array(p.count * 3);
+  const p0 = new THREE.Vector3(), p1 = new THREE.Vector3(), p2 = new THREE.Vector3(), n = new THREE.Vector3();
   for (let i = 0; i < p.count; i += 3) {
     const h = (heights[i]! + heights[i + 1]! + heights[i + 2]!) / 3;
-    v.fromBufferAttribute(p, i);
-    c.copy(a).lerp(b, THREE.MathUtils.clamp((h - 0.7) * 1.8 + (hash(v.x, v.y, v.z) - 0.5) * 0.25, 0, 1));
+    p0.fromBufferAttribute(p, i);
+    p1.fromBufferAttribute(p, i + 1);
+    p2.fromBufferAttribute(p, i + 2);
+    v.copy(p0).add(p1).add(p2).divideScalar(3);
+    n.copy(p1).sub(p0).cross(u.copy(p2).sub(p0)).normalize();
+    // Pendent: com menys mira enfora la cara, més fosca (els clots i les parets dels cràters).
+    const pla = THREE.MathUtils.clamp(n.dot(u.copy(v).normalize()), 0, 1);
+    let k = (h - 0.72) * 1.4 + (pla - 0.75) * 0.9 + (hash(v.x, v.y, v.z) - 0.5) * 0.4;
+    // Les capes de sediment, i taques grosses més fosques (perquè de prop les cares planes no siguin llises).
+    k += Math.sin(v.dot(capa) * 14 + seed) * 0.14;
+    k -= Math.max(0, fbm3(v.x * 4 + seed * 2, v.y * 4, v.z * 4, 2) - 0.5) * 0.9;
+    c.copy(a).lerp(b, THREE.MathUtils.clamp(k, 0, 0.88));
     const rust = fbm3(v.x * 2.5 + seed, v.y * 2.5, v.z * 2.5, 3);
-    if (rust > 0.6) c.lerp(r, Math.min(1, (rust - 0.6) * 4));
-    for (let k = 0; k < 3; k++) cols.set([c.r, c.g, c.b], (i + k) * 3);
+    if (rust > 0.58) c.lerp(r, Math.min(0.85, (rust - 0.58) * 4));
+    if (hash(v.x * 3.1, v.y * 1.7, seed) > 0.985) c.lerp(brill, 0.7);
+    for (let q = 0; q < 3; q++) cols.set([c.r, c.g, c.b], (i + q) * 3);
   }
   g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
   return g;
+}
+
+/**
+ * El material de les roques: llum plana per cares, i una vora de llum fina a la silueta (el reflex del cel lila), perquè
+ * es retallin contra l'espai fosc. Només són unes operacions de més per píxel.
+ */
+function rockMaterial(): THREE.MeshStandardMaterial {
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0.05 });
+  m.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace(
+      '#include <emissivemap_fragment>',
+      `#include <emissivemap_fragment>
+	float rim = 1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
+	totalEmissiveRadiance += vec3(0.42, 0.36, 0.72) * pow(rim, 4.0) * 0.5 * diffuseColor.rgb;`,
+    );
+  };
+  return m;
 }
 
 /** La direcció del sol, vista des de la càmera: la fan servir les llums de nit dels planetes. */
@@ -624,6 +681,8 @@ export class World {
   readonly rutes: Record<string, Ruta> = {};
   readonly peces: Record<string, Peces> = {};
   readonly solids: Solid[] = [];
+  /** Les plataformes d'aterrar, pel nom del lloc (el mode d'aproximació les fa servir). */
+  readonly plataformes: Record<string, Plataforma> = {};
   readonly planetes: Planeta[] = [];
   /** L'escull de roques davant de la Draga (per al mapa). */
   readonly escull = { pos: new THREE.Vector3(), r: 0 };
@@ -749,6 +808,12 @@ export class World {
     const far = new Far('far-ferrum', new THREE.Vector3(0, 0, 0), 70);
     s.add(far.group);
     this.fars[far.id] = far;
+    far.group.updateMatrixWorld(true);
+    // La plataforma del far (al model de Blender; si no hi és, a la mateixa banda que hi seria).
+    const farPad = markers(far.group, 'pad')[0];
+    this.plataformes['far-pad'] = plataforma(farPad, new THREE.Vector3(0, -17, 52));
+    this.llocs['far-pad'] = { pos: this.plataformes['far-pad'].pos.clone(), radi: 7 };
+    if (farPad) this.solids.push(new Solid('far', far.group));
 
     // Llocs que fan servir les missions.
     this.llocs['far-ferrum'] = { pos: new THREE.Vector3(0, 0, 0), radi: 220 };
@@ -799,7 +864,10 @@ export class World {
       const at = (n: string) => markers(est, n)[0]?.getWorldPosition(new THREE.Vector3()) ?? estPos.clone();
       const boca = at('boca_moll');
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(est.quaternion);
-      for (const k of [1, 2, 3]) this.llocs[`estacio-pad${k}`] = { pos: at(`pad${k}`), radi: 6 };
+      for (const k of [1, 2, 3]) {
+        this.llocs[`estacio-pad${k}`] = { pos: at(`pad${k}`), radi: 6 };
+        this.plataformes[`estacio-pad${k}`] = plataforma(markers(est, `pad${k}`)[0], at(`pad${k}`));
+      }
       this.llocs['estacio-boca'] = { pos: boca, radi: 30 };
       // Les llums de dins del moll (les del model fan llum però no il·luminen).
       for (const k of [20, 62]) {
@@ -830,6 +898,7 @@ export class World {
       for (let k = 1; k <= 8; k++) this.llocs[`draga-valvula${k}`] = { pos: at(`valvula${k}`), radi: 16 };
       this.llocs['draga-mestra'] = { pos: at('valvula_mestra'), radi: 34 };
       this.llocs['draga-pad'] = { pos: at('pad_hangar'), radi: 7 };
+      this.plataformes['draga-pad'] = plataforma(markers(draga, 'pad_hangar')[0], at('pad_hangar'));
       this.llocs['draga-hangar'] = { pos: at('hangar'), radi: 40 };
       const llumH = new THREE.PointLight('#ffb09a', 600, 140, 1.6);
       llumH.position.copy(at('pad_hangar')).add(new THREE.Vector3(0, 14, 0));
@@ -867,8 +936,10 @@ export class World {
       ['#36324a', '#7d76a0', '#7a4a3a'],
       ['#3a3036', '#7a6a6a', '#c07a4a'],
     ];
+    // Cada forma en dos detalls: les roques grosses (una de cada deu, més o menys) en tenen més.
     const geos = tipus.map(([a, b, c], k) => rockGeometry(k + 1, 2, a, b, c));
-    const rockMat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95, metalness: 0.05 });
+    const geosGrans = tipus.map(([a, b, c], k) => rockGeometry(k + 1, 3, a, b, c));
+    const rockMat = rockMaterial();
     const n = 260;
     const quins: number[] = [];
     const posats: { p: THREE.Vector3; size: number; sc: THREE.Vector3; q: THREE.Quaternion }[] = [];
@@ -903,8 +974,10 @@ export class World {
       ne++;
     }
     const tint = new THREE.Color();
-    geos.forEach((geo, k) => {
-      const idx = posats.map((_, i) => i).filter((i) => quins[i] === k);
+    [...geos, ...geosGrans].forEach((geo, kk) => {
+      const k = kk % geos.length, gran = kk >= geos.length;
+      const idx = posats.map((_, i) => i).filter((i) => quins[i] === k && (posats[i]!.size > 20) === gran);
+      if (!idx.length) return;
       const mesh = new THREE.InstancedMesh(geo, rockMat, idx.length);
       idx.forEach((i, j) => {
         const r = posats[i]!;

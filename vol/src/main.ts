@@ -243,6 +243,15 @@ class Game {
   private capsule: { mesh: THREE.Group; until: number } | null = null;
   private shake = 0;
   private lastBump = 0;
+  /** Dins el raig d'aproximació d'una plataforma (la fase demana aterrar-hi i hi ets a prop). */
+  private aprox = false;
+  /** La velocitat màxima que deixa el raig (Infinity si no n'hi ha). */
+  private capAprox = Infinity;
+  /** Aterrada en una plataforma: s'hi posa a poc a poc i s'hi queda fins que es torna a donar gas. */
+  private aterrada: { id: string; t: number; gas0: number | null } | null = null;
+  private readonly raig: THREE.Mesh;
+  /** L'alçada del raig de cada plataforma: s'atura al sostre (al moll de l'estació, a l'hangar de la Draga). */
+  private readonly raigAlt = new Map<string, number>();
   private vetLine = 0;
   private last = performance.now();
   private menuT = 0;
@@ -270,6 +279,14 @@ class Game {
     this.cable.visible = false;
     this.cable.frustumCulled = false;
     this.world.scene.add(this.cable);
+
+    // El raig d'aproximació: una columna de llum que puja de la plataforma on cal aterrar.
+    const raigGeo = new THREE.CylinderGeometry(8.5, 8.5, 1, 20, 1, true);
+    raigGeo.translate(0, 0.5, 0);
+    this.raig = new THREE.Mesh(raigGeo, new THREE.MeshBasicMaterial({ color: '#7ef0d0', transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    this.raig.scale.y = 90;
+    this.raig.visible = false;
+    this.world.scene.add(this.raig);
 
     this.buildMenus();
     this.radio.onLine = () => this.so.radio();
@@ -388,6 +405,8 @@ class Game {
     this.missioT0 = this.now;
     this.deaths = this.rescues = this.vistes = this.tapades = 0;
     this.completedAt = null;
+    this.aterrada = null;
+    this.aprox = false;
     this.rewards = {};
     this.plomalls.length = 0;
     const p = this.player;
@@ -458,6 +477,8 @@ class Game {
     this.peces = null;
     for (const g of Object.values(this.world.peces)) g.group.visible = false;
     this.completedAt = null;
+    this.aterrada = null;
+    this.aprox = false;
     this.hud.prompt(null);
     $('farbox').classList.add('hidden');
     this.buildCrew(null);
@@ -635,8 +656,11 @@ class Game {
     if (!f.fi) this.so.fase();
     if (at) {
       this.so.aterra();
-      const l = this.world.llocs[at.atraca];
-      if (l) p.pos.lerp(l.pos, 0.6);
+      if (this.world.plataformes[at.atraca]) this.aterrada = { id: at.atraca, t: 0, gas0: null };
+      else {
+        const l = this.world.llocs[at.atraca];
+        if (l) p.pos.lerp(l.pos, 0.6);
+      }
       p.speed = 0;
       p.vel.set(0, 0, 0);
       this.input.throttle = 0;
@@ -655,6 +679,9 @@ class Game {
   /** On ha d'anar la guia de fase (la Juana): el lloc de la fase d'ara. */
   private phaseTarget(): THREE.Vector3 | null {
     const c = this.mission?.current?.fetQuan;
+    // (si cal aterrar, la guia s'espera per sobre de la plataforma, no a sobre)
+    const pl = trobaCond(c, 'atraca') ? this.world.plataformes[trobaCond(c, 'atraca')!.atraca] : undefined;
+    if (pl) return pl.pos.clone().addScaledVector(pl.up, 40);
     const id = trobaCond(c, 'mesura')?.mesura ?? trobaCond(c, 'zona')?.zona ?? trobaCond(c, 'atraca')?.atraca;
     return id ? (this.world.llocs[id]?.pos ?? null) : null;
   }
@@ -884,6 +911,11 @@ class Game {
 
     if (p.alive) Object.assign(p.controls, { pitch: f.pitch, yaw: f.yaw, roll: f.roll, throttle: f.throttle, boost: f.boost, fire: false });
     this.updateCreuer(f.creuer, f.throttle);
+    if (this.aprox) {
+      p.controls.boost = false;
+      p.limit = Math.min(p.limit, this.capAprox / p.spec.maxSpeed);
+    }
+    if (this.aterrada) Object.assign(p.controls, { pitch: 0, yaw: 0, roll: 0, throttle: 0, boost: false });
     const ctx: BrainCtx = {
       now,
       ships: this.ships,
@@ -903,6 +935,7 @@ class Game {
       if (s !== p) for (const so of this.world.solids) if (so.push(s.pos, s.spec.radius)) s.speed *= 0.9;
     }
     this.updateParked(dt);
+    const avisAprox = this.aterrada ? this.updateAterrada(dt, f.throttle, f.interact) : this.updateAproximacio(dt);
 
     // Els trets de les guardes (només si veuen la jugadora; les roques i la Draga paren els trets).
     for (const s of this.ships) {
@@ -1027,7 +1060,8 @@ class Game {
     }
     const at = trobaCond(fq, 'atraca');
     const atl = at ? this.world.llocs[at.atraca] : undefined;
-    if (at && atl && p.alive) {
+    if (avisAprox) avis = avisAprox;
+    else if (at && atl && p.alive && !this.world.plataformes[at.atraca]) {
       const d = p.pos.distanceTo(atl.pos), vmax = at.velocitat ?? 8;
       if (d < 160) avis = `${t(`lloc.${at.atraca}`)}: ${Math.max(0, Math.round(d - atl.radi))} m · velocitat ${Math.round(p.speed)} (cal menys de ${vmax}${p.speed >= vmax ? ': frena amb S' : ''})`;
     }
@@ -1095,6 +1129,99 @@ class Game {
     }
   }
 
+  // ─── Aterrar: el raig d'aproximació i la plataforma ────────────────────────────
+
+  static readonly APROX = 260;
+
+  /**
+   * El raig d'aproximació. Quan la fase demana aterrar en una plataforma i hi ets a menys de 260 m, el raig t'agafa: la
+   * velocitat màxima baixa a mesura que t'hi acostes (frenes encara que no toquis res), sense turbo ni creuer. Si mires
+   * cap a la plataforma i no hi ha res entremig, el raig t'hi estira una mica; si no, no t'ajuda: l'has d'encarar tu.
+   * Torna l'avís del HUD.
+   */
+  private updateAproximacio(dt: number): string | null {
+    const p = this.player;
+    const at = trobaCond(this.fq, 'atraca');
+    const pl = at ? this.world.plataformes[at.atraca] : undefined;
+    this.raig.visible = !!pl && p.alive;
+    this.capAprox = Infinity;
+    if (!at || !pl || !p.alive) {
+      this.aprox = false;
+      return null;
+    }
+    this.raig.position.copy(pl.pos).addScaledVector(pl.up, -3);
+    this.raig.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pl.up);
+    let alt = this.raigAlt.get(at.atraca);
+    if (alt === undefined) {
+      alt = 90;
+      while (alt > 12 && !this.world.veu(pl.pos, pl.pos.clone().addScaledVector(pl.up, alt))) alt -= 6;
+      this.raigAlt.set(at.atraca, alt);
+    }
+    this.raig.scale.y = alt + 3;
+    const mat = this.raig.material as THREE.MeshBasicMaterial;
+    const rel = pl.pos.clone().sub(p.pos), d = rel.length(), dir = rel.divideScalar(Math.max(d, 1e-3));
+    if (d > Game.APROX) {
+      this.aprox = false;
+      mat.opacity = 0.1;
+      return null;
+    }
+    if (!this.aprox) {
+      this.aprox = true;
+      this.so.raig();
+      if (p.cruising) this.paraCreuer(null);
+      this.hud.banner('Raig d\'aproximació');
+      this.bannerFins = this.now + 1.8;
+    }
+    const vmax = at.velocitat ?? 8, radi = this.world.llocs[at.atraca]?.radi ?? 6;
+    const align = p.forward().dot(dir);
+    const lliure = this.world.veu(p.pos, pl.pos);
+    mat.opacity = align > 0.6 && lliure ? 0.26 : 0.16;
+    // La velocitat màxima baixa a mesura que t'hi acostes (si te n'allunyes, no: per sortir-ne).
+    const k = THREE.MathUtils.clamp((d - radi) / (Game.APROX - radi), 0, 1);
+    // (la nau mateixa hi frena: el raig li baixa la velocitat màxima abans del pas següent)
+    if (align > -0.2) this.capAprox = vmax * 0.8 + (90 - vmax * 0.8) * k;
+    // Encarada i sense res entremig, el raig l'estira cap a la plataforma; als últims metres, encara que no la miri.
+    const aprop = d < 20;
+    if ((align > 0.6 || aprop) && lliure) {
+      const pull = aprop ? 3 : (3 + 9 * (1 - k)) * ((align - 0.6) / 0.4);
+      p.obj.position.addScaledVector(dir, Math.min(d, pull * dt));
+    }
+    const que = align > 0.6 || aprop ? (lliure ? 'el raig t\'estira' : 'hi ha alguna cosa entremig') : 'encara la plataforma';
+    return `${t(`lloc.${at.atraca}`)} · ${Math.max(0, Math.round(d - radi))} m · velocitat ${Math.round(p.speed)} de ${vmax} · ${que}`;
+  }
+
+  /** Aterrada: la nau s'hi posa a poc a poc (la panxa a la coberta, el morro on mirava) i s'hi queda fins que fas gas. */
+  private updateAterrada(dt: number, gas: number, activa: boolean): string | null {
+    const a = this.aterrada!, p = this.player, pl = this.world.plataformes[a.id];
+    this.raig.visible = false;
+    this.aprox = false;
+    if (!pl || !p.alive) {
+      this.aterrada = null;
+      return null;
+    }
+    a.t += dt;
+    a.gas0 ??= gas;
+    const fwd = p.forward().projectOnPlane(pl.up);
+    if (fwd.lengthSq() < 1e-4) fwd.set(1, 0, 0).projectOnPlane(pl.up);
+    fwd.normalize();
+    const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), fwd, pl.up));
+    const s = 1 - Math.exp(-dt * 3);
+    p.obj.position.lerp(pl.pos.clone().addScaledVector(pl.up, 0.6), s);
+    p.obj.quaternion.slerp(q, s);
+    p.obj.updateMatrixWorld();
+    p.speed = 0;
+    p.vel.set(0, 0, 0);
+    if (a.t < 1.5) return 'Aterrant…';
+    // Per enlairar-se: més gas (W) o «Activa».
+    if (gas > a.gas0 + 0.12 || (activa && !this.mission?.waitingInteractions.length)) {
+      this.aterrada = null;
+      p.obj.position.addScaledVector(pl.up, 2);
+      p.vel.copy(pl.up).multiplyScalar(6);
+      return null;
+    }
+    return this.mission?.done ? 'A la plataforma' : `A la plataforma · ${this.input.device === 'tactil' ? 'Activa' : this.input.device === 'comandament' ? 'RB' : 'W'} per enlairar-te`;
+  }
+
   // ─── El creuer ─────────────────────────────────────────────────────────────────
 
   /** Per què ara no es pot anar en creuer (null si es pot). */
@@ -1102,6 +1229,7 @@ class Game {
     const p = this.player;
     if (!p.alive) return 'Ara no';
     if (this.remolc?.enganxat) return 'Amb el cable enganxat no es pot anar en creuer';
+    if (this.aprox || this.aterrada) return 'Dins el raig d\'aproximació, no: aterra';
     if ([...this.manegues.values()].some((m) => m.enganxada !== null)) return 'Primer deslliga\'t de la mànega';
     if (this.ships.some((s) => s.equip === 'draga' && !s.passive && s.alive && s.pos.distanceTo(p.pos) < 900 && !(s.brain instanceof RetreatBrain)))
       return 'Hi ha guardes a prop: amb el creuer, et veurien de lluny';

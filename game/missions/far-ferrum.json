@@ -138,6 +138,14 @@
       "fetQuan": {
         "interaccio": "far-ferrum-anell"
       }
+    },
+    {
+      "id": "aterrar",
+      "objectiu": "missio.far-ferrum.obj.aterrar",
+      "fetQuan": {
+        "atraca": "far-pad",
+        "velocitat": 6
+      }
     }
   ],
   "enAcabar": [

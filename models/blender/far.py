@@ -1,6 +1,9 @@
 """Un far de la Junta: un pal amb una llum dalt de tot i un anell que gira, on atraquen les naus. Vegeu comu.py.
 
 Fa les mateixes mides que el far fet amb codi a vol/src/world.ts: pal de -50 a 50, llum a 56, anell de radi 30.
+
+La plataforma d'aterrar (marca `pad`) surt del pal amb un braç, per sota de l'anell, cap a -Y (la banda per on
+s'arriba del corredor). Caixes de xoc (col_*) al pal, al braç i a la plataforma.
 """
 import math
 import os
@@ -9,7 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
 
-from comu import begin, bevel, box, disc, finish, group, lathe, paleta, sphere  # noqa: E402
+from comu import begin, bevel, box, disc, finish, group, lathe, marker, material, paleta, sphere, tube, xoc  # noqa: E402
 
 root = begin('Far')
 P = paleta()
@@ -77,5 +80,24 @@ for s in (-1, 1):
     logo.data.materials.append(JUNTA)
     logo.parent = root
     disc(f'logo_centre{s}', (0, s * 3.8, 0), 0.8, JUNTA, facing='+Y' if s > 0 else '-Y')
+
+# ─── La plataforma d'aterrar, amb el braç ──────────────────────────────────────
+PY, PZ = -52, -20                      # el centre de la plataforma (per sota de l'anell i fora del seu radi)
+AVIS = material('avis_far', '#f6ce46', 0.5)
+box('braç', (0, (PY + 4) / 2 - 2, PZ - 1.6), (3.4, abs(PY) - 6, 2.6), STEEL, 0.2)
+tube('tirant', [(0, -3.6, PZ + 24), (0, PY + 9, PZ + 0.6)], 0.5, STEEL)
+box('pad_coberta', (0, PY, PZ - 0.7), (22, 22, 1.4), DARK, 0.3)
+disc('pad_base', (0, PY, PZ + 0.05), 8.6, CASC, facing='+Z', segs=24)
+lathe('pad_anell', [(7.4, 0.2), (8.4, 0.2), (8.4, 0.05), (7.4, 0.05)], JUNTA, (0, PY, PZ), 24, up=True)
+for k, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
+    sphere(f'pad_llum{k}', (sx * 10.2, PY + sy * 10.2, PZ + 0.5), 0.7, P['estribord'] if sx > 0 else P['babord'])
+for k in range(11):
+    t = k / 11
+    box(f'pad_perill{k}', (-11 + 22 * (t + 0.5 / 11), PY - 10.6, PZ + 0.02), (22 / 11 - 0.1, 0.8, 0.12), AVIS if k % 2 else DARK, 0)
+marker('pad', (0, PY, PZ + 3))
+xoc('pal', (0, 0, -2), (9, 9, 96))
+xoc('base', (0, 0, -58), (14, 14, 22))
+xoc('braç', (0, (PY + 4) / 2 - 2, PZ - 1.6), (3.4, abs(PY) - 6, 2.6))
+xoc('pad', (0, PY, PZ - 0.7), (22, 22, 1.4))
 
 finish('far', ao_distance=4.0, cam_dir=(-1.0, 1.2, 0.45), lens=35, cam_target=(0, 0, 8))

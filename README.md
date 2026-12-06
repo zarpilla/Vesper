@@ -66,8 +66,11 @@ npm run build -w vesper              # vol/dist/, amb camins relatius (serveix p
 - **La Draga**: xucladores (lentes i grosses, es beuen la llum del far; si les tapes, se'n van), guardes que et cacen
   (només disparen si et veuen; si et perden uns segons, et busquen i ho deixen córrer) i patrulles amb una llanterna:
   si t'enfoca, salta l'alarma. La Draga mateixa és un model sencer, amb l'hangar obert.
-- **Atracar i acoblar-se**: a plataformes (el moll de l'Estació Rovell, l'hangar de la Draga) cal entrar-hi i posar-se
-  a sobre a poc a poc. La Cantimplora no et fica a dins: deixa anar una **mànega de repostatge** ([manega.ts](vol/src/manega.ts))
+- **Aterrar i acoblar-se**: a les plataformes (la del far, el moll de l'Estació Rovell, l'hangar de la Draga) s'hi
+  aterra amb el **raig d'aproximació**: quan la fase demana aterrar i ets a menys de 260 m, una columna de llum puja de
+  la plataforma, la velocitat màxima baixa a mesura que t'hi acostes (sense turbo ni creuer), i si l'encares (i no hi ha
+  res entremig) el raig t'hi estira. En tocar-la a poc a poc, la nau s'hi posa i s'hi queda fins que fas gas. Les
+  missions que acaben en un far o una estació acaben aterrant-hi. La Cantimplora no et fica a dins: deixa anar una **mànega de repostatge** ([manega.ts](vol/src/manega.ts))
   amb una cistella, i cal ficar-hi el morro a poc a poc i alineat, aturada o en vol.
 - **El so** ([so.ts](vol/src/so.ts)): tot sintetitzat amb Web Audio, sense fitxers. El motor segueix el gas i la
   velocitat; el turbo, el creuer i l'aire de la mànega tenen el seu so; quan una guarda et busca a prop, batega un to
@@ -96,7 +99,7 @@ RENDER=1 npm run models -w vesper     # i també un render de cada un (models/<n
 | La Gavina | [gavina.py](models/blender/gavina.py) | La teva nau, i la de l'Iri i la Vet (amb el corall del seu color) |
 | Xucladora | [xucladora.py](models/blender/xucladora.py) | La nau grossa de la Draga, amb l'embut. En Sis (missió 4) és una de petita i grisa |
 | Guarda | [guarda.py](models/blender/guarda.py) | El caça de la Draga |
-| Far | [far.py](models/blender/far.py) | El far de Ferrum, amb l'anell que gira |
+| Far | [far.py](models/blender/far.py) | El far de Ferrum, amb l'anell que gira i la plataforma d'aterrar (`pad`) |
 | La Cantimplora | [cantimplora.py](models/blender/cantimplora.py) | La nau de l'Iri i la Vet (les proporcions del model canònic d'Aigua Verne). A la missió 1, la guia; a les altres, la mànega de repostatge; i al hangar de Terra-2 |
 | Estació Rovell | [estacio.py](models/blender/estacio.py) | L'estació de la Junta a l'òrbita de Ferrum: el pal, l'anell que gira i el moll amb tres plataformes (`pad1..3`, `boca_moll`) |
 | La Draga | [draga.py](models/blender/draga.py) | La nau gegant de la Kessel: la boca, els vuit dipòsits amb les vàlvules (`valvula1..8`), l'hangar de babord (`hangar`, `pad_hangar`, `valvula_mestra`) |
@@ -158,7 +161,8 @@ Cada sala té dues parts:
 Condicions, amb la forma de les del narrative-core: `zona` (+ `qui`: `jugador` o `qualsevol`), `onadesAcabades`,
 `interaccio`, `llumFar` (+ `menysDe` / `almenys`), `anells` (una ruta passada sencera, o `almenys` tants anells),
 `peces` (igual), `mesura` (un lloc i els `segons` que cal ser-hi: la feina avança només mentre hi ets, amb una barra),
-`atraca` (al punt d'atracada per sota d'una `velocitat`, per defecte 12), `acobla` (el morro a la cistella d'una
+`atraca` (aterrar a una plataforma per sota d'una `velocitat`, per defecte 8; si el lloc és una plataforma d'un model,
+amb el raig d'aproximació), `acobla` (el morro a la cistella d'una
 mànega, lent i alineat, durant uns `segons`), `amagada` (tants segons sense que cap guarda et vegi ni en tingui cap a
 menys de 300), `remolcant` (un objecte, enganxat), `estat`
 (+ `es`: el que s'ha triat), i `all` / `any` / `not`. Les línies de ràdio poden dur valors de l'estat entre claus; si en falta un, la línia no es diu.
