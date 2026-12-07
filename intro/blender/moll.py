@@ -248,6 +248,7 @@ if PLA == 'moll':
     pi_.posa((GX - 6.5, GY - 7.5, 0), math.radians(-30))
     pv.posa((GX - 3.0, GY + 2.0, 1.4), math.radians(80))
     pv.rot('espatlla_d', (1.2, 0, 0)); pv.rot('colze_d', (-0.6, 0, 0))
+    pv.ombra.hide_render = True     # (és dalt de l'escala, no a terra)
     pp.arrel.location = (0, 500, 0)
     mira(cam, (-22, -18, 15), (4, 60, 3), 1)
     mira(cam, (-15, 4, 8.5), (6, 60, 4), DUR)
@@ -280,12 +281,15 @@ elif PLA == 'surt':
     gav.location = (GX, GY, GAV_Z)
     gav.keyframe_insert('location', frame=1)
     gav.keyframe_insert('rotation_euler', frame=1)
+    # (el morro de la Gavina és a +Y: a la plataforma mira cap a dins, i s'ha de girar cap a la porta abans de sortir)
+    gav.rotation_euler = (0, math.radians(-8), math.radians(285))    # gira a l'esquerra, una mica inclinada
+    gav.keyframe_insert('rotation_euler', frame=28)
     gav.location = (GX, GY, GAV_Z + 6)
-    gav.rotation_euler = (0, 0, math.radians(180))
+    gav.rotation_euler = (0, 0, math.radians(360))
     gav.keyframe_insert('location', frame=50)
     gav.keyframe_insert('rotation_euler', frame=50)
     gav.location = (2, YB + 30, 16)
-    gav.rotation_euler = (math.radians(12), 0, math.radians(180))
+    gav.rotation_euler = (math.radians(12), 0, math.radians(360))
     gav.keyframe_insert('location', frame=120)
     gav.keyframe_insert('rotation_euler', frame=120)
     gav.location = (-10, YB + 500, 160)
@@ -320,7 +324,7 @@ if PLA == 'sala':
                 pts.append(Vector(o))
                 continue
             for ob in [o] + list(o.children_recursive):
-                if ob.type == 'MESH':
+                if ob.type == 'MESH' and not ob.name.endswith('_ombra'):
                     pts += [ob.matrix_world @ Vector(c) for c in ob.bound_box]
         xs, ys = [], []
         for p in pts:

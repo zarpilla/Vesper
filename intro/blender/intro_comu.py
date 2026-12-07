@@ -425,6 +425,46 @@ def _buit(name, p, pare=None):
     return o
 
 
+def _ombra(name, pare, mida=(0.42, 0.52), força=0.95):
+    """Una taca fosca i difosa a terra, sota els peus (una ombra de contacte): un pla amb un degradat radial."""
+    m = bpy.data.materials.get('ombra_contacte')
+    if m is None:
+        m = bpy.data.materials.new('ombra_contacte')
+        m.use_nodes = True
+        N, L = m.node_tree.nodes, m.node_tree.links
+        N.clear()
+        tc = N.new('ShaderNodeTexCoord')
+        gr = N.new('ShaderNodeTexGradient')
+        gr.gradient_type = 'SPHERICAL'
+        pw = N.new('ShaderNodeMath')
+        pw.operation = 'POWER'
+        pw.inputs[1].default_value = 1.2
+        mu = N.new('ShaderNodeMath')
+        mu.operation = 'MULTIPLY'
+        mu.inputs[1].default_value = força
+        tr = N.new('ShaderNodeBsdfTransparent')
+        df = N.new('ShaderNodeBsdfDiffuse')
+        df.inputs['Color'].default_value = (0.0, 0.0, 0.0, 1)
+        mx = N.new('ShaderNodeMixShader')
+        out = N.new('ShaderNodeOutputMaterial')
+        L.new(tc.outputs['Object'], gr.inputs['Vector'])
+        L.new(gr.outputs['Fac'], pw.inputs[0])
+        L.new(pw.outputs[0], mu.inputs[0])
+        L.new(mu.outputs[0], mx.inputs['Fac'])
+        L.new(tr.outputs[0], mx.inputs[1])
+        L.new(df.outputs[0], mx.inputs[2])
+        L.new(mx.outputs[0], out.inputs['Surface'])
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)])
+    o = _link(bpy.data.objects.new(name, me))
+    o.data.materials.append(m)
+    o.parent = pare
+    o.location = (0, -0.03, 0.004)
+    o.scale = (mida[0], mida[1], 1)
+    o.visible_shadow = False
+    return o
+
+
 class Persona:
     """Una persona: `arrel` (als peus; es mou i es gira) i les articulacions (`maluc`, `tronc`, `cap`, `espatlla_e`,
     `colze_e`, `cuixa_e`, `genoll_e`... `_e` és l'esquerra de la persona, a +X quan mira cap a -Y)."""
@@ -436,7 +476,10 @@ class Persona:
         self.k = k
         A = self.arrel = _buit(nom, (0, 0, 0))
         A.scale = (k, k, k)
-        self.maluc = _buit(f'{nom}_maluc', (0, 0, 0.93), A)
+        # (0,908: les soles de les botes toquen a terra; amb 0,93 quedaven a dos o tres dits)
+        self.maluc = _buit(f'{nom}_maluc', (0, 0, 0.908), A)
+        # L'ombra de contacte: amb la llum a contrallum i la pols, sense ella semblava que flotessin.
+        self.ombra = _ombra(f'{nom}_ombra', A)
         self.tronc = _buit(f'{nom}_tronc', (0, 0, 0.08), self.maluc)
         # Les cames.
         for s, c in ((1, 'e'), (-1, 'd')):
