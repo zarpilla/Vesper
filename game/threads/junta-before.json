@@ -25,7 +25,9 @@
   "conclusion": [
     "iri-jb-1",
     "vet-jb-2",
-    "iri-jb-3"
+    "vet-jb-4",
+    "iri-jb-3",
+    "iri-jb-5"
   ],
   "reward": {
     "module": "junta-scanner"

@@ -23,10 +23,12 @@
     }
   },
   "count": "{n} de {total} proves",
-  "done": "Resolt: tens l'escàner de la Junta vella. Posa'l a la nau, a l'hangar.",
+  "done": "Resolt: l'escàner de la Junta vella (posa'l a la nau, a l'hangar) i les llavors de la mare de l'Iri.",
   "radio": {
     "iri-jb-1": "Tots quatre encesos. En Ramon estaria content, {callsign}. Bé, diria que n'hi ha prou amb tres, però estaria content.",
     "vet-jb-2": "I a la ràdio d'Hèlix hi havia això: l'escàner del primer far. Te l'he deixat a l'inventari. Hi sent més lluny que el nostre.",
-    "iri-jb-3": "Jo era la petita que cargolava. Ara ja sé pilotar. Encara cargolo malament."
+    "vet-jb-4": "I una altra cosa. Al fons de la caixa hi havia un sobre, amb la lletra de la mare: «Tomàquets de la Maria. Per sembrar, no per guardar.»",
+    "iri-jb-3": "La mare em va portar a Hèlix el primer any que vaig ser a la granja. Jo cargolava la placa i ella li donava llavors a en Ramon, per si un dia hi plovia.",
+    "iri-jb-5": "Me'l quedo a la cabina. Ja ho sé, mare: per sembrar. Quan torni a ploure a la Tèbia."
   }
 }
