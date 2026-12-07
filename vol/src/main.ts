@@ -542,7 +542,7 @@ class Game {
     this.exit = { cap, t: 0 };
   }
 
-  /** La sortida guiada (vegeu `sortida`): la nau va sola cap a fora, a poc a poc. */
+  /** La sortida guiada (vegeu `exit`): la nau va sola cap a fora, a poc a poc. */
   private exitGuide(dt: number) {
     const s = this.exit, p = this.player;
     if (!s) return;
@@ -606,7 +606,7 @@ class Game {
 
   /**
    * Les peces del món que es poden destruir: destruïdes si ja s'ha fet la missió que les destrueix (la drassana, la gola
-   * de la Draga), senceres si no. `menys`: les d'aquesta missió es deixen com estan (la que es juga ara).
+   * de la Draga), senceres si no. `less`: les d'aquesta missió es deixen com estan (la que es juga ara).
    */
   private worldTargetsState(less?: Mission) {
     this.world.rainState(TEST ? [] : season.done);
@@ -726,7 +726,7 @@ class Game {
 
   // ─── Començar i acabar missions; el viatge ─────────────────────────────────────
 
-  /** Comença una missió. `colloca`: posa la nau al seu lloc d'inici (si no, es comença on s'és: s'hi ha arribat volant). */
+  /** Comença una missió. `place`: posa la nau al seu lloc d'inici (si no, es comença on s'és: s'hi ha arribat volant). */
   private startMission(m: Mission, place: boolean) {
     this.trip = null;
     this.prepareScene(m);
@@ -1331,7 +1331,7 @@ class Game {
 
   // ─── Un pas del joc ────────────────────────────────────────────────────────────
 
-  /** Un pas del joc (també el criden les proves, amb `__vesper.step`; `dibuixa` false hi va més de pressa). */
+  /** Un pas del joc (també el criden les proves, amb `__vesper.step`; `draw` false hi va més de pressa). */
   step(dt: number, draw = true) {
     this.draw = draw;
     if (this.state === 'menu') {
@@ -1879,7 +1879,7 @@ class Game {
 
   /**
    * Quan viatges lluny de les estacions, la Kessel pot fer-te un control: unes guardes que et cacen. Te'n lliures si
-   * t'amagues prou estona (o aterres a una estació). Si et destrueixen, et capturen la nau (vegeu `captura`). La
+   * t'amagues prou estona (o aterres a una estació). Si et destrueixen, et capturen la nau (vegeu `capture`). La
    * Kessel no vigila fins després de «Bombones», i el sigil (el Mussol, la pintura mat) fa que et trobin menys.
    */
   private updateControl(dt: number) {
@@ -2393,14 +2393,14 @@ class Game {
     this.hud.bars(p.shield / p.spec.shield, p.hull / p.spec.hull, p.boostEnergy, p.speed, p.controls.throttle);
     if (this.missionDef) this.minHull = Math.min(this.minHull, p.alive ? p.hull / p.spec.hull : 0);
     this.hud.far(this.far.glowLight);
-    const list: Marker[] = [];
-    const points: MapPoint[] = [];
-    if (this.missionDef && this.withSiphons(this.missionDef)) list.push({ pos: this.far.ringPos, label: t('places.ferrum-beacon'), cls: 'beacon' });
-    const pieces = this.pieces ? this.world.pieces[this.pieces] : undefined;
     // Els cronòmetres (només a les missions amb un límit de temps): el total i el del tram amb límit.
     const timed = this.missionDef?.phases.some((f) => f.limit);
     const total = (this.completedAt ?? this.now) - this.missionT0;
     this.hud.clock(timed && this.mission ? total : null, this.mission?.clock ?? null);
+    const list: Marker[] = [];
+    const points: MapPoint[] = [];
+    if (this.missionDef && this.withSiphons(this.missionDef)) list.push({ pos: this.far.ringPos, label: t('places.ferrum-beacon'), cls: 'beacon' });
+    const pieces = this.pieces ? this.world.pieces[this.pieces] : undefined;
     if (pieces)
       for (const q of pieces.remaining) {
         list.push({ pos: q, label: t('ui.game.markers.piece'), cls: 'piece' });

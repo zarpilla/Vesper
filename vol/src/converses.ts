@@ -25,7 +25,7 @@ export interface ConvOption {
   onlyIf?: string;
   lines?: Line[];
   setState?: State;
-  /** Una cosa que fa el joc (p. ex. `pedac`). */
+  /** Una cosa que fa el joc (p. ex. `patch`). */
   does?: string;
   goTo?: string;
   end?: boolean;

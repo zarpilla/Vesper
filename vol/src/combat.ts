@@ -51,10 +51,10 @@ export class Weapons {
     b.mesh.visible = true;
   }
 
-  /** `tapa`: si un tret topa amb alguna cosa (una roca, la Draga) entre dos punts, s'hi queda. */
+  /** `cap`: si un tret topa amb alguna cosa (una roca, la Draga) entre dos punts, s'hi queda. */
   /**
-   * `tapa`: si un tret topa amb alguna cosa (una roca, la Draga) entre dos punts, s'hi queda. `blancs`: esferes que
-   * reben els trets de la jugadora (els hangars, les antenes); es miren abans que `tapa`, perquè són a les parets.
+   * `cap`: si un tret topa amb alguna cosa (una roca, la Draga) entre dos punts, s'hi queda. `targets`: esferes que
+   * reben els trets de la jugadora (els hangars, les antenes); es miren abans que `cap`, perquè són a les parets.
    */
   update(
     dt: number,

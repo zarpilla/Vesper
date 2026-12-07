@@ -262,7 +262,7 @@ export class So {
     this.to(120, 50, 0.3, 'sine', 0.4);
   }
 
-  /** Has xocat (contra una roca, una paret): `fort` si fa mal. */
+  /** Has xocat (contra una roca, una paret): `strong` si fa mal. */
   crash(strong: boolean) {
     if (this.enough('crash', strong ? 0.3 : 0.5)) return;
     this.to(strong ? 90 : 140, 40, strong ? 0.4 : 0.2, 'sine', strong ? 0.55 : 0.18);

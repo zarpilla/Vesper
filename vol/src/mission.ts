@@ -3,8 +3,8 @@
  * fer-la avançar; el que passa al món (fer aparèixer naus, la ràdio, la llum dels fars) ho fa el joc (`MissionHost`).
  *
  * Les condicions tenen la mateixa forma que les del narrative-core (una clau principal diu de quin tipus són, i
- * `all`/`any`/`not` les combinen), amb les de l'espai: `zona`, `onadesAcabades`, `interaccio`, `llumFar`, `anells`,
- * `peces`, `mesura`, `atraca`, `acobla`, `amagada`, `remolcant` i `estat`.
+ * `all`/`any`/`not` les combinen), amb les de l'espai: `zone`, `wavesDone`, `interaction`, `beaconLight`, `rings`,
+ * `pieces`, `measure`, `land`, `dock`, `hidden`, `towing` i `state`.
  */
 import type { Ability, Size } from './flota';
 import type { State } from './converses';
@@ -14,27 +14,27 @@ export type Cond =
   | { wavesDone: true }
   | { interaction: string }
   | { beaconLight: string; lessThan?: number; atLeast?: number }
-  /** Els anells passats d'una ruta: tots, o `almenys` tants. */
+  /** Els anells passats d'una ruta: tots, o `atLeast` tants. */
   | { rings: string; atLeast?: number }
-  /** Les peces recollides d'un grup: totes, o `almenys` tantes. */
+  /** Les peces recollides d'un grup: totes, o `atLeast` tantes. */
   | { pieces: string; atLeast?: number }
-  /** La jugadora ha estat `segons` (en total, durant la fase) dins un lloc: el temps que algú hi fa una feina. */
+  /** La jugadora ha estat `seconds` (en total, durant la fase) dins un lloc: el temps que algú hi fa una feina. */
   | { measure: string; seconds: number }
-  /** La jugadora és al punt d'atracada (una plataforma) i va prou a poc a poc (`velocitat`, per defecte 8). */
+  /** La jugadora és al punt d'atracada (una plataforma) i va prou a poc a poc (`speed`, per defecte 8). */
   | { land: string; speed?: number }
-  /** La jugadora ha ficat el morro a la mànega de repostatge d'una nau (la Cantimplora) i hi ha estat `segons`. */
+  /** La jugadora ha ficat el morro a la mànega de repostatge d'una nau (la Cantimplora) i hi ha estat `seconds`. */
   | { dock: string; seconds?: number }
-  /** Fa `segons` que cap guarda veu la jugadora (i ja han sortit totes les naus de la fase). */
+  /** Fa `seconds` que cap guarda veu la jugadora (i ja han sortit totes les naus de la fase). */
   | { hidden: number }
   /** La jugadora duu aquest objecte enganxat al cable. */
   | { towing: string }
-  /** Un valor de l'estat (el que s'ha triat): que hi sigui, o que sigui `es`. */
+  /** Un valor de l'estat (el que s'ha triat): que hi sigui, o que sigui `is`. */
   | { state: string; is?: string }
-  /** Fa almenys tants segons que ha començat la fase (per a `fallaQuan`: un encàrrec amb pressa). */
+  /** Fa almenys tants segons que ha començat la fase (per a `failWhen`: un encàrrec amb pressa). */
   | { time: number }
   /** Les guardes que la jugadora ha deixat sense motors amb el fibló (la Vespa) durant la fase. */
   | { stunned: number }
-  /** Els blancs destruïts (els de la missió que comencen per `destruits`): tots, o `almenys` tants. */
+  /** Els blancs destruïts (els de la missió que comencen per `destroyed`): tots, o `atLeast` tants. */
   | { destroyed: string; atLeast?: number }
   /** La jugadora és a la superfície d'aquest planeta (ha entrat a l'atmosfera: `tebia`). */
   | { surface: string }
@@ -61,15 +61,15 @@ export interface Wave {
   /** Un lloc del món. */
   from: string;
   /**
-   * `ataca` (per defecte): les guardes cacen la jugadora si la veuen (les xucladores van al far). `mira`: vigilen de
-   * prop, però no disparen. `patrulla`: fan voltes al voltant del lloc amb la llanterna, i si la veuen donen l'alarma.
+   * `attack` (per defecte): les guardes cacen la jugadora si la veuen (les xucladores van al far). `watch`: vigilen de
+   * prop, però no disparen. `patrol`: fan voltes al voltant del lloc amb la llanterna, i si la veuen donen l'alarma.
    */
   attitude?: 'attack' | 'watch' | 'patrol';
 }
 
 /**
- * Una cosa de la Kessel que es pot destruir (missions amb `armes`): un hangar, una antena, el compressor. `lloc` és un
- * lloc del món; si hi ha `model`, el joc el posa (`antena`); si no, és una peça d'un model del món (les portes dels
+ * Una cosa de la Kessel que es pot destruir (missions amb `weapons`): un hangar, una antena, el compressor. `place` és un
+ * lloc del món; si hi ha `model`, el joc el posa (`antenna`); si no, és una peça d'un model del món (les portes dels
  * hangars de la drassana: la marca `blanc_*`, que el món apunta al lloc).
  */
 export interface Target {
@@ -111,7 +111,7 @@ export interface Parked {
   facing: string;
   /** El lloc de les rodalies (per tornar-hi), que el joc defineix en posar-la. */
   near?: string;
-  /** Si vola: fa voltes (un cercle de `radi`, cap a la dreta) a aquesta velocitat. */
+  /** Si vola: fa voltes (un cercle de `radius`, cap a la dreta) a aquesta velocitat. */
   flight?: { speed: number; radius: number };
 }
 
@@ -137,10 +137,10 @@ export interface Phase {
   action?: string;
   /** La velocitat màxima per passar els anells (aproximació a un moll): si es passa més de pressa, no compta. */
   maxSpeed?: number;
-  /** Una decisió: la fase s'acaba en triar (i no cal `fetQuan`). */
+  /** Una decisió: la fase s'acaba en triar (i no cal `doneWhen`). */
   choice?: Choice;
   doneWhen?: Cond;
-  /** Després d'aquesta fase, la fase `seguent` en comptes de la de sota; o `fi`, la missió s'acaba. */
+  /** Després d'aquesta fase, la fase `next` en comptes de la de sota; o `end`, la missió s'acaba. */
   next?: string;
   end?: boolean;
   waves?: Wave[];
@@ -162,7 +162,7 @@ export interface Slot {
   bot: string | null;
   /** La nau, si no és la de sempre del bot (a la missió 1, l'Iri pilota la Cantimplora). */
   ship?: string;
-  /** `fase`: el bot va cap al lloc de la fase d'ara i s'hi espera (la Juana, a la missió 3). */
+  /** `phase`: el bot va cap al lloc de la fase d'ara i s'hi espera (la Juana, a la missió 3). */
   follow?: 'phase';
 }
 
@@ -171,7 +171,7 @@ export interface Mission {
   season: string;
   /** El número dins la temporada (les de la història); els encàrrecs, 0. */
   number: number;
-  /** `historia` (per defecte): les de la temporada, en ordre. `encarrec`: feines d'una estació, amb una nau d'allà. */
+  /** `story` (per defecte): les de la temporada, en ordre. `job`: feines d'una estació, amb una nau d'allà. */
   type?: 'story' | 'job';
   /** L'estació on surt al tauler (game/estacions.json). */
   station?: string;
@@ -187,14 +187,14 @@ export interface Mission {
   simulator?: { gold: number; silver: number; bronze: number; merit?: number };
   /**
    * A la temporada (viatjant), on comença: quan la jugadora hi arriba (per defecte, `inici.lloc`). Abans, durant el
-   * viatge, la ràdio diu `crida`.
+   * viatge, la ràdio diu `call`.
    */
   meet?: string;
   call?: string[];
   start: { place: string; facing: string; radio?: string[]; effects?: Effect[] };
   /**
-   * Les condicions de la nau: `nivell` per als bots i les guardes; `classes` (les naus que hi serveixen), `cal` (el que
-   * ha de saber fer) i `midaMax` (fins a quina mida) per a la de la jugadora.
+   * Les condicions de la nau: `level` per als bots i les guardes; `classes` (les naus que hi serveixen), `needs` (el que
+   * ha de saber fer) i `maxSize` (fins a quina mida) per a la de la jugadora.
    */
   ship: { level: number; classes?: string[]; needs?: Ability[]; maxSize?: Size };
   slots: Slot[];
@@ -233,7 +233,7 @@ export interface MissionHost {
   showRoute(route: string | null): void;
   pieces(group: string): { taken: number; total: number };
   showPieces(group: string | null): void;
-  /** Si la jugadora és al punt d'atracada `lloc` amb una velocitat per sota de `vel`. */
+  /** Si la jugadora és al punt d'atracada `place` amb una velocitat per sota de `vel`. */
   landedAt(place: string, vel: number): boolean;
   /** Els segons que fa que la jugadora és acoblada a la mànega d'aquesta nau (0 si no ho és). */
   docked(ship: string): number;
@@ -269,7 +269,7 @@ export class MissionRunner {
   private wavesSpawned = new Set<number>();
   private duringFired = new Set<number>();
   private interactions = new Set<string>();
-  /** Els segons que la jugadora ha passat dins de cada lloc de `mesura`, aquesta fase. */
+  /** Els segons que la jugadora ha passat dins de cada lloc de `measure`, aquesta fase. */
   private readonly measures = new Map<string, number>();
   private chosen: number | null = null;
   /** El cronòmetre del límit (`Fase.limit`): el de la fase d'ara o, si ja s'ha acabat, l'últim. */

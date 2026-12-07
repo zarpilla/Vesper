@@ -84,7 +84,7 @@ export interface Model {
 /** Color de corall de la Gavina per a cada pilot. */
 const PILOT_COLOR: Partial<Record<Kind, string>> = { player: '#ff8e6e', iri: '#7ef0d0', vet: '#a99cff', juana: '#ffd166' };
 
-/** El model de Blender, amb una flama a cada marca `sortida`. Null si no s'ha carregat. */
+/** El model de Blender, amb una flama a cada marca `exit`. Null si no s'ha carregat. */
 function modelBlender(name: ModelName, scale: number, flame: string, flameSize: number, recolor: Record<string, string> = {}): Model | null {
   const obj = instance(name, recolor);
   if (!obj) return null;
@@ -104,7 +104,7 @@ function modelBlender(name: ModelName, scale: number, flame: string, flameSize: 
 
 /**
  * El model d'una nau de la flota (la jugadora): el de Blender de la classe, amb el corall del seu color, i una peça per
- * cada mòdul que porta (vegeu `decoraModuls`).
+ * cada mòdul que porta (vegeu `decorateModules`).
  */
 export function shipModel(model: ModelName, scale: number, flame: number, modules: string[] = [], patches: number[] = []): Model {
   const m = modelBlender(model, scale, '#ffb27a', flame, { coral: PILOT_COLOR.player! }) ?? hunterModel('#d9d3ee', PILOT_COLOR.player!);

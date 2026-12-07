@@ -38,7 +38,7 @@ export class Intro {
   private finished = false;
   private onEnd: () => void = () => {};
 
-  /** Fa la intro; `fi` es crida quan s'acaba o se salta. */
+  /** Fa la intro; `end` es crida quan s'acaba o se salta. */
   play(end: () => void) {
     this.onEnd = end;
     this.finished = false;

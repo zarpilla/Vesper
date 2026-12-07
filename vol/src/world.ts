@@ -595,7 +595,7 @@ export class Route {
   private readonly arcB: THREE.Mesh;
   static readonly RADIUS = 22;
 
-  /** `radi`: la mida dels anells (els de la drassana, petits, per passar per les comportes). */
+  /** `radius`: la mida dels anells (els de la drassana, petits, per passar per les comportes). */
   constructor(readonly id: string, points: THREE.Vector3[], readonly radius = Route.RADIUS) {
     this.points = points;
     const geo = new THREE.TorusGeometry(radius, radius < 12 ? 0.7 : 1.3, 8, 40);
@@ -749,13 +749,13 @@ export class World {
   private readonly rockMeshes: THREE.InstancedMesh[] = [];
   private readonly stationRings: THREE.Object3D[] = [];
   /**
-   * Les peces de models del món que es poden destruir (les missions amb `blancs`): pel nom del lloc, la peça (es
+   * Les peces de models del món que es poden destruir (les missions amb `targets`): pel nom del lloc, la peça (es
    * destrueix amagant-la) i les caixes de xoc que s'hi treuen (`col_*` del sòlid).
    */
   readonly modelTargets: Record<string, { objs: THREE.Object3D[]; solid: Solid; crash?: string }> = {};
   private dragaMouth: THREE.Mesh | null = null;
   /**
-   * La pluja de les llunes (`estatPluja`): els núvols, i quanta força té l'aire de cada lluna (0-1). On la Draga ha
+   * La pluja de les llunes (`rainState`): els núvols, i quanta força té l'aire de cada lluna (0-1). On la Draga ha
    * xuclat no hi ha núvols i l'aire és prim; quan la Junta la para, tornen.
    */
   private readonly cloudsTebia: THREE.Mesh;
@@ -1206,9 +1206,9 @@ export class World {
 
   /**
    * La drassana de la Kessel (models/drassana.glb): un túnel tancat amb quatre comportes estretes i quatre hangars.
-   * Llocs: `drassana` (el centre), `-aprop` i `-entrada` (davant de la boca), `-sortida` (a fora, per l'altra boca),
+   * Llocs: `shipyard` (el centre), `-aprop` i `-entrada` (davant de la boca), `-sortida` (a fora, per l'altra boca),
    * `-porta1..4` (les obertures), `-hangar1..4` i `-compressor` (els blancs), `-guardes` (on surten les guardes en
-   * fugir). La ruta `drassana` passa per les quatre comportes.
+   * fugir). La ruta `shipyard` passa per les quatre comportes.
    */
   private shipyard(dragaPos: THREE.Vector3) {
     const perp = new THREE.Vector3(0.68, 0, 0.73).normalize();
@@ -1263,7 +1263,7 @@ export class World {
 
   /**
    * Una estació de la Junta (el model de l'Estació Rovell): el moll amb tres plataformes i els llocs `<id>-pad1..3`,
-   * `<id>-mouth`, `<id>-near`, `<id>-outside` i `<id>` (el centre). La boca del moll mira cap a `mira`.
+   * `<id>-mouth`, `<id>-near`, `<id>-outside` i `<id>` (el centre). La boca del moll mira cap a `watch`.
    */
   private station(id: string, pos: THREE.Vector3, mira: THREE.Vector3): { mouth: THREE.Vector3; fwd: THREE.Vector3 } | null {
     this.places[id] = { pos: pos.clone(), radius: 450 };
@@ -1303,8 +1303,8 @@ export class World {
 
   /**
    * Els núvols i l'aire de les llunes segons les missions fetes. La Lluna Tèbia: sense núvols i amb poc aire fins que
-   * s'obren les vàlvules de la Draga (`draga`), i encara més després de la Tortuga (`tortuga-aire`). La Lluna Gris:
-   * res fins que s'apaga la gola (`gola`).
+   * s'obren les vàlvules de la Draga (`draga`), i encara més després de la Tortuga (`tortoise-air`). La Lluna Gris:
+   * res fins que s'apaga la gola (`maw`).
    */
   rainState(done: string[]) {
     const draga = done.includes('draga'), maw = done.includes('maw');

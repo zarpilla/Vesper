@@ -13,7 +13,7 @@ import type { Spec } from './ships';
 
 export type Size = 'small' | 'medium' | 'large';
 
-/** Què sap fer una nau: `remolc` (cable), `remolc-fort` (remolca sense frenar), `carrega` (bodega gran), `cura`, `sigil`, `fiblo`, `escletxes`, `manega`. */
+/** Què sap fer una nau: `tow` (cable), `strong-tow` (remolca sense frenar), `cargo` (bodega gran), `heal`, `stealth`, `sting`, `gaps`, `hose`. */
 export type Ability = 'tow' | 'strong-tow' | 'cargo' | 'heal' | 'stealth' | 'sting' | 'gaps' | 'hose' | 'cannons';
 
 export interface ShipClass {
@@ -41,7 +41,7 @@ export interface ShipClass {
   abilities: Ability[];
 }
 
-/** Un mòdul: cada número és una proporció que se suma (0.1 = un 10% més), menys `bodega` (contenidors). */
+/** Un mòdul: cada número és una proporció que se suma (0.1 = un 10% més), menys `hold` (contenidors). */
 export interface Module {
   type: string;
   speed?: number;
@@ -153,7 +153,7 @@ export function statBars(cls: string, modules: string[]): [string, number][] {
   ];
 }
 
-/** Si la nau pot fer una missió (el que demana `nau` al JSON): null si sí; si no, per què. */
+/** Si la nau pot fer una missió (el que demana `ship` al JSON): null si sí; si no, per què. */
 export function whyNot(cls: string, req: { classes?: string[]; needs?: Ability[]; maxSize?: Size } | undefined): string | null {
   if (!req) return null;
   const c = CLASSES[cls];
