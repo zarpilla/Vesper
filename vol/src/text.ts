@@ -100,11 +100,11 @@ export const radioWho = (id: string) => id.split('-')[0]!;
 
 /**
  * On és cada línia de ràdio: els ids són únics, siguin a la missió (`missions.<id>.radio.<línia>`), a una gravació
- * (`recordings.<id>.radio.<línia>`) o a radio.json.
+ * (`recordings.<id>.radio.<línia>`), a un fil (`threads.`), a un far (`lighthouses.`) o a radio.json.
  */
 const RADIO = new Map<string, string>();
 for (const k of [...FALLBACK.keys(), ...TABLE.keys()]) {
-  const m = /^(?:(?:missions|recordings)\.[^.]+\.)?radio\.(.+)$/.exec(k);
+  const m = /^(?:(?:missions|recordings|threads|lighthouses)\.[^.]+\.)?radio\.(.+)$/.exec(k);
   if (m) RADIO.set(m[1]!, k);
 }
 

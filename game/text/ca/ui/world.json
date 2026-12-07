@@ -28,7 +28,8 @@
     "tower": "Torre de la Kessel"
   },
   "map": {
-    "legend": "Vist des de dalt · cada quadre, 2 km · Tab tanca el mapa",
+    "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far · Tab tanca el mapa",
+    "fog": "Boira · encén el far de la zona per veure-hi",
     "stationMissions": {
       "one": "{station} · {n} missió",
       "other": "{station} · {n} missions"

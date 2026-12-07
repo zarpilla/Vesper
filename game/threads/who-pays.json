@@ -1,0 +1,11 @@
+{
+  "id": "who-pays",
+  "proofs": [
+    {"id": "rights", "recording": "kessel-rights"},
+    {"id": "manifest", "recording": "transport-manifest"},
+    {"id": "wreck", "sight": "investor-wreck"},
+    {"id": "invoices", "recording": "yacht-invoices"}
+  ],
+  "conclusion": ["iri-wp-1", "vet-wp-2", "iri-wp-3"],
+  "unlocks": ["kessel-vault"]
+}

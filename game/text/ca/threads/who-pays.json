@@ -1,0 +1,28 @@
+{
+  "title": "Qui paga la Draga",
+  "proofs": {
+    "rights": {
+      "entry": "Una balisa de la Kessel diu que l'aigua dels núvols és seva.",
+      "hint": "La Kessel penja balises pel cinturó. Diuen coses."
+    },
+    "manifest": {
+      "entry": "Un comboi de la Kessel va portar quaranta mil «pagarés de pluja» a un dipòsit, l'Escuma, per a uns inversors.",
+      "hint": "Al cinturó hi ha una altra balisa de la Kessel, cap a ponent. Parla de combois."
+    },
+    "wreck": {
+      "entry": "El Lingot, el iot dels inversors, és al cinturó, trencat contra una roca.",
+      "hint": "Diuen que hi ha una nau d'inversors avariada al cinturó, cap a Rovell."
+    },
+    "invoices": {
+      "entry": "La caixa negra del Lingot: els inversors paguen la Draga, i guarden els pagarés a l'Escuma.",
+      "hint": "Un iot avariat porta una caixa negra. Busca-la al costat de les restes."
+    }
+  },
+  "count": "{n} de {total} proves",
+  "done": "Resolt: els inversors paguen la Draga. Tens feina al tauler de Rovell.",
+  "radio": {
+    "iri-wp-1": "Ja ho tenim, {callsign}. La Draga no la paga la Kessel: la paguen els que compren la pluja abans que caigui.",
+    "vet-wp-2": "I els papers dormen al cinturó, en un dipòsit que en diuen l'Escuma. Si els pagarés desapareixen, no hi ha res per cobrar.",
+    "iri-wp-3": "T'he deixat una feina al tauler de Rovell. Ves-hi quan puguis."
+  }
+}

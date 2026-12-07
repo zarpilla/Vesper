@@ -31,6 +31,23 @@ export interface MapStation {
   here?: boolean;
 }
 
+/** Una zona amb boira (la d'un far): tapada fins que l'encens. */
+export interface MapFog {
+  pos: THREE.Vector3;
+  radius: number;
+  lit: boolean;
+}
+
+/**
+ * El que s'ha descobert volant: «?» (un senyal que l'escàner ha captat, o que el far ha destapat, i encara no saps què
+ * és), un racó (fet o per fer), una cosa trobada (una gota, una gravació, unes restes) i els fars (encès o apagat).
+ */
+export interface MapFind {
+  pos: THREE.Vector3;
+  kind: 'signal' | 'corner' | 'cornerDone' | 'found' | 'light' | 'lightOff';
+  label?: string;
+}
+
 /** Tot el que surt al mapa del sistema. */
 export interface MapView {
   world: World;
@@ -44,6 +61,9 @@ export interface MapView {
   legend: string;
   time: number;
   stations: MapStation[];
+  /** La boira de les zones, i el que s'hi ha descobert. */
+  fog?: MapFog[];
+  finds?: MapFind[];
 }
 
 const FONT = "600 12px 'IBM Plex Sans', sans-serif";
@@ -70,7 +90,7 @@ export class SystemMap {
 
 /** El mapa del sistema en un canvas: el de Tab, en vol, i el de la pestanya Mapa de l'hangar. */
 export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
-  const { world, player, destination, zone, points, title, legend, time, stations } = v;
+  const { world, player, destination, zone, points, title, legend, time, stations, fog = [], finds = [] } = v;
   const dpr = Math.min(devicePixelRatio, 2);
   const W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
@@ -143,6 +163,79 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
   g.beginPath();
   g.arc(px(world.reef.pos.x), py(world.reef.pos.z), world.reef.r * k, 0, Math.PI * 2);
   g.fill();
+  // La boira: les zones dels fars apagats, tapades. On el far és encès, s'hi veuen les roques.
+  for (const f of fog) {
+    const fx = px(f.pos.x), fy = py(f.pos.z), fr = f.radius * k;
+    if (f.lit) {
+      g.fillStyle = 'rgba(179, 171, 204, 0.55)';
+      for (const r of world.rocks) {
+        if (Math.hypot(r.pos.x - f.pos.x, r.pos.z - f.pos.z) > f.radius || r.r < 9) continue;
+        g.beginPath();
+        g.arc(px(r.pos.x), py(r.pos.z), Math.max(0.8, Math.min(3, r.r * k)), 0, Math.PI * 2);
+        g.fill();
+      }
+      continue;
+    }
+    drawFog(g, fx, fy, fr, time);
+    g.fillStyle = 'rgba(236, 232, 246, 0.55)';
+    g.textAlign = 'center';
+    g.font = "italic 500 12px 'IBM Plex Sans', sans-serif";
+    g.fillText(t('ui.world.map.fog'), fx, fy + fr * 0.55);
+    g.font = FONT;
+  }
+  // El que s'ha descobert (per sobre de la boira: el que l'escàner ha captat de passada també hi surt).
+  for (const d of finds) {
+    const [x, y] = clampP(px(d.pos.x), py(d.pos.z), 20);
+    if (d.kind === 'signal') {
+      g.fillStyle = 'rgba(255, 209, 102, 0.95)';
+      g.textAlign = 'center';
+      g.font = "700 13px 'Saira Condensed', sans-serif";
+      g.fillText('?', x, y);
+      g.font = FONT;
+    } else if (d.kind === 'corner' || d.kind === 'cornerDone') {
+      g.strokeStyle = '#7ef0d0';
+      g.lineWidth = 1.5;
+      g.beginPath();
+      g.arc(x, y, 5, 0, Math.PI * 2);
+      g.stroke();
+      if (d.kind === 'cornerDone') {
+        g.fillStyle = '#7ef0d0';
+        g.beginPath();
+        g.arc(x, y, 2, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.lineWidth = 1;
+    } else if (d.kind === 'found') {
+      g.fillStyle = 'rgba(159, 216, 255, 0.8)';
+      g.beginPath();
+      g.arc(x, y, 1.8, 0, Math.PI * 2);
+      g.fill();
+    } else {
+      // Un far: una torreta amb raigs, si és encès.
+      const on = d.kind === 'light';
+      g.fillStyle = on ? '#7ef0d0' : 'rgba(255, 106, 90, 0.85)';
+      g.beginPath();
+      g.moveTo(x, y - 6);
+      g.lineTo(x + 3.5, y + 5);
+      g.lineTo(x - 3.5, y + 5);
+      g.closePath();
+      g.fill();
+      if (on) {
+        g.strokeStyle = 'rgba(126, 240, 208, 0.6)';
+        for (const a of [-0.5, 0.5, Math.PI - 0.5, Math.PI + 0.5]) {
+          g.beginPath();
+          g.moveTo(x + Math.cos(a) * 6, y - 6 + Math.sin(a) * 6);
+          g.lineTo(x + Math.cos(a) * 11, y - 6 + Math.sin(a) * 11);
+          g.stroke();
+        }
+      }
+    }
+    if (d.label) {
+      g.fillStyle = 'rgba(236, 232, 246, 0.85)';
+      g.textAlign = 'left';
+      g.fillText(d.label, x + 9, y);
+    }
+  }
   // Els llocs fixos: el far, l'estació, la Draga.
   const place = (p: THREE.Vector3, color: string, label: string, r = 4) => {
     // (el que queda fora del mapa, com el Moll 7 de Terra-2, es dibuixa a la vora, amb una fletxa)
@@ -273,6 +366,33 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
   g.font = FONT;
   g.fillStyle = 'rgba(179, 171, 204, 0.9)';
   g.fillText(legend, 16, 44);
+}
+
+/**
+ * La boira d'una zona: un disc fosc i esvaït a la vora, amb unes taques més clares que es mouen a poc a poc (sempre
+ * les mateixes: no parpelleja).
+ */
+function drawFog(g: CanvasRenderingContext2D, x: number, y: number, r: number, time: number) {
+  const base = g.createRadialGradient(x, y, r * 0.2, x, y, r * 1.08);
+  base.addColorStop(0, 'rgba(58, 52, 86, 0.97)');
+  base.addColorStop(0.8, 'rgba(50, 45, 76, 0.93)');
+  base.addColorStop(1, 'rgba(40, 36, 64, 0)');
+  g.fillStyle = base;
+  g.beginPath();
+  g.arc(x, y, r * 1.08, 0, Math.PI * 2);
+  g.fill();
+  for (let i = 0; i < 16; i++) {
+    const a = i * 2.39996 + time * 0.03 * (i % 2 ? 1 : -1);
+    const d = r * (0.15 + 0.7 * ((i * 0.618) % 1));
+    const bx = x + Math.cos(a) * d, by = y + Math.sin(a) * d, br = r * (0.18 + 0.14 * ((i * 0.37) % 1));
+    const b = g.createRadialGradient(bx, by, 0, bx, by, br);
+    b.addColorStop(0, 'rgba(150, 140, 190, 0.2)');
+    b.addColorStop(1, 'rgba(150, 140, 190, 0)');
+    g.fillStyle = b;
+    g.beginPath();
+    g.arc(bx, by, br, 0, Math.PI * 2);
+    g.fill();
+  }
 }
 
 /** El radar: un cercle al voltant de la nau, amb el morro amunt. La distància va amb arrel quadrada: el que és a prop

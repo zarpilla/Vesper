@@ -103,7 +103,71 @@ function beacon(): THREE.Group {
   return g;
 }
 
-const MODELS: Record<string, () => THREE.Group> = { valve, drop, blackbox, radio, beacon };
+/**
+ * Un iot d'inversors, trencat: blanc i daurat, llarg i prim, amb la cabina de vidre fosc. La cua se n'ha separat (una
+ * roca), i hi ha trossos que suren al voltant. Fa uns 26 m.
+ */
+function yacht(): THREE.Group {
+  const g = new THREE.Group();
+  const white = new THREE.MeshStandardMaterial({ color: '#e9e5f0', roughness: 0.35, metalness: 0.4 });
+  const gold = new THREE.MeshStandardMaterial({ color: '#d8b25a', roughness: 0.3, metalness: 0.8 });
+  const glass = new THREE.MeshStandardMaterial({ color: '#1d2a4a', roughness: 0.1, metalness: 0.6, emissive: '#0a1430', emissiveIntensity: 0.5 });
+  const burnt = metal('#2a2430', 0.9);
+  const front = new THREE.Group();
+  g.add(front);
+  const hull = new THREE.Mesh(new THREE.CapsuleGeometry(3, 12, 6, 16), white);
+  hull.rotation.x = Math.PI / 2;
+  hull.scale.set(1.3, 1, 0.7);
+  hull.position.z = 4;
+  front.add(hull);
+  const cabin = new THREE.Mesh(new THREE.SphereGeometry(2.6, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), glass);
+  cabin.scale.set(1, 0.7, 2.4);
+  cabin.position.set(0, 1.6, 6);
+  front.add(cabin);
+  for (const s of [-1, 1]) {
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.35, 15), gold);
+    stripe.position.set(s * 3.85, 0, 3);
+    front.add(stripe);
+  }
+  // On s'ha trencat: una tapa fosca, cremada.
+  const scar = new THREE.Mesh(new THREE.CircleGeometry(3.4, 14), burnt);
+  scar.scale.set(1.3, 0.7, 1);
+  scar.position.z = -4.6;
+  scar.rotation.y = Math.PI;
+  front.add(scar);
+  // La cua, separada i girada: els dos motors i l'aleta.
+  const tail = new THREE.Group();
+  tail.position.set(1.5, -1.2, -10);
+  tail.rotation.set(0.35, 0.5, 0.2);
+  g.add(tail);
+  const tailHull = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 2.2, 6, 14, 1, true), white);
+  tailHull.material = white.clone();
+  (tailHull.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+  tailHull.rotation.x = Math.PI / 2;
+  tailHull.scale.set(1.3, 1, 0.7);
+  tail.add(tailHull);
+  for (const s of [-1, 1]) {
+    const eng = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.4, 4, 10), metal('#8a8496', 0.4));
+    eng.rotation.x = Math.PI / 2;
+    eng.position.set(s * 2.4, 0, -2.6);
+    tail.add(eng);
+  }
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4, 3), gold);
+  fin.position.set(0, 3, -1);
+  fin.rotation.x = -0.4;
+  tail.add(fin);
+  // Trossos que suren.
+  for (let k = 0; k < 9; k++) {
+    const a = k * 2.4, r = 6 + (k % 3) * 2;
+    const bit = new THREE.Mesh(new THREE.BoxGeometry(0.6 + (k % 2), 0.2, 0.8 + (k % 3) * 0.5), k % 3 ? white : burnt);
+    bit.position.set(Math.cos(a) * r, Math.sin(a * 1.7) * 3, -7 + Math.sin(a) * 4);
+    bit.rotation.set(a, a * 0.7, a * 1.3);
+    g.add(bit);
+  }
+  return g;
+}
+
+const MODELS: Record<string, () => THREE.Group> = { valve, drop, blackbox, radio, beacon, yacht };
 
 /** Un objecte per trobar: el model, inclinat i girant a poc a poc, amb una llumeta que parpelleja. */
 export class Find {
@@ -116,7 +180,9 @@ export class Find {
     m.rotation.set(0.5, 0, 0.35);
     this.group.add(m);
     this.light = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), new THREE.MeshBasicMaterial({ color: lightColor }));
-    this.light.position.set(0, kind === 'drop' ? 1.1 : 2.2, kind === 'drop' ? 0.75 : 1.7);
+    const at: Record<string, [number, number, number]> = { drop: [0, 1.1, 0.75], yacht: [0, -0.5, -4.8] };
+    this.light.position.set(...(at[kind] ?? [0, 2.2, 1.7]));
+    if (kind === 'yacht') this.light.scale.setScalar(2.5);
     m.add(this.light);
     this.group.position.copy(pos);
   }

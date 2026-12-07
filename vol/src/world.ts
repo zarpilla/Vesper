@@ -80,6 +80,8 @@ interface RocksJ {
   avoid?: { place: string; r: number }[];
   big?: { chance: number; min: number; range: number };
   small?: { min: number; range: number };
+  /** Una llavor pròpia (només `cluster`): les roques que s'hi afegeixen no canvien on queden les de després. */
+  seed?: number;
 }
 
 interface PiecesJ {
@@ -387,7 +389,7 @@ function fbm3(x: number, y: number, z: number, oct = 4): number {
  * trencada), i un color per cara: fosc als clots i a les cares que fan pendent, clar a les crestes, unes capes de
  * sediment, rovell, i alguna pedreta que brilla. Tot es calcula un cop, en carregar: dibuixar-la costa el mateix.
  */
-function rockGeometry(seed: number, detail: number, dark: string, light: string, rovell: string): THREE.BufferGeometry {
+export function rockGeometry(seed: number, detail: number, dark: string, light: string, rovell: string): THREE.BufferGeometry {
   const g = new THREE.IcosahedronGeometry(1, detail);
   const p = g.attributes.position as THREE.BufferAttribute;
   const v = new THREE.Vector3(), u = new THREE.Vector3();
@@ -447,7 +449,7 @@ function rockGeometry(seed: number, detail: number, dark: string, light: string,
  * El material de les roques: llum plana per cares, i una vora de llum fina a la silueta (el reflex del cel lila), perquè
  * es retallin contra l'espai fosc. Només són unes operacions de més per píxel.
  */
-function rockMaterial(): THREE.MeshStandardMaterial {
+export function rockMaterial(): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0.05 });
   m.onBeforeCompile = (sh) => {
     sh.fragmentShader = sh.fragmentShader.replace(
@@ -1093,14 +1095,16 @@ export class World {
         } else if (j.type === 'cluster') {
           // Més juntes, i grosses (s'hi pot amagar una Gavina): dins d'una esfera aixafada al voltant del lloc.
           const c = this.places[j.place!]!;
+          let seed = j.seed ?? 0;
+          const r = j.seed ? () => ((seed = (seed * 48271) % 2147483647) / 2147483647) : rnd;
           let n = 0;
           while (n < j.count!) {
-            const v = new THREE.Vector3(rnd() - 0.5, (rnd() - 0.5) * j.flatten!, rnd() - 0.5);
+            const v = new THREE.Vector3(r() - 0.5, (r() - 0.5) * j.flatten!, r() - 0.5);
             if (v.length() > 0.5) continue;
             const p = v.multiplyScalar(2 * c.radius).add(c.pos);
             if (avoids(j, p)) continue;
             if (placed.some((x) => x.p.distanceTo(p) < x.size + 10)) continue;
-            add(p, size(j, rnd), rnd);
+            add(p, size(j, r), r);
             n++;
           }
         } else if (j.type === 'clear') {

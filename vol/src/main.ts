@@ -18,7 +18,7 @@ import { Input } from './input';
 import { Intro } from './intro';
 import { Hose } from './manega';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
-import type { MapStation, MapPoint } from './mapa';
+import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Choice } from './mission';
 import { loadModels } from './models';
@@ -36,7 +36,9 @@ import { World, glowSprite } from './world';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
 import { CornerMark, Find } from './troballes';
-import { CORNER_SPOTS, DROPS, RECORDINGS } from './descobertes';
+import { CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS } from './descobertes';
+import { Lighthouse } from './fars';
+import { solveThreads } from './fils';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -291,6 +293,13 @@ class Game {
     this.effects = new Effects(this.world.scene);
     this.input = new Input($('game'), { base: $('tbase'), knob: $('tknob'), boost: $('tboost'), act: $('tact'), cruise: $('tcruise'), map: $('tmap'), sting: $('tsting') });
 
+    for (const lh of this.lighthouses) {
+      this.world.scene.add(lh.group);
+      this.world.rocks.push(lh.collider);
+      this.world.pads[lh.padId] = lh.pad;
+      this.world.places[lh.padId] = { pos: lh.pad.pos, radius: 6 };
+      if (season.lit?.includes(lh.def.id)) lh.lightNow();
+    }
     this.player = makeShip(t('ui.game.you'), 'player', 'junta', 1);
     this.addShip(this.player);
     this.equipShip();
@@ -347,6 +356,7 @@ class Game {
           legend: t('ui.hangar.map.legend'),
           time,
           stations: this.mapStations(season.station),
+          ...this.mapFinds(),
         }),
       dryMoon: () => this.atm.dry,
     });
@@ -869,7 +879,9 @@ class Game {
   private readonly finds = new Map<string, Find>();
   private readonly listenT = new Map<string, number>();
   /** El que es troba volant (vegeu descobertes.ts): les gotes, les gravacions i les entrades dels racons. */
-  private found: { drops: Map<string, Find>; recs: Map<string, Find>; corners: Map<string, CornerMark> } | null = null;
+  private found: { drops: Map<string, Find>; recs: Map<string, Find>; corners: Map<string, CornerMark>; sights: Map<string, Find> } | null = null;
+  /** Els fars apagats de la Junta vella (vegeu fars.ts): la roca hi és sempre; la plataforma, a world.pads. */
+  readonly lighthouses = LIGHTHOUSES.map((d) => new Lighthouse(d));
   private scanPing = 0;
   /** Fins quan dura el compte enrere de l'inici (la nau va recta i no es pot governar). */
   private countdownUntil = 0;
@@ -1737,6 +1749,7 @@ class Game {
     $('prompt').classList.toggle('warn', red);
 
     this.world.update(dt, now, this.camera);
+    for (const lh of this.lighthouses) lh.update(dt, now);
     this.effects.update(dt);
     this.radio.update(now);
     this.updateSo();
@@ -1893,7 +1906,9 @@ class Game {
   private padStation(): { land: string; speed: number } | null {
     if (((this.mission || TEST) && !this.returning) || this.cls.size === 'large' || !this.player.alive) return null;
     let best: string | null = null, bd = Game.APPROACH;
-    for (const e of Object.values(STATIONS))
+    // (i les dels fars apagats: s'hi atraca per encendre'ls)
+    const lights = this.returning ? [] : this.lighthouses.filter((l) => !l.lit).map((l) => l.padId);
+    for (const e of [...Object.values(STATIONS), { pads: lights }])
       for (const id of e.pads) {
         const pl = this.world.pads[id];
         const d = pl ? pl.pos.distanceTo(this.player.pos) : Infinity;
@@ -1931,6 +1946,13 @@ class Game {
     if (this.returning && stationOfPad(a.id)) {
       this.finishMission();
       return t('ui.game.landing.onPad');
+    }
+    // A un far apagat: s'encén si t'hi estàs uns segons.
+    const lh = this.lighthouses.find((l) => l.padId === a.id);
+    if (lh && !lh.lit) {
+      const k = (a.t - 1.5) / 3;
+      if (k < 1) return t('ui.notebook.lighting', { pct: Math.round(k * 100) });
+      this.lightUp(lh);
     }
     // A una estació, sense cap missió en marxa: l'hangar (s'obre sol un cop; E el torna a obrir).
     const est = !this.mission && !TEST ? stationOfPad(a.id) : null;
@@ -2255,14 +2277,15 @@ class Game {
   private updateDiscoveries(dt: number, interact: boolean): string | null {
     const p = this.player;
     if (!this.found) {
-      const f = (this.found = { drops: new Map<string, Find>(), recs: new Map<string, Find>(), corners: new Map<string, CornerMark>() });
+      const f = (this.found = { drops: new Map<string, Find>(), recs: new Map<string, Find>(), corners: new Map<string, CornerMark>(), sights: new Map<string, Find>() });
+      for (const x of SIGHTS) f.sights.set(x.id, new Find(x.model, new THREE.Vector3(...x.pos), '#ffb27a'));
       for (const d of DROPS) f.drops.set(d.id, new Find('drop', new THREE.Vector3(...d.pos), '#9fd8ff'));
       for (const r of RECORDINGS) f.recs.set(r.id, new Find(r.model, new THREE.Vector3(...r.pos), '#ff8e6e'));
       for (const c of CORNER_SPOTS) {
         const l = this.world.places[c.place];
         if (l) f.corners.set(c.id, new CornerMark(l.pos, glowSprite('#7ef0d0', 70, 0.8)));
       }
-      for (const x of [...f.drops.values(), ...f.recs.values(), ...f.corners.values()]) this.world.scene.add(x.group);
+      for (const x of [...f.drops.values(), ...f.recs.values(), ...f.corners.values(), ...f.sights.values()]) this.world.scene.add(x.group);
     }
     const free = !this.mission && !TEST && !this.sim && !this.capsule;
     const key = t(`ui.game.keys.act.${this.input.device}`);
@@ -2294,7 +2317,40 @@ class Game {
       this.so.piece();
       this.hud.banner(t('ui.notebook.recordingGot', { title }));
       this.bannerFins = this.now + 3;
+      this.threadNews();
       saveSeasonFlag();
+    }
+    // Les coses vistes: n'hi ha prou d'acostar-s'hi (es queden al món: són restes).
+    for (const x of SIGHTS) {
+      const f = this.found.sights.get(x.id)!;
+      f.group.visible = true;
+      f.update(dt, this.now);
+      if (!free || !p.alive || season.sights?.includes(x.id) || p.pos.distanceTo(f.group.position) > x.radius) continue;
+      (season.sights ??= []).push(x.id);
+      this.hud.banner(t('ui.notebook.sightGot', { title: t(`sights.${x.id}`) }));
+      this.bannerFins = this.now + 3;
+      this.threadNews();
+      saveSeasonFlag();
+    }
+    // L'escàner, de passada: el que és a prop i encara no saps què és queda al mapa com a «?».
+    if (free && p.alive) {
+      const sense = (id: string, pos: THREE.Vector3 | [number, number, number], range: number) => {
+        if (season.sensed?.includes(id)) return false;
+        const d = Array.isArray(pos) ? p.pos.distanceTo(this.tmpV.set(...pos)) : p.pos.distanceTo(pos);
+        if (d > range) return false;
+        (season.sensed ??= []).push(id);
+        saveSeasonFlag();
+        return true;
+      };
+      for (const d of DROPS) if (!season.drops?.includes(d.id)) sense(d.id, d.pos, SENSE);
+      for (const r of RECORDINGS) if (!season.recordings?.includes(r.id)) sense(r.id, r.pos, SENSE);
+      for (const x of SIGHTS) if (!season.sights?.includes(x.id)) sense(x.id, x.pos, SENSE);
+      for (const lh of this.lighthouses)
+        if (!lh.lit && sense(lh.def.id, lh.group.position, SENSE_LIGHTHOUSE)) {
+          this.hud.banner(t('ui.notebook.lighthouseSensed'));
+          this.bannerFins = this.now + 3;
+          this.so.scan(1);
+        }
     }
     for (const c of CORNER_SPOTS) {
       const mk = this.found.corners.get(c.id);
@@ -2323,6 +2379,29 @@ class Game {
   }
 
   /** El final d'un racó: el temps, el millor, i el primer cop, el mòdul. Es continua volant on s'era. */
+  private readonly tmpV = new THREE.Vector3();
+
+  /** Encén un far: la llum, la ràdio, i el mapa de la zona (vegeu `mapFinds`). */
+  private lightUp(lh: Lighthouse) {
+    lh.target = 1;
+    (season.lit ??= []).push(lh.def.id);
+    this.so.dock();
+    this.effects.spawn(lh.pad.pos, '#7ef0d0', 40, 1, 2);
+    this.hud.banner(t('ui.notebook.lighthouseLit', { name: t(`lighthouses.${lh.def.id}.name`) }));
+    this.bannerFins = this.now + 3.5;
+    this.radio.say(lh.def.radio);
+    saveSeasonFlag();
+  }
+
+  /** Si amb el que s'acaba de trobar es resol algun fil: la conclusió per ràdio (després del que s'estigui dient). */
+  private threadNews() {
+    for (const th of solveThreads(season)) {
+      this.radio.say(th.conclusion);
+      this.hud.banner(t(`threads.${th.id}.done`));
+      this.bannerFins = this.now + 4;
+    }
+  }
+
   private endCorner(m: Mission) {
     this.state = 'end';
     this.map.toggle(false);
@@ -2522,7 +2601,7 @@ class Game {
     this.towWarning = null;
     for (const [id, o] of this.objects) {
       const towed = this.tow?.id === id && this.tow.attached;
-      if (!towed) {
+      if (!towed && !o.obj.userData.still) {
         o.obj.rotation.y += dt * 0.15;
         o.obj.rotation.z = Math.sin(this.now * 0.5) * 0.3;
       }
@@ -2831,7 +2910,7 @@ class Game {
     if (!this.draw) return;
     this.radar.draw(this.world, p, points, destination?.pos ?? null);
     const title = this.missionDef ? missionName(this.missionDef) : this.trip ? t('ui.game.map.trip', { mission: missionName(this.trip) }) : t('ui.game.map.free');
-    this.map.draw({ world: this.world, player: p, destination, zone: this.objectiveZone(), points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints())], title, time: this.now, stations: TEST ? [] : this.mapStations(null) });
+    this.map.draw({ world: this.world, player: p, destination, zone: this.objectiveZone(), points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints())], title, time: this.now, stations: TEST ? [] : this.mapStations(null), ...(TEST ? {} : this.mapFinds()) });
   }
 
   /**
@@ -2877,6 +2956,35 @@ class Game {
   }
 
   /** Les naus de la flota que no són a cap estació (la Kessel se les ha quedat a la Draga), per al mapa. */
+  /**
+   * La boira i el que s'ha descobert, per al mapa. Dins la zona d'un far encès, les gravacions, les coses per veure i
+   * els racons que encara no has trobat són «?»; les gotes no (són per als que miren bé): només surten si l'escàner les
+   * ha captat de passada, com tot el que és fora de les zones enceses.
+   */
+  private mapFinds(): { fog: MapFog[]; finds: MapFind[] } {
+    const fog: MapFog[] = this.lighthouses.map((l) => ({ pos: new THREE.Vector3(...l.def.reveals.pos), radius: l.def.reveals.radius, lit: l.lit }));
+    const clear = (p: THREE.Vector3) => fog.some((f) => f.lit && Math.hypot(p.x - f.pos.x, p.z - f.pos.z) < f.radius);
+    const finds: MapFind[] = [];
+    const add = (id: string, pos: THREE.Vector3, found: boolean, lightShows = true) => {
+      if (found) finds.push({ pos, kind: 'found' });
+      else if ((lightShows && clear(pos)) || season.sensed?.includes(id)) finds.push({ pos, kind: 'signal' });
+    };
+    for (const d of DROPS) add(d.id, new THREE.Vector3(...d.pos), !!season.drops?.includes(d.id), false);
+    for (const r of RECORDINGS) add(r.id, new THREE.Vector3(...r.pos), !!season.recordings?.includes(r.id));
+    for (const x of SIGHTS) add(x.id, new THREE.Vector3(...x.pos), !!season.sights?.includes(x.id));
+    for (const c of CORNER_SPOTS) {
+      const pos = this.world.places[c.place]?.pos;
+      if (!pos) continue;
+      if (season.cornersSeen?.includes(c.id)) finds.push({ pos, kind: season.corners?.[c.id] ? 'cornerDone' : 'corner', label: t(missionKey(c.id, 'title')) });
+      else if (clear(pos)) finds.push({ pos, kind: 'signal' });
+    }
+    for (const l of this.lighthouses) {
+      if (l.lit) finds.push({ pos: l.group.position, kind: 'light', label: t(`lighthouses.${l.def.id}.name`) });
+      else if (season.sensed?.includes(l.def.id)) finds.push({ pos: l.group.position, kind: 'signal' });
+    }
+    return { fog, finds };
+  }
+
   private mapFleetPoints(): MapPoint[] {
     const out: MapPoint[] = [];
     for (const n of season.fleet) {

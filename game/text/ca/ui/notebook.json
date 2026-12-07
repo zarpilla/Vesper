@@ -39,5 +39,13 @@
   "recordingGot": "Gravació: {title}",
   "cornerPrompt": "{key} · Racó: {title}",
   "cornerPromptBest": "{key} · Racó: {title} (el millor: {time})",
-  "cornerSeen": "Un racó: {title}. Apuntat al quadern."
+  "cornerSeen": "Un racó: {title}. Apuntat al quadern.",
+  "sightGot": "Al quadern: {title}",
+  "lighthouseSensed": "L'escàner capta una cosa estranya entre les roques. Al mapa: «?»",
+  "lighting": "Encenent el far · {pct} %",
+  "lighthouseLit": "{name}: encès. El mapa de la zona ja és net.",
+  "threads": "Fils",
+  "thread": "Fil",
+  "threadSolved": "Resolt",
+  "threadNext": "Pista"
 }

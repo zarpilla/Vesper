@@ -1,0 +1,39 @@
+{
+  "title": "On dormen els diners",
+  "summary": "Els inversors paguen la Draga amb pagarés de pluja, i els guarden a l'Escuma, un dipòsit de la Kessel al cinturó. Primer, sense que et vegin, mira quantes caixes hi ha. Després, endú-te'n una al cable fins al far de Ferrum.",
+  "acts": {
+    "foam": "L'Escuma",
+    "box": "La caixa"
+  },
+  "objectives": {
+    "sneak": "Acosta't a l'Escuma fins al mirador sense que et vegin. Les patrulles porten llanterna",
+    "count": "Queda't al mirador mentre la Vet compta les caixes",
+    "grab": "Enganxa la caixa dels pagarés al cable",
+    "flee": "Les guardes t'han vist. Fuig amb la caixa i amaga't entre les roques fins que et perdin",
+    "carry": "Porta la caixa fins al far de Ferrum"
+  },
+  "objects": {
+    "strongbox": {
+      "name": "La caixa dels pagarés",
+      "phrase": "la caixa"
+    },
+    "depot": {
+      "name": "L'Escuma"
+    }
+  },
+  "radio": {
+    "iri-kv-call": "{callsign}, l'Escuma és a la banda de llevant del cinturó. T'hi espero.",
+    "iri-kv-hello": "Allà és. No sembla gran cosa, oi? Doncs hi ha la pluja de deu anys.",
+    "vet-kv-quiet": "Primer mirem. Sense presses i sense llums.",
+    "kessel-kv-rounds": "Ronda de l'Escuma. Sense novetats. Com sempre.",
+    "vet-kv-count": "Una caixa. Només una. Tota la pluja de deu anys cap en una caixa.",
+    "iri-kv-box": "Doncs ens l'endurem. Torna-hi quan vulguis: al cable, i cap al far.",
+    "vet-kv-back": "Som-hi. Enganxa-la i no et paris.",
+    "kessel-kv-alarm": "Alarma a l'Escuma! Algú toca la caixa dels inversors!",
+    "vet-kv-heavy": "Pesa com un remordiment. Fuig, que venen.",
+    "vet-kv-lost": "T'han perdut. Ara, a poc a poc, cap al far.",
+    "mar-kv-got": "Ja la tinc. Al far hi ha lloc per a una caixa, i molta paciència.",
+    "iri-kv-done": "Sense papers, ningú no pot cobrar la pluja. Els inversors trucaran a la Kessel, i la Kessel no sabrà què dir.",
+    "vet-kv-rain": "Potser no plourà demà. Però ja no és de ningú."
+  }
+}

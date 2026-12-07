@@ -24,6 +24,7 @@ import type { Season } from './partida';
 import { shipModel } from './ships';
 import { character, t, missionKey } from './text';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
+import { THREADS, proofFound, proofsFound, threadSolved } from './fils';
 import { CORNER_SPOTS, DROPS, DROPS_PER_PATCH, RECORDINGS, dropsFound, dropsLeft } from './descobertes';
 import type { Person } from './objectius';
 import { Person as Figure, SPOTS } from './persones';
@@ -126,7 +127,7 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   const half = st.state !== 'done' ? actOf(tp, m) : 0;
   const c = el('article', `hgmission ${st.state}${long ? ' long' : ''}`);
   const cap = el('div', 'hgmcap');
-  cap.append(el('span', `tag ${isJob(m) ? 'job' : 'story'}`, isJob(m) ? t('ui.hangar.card.job') : t('ui.hangar.card.story', { number: m.number })));
+  cap.append(el('span', `tag ${isJob(m) ? 'job' : 'story'}`, m.thread ? t('ui.hangar.card.thread', { title: t(`threads.${m.thread}.title`) }) : isJob(m) ? t('ui.hangar.card.job') : t('ui.hangar.card.story', { number: m.number })));
   // Quant dura (les llargues, en taronja, amb els actes); i si és a mitges, on es reprèn.
   if (m.minutes && st.state !== 'done')
     cap.append(el('span', `len${long ? ' long' : ''}`, half ? t('ui.hangar.card.halfway', { act: actName(m, half) }) : t(m.acts ? 'ui.hangar.card.minutesActs' : 'ui.hangar.card.minutes', { min: m.minutes[0], max: m.minutes[1], acts: m.acts?.length ?? 0 })));
@@ -231,6 +232,36 @@ export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void
         }
         ul.append(li);
       }
+    c.append(ul);
+    box.append(c);
+  }
+  // Els fils: els que tenen alguna prova (les trobades, i la pista de la següent).
+  const threads = THREADS.filter((th) => proofsFound(tp, th).length);
+  if (threads.length) box.append(el('h4', '', t('ui.notebook.threads')));
+  for (const th of threads) {
+    const solved = threadSolved(tp, th), found = proofsFound(tp, th);
+    const c = el('article', 'hgobjective');
+    const txt = el('div');
+    txt.append(
+      el('p', 'kicker', t('ui.notebook.thread')),
+      el('h3', '', `${t(`threads.${th.id}.title`)} · ${solved ? t('ui.notebook.threadSolved') : t(`threads.${th.id}.count`, { n: found.length, total: th.proofs.length })}`),
+    );
+    const head = el('div', 'hgobjhead');
+    head.append(txt);
+    c.append(head);
+    const ul = el('ul', 'hgneeds');
+    for (const pr of found) {
+      const li = el('li', 'done');
+      li.append(el('span', '', t(`threads.${th.id}.proofs.${pr.id}.entry`)));
+      ul.append(li);
+    }
+    const next = th.proofs.find((pr) => !proofFound(tp, pr));
+    if (solved) ul.append(el('li', 'next', t(`threads.${th.id}.done`)));
+    else if (next) {
+      const li = el('li', '');
+      li.append(el('b', '', t('ui.notebook.threadNext')), el('span', '', t(`threads.${th.id}.proofs.${next.id}.hint`)));
+      ul.append(li);
+    }
     c.append(ul);
     box.append(c);
   }

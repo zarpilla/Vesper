@@ -12,7 +12,8 @@
     "first": "Primer: {mission}",
     "merit": "Cal mèrit {merit} (en tens {have})",
     "shipLicense": "Sense llicència (simulador: {have} de {need} proves amb plata)",
-    "objective": "Abans, al quadern: {title}"
+    "objective": "Abans, al quadern: {title}",
+    "thread": "Abans, al quadern: resol el fil «{title}»"
   },
   "stats": {
     "speed": "Velocitat",
@@ -53,5 +54,6 @@
     "cannons": "Per defensar-se (si et disparen) i per a les missions amb armes"
   },
   "act": "acte {n} · {title}",
-  "cornerName": "Racó · {title}"
+  "cornerName": "Racó · {title}",
+  "threadName": "Fil · {title}"
 }

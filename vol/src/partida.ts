@@ -65,6 +65,7 @@ export function isJob(m: Mission) {
 /** «3 · Bombones», o «Encàrrec · Aire en caixes». */
 export function missionName(m: Mission) {
   if (m.corner) return t('ui.season.cornerName', { title: t(missionKey(m.id, 'title')) });
+  if (m.thread) return t('ui.season.threadName', { title: t(missionKey(m.id, 'title')) });
   return t('ui.season.missionName', { number: isJob(m) ? t('ui.season.job') : m.number, title: t(missionKey(m.id, 'title')) });
 }
 
@@ -125,12 +126,23 @@ export interface Season {
   /** Els racons: els que has vist (i surten al quadern) i el millor temps dels que has fet. */
   cornersSeen?: string[];
   corners?: Record<string, { time: number }>;
+  /** Les coses vistes (`sights`), el que l'escàner ha captat de passada (es veu «?» al mapa) i els fars encesos. */
+  sights?: string[];
+  sensed?: string[];
+  lit?: string[];
+  /** Els fils resolts (vegeu fils.ts). */
+  threads?: string[];
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */
 const LOCKS = new Map<string, string>();
 for (const o of Object.values(import.meta.glob('../../game/objectives/*.json', { eager: true, import: 'default' }) as Record<string, { id: string; unlocks?: string[] }>))
   for (const m of o.unlocks ?? []) LOCKS.set(m, o.id);
+
+/** Les missions que un fil tanca fins que és resolt (`unlocks` de game/threads/*.json): missió → fil. */
+const THREAD_LOCKS = new Map<string, string>();
+for (const f of Object.values(import.meta.glob('../../game/threads/*.json', { eager: true, import: 'default' }) as Record<string, { id: string; unlocks?: string[] }>))
+  for (const m of f.unlocks ?? []) THREAD_LOCKS.set(m, f.id);
 
 export type Medal = 'gold' | 'silver' | 'bronze';
 
@@ -211,6 +223,8 @@ export function missionStatus(tp: Season, m: Mission): { state: MissionStatus; r
   }
   const lock = LOCKS.get(m.id);
   if (lock && !tp.objectives?.[lock]?.done) return { state: 'locked', reason: t('ui.season.locked.objective', { title: t(`objectives.${lock}.title`) }) };
+  const thread = THREAD_LOCKS.get(m.id);
+  if (thread && !tp.threads?.includes(thread)) return { state: 'locked', reason: t('ui.season.locked.thread', { title: t(`threads.${thread}.title`) }) };
   if ((m.requires?.merit ?? 0) > tp.merit) return { state: 'locked', reason: t('ui.season.locked.merit', { merit: m.requires!.merit!, have: tp.merit }) };
   return { state: 'available' };
 }

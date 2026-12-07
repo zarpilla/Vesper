@@ -1,0 +1,57 @@
+{
+  "id": "kessel-vault",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "thread": "who-pays",
+  "length": "long",
+  "minutes": [6, 10],
+  "acts": [
+    {"id": "foam", "from": "sneak"},
+    {"id": "box", "from": "grab", "radio": ["vet-kv-back"]}
+  ],
+  "station": "rovell",
+  "meet": "vault-entry",
+  "call": ["iri-kv-call"],
+  "start": {"place": "vault-entry", "facing": "vault", "radio": ["iri-kv-hello", "vet-kv-quiet"]},
+  "ship": {"level": 1, "needs": ["tow"], "maxSize": "medium"},
+  "slots": [{"role": "pilot", "bot": null}],
+  "objects": [{"id": "strongbox", "model": "strongbox", "place": "vault"}, {"id": "depot", "model": "depot", "place": "vault-depot"}],
+  "respawn": "vault-entry",
+  "phases": [
+    {
+      "id": "sneak",
+      "waves": [{"at": 1, "ships": {"guard": 3}, "from": "vault-guards", "attitude": "patrol"}],
+      "during": [{"at": 6, "radio": ["kessel-kv-rounds"]}],
+      "doneWhen": {"zone": "vault-lookout", "who": "player"}
+    },
+    {
+      "id": "count",
+      "action": "observe",
+      "doneWhen": {"measure": "vault-lookout", "seconds": 15},
+      "onEnd": [{"radio": ["vet-kv-count", "iri-kv-box"]}]
+    },
+    {
+      "id": "grab",
+      "tow": "strongbox",
+      "waves": [{"at": 4, "ships": {"guard": 2}, "from": "vault-guards"}],
+      "during": [{"at": 3, "radio": ["kessel-kv-alarm"]}],
+      "doneWhen": {"towing": "strongbox"},
+      "onEnd": [{"radio": ["vet-kv-heavy"]}]
+    },
+    {
+      "id": "flee",
+      "tow": "strongbox",
+      "doneWhen": {"all": [{"towing": "strongbox"}, {"hidden": 12}]},
+      "onEnd": [{"radio": ["vet-kv-lost"]}]
+    },
+    {
+      "id": "carry",
+      "tow": "strongbox",
+      "doneWhen": {"all": [{"zone": "ferrum-beacon", "who": "player"}, {"towing": "strongbox"}]},
+      "end": true,
+      "onEnd": [{"hide": "strongbox"}, {"radio": ["mar-kv-got", "iri-kv-done", "vet-kv-rain"]}]
+    }
+  ],
+  "onEnd": [{"give": {"credits": 220, "merit": 3, "module": "long-cable"}}]
+}

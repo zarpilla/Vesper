@@ -6,6 +6,11 @@
  *     text a game/text/<idioma>/recordings/<id>.json). Al quadern es tornen a escoltar.
  *   - Racons (`corners`): un repte de vol de 1–3 minuts (game/corners/<id>.json) que comença allà on és, amb una llum
  *     que es veu de lluny. El primer cop dona un mòdul.
+ *   - Coses vistes (`sights`): una nau trencada, unes restes. Només cal acostar-s'hi: queden al quadern com a prova
+ *     d'un fil (vegeu fils.ts).
+ *   - Fars (`lighthouses`): vegeu fars.ts.
+ * I el mapa: el que l'escàner ha captat de passada (a menys de `SENSE` metres) i encara no saps què és, hi surt com a
+ * «?» (`Season.sensed`); dins la zona d'un far encès, tot el que no has trobat.
  */
 import { CORNERS } from './partida';
 import type { Season } from './partida';
@@ -13,19 +18,31 @@ import { NODES } from './converses';
 import type { Line } from './converses';
 import type { Mission } from './mission';
 import { radioWho } from './text';
+import type { LighthouseJ } from './fars';
 
 type V3 = [number, number, number];
 interface ZoneFinds {
   drops?: { id: string; pos: V3 }[];
   recordings?: { id: string; pos: V3; model: string; radio: string[] }[];
   corners?: { id: string; place: string }[];
+  sights?: { id: string; pos: V3; model: string; radius: number }[];
+  lighthouses?: LighthouseJ[];
 }
 
 const ZONES = Object.values(import.meta.glob('../../game/world/*.json', { eager: true, import: 'default' }) as Record<string, ZoneFinds>);
 
 export const DROPS = ZONES.flatMap((z) => z.drops ?? []);
 export const RECORDINGS = ZONES.flatMap((z) => z.recordings ?? []);
+export const SIGHTS = ZONES.flatMap((z) => z.sights ?? []);
+export const LIGHTHOUSES = ZONES.flatMap((z) => z.lighthouses ?? []);
 export const CORNER_SPOTS = ZONES.flatMap((z) => z.corners ?? []).map((c) => ({ ...c, mission: CORNERS.find((m) => m.id === c.id)! })).filter((c) => c.mission) as { id: string; place: string; mission: Mission }[];
+
+/** Fins on capta l'escàner de passada (en metres): les coses petites, i els fars apagats. */
+export const SENSE = 420;
+export const SENSE_LIGHTHOUSE = 1100;
+
+/** La clau del text d'una línia d'un far. */
+export const lighthouseLineKey = (id: string, line: string) => `lighthouses.${id}.radio.${line}`;
 
 /** Les gotes que fan un pedaç. */
 export const DROPS_PER_PATCH = 3;

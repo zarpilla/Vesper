@@ -100,6 +100,20 @@ function required() {
       need(`recordings.${r.id}.title`, `world/${f}`);
       walkRadio(r, `world/${f}`);
     }
+    for (const x of z.sights ?? []) need(`sights.${x.id}`, `world/${f}`);
+    for (const l of z.lighthouses ?? []) {
+      need(`lighthouses.${l.id}.name`, `world/${f}`);
+      need(`places.${l.id}-pad`, `world/${f}`);
+      walkRadio(l, `world/${f}`);
+    }
+  }
+  // Els fils del quadern (vegeu vol/src/fils.ts): el títol, el recompte, la conclusió, i cada prova (què s'apunta i la pista).
+  for (const f of fs.readdirSync(path.join(GAME, 'threads')).filter((x) => x.endsWith('.json'))) {
+    const th = read(path.join(GAME, 'threads', f));
+    const from = `threads/${f}`;
+    for (const x of ['title', 'count', 'done']) need(`threads.${th.id}.${x}`, from);
+    for (const p of th.proofs) for (const x of ['entry', 'hint']) need(`threads.${th.id}.proofs.${p.id}.${x}`, from);
+    for (const id of th.conclusion) radio.set(id, from);
   }
   need('drops.vet.0', 'descobertes.ts');
   need('drops.vet.1', 'descobertes.ts');
@@ -146,7 +160,7 @@ for (const lang of langs) {
   const tab = lang === BASE ? base : table(lang);
   console.log(`${lang}: ${tab.size} textos`);
   report('falten (les dades els demanen)', [...req].filter(([k]) => !tab.has(k)).map(([k, from]) => `${k}  ← ${from}`));
-  const radioKeys = new Set([...tab.keys()].map((k) => /^(?:(?:missions|recordings)\.[^.]+\.)?radio\.(.+)$/.exec(k)?.[1]).filter(Boolean));
+  const radioKeys = new Set([...tab.keys()].map((k) => /^(?:(?:missions|recordings|threads|lighthouses)\.[^.]+\.)?radio\.(.+)$/.exec(k)?.[1]).filter(Boolean));
   report('línies de ràdio que no existeixen', [...radio].filter(([id]) => !radioKeys.has(id)).map(([id, from]) => `${id}  ← ${from}`));
   report('personatges de la ràdio sense nom', [...new Set([...radioKeys].map((id) => id.split('-')[0]))].filter((w) => !tab.has(`characters.${w}`)));
   if (lang !== BASE) {

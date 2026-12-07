@@ -186,6 +186,8 @@ export interface Mission {
   type?: 'story' | 'job';
   /** L'estació on surt al tauler (game/estacions.json). */
   station?: string;
+  /** La missió que obre un fil del quadern (game/threads/): surt al tauler quan el fil es resol. */
+  thread?: string;
   /** Què cal per veure-la al tauler: haver fet unes missions, i un mèrit. */
   requires?: { missions?: string[]; merit?: number };
   title: string;

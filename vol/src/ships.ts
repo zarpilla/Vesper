@@ -875,6 +875,53 @@ export function objectModel(name: string): THREE.Group {
     g.add(light);    // (el lloc és el mig del pal: on s'apunta)
     for (const c of g.children) c.position.y -= 12;
   }
+  if (name === 'strongbox') {
+    // La caixa dels pagarés de la Kessel: blindada, granat, amb cèrcols daurats i un llum vermell.
+    const box = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3, 5.6), flat('#4a2a30'));
+    g.add(box);
+    for (const z of [-1.8, 1.8]) {
+      const band = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.2, 0.5), flat('#c9a24a', '#3a2a08', 0.3));
+      band.position.z = z;
+      g.add(band);
+    }
+    const lock = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.4, 10), flat('#c9a24a'));
+    lock.rotation.z = Math.PI / 2;
+    lock.position.x = 2.2;
+    g.add(lock);
+    const light = glowSprite('#ff6a5a', 3);
+    light.position.set(0, 1.9, 0);
+    light.name = 'eye';
+    g.add(light);
+  }
+  if (name === 'depot') {
+    // L'Escuma: un dipòsit de la Kessel, un mòdul llarg i fosc amb costelles, la boca oberta i una antena.
+    const red = flat('#5c1c27'), dark = flat('#2e2850'), steel = flat('#8a8296');
+    const body = new THREE.Mesh(new THREE.BoxGeometry(14, 12, 28), red);
+    g.add(body);
+    for (const z of [-12, -6, 0, 6, 12]) {
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(15, 13, 1), dark);
+      rib.position.z = z;
+      g.add(rib);
+    }
+    const mouth = new THREE.Mesh(new THREE.BoxGeometry(10, 8, 0.6), new THREE.MeshBasicMaterial({ color: '#120a14' }));
+    mouth.position.z = 14.1;
+    g.add(mouth);
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.6, 16, 6), steel);
+    mast.position.set(4, 14, -8);
+    g.add(mast);
+    for (const s of [-1, 1]) {
+      const tank = new THREE.Mesh(new THREE.CapsuleGeometry(2.4, 18, 4, 10), steel);
+      tank.rotation.x = Math.PI / 2;
+      tank.position.set(s * 9.4, -3, 0);
+      g.add(tank);
+    }
+    const light = glowSprite('#ff6a5a', 8);
+    light.position.set(4, 22.5, -8);
+    light.name = 'eye';
+    g.add(light);
+    // (no gira ni es gronxa com les coses que suren: és ancorat)
+    g.userData.still = true;
+  }
   if (name === 'bomb') {
     // Una bomba de la gola de la Draga: un cilindre gros, amb anells que fan llum vermella i una canonada.
     const cos = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 22, 12), flat('#6b2430'));

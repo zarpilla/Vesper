@@ -170,11 +170,34 @@ for (const id of system.zones) {
     if (!cornerMissions.has(c.id)) fail(where, `el racó no té missió: game/corners/${c.id}.json`);
     if (!places.has(c.place)) fail(where, `el racó «${c.id}» és en un lloc que no hi és: ${c.place}`);
   }
-  for (const x of [...(z.drops ?? []), ...(z.recordings ?? [])]) {
+  for (const x of [...(z.drops ?? []), ...(z.recordings ?? []), ...(z.sights ?? []), ...(z.lighthouses ?? [])]) {
     add(found, x.id, where);
     if (!isPos(x.pos)) fail(where, `«${x.id}»: «pos» ha de ser [x, y, z]`);
   }
+  for (const l of z.lighthouses ?? []) {
+    if (!(l.rock > 0) || typeof l.spin !== 'number') fail(where, `el far «${l.id}»: li falten «rock» i «spin»`);
+    if (!isPos(l.reveals?.pos) || !(l.reveals?.radius > 0)) fail(where, `el far «${l.id}»: «reveals» ha de ser {pos: [x, y, z], radius}`);
+  }
+  for (const x of z.sights ?? []) if (!(x.radius > 0)) fail(where, `«${x.id}»: li falta «radius»`);
 }
+
+// ─── Els fils del quadern ────────────────────────────────────────────────────
+
+const recordingIds = new Set(system.zones.flatMap((id) => (zoneFiles.get(id)?.recordings ?? []).map((r) => r.id)));
+const sightIds = new Set(system.zones.flatMap((id) => (zoneFiles.get(id)?.sights ?? []).map((r) => r.id)));
+const threadIds = new Set();
+for (const [id, th] of jsons('threads')) {
+  const where = `threads/${id}.json`;
+  threadIds.add(th.id);
+  if (th.id !== id) fail(where, `l'id és «${th.id}» (el fitxer s'hauria de dir ${th.id}.json)`);
+  for (const p of th.proofs) {
+    if (p.recording && !recordingIds.has(p.recording)) fail(where, `la prova «${p.id}»: la gravació no hi és: ${p.recording}`);
+    if (p.sight && !sightIds.has(p.sight)) fail(where, `la prova «${p.id}»: la cosa vista no hi és: ${p.sight}`);
+    if (!p.recording && !p.sight) fail(where, `la prova «${p.id}»: ha de ser una gravació («recording») o una cosa vista («sight»)`);
+  }
+  for (const m of th.unlocks ?? []) if (!jsons('missions').some(([x]) => x === m)) fail(where, `unlocks: la missió no hi és: ${m}`);
+}
+for (const [id, m] of jsons('missions')) if (m.thread && !threadIds.has(m.thread)) fail(`missions/${id}.json`, `el fil no hi és: ${m.thread}`);
 
 // ─── Els objectius del quadern ───────────────────────────────────────────────
 
