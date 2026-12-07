@@ -36,6 +36,10 @@ export type Cond =
   | { stunned: number }
   /** Els blancs destruïts (els de la missió que comencen per `destruits`): tots, o `almenys` tants. */
   | { destroyed: string; atLeast?: number }
+  /** La jugadora és a la superfície d'aquest planeta (ha entrat a l'atmosfera: `tebia`). */
+  | { surface: string }
+  /** La jugadora és aterrada a la plataforma d'aquest lloc de la superfície (`village`), fa almenys `seconds`. */
+  | { landSurface: string; seconds?: number }
   | { all: Cond[] }
   | { any: Cond[] }
   | { not: Cond };
@@ -123,6 +127,8 @@ export interface Phase {
   objective: string;
   /** La ruta d'anells que es veu durant la fase. */
   rings?: string;
+  /** El pes de la càrrega durant la fase (1, sense): a la superfície, la nau cau més de pressa i costa més pujar. */
+  load?: number;
   /** Les peces que es veuen (i es poden recollir) durant la fase. */
   pieces?: string;
   /** L'objecte que la jugadora remolca durant la fase. */
@@ -188,6 +194,11 @@ export interface Mission {
   slots: Slot[];
   /** Una missió de disparar: els canons es poden fer servir sempre (no cal que t'hagin disparat abans). */
   weapons?: boolean;
+  /**
+   * Una missió que baixa a la superfície d'un planeta (`planet`, ara només `tebia`): es pot entrar a l'atmosfera durant
+   * la missió, i la lluna és com diu `weather` (`wet`, amb núvols i pluja; `dry`, seca).
+   */
+  surface?: { planet: string; weather: 'wet' | 'dry' };
   /** Les coses que es poden destruir (vegeu `Blanc`). */
   targets?: Target[];
   parked?: Parked[];
@@ -226,6 +237,10 @@ export interface MissionHost {
   stunned(): number;
   /** Quants blancs destruïts tenen un id que comença així, i quants n'hi ha. */
   destroyed(prefix: string): { doneCount: number; total: number };
+  /** Si la jugadora és a la superfície d'aquest planeta. */
+  onSurface(planet: string): boolean;
+  /** Els segons que fa que la jugadora és aterrada a la plataforma d'aquest lloc de la superfície (0 si no ho és). */
+  landedSurface(place: string): number;
   /** Comença una fase: les guardes de les fases d'abans se'n van (les que vigilen, no), i la vista torna a zero. */
   newPhase(run: number): void;
   /** S'ha acabat una fase (p. ex. si era una atracada, la nau es queda quieta a la plataforma). */
@@ -350,6 +365,11 @@ export class MissionRunner {
     if ('destroyed' in c) {
       const d = this.host.destroyed(c.destroyed);
       return d.doneCount >= (c.atLeast ?? d.total);
+    }
+    if ('surface' in c) return this.host.onSurface(c.surface);
+    if ('landSurface' in c) {
+      const s = this.host.landedSurface(c.landSurface);
+      return s > 0 && s >= (c.seconds ?? 0);
     }
     if ('state' in c) {
       const v = this.host.state(c.state);

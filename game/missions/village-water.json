@@ -1,0 +1,150 @@
+{
+  "id": "village-water",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "meet": "station",
+  "call": [
+    "control-vw-call"
+  ],
+  "start": {
+    "place": "station-outside",
+    "facing": "station-mouth",
+    "radio": [
+      "berta-vw-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "mule"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "surface": {
+    "planet": "tebia",
+    "weather": "wet"
+  },
+  "respawn": "station-near",
+  "phases": [
+    {
+      "id": "load",
+      "doneWhen": {
+        "land": "station-pad1"
+      }
+    },
+    {
+      "id": "cargo",
+      "action": "fill",
+      "doneWhen": {
+        "measure": "station-pad1",
+        "seconds": 6
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "control-vw-full"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "descend",
+      "load": 1.35,
+      "during": [
+        {
+          "at": 5,
+          "radio": [
+            "iri-vw-heavy"
+          ]
+        },
+        {
+          "when": {
+            "surface": "tebia"
+          },
+          "radio": [
+            "vet-vw-clouds"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "surface": "tebia"
+      }
+    },
+    {
+      "id": "land",
+      "load": 1.35,
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "berta-vw-see"
+          ]
+        },
+        {
+          "at": 40,
+          "radio": [
+            "berta-vw-slow"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "village"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "berta-vw-landed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unload",
+      "action": "pour",
+      "load": 1.35,
+      "doneWhen": {
+        "landSurface": "village",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "berta-vw-thanks",
+            "iri-vw-up"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "climb",
+      "doneWhen": {
+        "not": {
+          "surface": "tebia"
+        }
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "iri-vw-space"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "credits": 180,
+        "merit": 1
+      }
+    }
+  ]
+}

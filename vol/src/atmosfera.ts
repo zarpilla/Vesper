@@ -34,8 +34,16 @@ export interface AtmosphereHost {
   readonly hud: Hud;
   readonly so: So;
   readonly input: Input;
-  /** Es pot entrar (cap missió en marxa). */
+  /** Es pot entrar: sense cap missió en marxa, o amb una que baixa a la superfície (`surface`). */
   readonly free: boolean;
+  /** Amb una missió en marxa (l'objectiu és el de la missió, no el de passejar). */
+  readonly inMission: boolean;
+  /** Com és la lluna: amb núvols (true), seca (false), o la de sempre (null: `?clouds=0` la fa seca). */
+  weather(): boolean | null;
+  /** El pes de la càrrega (1, sense). */
+  load(): number;
+  /** El que diu la missió a la superfície (p. ex. «Descarreguen l'aigua · 40%»), o null. */
+  missionPrompt(): string | null;
   /** «Prem E» (o el botó del comandament). */
   readonly how: string;
   follow(dt: number): void;
@@ -82,6 +90,11 @@ export class Atmosphere {
   /** L'escena que cal dibuixar (la de la superfície, si s'hi és). */
   get scene(): THREE.Scene | null {
     return this.inside ? this.sup!.scene : null;
+  }
+
+  /** El planeta on es pot baixar (ara, només la Lluna Tèbia). */
+  get planet(): string {
+    return MOON;
   }
 
   private get moon() {
@@ -150,7 +163,9 @@ export class Atmosphere {
     const p = this.h.player, pl = this.moon;
     this.normal.copy(p.pos).sub(pl.pos).normalize();
     if (this.normal.lengthSq() < 0.5) this.normal.set(0, 1, 0);
-    this.sup ??= new Surface(CLOUDS);
+    const clouds = this.h.weather() ?? CLOUDS;
+    this.sup ??= new Surface(clouds);
+    if (this.sup.clouds !== clouds) this.sup.setWeather(clouds);
     this.sup.scene.add(p.obj);
     this.sup.enter(p);
     this.plasma.visible = false;
@@ -159,7 +174,7 @@ export class Atmosphere {
     this.h.camera.position.copy(p.pos).add(new THREE.Vector3(0, 6, 18).applyQuaternion(p.obj.quaternion));
     this.h.camera.quaternion.copy(p.obj.quaternion);
     this.h.hud.banner(null);
-    this.h.hud.objective(t('ui.world.atmosphere.objective'));
+    if (!this.h.inMission) this.h.hud.objective(t('ui.world.atmosphere.objective'));
     document.getElementById('radar')?.classList.add('hidden');
   }
 
@@ -169,6 +184,7 @@ export class Atmosphere {
     this.t += dt;
     if (p.alive) Object.assign(p.controls, { pitch: f.pitch, yaw: f.yaw, roll: f.roll, throttle: f.throttle, boost: f.boost, fire: false });
     p.limit = 1;
+    sup.weight = this.h.load();
     const r = sup.step(dt, now, p, f);
     if (r.crash > 0) {
       this.h.so.cop();
@@ -198,7 +214,7 @@ export class Atmosphere {
     this.paint(0, target);
     if (!this.inside) return;
 
-    this.h.hud.prompt(this.state === 'leaving' ? t('ui.world.atmosphere.leaving') : r.warning);
+    this.h.hud.prompt(this.state === 'leaving' ? t('ui.world.atmosphere.leaving') : (this.h.missionPrompt() ?? r.warning));
     this.h.follow(dt);
     sup.limitCamera(cam);
     sup.update(dt, cam);

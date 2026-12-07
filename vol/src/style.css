@@ -72,7 +72,9 @@ canvas { display: block; width: 100%; height: 100%; }
 #radio { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(620px, calc(100vw - 32px)); background: rgba(13, 10, 29, 0.85); border: 1px solid var(--light); border-radius: 8px; padding: 10px 16px; font-size: 16px; }
 #radio b { display: block; font: 700 16px var(--display); letter-spacing: 0.03em; }
 
-#prompt { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); background: rgba(126, 240, 208, 0.16); border: 1px solid var(--light); color: var(--light); padding: 8px 18px; border-radius: 6px; font: 700 19px var(--display); animation: pulse 1.2s infinite; white-space: nowrap; }
+/* (fons fosc i gairebé opac: s'ha de llegir damunt de qualsevol cosa, també del cel clar i els núvols de la superfície) */
+#prompt { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); background: rgba(12, 9, 34, 0.86); border: 1px solid var(--light); color: var(--light); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); padding: 8px 18px; border-radius: 6px; font: 700 19px var(--display); animation: promptpulse 1.4s infinite; white-space: nowrap; }
+@keyframes promptpulse { 50% { box-shadow: 0 0 0 3px rgba(126, 240, 208, 0.3), 0 4px 18px rgba(0, 0, 0, 0.35); } }
 @keyframes pulse { 50% { opacity: 0.6; } }
 #banner { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); font: 700 clamp(22px, 3.6vw, 34px) var(--display); text-align: center; text-shadow: 0 0 10px #000; width: min(90vw, 700px); }
 #vignette { position: absolute; inset: 0; box-shadow: inset 0 0 160px 40px rgba(255, 70, 60, 0.0); }
@@ -173,7 +175,7 @@ body.touch #radar { right: auto; left: 16px; bottom: 120px; width: 120px; height
 .mk.enemy.patrol { color: #ffe6a0; }
 .mk.hose { color: #ffd166; }
 .mk.hose i { border-radius: 50%; transform: none; width: 16px; height: 16px; left: -8px; top: -8px; }
-#prompt.warn { background: rgba(255, 106, 90, 0.18); border-color: var(--draga); color: #ffb0a6; }
+#prompt.warn { background: rgba(40, 10, 16, 0.88); border-color: var(--draga); color: #ffb0a6; }
 @media (max-width: 640px) { #radar { width: 110px; height: 110px; } }
 
 /* ─── L'hangar ─────────────────────────────────────────────────────────────── */

@@ -140,7 +140,8 @@
   "dest": {
     "withMission": "{place} · {mission}",
     "hose": "La mànega de la Cantimplora",
-    "ring": "Anell {n} de {total}"
+    "ring": "Anell {n} de {total}",
+    "surface": "{planet} · entra a l'atmosfera"
   },
   "hose": {
     "docked": "Acoblada: passa l'aire… {pct}%",

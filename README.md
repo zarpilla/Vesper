@@ -232,10 +232,11 @@ anglès; la missió no porta cap text: els textos són a [game/text/ca/missions/
 | `slots` | Les cadires: `role` i `bot`, qui l'ocupa si no hi ha ningú (`null` és la jugadora): `iri`, `vet`, `juana`, `tomas`. Amb `ship`, una altra nau (l'Iri amb la Cantimplora); amb `follow: "phase"`, el bot va al lloc de cada fase i s'hi espera (la Juana) |
 | `parked[]` | Naus aturades (la Cantimplora): `ship`, `place`, `facing`, i el lloc que s'hi crea, `near`. Amb `flight` (`speed`, `radius`), la nau vola en cercle al voltant del lloc. Amb una mànega, s'hi acobla amb la condició `dock` |
 | `weapons`, `targets[]` | Una missió de disparar: els canons es poden fer servir sempre. Els blancs són el que es destrueix: `id`, `place`, `hp` (punts de mal), `radius`; amb `model` (`antenna`, `bomb`) el joc el posa al lloc (i `facing`); sense, és una peça `blanc_*` d'un model del món. Un cop feta la missió, les peces del món es queden destruïdes |
+| `surface` | Una missió que baixa a la superfície: `planet` (ara, `tebia`) i `weather` (`wet`, amb núvols i pluja; `dry`, seca). Durant la missió es pot entrar a l'atmosfera, i la missió hi continua |
 | `objects[]` | Coses de la missió a l'espai, que es poden remolcar: `id`, `model` (`sis`), `place` |
 | `respawn` | On tornes si et destrueixen (per defecte, al costat del far) |
 | `show[]` | Files de més a la pantalla final: un valor de l'estat (`state`, p. ex. `sis`) |
-| `phases[]` | En ordre. Cadascuna té `id` i `doneWhen`, i opcionalment `rings` (la ruta que es veu), `pieces` (les que es poden recollir), `tow` (un objecte, enganxat al cable), `action` (l'avís, de game/text/<idioma>/actions.json), `maxSpeed` (un límit, com al corredor de l'estació), `choice` (una decisió en vol), `waves`, `during`, `failWhen`, `onFail`, `onEnd`, i `next` o `end` (per a les branques) |
+| `phases[]` | En ordre. Cadascuna té `id` i `doneWhen`, i opcionalment `rings` (la ruta que es veu), `pieces` (les que es poden recollir), `tow` (un objecte, enganxat al cable), `action` (l'avís, de game/text/<idioma>/actions.json), `maxSpeed` (un límit, com al corredor de l'estació), `load` (el pes de la càrrega a la superfície: 1,35 = la Mula amb aigua, cau més de pressa i costa més pujar), `choice` (una decisió en vol), `waves`, `during`, `failWhen`, `onFail`, `onEnd`, i `next` o `end` (per a les branques) |
 | `choice` | `options[]` (`setState`, `radio`, `goTo`: la fase on es va). El joc s'atura fins que es tria, i s'obre quan la ràdio calla |
 | `waves[]` | `at` (segons des que comença la fase), `ships` (`{ "siphon": 3 }`), `from` (un lloc), `attitude` (`watch`: vigilen sense atacar; `patrol`: fan una ronda amb la llanterna i, si et veuen, donen l'alarma i et cacen) |
 | `during[]` | Ràdio a un moment (`at`) o quan es compleix una condició (`when`) |
@@ -246,7 +247,9 @@ Condicions, amb la forma de les del narrative-core: `zone` (+ `who`: `player` o 
 `interaction`, `beaconLight` (+ `lessThan` / `atLeast`), `rings` (una ruta passada sencera, o `atLeast` tants anells),
 `pieces` (igual), `measure` (un lloc i els `seconds` que cal ser-hi: la feina avança només mentre hi ets, amb una barra),
 `time` (segons des que comença la fase: per a `failWhen`, un encàrrec amb pressa), `stunned` (guardes sense motors pel fibló),
-`destroyed` (els blancs amb un `id` que comença així: tots, o `atLeast` tants),
+`destroyed` (els blancs amb un `id` que comença així: tots, o `atLeast` tants), `surface` (ets a la superfície
+d'aquest planeta; amb `not`, has tornat a l'espai), `landSurface` (aterrada a la plataforma d'un lloc de la superfície,
+`village`, fa almenys `seconds`; amb `action`, l'avís diu com va la feina),
 `land` (aterrar a una plataforma per sota d'una `speed`, per defecte 8; si el lloc és una plataforma d'un model,
 amb el raig d'aproximació), `dock` (el morro a la cistella d'una mànega, lent i alineat, durant uns `seconds`),
 `hidden` (tants segons sense que cap guarda et vegi ni en tingui cap a menys de 300), `towing` (un objecte, enganxat),

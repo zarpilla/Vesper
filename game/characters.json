@@ -28,5 +28,8 @@
   },
   "miner": {
     "color": "#ffd166"
+  },
+  "berta": {
+    "color": "#f2b8d8"
   }
 }

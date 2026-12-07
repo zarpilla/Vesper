@@ -7,5 +7,7 @@
   "unload": "Descarreguen les peces de la Vet",
   "load": "Et carreguen els contenidors",
   "air": "La Cigonya passa aire a la càpsula",
-  "observe": "El Mussol compta les guardes"
+  "observe": "El Mussol compta les guardes",
+  "fill": "T'omplen els dipòsits d'aigua",
+  "pour": "La Vila descarrega l'aigua"
 }

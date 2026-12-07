@@ -203,6 +203,11 @@ export class Surface {
   private readonly hemi: THREE.HemisphereLight;
   private readonly fog: THREE.Fog;
   private weather: Weather = WET;
+  /**
+   * El pes de la nau, per la càrrega (1, buida): amb més pes, en suspensió els propulsors aguanten menys, cau més de
+   * pressa i costa més pujar. El posa la missió (`load` de la fase).
+   */
+  weight = 1;
   private vy = 0;
   private landed: { pos: THREE.Vector3; gas0: number | null; t: number; pad: boolean } | null = null;
   private t = 0;
@@ -467,8 +472,19 @@ export class Surface {
     return u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
   }
 
+  /** L'altura de terra en un punt: el terreny, l'aigua (`water`, si n'hi ha) o la plataforma de la vila. */
+  private ground(x: number, z: number, water: number): number {
+    const pad = Math.hypot(x - this.pad.x, z - this.pad.z) < PAD_R + 2 ? this.pad.y : -1e9;
+    return Math.max(this.height(x, z), water, pad);
+  }
+
   private altitude(p: THREE.Vector3): number {
-    return p.y - Math.max(this.height(p.x, p.z), this.water.visible ? WATER : -1e9);
+    return p.y - this.ground(p.x, p.z, this.water.visible ? WATER : -1e9);
+  }
+
+  /** Els segons que fa que la nau és aterrada a la plataforma de la vila (0 si no ho és). */
+  get onPad(): number {
+    return this.landed?.pad ? this.landed.t : 0;
   }
 
   /** Posa la nau on s'arriba de l'espai: per sobre dels núvols, mirant cap a la vila i baixant una mica. */
@@ -527,10 +543,15 @@ export class Surface {
       const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), fh.normalize(), UP));
       p.obj.quaternion.slerp(q, 1 - Math.exp(-dt * 2.5 * susp));
     }
-    // En suspensió, els propulsors aguanten gairebé tot el pes; amunt/avall hi afegeix o en treu.
-    const push = susp * (G * 0.86 + pitchIn * 6.5);
-    this.vy += (-G * susp + push) * dt;
+    // En suspensió, els propulsors aguanten gairebé tot el pes (sense tocar res, baixa a uns 2 m/s; amb càrrega, més
+    // de pressa); amunt/avall hi afegeix o en treu.
+    const push = susp * (G * 0.7 + pitchIn * 6.5);
+    this.vy += (-G * this.weight * susp + push) * dt;
     this.vy *= Math.exp(-dt * (0.5 + 2.5 * lift));
+    // A prop de terra, el coixí d'aire dels propulsors: no s'hi arriba a més de 2 + 0,3 m/s per metre d'altura (a
+    // terra, menys de 5 m/s: s'hi aterra). Només en suspensió (amb velocitat, s'hi pot xocar).
+    const air = this.altitude(p.pos) - belly;
+    if (susp > 0.5 && air < 14) this.vy = Math.max(this.vy, -(2 + Math.max(0, air) * 0.3));
     p.obj.position.y += this.vy * dt;
     // A prop de la plataforma i a poc a poc, el raig t'estira cap al centre (com a les estacions).
     const dx = this.pad.x - p.pos.x, dz = this.pad.z - p.pos.z, dp = Math.hypot(dx, dz);
@@ -551,14 +572,14 @@ export class Surface {
       }
     }
 
-    // A terra.
-    const sun = Math.max(this.height(p.pos.x, p.pos.z), this.water.visible ? WATER - 1 : -1e9);
+    // A terra (o a la plataforma, que és més alta que el terra del voltant).
+    const sun = this.ground(p.pos.x, p.pos.z, this.water.visible ? WATER - 1 : -1e9);
     const below = sun + belly;
     if (p.pos.y < below) {
       const fall = -(p.vel.y + this.vy);
       const horiz = Math.hypot(p.vel.x, p.vel.z);
       const dPad = Math.hypot(p.pos.x - this.pad.x, p.pos.z - this.pad.z);
-      const onPad = dPad < PAD_R;
+      const onPad = dPad < PAD_R + 2;
       const e = 6, nx = this.height(p.pos.x + e, p.pos.z) - this.height(p.pos.x - e, p.pos.z), nz = this.height(p.pos.x, p.pos.z + e) - this.height(p.pos.x, p.pos.z - e);
       const shot = Math.hypot(nx, nz) / (2 * e) < 0.2;
       const water = this.water.visible && sun <= WATER;

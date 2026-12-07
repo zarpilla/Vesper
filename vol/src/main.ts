@@ -289,8 +289,17 @@ class Game {
       so: this.so,
       input: this.input,
       get free() {
-        return !game.missionDef && !TEST;
+        return (!game.missionDef && !TEST) || game.missionDef?.surface?.planet === game.atm.planet;
       },
+      get inMission() {
+        return !!game.missionDef;
+      },
+      weather: () => {
+        const s = game.missionDef?.surface;
+        return s ? s.weather === 'wet' : null;
+      },
+      load: () => game.mission?.current?.load ?? 1,
+      missionPrompt: () => game.surfacePrompt(),
       get how() {
         return game.how;
       },
@@ -298,7 +307,7 @@ class Game {
       shakeIt: (k) => (this.shake = Math.min(1.2, Math.max(this.shake, k))),
       stopCruise: () => this.stopCruise(null),
       radio: (now) => this.radio.update(now),
-      restore: () => this.hud.objective(this.freeObjective()),
+      restore: () => this.restoreObjective(),
     });
     this.hangar = new Hangar(season, {
       equip: () => this.equipShip(),
@@ -925,6 +934,9 @@ class Game {
         const bs = this.targets.filter((b) => b.def.id.startsWith(prefix));
         return { doneCount: bs.filter((b) => b.done).length, total: bs.length };
       },
+      onSurface: (planet) => this.atm.inside && planet === this.atm.planet,
+      // (ara, a la superfície només hi ha la plataforma de la Vila Tèbia)
+      landedSurface: (place) => (place === 'village' && this.atm.inside ? (this.atm.sup?.onPad ?? 0) : 0),
       newPhase: (run) => {
         this.lastSeen = this.now;
         this.stunned = 0;
@@ -1324,7 +1336,11 @@ class Game {
     }
     this.now += dt;
     const now = this.now, p = this.player;
-    if (this.atm.inside) return this.atm.step(dt, f, now, this.draw ? this.renderer : null);
+    if (this.atm.inside) {
+      // (a la superfície també avança la missió, si és de les que hi baixen)
+      if (this.mission && this.completedAt === null) this.mission.update(dt);
+      return this.atm.step(dt, f, now, this.draw ? this.renderer : null);
+    }
 
     if (p.alive) Object.assign(p.controls, { pitch: f.pitch, yaw: f.yaw, roll: f.roll, throttle: f.throttle, boost: f.boost, fire: false });
     const account = this.countdownUntil > now;
@@ -1995,6 +2011,10 @@ class Game {
       const remaining = this.targets.filter((b) => !b.done && b.def.id.startsWith(de.destroyed)).sort((a, b) => a.pos.distanceTo(p) - b.pos.distanceTo(p));
       if (remaining[0]) return { pos: remaining[0].pos, label: remaining[0].def.name };
     }
+    // Baixar a la superfície: el planeta (un cop a dins, el destí el marca la superfície mateixa).
+    const sf = findCond(fq, 'surface') ?? findCond(fq, 'landSurface');
+    const pl = sf && this.world.planets.find((x) => x.id === ('surface' in sf ? sf.surface : this.atm.planet));
+    if (pl && !this.atm.inside) return { pos: pl.pos, label: t('ui.game.dest.surface', { planet: t(`planets.${pl.id}`) }) };
     const id = findCond(fq, 'land')?.land ?? findCond(fq, 'measure')?.measure ?? (findCond(fq, 'zone')?.who === 'player' ? findCond(fq, 'zone')?.zone : undefined);
     if (id && this.world.places[id] && !this.objects.has(id)) return { pos: this.world.places[id]!.pos, label: t(`places.${id}`) };
     if (id && this.objects.has(id)) return { pos: this.objects.get(id)!.obj.position, label: this.objects.get(id)!.name };
@@ -2396,6 +2416,21 @@ class Game {
       saveState();
       this.radio.say([line]);
     }
+  }
+
+  /** L'objectiu que toca en tornar de la superfície: el de la fase de la missió, el de tornar a una estació o el de sempre. */
+  private restoreObjective() {
+    const f = this.mission && !this.mission.done ? this.mission.current : null;
+    this.hud.objective(f ? (fill(t(f.objective)) ?? t(f.objective)) : this.returning ? this.returnObjective() : this.freeObjective());
+  }
+
+  /** A la superfície, la feina de la fase que es fa aterrada a la plataforma (p. ex. descarregar), amb el tant per cent. */
+  surfacePrompt(): string | null {
+    const f = this.mission && !this.mission.done ? this.mission.current : null;
+    const c = f ? findCond(f.doneWhen, 'landSurface') : null;
+    if (!f?.action || !c?.seconds) return null;
+    const s = this.atm.sup?.onPad ?? 0;
+    return s > 0 ? t('ui.game.prompt.measuring', { action: t(`actions.${f.action}`), pct: Math.min(100, Math.round((s / c.seconds) * 100)) }) : null;
   }
 
   /** Les estacions, per al mapa del sistema: amb les missions del tauler i les naus teves que hi són aparcades. */
