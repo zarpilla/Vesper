@@ -36,7 +36,7 @@ import { World, glowSprite } from './world';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
 import { CornerMark, Find } from './troballes';
-import { CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS } from './descobertes';
+import { CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, controlPost, stormOn } from './descobertes';
 import { Lighthouse } from './fars';
 import { solveThreads } from './fils';
 
@@ -57,6 +57,10 @@ const CONTROL_MAX_D = 3000;
 const CONTROL_STATION_D = 1200;
 /** Qui parla per ràdio a cada estació (quan fa fora les guardes de la Kessel). */
 const STATION_VOICE: Record<string, string> = { moll7: 'moll', rovell: 'control', beacon: 'mar', village: 'berta' };
+/** Els controls: a quina distància del lloc surten les guardes, quan les has vist (al mapa) i quan se'n tornen a amagar. */
+const CONTROL_NEAR = 1300;
+const CONTROL_SEEN = 900;
+const CONTROL_LEAVE = 1900;
 /** El que la jugadora ha triat (l'indicatiu, què s'ha endut, què ha fet amb en Sis...): es guarda al navegador. */
 const STATE_KEY = 'vesper.state';
 const load = <T>(k: string, def: T): T => {
@@ -262,10 +266,11 @@ class Game {
   /** L'entrada a l'atmosfera de la Lluna Tèbia, i la superfície (prototip). */
   readonly atm: Atmosphere;
   /** El que sap fer la nau que pilotes (sigil, remolc, bodega). */
-  private extras: Extras = { stealth: 0, tow: 0, hold: 1 };
+  private extras: Extras = { stealth: 0, tow: 0, hold: 1, scan: 0 };
   /** Un control de la Kessel: guardes que t'aturen quan viatges (si et destrueixen, et capturen la nau). */
-  private control: { run: number; t0: number; from: THREE.Vector3 } | null = null;
-  private controlT = 0;
+  private control: { run: number; t0: number; centre: THREE.Vector3; post: string; alarmed: boolean } | null = null;
+  /** El lloc d'un control del qual t'acabes d'escapar: no hi torna a sortir fins que te n'allunyes. */
+  private quietPost: string | null = null;
   private captured = false;
   /** Les guardes que has deixat sense motors amb el fibló, a la fase d'ara. */
   private stunned = 0;
@@ -1674,6 +1679,8 @@ class Game {
       }
     }
     this.updateControl(dt);
+    this.updateStorms(dt);
+    this.updateRemind(dt);
     const objectiveWarning = this.updateObjectives(dt, f.interact) ?? this.updateDiscoveries(dt, f.interact);
     if (this.bannerFins && now > this.bannerFins && !this.capsule) {
       this.bannerFins = 0;
@@ -2019,30 +2026,51 @@ class Game {
   // ─── Els controls de la Kessel (quan viatges) ─────────────────────────────────
 
   /**
-   * Quan viatges lluny de les estacions, la Kessel pot fer-te un control: unes guardes que et cacen. Te'n lliures si
-   * t'amagues prou estona (o aterres a una estació). Si et destrueixen, et capturen la nau (vegeu `capture`). La
-   * Kessel no vigila fins després de «Bombones», i el sigil (el Mussol, la pintura mat) fa que et trobin menys.
+   * Els controls de la Kessel (`controls` de les zones, vegeu descobertes.ts): quan t'acostes al lloc on és ara un
+   * control, hi surten unes guardes que patrullen amb llanterna. Si et veuen, et cacen; te'n lliures si t'amagues prou
+   * estona (tornen a patrullar) o si aterres a una estació. Si et destrueixen mentre et cacen, et prenen la nau (vegeu
+   * `capture`). Canvien de lloc a cada missió feta; al mapa hi surten un cop els has vist. La Kessel no vigila fins
+   * després de «Bombones», i el sigil (el Mussol, la pintura mat) fa que et vegin de menys lluny.
    */
-  private updateControl(dt: number) {
+  private updateControl(_dt: number) {
     const p = this.player;
     if (TEST) return;
     // Les guardes que se'n van, quan ja són lluny, desapareixen (les d'un control, també durant una missió).
     for (const s of this.ships.filter((x) => x.equip === 'draga' && x.brain instanceof RetreatBrain && x.pos.distanceTo(p.pos) > 2500 && (!this.mission || x.tag >= 900))) this.removeShip(s);
     if (this.mission || !p.alive || this.capsule) return;
-    if (this.control) {
+    const c = this.control;
+    if (c) {
       // A prop d'una estació, el seu control les fa fora.
       const est = this.stationNear(CONTROL_STATION_D);
       if (est) {
         this.shooControl(est);
         return;
       }
-      const hunting = this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === this.control!.run && !(s.brain instanceof RetreatBrain));
-      const lost = hunting.every((s) => s.stunned > this.now || (s.brain instanceof HunterBrain && s.brain.lost));
-      // No et segueixen gaire: passat un minut, o a 3 km d'on t'han trobat, se'n tornen.
-      const tired = this.now - this.control.t0 > CONTROL_MAX_T || p.pos.distanceTo(this.control.from) > CONTROL_MAX_D;
-      if (this.landed || !hunting.length || tired || (lost && this.now - this.lastSeen > 10)) {
-        this.retire(this.control.run + 1);
-        this.control = null;
+      const guards = this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === c.run && !(s.brain instanceof RetreatBrain));
+      const d = p.pos.distanceTo(c.centre);
+      if (d < CONTROL_SEEN && !season.sensed?.includes(`ctl:${c.post}`)) {
+        (season.sensed ??= []).push(`ctl:${c.post}`);
+        saveSeasonFlag();
+      }
+      const hunting = guards.filter((s) => s.brain instanceof HunterBrain && !s.brain.lost);
+      if (!c.alarmed) {
+        if (hunting.length) {
+          c.alarmed = true;
+          c.t0 = this.now;
+          this.stopCruise(t('ui.game.control.stopCruise'));
+          if (!season.sensed?.includes(`ctl:${c.post}`)) (season.sensed ??= []).push(`ctl:${c.post}`);
+        } else if (d > CONTROL_LEAVE || !guards.length) {
+          // Te n'has anat: la patrulla es queda (es torna a posar quan hi tornis).
+          for (const g of guards) this.removeShip(g);
+          this.control = null;
+        }
+        return;
+      }
+      // Et cacen. No et segueixen gaire: passat un minut, o a 3 km del lloc, se'n tornen.
+      const tired = this.now - c.t0 > CONTROL_MAX_T || p.pos.distanceTo(c.centre) > CONTROL_MAX_D;
+      if (this.landed || tired || !guards.length || (!hunting.length && this.now - this.lastSeen > 10)) {
+        c.alarmed = false;
+        if (this.landed || tired || !guards.length) this.dropControl();
         this.radio.say(['vet-control-outside']);
         this.hud.banner(t('ui.game.control.escaped'));
         this.bannerFins = this.now + 2.2;
@@ -2050,30 +2078,22 @@ class Game {
       return;
     }
     if (!season.done.includes('canisters') || this.landed || this.state !== 'game') return;
-    const far = Object.values(STATIONS).every((e) => {
-      const l = this.world.places[e.place];
-      return !l || l.pos.distanceTo(p.pos) > 1600;
-    });
-    if (!far) {
-      this.controlT = 0;
+    for (const def of CONTROLS) {
+      const post = controlPost(def, season), l = this.world.places[post];
+      if (!l) continue;
+      const d = p.pos.distanceTo(l.pos);
+      if (this.quietPost === post) {
+        if (d > CONTROL_LEAVE) this.quietPost = null;
+        continue;
+      }
+      if (d > CONTROL_NEAR) continue;
+      const run = 900 + Math.floor(Math.random() * 1000);
+      this.control = { run, t0: this.now, centre: l.pos.clone(), post, alarmed: false };
+      for (let k = 0; k < def.guards; k++) this.spawn('guard', post, run, 'patrol');
+      // (la Vet ho diu el primer cop que en trobes un en aquell lloc)
+      if (!season.sensed?.includes(`ctl:${post}`)) this.radio.say(['vet-control-near']);
       return;
     }
-    this.controlT += dt;
-    if (this.controlT < 24) return;
-    this.controlT = 0;
-    if (Math.random() > 0.3 * (1 - p.stealth)) return;
-    // Surten pel davant: tres guardes que ja et tenen vista.
-    const run = 900 + Math.floor(Math.random() * 1000);
-    this.control = { run, t0: this.now, from: p.pos.clone() };
-    this.lastSeen = this.viewAgo = this.now;
-    this.stopCruise(t('ui.game.control.stopCruise'));
-    const front = p.pos.clone().addScaledVector(p.forward(), 650).add(new THREE.Vector3(0, 60, 0));
-    this.world.places['control'] = { pos: front, radius: 90 };
-    for (let k = 0; k < 3; k++) this.spawn('guard', 'control', run, 'attack');
-    this.radio.say(['kessel-control', 'vet-control'], true);
-    this.so.alarm();
-    this.hud.banner(t('ui.game.control.banner'));
-    this.bannerFins = this.now + 2.2;
   }
 
   /** L'estació que tens a menys de `d` metres (o null). */
@@ -2086,11 +2106,28 @@ class Game {
     return null;
   }
 
+  /** Les guardes del control se'n van (amb la llanterna apagada) i el lloc queda tranquil fins que te n'allunyis. */
+  private dropControl() {
+    const c = this.control;
+    if (!c) return;
+    for (const g of this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === c.run && !(s.brain instanceof RetreatBrain))) {
+      this.patrols.delete(g);
+      g.brain = new RetreatBrain(g.pos.clone().sub(this.player.pos).setY(0).normalize(), this.now);
+      g.draining = false;
+      if (g.beam) g.beam.visible = false;
+      if (g.lantern) g.lantern.visible = false;
+    }
+    this.control = null;
+    this.quietPost = c.post;
+  }
+
   /** L'estació `est` fa fora les guardes del control: a les estacions, la Kessel no hi entra. */
   private shooControl(est: string | null) {
-    if (!this.control) return;
-    this.retire(this.control.run + 1);
-    this.control = null;
+    const c = this.control;
+    if (!c) return;
+    this.dropControl();
+    // Si només patrullaven (no et caçaven), se'n van sense dir res.
+    if (!c.alarmed) return;
     const voice = est ? STATION_VOICE[est] : undefined;
     this.radio.say(voice ? [`${voice}-control-out`, 'vet-control-station'] : ['vet-control-outside'], true);
     this.hud.banner(t('ui.game.control.station'));
@@ -2112,7 +2149,9 @@ class Game {
     season.active = fresh.id;
     season.captured = lost.cls;
     this.equipShip();
-    if (this.control) this.retire(this.control.run + 1);
+    // (les guardes del control, fora)
+    const run = this.control?.run;
+    if (run !== undefined) for (const s of this.ships.filter((x) => x.equip === 'draga' && x.tag === run)) this.removeShip(s);
     this.control = null;
     const pad = STATIONS[est]!.pads[0]!, pl = this.world.pads[pad]!;
     p.revive();
@@ -2265,7 +2304,12 @@ class Game {
         }
         f?.update(dt, this.now);
         const z = this.world.places[n.zone ?? n.place!] ?? l;
-        const reach = Math.max(z.radius * 1.2, 200);
+        // (amb l'escàner de la Junta, de més lluny; dins una tempesta, gens)
+        const reach = Math.max(z.radius * 1.2, 200) * (1 + this.extras.scan);
+        if (this.storm) {
+          if (d < reach) scan = { text: t('ui.notebook.scanStorm'), k: 0, hot: false };
+          continue;
+        }
         if (d > reach + z.pos.distanceTo(l.pos)) continue;
         const k = THREE.MathUtils.clamp(1 - d / reach, 0, 1);
         scan = { text: t('ui.notebook.scan'), k, hot: d < l.radius };
@@ -2284,7 +2328,7 @@ class Game {
         if (d > r * 2.5) continue;
         let s = this.listenT.get(id) ?? 0;
         if (d < r) {
-          if (this.control) {
+          if (this.control?.alarmed) {
             s = 0;
             warning = t('ui.notebook.listenControl');
           } else if (p.speed > (n.maxSpeed ?? 30)) warning = t('ui.notebook.listenSlow');
@@ -2367,11 +2411,11 @@ class Game {
       saveSeasonFlag();
     }
     // L'escàner, de passada: el que és a prop i encara no saps què és queda al mapa com a «?».
-    if (free && p.alive) {
+    if (free && p.alive && !this.storm) {
       const sense = (id: string, pos: THREE.Vector3 | [number, number, number], range: number) => {
         if (season.sensed?.includes(id)) return false;
         const d = Array.isArray(pos) ? p.pos.distanceTo(this.tmpV.set(...pos)) : p.pos.distanceTo(pos);
-        if (d > range) return false;
+        if (d > range * (1 + this.extras.scan)) return false;
         (season.sensed ??= []).push(id);
         saveSeasonFlag();
         return true;
@@ -2415,6 +2459,66 @@ class Game {
   /** El final d'un racó: el temps, el millor, i el primer cop, el mòdul. Es continua volant on s'era. */
   private readonly tmpV = new THREE.Vector3();
 
+  /** La tempesta de pols on ets (l'id), i com n'és d'espessa (0-1: entra i surt a poc a poc). */
+  private storm: string | null = null;
+  private stormK = 0;
+  private readonly stormFog = new THREE.FogExp2('#5e4c44', 0);
+  /** Les tempestes que la Vet ja ha comentat (una vegada per sortida). */
+  private readonly stormSaid = new Set<string>();
+
+  /**
+   * Les tempestes de pols (`storms` de les zones): bufen a estones. A dins, una boira marró tapa la vista i l'escàner no
+   * hi sent (ni els «?» ni les coses dels objectius). Només fora de les missions.
+   */
+  private updateStorms(dt: number) {
+    const p = this.player;
+    let inside: string | null = null;
+    if (!TEST && !this.mission && !this.sim && !this.atm.inside && this.state === 'game')
+      for (const s of STORMS) {
+        const l = this.world.places[s.place];
+        if (l && stormOn(s, this.now) && p.pos.distanceTo(l.pos) < l.radius) inside = s.id;
+      }
+    this.storm = inside;
+    this.stormK = THREE.MathUtils.clamp(this.stormK + (inside ? dt : -dt) / 2.5, 0, 1);
+    if (!this.atm.inside) {
+      this.world.scene.fog = this.stormK > 0.001 ? this.stormFog : null;
+      this.stormFog.density = 0.0045 * this.stormK;
+    }
+    $('storm').style.opacity = String(this.stormK * 0.6);
+    if (inside && !this.stormSaid.has(inside)) {
+      this.stormSaid.add(inside);
+      this.radio.say(['vet-storm']);
+      this.hud.banner(t('ui.game.storm'));
+      this.bannerFins = this.now + 2.5;
+    }
+  }
+
+  /** Quanta estona fa que l'objectiu que segueixes no avança (i en quin pas era). */
+  private remindT = 0;
+  private remindKey = '';
+  static readonly REMIND = 300;
+
+  /**
+   * Si fa estona que no avances (cinc minuts volant sense missió amb el mateix pas de l'objectiu que segueixes), l'Iri
+   * te'l recorda una vegada (`remind` de l'objectiu), i prou: cada pas, un cop per partida.
+   */
+  private updateRemind(dt: number) {
+    if (TEST || this.mission || this.sim || this.state !== 'game') return;
+    const o = followed(season);
+    if (!o?.remind) return;
+    const key = `${o.id}:${objectiveStep(season, o).text}`;
+    if (key !== this.remindKey) {
+      this.remindKey = key;
+      this.remindT = 0;
+      return;
+    }
+    this.remindT += dt;
+    if (this.remindT < Game.REMIND || season.reminded?.includes(key) || this.radio.busy) return;
+    (season.reminded ??= []).push(key);
+    this.radio.say([o.remind]);
+    saveSeasonFlag();
+  }
+
   /** Encén un far: la llum, la ràdio, i el mapa de la zona (vegeu `mapFinds`). */
   private lightUp(lh: Lighthouse) {
     lh.target = 1;
@@ -2424,6 +2528,7 @@ class Game {
     this.hud.banner(t('ui.notebook.lighthouseLit', { name: t(`lighthouses.${lh.def.id}.name`) }));
     this.bannerFins = this.now + 3.5;
     this.radio.say(lh.def.radio);
+    this.threadNews();
     saveSeasonFlag();
   }
 
@@ -2695,7 +2800,7 @@ class Game {
       if (this.tow) this.tow.attached = false;
       for (const m of this.hoses.values()) m.release();
       const rescue = this.missionDef?.slots.some((c) => c.bot === 'tomas');
-      this.captured = !this.mission && !!this.control;
+      this.captured = !this.mission && !!this.control?.alarmed;
       this.hud.banner(t(this.captured ? 'ui.game.capsule.captured' : rescue ? 'ui.game.capsule.tomas' : 'ui.game.capsule.junta'));
       if (rescue) this.radio.say(['tomas-tow'], true);
       return;
@@ -3018,7 +3123,7 @@ class Game {
    * els racons que encara no has trobat són «?»; les gotes no (són per als que miren bé): només surten si l'escàner les
    * ha captat de passada, com tot el que és fora de les zones enceses.
    */
-  private mapFinds(): { fog: MapFog[]; finds: MapFind[] } {
+  private mapFinds(): { fog: MapFog[]; finds: MapFind[]; storms: { pos: THREE.Vector3; radius: number }[]; dry: { pos: THREE.Vector3; radius: number } | null } {
     const fog: MapFog[] = this.lighthouses.map((l) => ({ pos: new THREE.Vector3(...l.def.reveals.pos), radius: l.def.reveals.radius, lit: l.lit }));
     const clear = (p: THREE.Vector3) => fog.some((f) => f.lit && Math.hypot(p.x - f.pos.x, p.z - f.pos.z) < f.radius);
     const finds: MapFind[] = [];
@@ -3039,7 +3144,24 @@ class Game {
       if (l.lit) finds.push({ pos: l.group.position, kind: 'light', label: t(`lighthouses.${l.def.id}.name`) });
       else if (season.sensed?.includes(l.def.id)) finds.push({ pos: l.group.position, kind: 'signal' });
     }
-    return { fog, finds };
+    // Els controls de la Kessel: on és ara cadascun, si ja l'has vist allà.
+    for (const c of CONTROLS) {
+      const post = controlPost(c, season), l = this.world.places[post];
+      if (l && season.sensed?.includes(`ctl:${post}`)) finds.push({ pos: l.pos, kind: 'control', label: t('ui.world.map.control') });
+    }
+    const storms = STORMS.filter((s) => stormOn(s, this.now) && this.world.places[s.place]).map((s) => ({ pos: this.world.places[s.place]!.pos, radius: this.world.places[s.place]!.radius }));
+    return { fog, finds, storms, dry: this.dryFront() };
+  }
+
+  /**
+   * Per on ha passat la Draga (al mapa): creix amb cada missió de la història, fins que la Junta la para. Amb «Vuit
+   * vàlvules» (`draga`) es fa petita, i amb «La gola» (`maw`) ja no hi és.
+   */
+  private dryFront(): { pos: THREE.Vector3; radius: number } | null {
+    const d = this.world.places['draga'];
+    if (!d || season.done.includes('maw')) return null;
+    const story = season.done.filter((id) => MISSIONS.some((m) => m.id === id && !isJob(m))).length;
+    return { pos: d.pos, radius: (700 + story * 260) * (season.done.includes('draga') ? 0.5 : 1) };
   }
 
   private mapFleetPoints(): MapPoint[] {

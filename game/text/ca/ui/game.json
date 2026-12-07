@@ -118,6 +118,7 @@
     "station": "{station} · {key} per a l'hangar · {gas} per enlairar-te",
     "takeOff": "A la plataforma · {gas} per enlairar-te"
   },
+  "storm": "Tempesta de pols",
   "control": {
     "escaped": "T'has escapat del control",
     "station": "L'estació ha fet fora la Kessel",

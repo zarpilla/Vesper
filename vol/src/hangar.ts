@@ -66,7 +66,7 @@ const TABS: [Tab, string][] = [['ships', t('ui.hangar.tabs.ships')], ['modules',
 /** El que fa un mòdul, en paraules («+8% velocitat · +12% acceleració»). */
 export function moduleEffect(m: Module | undefined): string {
   if (!m) return '';
-  const names: (keyof Module)[] = ['speed', 'turbo', 'acceleration', 'turn', 'roll', 'shield', 'hull', 'recharge', 'stealth', 'tow', 'cannons'];
+  const names: (keyof Module)[] = ['speed', 'turbo', 'acceleration', 'turn', 'roll', 'shield', 'hull', 'recharge', 'stealth', 'tow', 'cannons', 'scan'];
   const out = names
     .filter((k) => m[k])
     .map((k) => t('ui.hangar.effect.percent', { sign: (m[k] as number) > 0 ? '+' : '−', pct: Math.round(Math.abs(m[k] as number) * 100), stat: t(`ui.hangar.effect.${k}`) }));

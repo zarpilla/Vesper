@@ -44,7 +44,7 @@ export interface MapFog {
  */
 export interface MapFind {
   pos: THREE.Vector3;
-  kind: 'signal' | 'corner' | 'cornerDone' | 'found' | 'light' | 'lightOff';
+  kind: 'signal' | 'corner' | 'cornerDone' | 'found' | 'light' | 'lightOff' | 'control';
   label?: string;
 }
 
@@ -64,6 +64,10 @@ export interface MapView {
   /** La boira de les zones, i el que s'hi ha descobert. */
   fog?: MapFog[];
   finds?: MapFind[];
+  /** Les tempestes de pols que bufen ara. */
+  storms?: { pos: THREE.Vector3; radius: number }[];
+  /** Per on ha passat la Draga: allà ja no plou. */
+  dry?: { pos: THREE.Vector3; radius: number } | null;
 }
 
 const FONT = "600 12px 'IBM Plex Sans', sans-serif";
@@ -107,7 +111,7 @@ export class SystemMap {
 
 /** El mapa del sistema en un canvas: el de Tab, en vol, i el de la pestanya Mapa de l'hangar. */
 export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
-  const { world, player, destination, zone, points, title, legend, time, stations, fog = [], finds = [] } = v;
+  const { world, player, destination, zone, points, title, legend, time, stations, fog = [], finds = [], storms = [], dry = null } = v;
   const dpr = Math.min(devicePixelRatio, 2);
   const W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
@@ -164,6 +168,43 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
 
   g.font = FONT;
   g.textBaseline = 'middle';
+  // Per on ha passat la Draga: una taca rogenca, que creix al llarg de la temporada.
+  if (dry) {
+    const dx = px(dry.pos.x), dy = py(dry.pos.z), dr = dry.radius * k;
+    const gr = g.createRadialGradient(dx, dy, dr * 0.3, dx, dy, dr);
+    gr.addColorStop(0, 'rgba(160, 70, 50, 0.32)');
+    gr.addColorStop(0.85, 'rgba(160, 70, 50, 0.2)');
+    gr.addColorStop(1, 'rgba(160, 70, 50, 0)');
+    g.fillStyle = gr;
+    g.beginPath();
+    g.arc(dx, dy, dr, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = 'rgba(255, 160, 130, 0.8)';
+    g.textAlign = 'center';
+    g.font = "italic 500 12px 'IBM Plex Sans', sans-serif";
+    g.fillText(t('ui.world.map.dry'), dx, dy + dr * 0.75);
+    g.font = FONT;
+  }
+  // La boira: les zones dels fars apagats, tapades. On el far és encès, s'hi veuen les roques.
+  for (const f of fog) {
+    const fx = px(f.pos.x), fy = py(f.pos.z), fr = f.radius * k;
+    if (f.lit) {
+      g.fillStyle = 'rgba(179, 171, 204, 0.55)';
+      for (const r of world.rocks) {
+        if (Math.hypot(r.pos.x - f.pos.x, r.pos.z - f.pos.z) > f.radius || r.r < 9) continue;
+        g.beginPath();
+        g.arc(px(r.pos.x), py(r.pos.z), Math.max(0.8, Math.min(3, r.r * k)), 0, Math.PI * 2);
+        g.fill();
+      }
+      continue;
+    }
+    drawFog(g, fx, fy, fr, time);
+    g.fillStyle = 'rgba(236, 232, 246, 0.55)';
+    g.textAlign = 'center';
+    g.font = "italic 500 12px 'IBM Plex Sans', sans-serif";
+    g.fillText(t('ui.world.map.fog'), fx, fy + fr * 0.9);
+    g.font = FONT;
+  }
   // Els planetes.
   for (const pl of world.planets) {
     const x = px(pl.pos.x), y = py(pl.pos.z), r = Math.max(4, pl.r * k);
@@ -190,35 +231,33 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     g.fillText(pl.name, x, y + r + 10);
   }
   // El cinturó del far i l'escull de la Gris.
-  g.strokeStyle = 'rgba(179, 171, 204, 0.25)';
+  // (el que és sota la boira d'un far apagat no es veu)
+  const fogged = (x: number, z: number) => fog.some((f) => !f.lit && Math.hypot(x - f.pos.x, z - f.pos.z) < f.radius);
+  g.strokeStyle = fogged(0, 0) ? 'rgba(0, 0, 0, 0)' : 'rgba(179, 171, 204, 0.25)';
   g.lineWidth = Math.max(2, (1320 - 420) * k);
   g.beginPath();
   g.arc(px(0), py(0), ((420 + 1320) / 2) * k, 0, Math.PI * 2);
   g.stroke();
   g.lineWidth = 1;
-  g.fillStyle = 'rgba(179, 171, 204, 0.22)';
+  g.fillStyle = fogged(world.reef.pos.x, world.reef.pos.z) ? 'rgba(0, 0, 0, 0)' : 'rgba(179, 171, 204, 0.22)';
   g.beginPath();
   g.arc(px(world.reef.pos.x), py(world.reef.pos.z), world.reef.r * k, 0, Math.PI * 2);
   g.fill();
-  // La boira: les zones dels fars apagats, tapades. On el far és encès, s'hi veuen les roques.
-  for (const f of fog) {
-    const fx = px(f.pos.x), fy = py(f.pos.z), fr = f.radius * k;
-    if (f.lit) {
-      g.fillStyle = 'rgba(179, 171, 204, 0.55)';
-      for (const r of world.rocks) {
-        if (Math.hypot(r.pos.x - f.pos.x, r.pos.z - f.pos.z) > f.radius || r.r < 9) continue;
-        g.beginPath();
-        g.arc(px(r.pos.x), py(r.pos.z), Math.max(0.8, Math.min(3, r.r * k)), 0, Math.PI * 2);
-        g.fill();
-      }
-      continue;
-    }
-    drawFog(g, fx, fy, fr, time);
-    g.fillStyle = 'rgba(236, 232, 246, 0.55)';
+  // Les tempestes que bufen: un cercle marró ratllat.
+  for (const s of storms) {
+    const sx = px(s.pos.x), sy = py(s.pos.z), sr = Math.max(8, s.radius * k);
+    g.fillStyle = 'rgba(150, 120, 90, 0.3)';
+    g.beginPath();
+    g.arc(sx, sy, sr, 0, Math.PI * 2);
+    g.fill();
+    g.strokeStyle = 'rgba(200, 170, 130, 0.8)';
+    g.setLineDash([3, 4]);
+    g.lineDashOffset = time * 6;
+    g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = 'rgba(230, 200, 160, 0.9)';
     g.textAlign = 'center';
-    g.font = "italic 500 12px 'IBM Plex Sans', sans-serif";
-    g.fillText(t('ui.world.map.fog'), fx, fy + fr * 0.55);
-    g.font = FONT;
+    g.fillText(t('ui.world.map.storm'), sx, sy - sr - 8);
   }
   // El que s'ha descobert (per sobre de la boira: el que l'escàner ha captat de passada també hi surt).
   for (const d of finds) {
@@ -242,6 +281,21 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
         g.fill();
       }
       g.lineWidth = 1;
+    } else if (d.kind === 'control') {
+      // Un control de la Kessel: un triangle vermell amb la llanterna.
+      g.fillStyle = '#ff6a5a';
+      g.beginPath();
+      g.moveTo(x, y - 6);
+      g.lineTo(x + 5.5, y + 4);
+      g.lineTo(x - 5.5, y + 4);
+      g.closePath();
+      g.fill();
+      g.fillStyle = 'rgba(255, 230, 160, 0.25)';
+      g.beginPath();
+      g.moveTo(x, y);
+      g.arc(x, y, 16, -0.4 + time * 0.8, 0.4 + time * 0.8);
+      g.closePath();
+      g.fill();
     } else if (d.kind === 'found') {
       g.fillStyle = 'rgba(159, 216, 255, 0.8)';
       g.beginPath();

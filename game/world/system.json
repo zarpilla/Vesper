@@ -61,5 +61,5 @@
       "mapColor": "#d2a466"
     }
   ],
-  "zones": ["ferrum-belt", "simulator", "tebia", "gris", "terra2"]
+  "zones": ["ferrum-belt", "simulator", "tebia", "gris", "terra2", "helix"]
 }

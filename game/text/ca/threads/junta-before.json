@@ -1,0 +1,32 @@
+{
+  "title": "La Junta d'abans",
+  "proofs": {
+    "mute": {
+      "entry": "El far mut, al cinturó de Ferrum: encès.",
+      "hint": "Al cinturó de Ferrum hi ha un far apagat, en una roca que gira."
+    },
+    "reef": {
+      "entry": "El far de l'escull, a la Lluna Gris: encès.",
+      "hint": "Diuen que la Junta vella va posar un far a l'escull de la Gris, a tocar de la Draga."
+    },
+    "tebia": {
+      "entry": "El far de la Tèbia, entre les pedres de la lluna: encès.",
+      "hint": "Els aiguaders de la Vila anaven guiats per un far, entre les pedres de la Tèbia."
+    },
+    "helix": {
+      "entry": "El far d'Hèlix, el més vell: encès.",
+      "hint": "El far més vell és a les portes d'Hèlix, entre les roques que s'escapen dels anells."
+    },
+    "ramon": {
+      "entry": "El diari d'en Ramon: els fars eren perquè ningú no es perdés, i perquè ningú no pogués dir que l'espai és seu.",
+      "hint": "Prop del far d'Hèlix hi ha una ràdio vella de la Junta. Encara parla."
+    }
+  },
+  "count": "{n} de {total} proves",
+  "done": "Resolt: tens l'escàner de la Junta vella. Posa'l a la nau, a l'hangar.",
+  "radio": {
+    "iri-jb-1": "Tots quatre encesos. En Ramon estaria content, {callsign}. Bé, diria que n'hi ha prou amb tres, però estaria content.",
+    "vet-jb-2": "I a la ràdio d'Hèlix hi havia això: l'escàner del primer far. Te l'he deixat a l'inventari. Hi sent més lluny que el nostre.",
+    "iri-jb-3": "Jo era la petita que cargolava. Ara ja sé pilotar. Encara cargolo malament."
+  }
+}

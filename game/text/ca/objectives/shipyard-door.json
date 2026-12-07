@@ -51,5 +51,8 @@
       "Les comportes s'obren amb pressió. Si la vàlvula és de les velles, es pensen que la nau és de casa.",
       "Digues-li a la Juana que hi vaig. Pujo a Rovell amb la Mula del vespre."
     ]
+  },
+  "radio": {
+    "iri-sd-remind": "{callsign}, la Juana encara espera el que li falta per a la drassana. Ho tens al quadern."
   }
 }

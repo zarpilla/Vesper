@@ -179,12 +179,22 @@ for (const id of system.zones) {
     if (!isPos(l.reveals?.pos) || !(l.reveals?.radius > 0)) fail(where, `el far «${l.id}»: «reveals» ha de ser {pos: [x, y, z], radius}`);
   }
   for (const x of z.sights ?? []) if (!(x.radius > 0)) fail(where, `«${x.id}»: li falta «radius»`);
+  for (const c of z.controls ?? []) {
+    if (!c.posts?.length || !(c.guards > 0)) fail(where, `el control «${c.id}»: li falten «posts» i «guards»`);
+    for (const p of c.posts ?? []) if (!places.has(p)) fail(where, `el control «${c.id}»: el lloc no hi és: ${p}`);
+  }
+  for (const s of z.storms ?? []) {
+    if (!places.has(s.place)) fail(where, `la tempesta «${s.id}»: el lloc no hi és: ${s.place}`);
+    if (!(s.every > s.lasts && s.lasts > 0)) fail(where, `la tempesta «${s.id}»: cal «every» més gran que «lasts»`);
+  }
 }
 
 // ─── Els fils del quadern ────────────────────────────────────────────────────
 
 const recordingIds = new Set(system.zones.flatMap((id) => (zoneFiles.get(id)?.recordings ?? []).map((r) => r.id)));
 const sightIds = new Set(system.zones.flatMap((id) => (zoneFiles.get(id)?.sights ?? []).map((r) => r.id)));
+const lighthouseIds = new Set(system.zones.flatMap((id) => (zoneFiles.get(id)?.lighthouses ?? []).map((r) => r.id)));
+const moduleIds = new Set(Object.keys(read('fleet.json').modules));
 const threadIds = new Set();
 for (const [id, th] of jsons('threads')) {
   const where = `threads/${id}.json`;
@@ -193,8 +203,10 @@ for (const [id, th] of jsons('threads')) {
   for (const p of th.proofs) {
     if (p.recording && !recordingIds.has(p.recording)) fail(where, `la prova «${p.id}»: la gravació no hi és: ${p.recording}`);
     if (p.sight && !sightIds.has(p.sight)) fail(where, `la prova «${p.id}»: la cosa vista no hi és: ${p.sight}`);
-    if (!p.recording && !p.sight) fail(where, `la prova «${p.id}»: ha de ser una gravació («recording») o una cosa vista («sight»)`);
+    if (p.lighthouse && !lighthouseIds.has(p.lighthouse)) fail(where, `la prova «${p.id}»: el far no hi és: ${p.lighthouse}`);
+    if (!p.recording && !p.sight && !p.lighthouse) fail(where, `la prova «${p.id}»: ha de ser una gravació («recording»), una cosa vista («sight») o un far («lighthouse»)`);
   }
+  if (th.reward?.module && !moduleIds.has(th.reward.module)) fail(where, `reward: el mòdul no és a fleet.json: ${th.reward.module}`);
   for (const m of th.unlocks ?? []) if (!jsons('missions').some(([x]) => x === m)) fail(where, `unlocks: la missió no hi és: ${m}`);
 }
 for (const [id, m] of jsons('missions')) if (m.thread && !threadIds.has(m.thread)) fail(`missions/${id}.json`, `el fil no hi és: ${m.thread}`);

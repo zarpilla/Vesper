@@ -5,5 +5,26 @@
       "vet-ml-1": "Això ho van posar els de la Junta vella. Mira què més amagaven.",
       "iri-ml-2": "El mapa del cinturó ja és net. Hi surten senyals que no sabem què són: «?». Ves-hi a mirar, quan vulguis."
     }
+  },
+  "reef-light": {
+    "name": "El far de l'escull",
+    "radio": {
+      "vet-rl-1": "Un far a la gola del llop. La Junta vella no tenia por de res.",
+      "iri-rl-2": "Ara veiem tot l'escull i la Draga. I ells ens veuen a nosaltres: no t'hi entretinguis."
+    }
+  },
+  "tebia-light": {
+    "name": "El far de la Tèbia",
+    "radio": {
+      "vet-tl-1": "Abans, aquest far guiava els aiguaders fins a la Vila. Jo hi passava cada setmana.",
+      "iri-tl-2": "Ja tens el mapa de la Tèbia. Si hi ha alguna cosa entre aquestes pedres, ara la veuràs."
+    }
+  },
+  "helix-light": {
+    "name": "El far d'Hèlix",
+    "radio": {
+      "vet-hl-1": "El més vell de tots. Mira-te'l: encara té la placa de la Junta, la primera.",
+      "iri-hl-2": "Aquest el va encendre en Ramon, fa molts anys. Jo era petita. Gràcies, {callsign}."
+    }
   }
 }

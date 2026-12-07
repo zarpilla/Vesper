@@ -28,8 +28,11 @@
     "tower": "Torre de la Kessel"
   },
   "map": {
-    "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far · Tab tanca el mapa",
-    "fog": "Boira · encén el far de la zona per veure-hi",
+    "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far (encén-lo i s'aixeca la boira) · Tab tanca el mapa",
+    "fog": "Boira",
+    "dry": "Sec · per on ha passat la Draga, ja no plou",
+    "storm": "Tempesta de pols",
+    "control": "Control de la Kessel",
     "stationMissions": {
       "one": "{station} · {n} missió",
       "other": "{station} · {n} missions"

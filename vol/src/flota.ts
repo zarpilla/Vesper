@@ -58,6 +58,8 @@ export interface Module {
   hold?: number;
   /** Més mal als canons. */
   cannons?: number;
+  /** Fins on capta l'escàner (els «?» i les coses dels objectius). */
+  scan?: number;
 }
 
 export interface StationDef {
@@ -112,6 +114,8 @@ export interface Extras {
   /** 0..1: quant frena el remolc (1 = gens). */
   tow: number;
   hold: number;
+  /** Quant més lluny capta l'escàner (0 = com sempre; 0.8 = un 80 % més). */
+  scan: number;
 }
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -142,6 +146,7 @@ export function shipSpec(cls: string, modules: string[]): { spec: Spec; extras: 
       stealth: clamp01((c.abilities.includes('stealth') ? 0.45 : 0) + sum('stealth')),
       tow: clamp01((c.abilities.includes('strong-tow') ? 0.85 : 0) + sum('tow')),
       hold: c.hold + sum('hold'),
+      scan: sum('scan'),
     },
   };
 }

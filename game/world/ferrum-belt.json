@@ -1,5 +1,5 @@
 {
-  "_": "El cinturó de Ferrum: el far, el corredor de la Junta, l'Estació Rovell, la Cantimplora i les roques. I el que s'hi troba volant (vegeu vol/src/descobertes.ts): `corners` (els racons: un repte, game/corners/<id>.json, que comença al lloc), `drops` (les gotes: es recullen passant-hi a tocar) i `recordings` (les gravacions: E, i la ràdio les diu; el text a game/text/<idioma>/recordings/<id>.json), `sights` (coses que només cal veure de prop: compten com a prova d'un fil, game/threads/) i `lighthouses` (els fars apagats de la Junta vella: s'hi atraca i s'encenen, i destapen al mapa la zona de `reveals`).",
+  "_": "El cinturó de Ferrum: el far, el corredor de la Junta, l'Estació Rovell, la Cantimplora i les roques. I el que s'hi troba volant (vegeu vol/src/descobertes.ts): `corners` (els racons: un repte, game/corners/<id>.json, que comença al lloc), `drops` (les gotes: es recullen passant-hi a tocar) i `recordings` (les gravacions: E, i la ràdio les diu; el text a game/text/<idioma>/recordings/<id>.json), `sights` (coses que només cal veure de prop: compten com a prova d'un fil, game/threads/) `lighthouses` (els fars apagats de la Junta vella: s'hi atraca i s'encenen, i destapen al mapa la zona de `reveals`), `controls` (els controls de la Kessel: patrullen un dels `posts`, i canvien de lloc a cada missió feta) i `storms` (tempestes de pols: cada `every` segons en dura `lasts`; hi tapen la vista i l'escàner).",
   "places": {
     "ferrum-beacon": {"pos": [0, 0, 0], "radius": 220},
     "ferrum-approach": {"pos": [60, 40, 1300], "radius": 50},
@@ -15,6 +15,11 @@
     "vault-guards": {"pos": [1204, -60, 462], "radius": 220},
     "vault-lookout": {"pos": [1054, -40, 422], "radius": 45},
     "vault-entry": {"pos": [1500, -40, -150], "radius": 60},
+    "ctl-ferrum-1": {"pos": [900, 200, -1500], "radius": 260},
+    "ctl-ferrum-2": {"pos": [1700, 0, 500], "radius": 260},
+    "ctl-ferrum-3": {"pos": [-600, 100, -2700], "radius": 260},
+    "storm-west": {"pos": [-750, 20, -150], "radius": 520},
+    "storm-east": {"pos": [800, -20, 700], "radius": 520},
     "vault-rocks": {"pos": [1180, -70, 420], "radius": 260},
     "drifting-capsule": {"pos": [560, -40, 1180], "radius": 60},
     "lost-tank": {"pos": [-380, 70, 1240], "radius": 60},
@@ -123,5 +128,12 @@
   ],
   "lighthouses": [
     {"id": "mute-light", "pos": [628, -80, -1046], "rock": 34, "spin": 0.05, "reveals": {"pos": [0, 0, 0], "radius": 1450}, "radio": ["vet-ml-1", "iri-ml-2"]}
+  ],
+  "controls": [
+    {"id": "ferrum-control", "posts": ["ctl-ferrum-1", "ctl-ferrum-2", "ctl-ferrum-3"], "guards": 3}
+  ],
+  "storms": [
+    {"id": "storm-west", "place": "storm-west", "every": 420, "lasts": 110, "offset": 60},
+    {"id": "storm-east", "place": "storm-east", "every": 520, "lasts": 130, "offset": 300}
   ]
 }

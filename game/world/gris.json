@@ -11,6 +11,8 @@
     "kessel-antenna2": {"pos": [3568.938, 828.596, -7392.277], "radius": 40},
     "kessel-antenna3": {"pos": [4296.967, 883.671, -7194.935], "radius": 40},
     "kessel-antenna4": {"pos": [3550.426, 914.178, -7074.867], "radius": 40},
+    "ctl-gris-1": {"pos": [2700, 620, -6000], "radius": 260},
+    "ctl-gris-2": {"pos": [3200, 900, -5100], "radius": 260},
     "kessel-antenna5": {"pos": [3995.345, 819.313, -7651.763], "radius": 40}
   },
   "models": [
@@ -28,5 +30,20 @@
       "big": {"chance": 0.3, "min": 24, "range": 26},
       "small": {"min": 6, "range": 14}
     }
+  ],
+  "drops": [
+    {"id": "gris-d1", "pos": [3365.1, 454.0, -7327.6]},
+    {"id": "gris-d2", "pos": [3656.3, 423.1, -6896.8]},
+    {"id": "gris-d3", "pos": [3447.0, 624.9, -7081.7]},
+    {"id": "gris-d4", "pos": [3755.2, 780.4, -7220.9]}
+  ],
+  "recordings": [
+    {"id": "draga-phase-two", "pos": [3947.7, 445.1, -7290.2], "model": "beacon", "radio": ["kessel-dp-1", "kessel-dp-2", "kessel-dp-3"]}
+  ],
+  "lighthouses": [
+    {"id": "reef-light", "pos": [2950, 560, -7350], "rock": 34, "spin": 0.05, "reveals": {"pos": [4300, 650, -7500], "radius": 1500}, "radio": ["vet-rl-1", "iri-rl-2"]}
+  ],
+  "controls": [
+    {"id": "gris-control", "posts": ["ctl-gris-1", "ctl-gris-2"], "guards": 3}
   ]
 }

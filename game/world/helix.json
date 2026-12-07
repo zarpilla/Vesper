@@ -1,0 +1,43 @@
+{
+  "_": "Les portes d'Hèlix: a mig camí entre la Lluna Gris i els anells d'Hèlix, un camp de roques que s'escapen dels anells. Hi ha el far més vell de la Junta.",
+  "places": {
+    "helix-gate": {
+      "pos": [
+        6046,
+        947,
+        -9804
+      ],
+      "radius": 340
+    }
+  },
+  "rocks": [
+    {
+      "type": "cluster",
+      "count": 64,
+      "place": "helix-gate",
+      "flatten": 0.5,
+      "seed": 4421,
+      "big": {
+        "chance": 0.3,
+        "min": 20,
+        "range": 22
+      },
+      "small": {
+        "min": 5,
+        "range": 12
+      }
+    }
+  ],
+  "drops": [
+    {"id": "helix-d1", "pos": [6139.7, 844.0, -10127.5]},
+    {"id": "helix-d2", "pos": [5720.1, 779.7, -9757.5]},
+    {"id": "helix-d3", "pos": [6215.0, 947.7, -10000.8]},
+    {"id": "helix-d4", "pos": [5989.3, 843.9, -9615.0]}
+  ],
+  "recordings": [
+    {"id": "ramon-log", "pos": [6247.3, 957.6, -9672.1], "model": "radio", "radio": ["ramon-rl-1", "ramon-rl-2", "ramon-rl-3", "ramon-rl-4"]}
+  ],
+  "lighthouses": [
+    {"id": "helix-light", "pos": [5834, 988, -9688], "rock": 34, "spin": 0.05, "reveals": {"pos": [6046, 947, -9804], "radius": 1300}, "radio": ["vet-hl-1", "iri-hl-2"]}
+  ]
+}

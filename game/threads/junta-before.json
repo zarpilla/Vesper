@@ -1,0 +1,33 @@
+{
+  "id": "junta-before",
+  "proofs": [
+    {
+      "id": "mute",
+      "lighthouse": "mute-light"
+    },
+    {
+      "id": "reef",
+      "lighthouse": "reef-light"
+    },
+    {
+      "id": "tebia",
+      "lighthouse": "tebia-light"
+    },
+    {
+      "id": "helix",
+      "lighthouse": "helix-light"
+    },
+    {
+      "id": "ramon",
+      "recording": "ramon-log"
+    }
+  ],
+  "conclusion": [
+    "iri-jb-1",
+    "vet-jb-2",
+    "iri-jb-3"
+  ],
+  "reward": {
+    "module": "junta-scanner"
+  }
+}

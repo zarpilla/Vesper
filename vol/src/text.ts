@@ -104,7 +104,7 @@ export const radioWho = (id: string) => id.split('-')[0]!;
  */
 const RADIO = new Map<string, string>();
 for (const k of [...FALLBACK.keys(), ...TABLE.keys()]) {
-  const m = /^(?:(?:missions|recordings|threads|lighthouses)\.[^.]+\.)?radio\.(.+)$/.exec(k);
+  const m = /^(?:(?:missions|recordings|threads|lighthouses|objectives)\.[^.]+\.)?radio\.(.+)$/.exec(k);
   if (m) RADIO.set(m[1]!, k);
 }
 

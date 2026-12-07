@@ -6,7 +6,37 @@
     "moon-measure-1": {"from": "tebia", "offset": [-301.072, -95.796, 602.145], "radius": 70},
     "moon-measure-2": {"from": "tebia", "offset": [-401.99, 257.496, 468.988], "radius": 70},
     "moon-measure-3": {"from": "tebia", "offset": [0, 700, 0], "radius": 70},
-    "moon-guards": {"from": "tebia", "offset": [-565.298, 235.541, 659.514], "radius": 120}
+    "moon-guards": {"from": "tebia", "offset": [-565.298, 235.541, 659.514], "radius": 120},
+    "ctl-tebia-1": {"from": "tebia", "offset": [-1100, 200, -1650], "radius": 240},
+    "ctl-tebia-2": {"from": "tebia", "offset": [1400, 150, 1300], "radius": 240},
+    "ctl-tebia-3": {"pos": [900, 250, -1500], "radius": 240},
+    "tebia-rubble": {"from": "tebia", "offset": [800, 250, -700], "radius": 280}
   },
-  "siphons": [{"pos": [1300, 900, -2300], "target": "tebia"}]
+  "siphons": [{"pos": [1300, 900, -2300], "target": "tebia"}],
+  "rocks": [
+    {
+      "type": "cluster",
+      "count": 42,
+      "place": "tebia-rubble",
+      "flatten": 0.55,
+      "seed": 7717,
+      "big": {"chance": 0.2, "min": 18, "range": 16},
+      "small": {"min": 4, "range": 10}
+    }
+  ],
+  "drops": [
+    {"id": "tebia-d1", "pos": [2678.7, 797.1, -3907.0]},
+    {"id": "tebia-d2", "pos": [2915.0, 924.6, -3871.2]},
+    {"id": "tebia-d3", "pos": [2780.3, 876.2, -3588.3]},
+    {"id": "tebia-d4", "pos": [2486.9, 954.9, -3863.4]}
+  ],
+  "recordings": [
+    {"id": "berta-last-rain", "pos": [2885.0, 1054.5, -3671.5], "model": "radio", "radio": ["berta-lr-1", "berta-lr-2", "berta-lr-3"]}
+  ],
+  "lighthouses": [
+    {"id": "tebia-light", "pos": [2508, 901, -3713], "rock": 34, "spin": 0.05, "reveals": {"pos": [1900, 650, -3000], "radius": 1300}, "radio": ["vet-tl-1", "iri-tl-2"]}
+  ],
+  "controls": [
+    {"id": "tebia-control", "posts": ["ctl-tebia-1", "ctl-tebia-2", "ctl-tebia-3"], "guards": 2}
+  ]
 }

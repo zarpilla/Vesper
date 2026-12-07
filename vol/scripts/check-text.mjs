@@ -128,6 +128,7 @@ function required() {
       need(k('needs', n.id, 'hint'), from);
       if (n.bring) need(k('needs', n.id, 'carry'), from);
     }
+    if (o.remind) radio.set(o.remind, from);
     for (const [talk, who] of Object.entries(o.talks))
       who.forEach((w, i) => {
         need(k('talks', talk, String(i)), from);
@@ -160,7 +161,7 @@ for (const lang of langs) {
   const tab = lang === BASE ? base : table(lang);
   console.log(`${lang}: ${tab.size} textos`);
   report('falten (les dades els demanen)', [...req].filter(([k]) => !tab.has(k)).map(([k, from]) => `${k}  ← ${from}`));
-  const radioKeys = new Set([...tab.keys()].map((k) => /^(?:(?:missions|recordings|threads|lighthouses)\.[^.]+\.)?radio\.(.+)$/.exec(k)?.[1]).filter(Boolean));
+  const radioKeys = new Set([...tab.keys()].map((k) => /^(?:(?:missions|recordings|threads|lighthouses|objectives)\.[^.]+\.)?radio\.(.+)$/.exec(k)?.[1]).filter(Boolean));
   report('línies de ràdio que no existeixen', [...radio].filter(([id]) => !radioKeys.has(id)).map(([id, from]) => `${id}  ← ${from}`));
   report('personatges de la ràdio sense nom', [...new Set([...radioKeys].map((id) => id.split('-')[0]))].filter((w) => !tab.has(`characters.${w}`)));
   if (lang !== BASE) {

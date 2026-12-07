@@ -53,6 +53,11 @@ export interface Objective {
   /** Qui diu cada línia de cada conversa (null: la narradora). */
   talks: Record<string, (string | null)[]>;
   unlocks?: string[];
+  /**
+   * La línia de ràdio que et recorda l'objectiu, una vegada, si fa estona que no avances (el text, a
+   * game/text/<idioma>/objectives/<id>.json, `radio`).
+   */
+  remind?: string;
 }
 
 /** El que porta la partida de cada objectiu. */

@@ -19,6 +19,7 @@
   "news": "Té alguna cosa per dir-te",
   "scan": "Escàner",
   "scanFar": "Escàner · cap senyal",
+  "scanStorm": "Escàner · la tempesta no deixa sentir res",
   "pickUp": "{key} · Recull: {what}",
   "listen": "Escoltant l'antena · {s} de {total} s",
   "listenSlow": "Massa de pressa per escoltar: frena",

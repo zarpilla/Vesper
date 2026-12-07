@@ -27,6 +27,28 @@ interface ZoneFinds {
   corners?: { id: string; place: string }[];
   sights?: { id: string; pos: V3; model: string; radius: number }[];
   lighthouses?: LighthouseJ[];
+  controls?: ControlJ[];
+  storms?: StormJ[];
+}
+
+/**
+ * Un control de la Kessel (fora de les missions): unes guardes que patrullen un dels `posts` (llocs), amb llanterna. Si
+ * et veuen, et cacen (com els controls d'abans); si et destrueixen, et prenen la nau. Canvien de lloc a cada missió
+ * feta (vegeu `controlPost`).
+ */
+export interface ControlJ {
+  id: string;
+  posts: string[];
+  guards: number;
+}
+
+/** Una tempesta de pols: cada `every` segons, durant `lasts`, al lloc `place`. Hi tapa la vista i l'escàner. */
+export interface StormJ {
+  id: string;
+  place: string;
+  every: number;
+  lasts: number;
+  offset?: number;
 }
 
 const ZONES = Object.values(import.meta.glob('../../game/world/*.json', { eager: true, import: 'default' }) as Record<string, ZoneFinds>);
@@ -34,6 +56,14 @@ const ZONES = Object.values(import.meta.glob('../../game/world/*.json', { eager:
 export const DROPS = ZONES.flatMap((z) => z.drops ?? []);
 export const RECORDINGS = ZONES.flatMap((z) => z.recordings ?? []);
 export const SIGHTS = ZONES.flatMap((z) => z.sights ?? []);
+export const CONTROLS = ZONES.flatMap((z) => z.controls ?? []);
+export const STORMS = ZONES.flatMap((z) => z.storms ?? []);
+
+/** On és ara un control: un dels seus llocs, que canvia a cada missió feta. */
+export const controlPost = (c: ControlJ, tp: Season) => c.posts[tp.done.length % c.posts.length]!;
+
+/** Si una tempesta bufa ara (segons el rellotge del joc). */
+export const stormOn = (s: StormJ, now: number) => (now + (s.offset ?? 0)) % s.every < s.lasts;
 export const LIGHTHOUSES = ZONES.flatMap((z) => z.lighthouses ?? []);
 export const CORNER_SPOTS = ZONES.flatMap((z) => z.corners ?? []).map((c) => ({ ...c, mission: CORNERS.find((m) => m.id === c.id)! })).filter((c) => c.mission) as { id: string; place: string; mission: Mission }[];
 

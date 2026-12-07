@@ -20,6 +20,7 @@
     "stealth": "sigil",
     "tow": "força de remolc",
     "cannons": "mal dels canons",
+    "scan": "abast de l'escàner",
     "percent": "{sign}{pct}% {stat}",
     "hold": "+{n} contenidor",
     "separator": " · "
@@ -154,7 +155,7 @@
   },
   "map": {
     "title": "El sistema",
-    "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far · 6 o M (Select al comandament) obre i tanca el mapa",
+    "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far (encén-lo i s'aixeca la boira) · 6 o M (Select al comandament) obre i tanca el mapa",
     "aria": "El mapa del sistema: els planetes, les estacions amb la feina que hi ha, on ets, on va la missió i on tens les naus"
   },
   "exitFly": "Surt a volar",

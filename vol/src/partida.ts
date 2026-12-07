@@ -132,6 +132,8 @@ export interface Season {
   lit?: string[];
   /** Els fils resolts (vegeu fils.ts). */
   threads?: string[];
+  /** Els recordatoris de la ràdio que ja s'han dit (un per objectiu i pas: vegeu `updateRemind`). */
+  reminded?: string[];
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */
