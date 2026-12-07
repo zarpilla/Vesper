@@ -46,7 +46,11 @@ export class So {
       const comp = ctx.createDynamicsCompressor();
       comp.threshold.value = -14;
       comp.ratio.value = 4;
-      this.master.connect(comp).connect(ctx.destination);
+      // Des de la cabina, el so arriba apagat, a través del buc (vegeu `cabin`).
+      this.cab = ctx.createBiquadFilter();
+      this.cab.type = 'lowpass';
+      this.cab.frequency.value = this.inCabin ? 1500 : 20000;
+      this.master.connect(this.cab).connect(comp).connect(ctx.destination);
       this.sfx = ctx.createGain();
       this.sfx.connect(this.master);
       this.noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
@@ -62,6 +66,15 @@ export class So {
     localStorage.setItem(KEY, this.muted ? '0' : '1');
     if (this.ctx) this.master.gain.setTargetAtTime(this.muted ? 0 : 0.7, this.ctx.currentTime, 0.05);
     return this.muted;
+  }
+
+  private cab: BiquadFilterNode | null = null;
+  private inCabin = false;
+  /** La vista des de la cabina: tot sona més apagat (els aguts no passen el buc). */
+  cabin(on: boolean) {
+    if (on === this.inCabin) return;
+    this.inCabin = on;
+    if (this.cab && this.ctx) this.cab.frequency.setTargetAtTime(on ? 1500 : 20000, this.ctx.currentTime, 0.15);
   }
 
   private paused = false;

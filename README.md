@@ -111,7 +111,9 @@ npm run build -w vesper              # vol/dist/, amb camins relatius (serveix p
 | Mapa | `Tab` | `Back` | Botó «Mapa» |
 | Pausa | `Esc` | `Start` | Botó `II` |
 
-`Y` inverteix l'eix vertical. Les fletxes també apunten. `N` apaga i encén el so.
+`Y` inverteix l'eix vertical. Les fletxes també apunten. `N` apaga i encén el so. `V` (o clicar la palanca dreta) canvia entre la vista de fora i la de la
+cabina: la càmera als ulls de la pilot (la marca `cabina` del model; si no en té, el davant de la nau), el marc dels
+vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es guarda a `vesper.view`.
 
 ## Què hi ha
 

@@ -1390,6 +1390,10 @@ class Game {
       if (this.mission && this.completedAt === null) this.mission.update(dt);
       // (i s'hi pot acabar: de tornada, a la plataforma de la vila)
       if (this.mission && this.completedAt !== null && now > this.completedAt + 2 && !this.radio.busy) this.end();
+      if (this.bannerFins && now > this.bannerFins) {
+        this.bannerFins = 0;
+        this.hud.banner(null);
+      }
       return this.atm.step(dt, f, now, this.draw ? this.renderer : null);
     }
 
@@ -2388,9 +2392,36 @@ class Game {
     p.obj.updateMatrixWorld();
   }
 
+  /** La nau amagada perquè la vista és des de la cabina (per tornar-la a ensenyar). */
+  private hiddenByCockpit = false;
+  private readonly eye = new THREE.Vector3();
+
   private updateCamera(dt: number) {
     const cam = this.camera, p = this.player;
-    if (p.alive) {
+    // La vista des de la cabina (V): la càmera als ulls de la pilot (la marca `cabina` del model, o el davant de la
+    // nau), la nau amagada, i el marc dels vidres i la consola per sobre (#cabina).
+    const cockpit = this.input.cockpit && p.alive;
+    if (this.input.viewChanged) {
+      this.input.viewChanged = false;
+      this.hud.banner(t(this.input.cockpit ? 'ui.game.view.cockpit' : 'ui.game.view.outside'));
+      this.bannerFins = this.now + 1.4;
+    }
+    $('cabina').classList.toggle('hidden', !cockpit);
+    this.so.cabin(cockpit);
+    if (cockpit !== this.hiddenByCockpit) {
+      p.obj.visible = !cockpit;
+      this.hiddenByCockpit = cockpit;
+    }
+    if (cockpit) {
+      const m = p.obj.getObjectByName('cabina');
+      if (m) m.getWorldPosition(this.eye);
+      else this.eye.copy(p.pos).addScaledVector(p.forward(), p.spec.radius * 0.5).add(new THREE.Vector3(0, p.spec.radius * 0.3, 0).applyQuaternion(p.obj.quaternion));
+      cam.position.copy(this.eye);
+      cam.quaternion.slerp(p.obj.quaternion, 1 - Math.exp(-dt * 20));
+      // (el marc es mou una mica quan gires, com si el cap es quedés enrere)
+      const c = p.controls;
+      $('cabina').style.transform = `translate(${(-c.yaw * 10).toFixed(1)}px, ${(c.pitch * 8).toFixed(1)}px) rotate(${(c.roll * 1.2).toFixed(2)}deg)`;
+    } else if (p.alive) {
       // (les naus grosses, més de lluny)
       const k = Math.max(0.75, p.spec.radius / 3.2) ** 0.85;
       const off = new THREE.Vector3(0, 3.6 * k, 15 * k + (p.boosting ? 3 : 0) + (p.cruising ? 5 : 0)).applyQuaternion(p.obj.quaternion).add(p.pos);
