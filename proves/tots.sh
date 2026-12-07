@@ -6,13 +6,13 @@
 # passa-la abans d'un commit gran de Vesper. «ajudes» = cops que el pilot s'ha encallat i s'ha hagut de recol·locar
 # (no és un error del joc, però si en surten de noves, mireu-ho). Una missió que no s'acaba es torna a jugar un cop.
 cd "$(dirname "$0")"
-MISSIONS=${*:-four-years just-in-case canisters sis rovell ferrum-beacon pass draga shipyard maw boxed-air antennas courier tank sting respirators tortoise-air reef-eyes}
-LOG=${TMPDIR:-/tmp}/vesper-partida.log
+MISSIONS=${*:-four-years just-in-case canisters sis rovell ferrum-beacon pass draga shipyard maw boxed-air antennas courier tank sting respirators tortoise-air reef-eyes kessel-tower kessel-vault village-water}
+LOG=${TMPDIR:-/tmp}/vesper-partida${PORT_JOC:+-$PORT_JOC}.log
 VITE=
-if ! curl -s -o /dev/null http://localhost:5199/; then
-  (cd ../vol && exec npx vite --port 5199 --strictPort > "${TMPDIR:-/tmp}/vesper-vite.log" 2>&1) &
+if ! curl -s -o /dev/null http://localhost:${PORT_JOC:-5199}/; then
+  (cd ../vol && exec npx vite --port ${PORT_JOC:-5199} --strictPort > "${TMPDIR:-/tmp}/vesper-vite.log" 2>&1) &
   VITE=$!
-  for i in $(seq 30); do curl -s -o /dev/null http://localhost:5199/ && break; sleep 1; done
+  for i in $(seq 30); do curl -s -o /dev/null http://localhost:${PORT_JOC:-5199}/ && break; sleep 1; done
 fi
 # (el pilot automàtic no sempre s'amaga bé de les guardes: una missió que no acaba es torna a jugar un cop)
 juga() { R=$(./juga.sh "$1" 420); echo "$R" | grep -q 'completed\\":true' || R=$(./juga.sh "$1" 420); echo "$R"; }

@@ -28,11 +28,69 @@ window.AP = (() => {
     return best.pos.clone().add(best.pos.clone().sub(c).normalize().multiplyScalar(best.r + 18));
   }
 
+  // A la superfície d'una lluna: aterrar a la plataforma de la vila (a poc a poc, en suspensió), tombar la torre de la
+  // Kessel si la fase ho demana, i pujar fins a l'espai quan toca sortir.
+  function superficie(f, p, sup, fq) {
+    const fqs = JSON.stringify(fq ?? null);
+    const fwd = p.forward(), right = new V(1, 0, 0).applyQuaternion(p.obj.quaternion), up = new V(0, 1, 0).applyQuaternion(p.obj.quaternion);
+    const amunt = /"not":\{"surface"/.test(fqs) || g.returning || !!(g.mission && g.mission.done);
+    const cap = (tgt, k = 2.2) => {
+      const d = tgt.clone().sub(p.pos).normalize();
+      f.yaw = clamp(Math.atan2(d.dot(right), d.dot(fwd)) * k);
+      f.pitch = clamp(Math.atan2(d.dot(up), d.dot(fwd)) * k);
+      f.roll = clamp(right.y * 2.5);
+    };
+    if (sup.landed) {
+      f.throttle = amunt ? 1 : 0;
+      return f;
+    }
+    if (amunt) {
+      f.throttle = 1;
+      f.boost = true;
+      f.pitch = clamp((0.75 - fwd.y) * 3);
+      f.roll = clamp(right.y * 2.5);
+      return f;
+    }
+    if (/"destroyed":"tower"/.test(fqs) && !sup.towerDown) {
+      const tw = sup.towerCentre, dist = tw.distanceTo(p.pos);
+      if (dist < 380) st.fugir = true;
+      if (dist > 1000) st.fugir = false;
+      const tgt = st.fugir ? tw.clone().add(p.pos.clone().sub(tw).setY(0).normalize().multiplyScalar(1200)).setY(tw.y + 120) : tw;
+      cap(tgt);
+      f.throttle = 0.7;
+      f.fire = !st.fugir && dist < 1300 && tw.clone().sub(p.pos).normalize().dot(fwd) > 0.96;
+      return f;
+    }
+    const pad = sup.pad, dxz = Math.hypot(pad.x - p.pos.x, pad.z - p.pos.z), alt = p.pos.y - pad.y;
+    if (dxz > 380) {
+      cap(pad.clone().setY(pad.y + 160));
+      f.throttle = clamp(dxz / 900, 0.55, 1);
+      return f;
+    }
+    // A prop: es frena fins a la suspensió (aquí amunt/avall fa pujar i baixar) i s'hi va a poc a poc; a sobre, avall.
+    const h = pad.clone().sub(p.pos).setY(0).normalize();
+    f.yaw = clamp(Math.atan2(h.dot(right), h.dot(fwd)) * 2);
+    f.roll = clamp(right.y * 2.5);
+    f.throttle = dxz < 22 ? 0 : clamp(dxz / 600, 0.06, 0.3);
+    f.pitch = dxz > 60 ? clamp((50 - alt) / 30) : alt > 12 ? -0.6 : 0;
+    return f;
+  }
+
   function read() {
     const f = frame();
     const p = g.player;
     if (!p.alive || g.state !== 'game') return f;
     const fq = g.fq;
+    const sup = g.atm && g.atm.inside && g.atm.sup;
+    if (sup) {
+      // (sense destí de l'espai: l'ajuda de quan s'encalla no s'hi fa, que és en coordenades de l'espai)
+      st.tgt = null;
+      superficie(f, p, sup, fq);
+      const prompt = document.getElementById('prompt');
+      const ptxt = prompt.classList.contains('hidden') ? '' : prompt.textContent || '';
+      if (/Prem E|\bE\b per|amb E|\(E\)/.test(ptxt)) { st.eTog = !st.eTog; f.interact = st.eTog; }
+      return f;
+    }
     const am = fq && JSON.stringify(fq).includes('"hidden"');
     const fwd = p.forward(), right = new V(1, 0, 0).applyQuaternion(p.obj.quaternion), up = new V(0, 1, 0).applyQuaternion(p.obj.quaternion);
     let desti = g.currentDestination();
@@ -42,6 +100,11 @@ window.AP = (() => {
     else if (am && enemics().length) {
       if (!st.amagatall || g.now % 3 < 0.04) st.amagatall = amagatall(p);
       tgt = st.amagatall;
+    }
+    // les xucladores per tapar, primer: si no, buiden el far mentre caces guardes (sting)
+    if (!tgt) {
+      const x = g.ships.filter((s) => s.alive && s.kind === 'siphon' && !s.capped && !s.passive).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
+      if (x) tgt = x.pos.clone();
     }
     // el fibló (fase que demana guardes sense motors): a la cua de la guarda activa més propera
     if (!tgt && g.cls.abilities.includes('sting') && fq && JSON.stringify(fq).includes('"stunned"')) {

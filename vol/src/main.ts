@@ -2973,9 +2973,12 @@ class Game {
     this.player.speed = 30;
     this.rescues++;
     this.lastSeen = this.now - 999;
-    // Les guardes que la caçaven la perden.
+    // Les guardes que la caçaven la perden. (si la fase demana guardes sense motors, no se'n van: sense guardes, la
+    // fase no s'acabaria mai)
+    const needGuards = !!findCond(this.fq, 'stunned') && this.stunned < (findCond(this.fq, 'stunned')?.stunned ?? 0);
     for (const s of this.ships) {
       if (!(s.brain instanceof HunterBrain)) continue;
+      if (needGuards && s.equip === 'draga' && s.kind === 'guard') continue;
       const pt = this.patrols.get(s);
       if (pt) this.placePatrol(s, pt);
       else s.brain = new RetreatBrain(s.pos.clone().sub(r.pos).normalize(), this.now);
