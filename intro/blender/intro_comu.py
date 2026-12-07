@@ -839,6 +839,108 @@ class Persona:
             self.repos(f0 + n)
         return f0 + n
 
+    # ─── Dreta: el pes, la respiració, la mirada i els gestos ────────────────
+
+    def dempeus(self, f0, f1, pes=((0, 0.0),), mira=(), assenteix=(), separa=0.115, avança=0.07, obre=0.14,
+                baixa=0.018, respira=3.8, fase=0.0):
+        """Dreta i quieta de f0 a f1, a on l'ha deixat `posa` (sense claus a l'arrel: els peus no es mouen), però viva:
+        respira, i el pes passa d'una cama a l'altra (el maluc va cap a la cama que aguanta i hi puja, la de l'altra
+        banda s'afluixa i doblega el genoll; el tronc i el cap compensen). Les cames es resolen cada fotograma
+        (`_cama`), amb els peus clavats.
+
+        `pes` = [(f, w)]: a partir del fotograma f el pes va cap a w (+1 a l'esquerra, -1 a la dreta, 0 repartit), en
+        un segon. `mira` = [(f, (x, y, z))]: a partir de f gira el cap cap a aquell punt del món (el cap primer, el tronc
+        darrere i menys); el primer, des de f0. `assenteix` = fotogrames on fa que sí amb el cap. `separa`, `avança` i
+        `obre`: els peus (meitat de la distància entre ells, quant va endavant l'esquerre, quant s'obren les puntes)."""
+        bpy.context.view_layer.update()
+        k = self.k
+        pos = self.arrel.location.copy()
+        yaw = self.arrel.rotation_euler.z
+        Ry = Matrix.Rotation(yaw, 3, 'Z')
+        Ma = Matrix.Translation(pos) @ Ry.to_4x4() @ Matrix.Diagonal((k, k, k, 1.0))
+        h0 = self.repos_maluc.z
+        cama = self.genoll_e.location + self.turmell_e.location
+        peus = {}
+        for c, s in (('e', 1), ('d', -1)):
+            local = Vector((s * separa, cama.y - s * avança / 2, h0 + cama.z))
+            peus[c] = (Ma @ local, yaw + s * obre)
+
+        def corba(claus, f, dur):          # el valor de `claus` [(f, v)] al fotograma f: cada canvi, amb un cosí de `dur` fotogrames
+            v = claus[0][1]
+            for fa, va in claus[1:]:
+                if f >= fa:
+                    v = v + (va - v) * _cosí((f - fa) / dur)
+            return v
+
+        def angle(p):                      # cap on cau el punt p, respecte a on mira el cos (radians, com Z del cap)
+            d = Ry.inverted() @ (Vector(p) - (pos + Vector((0, 0, 1.5 * k))))
+            return math.atan2(d.x, -d.y), math.atan2(d.z, d.xy.length)
+
+        girs = [(f0 if i == 0 else f, angle(p)) for i, (f, p) in enumerate(mira)] or [(f0, (0.0, 0.0))]
+        gz = [(f, a[0]) for f, a in girs]
+        gx = [(f, a[1]) for f, a in girs]
+        for f in range(f0, f1 + 1):
+            t = f / FPS
+            w = corba(list(pes), f, 1.0 * FPS)
+            b = math.sin(2 * math.pi * (t / respira + fase))
+            sway = 0.006 * math.sin(2 * math.pi * (t / (2.7 * respira) + fase * 0.7))   # un vaivé molt lent, de costat
+            self.maluc.location = (0.03 * w + sway, 0.004 * b, h0 - baixa + 0.0015 * b)
+            self.maluc.rotation_euler = (0.0, -0.06 * w, 0.04 * w)
+            self.maluc.keyframe_insert('location', frame=f)
+            self.maluc.keyframe_insert('rotation_euler', frame=f)
+            Rm = Ry @ self.maluc.rotation_euler.to_matrix()
+            M = Ma @ Matrix.Translation(self.maluc.location) @ self.maluc.rotation_euler.to_matrix().to_4x4()
+            for c in 'ed':
+                self._cama(c, peus[c][0], peus[c][1], 0.0, M, Rm, f)
+            # La mirada: el cap hi va en uns 0,4 s, el tronc el segueix més a poc a poc i només una part.
+            cz, tz = corba(gz, f, 0.4 * FPS), corba(gz, f, 0.9 * FPS)
+            cx = corba(gx, f, 0.4 * FPS)
+            tronc_z = 0.35 * tz
+            self.rot('tronc', (0.012 * b, 0.6 * 0.06 * w, tronc_z - 0.03 * w), f)
+            nod = sum(0.16 * math.sin(math.pi * min(1.0, max(0.0, (f - fa) / (0.55 * FPS)))) ** 2 for fa in assenteix)
+            self.rot('cap', (-0.85 * cx - 0.008 * b + nod, -0.5 * 0.6 * 0.06 * w, cz - tronc_z), f)
+
+    def gesticula(self, c, f0, f1, amunt=1.0, llavor=0):
+        """Parla amb el braç `c` ('e' o 'd') de f0 a f1: l'aixeca, amb l'avantbraç endavant i el palmell obert, hi fa uns
+        quants cops al ritme de la frase i el torna a baixar. `amunt`, quant l'aixeca."""
+        s = 1 if c == 'e' else -1
+        rnd = random.Random(llavor)
+        esp0 = tuple(getattr(self, f'espatlla_{c}').rotation_euler)
+        col0 = tuple(getattr(self, f'colze_{c}').rotation_euler)
+        can0 = tuple(getattr(self, f'canell_{c}').rotation_euler)
+        self.rot(f'espatlla_{c}', esp0, f0)
+        self.rot(f'colze_{c}', col0, f0)
+        self.rot(f'canell_{c}', can0, f0)
+        f = f0 + 8
+        while f < f1 - 10:
+            e = (-0.32 * amunt + rnd.uniform(-0.1, 0.06), 0, -s * (0.18 + rnd.uniform(0, 0.12)) * amunt)
+            self.rot(f'espatlla_{c}', e, f)
+            self.rot(f'colze_{c}', (-1.25 * amunt + rnd.uniform(-0.25, 0.2), 0, 0), f)
+            self.rot(f'canell_{c}', (rnd.uniform(-0.3, 0.1), s * rnd.uniform(0.3, 0.8), 0), f)
+            f += rnd.randint(7, 11)
+        self.rot(f'espatlla_{c}', esp0, f1)
+        self.rot(f'colze_{c}', col0, f1)
+        self.rot(f'canell_{c}', can0, f1)
+
+    def saluda(self, c, f0, durada=30):
+        """Aixeca la mà `c` per saludar (la mà a l'alçada de la cara, un moviment curt del canell) i la torna a baixar."""
+        s = 1 if c == 'e' else -1
+        esp0 = tuple(getattr(self, f'espatlla_{c}').rotation_euler)
+        col0 = tuple(getattr(self, f'colze_{c}').rotation_euler)
+        can0 = tuple(getattr(self, f'canell_{c}').rotation_euler)
+        self.rot(f'espatlla_{c}', esp0, f0)
+        self.rot(f'colze_{c}', col0, f0)
+        self.rot(f'canell_{c}', can0, f0)
+        dalt = f0 + 10
+        for i, f in enumerate(range(dalt, f0 + durada - 8, 5)):
+            self.rot(f'espatlla_{c}', (-0.75, -s * 0.5, 0), f)
+            self.rot(f'colze_{c}', (-2.0, 0, 0), f)
+            self.rot(f'canell_{c}', (0, (s * 0.25) * (1 if i % 2 else -1), 0), f)
+        fi = f0 + durada + 6
+        self.rot(f'espatlla_{c}', esp0, fi)
+        self.rot(f'colze_{c}', col0, fi)
+        self.rot(f'canell_{c}', can0, fi)
+
 
 def materials_persones():
     """Els materials de les tres: la pell, els cabells, i la roba de cadascuna."""

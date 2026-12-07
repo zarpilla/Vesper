@@ -4,7 +4,8 @@ on la Junta arregla naus amb el que pot. La llum de Terra-2 entra per la porta i
 
 Plans:
   moll  — la càmera baixa de la passarel·la del fons: el hangar, la Cantimplora, la Gavina, l'Iri i la Vet, petites.
-  pilot — a peu de terra, de cara a la porta: la pilot nova entra a contrallum; l'Iri i la Vet es giren.
+  pilot — a peu de terra, de cara a la porta: l'Iri i la Vet parlen; la càmera es desplaça i destapa la pilot nova,
+          dreta a contrallum amb el casc a la mà; les dues es giren i ella saluda.
   surt  — la Gavina s'enlaira i surt per la porta, cap al cel de Terra-2.
   hangar — una imatge quieta, 1920×1080: el fons de l'hangar del Moll 7 al joc (game/hangars/moll7.jpg). La
           plataforma de la Gavina és buida i queda a l'esquerra (el joc hi posa la nau en 3D); l'Iri i la Vet, al
@@ -261,20 +262,37 @@ if PLA == 'moll':
         spark.data.energy = 0 if random.random() < 0.35 else random.uniform(40, 260)
         spark.data.keyframe_insert('energy', frame=f)
 elif PLA == 'pilot':
-    # De lluny, de cara a la porta: l'Iri i la Vet, petites i a contrallum, miren la pilot que entra.
-    pi_.posa((-5.0, 46.0, 0), math.radians(178))
-    pv.posa((-2.8, 47.0, 0), math.radians(188))
-    pv.rot('espatlla_e', (0.2, 0, 0.5)); pv.rot('colze_e', (-1.5, 0, 0))
-    # (entra ja dins, a contrallum, i arriba al costat de les dues cap al final del pla; porta el casc a la mà
-    # esquerra, per això aquell braç amb prou feines balanceja)
-    pp.camina([(-1.54, 63.12), (-3.8, 54)], 1, velocitat=1.25, pas=0.62, braços=(0.4, 1.0))
-    mira(cam, (-6.5, 14, 1.5), (-3.0, 90, 3.5), 1)
-    mira(cam, (-6.0, 17, 1.45), (-3.2, 80, 3.0), DUR)
-    cam.data.lens = 55
-    enfoca(cam, 80, 4.0, 1)
-    enfoca(cam, 38, 4.0, DUR)
-    pi_.rot('cap', (0, 0, 0), 80)
-    pi_.rot('cap', (0, 0, 0.3), 110)
+    # A peu de terra, d'esquena a la porta: l'Iri i la Vet parlen (la narradora: «L'Iri i la Vet ja no porten aigua.
+    # Ara volen per la Junta.», de 0,6 a 4,8 s). La pilot ja hi és, dreta a contrallum amb el casc a la mà, però la
+    # Vet la tapa; la càmera es desplaça a l'esquerra i la destapa just quan diu «Només els faltava una pilot.» (5 s):
+    # el focus hi passa, les dues es giren a mirar-la i ella saluda. (No camina: el caminar no convencia, tasca 957.)
+    IRI, VET, PIL = Vector((-5.0, 46.0, 0)), Vector((-2.8, 47.0, 0)), Vector((-3.7, 52.6, 0))
+    pi_.posa(IRI, math.radians(150))
+    pv.posa(VET, math.radians(212))
+    pp.posa(PIL, math.radians(-4))
+    cap_de = lambda p: Vector((p.x, p.y, 1.5))
+    GAV = Vector((GX, GY, GAV_Z + 2))
+    pi_.dempeus(1, DUR, pes=[(1, 0.7), (100, -0.6)], fase=0.2,
+                mira=[(1, cap_de(VET)), (62, cap_de(VET) + Vector((0.3, 1.5, 0))), (88, cap_de(VET)), (126, cap_de(PIL))],
+                assenteix=[78])
+    pv.dempeus(1, DUR, pes=[(1, -0.8), (58, 0.4), (150, -0.7)], fase=0.55,
+               mira=[(1, cap_de(IRI)), (124, cap_de(PIL))], assenteix=[40, 168])
+    pp.dempeus(1, DUR, pes=[(1, 0.6), (110, -0.5)], fase=0.8,
+               mira=[(1, GAV), (70, GAV + Vector((-6, 8, 4))), (116, cap_de((IRI + VET) / 2))], assenteix=[186])
+    pi_.gesticula('d', 16, 66, 1.0, llavor=1)        # l'Iri explica
+    pv.gesticula('d', 62, 104, 0.8, llavor=2)        # la Vet hi respon
+    pi_.gesticula('d', 132, 162, 0.6, llavor=3)      # l'Iri, a la pilot: «vine»
+    pp.saluda('d', 142, 30)
+    # La càmera: gairebé quieta mentre parlen, i després es desplaça a l'esquerra i s'acosta una mica; la pilot surt de
+    # darrere la Vet cap al fotograma 120.
+    mira(cam, (-1.0, 36.6, 1.32), (-3.4, 50, 1.25), 1)
+    mira(cam, (-1.3, 36.8, 1.32), (-3.45, 50, 1.25), 100)
+    mira(cam, (-4.3, 38.0, 1.32), (-3.8, 50, 1.3), DUR)
+    cam.data.lens = 50
+    enfoca(cam, (VET - Vector((-1.0, 36.6, 0))).length, 2.8, 1)
+    enfoca(cam, (VET - Vector((-1.5, 37.0, 0))).length, 2.8, 112)
+    enfoca(cam, (PIL - Vector((-2.6, 37.4, 0))).length, 2.8, 136)
+    enfoca(cam, (PIL - Vector((-4.3, 38.0, 0))).length, 2.8, DUR)
 elif PLA == 'surt':
     pi_.posa((GX - 14, GY - 6, 0), math.radians(20))
     pv.posa((GX - 12.5, GY - 7, 0), math.radians(10))
