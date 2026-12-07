@@ -12,6 +12,30 @@
   <canvas id="c"></canvas>
 
   <div id="hud" class="hidden">
+    <!-- La vista des de la cabina (V): el marc dels vidres i la consola, per sobre del vol (vegeu updateCamera, a main.ts). -->
+    <svg id="cabina" class="hidden" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect class="vidre" x="0" y="0" width="1600" height="900" />
+      <path class="marc" d="M0 0 H1600 V96 Q800 168 0 96 Z" />
+      <path class="vora" d="M0 96 Q800 168 1600 96" />
+      <path class="marc" d="M0 96 L96 100 L330 640 L250 668 L0 560 Z" />
+      <path class="marc" d="M1600 96 L1504 100 L1270 640 L1350 668 L1600 560 Z" />
+      <path class="vora" d="M96 100 L330 640 M1504 100 L1270 640" />
+      <path class="marc" d="M0 900 V700 L260 650 Q800 610 1340 650 L1600 700 V900 Z" />
+      <path class="corall" d="M260 650 Q800 610 1340 650" />
+      <rect class="pantalla" x="560" y="700" width="200" height="110" rx="8" />
+      <rect class="pantalla" x="840" y="700" width="200" height="110" rx="8" />
+      <path class="grafic" d="M575 790 L610 760 L640 772 L680 730 L745 745" />
+      <circle class="grafic" cx="940" cy="755" r="34" />
+      <path class="grafic" d="M940 755 L962 732" />
+      <rect class="boto" x="360" y="720" width="34" height="20" rx="4" />
+      <rect class="boto b2" x="404" y="720" width="34" height="20" rx="4" />
+      <rect class="boto" x="448" y="720" width="34" height="20" rx="4" />
+      <rect class="boto b2" x="1118" y="720" width="34" height="20" rx="4" />
+      <rect class="boto" x="1162" y="720" width="34" height="20" rx="4" />
+      <rect class="boto" x="1206" y="720" width="34" height="20" rx="4" />
+      <circle class="llum" cx="300" cy="690" r="7" />
+      <circle class="llum verda" cx="1300" cy="690" r="7" />
+    </svg>
     <div id="markers"></div>
     <div id="crosshair"><i></i></div>
     <div id="reticle"></div>
@@ -22,6 +46,11 @@
       <span data-t="ui.page.hud.beacon">Far de Ferrum</span>
       <div class="bar"><i id="beaconbar"></i></div>
       <b id="beaconpct"></b>
+    </div>
+
+    <div id="scanbox" class="hidden" aria-live="polite">
+      <span id="scanlabel"></span>
+      <div class="bar"><i id="scanbar"></i></div>
     </div>
 
     <div id="clock" class="hidden">
@@ -101,6 +130,7 @@
       <section class="hgship">
         <div class="hgscene">
           <canvas id="hgcv" data-t-aria="ui.page.hangar.ship" aria-label="La nau, en gran (arrossega per girar-la)"></canvas>
+          <div id="hgpeople" role="group" data-t-aria="ui.hangar.people.aria" aria-label="Qui hi ha a l'hangar"></div>
           <div class="hglabel"><h2 id="hgshipname"></h2><p class="sub" id="hgshiprole"></p></div>
           <div id="hgradio" class="hidden" role="log" aria-live="polite"><p id="hgrtext"></p><div id="hgrops"></div></div>
         </div>
@@ -124,7 +154,7 @@
     <div class="card">
       <h2 data-t="ui.page.pause.title">Pausa</h2>
       <div class="controls" id="controls2"></div>
-      <div class="buttons"><button class="go" id="continua" type="button" data-t="ui.page.pause.continue">Continua</button><button class="link hidden" id="exitsim" type="button" data-t="ui.page.pause.exitSim">Surt del simulador</button></div>
+      <div class="buttons"><button class="go" id="continua" type="button" data-t="ui.page.pause.continue">Continua</button><button class="link hidden" id="exitsim" type="button" data-t="ui.page.pause.exitSim">Surt del simulador</button><button class="link hidden" id="leavemission" type="button"></button></div>
     </div>
   </div>
 

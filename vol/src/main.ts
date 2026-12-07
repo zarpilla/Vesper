@@ -22,7 +22,7 @@ import type { MapStation, MapPoint } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Choice } from './mission';
 import { loadModels } from './models';
-import { MISSIONS, MEDAL_NAME, SIMS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, simHours } from './partida';
+import { MISSIONS, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, simHours, actOf, actName, ROMAN } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import { mmss } from './hangar';
@@ -32,6 +32,10 @@ import { applyStaticText, character, has, missionKey, radioLine, radioWho, t } f
 import { EscortBrain, GuideBrain, HunterBrain, leadPoint, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel } from './ships';
 import type { BrainCtx, Kind, Ship } from './ships';
 import { World, glowSprite } from './world';
+import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
+import type { Step } from './objectius';
+import { CornerMark, Find } from './troballes';
+import { CORNER_SPOTS, DROPS, RECORDINGS } from './descobertes';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -39,7 +43,9 @@ const $ = (id: string) => document.getElementById(id) as HTMLElement;
 // Els textos de l'HTML, a l'idioma de la partida (abans que res els faci servir).
 applyStaticText();
 
-const TEST = [...MISSIONS, ...SIMS].find((m) => m.id === new URLSearchParams(location.search).get('mission')) ?? null;
+const TEST = [...MISSIONS, ...SIMS, ...CORNERS].find((m) => m.id === new URLSearchParams(location.search).get('mission')) ?? null;
+/** A la prova d'una missió llarga, `?act=2` la comença a l'acte II (com si es reprengués). */
+const TEST_ACT = Math.max(0, Number(new URLSearchParams(location.search).get('act') ?? 1) - 1);
 
 /** El que la jugadora ha triat (l'indicatiu, què s'ha endut, què ha fet amb en Sis...): es guarda al navegador. */
 const STATE_KEY = 'vesper.state';
@@ -332,6 +338,7 @@ class Game {
           world: this.world,
           player: null,
           destination: this.currentDestination(),
+          zone: this.objectiveZone(),
           points: this.mapFleetPoints(),
           title: t('ui.hangar.map.title'),
           legend: t('ui.hangar.map.legend'),
@@ -508,6 +515,8 @@ class Game {
     $('hud').classList.remove('hidden');
     this.state = 'game';
     this.input.reset();
+    // (a l'hangar potser has parlat amb algú: el quadern ha canviat)
+    if (!this.trip && !this.missionDef) this.hud.objective(this.freeObjective());
     // La primera missió: l'Iri i la Vet t'esperen a l'òrbita, amb la Cantimplora (hi apareixes, com abans de la sala).
     const m = this.acceptedMission;
     if (m && m === MISSIONS[0] && !season.done.length && !this.atm.inside) {
@@ -797,17 +806,72 @@ class Game {
       this.bots.set(c.bot, { ship, role: c.role, back: null });
     }
     this.buildCrew(m);
-    $('mtitle').textContent = missionName(m);
     $('beaconbox').classList.toggle('hidden', !this.withSiphons(m));
+    // Una missió llarga a mitges es reprèn a l'acte on s'havia deixat: els blancs que ja s'hi havien destruït, ho estan.
+    const act = TEST === m ? TEST_ACT : TEST ? 0 : actOf(season, m);
+    const prog = TEST ? undefined : season.progress?.[m.id];
+    for (const b of this.targets) {
+      if (!act || !prog?.destroyed.includes(b.def.id)) continue;
+      b.done = true;
+      if (b.obj) b.obj.visible = false;
+      else this.placeWorldTarget(b.def.place, true);
+    }
     this.mission = new MissionRunner(m, this.host());
+    this.missionTitle();
     this.state = 'game';
     this.input.reset();
-    if (!place) this.hud.banner(missionName(m));
+    if (!place || act) this.hud.banner(act ? `${missionName(m)} · ${actName(m, act)}` : missionName(m));
     this.bannerFins = this.now + 3.5;
-    this.mission.start();
+    this.mission.start(act);
+  }
+
+  /** El títol de dalt: la missió, i a les llargues, l'acte («Acte II de II»). */
+  private missionTitle() {
+    const m = this.missionDef;
+    if (!m) return;
+    const acts = m.acts?.length ?? 0;
+    $('mtitle').textContent = acts > 1 && this.mission ? t('ui.game.act.title', { mission: missionName(m), n: ROMAN[this.mission.actOf()] ?? '', total: ROMAN[acts - 1] ?? acts }) : missionName(m);
+  }
+
+  /**
+   * Comença un acte d'una missió llarga (des del segon): es desa a la partida on es reprendrà, i els blancs que ja
+   * s'han destruït. Un cartell ho diu.
+   */
+  private actReached(k: number) {
+    const m = this.missionDef;
+    if (!m?.acts) return;
+    const prev = TEST ? undefined : season.progress?.[m.id];
+    const resumed = prev?.act === k || (TEST === m && TEST_ACT === k);
+    if (!TEST) {
+      season.progress ??= {};
+      season.progress[m.id] = { act: k, destroyed: this.targets.filter((b) => b.done).map((b) => b.def.id) };
+      saveSeasonFlag();
+    }
+    this.missionTitle();
+    if (!resumed) {
+      this.hud.banner(t('ui.game.act.saved', { n: ROMAN[k - 1] ?? k, next: actName(m, k) }));
+      this.bannerFins = this.now + 3.5;
+    }
+  }
+
+  /** Deixa una missió llarga a mitges (des de la pausa): es reprendrà a l'acte desat. El viatge hi torna a anar. */
+  private leaveMission() {
+    const m = this.missionDef;
+    if (!m || this.sim) return;
+    if (this.state === 'pause') this.so.pause(false);
+    $('pause').classList.add('hidden');
+    $('leavemission').classList.add('hidden');
+    this.radio.clear();
+    this.startTrip(m);
   }
 
   private bannerFins = 0;
+  /** Els objectes dels objectius que hi ha ara al món (`objectiu:cosa`), i els segons escoltats de cada antena. */
+  private readonly finds = new Map<string, Find>();
+  private readonly listenT = new Map<string, number>();
+  /** El que es troba volant (vegeu descobertes.ts): les gotes, les gravacions i les entrades dels racons. */
+  private found: { drops: Map<string, Find>; recs: Map<string, Find>; corners: Map<string, CornerMark> } | null = null;
+  private scanPing = 0;
   /** Fins quan dura el compte enrere de l'inici (la nau va recta i no es pot governar). */
   private countdownUntil = 0;
   /**
@@ -850,9 +914,11 @@ class Game {
     this.buildCrew(null);
     if (m) {
       this.prepareScene(m);
-      $('mtitle').textContent = t('ui.game.trip.title', { mission: missionName(m) });
+      const act = actOf(season, m);
+      $('mtitle').textContent = t('ui.game.trip.title', { mission: act ? `${missionName(m)} · ${actName(m, act)}` : missionName(m) });
       this.hud.objective(t('ui.game.trip.objective', { place: t(`places.${this.meet(m)}`) }));
-      if (m.call) this.radio.say(m.call);
+      // (una missió llarga que es reprèn no torna a trucar: en arribar, la ràdio diu la de l'acte)
+      if (m.call && !act) this.radio.say(m.call);
     } else {
       this.clearScene();
       $('mtitle').textContent = t('ui.game.trip.free');
@@ -864,6 +930,12 @@ class Game {
 
   /** Sense missió acceptada: on hi ha feina (la història primer). */
   private freeObjective(): string {
+    // (l'objectiu que segueixes, del quadern, mana)
+    const o = followed(season);
+    if (o) {
+      const step = objectiveStep(season, o);
+      return stateOf(season, o).given ? t('ui.notebook.hud', { step: step.text, title: objectiveTitle(o), count: progress(season, o) }) : `${step.text} · ${objectiveTitle(o)}`;
+    }
     const h = nextStory(season);
     if (h?.station && boardOf(season, h.station).includes(h))
       return t('ui.game.free.story', { station: fromStation(h.station) });
@@ -935,7 +1007,7 @@ class Game {
       completed: () => {
         // Ja a una base (aterrada a una estació, o acabada d'acoblar a la Cantimplora): s'acaba ara. Si no, cal tornar-hi.
         const done = this.mission?.current?.doneWhen;
-        const toBase = (this.landed && stationOfPad(this.landed.id)) || findCond(done, 'dock') || this.missionDef?.simulator;
+        const toBase = (this.landed && stationOfPad(this.landed.id)) || findCond(done, 'dock') || this.missionDef?.simulator || this.missionDef?.corner;
         if (toBase) return this.finishMission();
         this.returning = true;
         this.so.phase();
@@ -985,6 +1057,7 @@ class Game {
         this.retire(run);
       },
       phaseDone: (f) => this.phaseDone(f),
+      actReached: (k) => this.actReached(k),
       state: (k) => state[k],
       setState: (e) => {
         Object.assign(state, e);
@@ -1179,12 +1252,17 @@ class Game {
       renderLog($('log'), season);
     }
     const acc = m && m === this.acceptedMission;
-    $('menutitle').textContent = m
+    // (sense missió acceptada, si al quadern hi ha un objectiu, és el que toca)
+    const o = TEST || acc || this.newGame ? null : followed(season);
+    if (o) {
+      $('menutitle').textContent = t('ui.game.menu.notebook', { title: objectiveTitle(o) });
+      $('menusummary').textContent = objectiveStep(season, o).text;
+    } else $('menutitle').textContent = m
       ? TEST
         ? missionName(m)
         : t(acc || this.newGame ? 'ui.game.menu.now' : 'ui.game.menu.story', { mission: missionName(m) })
       : t('ui.game.menu.seasonEnd');
-    $('menusummary').textContent = m
+    if (!o) $('menusummary').textContent = m
       ? `${t(missionKey(m.id, 'summary'))}${!TEST && !acc && !this.newGame && m.station ? t('ui.game.menu.atBoard', { station: fromStation(m.station) }) : ''}`
       : t('ui.game.menu.allDone');
     $('seats').innerHTML = (m?.slots ?? [])
@@ -1245,6 +1323,7 @@ class Game {
       this.fly(m, true);
     });
     $('exitsim').addEventListener('click', () => this.leaveSimulator());
+    $('leavemission').addEventListener('click', () => this.leaveMission());
   }
 
   private buildCrew(m: Mission | null) {
@@ -1330,6 +1409,13 @@ class Game {
       this.so.pause(true);
       $('pause').classList.remove('hidden');
       $('exitsim').classList.toggle('hidden', !this.sim);
+      const m = this.missionDef;
+      const leave = $('leavemission');
+      leave.classList.toggle('hidden', !m?.acts || !!this.sim || !!TEST || this.completedAt !== null);
+      if (m?.acts && this.mission) {
+        const k = actOf(season, m);
+        leave.textContent = t('ui.page.pause.leaveMission', { act: actName(m, k) });
+      }
     } else if (this.state === 'pause') {
       this.state = 'game';
       this.so.pause(false);
@@ -1390,6 +1476,10 @@ class Game {
       if (this.mission && this.completedAt === null) this.mission.update(dt);
       // (i s'hi pot acabar: de tornada, a la plataforma de la vila)
       if (this.mission && this.completedAt !== null && now > this.completedAt + 2 && !this.radio.busy) this.end();
+      if (this.bannerFins && now > this.bannerFins) {
+        this.bannerFins = 0;
+        this.hud.banner(null);
+      }
       return this.atm.step(dt, f, now, this.draw ? this.renderer : null);
     }
 
@@ -1568,6 +1658,7 @@ class Game {
       }
     }
     this.updateControl(dt);
+    const objectiveWarning = this.updateObjectives(dt, f.interact) ?? this.updateDiscoveries(dt, f.interact);
     if (this.bannerFins && now > this.bannerFins && !this.capsule) {
       this.bannerFins = 0;
       this.hud.banner(null);
@@ -1579,7 +1670,7 @@ class Game {
     }
 
     // Les feines (prémer E), i els avisos del que s'està fent.
-    let warning: string | null = routeWarning ?? hoseWarning ?? this.towWarning;
+    let warning: string | null = routeWarning ?? hoseWarning ?? this.towWarning ?? objectiveWarning;
     let red = false;
     let work: string | null = null;
     for (const wi of this.mission?.waitingInteractions ?? []) {
@@ -1676,7 +1767,7 @@ class Game {
     }
     this.so.continuous(
       p.alive
-        ? { gas: p.controls.throttle, vel: p.speed, turbo: p.boosting, cruise: p.cruising, air: [...this.hoses.values()].some((m) => m.attached !== null), tension }
+        ? { gas: p.controls.throttle, vel: p.speed, turbo: p.boosting, cruise: p.cruising, air: [...this.hoses.values()].some((m) => m.attached !== null), tension, turn: Math.min(1, Math.abs(p.controls.pitch) + Math.abs(p.controls.yaw) + Math.abs(p.controls.roll) * 0.6) }
         : null,
     );
   }
@@ -2061,6 +2152,225 @@ class Game {
     return best;
   }
 
+  /**
+   * On cal anar per un pas d'un objectiu: l'estació (la plataforma), o el lloc. Amb una zona, el centre de la zona, fins
+   * que hi ets: a dins, mana l'escàner.
+   */
+  private stepDestination(step: Step): { pos: THREE.Vector3; label: string } | null {
+    if (step.station) {
+      if (season.station === step.station) return null;
+      const e = STATIONS[step.station];
+      const pad = e?.pads[0];
+      const pos = (pad && this.world.pads[pad]?.pos) ?? (e && this.world.places[e.place]?.pos);
+      return pos ? { pos, label: `${stationName(step.station)} · ${step.text}` } : null;
+    }
+    const z = step.zone ? this.world.places[step.zone] : undefined;
+    if (z) return z.pos.distanceTo(this.player.pos) < z.radius ? null : { pos: z.pos, label: t('ui.notebook.zone', { what: step.text }) };
+    const l = step.place ? this.world.places[step.place] : undefined;
+    return l ? { pos: l.pos, label: step.text } : null;
+  }
+
+  /** La zona de l'objectiu que segueixes, per al mapa (null si no en té). */
+  private objectiveZone(): { pos: THREE.Vector3; radius: number; label: string } | null {
+    if (this.mission || TEST) return null;
+    const o = followed(season);
+    const step = o ? objectiveStep(season, o) : null;
+    const z = step?.zone ? this.world.places[step.zone] : undefined;
+    return z && step ? { pos: z.pos, radius: z.radius, label: step.text } : null;
+  }
+
+  /**
+   * Els objectius del quadern, volant (sense missió): els objectes per trobar (es veuen de prop; a la zona, l'escàner
+   * diu si t'hi acostes; a tocar, es recullen amb E) i les antenes per escoltar (a prop, a poc a poc, i sense cap control
+   * de la Kessel al darrere). Torna l'avís de la part de baix, si n'hi ha.
+   */
+  private updateObjectives(dt: number, interact: boolean): string | null {
+    const p = this.player;
+    const needs = this.mission || TEST || this.sim || this.capsule ? [] : worldNeeds(season);
+    // Els objectes: es posen al món quan cal trobar-los, i se'n treuen quan ja no.
+    const want = new Set(needs.filter((x) => x.n.kind === 'find' && x.n.item && x.n.place).map((x) => `${x.o.id}:${x.n.id}`));
+    for (const [k, f] of this.finds)
+      if (!want.has(k)) {
+        this.world.scene.remove(f.group);
+        this.finds.delete(k);
+      }
+    let scan: { text: string; k: number; hot: boolean } | null = null, warning: string | null = null;
+    for (const { o, n } of needs) {
+      const l = n.place ? this.world.places[n.place] : undefined;
+      if (!l) continue;
+      const id = `${o.id}:${n.id}`;
+      const d = p.pos.distanceTo(l.pos);
+      if (n.kind === 'find') {
+        let f = this.finds.get(id);
+        if (!f && n.item) {
+          f = new Find(n.item, l.pos);
+          this.finds.set(id, f);
+          this.world.scene.add(f.group);
+        }
+        f?.update(dt, this.now);
+        const z = this.world.places[n.zone ?? n.place!] ?? l;
+        const reach = Math.max(z.radius * 1.2, 200);
+        if (d > reach + z.pos.distanceTo(l.pos)) continue;
+        const k = THREE.MathUtils.clamp(1 - d / reach, 0, 1);
+        scan = { text: t('ui.notebook.scan'), k, hot: d < l.radius };
+        // (un pip, cada cop més seguit)
+        this.scanPing -= dt;
+        if (this.scanPing <= 0 && p.alive) {
+          this.so.scan(k);
+          this.scanPing = THREE.MathUtils.lerp(1.6, 0.18, k * k);
+        }
+        if (d < l.radius && p.alive && !this.landed) {
+          warning = t('ui.notebook.pickUp', { key: t(`ui.game.keys.act.${this.input.device}`), what: t(`objectives.${o.id}.needs.${n.id}.title`) });
+          if (interact) this.objectiveNews(gotNeed(season, o, n), l.pos);
+        }
+      } else if (n.kind === 'listen') {
+        const r = n.radius ?? l.radius, total = n.seconds ?? 30;
+        if (d > r * 2.5) continue;
+        let s = this.listenT.get(id) ?? 0;
+        if (d < r) {
+          if (this.control) {
+            s = 0;
+            warning = t('ui.notebook.listenControl');
+          } else if (p.speed > (n.maxSpeed ?? 30)) warning = t('ui.notebook.listenSlow');
+          else s += dt;
+          this.listenT.set(id, s);
+          if (s >= total) {
+            this.listenT.delete(id);
+            this.objectiveNews(gotNeed(season, o, n), p.pos);
+            continue;
+          }
+        }
+        scan = { text: t('ui.notebook.listen', { s: Math.floor(s), total }), k: s / total, hot: d < r };
+      }
+    }
+    if (!needs.length) this.scanPing = 0;
+    this.hud.scanner(scan?.text ?? null, scan?.k ?? 0, scan?.hot ?? false);
+    return warning;
+  }
+
+  /**
+   * El que es troba volant, sense missió: les gotes (passant-hi a tocar), les gravacions (E, i la ràdio les diu) i els
+   * racons (una llum que es veu de lluny; a prop, E, i comença el repte). Torna l'avís de la part de baix, si n'hi ha.
+   */
+  private updateDiscoveries(dt: number, interact: boolean): string | null {
+    const p = this.player;
+    if (!this.found) {
+      const f = (this.found = { drops: new Map<string, Find>(), recs: new Map<string, Find>(), corners: new Map<string, CornerMark>() });
+      for (const d of DROPS) f.drops.set(d.id, new Find('drop', new THREE.Vector3(...d.pos), '#9fd8ff'));
+      for (const r of RECORDINGS) f.recs.set(r.id, new Find(r.model, new THREE.Vector3(...r.pos), '#ff8e6e'));
+      for (const c of CORNER_SPOTS) {
+        const l = this.world.places[c.place];
+        if (l) f.corners.set(c.id, new CornerMark(l.pos, glowSprite('#7ef0d0', 70, 0.8)));
+      }
+      for (const x of [...f.drops.values(), ...f.recs.values(), ...f.corners.values()]) this.world.scene.add(x.group);
+    }
+    const free = !this.mission && !TEST && !this.sim && !this.capsule;
+    const key = t(`ui.game.keys.act.${this.input.device}`);
+    let warning: string | null = null;
+    for (const [id, f] of this.found.drops) {
+      f.group.visible = free && !season.drops?.includes(id);
+      if (!f.group.visible) continue;
+      f.update(dt, this.now);
+      if (p.alive && p.pos.distanceTo(f.group.position) < 14) {
+        (season.drops ??= []).push(id);
+        this.so.piece();
+        this.effects.spawn(f.group.position, '#9fd8ff', 24, 0.5, 1);
+        this.hud.banner(t('ui.notebook.dropGot', { n: season.drops.length, total: DROPS.length }));
+        this.bannerFins = this.now + 2.2;
+        saveSeasonFlag();
+      }
+    }
+    for (const r of RECORDINGS) {
+      const f = this.found.recs.get(r.id)!;
+      f.group.visible = free && !season.recordings?.includes(r.id);
+      if (!f.group.visible) continue;
+      f.update(dt, this.now);
+      if (!p.alive || this.landed || p.pos.distanceTo(f.group.position) > 30) continue;
+      const title = t(`recordings.${r.id}.title`);
+      warning = t('ui.notebook.recordingPrompt', { key, title });
+      if (!interact) continue;
+      (season.recordings ??= []).push(r.id);
+      this.radio.say(r.radio, true);
+      this.so.piece();
+      this.hud.banner(t('ui.notebook.recordingGot', { title }));
+      this.bannerFins = this.now + 3;
+      saveSeasonFlag();
+    }
+    for (const c of CORNER_SPOTS) {
+      const mk = this.found.corners.get(c.id);
+      if (!mk) continue;
+      mk.group.visible = free;
+      if (!free) continue;
+      const best = season.corners?.[c.id];
+      mk.update(dt, this.now, !!best);
+      const d = p.pos.distanceTo(mk.group.position);
+      const title = t(missionKey(c.id, 'title'));
+      if (d < 1500 && !season.cornersSeen?.includes(c.id)) {
+        (season.cornersSeen ??= []).push(c.id);
+        this.hud.banner(t('ui.notebook.cornerSeen', { title }));
+        this.bannerFins = this.now + 3;
+        saveSeasonFlag();
+      }
+      if (d > 60 || !p.alive || this.landed) continue;
+      warning = best ? t('ui.notebook.cornerPromptBest', { key, title, time: mmss(best.time) }) : t('ui.notebook.cornerPrompt', { key, title });
+      if (interact) {
+        this.radio.clear();
+        this.startMission(c.mission, true);
+        return null;
+      }
+    }
+    return warning;
+  }
+
+  /** El final d'un racó: el temps, el millor, i el primer cop, el mòdul. Es continua volant on s'era. */
+  private endCorner(m: Mission) {
+    this.state = 'end';
+    this.map.toggle(false);
+    $('hud').classList.add('hidden');
+    $('endtitle').textContent = t(missionKey(m.id, 'title'));
+    $('end').querySelector('.sub')!.textContent = t('ui.game.corner.sub');
+    const time = this.now - this.missionT0;
+    const c = m.corner!;
+    const before = season.corners?.[m.id];
+    const rows: [string, string][] = [[t('ui.game.end.rows.time'), mmss(time)]];
+    if (this.deaths) rows.push([t('ui.game.end.rows.capsules'), `${this.deaths}`]);
+    const notes: string[] = [t(time <= c.gold ? 'ui.game.corner.clean' : 'ui.game.corner.forClean', { time: mmss(c.gold) })];
+    if (!TEST) {
+      if (!before && c.module) {
+        season.modules.push(c.module);
+        rows.push([t('ui.game.corner.module'), t(`modules.${c.module}`)]);
+        notes.unshift(t('ui.game.corner.first', { module: t(`modules.${c.module}`) }));
+      } else notes.unshift(t('ui.game.corner.again'));
+      if (before) rows.push([t('ui.game.sim.best'), `${mmss(Math.min(time, before.time))}${time < before.time ? t('ui.game.sim.newBest') : ''}`]);
+      (season.corners ??= {})[m.id] = { time: before ? Math.min(before.time, time) : time };
+      saveSeasonFlag();
+    }
+    const fs = $('endstats');
+    fs.replaceChildren();
+    for (const [k, v] of rows) {
+      const a = document.createElement('span');
+      a.textContent = k;
+      const b = document.createElement('b');
+      b.textContent = v;
+      fs.append(a, b);
+    }
+    $('endnote').textContent = notes.join(' ');
+    $('next').classList.toggle('hidden', !!TEST);
+    $('next').textContent = t('ui.game.corner.continue');
+    $('retry').classList.remove('hidden');
+    $('end').classList.remove('hidden');
+  }
+
+  /** Una cosa d'un objectiu, feta volant: el cartell, el so, i el HUD al dia. */
+  private objectiveNews(text: string, at: THREE.Vector3) {
+    this.so.piece();
+    this.effects.spawn(at, '#ffd166', 30, 0.5, 1.2);
+    this.hud.banner(text);
+    this.bannerFins = this.now + 3;
+    saveSeasonFlag();
+    if (!this.trip) this.hud.objective(this.freeObjective());
+  }
+
   /** On cal anar ara (per al mapa, el radar i el creuer). */
   private currentDestination(): { pos: THREE.Vector3; label: string } | null {
     if (this.returning) return this.nearestBase();
@@ -2069,8 +2379,11 @@ class Game {
       const l = this.world.places[id];
       return l ? { pos: l.pos, label: t('ui.game.dest.withMission', { place: t(`places.${id}`), mission: t(missionKey(this.trip.id, 'title')) }) } : null;
     }
-    // Sense missió: si la història continua al tauler d'una estació, l'estació (la seva plataforma, per aterrar-hi).
+    // Sense missió: l'objectiu que segueixes; si no n'hi ha, si la història continua al tauler d'una estació, l'estació
+    // (la seva plataforma, per aterrar-hi).
     if (!this.mission && !TEST) {
+      const o = followed(season);
+      if (o) return this.stepDestination(objectiveStep(season, o));
       const h = nextStory(season);
       if (!h?.station || season.station === h.station || !boardOf(season, h.station).includes(h)) return null;
       const e = STATIONS[h.station];
@@ -2388,9 +2701,36 @@ class Game {
     p.obj.updateMatrixWorld();
   }
 
+  /** La nau amagada perquè la vista és des de la cabina (per tornar-la a ensenyar). */
+  private hiddenByCockpit = false;
+  private readonly eye = new THREE.Vector3();
+
   private updateCamera(dt: number) {
     const cam = this.camera, p = this.player;
-    if (p.alive) {
+    // La vista des de la cabina (V): la càmera als ulls de la pilot (la marca `cabina` del model, o el davant de la
+    // nau), la nau amagada, i el marc dels vidres i la consola per sobre (#cabina).
+    const cockpit = this.input.cockpit && p.alive;
+    if (this.input.viewChanged) {
+      this.input.viewChanged = false;
+      this.hud.banner(t(this.input.cockpit ? 'ui.game.view.cockpit' : 'ui.game.view.outside'));
+      this.bannerFins = this.now + 1.4;
+    }
+    $('cabina').classList.toggle('hidden', !cockpit);
+    this.so.cabin(cockpit);
+    if (cockpit !== this.hiddenByCockpit) {
+      p.obj.visible = !cockpit;
+      this.hiddenByCockpit = cockpit;
+    }
+    if (cockpit) {
+      const m = p.obj.getObjectByName('cabina');
+      if (m) m.getWorldPosition(this.eye);
+      else this.eye.copy(p.pos).addScaledVector(p.forward(), p.spec.radius * 0.5).add(new THREE.Vector3(0, p.spec.radius * 0.3, 0).applyQuaternion(p.obj.quaternion));
+      cam.position.copy(this.eye);
+      cam.quaternion.slerp(p.obj.quaternion, 1 - Math.exp(-dt * 20));
+      // (el marc es mou una mica quan gires, com si el cap es quedés enrere)
+      const c = p.controls;
+      $('cabina').style.transform = `translate(${(-c.yaw * 10).toFixed(1)}px, ${(c.pitch * 8).toFixed(1)}px) rotate(${(c.roll * 1.2).toFixed(2)}deg)`;
+    } else if (p.alive) {
       // (les naus grosses, més de lluny)
       const k = Math.max(0.75, p.spec.radius / 3.2) ** 0.85;
       const off = new THREE.Vector3(0, 3.6 * k, 15 * k + (p.boosting ? 3 : 0) + (p.cruising ? 5 : 0)).applyQuaternion(p.obj.quaternion).add(p.pos);
@@ -2491,7 +2831,7 @@ class Game {
     if (!this.draw) return;
     this.radar.draw(this.world, p, points, destination?.pos ?? null);
     const title = this.missionDef ? missionName(this.missionDef) : this.trip ? t('ui.game.map.trip', { mission: missionName(this.trip) }) : t('ui.game.map.free');
-    this.map.draw({ world: this.world, player: p, destination, points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints())], title, time: this.now, stations: TEST ? [] : this.mapStations(null) });
+    this.map.draw({ world: this.world, player: p, destination, zone: this.objectiveZone(), points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints())], title, time: this.now, stations: TEST ? [] : this.mapStations(null) });
   }
 
   /**
@@ -2552,6 +2892,7 @@ class Game {
   private end() {
     const m = this.missionDef!;
     if (m.simulator) return this.endSim(m);
+    if (m.corner) return this.endCorner(m);
     // La nau ha tornat tocada (o l'han destruïda): la Vet l'arregla a l'hangar, i pregunta si hi posa un pedaç.
     if (!TEST && this.minHull < 0.75) season.patch = activeShip(season).id;
     this.state = 'end';
@@ -2597,6 +2938,7 @@ class Game {
       }
       if (!late) season.log.push({ id: m.id, station: this.landedStation(), ship: activeShip(season).cls, time, when: Date.now() });
       if (season.accepted === m.id) season.accepted = null;
+      if (!late && season.progress) delete season.progress[m.id];
       if (!isJob(m)) season.next = m.number + 1;
       // Les naus que tenia la Kessel tornen (la Junta les ha recuperat): al Moll 7.
       for (const n of season.fleet.filter((x) => x.at === 'draga')) {
@@ -2623,8 +2965,11 @@ class Game {
     $('retry').classList.add('hidden');
     $('end').querySelector('.sub')!.textContent = t(late ? 'ui.game.end.late' : 'ui.game.end.completed');
     $('next').textContent = est ? t('ui.game.end.toHangar', { station: fromStation(est) }) : t('ui.game.end.continueTrip');
+    const fo = TEST ? null : followed(season);
     $('endnote').textContent = TEST
       ? t('ui.game.end.testNote')
+      : fo
+        ? t('ui.game.end.notebookNote', { step: objectiveStep(season, fo).text, title: objectiveTitle(fo) })
       : next
         ? t('ui.game.end.storyNote', {
             mission: t(missionKey(next.id, 'title')),

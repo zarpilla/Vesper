@@ -46,6 +46,11 @@ canvas { display: block; width: 100%; height: 100%; }
 #beaconbox { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: var(--panel); padding: 6px 12px; border-radius: 6px; font: 600 14px var(--display); letter-spacing: 0.02em; }
 #beaconbox .bar { width: clamp(90px, 18vw, 200px); }
 #beaconbox b { min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+/* L'escàner (els objectius del quadern): com més a prop de l'objecte, més plena la barra. També, escoltar una antena. */
+#scanbox { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: var(--panel); padding: 6px 12px; border-radius: 6px; font: 600 14px var(--display); letter-spacing: 0.02em; color: var(--light); }
+#scanbox .bar { width: clamp(90px, 18vw, 200px); }
+#scanbox .bar i { background: var(--light); transition: width 0.25s; }
+#scanbox.hot .bar i { background: var(--warm); }
 .bar { height: 8px; background: rgba(58, 50, 100, 0.9); border-radius: 4px; overflow: hidden; }
 .bar i { display: block; height: 100%; width: 50%; background: var(--light); transition: width 0.15s linear; }
 .bar i.low { background: var(--draga); }
@@ -209,6 +214,7 @@ body.touch #radar { right: auto; left: 16px; bottom: 120px; width: 120px; height
 /* La ràdio de l'estació: qui parla, el que diu i, si cal, les opcions. Clic (o espai) per a la línia següent. */
 #hgradio { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(12, 9, 34, 0.94); border: 1px solid var(--lila, #b9aeff); border-left: 4px solid var(--lila, #b9aeff); border-radius: 8px; padding: 26px 16px 12px; cursor: pointer; backdrop-filter: blur(3px); box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(185, 174, 255, 0.25); }
 #hgradio::before { content: "● Ràdio de l'estació"; position: absolute; left: 16px; top: 7px; font: 700 11px 'IBM Plex Sans', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lila, #b9aeff); animation: mes 2s infinite; }
+#hgradio.person::before { content: "● A l'hangar"; }
 #hgradio.call { animation: crida 0.5s 3; }
 @keyframes crida { 50% { border-color: var(--light); box-shadow: 0 0 0 3px var(--light); } }
 #hgrtext { margin: 0; font-size: 17px; line-height: 1.45; padding-right: 18px; }
@@ -220,6 +226,27 @@ body.touch #radar { right: auto; left: 16px; bottom: 120px; width: 120px; height
 #hgrops .hgbtn { font: 600 15px 'IBM Plex Sans', sans-serif; text-align: left; }
 #hgrops kbd { font: 600 12px 'IBM Plex Sans', sans-serif; opacity: 0.7; }
 #hgcv:active { cursor: grabbing; }
+/* Les persones de l'hangar: siluetes a contrallum (el color del personatge, de vora), a l'esquerra de la nau. */
+#hgpeople { position: absolute; inset: 0; pointer-events: none; }
+.hgperson { pointer-events: auto; position: absolute; transform: translate(-50%, -100%); padding: 2px 8px; border: 0; border-radius: 4px; background: rgba(6, 4, 26, 0.55); cursor: pointer; white-space: nowrap; font: 700 14px var(--display); color: var(--rim); text-shadow: 0 2px 8px #000; }
+.hgperson:hover, .hgperson:focus-visible { background: rgba(6, 4, 26, 0.85); outline: 1px solid var(--rim); }
+.hgperson.news::before { content: "!"; display: inline-block; width: 17px; height: 17px; margin-right: 6px; border-radius: 50%; background: var(--rim); color: #06041a; font: 800 13px/17px var(--display); text-align: center; animation: mes 1.2s infinite; }
+/* El quadern: els objectius, el seguit primer. */
+.hgobjective { padding: 12px 14px; margin: 0 0 10px; background: rgba(7, 5, 26, 0.6); border: 1px solid var(--line); border-radius: 10px; }
+.hgobjective.followed { border-color: var(--warm); box-shadow: inset 3px 0 0 var(--warm); }
+.hgobjhead { display: flex; align-items: flex-start; gap: 10px; }
+.hgobjhead > div { flex: 1; }
+.hgobjhead .kicker { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hgobjhead h3 { margin: 2px 0 0; font: 700 19px var(--display); }
+.hgfollowing { color: var(--warm); font-weight: 700; font-size: 13px; white-space: nowrap; }
+.hgneeds { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.hgneeds li { padding-left: 24px; position: relative; display: grid; gap: 2px; }
+.hgneeds li::before { content: "○"; position: absolute; left: 2px; top: 0; color: var(--light); }
+.hgneeds li.done { opacity: 0.6; }
+.hgneeds li.done::before { content: "✓"; color: var(--warm); }
+.hgneeds li.next::before { content: "▸"; }
+.hgneeds span { font-size: 14px; color: var(--muted); }
+.hgneeds .advice { color: var(--light); font-size: 13px; }
 /* La fitxa de la nau: a dalt del panell, a les pestanyes Naus i Mòduls (el joc la hi mou). */
 .hgcard { padding: 12px 14px 4px; margin: 10px 0 4px; background: rgba(7, 5, 26, 0.55); border: 1px solid var(--line); border-radius: 10px; }
 #hgpanel > .hgcard { display: block; }
@@ -256,6 +283,15 @@ body.touch #radar { right: auto; left: 16px; bottom: 120px; width: 120px; height
 .hgmission.locked { opacity: 0.6; border-style: dashed; }
 .hgmission.accepted { border-color: var(--light); box-shadow: 0 0 0 1px var(--light) inset; }
 .hgmcap { display: flex; justify-content: space-between; gap: 8px; }
+.hgmcap .len { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.hgmcap .len.long { color: var(--warm); }
+.hgmission.long:not(.done) { border-color: var(--warm); box-shadow: 0 0 0 1px var(--warm) inset; }
+.hgmission.long.accepted { border-color: var(--light); box-shadow: 0 0 0 1px var(--light) inset; }
+.hgacts { display: flex; gap: 4px; margin: 2px 0 6px; }
+.hgacts span { flex: 1; font-size: 11px; font-weight: 600; color: var(--muted); border-top: 3px solid var(--line); padding-top: 3px; }
+.hgacts span.fet { border-color: var(--light); color: var(--ink, #ece8f6); }
+.hgacts span.ara { border-color: var(--warm); color: var(--warm); }
+.hgmission p.longnote { color: var(--warm); font-size: 12.5px; }
 .tag, .state { font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; }
 .tag.story { color: var(--light); }
 .tag.job { color: var(--warm); }
@@ -322,3 +358,18 @@ body.touch #radar { right: auto; left: 16px; bottom: 120px; width: 120px; height
 .hgmap { flex: 1; width: 100%; min-height: 320px; display: block; }
 .hgsimships { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; }
 .hgsimships > span { color: var(--muted); margin-right: 2px; }
+
+/* La vista des de la cabina (V) */
+#cabina { position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); pointer-events: none; transition: transform 0.25s ease-out; }
+#cabina .vidre { fill: rgba(42, 159, 134, 0.05); }
+#cabina .marc { fill: #1d1833; stroke: #2e2850; stroke-width: 3; }
+#cabina .vora { fill: none; stroke: #3b3260; stroke-width: 4; }
+#cabina .corall { fill: none; stroke: #ff8e6e; stroke-width: 5; }
+#cabina .pantalla { fill: #10333a; stroke: #2a9f86; stroke-width: 2; }
+#cabina .grafic { fill: none; stroke: #7ef0d0; stroke-width: 3; opacity: 0.85; }
+#cabina .boto { fill: #3b3260; }
+#cabina .boto.b2 { fill: #ffb27a; opacity: 0.8; }
+#cabina .llum { fill: #ff4a4a; }
+#cabina .llum.verda { fill: #4aff9a; }
+.hgempty { color: var(--muted); margin: 6px 2px; }
+.hgneeds .hgbtn.small { justify-self: start; padding: 3px 12px; font-size: 13px; margin-top: 2px; }

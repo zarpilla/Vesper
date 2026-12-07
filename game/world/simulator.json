@@ -1,0 +1,60 @@
+{
+  "_": "El simulador (els reptes de l'hangar): un camp de proves per damunt del cinturó, i un camí d'anells pel mig de les roques.",
+  "places": {
+    "sim-rings": {"pos": [0, 1600, 860], "radius": 40},
+    "sim-targets": {"pos": [900, 1500, 520], "radius": 50},
+    "sim-targets-watch": {"pos": [900, 1500, 0], "radius": 50},
+    "sim-target1": {"pos": [900, 1500, 200], "radius": 30},
+    "sim-target2": {"pos": [740, 1560, 60], "radius": 30},
+    "sim-target3": {"pos": [1070, 1450, 20], "radius": 30},
+    "sim-target4": {"pos": [840, 1640, -160], "radius": 30},
+    "sim-target5": {"pos": [1140, 1590, -220], "radius": 30},
+    "sim-target6": {"pos": [640, 1410, -300], "radius": 30},
+    "sim-hose": {"pos": [900, 320, 2370], "radius": 50},
+    "sim-rocks": {"pos": [207.716, -54.408, -771.263], "radius": 40},
+    "sim-tow": {"pos": [-900, 1500, 700], "radius": 50},
+    "sim-tow-tank": {"pos": [-900, 1500, 0], "radius": 60},
+    "sim-tow-goal": {"pos": [-1280, 1660, -1300], "radius": 90},
+    "sim-sting": {"pos": [0, 2400, -400], "radius": 50},
+    "sim-sting-watch": {"pos": [0, 2400, -900], "radius": 50},
+    "sim-sting-drones": {"pos": [0, 2400, -1500], "radius": 120}
+  },
+  "routes": [
+    {
+      "id": "sim-rings",
+      "points": [
+        [0, 1600, 600],
+        [50.215, 1623.521, 480],
+        [69.97, 1640.104, 360],
+        [47.282, 1644.859, 240],
+        [-4.086, 1636.382, 120],
+        [-52.976, 1617.175, 0],
+        [-69.732, 1592.901, -120],
+        [-44.189, 1570.722, -240],
+        [8.158, 1557.178, -360],
+        [55.557, 1556.264, -480],
+        [69.255, 1568.251, -600],
+        [40.944, 1589.601, -720]
+      ],
+      "start": {"place": "sim-rings-watch", "radius": 30}
+    },
+    {
+      "id": "sim-rocks",
+      "points": [
+        [399.051, 0, -750.505],
+        [534.591, 38.542, -735.801],
+        [579.809, 20.62, -600.41],
+        [626.036, -27.511, -489.113],
+        [761.796, -35.338, -439.823],
+        [832.527, 8.605, -336.363],
+        [784.006, 39.942, -195.475],
+        [808.459, 12.764, -84.972],
+        [901.001, -33.113, 31.464],
+        [860.529, -30.479, 151.735],
+        [753.537, 16.807, 244.839]
+      ],
+      "start": {"place": "sim-rocks-watch", "radius": 30}
+    }
+  ],
+  "rocks": [{"type": "clear", "route": "sim-rocks", "margin": 30, "extra": {"perSegment": 4, "seed": 917}}]
+}

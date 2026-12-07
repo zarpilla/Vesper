@@ -3,6 +3,7 @@
     "ships": "Naus",
     "modules": "Mòduls",
     "board": "Tauler",
+    "notebook": "Quadern",
     "simulator": "Simulador",
     "log": "Diari",
     "map": "Mapa"
@@ -56,7 +57,11 @@
     },
     "credits": "{n} ₡",
     "merit": "mèrit +{n}",
-    "doneValue": "{date} · amb {ship} · {time}"
+    "doneValue": "{date} · amb {ship} · {time}",
+    "minutes": "◷ {min}–{max} min",
+    "minutesActs": "◷ {min}–{max} min · {acts} actes",
+    "halfway": "A mitges · {act}",
+    "longNote": "Llarga: es desa en acabar cada acte. Si la deixes (a la pausa), es reprèn on l'havies deixada."
   },
   "log": {
     "missionsDone": "{done} de {total} missions fetes",
@@ -120,7 +125,8 @@
     "accept": "Accepta-la",
     "alreadyAccepted": "Ja n'has acceptat una",
     "notYet": "Encara no",
-    "done": "Fetes"
+    "done": "Fetes",
+    "continue": "Continua · {act}"
   },
   "sim": {
     "intro": "Proves curtes per aprendre a volar, amb qualsevol nau de l'estació. Si t'hi equivoques, no passa res: no compten a la temporada i no et poden prendre la nau. Les hores de simulador amb una nau te'n donen la llicència, i l'or, el primer cop, et dona mèrit.",
@@ -146,5 +152,9 @@
     "title": "El sistema",
     "legend": "Vist des de dalt · cada quadre, 2 km · 6 o M (Select al comandament) obre i tanca el mapa",
     "aria": "El mapa del sistema: els planetes, les estacions amb la feina que hi ha, on ets, on va la missió i on tens les naus"
+  },
+  "exitFly": "Surt a volar",
+  "people": {
+    "aria": "Qui hi ha a l'hangar"
   }
 }

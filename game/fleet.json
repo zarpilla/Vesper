@@ -173,6 +173,28 @@
         "strong-tow"
       ]
     },
+    "cormorant": {
+      "model": "cormorant",
+      "cannons": 2,
+      "scale": 0.8,
+      "size": "medium",
+      "radius": 4.0,
+      "flame": 2.0,
+      "speed": 85,
+      "turbo": 170,
+      "acceleration": 66,
+      "turn": 1.75,
+      "roll": 2.4,
+      "shield": 110,
+      "hull": 140,
+      "recharge": 18,
+      "hold": 3,
+      "slots": 3,
+      "abilities": [
+        "cannons",
+        "tow"
+      ]
+    },
     "tortoise": {
       "model": "tortoise",
       "cannons": 0,

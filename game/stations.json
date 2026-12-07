@@ -63,6 +63,9 @@
     ],
     "ships": [
       {
+        "ship": "cormorant"
+      },
+      {
         "ship": "swift"
       },
       {

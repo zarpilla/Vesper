@@ -177,7 +177,7 @@ export class Atmosphere {
     this.normal.copy(p.pos).sub(pl.pos).normalize();
     if (this.normal.lengthSq() < 0.5) this.normal.set(0, 1, 0);
     const clouds = this.h.weather() ?? CLOUDS;
-    this.sup ??= new Surface(clouds);
+    this.sup ??= new Surface(MOON, clouds);
     if (this.sup.clouds !== clouds) this.sup.setWeather(clouds);
     if (this.h.towerFallen() && !this.sup.towerDown) this.sup.knockDown();
     this.weapons ??= new Weapons(this.sup.scene);
@@ -207,10 +207,16 @@ export class Atmosphere {
     this.h.camera.quaternion.copy(p.obj.quaternion);
   }
 
-  /** Una missió comença a la superfície mateix: la lluna es posa com la vol la missió (seca o amb núvols). */
+  /**
+   * Una missió comença a la superfície mateix: la lluna es posa com la vol la missió (seca o amb núvols). Si s'ha
+   * d'assecar, s'asseca en uns 25 s, mentre t'enlaires.
+   */
   missionWeather() {
     const w = this.h.weather();
-    if (this.sup && w !== null && this.sup.clouds !== w) this.sup.setWeather(w);
+    if (!this.sup || w === null || this.sup.clouds === w) return;
+    // (de núvols a seca, a poc a poc: s'hi és, i es veuria el canvi de cop)
+    if (w) this.sup.setWeather(true);
+    else this.sup.dryOut(25);
   }
 
   /** S'enlaira de la plataforma de la vila (en sortir de l'hangar). */
@@ -275,7 +281,7 @@ export class Atmosphere {
     this.h.hud.crosshair(p.pos.clone().addScaledVector(p.forward(), 300), cam, w, hh, false);
     const m = this.h.input.mouse, rr = Math.min(w, hh) * 0.38;
     this.h.hud.mouseReticle(this.h.input.mouseSteer && m.active && this.h.input.device === 'keyboard' ? w / 2 + m.x * rr : null, hh / 2 + m.y * rr);
-    this.h.so.continuous({ gas: p.controls.throttle, vel: p.speed, turbo: p.boosting, cruise: false, air: false, tension: 0 });
+    this.h.so.continuous({ gas: p.controls.throttle, vel: p.speed, turbo: p.boosting, cruise: false, air: false, tension: 0, turn: Math.min(1, Math.abs(p.controls.pitch) + Math.abs(p.controls.yaw) + Math.abs(p.controls.roll) * 0.6) });
     renderer?.render(sup.scene, cam);
   }
 

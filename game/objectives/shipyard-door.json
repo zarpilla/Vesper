@@ -1,0 +1,22 @@
+{
+  "_": "Un objectiu del quadern (vegeu vol/src/objectius.ts). `opens`: quan surt (les missions fetes). `giver`: qui el dona i on és (en silueta a l'hangar d'aquella estació). `needs`: les coses que demana, en l'ordre que vulguis: find (un objecte en una zona; `bring`: cal portar-l'hi), meet (parlar amb algú en una estació; `job`: abans, aquell encàrrec), listen (estar-se a prop d'un lloc uns segons, a poc a poc i sense controls de la Kessel). `zone` és el lloc que es marca al mapa. `talks`: qui diu cada línia de cada conversa (el text és a game/text/<idioma>/objectives/<id>.json). `unlocks`: les missions que no surten al tauler fins que l'objectiu és fet.",
+  "id": "shipyard-door",
+  "kind": "story",
+  "opens": { "done": ["draga"] },
+  "giver": { "who": "juana", "at": "rovell" },
+  "needs": [
+    { "id": "valve", "kind": "find", "item": "valve", "place": "old-valve", "zone": "old-valve-zone", "bring": true },
+    { "id": "bru", "kind": "meet", "who": "bru", "at": "village", "job": "village-water" },
+    { "id": "code", "kind": "listen", "place": "kessel-antenna1", "zone": "kessel-antenna1", "radius": 260, "seconds": 30, "maxSpeed": 30, "advice": "owl" }
+  ],
+  "talks": {
+    "open": ["juana", "juana", "juana", "juana", "juana"],
+    "wait": ["juana"],
+    "bring-valve": ["juana", "juana"],
+    "done": ["juana", "juana", null],
+    "bru-ask": ["bru", "bru", "bru"],
+    "bru-wait": ["bru"],
+    "bru-done": ["bru", "bru", "bru"]
+  },
+  "unlocks": ["shipyard"]
+}

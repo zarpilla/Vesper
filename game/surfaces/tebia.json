@@ -1,0 +1,23 @@
+{
+  "_": "La superfície de la Lluna Tèbia: una regió feta a mà (no el planeta sencer). Les mides són en metres; el terreny es fa amb soroll i aquests paràmetres (vegeu vol/src/superficie.ts).",
+  "size": 12000,
+  "segments": 480,
+  "playable": 3900,
+  "ceiling": 2000,
+  "gravity": 3.4,
+  "water": 30,
+  "clouds": {"low": 900, "high": 1250},
+  "weather": {
+    "wet": {"zenith": "#4e4a8a", "horizon": "#c8c0dc", "fog": [500, 7500], "stars": 0, "sun": 2.6},
+    "dry": {"zenith": "#120f26", "horizon": "#b39a9c", "fog": [1200, 11000], "stars": 0.7, "sun": 3.4}
+  },
+  "sky": {"planet": "ferrum", "radius": 12000, "dir": [0.95, 0.62, 0.05], "distance": 46000, "rotation": [0.4, 2.1, 0.2], "fallbackColor": "#9a4a34"},
+  "terrain": {
+    "base": {"height": 210, "amp": 110, "scale": 1600, "offset": [3.1, -1.7], "detail": {"amp": 16, "scale": 170}},
+    "edges": {"from": 3300, "to": 5300, "height": 260, "ridge": 700, "scale": 1100},
+    "ranges": [{"from": -500, "to": -2600, "height": 420, "scale": 900, "offset": 7, "edgeFade": 0.5}],
+    "river": {"curve": [[620, 1300, 0.4], [240, 470, 1.3]], "wobble": 40, "floor": 18, "banks": [55, 250]}
+  },
+  "village": {"pos": [1400, 230, 900], "plateau": [230, 460], "padRadius": 16},
+  "tower": {"pos": [-1300, -2600], "hill": [40, 140], "hp": 120, "height": 190, "radius": 22}
+}

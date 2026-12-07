@@ -26,6 +26,16 @@ export class Input {
   readonly mouse = { x: 0, y: 0, active: false, fire: false, boost: false };
   mouseSteer = true;
   invert = false;
+  /** La vista des de la cabina (V, o clicar la palanca dreta); si no, la de fora. Es guarda a `vesper.view`. */
+  cockpit = localStorage.getItem('vesper.view') === 'cockpit';
+  /** Ha canviat la vista en aquest pas (per avisar-ne). */
+  viewChanged = false;
+
+  toggleView() {
+    this.cockpit = !this.cockpit;
+    this.viewChanged = true;
+    localStorage.setItem('vesper.view', this.cockpit ? 'cockpit' : 'outside');
+  }
   throttle = 0.6;
   device: Device = 'keyboard';
   private readonly stick = { id: -1, ox: 0, oy: 0, x: 0, y: 0 };
@@ -40,6 +50,7 @@ export class Input {
       this.device = 'keyboard';
       if (e.code === 'KeyM' && !e.repeat) this.mouseSteer = !this.mouseSteer;
       if (e.code === 'KeyY' && !e.repeat) this.invert = !this.invert;
+      if (e.code === 'KeyV' && !e.repeat) this.toggleView();
     });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
     addEventListener('blur', () => {
@@ -173,6 +184,7 @@ export class Input {
       if (now[9] && !this.padPrev[9]) f.pause = true;
       if (now[3] && !this.padPrev[3]) f.cruise = true;
       if (now[8] && !this.padPrev[8]) f.map = true;
+      if (now[11] && !this.padPrev[11]) this.toggleView();
       this.padPrev = now;
       break;
     }

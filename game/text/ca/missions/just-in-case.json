@@ -1,13 +1,13 @@
 {
   "title": "Per si de cas",
-  "summary": "La Vet necessita peces del cinturó de Ferrum. Busca-les entre les roques i torna a la Cantimplora: t'hi acobles a la mànega de repostatge, a poc a poc.",
+  "summary": "La Vet necessita peces del cinturó de Ferrum. Amb el Corb marí, el seu arrossegador, busca-les entre les roques i torna a la Cantimplora: t'hi acobles a la mànega de repostatge, a poc a poc.",
   "objectives": {
     "pieces": "Recull les sis peces del cinturó, entre les roques",
     "return": "Torna a la Cantimplora",
     "dock": "Acobla't a la mànega de la Cantimplora: el morro dins la cistella, recta i a poc a poc"
   },
   "radio": {
-    "vet-p-list": "{callsign}, aquí la Vet. Necessito peces del cinturó de Ferrum. Sis. Ni una més.",
+    "vet-p-list": "{callsign}, aquí la Vet. Necessito peces del cinturó de Ferrum. Sis. Ni una més. Per això el Corb marí: té coberta.",
     "iri-p-bridge": "Jo em quedo al pont. Algú ha de vigilar el cafè.",
     "vet-p-rocks": "Les peces brillen groc. Les roques no brillen, però piquen. Compte.",
     "vet-p-one": "Una! És una vàlvula. O un formatge. Ja ho miraré.",

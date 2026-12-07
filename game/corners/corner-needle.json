@@ -1,0 +1,33 @@
+{
+  "id": "corner-needle",
+  "season": "corner",
+  "number": 0,
+  "corner": {
+    "module": "fine-fins",
+    "gold": 30
+  },
+  "start": {
+    "place": "corner-needle",
+    "facing": "corner-needle-start"
+  },
+  "ship": {
+    "level": 1
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "corner-needle",
+  "phases": [
+    {
+      "id": "rings",
+      "rings": "corner-needle",
+      "doneWhen": {
+        "rings": "corner-needle"
+      }
+    }
+  ],
+  "onEnd": []
+}

@@ -1,0 +1,63 @@
+{
+  "id": "sim-sting",
+  "season": "simulator",
+  "number": 7,
+  "simulator": {
+    "gold": 35,
+    "silver": 55,
+    "bronze": 90,
+    "merit": 1
+  },
+  "start": {
+    "place": "sim-sting",
+    "facing": "sim-sting-watch",
+    "radio": [
+      "vet-sim-sting"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "sting"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "sim-sting",
+  "phases": [
+    {
+      "id": "drones",
+      "waves": [
+        {
+          "at": 2,
+          "ships": {
+            "guard": 2
+          },
+          "from": "sim-sting-drones"
+        },
+        {
+          "at": 20,
+          "ships": {
+            "guard": 2
+          },
+          "from": "sim-sting-drones"
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "wavesDone": true
+          },
+          {
+            "stunned": 4
+          }
+        ]
+      }
+    }
+  ],
+  "onEnd": []
+}

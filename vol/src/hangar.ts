@@ -19,10 +19,17 @@ import type { Conversations } from './converses';
 import { ABILITY, ABILITY_DESC, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseHours } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
-import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, simHours } from './partida';
+import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, simHours, actOf, actName, ROMAN, nextStory } from './partida';
 import type { Season } from './partida';
 import { shipModel } from './ships';
 import { character, t, missionKey } from './text';
+import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
+import { CORNER_SPOTS, DROPS, DROPS_PER_PATCH, RECORDINGS, dropsFound, dropsLeft } from './descobertes';
+import type { Person } from './objectius';
+import { Person as Figure, SPOTS } from './persones';
+
+/** Metres de persona per unitat de l'hangar (la nau fa 1,6 unitats d'ample). */
+const HUMAN = 0.24;
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -52,8 +59,8 @@ export interface HangarHost {
   dryMoon(): boolean;
 }
 
-export type Tab = 'ships' | 'modules' | 'board' | 'simulator' | 'log' | 'map';
-const TABS: [Tab, string][] = [['ships', t('ui.hangar.tabs.ships')], ['modules', t('ui.hangar.tabs.modules')], ['board', t('ui.hangar.tabs.board')], ['simulator', t('ui.hangar.tabs.simulator')], ['log', t('ui.hangar.tabs.log')], ['map', t('ui.hangar.tabs.map')]];
+export type Tab = 'ships' | 'modules' | 'board' | 'notebook' | 'simulator' | 'log' | 'map';
+const TABS: [Tab, string][] = [['ships', t('ui.hangar.tabs.ships')], ['modules', t('ui.hangar.tabs.modules')], ['board', t('ui.hangar.tabs.board')], ['notebook', t('ui.hangar.tabs.notebook')], ['simulator', t('ui.hangar.tabs.simulator')], ['log', t('ui.hangar.tabs.log')], ['map', t('ui.hangar.tabs.map')]];
 
 /** El que fa un mòdul, en paraules («+8% velocitat · +12% acceleració»). */
 export function moduleEffect(m: Module | undefined): string {
@@ -115,12 +122,23 @@ function button(text: string, doIt: () => void, cls = 'hgbtn', disabled = false)
 /** Una targeta de missió (per al tauler i el diari). */
 function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?: HTMLElement[]; compact?: boolean } = {}): HTMLElement {
   const st = missionStatus(tp, m);
-  const c = el('article', `hgmission ${st.state}`);
+  const long = m.length === 'long';
+  const half = st.state !== 'done' ? actOf(tp, m) : 0;
+  const c = el('article', `hgmission ${st.state}${long ? ' long' : ''}`);
   const cap = el('div', 'hgmcap');
   cap.append(el('span', `tag ${isJob(m) ? 'job' : 'story'}`, isJob(m) ? t('ui.hangar.card.job') : t('ui.hangar.card.story', { number: m.number })));
+  // Quant dura (les llargues, en taronja, amb els actes); i si és a mitges, on es reprèn.
+  if (m.minutes && st.state !== 'done')
+    cap.append(el('span', `len${long ? ' long' : ''}`, half ? t('ui.hangar.card.halfway', { act: actName(m, half) }) : t(m.acts ? 'ui.hangar.card.minutesActs' : 'ui.hangar.card.minutes', { min: m.minutes[0], max: m.minutes[1], acts: m.acts?.length ?? 0 })));
   cap.append(el('span', `state ${st.state}`, t(`ui.hangar.card.state.${st.state}`)));
   c.append(cap, el('h3', '', t(missionKey(m.id, 'title'))));
+  if (m.acts && m.acts.length > 1 && st.state !== 'done') {
+    const strip = el('div', 'hgacts');
+    m.acts.forEach((a, i) => strip.append(el('span', i < half ? 'fet' : i === half && half ? 'ara' : '', `${ROMAN[i] ?? i + 1} · ${t(missionKey(m.id, 'acts', a.id))}`)));
+    c.append(strip);
+  }
   if (!opts.compact) c.append(el('p', '', t(missionKey(m.id, 'summary'))));
+  if (long && !opts.compact && st.state !== 'done') c.append(el('p', 'longnote', t('ui.hangar.card.longNote')));
   const dl = el('dl');
   const row = (k: string, v: string) => {
     dl.append(el('dt', '', k), el('dd', '', v));
@@ -168,6 +186,84 @@ export function renderLog(box: HTMLElement, tp: Season) {
   for (const id of Object.keys(STATIONS)) section(t('ui.hangar.log.jobs', { station: stationName(id) }), MISSIONS.filter((m) => isJob(m) && m.station === id));
 }
 
+
+/**
+ * El quadern: els objectius que tens (el seguit, primer), amb les coses que demana cada un i com van. També surt en
+ * vol (vegeu main.ts). Si no hi ha cap objectiu obert, la història: la missió que toca, i on.
+ */
+export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void, play?: (node: string) => void) {
+  const fol = followed(tp);
+  const act = activeObjectives(tp).sort((a, b) => Number(b === fol) - Number(a === fol));
+  if (!act.length) {
+    const h = nextStory(tp);
+    box.append(el('p', 'hgempty', h?.station ? t('ui.notebook.storyNext', { mission: missionName(h), station: fromStation(h.station) }) : t('ui.notebook.empty')));
+  }
+  for (const o of act) {
+    const s = stateOf(tp, o);
+    const c = el('article', `hgobjective${o === fol ? ' followed' : ''}`);
+    const head = el('div', 'hgobjhead');
+    const txt = el('div');
+    txt.append(
+      el('p', 'kicker', `${t(`ui.notebook.${o.kind}`)} · ${t('ui.notebook.from', { who: character(o.giver.who)?.name ?? o.giver.who, station: stationName(o.giver.at) })}`),
+      el('h3', '', s.given ? `${objectiveTitle(o)} · ${progress(tp, o)}` : objectiveTitle(o)),
+    );
+    head.append(txt);
+    if (o === fol) head.append(el('span', 'hgfollowing', t('ui.notebook.following')));
+    else
+      head.append(
+        button(t('ui.notebook.follow'), () => {
+          tp.follow = o.id;
+          changed();
+        }),
+      );
+    c.append(head);
+    const ul = el('ul', 'hgneeds');
+    if (!s.given) ul.append(el('li', 'next', objectiveStep(tp, o).text));
+    else
+      for (const n of o.needs) {
+        const done = needDone(s, n) && !s.carry.includes(n.id);
+        const li = el('li', done ? 'done' : '');
+        li.append(el('b', '', needTitle(o, n)));
+        if (!done) {
+          const step = needStep(tp, o, n);
+          li.append(el('span', '', step.text !== needTitle(o, n) ? step.text : t(`objectives.${o.id}.needs.${n.id}.hint`)));
+          if (n.advice) li.append(el('span', 'advice', t('ui.notebook.advice', { ship: shipClassName(n.advice) })));
+        }
+        ul.append(li);
+      }
+    c.append(ul);
+    box.append(c);
+  }
+  // Els racons que has vist, les gravacions que has escoltat i les gotes.
+  const seen = CORNER_SPOTS.filter((c) => tp.cornersSeen?.includes(c.id));
+  if (seen.length) {
+    box.append(el('h4', '', t('ui.notebook.corners', { n: seen.filter((c) => tp.corners?.[c.id]).length, total: seen.length })));
+    const ul = el('ul', 'hgneeds hglist2');
+    for (const c of seen) {
+      const best = tp.corners?.[c.id];
+      const li = el('li', best ? 'done' : '');
+      li.append(el('b', '', t(missionKey(c.id, 'title'))), el('span', '', best ? t('ui.notebook.cornerBest', { time: mmss(best.time) }) : t('ui.notebook.cornerTodo', { module: c.mission.corner?.module ? t(`modules.${c.mission.corner.module}`) : '' })));
+      ul.append(li);
+    }
+    box.append(ul);
+  }
+  const heard = RECORDINGS.filter((r) => tp.recordings?.includes(r.id));
+  box.append(el('h4', '', t('ui.notebook.recordings', { n: heard.length, total: RECORDINGS.length })));
+  if (!heard.length) box.append(el('p', 'hgempty', t('ui.notebook.noRecordings')));
+  else {
+    const ul = el('ul', 'hgneeds hglist2');
+    for (const r of heard) {
+      const li = el('li', 'done');
+      li.append(el('b', '', t(`recordings.${r.id}.title`)));
+      if (play) li.append(button(t('ui.notebook.play'), () => play(`rec:${r.id}`), 'hgbtn small'));
+      ul.append(li);
+    }
+    box.append(ul);
+  }
+  box.append(el('h4', '', t('ui.notebook.drops', { n: dropsFound(tp), total: DROPS.length })));
+  box.append(el('p', 'hgempty', t(dropsLeft(tp) >= DROPS_PER_PATCH ? 'ui.notebook.dropsVet' : 'ui.notebook.dropsHint', { left: dropsLeft(tp), per: DROPS_PER_PATCH })));
+}
+
 export class Hangar {
   private station = '';
   private tab: Tab = 'ships';
@@ -193,6 +289,12 @@ export class Hangar {
   /** La pestanya d'abans d'obrir el mapa (B, al comandament, hi torna). */
   private beforeMap: Tab = 'board';
   private padPrev: boolean[] = [];
+  /** Les persones de l'hangar (en 3D), amb el nom a sobre (un botó, a #hgpeople). */
+  private readonly crowd = new THREE.Group();
+  private figures: { p: Person; fig: Figure; label: HTMLElement }[] = [];
+  private crowdKey = '';
+  /** A quin costat de la plataforma són les persones (1 o −1): el que es veu a la pantalla. Es tria en obrir. */
+  private crowdSide = 0;
 
   constructor(private readonly tp: Season, private readonly host: HangarHost) {
     const tabs = $('hgtabs');
@@ -228,6 +330,7 @@ export class Hangar {
     shadow.position.y = 0.005;
     this.support.add(shadow);
     this.scene.add(this.support);
+    this.scene.add(this.crowd);
     const cv = $('hgcv') as HTMLCanvasElement;
     cv.addEventListener('pointerdown', (e) => {
       this.drag = e.clientX;
@@ -238,11 +341,25 @@ export class Hangar {
       this.turn += (e.clientX - this.drag) * 0.01;
       this.drag = e.clientX;
     });
-    cv.addEventListener('pointerup', () => (this.drag = null));
+    let down: [number, number] | null = null;
+    cv.addEventListener('pointerdown', (e) => (down = [e.clientX, e.clientY]));
+    cv.addEventListener('pointerup', (e) => {
+      this.drag = null;
+      // (un clic, sense arrossegar, damunt d'una persona: hi parles)
+      if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) {
+        const r = cv.getBoundingClientRect();
+        const ray = new THREE.Raycaster();
+        ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera);
+        const hit = ray.intersectObject(this.crowd, true)[0];
+        const f = hit && this.figures.find((x) => x.p.who === hit.object.userData.who);
+        if (f) this.talk(f.p);
+      }
+      down = null;
+    });
     addEventListener('keydown', (e) => {
       if (!this.isOpen || this.converses?.active) return;
       if (e.code === 'Escape' && !this.converses?.blocking) this.host.leave();
-      const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6'].indexOf(e.code);
+      const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7'].indexOf(e.code);
       if (i >= 0) this.goTab(TABS[i]![0]);
       if (e.code === 'KeyM') this.goTab(this.tab === 'map' ? this.beforeMap : 'map');
     });
@@ -276,6 +393,8 @@ export class Hangar {
 
   openUp(station: string, tab: Tab = 'board', warning: string | null = null) {
     this.station = station;
+    this.crowdKey = '-';
+    this.crowdSide = 0;
     this.tab = tab;
     this.sel = null;
     this.warning = warning;
@@ -371,6 +490,9 @@ export class Hangar {
     leave.classList.toggle('waiting', waiting);
     leave.setAttribute('aria-disabled', String(waiting));
     leave.title = waiting ? t('ui.hangar.answerRadioFirst') : '';
+    // (sense cap missió acceptada, no vas enlloc en concret: surts a volar)
+    leave.textContent = tp.accepted ? t('ui.page.hangar.exit') : t('ui.hangar.exitFly');
+    this.paintPeople();
     const box = $('hgpanel');
     // La fitxa de la nau, a dalt de les pestanyes de la nau; a les altres, no hi és (es veu la nau i prou).
     // (es treu del tauler abans de buidar-lo: si no, se'n va amb la resta i ja no es troba)
@@ -383,12 +505,78 @@ export class Hangar {
     if (this.tab === 'ships') this.paintShips(box);
     else if (this.tab === 'modules') this.paintModules(box);
     else if (this.tab === 'board') this.paintBoard(box);
+    else if (this.tab === 'notebook')
+      renderNotebook(box, tp, () => this.save(), (node) => {
+        if (!this.converses?.active) this.converses?.begin([{ id: node, node, repeat: true }]);
+      });
     else if (this.tab === 'simulator') this.paintSimulator(box);
     else if (this.tab === 'map') this.paintMap(box);
     else renderLog(box, tp);
     if (this.tab !== 'map') this.mapCv = null;
     box.classList.toggle('map', this.tab === 'map');
     this.paintShip();
+  }
+
+  /**
+   * Les persones de l'hangar, en silueta a contrallum, a l'esquerra de la nau: les que tenen alguna cosa a veure amb
+   * un objectiu del quadern (vegeu objectius.ts). Un clic, i parlen per la ràdio de l'estació.
+   */
+  private paintPeople() {
+    const people = [...peopleAt(this.tp, this.station), ...this.vetDrops()];
+    const key = people.map((p) => `${p.who}:${p.node}`).join(',');
+    if (key === this.crowdKey) return;
+    this.crowdKey = key;
+    const box = $('hgpeople');
+    box.replaceChildren();
+    const keep = new Map(this.figures.map((x) => [x.p.who, x.fig]));
+    this.crowd.clear();
+    this.figures = people.slice(0, SPOTS.length).map((p, i) => {
+      const fig = keep.get(p.who) ?? new Figure(p.who, p.color);
+      const [x, z] = SPOTS[i]!;
+      fig.group.position.set(x * (this.crowdSide || 1), 0, z);
+      fig.group.scale.setScalar(HUMAN * fig.k);
+      // (miren cap a la nau, una mica girades cap a tu)
+      fig.group.rotation.y = Math.atan2(-x, -z) * 0.5 + 0.35;
+      this.crowd.add(fig.group);
+      const label = button('', () => this.talk(p), `hgperson${p.news ? ' news' : ''}`);
+      label.style.setProperty('--rim', p.color);
+      label.textContent = p.name;
+      label.title = p.news ? `${t('ui.notebook.talk', { who: p.name })} · ${t('ui.notebook.news')}` : t('ui.notebook.talk', { who: p.name });
+      box.append(label);
+      return { p, fig, label };
+    });
+  }
+
+
+  /** La Vet, si tens prou gotes: te les canvia per un pedaç a la nau que pilotes. */
+  private vetDrops(): Person[] {
+    if (dropsLeft(this.tp) < DROPS_PER_PATCH) return [];
+    const c = character('vet')!;
+    return [
+      {
+        who: 'vet',
+        name: c.name,
+        color: c.color,
+        node: 'drops:vet',
+        news: true,
+        act: () => {
+          this.tp.dropsSpent = (this.tp.dropsSpent ?? 0) + DROPS_PER_PATCH;
+          const n = activeShip(this.tp);
+          (n.patches ??= []).push(Math.floor(Math.random() * 2 ** 31));
+          this.host.equip();
+          return t('ui.notebook.patch', { n: DROPS_PER_PATCH, ship: shipClassName(n.cls) });
+        },
+      },
+    ];
+  }
+
+  /** Parla amb una persona: diu la seva conversa i apunta el que canvia (al quadern). */
+  private talk(p: Person) {
+    if (this.converses?.active) return;
+    const warning = p.act();
+    this.converses?.begin([{ id: p.node, node: p.node, repeat: true }]);
+    if (warning) this.warning = warning;
+    this.save();
   }
 
   /** La pestanya Mapa: el mapa del sistema, que el joc dibuixa a cada fotograma (vegeu `frame`). */
@@ -591,7 +779,13 @@ export class Hangar {
       }
       const act = activeShip(tp);
       const change = r.ship?.id !== act.id;
-      b = button(change ? t('ui.hangar.board.acceptWith', { ship: shipName(r.cls) }) : t('ui.hangar.board.accept'), () => this.accept(m), 'hgbtn go2', !!acc);
+      const half = actOf(tp, m);
+      b = button(
+        half ? t('ui.hangar.board.continue', { act: actName(m, half) }) : change ? t('ui.hangar.board.acceptWith', { ship: shipName(r.cls) }) : t('ui.hangar.board.accept'),
+        () => this.accept(m),
+        'hgbtn go2',
+        !!acc,
+      );
       if (acc) b.title = t('ui.hangar.board.alreadyAccepted');
       box.append(missionCard(tp, m, { station: this.station, actions: [b] }));
     }
@@ -710,6 +904,28 @@ export class Hangar {
       if (this.drag === null) this.turn += dt * 0.35;
       this.support.rotation.y = this.turn;
       this.fits(cv, w, h);
+      // Les persones respiren, i el nom els va a sobre del cap. (el primer cop, es mira a quin costat de la plataforma
+      // es veuen: si a l'esquerra no hi caben, a la dreta)
+      const v = new THREE.Vector3();
+      if (!this.crowdSide && this.figures.length) {
+        this.camera.updateMatrixWorld();
+        const inside = (side: number) => SPOTS.filter(([x, z]) => {
+          v.set(x * side, 0.3, z).project(this.camera);
+          return v.x > -0.9 && v.x < 0.9 && v.y > -0.9 && v.y < 0.9;
+        }).length;
+        this.crowdSide = inside(1) >= inside(-1) ? 1 : -1;
+        this.figures.forEach((f, i) => {
+          const [x, z] = SPOTS[i]!;
+          f.fig.group.position.set(x * this.crowdSide, 0, z);
+          f.fig.group.rotation.y = Math.atan2(-x * this.crowdSide, -z) * 0.5 + 0.35 * this.crowdSide;
+        });
+      }
+      for (const f of this.figures) {
+        f.fig.update(now / 1000);
+        v.set(0, f.fig.top * HUMAN + 0.04, 0).add(f.fig.group.position).project(this.camera);
+        f.label.style.left = `${((v.x + 1) / 2) * w}px`;
+        f.label.style.top = `${((1 - v.y) / 2) * h}px`;
+      }
       this.renderer.render(this.scene, this.camera);
     }
     requestAnimationFrame(() => this.frame());

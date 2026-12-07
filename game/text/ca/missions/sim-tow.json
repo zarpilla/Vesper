@@ -1,0 +1,17 @@
+{
+  "title": "Remolc",
+  "summary": "Un dipòsit de pràctica, ple d'aigua, surant al camp de proves. Enganxa'l amb el cable i porta'l fins a la boia. Com més fort el remolc, menys pesa (l'Escarabat ni el nota).",
+  "objectives": {
+    "find": "Acosta't al dipòsit (el llum verd)",
+    "carry": "Enganxa'l (E) i porta'l a la boia"
+  },
+  "objects": {
+    "tank": {
+      "name": "Dipòsit de pràctica",
+      "phrase": "el dipòsit"
+    }
+  },
+  "radio": {
+    "vet-sim-tow": "Un dipòsit ple pesa més que tu. No estiris de cop: deixa que el cable es tensi i després accelera."
+  }
+}

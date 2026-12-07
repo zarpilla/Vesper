@@ -1,0 +1,10 @@
+{
+  "title": "Drons",
+  "summary": "Quatre drons de pràctica, programats com les guardes de la Kessel. Amb la Vespa, el fibló els apaga els motors uns segons. No es destrueixen: es deixen a la deriva.",
+  "objectives": {
+    "drones": "Apaga els motors de quatre drons amb el fibló (clic o Espai)"
+  },
+  "radio": {
+    "vet-sim-sting": "El fibló s'ha de clavar de prop. Deixa que vinguin, gira, i pica."
+  }
+}

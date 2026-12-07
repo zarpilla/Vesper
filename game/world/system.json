@@ -1,0 +1,65 @@
+{
+  "_": "El sistema de Vesper: els planetes i les zones. Cada zona (game/world/<zona>.json) té els seus llocs, models, rutes, roques i peces. L'ordre de les zones importa: les roques es fan en aquest ordre, amb la mateixa llavor.",
+  "planets": [
+    {
+      "id": "ferrum",
+      "radius": 2400,
+      "pos": [-3200, -1900, -4200],
+      "rotation": [0.3, 1.2, 0.1],
+      "texture": "ferrum",
+      "relief": 4,
+      "fallback": {"rocky": {"detail": 5, "amp": 0.035, "dark": "#7a3b2e", "light": "#b5653f", "seed": 1}},
+      "atmosphere": {"color": "#ffb38a", "thickness": 1.04, "force": 1.1},
+      "turn": 0.003,
+      "mapColor": "#b5653f"
+    },
+    {
+      "id": "tebia",
+      "radius": 520,
+      "pos": [1900, 650, -3000],
+      "rotation": [0.2, 2.2, 0],
+      "texture": "lluna-tebia",
+      "relief": 3,
+      "fallback": {"rocky": {"detail": 3, "amp": 0.08, "dark": "#5b5288", "light": "#8a82b4", "seed": 7}},
+      "atmosphere": {"color": "#9fd8ff", "thickness": 1.12, "force": 1.1, "power": 2.4, "rain": true, "pulse": true},
+      "clouds": {"seed": 3.7, "turn": 0.012},
+      "mapColor": "#8a82b4"
+    },
+    {
+      "id": "helix",
+      "radius": 3600,
+      "pos": [9000, 1800, -14000],
+      "rotation": [0, 0, 0.25],
+      "texture": "helix",
+      "relief": 0,
+      "fallback": {"gas": true},
+      "atmosphere": {"color": "#ff9a7a", "thickness": 1.035, "force": 0.9},
+      "rings": {"inner": 4400, "outer": 7000, "tilt": 1.150796},
+      "turn": 0.004,
+      "mapColor": "#d9705a"
+    },
+    {
+      "id": "gris",
+      "radius": 380,
+      "pos": [5200, 700, -8600],
+      "texture": "lluna-gris",
+      "relief": 2,
+      "fallback": {"rocky": {"detail": 2, "amp": 0.08, "dark": "#4a4850", "light": "#8a8690", "seed": 5}},
+      "atmosphere": {"color": "#9fd8ff", "thickness": 1.1, "force": 0.8, "power": 2.6, "rain": true, "hidden": true},
+      "clouds": {"seed": 11.3, "threshold": 0.4, "turn": 0.015},
+      "mapColor": "#7a7680"
+    },
+    {
+      "id": "terra2",
+      "radius": 1500,
+      "pos": [5200, 3600, 16500],
+      "rotation": [0, 2.4, 0],
+      "texture": "terra2",
+      "relief": 1,
+      "fallback": {"rocky": {"detail": 3, "amp": 0.03, "dark": "#b5854e", "light": "#e0bc80", "seed": 3}},
+      "atmosphere": {"color": "#ffd9a0", "thickness": 1.05, "force": 1.1},
+      "mapColor": "#d2a466"
+    }
+  ],
+  "zones": ["ferrum-belt", "simulator", "tebia", "gris", "terra2"]
+}

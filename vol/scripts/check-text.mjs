@@ -8,9 +8,9 @@
  *
  * Per convenció (vegeu vol/src/text.ts), cada missió (game/missions, game/simulator) demana a
  * missions/<id>.json: `title`, `summary`, `objectives.<fase>` per a cada fase, `choices.<fase>.question` i una opció per
- * a cada opció de la decisió, `objects.<id>.name`, `targets.<id>`, `show.<valor>`, i que les línies de ràdio que diu
+ * a cada opció de la decisió, `objects.<id>.name`, `targets.<id>`, `acts.<id>`, `show.<valor>`, i que les línies de ràdio que diu
  * existeixin (a la missió o a radio.json). Les converses (game/conversations.json) demanen el text de cada línia i de
- * cada opció; els personatges que parlen, el seu nom; les naus, estacions, mòduls i accions, el seu.
+ * cada opció; els objectius (game/objectives), el títol, els passos, les coses i les converses; els personatges que parlen, el seu nom; les naus, estacions, mòduls i accions, el seu.
  * Surt amb 1 si falta alguna cosa.
  */
 import fs from 'node:fs';
@@ -55,7 +55,7 @@ function required() {
         else walkRadio(v, from);
       }
   };
-  for (const dir of ['missions', 'simulator']) {
+  for (const dir of ['missions', 'simulator', 'corners']) {
     for (const f of fs.readdirSync(path.join(GAME, dir)).filter((x) => x.endsWith('.json'))) {
       const m = read(path.join(GAME, dir, f));
       const from = `${dir}/${f}`;
@@ -73,6 +73,7 @@ function required() {
       }
       for (const o of m.objects ?? []) need(k('objects', o.id, 'name'), from);
       for (const b of m.targets ?? []) need(k('targets', b.id), from);
+      for (const a of m.acts ?? []) need(k('acts', a.id), from);
       for (const x of m.show ?? []) need(k('show', x.state), from);
       walkRadio(m, from);
     }
@@ -91,6 +92,33 @@ function required() {
         if (who) need(`characters.${who}`, from);
       });
     });
+  }
+  // El que es troba pel món (game/world): el títol de cada gravació, i les seves línies de ràdio; els racons, com a missions.
+  for (const f of fs.readdirSync(path.join(GAME, 'world')).filter((x) => x.endsWith('.json'))) {
+    const z = read(path.join(GAME, 'world', f));
+    for (const r of z.recordings ?? []) {
+      need(`recordings.${r.id}.title`, `world/${f}`);
+      walkRadio(r, `world/${f}`);
+    }
+  }
+  need('drops.vet.0', 'descobertes.ts');
+  need('drops.vet.1', 'descobertes.ts');
+  // Els objectius del quadern: el títol, els passos, cada cosa, i cada línia de cada conversa (vegeu vol/src/objectius.ts).
+  for (const f of fs.readdirSync(path.join(GAME, 'objectives')).filter((x) => x.endsWith('.json'))) {
+    const o = read(path.join(GAME, 'objectives', f));
+    const from = `objectives/${f}`;
+    const k = (...p) => ['objectives', o.id, ...p].join('.');
+    for (const x of ['title', 'meet', 'back']) need(k(x), from);
+    for (const n of o.needs) {
+      need(k('needs', n.id, 'title'), from);
+      need(k('needs', n.id, 'hint'), from);
+      if (n.bring) need(k('needs', n.id, 'carry'), from);
+    }
+    for (const [talk, who] of Object.entries(o.talks))
+      who.forEach((w, i) => {
+        need(k('talks', talk, String(i)), from);
+        if (w) need(`characters.${w}`, from);
+      });
   }
   const fleet = read(path.join(GAME, 'fleet.json'));
   for (const c of Object.keys(fleet.ships)) for (const p of ['name', 'withArticle', 'role', 'desc']) need(`ships.${c}.${p}`, 'fleet.json');
@@ -118,7 +146,7 @@ for (const lang of langs) {
   const tab = lang === BASE ? base : table(lang);
   console.log(`${lang}: ${tab.size} textos`);
   report('falten (les dades els demanen)', [...req].filter(([k]) => !tab.has(k)).map(([k, from]) => `${k}  ← ${from}`));
-  const radioKeys = new Set([...tab.keys()].map((k) => /^(?:missions\.[^.]+\.)?radio\.(.+)$/.exec(k)?.[1]).filter(Boolean));
+  const radioKeys = new Set([...tab.keys()].map((k) => /^(?:(?:missions|recordings)\.[^.]+\.)?radio\.(.+)$/.exec(k)?.[1]).filter(Boolean));
   report('línies de ràdio que no existeixen', [...radio].filter(([id]) => !radioKeys.has(id)).map(([id, from]) => `${id}  ← ${from}`));
   report('personatges de la ràdio sense nom', [...new Set([...radioKeys].map((id) => id.split('-')[0]))].filter((w) => !tab.has(`characters.${w}`)));
   if (lang !== BASE) {

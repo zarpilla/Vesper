@@ -1,5 +1,5 @@
 /**
- * El so, tot sintetitzat amb Web Audio (cap fitxer): el motor de la Gavina, el turbo i el creuer, la tensió quan et
+ * El so, tot sintetitzat amb Web Audio (cap fitxer): el motor de la nau, el turbo i el creuer, la tensió quan et
  * cacen, i els efectes (anells, peces, trets de les guardes, cops, xocs, alarma, ràdio, vàlvules, la mànega...).
  *
  * El navegador no deixa sonar res fins que la persona toca alguna cosa: `desperta()` es crida a cada tecla o clic.
@@ -17,6 +17,8 @@ export interface Continuous {
   cruise: boolean;
   /** Acoblada a la mànega: passa l'aire. */
   air: boolean;
+  /** 0..1: quant gires (els propulsors de maniobra). */
+  turn: number;
   /** 0..1: com d'a prop et cacen (les guardes que et busquen). */
   tension: number;
 }
@@ -26,8 +28,10 @@ export class So {
   private master!: GainNode;
   private sfx!: GainNode;
   private noise!: AudioBuffer;
-  private motor: { o1: OscillatorNode; o2: OscillatorNode; sub: OscillatorNode; filt: BiquadFilterNode; g: GainNode; buf: BiquadFilterNode; bg: GainNode; cre: OscillatorNode; cg: GainNode; air: BiquadFilterNode; ag: GainNode; ten: OscillatorNode; tg: GainNode; tlfo: GainNode } | null = null;
+  private motor: { o1: OscillatorNode; o2: OscillatorNode; sub: OscillatorNode; filt: BiquadFilterNode; g: GainNode; buf: BiquadFilterNode; bg: GainNode; wh: OscillatorNode; wg: GainNode; rcs: BiquadFilterNode; rg: GainNode; cre: OscillatorNode; cg: GainNode; air: BiquadFilterNode; ag: GainNode; ten: OscillatorNode; tg: GainNode; tlfo: GainNode } | null = null;
   private last = new Map<string, number>();
+  /** Quant giraves al pas d'abans (per al buf dels propulsors en començar a girar). */
+  private puffWas = 0;
   muted = localStorage.getItem(KEY) === '0';
 
   /** Crea (o reprèn) l'àudio: cal un gest de la persona. */
@@ -42,7 +46,11 @@ export class So {
       const comp = ctx.createDynamicsCompressor();
       comp.threshold.value = -14;
       comp.ratio.value = 4;
-      this.master.connect(comp).connect(ctx.destination);
+      // Des de la cabina, el so arriba apagat, a través del buc (vegeu `cabin`).
+      this.cab = ctx.createBiquadFilter();
+      this.cab.type = 'lowpass';
+      this.cab.frequency.value = this.inCabin ? 1500 : 20000;
+      this.master.connect(this.cab).connect(comp).connect(ctx.destination);
       this.sfx = ctx.createGain();
       this.sfx.connect(this.master);
       this.noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
@@ -58,6 +66,15 @@ export class So {
     localStorage.setItem(KEY, this.muted ? '0' : '1');
     if (this.ctx) this.master.gain.setTargetAtTime(this.muted ? 0 : 0.7, this.ctx.currentTime, 0.05);
     return this.muted;
+  }
+
+  private cab: BiquadFilterNode | null = null;
+  private inCabin = false;
+  /** La vista des de la cabina: tot sona més apagat (els aguts no passen el buc). */
+  cabin(on: boolean) {
+    if (on === this.inCabin) return;
+    this.inCabin = on;
+    if (this.cab && this.ctx) this.cab.frequency.setTargetAtTime(on ? 1500 : 20000, this.ctx.currentTime, 0.15);
   }
 
   private paused = false;
@@ -80,29 +97,45 @@ export class So {
     const c = this.ctx!;
     const g = c.createGain();
     g.gain.value = 0;
+    // El reactor: un brunzit greu i llis (sinus i triangle, filtrats), sense el rugit d'un motor d'avió. Se sent com
+    // des de dins del buc: les freqüències altes no hi arriben.
     const filt = c.createBiquadFilter();
     filt.type = 'lowpass';
-    filt.frequency.value = 300;
-    filt.Q.value = 2;
+    filt.frequency.value = 260;
+    filt.Q.value = 0.7;
     const o1 = c.createOscillator(), o2 = c.createOscillator(), sub = c.createOscillator();
-    o1.type = 'sawtooth';
-    o2.type = 'sawtooth';
+    o1.type = 'sine';
+    o2.type = 'triangle';
     sub.type = 'sine';
     const og = c.createGain();
-    og.gain.value = 0.25;
-    o1.connect(og);
-    o2.connect(og);
-    og.connect(filt);
+    og.gain.value = 0.35;
+    o1.connect(filt);
+    o2.connect(og).connect(filt);
     sub.connect(filt);
     filt.connect(g).connect(this.master);
-    // L'empenta: soroll filtrat (més fort amb el gas i el turbo).
+    // L'empenta: un retruny sord de soroll molt greu (el buc que vibra), més fort amb el gas i el turbo.
     const buf = c.createBiquadFilter();
-    buf.type = 'bandpass';
-    buf.frequency.value = 400;
-    buf.Q.value = 0.8;
+    buf.type = 'lowpass';
+    buf.frequency.value = 140;
+    buf.Q.value = 0.9;
     const bg = c.createGain();
     bg.gain.value = 0;
     this.loopNoise().connect(buf).connect(bg).connect(this.master);
+    // El xiulet elèctric del reactor, molt fluix, que puja amb el gas (i amb el turbo, més).
+    const wh = c.createOscillator();
+    wh.type = 'sine';
+    wh.frequency.value = 900;
+    const wg = c.createGain();
+    wg.gain.value = 0;
+    wh.connect(wg).connect(this.master);
+    // Els propulsors de maniobra: bufs de gas (soroll agut i curt) quan gires.
+    const rcs = c.createBiquadFilter();
+    rcs.type = 'bandpass';
+    rcs.frequency.value = 1700;
+    rcs.Q.value = 1.2;
+    const rg = c.createGain();
+    rg.gain.value = 0;
+    this.loopNoise().connect(rcs).connect(rg).connect(this.master);
     // El creuer: un to alt que tremola.
     const cre = c.createOscillator();
     cre.type = 'triangle';
@@ -139,8 +172,8 @@ export class So {
     tl.connect(tlfo).connect(tmod.gain);
     ten.connect(tmod).connect(tg).connect(this.master);
     tmod.gain.value = 0.5;
-    for (const o of [o1, o2, sub, cre, lfo, ten, tl]) o.start();
-    this.motor = { o1, o2, sub, filt, g, buf, bg, cre, cg, air, ag, ten, tg, tlfo };
+    for (const o of [o1, o2, sub, wh, cre, lfo, ten, tl]) o.start();
+    this.motor = { o1, o2, sub, filt, g, buf, bg, wh, wg, rcs, rg, cre, cg, air, ag, ten, tg, tlfo };
   }
 
   /** A cada pas: el motor, el creuer, l'aire i la tensió (null: silenci, fora del vol). */
@@ -149,18 +182,27 @@ export class So {
     if (!m || !c) return;
     const t = c.currentTime, k = 0.12;
     if (!e) {
-      for (const g of [m.g, m.bg, m.cg, m.ag, m.tg]) g.gain.setTargetAtTime(0, t, 0.2);
+      for (const g of [m.g, m.bg, m.wg, m.rg, m.cg, m.ag, m.tg]) g.gain.setTargetAtTime(0, t, 0.2);
+      this.puffWas = 0;
       return;
     }
-    const v = Math.min(1, e.vel / 160);
-    const f = 38 + e.gas * 26 + v * 22 + (e.turbo ? 18 : 0);
-    m.o1.frequency.setTargetAtTime(f, t, k);
-    m.o2.frequency.setTargetAtTime(f * 1.012, t, k);
-    m.sub.frequency.setTargetAtTime(f / 2, t, k);
-    m.filt.frequency.setTargetAtTime(180 + e.gas * 500 + (e.turbo ? 700 : 0), t, k);
-    m.g.gain.setTargetAtTime(e.cruise ? 0.08 : 0.1 + e.gas * 0.1, t, k);
-    m.buf.frequency.setTargetAtTime(300 + e.gas * 500 + (e.turbo ? 900 : 0), t, k);
-    m.bg.gain.setTargetAtTime(e.cruise ? 0.05 : e.gas * 0.06 + (e.turbo ? 0.12 : 0), t, k);
+    // El reactor canvia poc: puja una mica de to amb el gas i el turbo (no amb la velocitat, que a l'espai no s'oeix).
+    const f = 46 + e.gas * 12 + (e.turbo ? 10 : 0);
+    m.o1.frequency.setTargetAtTime(f, t, 0.4);
+    m.o2.frequency.setTargetAtTime(f * 2.003, t, 0.4);
+    m.sub.frequency.setTargetAtTime(f / 2, t, 0.4);
+    m.filt.frequency.setTargetAtTime(200 + e.gas * 120 + (e.turbo ? 160 : 0), t, k);
+    m.g.gain.setTargetAtTime(e.cruise ? 0.13 : 0.12 + e.gas * 0.06, t, 0.3);
+    m.bg.gain.setTargetAtTime(e.cruise ? 0.03 : e.gas * 0.1 + (e.turbo ? 0.16 : 0), t, k);
+    m.wh.frequency.setTargetAtTime(700 + e.gas * 500 + (e.turbo ? 900 : 0), t, 0.6);
+    m.wg.gain.setTargetAtTime(0.004 + e.gas * 0.006 + (e.turbo ? 0.012 : 0), t, 0.3);
+    // Els propulsors: un buf en començar a girar, i un xiuxiueig mentre gires.
+    if (e.turn > 0.35 && this.puffWas <= 0.15 && !this.enough('rcs', 0.18)) {
+      m.rg.gain.cancelScheduledValues(t);
+      m.rg.gain.setValueAtTime(0.11, t);
+      m.rg.gain.setTargetAtTime(e.turn * 0.025, t + 0.06, 0.08);
+    } else m.rg.gain.setTargetAtTime(e.turn * 0.025, t, 0.08);
+    this.puffWas = e.turn;
     m.cg.gain.setTargetAtTime(e.cruise ? 0.035 : 0, t, 0.4);
     m.ag.gain.setTargetAtTime(e.air ? 0.07 : 0, t, 0.15);
     m.tg.gain.setTargetAtTime(e.tension * 0.35, t, 0.5);
@@ -351,6 +393,12 @@ export class So {
   /** La missió s'ha acabat. */
   end() {
     [523, 659, 784, 1047].forEach((f, i) => this.to(f, f, 0.9 - i * 0.1, 'triangle', 0.12, i * 0.14));
+  }
+
+  /** L'escàner: un pip, més agut com més a prop (`k`, 0–1). */
+  scan(k: number) {
+    const f = 520 + k * 900;
+    this.to(f, f, 0.07, 'sine', 0.05 + k * 0.05);
   }
 
   /** Un botó, el mapa. */

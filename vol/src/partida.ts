@@ -6,6 +6,7 @@
 import { CLASSES, STATIONS, SIM_HOUR, licenseHours, whyNot } from './flota';
 import type { OwnShip } from './flota';
 import type { Mission } from './mission';
+import type { ObjectiveState } from './objectius';
 import { has, missionKey, t } from './text';
 
 /** Les missions (game/missions/*.json): primer les de la història, per ordre; després els encàrrecs. */
@@ -42,6 +43,12 @@ export const SIMS = Object.values(import.meta.glob('../../game/simulator/*.json'
   (a, b) => a.number - b.number,
 );
 
+/**
+ * Els racons (game/corners/*.json): reptes de vol amagats al món (vegeu descobertes.ts). Com els del simulador, però
+ * es comencen allà on són, volant, i el primer cop donen un mòdul.
+ */
+export const CORNERS = Object.values(import.meta.glob('../../game/corners/*.json', { eager: true, import: 'default' }) as Record<string, Mission>).map(withText);
+
 /** La medalla d'un temps (null si no n'hi ha cap). */
 export function medal(m: Mission, time: number): Medal | null {
   const s = m.simulator;
@@ -57,6 +64,7 @@ export function isJob(m: Mission) {
 
 /** «3 · Bombones», o «Encàrrec · Aire en caixes». */
 export function missionName(m: Mission) {
+  if (m.corner) return t('ui.season.cornerName', { title: t(missionKey(m.id, 'title')) });
   return t('ui.season.missionName', { number: isJob(m) ? t('ui.season.job') : m.number, title: t(missionKey(m.id, 'title')) });
 }
 
@@ -100,7 +108,29 @@ export interface Season {
   simulator?: Record<string, { time: number; medal: Medal | null }>;
   /** Els segons de simulador amb cada classe de nau (per a la llicència: vegeu `hasLicense`). */
   simTime?: Record<string, number>;
+  /**
+   * Les missions llargues a mitges: a quin acte es reprenen, i els blancs que ja s'hi havien destruït (vegeu
+   * `Mission.acts`). S'esborra en acabar-la.
+   */
+  progress?: Record<string, { act: number; destroyed: string[] }>;
+  /** Els objectius del quadern (vegeu objectius.ts). */
+  objectives?: Record<string, ObjectiveState>;
+  /** L'objectiu que segueixes (null o absent: el primer). */
+  follow?: string | null;
+  /** Les gotes trobades (ids), i quantes se n'han canviat a la Vet per pedaços. */
+  drops?: string[];
+  dropsSpent?: number;
+  /** Les gravacions escoltades (ids). */
+  recordings?: string[];
+  /** Els racons: els que has vist (i surten al quadern) i el millor temps dels que has fet. */
+  cornersSeen?: string[];
+  corners?: Record<string, { time: number }>;
 }
+
+/** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */
+const LOCKS = new Map<string, string>();
+for (const o of Object.values(import.meta.glob('../../game/objectives/*.json', { eager: true, import: 'default' }) as Record<string, { id: string; unlocks?: string[] }>))
+  for (const m of o.unlocks ?? []) LOCKS.set(m, o.id);
 
 export type Medal = 'gold' | 'silver' | 'bronze';
 
@@ -179,6 +209,8 @@ export function missionStatus(tp: Season, m: Mission): { state: MissionStatus; r
     const x = MISSIONS.find((y) => y.id === id);
     return { state: 'locked', reason: t('ui.season.locked.first', { mission: x ? missionName(x) : id }) };
   }
+  const lock = LOCKS.get(m.id);
+  if (lock && !tp.objectives?.[lock]?.done) return { state: 'locked', reason: t('ui.season.locked.objective', { title: t(`objectives.${lock}.title`) }) };
   if ((m.requires?.merit ?? 0) > tp.merit) return { state: 'locked', reason: t('ui.season.locked.merit', { merit: m.requires!.merit!, have: tp.merit }) };
   return { state: 'available' };
 }
@@ -187,6 +219,19 @@ export function missionStatus(tp: Season, m: Mission): { state: MissionStatus; r
 export function boardOf(tp: Season, station: string): Mission[] {
   return MISSIONS.filter((m) => m.station === station && missionStatus(tp, m).state === 'available');
 }
+
+/** L'acte on es reprèn una missió llarga a mitges (0 si no ho és). */
+export function actOf(tp: Season, m: Mission): number {
+  const a = tp.progress?.[m.id]?.act ?? 0;
+  return m.acts && a < m.acts.length ? a : 0;
+}
+
+/** «Acte II · El compressor». */
+export function actName(m: Mission, k: number): string {
+  const a = m.acts?.[k];
+  return a ? t('ui.season.act', { n: ROMAN[k] ?? String(k + 1), title: t(missionKey(m.id, 'acts', a.id)) }) : '';
+}
+export const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
 /** La missió de la història que toca (null si ja s'han fet totes). */
 export function nextStory(tp: Season): Mission | null {

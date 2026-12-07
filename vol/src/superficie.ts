@@ -1,7 +1,8 @@
 /**
  * La superfície d'un planeta (prototip: la Lluna Tèbia). No és el planeta sencer: és una regió feta a mà, d'uns
  * 8 × 8 km jugables, amb una escena pròpia. S'hi entra des de l'espai travessant l'atmosfera (la transició, a
- * main.ts) i se'n surt pujant per sobre de `SOSTRE`.
+ * main.ts) i se'n surt pujant per sobre de `CEILING`. Les mides, el terreny, el temps, la vila i la torre són a
+ * game/surfaces/<planeta>.json; aquí hi ha com es fa.
  *
  * Dos estats de la lluna, per provar-los (`?nuvols=0` a l'adreça, o `V` a dins):
  *  - amb núvols: el cel encara és espès, hi ha una capa de núvols que s'ha de travessar, plou una mica i el riu del
@@ -21,16 +22,55 @@ import { instance, materialsNamed, planetTex } from './models';
 import type { Ship } from './ships';
 import { t } from './text';
 
-/** La mida del terreny (la part jugable és la del mig, `JUGABLE`). */
-const SIZE = 12000;
-const SEG = 480;
-const PLAYABLE = 3900;
+/** Una superfície de game/surfaces/<planeta>.json (vegeu tebia.json). */
+interface SurfaceJ {
+  size: number;
+  segments: number;
+  playable: number;
+  ceiling: number;
+  gravity: number;
+  water: number;
+  clouds: { low: number; high: number };
+  weather: { wet: Weather; dry: Weather };
+  /** El planeta gran que es veu al cel. */
+  sky: { planet: string; radius: number; dir: [number, number, number]; distance: number; rotation: [number, number, number]; fallbackColor: string };
+  terrain: {
+    base: { height: number; amp: number; scale: number; offset: [number, number]; detail: { amp: number; scale: number } };
+    edges: { from: number; to: number; height: number; ridge: number; scale: number };
+    ranges: { from: number; to: number; height: number; scale: number; offset: number; edgeFade: number }[];
+    river: { curve: [number, number, number][]; wobble: number; floor: number; banks: [number, number] };
+  };
+  village: { pos: [number, number, number]; plateau: [number, number]; padRadius: number };
+  tower: { pos: [number, number]; hill: [number, number]; hp: number; height: number; radius: number };
+}
+const SURFACES: Record<string, SurfaceJ> = Object.fromEntries(
+  Object.entries(import.meta.glob('../../game/surfaces/*.json', { eager: true, import: 'default' }) as Record<string, SurfaceJ>).map(([k, v]) => [k.replace(/^.*\/|\.json$/g, ''), v]),
+);
+
+// La superfície que es fa servir ara (n'hi ha una de sola a la vegada): les mides i els llocs, del JSON (`useSurface`).
+let S: SurfaceJ;
+/** La mida del terreny (la part jugable és la del mig, `PLAYABLE`). */
+let SIZE = 0, SEG = 0, PLAYABLE = 0;
 /** Per sobre d'aquesta altura es torna a l'espai. */
-export const CEILING = 2000;
-const G = 3.4;
-const CLOUD_LOW = 900;
-const CLOUD_HIGH = 1250;
-const WATER = 30;
+export let CEILING = 0;
+let G = 0, CLOUD_LOW = 0, CLOUD_HIGH = 0, WATER = 0;
+let VILLAGE = new THREE.Vector3(), TOWER = new THREE.Vector3();
+let PAD_R = 0, TOWER_HP = 0, TOWER_H = 0, TOWER_R = 0;
+let WET: Weather, DRY: Weather;
+
+function useSurface(planet: string) {
+  const j = SURFACES[planet];
+  if (!j) throw new Error(`Falta game/surfaces/${planet}.json`);
+  S = j;
+  ({ size: SIZE, segments: SEG, playable: PLAYABLE, ceiling: CEILING, gravity: G, water: WATER } = j);
+  CLOUD_LOW = j.clouds.low;
+  CLOUD_HIGH = j.clouds.high;
+  VILLAGE = new THREE.Vector3(...j.village.pos);
+  TOWER = new THREE.Vector3(j.tower.pos[0], 0, j.tower.pos[1]);
+  PAD_R = j.village.padRadius;
+  ({ hp: TOWER_HP, height: TOWER_H, radius: TOWER_R } = j.tower);
+  ({ wet: WET, dry: DRY } = j.weather);
+}
 const UP = new THREE.Vector3(0, 1, 0);
 
 // ─── Soroll ─────────────────────────────────────────────────────────────────
@@ -75,25 +115,21 @@ const smooth = (a: number, b: number, v: number) => {
 
 // ─── La regió: la Vila Tèbia, el canó del riu i la serralada de la Kessel ──────
 
-/** El riu (el canó): la x del centre a cada z. */
-const riverX = (z: number) => 620 * Math.sin(z / 1300 + 0.4) + 240 * Math.sin(z / 470 + 1.3);
-const VILLAGE = new THREE.Vector3(1400, 230, 900);
-const TOWER = new THREE.Vector3(-1300, 0, -2600);
-const PAD_R = 16;
-/** Els punts de vida de la torre (uns 6 segons de canons, amb la Gavina). */
-const TOWER_HP = 120;
-/** L'altura de la torre (fins a la boca, d'on surt el raig) i el radi de les potes (per xocar-hi). */
-const TOWER_H = 190;
-const TOWER_R = 22;
+// La vila (`village`: la plataforma, a l'altiplà), la torre de la Kessel (`tower`: punts de vida, uns 6 segons de
+// canons amb la Gavina; l'altura fins a la boca, d'on surt el raig, i el radi de les potes, per xocar-hi).
+
+/** El riu (el canó): la x del centre a cada z (una suma de sinus, `terrain.river.curve`: [amplada, període, fase]). */
+const riverX = (z: number) => S.terrain.river.curve.reduce((x, [a, p, f]) => x + a * Math.sin(z / p + f), 0);
 
 function baseHeight(x: number, z: number): number {
-  let h = 210 + 110 * fbm(x / 1600 + 3.1, z / 1600 - 1.7, 5) + 16 * fbm(x / 170, z / 170, 3);
+  const { base, edges, ranges } = S.terrain;
+  let h = base.height + base.amp * fbm(x / base.scale + base.offset[0], z / base.scale + base.offset[1], 5) + base.detail.amp * fbm(x / base.detail.scale, z / base.detail.scale, 3);
   // Les muntanyes de les vores (amaguen el final del món).
   const e = Math.max(Math.abs(x), Math.abs(z));
-  const m = smooth(3300, 5300, e);
-  h += m * (260 + 700 * ridged(x / 1100, z / 1100, 4));
-  // La serralada del nord, on la Kessel ha plantat la torre.
-  h += 420 * smooth(-500, -2600, z) * ridged(x / 900 + 7, z / 900, 4) * (1 - m * 0.5);
+  const m = smooth(edges.from, edges.to, e);
+  h += m * (edges.height + edges.ridge * ridged(x / edges.scale, z / edges.scale, 4));
+  // Les serralades (a la Tèbia, la del nord, on la Kessel ha plantat la torre).
+  for (const r of ranges) h += r.height * smooth(r.from, r.to, z) * ridged(x / r.scale + r.offset, z / r.scale, 4) * (1 - m * r.edgeFade);
   return h;
 }
 
@@ -101,16 +137,17 @@ function baseHeight(x: number, z: number): number {
 function terrainHeight(x: number, z: number): number {
   let h = baseHeight(x, z);
   // El canó del riu.
-  const d = Math.abs(x - riverX(z)) + 40 * fbm(x / 300, z / 300, 2);
-  const background = 18 + 5 * fbm(x / 90, z / 90, 2);
-  h = background + (h - background) * smooth(55, 250, d);
+  const rv = S.terrain.river;
+  const d = Math.abs(x - riverX(z)) + rv.wobble * fbm(x / 300, z / 300, 2);
+  const background = rv.floor + 5 * fbm(x / 90, z / 90, 2);
+  h = background + (h - background) * smooth(rv.banks[0], rv.banks[1], d);
   // L'altiplà de la vila (pla).
   const dv = Math.hypot(x - VILLAGE.x, z - VILLAGE.z);
-  h = VILLAGE.y + (h - VILLAGE.y) * smooth(230, 460, dv);
+  h = VILLAGE.y + (h - VILLAGE.y) * smooth(S.village.plateau[0], S.village.plateau[1], dv);
   // El turó de la torre (una mica aplanat).
   const dt = Math.hypot(x - TOWER.x, z - TOWER.z);
   const ht = baseHeight(TOWER.x, TOWER.z);
-  h = ht + (h - ht) * smooth(40, 140, dt);
+  h = ht + (h - ht) * smooth(S.tower.hill[0], S.tower.hill[1], dt);
   return h;
 }
 
@@ -173,8 +210,6 @@ interface Weather {
   stars: number;
   sun: number;
 }
-const WET: Weather = { zenith: '#4e4a8a', horizon: '#c8c0dc', fog: [500, 7500], stars: 0, sun: 2.6 };
-const DRY: Weather = { zenith: '#120f26', horizon: '#b39a9c', fog: [1200, 11000], stars: 0.7, sun: 3.4 };
 const CLOUD_COLOR = new THREE.Color('#ebe6f2');
 
 export interface SurfaceStep {
@@ -190,7 +225,7 @@ export class Surface {
   clouds: boolean;
   /** On cal aterrar (el centre de la plataforma). */
   readonly pad = new THREE.Vector3();
-  private readonly heights = new Float32Array((SEG + 1) * (SEG + 1));
+  private readonly heights: Float32Array;
   private readonly terrain: THREE.Mesh;
   private readonly sky: THREE.Mesh;
   private readonly skyMat: THREE.ShaderMaterial;
@@ -208,16 +243,18 @@ export class Surface {
   private readonly towerLights: (THREE.MeshBasicMaterial | THREE.MeshStandardMaterial)[];
   /** On es disparen els trets: el mig del cap de la torre. */
   readonly towerCentre = new THREE.Vector3();
-  towerHp = TOWER_HP;
+  towerHp: number;
   towerDown = false;
   /** Com plou (0, seca; 1, amb núvols i pluja). Quan cau la torre, puja a poc a poc fins a 1. */
   private wetK = 1;
+  /** S'asseca a poc a poc (`dryOut`): quant baixa `wetK` per segon (0, no). */
+  private drying = 0;
   private readonly padBeam: THREE.Mesh;
   private readonly ferrumMat: THREE.MeshStandardMaterial;
   private readonly sun: THREE.DirectionalLight;
   private readonly hemi: THREE.HemisphereLight;
   private readonly fog: THREE.Fog;
-  private weather: Weather = WET;
+  private weather: Weather;
   /**
    * El pes de la nau, per la càrrega (1, buida): amb més pes, en suspensió els propulsors aguanten menys, cau més de
    * pressa i costa més pujar. El posa la missió (`load` de la fase).
@@ -227,7 +264,12 @@ export class Surface {
   private landed: { pos: THREE.Vector3; gas0: number | null; t: number; pad: boolean } | null = null;
   private t = 0;
 
-  constructor(clouds: boolean) {
+  /** `planet`: la superfície de game/surfaces/<planeta>.json. */
+  constructor(readonly planet: string, clouds: boolean) {
+    useSurface(planet);
+    this.heights = new Float32Array((SEG + 1) * (SEG + 1));
+    this.towerHp = TOWER_HP;
+    this.weather = WET;
     this.clouds = clouds;
     const s = this.scene;
     this.fog = new THREE.Fog('#c8c0dc', 500, 7500);
@@ -277,13 +319,14 @@ export class Surface {
     this.stars.renderOrder = -1;
     s.add(this.stars);
 
-    // Ferrum, enorme al cel (la Lluna Tèbia en té la meitat del cel).
-    const ferrumTex = planetTex('ferrum');
-    this.ferrumMat = new THREE.MeshStandardMaterial({ map: ferrumTex ?? undefined, color: ferrumTex ? '#ffffff' : '#9a4a34', roughness: 1, fog: false, transparent: true });
-    const ferrum = new THREE.Mesh(new THREE.SphereGeometry(12000, 96, 48), this.ferrumMat);
+    // El planeta gran del cel (`sky`; a la Lluna Tèbia, Ferrum, que en té la meitat del cel).
+    const sk = S.sky;
+    const ferrumTex = planetTex(sk.planet);
+    this.ferrumMat = new THREE.MeshStandardMaterial({ map: ferrumTex ?? undefined, color: ferrumTex ? '#ffffff' : sk.fallbackColor, roughness: 1, fog: false, transparent: true });
+    const ferrum = new THREE.Mesh(new THREE.SphereGeometry(sk.radius, 96, 48), this.ferrumMat);
     // (alt i a la dreta de l'arribada, que no tapi la vila)
-    ferrum.position.set(0.95, 0.62, 0.05).normalize().multiplyScalar(46000);
-    ferrum.rotation.set(0.4, 2.1, 0.2);
+    ferrum.position.set(...sk.dir).normalize().multiplyScalar(sk.distance);
+    ferrum.rotation.set(...sk.rotation);
     ferrum.renderOrder = -1;
     s.add(ferrum);
     this.fixed.add(this.sky, this.stars, ferrum);
@@ -443,6 +486,7 @@ export class Surface {
 
   /** Canvia d'estat (amb núvols o seca): cel, boira, colors del terreny, aigua, pluja, pols i la torre. */
   setWeather(clouds: boolean) {
+    this.drying = 0;
     this.clouds = clouds;
     this.water.visible = clouds;
     this.blend(clouds ? 1 : 0);
@@ -482,6 +526,17 @@ export class Surface {
     (this.dust.material as THREE.PointsMaterial).opacity = 0.55 * (1 - k / 0.4);
     this.towerBeam.visible = k < 1 && !this.towerDown;
     this.lights(this.towerDown ? '#2a1a1e' : k < 1 ? '#ff6a5a' : '#5a2a2a', !this.towerDown && k < 1);
+  }
+
+  /**
+   * S'asseca a poc a poc, en `seconds` (una missió seca que comença a la superfície, amb núvols): primer para de
+   * ploure, després se'n van els núvols i el cel es torna sec; el terra i el riu canvien al final, quan ja gairebé no
+   * en queden.
+   */
+  dryOut(seconds: number) {
+    if (!this.clouds) return;
+    this.clouds = false;
+    this.drying = 1 / Math.max(0.1, seconds);
   }
 
   /** L'anell de llum de la torre: el color, i si fa llum (quan xucla). */
@@ -744,6 +799,14 @@ export class Surface {
     // Dins la capa de núvols, tot blanc.
     // Quan ha caigut la torre, torna a ploure a poc a poc (uns dos minuts fins que hi ha núvols de debò).
     if (this.towerDown && this.wetK < 1) this.blend(Math.min(1, this.wetK + dt / 120));
+    else if (this.drying > 0) {
+      this.blend(Math.max(0, this.wetK - dt * this.drying));
+      if (this.wetK < 0.15 && this.water.visible) {
+        this.water.visible = false;
+        this.paint(false);
+      }
+      if (this.wetK <= 0) this.drying = 0;
+    }
     const inside = this.wetK > 0 ? smooth(CLOUD_LOW - 120, CLOUD_LOW + 60, cp.y) * smooth(CLOUD_HIGH + 140, CLOUD_HIGH - 40, cp.y) * this.wetK : 0;
     const [n0, f0] = this.weather.fog;
     this.fog.near = n0 * (1 - inside);

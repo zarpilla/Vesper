@@ -1,0 +1,68 @@
+{
+  "id": "sim-tow",
+  "season": "simulator",
+  "number": 6,
+  "simulator": {
+    "gold": 40,
+    "silver": 60,
+    "bronze": 90,
+    "merit": 1
+  },
+  "start": {
+    "place": "sim-tow",
+    "facing": "sim-tow-tank",
+    "radio": [
+      "vet-sim-tow"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "tow"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "tank",
+      "model": "tank",
+      "place": "sim-tow-tank"
+    }
+  ],
+  "respawn": "sim-tow",
+  "phases": [
+    {
+      "id": "find",
+      "doneWhen": {
+        "zone": "tank",
+        "who": "player"
+      }
+    },
+    {
+      "id": "carry",
+      "tow": "tank",
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "sim-tow-goal",
+            "who": "player"
+          },
+          {
+            "towing": "tank"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "hide": "tank"
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

@@ -175,6 +175,8 @@ export class Conversations {
       return;
     }
     $('hgradio').classList.remove('hidden');
+    // (les persones de l'hangar, en persona: no és la ràdio)
+    $('hgradio').classList.toggle('person', c.id.startsWith('obj:'));
     this.play(c.node);
   }
 

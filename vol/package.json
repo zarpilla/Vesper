@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "text:check": "node scripts/check-text.mjs"
+    "text:check": "node scripts/check-text.mjs",
+    "world:check": "node scripts/check-world.mjs"
   },
   "dependencies": {
     "three": "0.185.0"
