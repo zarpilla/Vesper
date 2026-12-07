@@ -599,7 +599,9 @@ class Game {
     if (colloca) {
       p.place(this.world.llocs[m.inici.lloc]!.pos, this.world.llocs[m.inici.mirant]!.pos);
       p.speed = 40;
-    }
+      // Es comença ja volant: uns segons recte i sense control (3, 2, 1), que no saps on tens el ratolí.
+      this.compteFins = this.now + 3;
+    } else this.compteFins = 0;
     p.cruising = false;
     const slots: Record<string, THREE.Vector3> = {
       iri: new THREE.Vector3(28, 3, -10),
@@ -637,6 +639,8 @@ class Game {
   }
 
   private bannerFins = 0;
+  /** Fins quan dura el compte enrere de l'inici (la nau va recta i no es pot governar). */
+  private compteFins = 0;
 
   private treuBots() {
     for (const b of this.bots.values()) this.removeShip(b.ship);
@@ -1157,6 +1161,17 @@ class Game {
     const now = this.now, p = this.player;
 
     if (p.alive) Object.assign(p.controls, { pitch: f.pitch, yaw: f.yaw, roll: f.roll, throttle: f.throttle, boost: f.boost, fire: false });
+    const compte = this.compteFins > now;
+    if (compte) {
+      Object.assign(p.controls, { pitch: 0, yaw: 0, roll: 0, boost: false });
+      f.fire = f.creuer = false;
+      const n = Math.ceil(this.compteFins - now);
+      const ratoli = this.input.mouseSteer && this.input.device === 'teclat';
+      this.hud.banner(ratoli ? `${n} · centra el ratolí` : `${n}`);
+    } else if (this.compteFins) {
+      this.compteFins = 0;
+      this.hud.banner(null);
+    }
     this.updateCreuer(f.creuer, f.throttle);
     if (this.aprox) {
       p.controls.boost = false;
