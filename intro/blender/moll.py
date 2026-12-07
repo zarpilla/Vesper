@@ -4,8 +4,8 @@ on la Junta arregla naus amb el que pot. La llum de Terra-2 entra per la porta i
 
 Plans:
   moll  — la càmera baixa de la passarel·la del fons: el hangar, la Cantimplora, la Gavina, l'Iri i la Vet, petites.
-  pilot — a peu de terra, de cara a la porta: l'Iri i la Vet parlen; la càmera es desplaça i destapa la pilot nova,
-          dreta a contrallum amb el casc a la mà; les dues es giren i ella saluda.
+  pilot — a peu de terra, de cara a la porta: l'Iri i la Vet parlen i la pilot nova entra caminant a contrallum,
+          amb el casc a la mà; s'atura darrere d'elles, que s'hi giren (persones de debò: persones.py).
   surt  — la Gavina s'enlaira i surt per la porta, cap al cel de Terra-2.
   hangar — una imatge quieta, 1920×1080: el fons de l'hangar del Moll 7 al joc (game/hangars/moll7.jpg). La
           plataforma de la Gavina és buida i queda a l'esquerra (el joc hi posa la nau en 3D); l'Iri i la Vet, al
@@ -263,36 +263,63 @@ if PLA == 'moll':
         spark.data.keyframe_insert('energy', frame=f)
 elif PLA == 'pilot':
     # A peu de terra, d'esquena a la porta: l'Iri i la Vet parlen (la narradora: «L'Iri i la Vet ja no porten aigua.
-    # Ara volen per la Junta.», de 0,6 a 4,8 s). La pilot ja hi és, dreta a contrallum amb el casc a la mà, però la
-    # Vet la tapa; la càmera es desplaça a l'esquerra i la destapa just quan diu «Només els faltava una pilot.» (5 s):
-    # el focus hi passa, les dues es giren a mirar-la i ella saluda. (No camina: el caminar no convencia, tasca 957.)
-    IRI, VET, PIL = Vector((-5.0, 46.0, 0)), Vector((-2.8, 47.0, 0)), Vector((-3.7, 52.6, 0))
-    pi_.posa(IRI, math.radians(150))
-    pv.posa(VET, math.radians(212))
-    pp.posa(PIL, math.radians(-4))
-    cap_de = lambda p: Vector((p.x, p.y, 1.5))
-    GAV = Vector((GX, GY, GAV_Z + 2))
-    pi_.dempeus(1, DUR, pes=[(1, 0.7), (100, -0.6)], fase=0.2,
-                mira=[(1, cap_de(VET)), (62, cap_de(VET) + Vector((0.3, 1.5, 0))), (88, cap_de(VET)), (126, cap_de(PIL))],
-                assenteix=[78])
-    pv.dempeus(1, DUR, pes=[(1, -0.8), (58, 0.4), (150, -0.7)], fase=0.55,
-               mira=[(1, cap_de(IRI)), (124, cap_de(PIL))], assenteix=[40, 168])
-    pp.dempeus(1, DUR, pes=[(1, 0.6), (110, -0.5)], fase=0.8,
-               mira=[(1, GAV), (70, GAV + Vector((-6, 8, 4))), (116, cap_de((IRI + VET) / 2))], assenteix=[186])
-    pi_.gesticula('d', 16, 66, 1.0, llavor=1)        # l'Iri explica
-    pv.gesticula('d', 62, 104, 0.8, llavor=2)        # la Vet hi respon
-    pi_.gesticula('d', 132, 162, 0.6, llavor=3)      # l'Iri, a la pilot: «vine»
-    pp.saluda('d', 142, 30)
-    # La càmera: gairebé quieta mentre parlen, i després es desplaça a l'esquerra i s'acosta una mica; la pilot surt de
-    # darrere la Vet cap al fotograma 120.
-    mira(cam, (-1.0, 36.6, 1.32), (-3.4, 50, 1.25), 1)
-    mira(cam, (-1.3, 36.8, 1.32), (-3.45, 50, 1.25), 100)
-    mira(cam, (-4.3, 38.0, 1.32), (-3.8, 50, 1.3), DUR)
-    cam.data.lens = 50
-    enfoca(cam, (VET - Vector((-1.0, 36.6, 0))).length, 2.8, 1)
-    enfoca(cam, (VET - Vector((-1.5, 37.0, 0))).length, 2.8, 112)
-    enfoca(cam, (PIL - Vector((-2.6, 37.4, 0))).length, 2.8, 136)
-    enfoca(cam, (PIL - Vector((-4.3, 38.0, 0))).length, 2.8, DUR)
+    # Ara volen per la Junta.», de 0,6 a 4,8 s) i la pilot nova entra caminant des del fons, a contrallum, amb el casc
+    # a la mà; s'atura darrere d'elles, que s'hi giren, mentre diu «Només els faltava una pilot.» (5 s). Són persones
+    # de debò (persones.py: models i captures de moviment de Rocketbox), no els ninots de `Persona`.
+    import persones as P
+    for p in (pi_, pv, pp):
+        p.arrel.location = (0, 500, 0)
+    IRI, VET, PARA = (-5.0, 46.0), (-2.4, 46.7), (-3.7, 50.2)
+    ci = P.Cos('iri', IRI, math.radians(130))
+    cv = P.Cos('vet', VET, math.radians(240))
+    cp = P.Cos('pilot', PARA, math.radians(-3))
+    # La pilot: ja venia caminant (cinc passes llargues), s'atura i es queda dreta, amb el casc a la mà esquerra.
+    cp.fes(-16, [('f_walk_self-assured_xy', 1, 37, 5), ('f_walk_stop_xy', 1, 54), ('f_hold_bag_idle_01', 40, 200)], camina=True)
+    cp.posa_a_terra()
+    # L'Iri parla amb aplom, després presenta (la mà dreta oberta) i escolta; la Vet escolta fent que sí, s'espolsa
+    # les mans i escolta.
+    ci.fes(1, [('f_gestic_talk_self-assured_01', 30, 168), ('f_gestic_presentation_right_01', 20, 96), ('f_gestic_listen_neutral_01', 30, 100)])
+    cv.fes(1, [('f_gestic_listen_accept_02', 5, 64), ('f_idle_dust_01', 5, 140), ('f_gestic_listen_neutral_01', 40, 130)])
+    for c in (ci, cv):
+        c.posa_a_terra(1)
+    ci.mira([(1, cv), (112, cp)])
+    cv.mira([(1, ci), (100, cp)])
+    cp.mira([(150, ci)], gira=14)
+    # Els complements: el casc de la pilot, el coll de borrego de l'Iri, els monyos i les ulleres de la Vet.
+    C.scene.frame_set(1)
+    ma = cp.arm.matrix_world @ cp.arm.pose.bones['Bip01 L Hand'].tail
+    CASC = mat('casc_cos', '#ece6da', 0.25, coat=0.6)
+    VIS = mat('visera_cos', '#16121a', 0.05, 0.6, coat=1.0)
+    c1 = esfera('casc_cos', ma + Vector((0, 0, -0.12)), 0.14, CASC, escala=(0.95, 1.05, 1.0))
+    c2 = esfera('casc_visera_cos', ma + Vector((0, -0.07, -0.13)), 0.125, VIS, escala=(0.85, 0.55, 0.72))
+    for o in (c1, c2):
+        cp.penja(o, 'Bip01 L Hand', 1)
+    centre, davant, dreta, amunt = ci.eixos_cap(1)
+    coll = ci.arm.matrix_world @ ci.arm.pose.bones['Bip01 Neck'].head
+    BORREGO = brut('borrego', '#e4d6b8', '#c8b898', 40, (0.85, 1.0), 0.0, 0.6)
+    t = tor('iri_coll_cos', coll - amunt * 0.01, 0.085, 0.035, BORREGO, escala=(1.15, 1.0, 0.8))
+    t.rotation_euler = amunt.to_track_quat('Z', 'Y').to_euler()
+    ci.penja(t, 'Bip01 Spine2', 1)
+    centre, davant, dreta, amunt = cv.eixos_cap(1)
+    CAB = mat('cabell_vet_cos', '#141010', 0.6)
+    OR = mat('ulleres_or_cos', '#d8a838', 0.25, 1.0)
+    VID = mat('ulleres_vidre_cos', '#4ac8e0', 0.05, 0.0, '#3ab8d0', 0.6)
+    peces = []
+    for s_ in (1, -1):
+        peces.append(esfera(f'vet_monyo_cos{s_}', centre + amunt * 0.1 + dreta * s_ * 0.08 - davant * 0.07, 0.05, CAB))
+        peces.append(esfera(f'vet_ullera_cos{s_}', centre + amunt * 0.065 + davant * 0.005 + dreta * s_ * 0.034, 0.026, VID, escala=(1, 0.45, 1)))
+        u = tor(f'vet_ullera_or_cos{s_}', centre + amunt * 0.065 + davant * 0.008 + dreta * s_ * 0.034, 0.028, 0.007, OR)
+        u.rotation_euler = davant.to_track_quat('Z', 'Y').to_euler()
+        peces.append(u)
+    for o in peces:
+        cv.penja(o, 'Bip01 Head', 1)
+    # La càmera: darrere d'elles, s'hi acosta a poc a poc; la pilot ve pel mig.
+    mira(cam, (-3.0, 36.8, 1.4), (-3.6, 52, 1.45), 1)
+    mira(cam, (-3.4, 38.0, 1.4), (-3.7, 52, 1.4), DUR)
+    cam.data.lens = 45
+    enfoca(cam, 9.5, 4.0, 1)
+    enfoca(cam, 9.5, 4.0, 100)
+    enfoca(cam, 12.0, 4.0, 150)
 elif PLA == 'surt':
     pi_.posa((GX - 14, GY - 6, 0), math.radians(20))
     pv.posa((GX - 12.5, GY - 7, 0), math.radians(10))
