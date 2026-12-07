@@ -100,6 +100,11 @@ export interface Season {
   simulator?: Record<string, { time: number; medal: Medal | null }>;
   /** Els segons de simulador amb cada classe de nau (per a la llicència: vegeu `hasLicense`). */
   simTime?: Record<string, number>;
+  /**
+   * Les missions llargues a mitges: a quin acte es reprenen, i els blancs que ja s'hi havien destruït (vegeu
+   * `Mission.acts`). S'esborra en acabar-la.
+   */
+  progress?: Record<string, { act: number; destroyed: string[] }>;
 }
 
 export type Medal = 'gold' | 'silver' | 'bronze';
@@ -187,6 +192,19 @@ export function missionStatus(tp: Season, m: Mission): { state: MissionStatus; r
 export function boardOf(tp: Season, station: string): Mission[] {
   return MISSIONS.filter((m) => m.station === station && missionStatus(tp, m).state === 'available');
 }
+
+/** L'acte on es reprèn una missió llarga a mitges (0 si no ho és). */
+export function actOf(tp: Season, m: Mission): number {
+  const a = tp.progress?.[m.id]?.act ?? 0;
+  return m.acts && a < m.acts.length ? a : 0;
+}
+
+/** «Acte II · El compressor». */
+export function actName(m: Mission, k: number): string {
+  const a = m.acts?.[k];
+  return a ? t('ui.season.act', { n: ROMAN[k] ?? String(k + 1), title: t(missionKey(m.id, 'acts', a.id)) }) : '';
+}
+export const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
 /** La missió de la història que toca (null si ja s'han fet totes). */
 export function nextStory(tp: Season): Mission | null {

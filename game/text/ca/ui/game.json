@@ -233,5 +233,9 @@
   "view": {
     "cockpit": "Vista des de la cabina (V)",
     "outside": "Vista de fora (V)"
+  },
+  "act": {
+    "title": "{mission} · Acte {n} de {total}",
+    "saved": "Acte {n} desat · Ara: {next}"
   }
 }

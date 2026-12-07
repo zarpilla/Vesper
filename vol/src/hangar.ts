@@ -19,7 +19,7 @@ import type { Conversations } from './converses';
 import { ABILITY, ABILITY_DESC, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseHours } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
-import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, simHours } from './partida';
+import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, simHours, actOf, actName, ROMAN } from './partida';
 import type { Season } from './partida';
 import { shipModel } from './ships';
 import { character, t, missionKey } from './text';
@@ -115,12 +115,23 @@ function button(text: string, doIt: () => void, cls = 'hgbtn', disabled = false)
 /** Una targeta de missió (per al tauler i el diari). */
 function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?: HTMLElement[]; compact?: boolean } = {}): HTMLElement {
   const st = missionStatus(tp, m);
-  const c = el('article', `hgmission ${st.state}`);
+  const long = m.length === 'long';
+  const half = st.state !== 'done' ? actOf(tp, m) : 0;
+  const c = el('article', `hgmission ${st.state}${long ? ' long' : ''}`);
   const cap = el('div', 'hgmcap');
   cap.append(el('span', `tag ${isJob(m) ? 'job' : 'story'}`, isJob(m) ? t('ui.hangar.card.job') : t('ui.hangar.card.story', { number: m.number })));
+  // Quant dura (les llargues, en taronja, amb els actes); i si és a mitges, on es reprèn.
+  if (m.minutes && st.state !== 'done')
+    cap.append(el('span', `len${long ? ' long' : ''}`, half ? t('ui.hangar.card.halfway', { act: actName(m, half) }) : t(m.acts ? 'ui.hangar.card.minutesActs' : 'ui.hangar.card.minutes', { min: m.minutes[0], max: m.minutes[1], acts: m.acts?.length ?? 0 })));
   cap.append(el('span', `state ${st.state}`, t(`ui.hangar.card.state.${st.state}`)));
   c.append(cap, el('h3', '', t(missionKey(m.id, 'title'))));
+  if (m.acts && m.acts.length > 1 && st.state !== 'done') {
+    const strip = el('div', 'hgacts');
+    m.acts.forEach((a, i) => strip.append(el('span', i < half ? 'fet' : i === half && half ? 'ara' : '', `${ROMAN[i] ?? i + 1} · ${t(missionKey(m.id, 'acts', a.id))}`)));
+    c.append(strip);
+  }
   if (!opts.compact) c.append(el('p', '', t(missionKey(m.id, 'summary'))));
+  if (long && !opts.compact && st.state !== 'done') c.append(el('p', 'longnote', t('ui.hangar.card.longNote')));
   const dl = el('dl');
   const row = (k: string, v: string) => {
     dl.append(el('dt', '', k), el('dd', '', v));
@@ -591,7 +602,13 @@ export class Hangar {
       }
       const act = activeShip(tp);
       const change = r.ship?.id !== act.id;
-      b = button(change ? t('ui.hangar.board.acceptWith', { ship: shipName(r.cls) }) : t('ui.hangar.board.accept'), () => this.accept(m), 'hgbtn go2', !!acc);
+      const half = actOf(tp, m);
+      b = button(
+        half ? t('ui.hangar.board.continue', { act: actName(m, half) }) : change ? t('ui.hangar.board.acceptWith', { ship: shipName(r.cls) }) : t('ui.hangar.board.accept'),
+        () => this.accept(m),
+        'hgbtn go2',
+        !!acc,
+      );
       if (acc) b.title = t('ui.hangar.board.alreadyAccepted');
       box.append(missionCard(tp, m, { station: this.station, actions: [b] }));
     }

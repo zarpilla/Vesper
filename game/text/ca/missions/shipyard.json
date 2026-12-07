@@ -7,6 +7,10 @@
     "compressor": "Destrueix el compressor, al fons del túnel",
     "flee": "Fuig! Surt de la drassana i perd les guardes (12 segons sense que et vegin). El túnel també amaga"
   },
+  "acts": {
+    "hangars": "Els hangars",
+    "compressor": "El compressor"
+  },
   "targets": {
     "hangar1": "Hangar 1",
     "hangar2": "Hangar 2",
@@ -33,6 +37,7 @@
     "vet-dr-lost": "T'han perdut. Torna a casa, que avui has fet molt.",
     "juana-dr-end": "Sense drassana, la Kessel no pot fer guardes noves. Les que té, les haurà de cuidar.",
     "kessel-dr-cost": "Cost operatiu, segona part. Ho apuntaré al vostre nom. En lletra grossa.",
-    "iri-dr-end": "I ningú no ha pres mal. Només les màquines. Així sí."
+    "iri-dr-end": "I ningú no ha pres mal. Només les màquines. Així sí.",
+    "vet-dr-back": "Tornem a la drassana. Els hangars ja no hi són: queda el compressor, al fons del túnel."
   }
 }

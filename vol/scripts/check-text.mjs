@@ -8,7 +8,7 @@
  *
  * Per convenció (vegeu vol/src/text.ts), cada missió (game/missions, game/simulator) demana a
  * missions/<id>.json: `title`, `summary`, `objectives.<fase>` per a cada fase, `choices.<fase>.question` i una opció per
- * a cada opció de la decisió, `objects.<id>.name`, `targets.<id>`, `show.<valor>`, i que les línies de ràdio que diu
+ * a cada opció de la decisió, `objects.<id>.name`, `targets.<id>`, `acts.<id>`, `show.<valor>`, i que les línies de ràdio que diu
  * existeixin (a la missió o a radio.json). Les converses (game/conversations.json) demanen el text de cada línia i de
  * cada opció; els personatges que parlen, el seu nom; les naus, estacions, mòduls i accions, el seu.
  * Surt amb 1 si falta alguna cosa.
@@ -73,6 +73,7 @@ function required() {
       }
       for (const o of m.objects ?? []) need(k('objects', o.id, 'name'), from);
       for (const b of m.targets ?? []) need(k('targets', b.id), from);
+      for (const a of m.acts ?? []) need(k('acts', a.id), from);
       for (const x of m.show ?? []) need(k('show', x.state), from);
       walkRadio(m, from);
     }

@@ -49,5 +49,6 @@
     "gaps": "Tan petita que passa per on no hi cap res",
     "hose": "Porta una mànega: d'altres s'hi poden acoblar",
     "cannons": "Per defensar-se (si et disparen) i per a les missions amb armes"
-  }
+  },
+  "act": "acte {n} · {title}"
 }

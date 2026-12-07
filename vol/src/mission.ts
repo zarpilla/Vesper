@@ -156,6 +156,17 @@ export interface Phase {
   onEnd?: Effect[];
 }
 
+/**
+ * Un acte d'una missió llarga: un tros de fases (des de la fase `from` fins a la de l'acte següent). En començar un acte
+ * (que no sigui el primer) la partida es desa: si es deixa la missió, o es tanca el joc, es reprèn a l'inici d'aquest
+ * acte (la ràdio diu `radio`). El títol és a `missions.<missió>.acts.<acte>`.
+ */
+export interface Act {
+  id: string;
+  from: string;
+  radio?: string[];
+}
+
 export interface Slot {
   role: string;
   /** Qui l'ocupa si no hi ha cap persona; null és la cadira de la jugadora. */
@@ -213,7 +224,14 @@ export interface Mission {
   onEnd: Effect[];
   /** On tornes si et destrueixen (per defecte, al costat del far de Ferrum); hi tornes mirant cap a `inici.mirant`. */
   respawn?: string;
-  /** Files de més a la pantalla final: un nom i un text amb valors de l'estat («{sisNom}»). */
+  /**
+   * Quant dura: `short` (menys de 3 minuts), `medium` (3–8) o `long` (més, i per actes). `minutes`, el que sol durar,
+   * per a la fitxa del tauler.
+   */
+  length?: 'short' | 'medium' | 'long';
+  minutes?: [number, number];
+  /** Les missions llargues, per actes (vegeu `Act`). */
+  acts?: Act[];
   /** Files de més a la pantalla final: un valor de l'estat (el nom de la fila, `label`, el posa el lector). */
   show?: { state: string; label?: string }[];
 }
@@ -251,6 +269,8 @@ export interface MissionHost {
   newPhase(run: number): void;
   /** S'ha acabat una fase (p. ex. si era una atracada, la nau es queda quieta a la plataforma). */
   phaseDone(f: Phase): void;
+  /** Comença l'acte `act` (des del segon): la partida es desa aquí. */
+  actReached(act: number): void;
   state(key: string): string | boolean | undefined;
   setState(e: State): void;
   hide(object: string): void;
@@ -279,10 +299,28 @@ export class MissionRunner {
 
   constructor(readonly def: Mission, private readonly host: MissionHost) {}
 
-  start() {
+  /** Comença la missió; amb `act`, a l'inici d'aquell acte (una missió llarga que es reprèn). */
+  start(act = 0) {
+    const a = act > 0 ? this.def.acts?.[act] : undefined;
+    if (a) {
+      if (a.radio) this.host.radio(a.radio);
+      this.enter(Math.max(0, this.def.phases.findIndex((f) => f.id === a.from)));
+      return;
+    }
     this.apply(this.def.start.effects);
     if (this.def.start.radio) this.host.radio(this.def.start.radio);
     this.enter(0);
+  }
+
+  /** L'acte d'una fase (0 si la missió no en té). */
+  actOf(phase = this.phase): number {
+    const acts = this.def.acts ?? [];
+    let k = 0;
+    acts.forEach((a, i) => {
+      const from = this.def.phases.findIndex((f) => f.id === a.from);
+      if (from >= 0 && from <= phase) k = i;
+    });
+    return k;
   }
 
   get current(): Phase | undefined {
@@ -315,7 +353,10 @@ export class MissionRunner {
   }
 
   private enter(i: number) {
+    // Si comença un acte nou (endavant), es desa.
+    const before = this.actOf(this.phase), now = this.actOf(i);
     this.phase = i;
+    if (now > before) this.host.actReached(now);
     this.phaseTime = 0;
     this.run++;
     this.host.newPhase(this.run);

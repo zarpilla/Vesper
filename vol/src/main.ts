@@ -22,7 +22,7 @@ import type { MapStation, MapPoint } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Choice } from './mission';
 import { loadModels } from './models';
-import { MISSIONS, MEDAL_NAME, SIMS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, simHours } from './partida';
+import { MISSIONS, MEDAL_NAME, SIMS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, simHours, actOf, actName, ROMAN } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import { mmss } from './hangar';
@@ -40,6 +40,8 @@ const $ = (id: string) => document.getElementById(id) as HTMLElement;
 applyStaticText();
 
 const TEST = [...MISSIONS, ...SIMS].find((m) => m.id === new URLSearchParams(location.search).get('mission')) ?? null;
+/** A la prova d'una missió llarga, `?act=2` la comença a l'acte II (com si es reprengués). */
+const TEST_ACT = Math.max(0, Number(new URLSearchParams(location.search).get('act') ?? 1) - 1);
 
 /** El que la jugadora ha triat (l'indicatiu, què s'ha endut, què ha fet amb en Sis...): es guarda al navegador. */
 const STATE_KEY = 'vesper.state';
@@ -797,14 +799,63 @@ class Game {
       this.bots.set(c.bot, { ship, role: c.role, back: null });
     }
     this.buildCrew(m);
-    $('mtitle').textContent = missionName(m);
     $('beaconbox').classList.toggle('hidden', !this.withSiphons(m));
+    // Una missió llarga a mitges es reprèn a l'acte on s'havia deixat: els blancs que ja s'hi havien destruït, ho estan.
+    const act = TEST === m ? TEST_ACT : TEST ? 0 : actOf(season, m);
+    const prog = TEST ? undefined : season.progress?.[m.id];
+    for (const b of this.targets) {
+      if (!act || !prog?.destroyed.includes(b.def.id)) continue;
+      b.done = true;
+      if (b.obj) b.obj.visible = false;
+      else this.placeWorldTarget(b.def.place, true);
+    }
     this.mission = new MissionRunner(m, this.host());
+    this.missionTitle();
     this.state = 'game';
     this.input.reset();
-    if (!place) this.hud.banner(missionName(m));
+    if (!place || act) this.hud.banner(act ? `${missionName(m)} · ${actName(m, act)}` : missionName(m));
     this.bannerFins = this.now + 3.5;
-    this.mission.start();
+    this.mission.start(act);
+  }
+
+  /** El títol de dalt: la missió, i a les llargues, l'acte («Acte II de II»). */
+  private missionTitle() {
+    const m = this.missionDef;
+    if (!m) return;
+    const acts = m.acts?.length ?? 0;
+    $('mtitle').textContent = acts > 1 && this.mission ? t('ui.game.act.title', { mission: missionName(m), n: ROMAN[this.mission.actOf()] ?? '', total: ROMAN[acts - 1] ?? acts }) : missionName(m);
+  }
+
+  /**
+   * Comença un acte d'una missió llarga (des del segon): es desa a la partida on es reprendrà, i els blancs que ja
+   * s'han destruït. Un cartell ho diu.
+   */
+  private actReached(k: number) {
+    const m = this.missionDef;
+    if (!m?.acts) return;
+    const prev = TEST ? undefined : season.progress?.[m.id];
+    const resumed = prev?.act === k || (TEST === m && TEST_ACT === k);
+    if (!TEST) {
+      season.progress ??= {};
+      season.progress[m.id] = { act: k, destroyed: this.targets.filter((b) => b.done).map((b) => b.def.id) };
+      saveSeasonFlag();
+    }
+    this.missionTitle();
+    if (!resumed) {
+      this.hud.banner(t('ui.game.act.saved', { n: ROMAN[k - 1] ?? k, next: actName(m, k) }));
+      this.bannerFins = this.now + 3.5;
+    }
+  }
+
+  /** Deixa una missió llarga a mitges (des de la pausa): es reprendrà a l'acte desat. El viatge hi torna a anar. */
+  private leaveMission() {
+    const m = this.missionDef;
+    if (!m || this.sim) return;
+    if (this.state === 'pause') this.so.pause(false);
+    $('pause').classList.add('hidden');
+    $('leavemission').classList.add('hidden');
+    this.radio.clear();
+    this.startTrip(m);
   }
 
   private bannerFins = 0;
@@ -850,9 +901,11 @@ class Game {
     this.buildCrew(null);
     if (m) {
       this.prepareScene(m);
-      $('mtitle').textContent = t('ui.game.trip.title', { mission: missionName(m) });
+      const act = actOf(season, m);
+      $('mtitle').textContent = t('ui.game.trip.title', { mission: act ? `${missionName(m)} · ${actName(m, act)}` : missionName(m) });
       this.hud.objective(t('ui.game.trip.objective', { place: t(`places.${this.meet(m)}`) }));
-      if (m.call) this.radio.say(m.call);
+      // (una missió llarga que es reprèn no torna a trucar: en arribar, la ràdio diu la de l'acte)
+      if (m.call && !act) this.radio.say(m.call);
     } else {
       this.clearScene();
       $('mtitle').textContent = t('ui.game.trip.free');
@@ -985,6 +1038,7 @@ class Game {
         this.retire(run);
       },
       phaseDone: (f) => this.phaseDone(f),
+      actReached: (k) => this.actReached(k),
       state: (k) => state[k],
       setState: (e) => {
         Object.assign(state, e);
@@ -1245,6 +1299,7 @@ class Game {
       this.fly(m, true);
     });
     $('exitsim').addEventListener('click', () => this.leaveSimulator());
+    $('leavemission').addEventListener('click', () => this.leaveMission());
   }
 
   private buildCrew(m: Mission | null) {
@@ -1330,6 +1385,13 @@ class Game {
       this.so.pause(true);
       $('pause').classList.remove('hidden');
       $('exitsim').classList.toggle('hidden', !this.sim);
+      const m = this.missionDef;
+      const leave = $('leavemission');
+      leave.classList.toggle('hidden', !m?.acts || !!this.sim || !!TEST || this.completedAt !== null);
+      if (m?.acts && this.mission) {
+        const k = actOf(season, m);
+        leave.textContent = t('ui.page.pause.leaveMission', { act: actName(m, k) });
+      }
     } else if (this.state === 'pause') {
       this.state = 'game';
       this.so.pause(false);
@@ -2628,6 +2690,7 @@ class Game {
       }
       if (!late) season.log.push({ id: m.id, station: this.landedStation(), ship: activeShip(season).cls, time, when: Date.now() });
       if (season.accepted === m.id) season.accepted = null;
+      if (!late && season.progress) delete season.progress[m.id];
       if (!isJob(m)) season.next = m.number + 1;
       // Les naus que tenia la Kessel tornen (la Junta les ha recuperat): al Moll 7.
       for (const n of season.fleet.filter((x) => x.at === 'draga')) {

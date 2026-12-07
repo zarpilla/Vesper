@@ -44,7 +44,8 @@
   "pause": {
     "title": "Pausa",
     "continue": "Continua",
-    "exitSim": "Surt del simulador"
+    "exitSim": "Surt del simulador",
+    "leaveMission": "Deixa-ho aquí (es reprèn a l'{act})"
   },
   "end": {
     "sub": "Missió completada",

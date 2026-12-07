@@ -142,7 +142,10 @@ function checkMission(file, m) {
   const own = new Set([...(m.parked ?? []).map((a) => a.near).filter(Boolean), ...(m.objects ?? []).map((o) => o.id), ...(m.targets ?? []).map((o) => o.id), 'control']);
   const parkedShips = new Set((m.parked ?? []).map((a) => a.ship));
   if (m.station && !stations[m.station]) fail(where, `l'estació no és a stations.json: ${m.station}`);
+  // Els actes (missions llargues) comencen en una fase de la missió.
+  for (const a of m.acts ?? []) if (!m.phases.some((f) => f.id === a.from)) fail(where, `l'acte «${a.id}» comença en una fase que no hi és: ${a.from}`);
   const walk = (v, key, trail) => {
+    if (trail === '.acts') return;
     if (Array.isArray(v)) return v.forEach((x) => walk(x, key, trail));
     if (v && typeof v === 'object') return Object.entries(v).forEach(([k, x]) => walk(x, k, `${trail}.${k}`));
     if (typeof v !== 'string') return;

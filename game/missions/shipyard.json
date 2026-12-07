@@ -3,6 +3,24 @@
   "season": "breathe",
   "number": 9,
   "type": "story",
+  "length": "long",
+  "minutes": [
+    6,
+    12
+  ],
+  "acts": [
+    {
+      "id": "hangars",
+      "from": "door"
+    },
+    {
+      "id": "compressor",
+      "from": "compressor",
+      "radio": [
+        "vet-dr-back"
+      ]
+    }
+  ],
   "station": "rovell",
   "meet": "shipyard-near",
   "call": [
