@@ -26,6 +26,7 @@ import { MISSIONS, NOM_MEDALLA, SIMS, TEMP_KEY, aEstacio, deEstacio, carregaTemp
 import { Converses, toquen } from './converses';
 import type { Conversa, Estat } from './converses';
 import { mmss } from './hangar';
+import { Atmosfera, PROVA_SUPERFICIE } from './atmosfera';
 import { So } from './so';
 import { TX, t } from './textos';
 import { EscortBrain, GuideBrain, HunterBrain, leadPoint, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, XucladoraBrain, makeShip, modelNau, modelObjecte } from './ships';
@@ -228,6 +229,8 @@ class Game {
    */
   private aterrada: { id: string; t: number; gas0: number | null; hangar?: boolean } | null = null;
   readonly hangar: Hangar;
+  /** L'entrada a l'atmosfera de la Lluna Tèbia, i la superfície (prototip). */
+  readonly atm: Atmosfera;
   /** El que sap fer la nau que pilotes (sigil, remolc, bodega). */
   private extres: Extres = { sigil: 0, remolc: 0, bodega: 1 };
   /** Un control de la Kessel: guardes que t'aturen quan viatges (si et destrueixen, et capturen la nau). */
@@ -267,6 +270,26 @@ class Game {
     this.player = makeShip('Tu', 'jugador', 'junta', 1);
     this.addShip(this.player);
     this.equipaNau();
+    const game = this;
+    this.atm = new Atmosfera({
+      player: this.player,
+      world: this.world,
+      camera: this.camera,
+      hud: this.hud,
+      so: this.so,
+      input: this.input,
+      get lliure() {
+        return !game.missio && !PROVA;
+      },
+      get how() {
+        return game.how;
+      },
+      segueix: (dt) => this.updateCamera(dt),
+      sacseja: (k) => (this.shake = Math.min(1.2, Math.max(this.shake, k))),
+      paraCreuer: () => this.paraCreuer(null),
+      radio: (now) => this.radio.update(now),
+      restaura: () => this.hud.objective(this.objectiuLliure()),
+    });
     this.hangar = new Hangar(temporada, {
       equipa: () => this.equipaNau(),
       accepta: (m) => {
@@ -1163,6 +1186,11 @@ class Game {
   start() {
     $('menu').classList.add('hidden');
     $('hud').classList.remove('hidden');
+    if (PROVA_SUPERFICIE) {
+      this.iniciaViatge(null);
+      this.atm.entra();
+      return;
+    }
     if (!PROVA && this.partidaNova) temporada.acceptada = MISSIONS[0]!.id;
     this.estatBlancsMon();
     const m = PROVA ?? this.missioAcceptada;
@@ -1258,7 +1286,7 @@ class Game {
       this.so.continu(null);
       if (this.state === 'pausa' && this.input.read(0).pause) this.togglePause();
       if (this.state === 'tria') this.stepTria();
-      if (this.dibuixa) this.renderer.render(this.world.scene, this.camera);
+      if (this.dibuixa) this.renderer.render(this.atm.escena ?? this.world.scene, this.camera);
       return;
     }
     const f = this.input.read(dt);
@@ -1272,6 +1300,7 @@ class Game {
     }
     this.now += dt;
     const now = this.now, p = this.player;
+    if (this.atm.dins) return this.atm.step(dt, f, now, this.dibuixa ? this.renderer : null);
 
     if (p.alive) Object.assign(p.controls, { pitch: f.pitch, yaw: f.yaw, roll: f.roll, throttle: f.throttle, boost: f.boost, fire: false });
     const compte = this.compteFins > now;
@@ -1292,6 +1321,7 @@ class Game {
     }
     if (this.aterrada) Object.assign(p.controls, { pitch: 0, yaw: 0, roll: 0, throttle: 0, boost: false });
     this.guiaSortida(dt);
+    if (this.atm.espai(dt, f.interact && !this.aterrada)) f.interact = f.fire = f.creuer = false;
     const ctx: BrainCtx = {
       now,
       ships: this.ships,
@@ -1516,6 +1546,7 @@ class Game {
     if (!avis && this.potDisparar && !this.missio?.armes && this.classe.canons && p.alive)
       avis = `Et disparen: ara et pots defensar (${this.input.device === 'comandament' ? 'X' : this.input.device === 'tactil' ? 'Dispara' : 'clic o Espai'})`;
     if (this.sortida) avis = 'El raig d\'aproximació et treu a fora…';
+    if (this.atm.avis) avis = this.atm.avis;
     if (this.avisCreuer && now < this.avisCreuer.until) avis = this.avisCreuer.text;
     else if (p.cruising) avis = `Creuer · ${this.how === 'Prem E' ? 'C' : this.input.device === 'comandament' ? 'Y' : 'Creuer'} per sortir-ne`;
     this.hud.prompt(avis);
@@ -2204,6 +2235,7 @@ class Game {
       if (n) this.bump(n, sp > 30, Math.min(30, 6 + sp * 0.12));
     }
     for (const pl of this.world.planetes) {
+      if (this.atm.estat === 'entrant' && pl.nom === 'Lluna Tèbia') continue;
       const d = p.pos.distanceTo(pl.pos);
       if (d >= pl.r + 20) continue;
       const n = p.pos.clone().sub(pl.pos).normalize();
