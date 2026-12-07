@@ -101,6 +101,8 @@ export class SystemMap {
   toggle(at = !this.open) {
     this.open = at;
     this.box.classList.toggle('hidden', !at);
+    // (el HUD de sota no s'ha de llegir a través del mapa)
+    document.body.classList.toggle('mapopen', at);
   }
 
   draw(v: Omit<MapView, 'legend'> & { legend?: string }) {
@@ -168,6 +170,11 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
 
   g.font = FONT;
   g.textBaseline = 'middle';
+  // Els noms no es pinten on toca sinó al final (vegeu `placeLabels`): els més importants primer, i els altres es
+  // desplacen (o, si no hi caben, no hi surten) per no trepitjar-se.
+  const labels: Label[] = [];
+  const lab = (text: string, x: number, y: number, prio: number, color = g.fillStyle as string, font = g.font, align = g.textAlign) =>
+    labels.push({ text, x, y, prio, color, font, align });
   // Per on ha passat la Draga: una taca rogenca, que creix al llarg de la temporada.
   if (dry) {
     const dx = px(dry.pos.x), dy = py(dry.pos.z), dr = dry.radius * k;
@@ -182,7 +189,7 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     g.fillStyle = 'rgba(255, 160, 130, 0.8)';
     g.textAlign = 'center';
     g.font = "italic 500 12px 'IBM Plex Sans', sans-serif";
-    g.fillText(t('ui.world.map.dry'), dx, dy + dr * 0.75);
+    lab(t('ui.world.map.dry'), dx, dy + dr * 0.75, 0);
     g.font = FONT;
   }
   // La boira: les zones dels fars apagats, tapades. On el far és encès, s'hi veuen les roques.
@@ -202,7 +209,7 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     g.fillStyle = 'rgba(236, 232, 246, 0.55)';
     g.textAlign = 'center';
     g.font = "italic 500 12px 'IBM Plex Sans', sans-serif";
-    g.fillText(t('ui.world.map.fog'), fx, fy + fr * 0.9);
+    lab(t('ui.world.map.fog'), fx, fy + fr * 0.9, 0);
     g.font = FONT;
   }
   // Els planetes.
@@ -216,7 +223,7 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
       g.fill();
       g.fillStyle = 'rgba(236, 232, 246, 0.8)';
       g.textAlign = cx > W / 2 ? 'right' : 'left';
-      g.fillText(`${pl.name} →`, cx + (cx > W / 2 ? -10 : 10), cy);
+      lab(`${pl.name} →`, cx + (cx > W / 2 ? -10 : 10), cy, 3);
       continue;
     }
     const gr = g.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
@@ -228,7 +235,7 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     g.fill();
     g.fillStyle = 'rgba(236, 232, 246, 0.85)';
     g.textAlign = 'center';
-    g.fillText(pl.name, x, y + r + 10);
+    lab(pl.name, x, y + r + 10, 3);
   }
   // El cinturó del far i l'escull de la Gris.
   // (el que és sota la boira d'un far apagat no es veu)
@@ -257,7 +264,7 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     g.setLineDash([]);
     g.fillStyle = 'rgba(230, 200, 160, 0.9)';
     g.textAlign = 'center';
-    g.fillText(t('ui.world.map.storm'), sx, sy - sr - 8);
+    lab(t('ui.world.map.storm'), sx, sy - sr - 8, 1);
   }
   // El que s'ha descobert (per sobre de la boira: el que l'escàner ha captat de passada també hi surt).
   for (const d of finds) {
@@ -324,11 +331,11 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     if (d.label) {
       g.fillStyle = 'rgba(236, 232, 246, 0.85)';
       g.textAlign = 'left';
-      g.fillText(d.label, x + 9, y);
+      lab(d.label, x + 9, y, 2);
     }
   }
   // Els llocs fixos: el far, l'estació, la Draga.
-  const place = (p: THREE.Vector3, color: string, label: string, r = 4) => {
+  const place = (p: THREE.Vector3, color: string, label: string, r = 4, prio = 5) => {
     // (el que queda fora del mapa, com el Moll 7 de Terra-2, es dibuixa a la vora, amb una fletxa)
     const [x, y, outside] = clampP(px(p.x), py(p.z), 40);
     g.fillStyle = color;
@@ -338,14 +345,14 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     g.fillStyle = 'rgba(236, 232, 246, 0.9)';
     const right = x > W - 160;
     g.textAlign = right ? 'right' : 'left';
-    g.fillText(`${label}${outside ? ' ›' : ''}`, x + (right ? -(r + 5) : r + 5), y);
+    lab(`${label}${outside ? ' ›' : ''}`, x + (right ? -(r + 5) : r + 5), y, prio);
   };
   place(world.beacons['ferrum-beacon']!.ringPos, '#7ef0d0', t('places.ferrum-beacon'), 5);
   if (world.places['draga']) place(world.places['draga'].pos, '#ff6a5a', t('places.draga'), 5);
   // Les estacions de la Junta (amb les missions que hi ha al tauler).
   for (const e of stations) {
     const label = e.missions ? t(`ui.world.map.stationMissions.${e.missions === 1 ? 'one' : 'other'}`, { station: e.label, n: e.missions }) : e.label;
-    place(e.pos, e.here ? '#ff8e6e' : '#ece8f6', e.here ? t('ui.world.map.here', { place: label }) : label, e.missions || e.here ? 5 : 4);
+    place(e.pos, e.here ? '#ff8e6e' : '#ece8f6', e.here ? t('ui.world.map.here', { place: label }) : label, e.missions || e.here ? 5 : 4, e.here || e.missions ? 7 : 6);
     const [x, y] = clampP(px(e.pos.x), py(e.pos.z), 40);
     // On ets: un anell que batega.
     if (e.here) {
@@ -361,20 +368,20 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
       const right = x > W - 160;
       g.fillStyle = '#ffd9a8';
       g.textAlign = right ? 'right' : 'left';
-      g.fillText(t('ui.world.map.ships', { ships: e.ships.join(', ') }), x + (right ? -10 : 10), y + 15);
+      lab(t('ui.world.map.ships', { ships: e.ships.join(', ') }), x + (right ? -10 : 10), y + 15, 4);
     }
   }
   for (const p of points) {
     if (!p.label) continue;
     if (!p.below) {
-      place(p.pos, p.color, p.label, 3.5);
+      place(p.pos, p.color, p.label, 3.5, 4);
       continue;
     }
     const [x, y] = clampP(px(p.pos.x), py(p.pos.z), 40);
     const right = x > W - 160;
     g.fillStyle = p.color;
     g.textAlign = right ? 'right' : 'left';
-    g.fillText(p.label, x + (right ? -10 : 10), y + 15);
+    lab(p.label, x + (right ? -10 : 10), y + 15, 4);
   }
 
   // La zona de l'objectiu: un cercle ratllat que gira a poc a poc (el punt exacte, al mapa no hi és).
@@ -395,7 +402,7 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     if (!destination) {
       g.fillStyle = '#ffd166';
       g.textAlign = zx > W - 200 ? 'right' : 'left';
-      g.fillText(zone.label, zx + (zx > W - 200 ? -(zr + 6) : zr + 6), zy);
+      lab(zone.label, zx + (zx > W - 200 ? -(zr + 6) : zr + 6), zy, 8);
     }
   }
   // On cal anar: un rombe que batega, i la línia des de la nau.
@@ -424,14 +431,9 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     g.closePath();
     g.stroke();
     g.lineWidth = 1;
-    // (si hi ha una estació al costat, el seu nom ja hi és: el del destí va més amunt)
-    const crowded = stations.some((e) => {
-      const [sx, sy] = clampP(px(e.pos.x), py(e.pos.z), 40);
-      return Math.abs(sx - dx) < 160 && Math.abs(sy - dy) < 24;
-    });
     g.fillStyle = '#ffd166';
     g.textAlign = dx > W - 200 ? 'right' : 'left';
-    g.fillText(destination.label, dx + (dx > W - 200 ? -14 : 14), dy - (crowded ? 36 : 14));
+    lab(destination.label, dx + (dx > W - 200 ? -14 : 14), dy - 14, 9);
   }
   // La nau: un triangle cap on va.
   if (player) {
@@ -452,6 +454,7 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     g.restore();
   }
 
+  placeLabels(g, labels, W, H);
   g.fillStyle = 'rgba(236, 232, 246, 0.9)';
   g.textAlign = 'left';
   g.font = "700 20px 'Saira Condensed', sans-serif";
@@ -459,6 +462,46 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
   g.font = FONT;
   g.fillStyle = 'rgba(179, 171, 204, 0.9)';
   g.fillText(legend, 16, 44);
+}
+
+interface Label {
+  text: string;
+  x: number;
+  y: number;
+  /** Com més alt, abans es posa (i els altres s'aparten): el destí, les estacions, els llocs, els planetes, la boira. */
+  prio: number;
+  color: string;
+  font: string;
+  align: CanvasTextAlign;
+}
+
+/**
+ * Pinta els noms del mapa sense que es trepitgin: per ordre d'importància, cadascun al seu lloc o, si hi ha un altre
+ * nom, una mica més avall o més amunt; si no hi cap, els de poca importància no hi surten (i els altres, al seu lloc).
+ */
+function placeLabels(g: CanvasRenderingContext2D, labels: Label[], W: number, H: number) {
+  // (el títol i la llegenda, a dalt a l'esquerra, ja hi són)
+  g.font = FONT;
+  const taken: [number, number, number, number][] = [[0, 8, 30 + g.measureText(t('ui.world.map.legend')).width, 54]];
+  const hits = (r: [number, number, number, number]) => taken.some((o) => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
+  const put: Label[] = [];
+  for (const l of [...labels].sort((a, b) => b.prio - a.prio)) {
+    // (el far de Ferrum i l'estació del far són al mateix lloc: el nom una sola vegada)
+    if (put.some((o) => o.text.startsWith(l.text) && Math.hypot(o.x - l.x, o.y - l.y) < 40)) continue;
+    put.push(l);
+    g.font = l.font;
+    const w = g.measureText(l.text).width;
+    // (dins del marc: el que en sortiria per un costat, es fa enrere)
+    const x0 = THREE.MathUtils.clamp(l.align === 'right' ? l.x - w : l.align === 'center' ? l.x - w / 2 : l.x, 4, Math.max(4, W - w - 4));
+    const rect = (dy: number): [number, number, number, number] => [x0 - 2, l.y + dy - 8, x0 + w + 2, l.y + dy + 8];
+    const dy = [0, 15, -15, 30, -30].find((d) => !hits(rect(d)) && l.y + d > 8 && l.y + d < H - 8);
+    if (dy === undefined && l.prio < 3) continue;
+    taken.push(rect(dy ?? 0));
+    g.fillStyle = l.color;
+    g.textAlign = 'left';
+    g.fillText(l.text, x0, l.y + (dy ?? 0));
+  }
+  g.font = FONT;
 }
 
 /**
