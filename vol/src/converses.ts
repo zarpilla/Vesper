@@ -44,6 +44,8 @@ export interface When {
   captured?: boolean;
   module?: boolean;
   patch?: boolean;
+  /** Una missió d'història d'aquesta estació no es pot fer perquè falta la llicència d'aquesta nau. */
+  license?: string;
 }
 
 export interface Conversation {
@@ -82,6 +84,8 @@ export interface Situation {
   captured: boolean;
   module: boolean;
   patch: boolean;
+  /** Les naus de les quals falta la llicència per a una missió d'història d'aquí (`licenseBlocks`). */
+  license: string[];
   /** Les que ja han sortit. */
   views: string[];
 }
@@ -96,6 +100,7 @@ export function due(s: Situation): Conversation[] {
     if (q.captured && !s.captured) return false;
     if (q.module && !s.module) return false;
     if (q.patch && !s.patch) return false;
+    if (q.license && !s.license.includes(q.license)) return false;
     return true;
   });
 }

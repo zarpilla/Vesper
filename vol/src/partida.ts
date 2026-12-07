@@ -297,7 +297,11 @@ export function stationShips(tp: Season, station: string): { cls: string; lock: 
  * Per acceptar una missió en aquesta estació: amb quina nau es farà. La que pilotes, si hi serveix; si no, una de teva
  * aparcada aquí o una que et deixi l'estació. Null (amb el motiu) si aquí no n'hi ha cap que hi serveixi.
  */
-export function shipFor(tp: Season, m: Mission, station: string): { ship: OwnShip | null; cls: string } | { reason: string; at: string[] } {
+export function shipFor(
+  tp: Season,
+  m: Mission,
+  station: string,
+): { ship: OwnShip | null; cls: string } | { reason: string; at: string[]; license: { cls: string; have: number; need: number } | null } {
   const act = activeShip(tp);
   if (!whyNot(act.cls, m.ship)) return { ship: act, cls: act.cls };
   const own = tp.fleet.find((n) => n.at === station && !whyNot(n.cls, m.ship));
@@ -308,5 +312,19 @@ export function shipFor(tp: Season, m: Mission, station: string): { ship: OwnShi
   const at = Object.keys(STATIONS).filter(
     (id) => id !== station && (tp.fleet.some((n) => n.at === id && !whyNot(n.cls, m.ship)) || stationShips(tp, id).some((x) => !x.lock && !whyNot(x.cls, m.ship))),
   );
-  return { reason: whyNot(act.cls, m.ship)!, at };
+  // Una nau d'aquí que hi serviria, però de la qual encara no tens la llicència.
+  const lock = stationShips(tp, station).find((x) => x.lock && !licenseClosed(x.cls) && !whyNot(x.cls, m.ship));
+  const license = lock ? { cls: lock.cls, have: licenseDone(tp, lock.cls).length, need: licenseSims(lock.cls).length } : null;
+  return { reason: whyNot(act.cls, m.ship)!, at, license };
+}
+
+/** Les naus de les quals falta la llicència per fer una missió d'història que ja surt al tauler d'aquesta estació. */
+export function licenseBlocks(tp: Season, station: string): string[] {
+  const out: string[] = [];
+  for (const m of MISSIONS) {
+    if (m.station !== station || isJob(m) || missionStatus(tp, m).state !== 'available') continue;
+    const r = shipFor(tp, m, station);
+    if ('reason' in r && r.license) out.push(r.license.cls);
+  }
+  return out;
 }

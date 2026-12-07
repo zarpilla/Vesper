@@ -22,7 +22,7 @@ import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Choice } from './mission';
 import { loadModels } from './models';
-import { MISSIONS, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, LICENSE_MEDALS, actOf, actName, ROMAN } from './partida';
+import { MISSIONS, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import type { Medal } from './partida';
@@ -471,6 +471,7 @@ class Game {
         captured: !!season.captured,
         module: season.modules.length > 0,
         patch: !!n,
+        license: licenseBlocks(season, station),
         views: season.converses ?? [],
       }),
     );

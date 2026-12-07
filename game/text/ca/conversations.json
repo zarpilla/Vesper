@@ -127,5 +127,12 @@
       "Està buida, oi?",
       "Per si de cas."
     ]
+  },
+  "license-wasp": {
+    "lines": [
+      "{callsign}, la feina de l'escull és per a la Vespa, i la Junta no te la deixa sense llicència.",
+      "Tres proves al simulador amb la Vespa, amb plata: anells, roques i drons. Pestanya Simulador, tria la Vespa.",
+      "No t'hi encallis gaire. La patrulla de l'escull no ens esperarà."
+    ]
   }
 }

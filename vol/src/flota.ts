@@ -204,6 +204,11 @@ export const ABILITY_DESC: Record<Ability, string> = {
 export const shipClassName = (cls: string) => t(`ships.${cls}.name`);
 /** Amb l'article: «la Gavina», «el Mussol», «l'Escarabat». */
 export const shipName = (cls: string) => t(`ships.${cls}.withArticle`);
+/** «de la Vespa», «del Mussol», «de l'Escarabat». */
+export const ofShip = (cls: string) => {
+  const n = shipName(cls);
+  return n.startsWith('el ') ? `del ${n.slice(3)}` : `de ${n}`;
+};
 const Maj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Les proves del simulador que calen (amb plata o or, i amb aquella nau) per a la llicència d'una classe (cap: la tens des del principi). */

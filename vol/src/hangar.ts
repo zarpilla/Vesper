@@ -16,7 +16,7 @@
  */
 import * as THREE from 'three';
 import type { Conversations } from './converses';
-import { ABILITY, ABILITY_DESC, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed } from './flota';
+import { ABILITY, ABILITY_DESC, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, ofShip } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
 import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
@@ -802,8 +802,10 @@ export class Hangar {
       const r = shipFor(tp, m, this.station);
       let b: HTMLButtonElement;
       if ('reason' in r) {
-        b = button(t('ui.hangar.board.cannot'), () => {}, 'hgbtn', true);
-        const note = el('p', 'note', r.at.length ? t('ui.hangar.board.reasonWhere', { reason: r.reason, stations: r.at.map(toStation).join(t('ui.hangar.board.and')) }) : t('ui.hangar.board.reason', { reason: r.reason }));
+        const lic = r.license;
+        b = lic ? button(t('ui.hangar.board.toSimulator'), () => this.trySim(lic.cls), 'hgbtn go2') : button(t('ui.hangar.board.cannot'), () => {}, 'hgbtn', true);
+        const where = r.at.length ? t('ui.hangar.board.reasonWhere', { reason: r.reason, stations: r.at.map(toStation).join(t('ui.hangar.board.and')) }) : t('ui.hangar.board.reason', { reason: r.reason });
+        const note = el('p', 'note', lic ? t('ui.hangar.board.needLicense', { ship: ofShip(lic.cls), have: lic.have, need: lic.need }) + (r.at.length ? ' ' + t('ui.hangar.board.orWhere', { stations: r.at.map(toStation).join(t('ui.hangar.board.and')) }) : '') : where);
         const card = missionCard(tp, m, { station: this.station, actions: [b] });
         card.append(note);
         box.append(card);
