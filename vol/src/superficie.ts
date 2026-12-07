@@ -212,6 +212,8 @@ export class Surface {
   towerDown = false;
   /** Com plou (0, seca; 1, amb núvols i pluja). Quan cau la torre, puja a poc a poc fins a 1. */
   private wetK = 1;
+  /** S'asseca a poc a poc (`dryOut`): quant baixa `wetK` per segon (0, no). */
+  private drying = 0;
   private readonly padBeam: THREE.Mesh;
   private readonly ferrumMat: THREE.MeshStandardMaterial;
   private readonly sun: THREE.DirectionalLight;
@@ -443,6 +445,7 @@ export class Surface {
 
   /** Canvia d'estat (amb núvols o seca): cel, boira, colors del terreny, aigua, pluja, pols i la torre. */
   setWeather(clouds: boolean) {
+    this.drying = 0;
     this.clouds = clouds;
     this.water.visible = clouds;
     this.blend(clouds ? 1 : 0);
@@ -482,6 +485,17 @@ export class Surface {
     (this.dust.material as THREE.PointsMaterial).opacity = 0.55 * (1 - k / 0.4);
     this.towerBeam.visible = k < 1 && !this.towerDown;
     this.lights(this.towerDown ? '#2a1a1e' : k < 1 ? '#ff6a5a' : '#5a2a2a', !this.towerDown && k < 1);
+  }
+
+  /**
+   * S'asseca a poc a poc, en `seconds` (una missió seca que comença a la superfície, amb núvols): primer para de
+   * ploure, després se'n van els núvols i el cel es torna sec; el terra i el riu canvien al final, quan ja gairebé no
+   * en queden.
+   */
+  dryOut(seconds: number) {
+    if (!this.clouds) return;
+    this.clouds = false;
+    this.drying = 1 / Math.max(0.1, seconds);
   }
 
   /** L'anell de llum de la torre: el color, i si fa llum (quan xucla). */
@@ -744,6 +758,14 @@ export class Surface {
     // Dins la capa de núvols, tot blanc.
     // Quan ha caigut la torre, torna a ploure a poc a poc (uns dos minuts fins que hi ha núvols de debò).
     if (this.towerDown && this.wetK < 1) this.blend(Math.min(1, this.wetK + dt / 120));
+    else if (this.drying > 0) {
+      this.blend(Math.max(0, this.wetK - dt * this.drying));
+      if (this.wetK < 0.15 && this.water.visible) {
+        this.water.visible = false;
+        this.paint(false);
+      }
+      if (this.wetK <= 0) this.drying = 0;
+    }
     const inside = this.wetK > 0 ? smooth(CLOUD_LOW - 120, CLOUD_LOW + 60, cp.y) * smooth(CLOUD_HIGH + 140, CLOUD_HIGH - 40, cp.y) * this.wetK : 0;
     const [n0, f0] = this.weather.fog;
     this.fog.near = n0 * (1 - inside);

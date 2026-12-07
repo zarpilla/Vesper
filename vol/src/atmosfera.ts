@@ -207,10 +207,16 @@ export class Atmosphere {
     this.h.camera.quaternion.copy(p.obj.quaternion);
   }
 
-  /** Una missió comença a la superfície mateix: la lluna es posa com la vol la missió (seca o amb núvols). */
+  /**
+   * Una missió comença a la superfície mateix: la lluna es posa com la vol la missió (seca o amb núvols). Si s'ha
+   * d'assecar, s'asseca en uns 25 s, mentre t'enlaires.
+   */
   missionWeather() {
     const w = this.h.weather();
-    if (this.sup && w !== null && this.sup.clouds !== w) this.sup.setWeather(w);
+    if (!this.sup || w === null || this.sup.clouds === w) return;
+    // (de núvols a seca, a poc a poc: s'hi és, i es veuria el canvi de cop)
+    if (w) this.sup.setWeather(true);
+    else this.sup.dryOut(25);
   }
 
   /** S'enlaira de la plataforma de la vila (en sortir de l'hangar). */
