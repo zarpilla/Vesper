@@ -12,6 +12,7 @@
     "first": "Primer: {mission}",
     "merit": "Cal mèrit {merit} (en tens {have})",
     "shipLicense": "Sense llicència (simulador: {have} de {need} proves amb plata)",
+    "closed": "Llicència de cisterna: de moment, la Junta no te la dona",
     "objective": "Abans, al quadern: {title}",
     "thread": "Abans, al quadern: resol el fil «{title}»"
   },

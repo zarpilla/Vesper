@@ -6,7 +6,10 @@
     "name": "Guarda"
   },
   "cantimplora": {
-    "name": "Cantimplora"
+    "name": "Cantimplora",
+    "role": "Cisterna",
+    "desc": "La cisterna de l'Iri i la Vet: un buc gros com un dipòsit, la mànega de repostatge i una bodega on cap de tot. Lenta i pesada, sense armes. No aterra a les plataformes: s'amarra a fora.",
+    "withArticle": "la Cantimplora"
   },
   "juana": {
     "name": "Juana"

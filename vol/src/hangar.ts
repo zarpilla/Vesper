@@ -16,7 +16,7 @@
  */
 import * as THREE from 'three';
 import type { Conversations } from './converses';
-import { ABILITY, ABILITY_DESC, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims } from './flota';
+import { ABILITY, ABILITY_DESC, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
 import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
@@ -485,7 +485,8 @@ export class Hangar {
   private simClasses(): string[] {
     const tp = this.tp;
     const out = [activeShip(tp).cls, ...tp.fleet.filter((n) => n.at === this.station).map((n) => n.cls), ...(STATIONS[this.station]?.ships.map((x) => x.ship) ?? [])];
-    return [...new Set(out)].filter((c) => CLASSES[c]);
+    // (les de llicència tancada, ni al simulador)
+    return [...new Set(out)].filter((c) => CLASSES[c] && (!licenseClosed(c) || hasLicense(tp, c)));
   }
 
   /** L'estació et deixa una nau d'aquesta classe (i la pilotes). */
@@ -719,7 +720,7 @@ export class Hangar {
       const sim = !STATIONS[this.station]?.surface;
       for (const x of lend) {
         const b = x.lock
-          ? sim
+          ? sim && !licenseClosed(x.cls)
             ? button(t('ui.hangar.ships.trySim'), () => this.trySim(x.cls))
             : button(t('ui.hangar.ships.notYet'), () => {}, 'hgbtn', true)
           : button(t('ui.hangar.ships.takeIt'), () => this.request(x.cls));

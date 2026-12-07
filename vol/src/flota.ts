@@ -69,9 +69,10 @@ export interface StationDef {
   /**
    * Les naus de la flota de l'estació. `license`: les proves del simulador que s'han de fer amb aquella nau, amb plata
    * o or, per tenir-ne la llicència (sense, la tens des del principi). Sense llicència, una nau només es pot pilotar al
-   * simulador.
+   * simulador. `closed`: una llicència que (de moment) no es pot aconseguir: la nau es veu a l'hangar però no es pot
+   * pilotar, ni al simulador.
    */
-  ships: { ship: string; license?: string[] }[];
+  ships: { ship: string; license?: string[]; closed?: boolean }[];
   /**
    * El fons de l'hangar (game/hangars/<fons>): un render de l'estació per dins, amb la plataforma buida (la nau en 3D
    * s'hi posa al damunt). `focus`: quina part de la imatge es veu quan la pantalla és més estreta (0–100, per defecte 30).
@@ -204,6 +205,11 @@ const Maj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export function licenseSims(cls: string): string[] {
   for (const e of Object.values(STATIONS)) for (const x of e.ships) if (x.ship === cls && x.license) return x.license;
   return [];
+}
+
+/** Si la llicència d'una classe és tancada: no es pot aconseguir (vegeu `StationDef.ships`). */
+export function licenseClosed(cls: string): boolean {
+  return Object.values(STATIONS).some((e) => e.ships.some((x) => x.ship === cls && x.closed));
 }
 
 /** L'estació d'una plataforma (null si no és de cap estació). */

@@ -3,7 +3,7 @@
  * cada nau i quins mòduls porta), els mòduls de l'inventari, el mèrit, els crèdits i el diari. I els comptes de les
  * missions: quines surten al tauler de cada estació i per què n'hi ha que encara no.
  */
-import { CLASSES, STATIONS, licenseSims, whyNot } from './flota';
+import { CLASSES, STATIONS, licenseClosed, licenseSims, whyNot } from './flota';
 import type { OwnShip } from './flota';
 import type { Mission } from './mission';
 import type { ObjectiveState } from './objectius';
@@ -261,8 +261,12 @@ export function licenseDone(tp: Season, cls: string): string[] {
   return licenseSims(cls).filter((id) => fet.includes(id));
 }
 
-/** Si tens la llicència d'una classe: la de sèrie, les seves proves del simulador fetes, o ja en tens una (partides d'abans). */
+/**
+ * Si tens la llicència d'una classe: la de sèrie, les seves proves del simulador fetes, o ja en tens una (partides
+ * d'abans). Les tancades, només si ja en tens una.
+ */
 export function hasLicense(tp: Season, cls: string): boolean {
+  if (licenseClosed(cls)) return tp.fleet.some((n) => n.cls === cls);
   return licenseDone(tp, cls).length >= licenseSims(cls).length || tp.fleet.some((n) => n.cls === cls);
 }
 
@@ -283,7 +287,7 @@ export function stationShips(tp: Season, station: string): { cls: string; lock: 
     .filter((x) => CLASSES[x.ship] && !tp.fleet.some((n) => n.cls === x.ship && (n.at === station || n.id === tp.active)))
     .map((x) => ({
       cls: x.ship,
-      lock: hasLicense(tp, x.ship) ? null : t('ui.season.locked.shipLicense', { have: licenseDone(tp, x.ship).length, need: licenseSims(x.ship).length }),
+      lock: hasLicense(tp, x.ship) ? null : x.closed ? t('ui.season.locked.closed') : t('ui.season.locked.shipLicense', { have: licenseDone(tp, x.ship).length, need: licenseSims(x.ship).length }),
     }));
 }
 

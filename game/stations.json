@@ -25,6 +25,10 @@
           "sim-rings",
           "sim-hose"
         ]
+      },
+      {
+        "ship": "cantimplora",
+        "closed": true
       }
     ],
     "background": "moll7.jpg",

@@ -2,6 +2,7 @@
 // si un no carrega, el joc fa servir les formes simples de ships.ts i world.ts.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { keepWeather, weather } from './desgast';
 import cantimploraUrl from '../../models/cantimplora.glb?url';
 import dragaUrl from '../../models/draga.glb?url';
 import estacioUrl from '../../models/estacio.glb?url';
@@ -61,6 +62,7 @@ export async function loadModels(): Promise<void> {
           m.metalness = Math.min(m.metalness, 0.3);
           m.flatShading = true;
         });
+        weather(name, gltf.scene);
         loaded.set(name, gltf.scene);
       } catch (err) {
         console.warn(`No s'ha pogut carregar el model ${name}`, err);
@@ -88,6 +90,7 @@ export function instance(name: ModelName, recolor: Record<string, THREE.ColorRep
     if (!copy) {
       copy = m.clone();
       copy.color.set(c);
+      keepWeather(m, copy);
       fresh.set(m, copy);
     }
     mesh.material = copy;

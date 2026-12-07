@@ -216,6 +216,28 @@
         "cargo",
         "hose"
       ]
+    },
+    "cantimplora": {
+      "model": "cantimplora",
+      "cannons": 0,
+      "scale": 1,
+      "size": "large",
+      "radius": 16,
+      "flame": 7,
+      "speed": 46,
+      "turbo": 66,
+      "acceleration": 16,
+      "turn": 0.45,
+      "roll": 0.5,
+      "shield": 520,
+      "hull": 700,
+      "recharge": 12,
+      "hold": 16,
+      "slots": 5,
+      "abilities": [
+        "cargo",
+        "hose"
+      ]
     }
   },
   "modules": {
