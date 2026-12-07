@@ -1676,7 +1676,7 @@ class Game {
     }
     this.so.continuous(
       p.alive
-        ? { gas: p.controls.throttle, vel: p.speed, turbo: p.boosting, cruise: p.cruising, air: [...this.hoses.values()].some((m) => m.attached !== null), tension }
+        ? { gas: p.controls.throttle, vel: p.speed, turbo: p.boosting, cruise: p.cruising, air: [...this.hoses.values()].some((m) => m.attached !== null), tension, turn: Math.min(1, Math.abs(p.controls.pitch) + Math.abs(p.controls.yaw) + Math.abs(p.controls.roll) * 0.6) }
         : null,
     );
   }

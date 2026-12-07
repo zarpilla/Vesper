@@ -275,7 +275,7 @@ export class Atmosphere {
     this.h.hud.crosshair(p.pos.clone().addScaledVector(p.forward(), 300), cam, w, hh, false);
     const m = this.h.input.mouse, rr = Math.min(w, hh) * 0.38;
     this.h.hud.mouseReticle(this.h.input.mouseSteer && m.active && this.h.input.device === 'keyboard' ? w / 2 + m.x * rr : null, hh / 2 + m.y * rr);
-    this.h.so.continuous({ gas: p.controls.throttle, vel: p.speed, turbo: p.boosting, cruise: false, air: false, tension: 0 });
+    this.h.so.continuous({ gas: p.controls.throttle, vel: p.speed, turbo: p.boosting, cruise: false, air: false, tension: 0, turn: Math.min(1, Math.abs(p.controls.pitch) + Math.abs(p.controls.yaw) + Math.abs(p.controls.roll) * 0.6) });
     renderer?.render(sup.scene, cam);
   }
 
