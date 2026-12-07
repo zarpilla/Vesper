@@ -1,0 +1,34 @@
+{
+  "id": "corner-rubble",
+  "season": "corner",
+  "number": 0,
+  "corner": {
+    "module": "double-hull",
+    "gold": 65
+  },
+  "start": {
+    "place": "corner-rubble",
+    "facing": "corner-rubble-start"
+  },
+  "ship": {
+    "level": 1
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "corner-rubble",
+  "phases": [
+    {
+      "id": "rings",
+      "rings": "corner-rubble",
+      "doneWhen": {
+        "rings": "corner-rubble"
+      },
+      "maxSpeed": 30
+    }
+  ],
+  "onEnd": []
+}

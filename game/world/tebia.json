@@ -10,7 +10,8 @@
     "ctl-tebia-1": {"from": "tebia", "offset": [-1100, 200, -1650], "radius": 240},
     "ctl-tebia-2": {"from": "tebia", "offset": [1400, 150, 1300], "radius": 240},
     "ctl-tebia-3": {"pos": [900, 250, -1500], "radius": 240},
-    "tebia-rubble": {"from": "tebia", "offset": [800, 250, -700], "radius": 280}
+    "tebia-rubble": {"from": "tebia", "offset": [800, 250, -700], "radius": 280},
+    "corner-rubble": {"pos": [2620.3, 1036.1, -3900.5], "radius": 40}
   },
   "siphons": [{"pos": [1300, 900, -2300], "target": "tebia"}],
   "rocks": [
@@ -38,5 +39,9 @@
   ],
   "controls": [
     {"id": "tebia-control", "posts": ["ctl-tebia-1", "ctl-tebia-2", "ctl-tebia-3"], "guards": 2}
-  ]
+  ],
+  "routes": [
+    {"id": "corner-rubble", "radius": 12, "start": {"place": "corner-rubble-start", "radius": 30}, "points": [[2546.5, 971.1, -3831.7], [2502.5, 932.3, -3790.6], [2513.4, 845.3, -3660.0], [2604.5, 919.7, -3557.6], [2654.9, 940.7, -3551.3], [2808.9, 911.0, -3633.9], [2807.7, 881.7, -3667.9], [2890.5, 817.7, -3790.6]]}
+  ],
+  "corners": [{"id": "corner-rubble", "place": "corner-rubble"}]
 }

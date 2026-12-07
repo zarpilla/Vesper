@@ -1,0 +1,33 @@
+{
+  "id": "corner-reef",
+  "season": "corner",
+  "number": 0,
+  "corner": {
+    "module": "tuned-engine",
+    "gold": 42
+  },
+  "start": {
+    "place": "corner-reef",
+    "facing": "corner-reef-start"
+  },
+  "ship": {
+    "level": 1
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "corner-reef",
+  "phases": [
+    {
+      "id": "rings",
+      "rings": "corner-reef",
+      "doneWhen": {
+        "rings": "corner-reef"
+      }
+    }
+  ],
+  "onEnd": []
+}

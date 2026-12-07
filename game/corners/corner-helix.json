@@ -1,0 +1,39 @@
+{
+  "id": "corner-helix",
+  "season": "corner",
+  "number": 0,
+  "corner": {
+    "module": "clean-turbo",
+    "gold": 38
+  },
+  "start": {
+    "place": "corner-helix",
+    "facing": "corner-helix-start"
+  },
+  "ship": {
+    "level": 1
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "corner-helix",
+  "phases": [
+    {
+      "id": "rings",
+      "rings": "corner-helix",
+      "doneWhen": {
+        "rings": "corner-helix"
+      },
+      "limit": {
+        "seconds": 70,
+        "radio": [
+          "vet-helix-late"
+        ]
+      }
+    }
+  ],
+  "onEnd": []
+}
