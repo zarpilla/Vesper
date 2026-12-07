@@ -27,7 +27,7 @@ import { Sala } from './sala';
 import { So } from './so';
 import { TX, t } from './textos';
 import type { Estat, SalaArt, SalaDef } from './sala';
-import { EscortBrain, GuideBrain, HunterBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, WatchBrain, XucladoraBrain, makeShip, modelNau, modelObjecte } from './ships';
+import { EscortBrain, GuideBrain, HunterBrain, leadPoint, PatrolBrain, PhaseGuideBrain, RetreatBrain, WatchBrain, XucladoraBrain, makeShip, modelNau, modelObjecte } from './ships';
 import type { BrainCtx, Kind, Ship } from './ships';
 import { World, glowSprite } from './world';
 
@@ -159,6 +159,9 @@ interface Patrulla {
 }
 
 const BOTS = ['iri', 'vet', 'juana'];
+/** Quants segons apaga els motors d'una guarda el fibló de la Vespa. */
+const FIBLO_S = 10;
+
 const ROLS: Record<string, string> = { pilot: 'Pilot', llanca: 'Esquer', escut: 'Escut', remolc: 'Remolc', guia: 'Guia', ajuda: 'Ajuda', mesura: 'Mesura' };
 /** Les línies de quan es tapa una xucladora (es van alternant). */
 const TAPA = ['vet-tapa-1', 'iri-tapa-2', 'vet-tapa-3', 'iri-tapa-4'];
@@ -1181,7 +1184,8 @@ class Game {
       if (fiblo || (this.classe.canons && this.potDisparar)) {
         // (als blancs fixos, una mica d'ajuda: si gairebé l'encares, el tret hi va dret)
         const bt = fiblo ? null : this.blancATret(0.18);
-        this.weapons.fire(p, bt ? bt.pos.clone().sub(p.pos).normalize() : p.forward());
+        const gf = fiblo ? this.guardaAFiblo(0.16) : null;
+        this.weapons.fire(p, bt ? bt.pos.clone().sub(p.pos).normalize() : gf ? leadPoint(p.pos, gf).sub(p.pos).normalize() : p.forward());
         if (fiblo) this.so.clic();
         else this.soA(p.pos, (d, pan) => this.so.tret(d * 2, pan));
         p.fireCd = p.spec.fireInterval;
@@ -1214,7 +1218,7 @@ class Game {
         }
         if (_bolt.owner === p) {
           if (target.inhibida <= now) this.inhibides++;
-          target.inhibida = now + 7;
+          target.inhibida = now + FIBLO_S;
           this.effects.spawn(at, '#ffd166', 26, 0.6, 1.6);
           this.soA(at, (d, pan) => this.so.tret(d, pan));
           return;
@@ -1715,6 +1719,20 @@ class Game {
       if (d > 260 || d < 1) continue;
       const a = v.angleTo(fwd);
       if (a < ba && this.world.veu(p.pos, b.pos)) { best = b; ba = a; }
+    }
+    return best;
+  }
+
+  /** La guarda activa que la Vespa gairebé encara (a menys de `angle` radians, a menys de 400 m): el fibló hi va dret. */
+  private guardaAFiblo(angle: number): Ship | null {
+    const p = this.player, fwd = p.forward();
+    let best: Ship | null = null, ba = angle;
+    for (const s of this.ships) {
+      if (!s.alive || s.equip !== 'draga' || s.kind !== 'guarda' || s.passive || s.inhibida > this.now) continue;
+      const v = s.pos.clone().sub(p.pos);
+      if (v.length() > 400) continue;
+      const a = v.angleTo(fwd);
+      if (a < ba && this.world.veu(p.pos, s.pos)) { best = s; ba = a; }
     }
     return best;
   }
