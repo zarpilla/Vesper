@@ -1,0 +1,75 @@
+{
+  "_": "El cinturó de Ferrum: el far, el corredor de la Junta, l'Estació Rovell, la Cantimplora i les roques.",
+  "places": {
+    "ferrum-beacon": {"pos": [0, 0, 0], "radius": 220},
+    "ferrum-approach": {"pos": [60, 40, 1300], "radius": 50},
+    "ferrum-beacon-respawn": {"pos": [30, 20, 260], "radius": 50},
+    "cantimplora": {"pos": [640, 250, 2700], "radius": 60},
+    "cantimplora-exit": {"pos": [631, 262, 2650], "radius": 40},
+    "ferrum-belt": {"pos": [250, 30, 900], "radius": 300},
+    "sis-signal": {"pos": [-760, 40, -420], "radius": 90},
+    "sis-guards": {"pos": [-1500, 200, -1300], "radius": 120},
+    "rovell-path": {"pos": [-1050, -90, -760], "radius": 320},
+    "drifting-capsule": {"pos": [560, -40, 1180], "radius": 60},
+    "lost-tank": {"pos": [-380, 70, 1240], "radius": 60},
+    "helix": {"pos": [806.434, 161.287, -1254.453], "radius": 180}
+  },
+  "models": [
+    {
+      "type": "beacon",
+      "id": "ferrum-beacon",
+      "pos": [0, 0, 0],
+      "size": 70,
+      "pad": {"id": "beacon-pad", "fallback": [0, -17, 52], "radius": 7},
+      "ringPlace": {"id": "ferrum-beacon-ring", "radius": 75}
+    },
+    {
+      "type": "station",
+      "id": "station",
+      "sign": "rovell",
+      "pos": [-2000, -200, -1500],
+      "faces": [0, null, 0],
+      "approach": {"route": "rovell-approach", "along": [300, 220, 150, 90, 35, -22]},
+      "places": {"rovell-cantimplora": {"along": 900, "up": 120, "radius": 80}}
+    }
+  ],
+  "routes": [
+    {
+      "id": "ferrum-corridor",
+      "points": [
+        [420, 180, 2300],
+        [300, 140, 2050],
+        [150, 70, 1800],
+        [40, 95, 1580],
+        [-80, 45, 1360],
+        [60, -10, 1100],
+        [-60, 30, 850],
+        [30, 40, 600],
+        [0, 50, 380]
+      ],
+      "start": {"place": "ferrum-corridor", "radius": 40}
+    }
+  ],
+  "rocks": [
+    {
+      "type": "belt",
+      "count": 260,
+      "inner": 420,
+      "width": 900,
+      "height": 260,
+      "lane": 180,
+      "avoid": [{"place": "sis-signal", "r": 70}],
+      "big": {"chance": 0.1, "min": 22, "range": 20},
+      "small": {"min": 4, "range": 12}
+    },
+    {
+      "type": "dust",
+      "count": 700,
+      "inner": 1450,
+      "width": 1900,
+      "lane": 700,
+      "avoid": [{"place": "cantimplora", "r": 600}, {"place": "station", "r": 600}]
+    }
+  ],
+  "pieces": [{"id": "ferrum-belt", "count": 6, "ring": 800, "angle": 0.4, "rockMin": 8, "rockMax": 18}]
+}

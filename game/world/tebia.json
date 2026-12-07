@@ -1,0 +1,12 @@
+{
+  "_": "La Lluna Tèbia: el camí, els punts on la Juana mesura l'aire i la xucladora mare que se l'emporta.",
+  "places": {
+    "lluna-tebia": {"from": "tebia", "offset": [0, 0, 0], "radius": 700},
+    "moon-path": {"pos": [800, 300, -800], "radius": 50},
+    "moon-measure-1": {"from": "tebia", "offset": [-301.072, -95.796, 602.145], "radius": 70},
+    "moon-measure-2": {"from": "tebia", "offset": [-401.99, 257.496, 468.988], "radius": 70},
+    "moon-measure-3": {"from": "tebia", "offset": [0, 700, 0], "radius": 70},
+    "moon-guards": {"from": "tebia", "offset": [-565.298, 235.541, 659.514], "radius": 120}
+  },
+  "siphons": [{"pos": [1300, 900, -2300], "target": "tebia"}]
+}

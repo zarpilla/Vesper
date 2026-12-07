@@ -1,0 +1,32 @@
+{
+  "_": "La Lluna Gris: la Draga, la drassana de la Kessel i l'escull de roques per on s'hi arriba d'amagat.",
+  "places": {
+    "draga": {"pos": [4400, 650, -7700], "radius": 380},
+    "gris-reef": {"pos": [3697.902, 589.82, -7048.052], "radius": 480},
+    "reef-entrance": {"pos": [3288.345, 554.715, -6667.749], "radius": 150},
+    "gris-cantimplora": {"pos": [3098.193, 598.417, -6491.179], "radius": 80},
+    "draga-guards": {"pos": [4400, 770, -7700], "radius": 360},
+    "draga-lookout": {"pos": [3924.621, 689.253, -7258.577], "radius": 90},
+    "kessel-antenna1": {"pos": [3662.727, 771.641, -6660.583], "radius": 40},
+    "kessel-antenna2": {"pos": [3568.938, 828.596, -7392.277], "radius": 40},
+    "kessel-antenna3": {"pos": [4296.967, 883.671, -7194.935], "radius": 40},
+    "kessel-antenna4": {"pos": [3550.426, 914.178, -7074.867], "radius": 40},
+    "kessel-antenna5": {"pos": [3995.345, 819.313, -7651.763], "radius": 40}
+  },
+  "models": [
+    {"type": "draga", "id": "draga", "pos": [4400, 650, -7700], "faces": "gris"},
+    {"type": "shipyard", "id": "shipyard", "pos": [5013.443, 650, -7041.451], "faces": [0, null, 0]}
+  ],
+  "reef": "gris-reef",
+  "rocks": [
+    {
+      "type": "cluster",
+      "count": 170,
+      "place": "gris-reef",
+      "flatten": 0.5,
+      "avoid": [{"place": "gris-cantimplora", "r": 120}, {"place": "draga", "r": 420}],
+      "big": {"chance": 0.3, "min": 24, "range": 26},
+      "small": {"min": 6, "range": 14}
+    }
+  ]
+}

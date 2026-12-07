@@ -177,7 +177,7 @@ export class Atmosphere {
     this.normal.copy(p.pos).sub(pl.pos).normalize();
     if (this.normal.lengthSq() < 0.5) this.normal.set(0, 1, 0);
     const clouds = this.h.weather() ?? CLOUDS;
-    this.sup ??= new Surface(clouds);
+    this.sup ??= new Surface(MOON, clouds);
     if (this.sup.clouds !== clouds) this.sup.setWeather(clouds);
     if (this.h.towerFallen() && !this.sup.towerDown) this.sup.knockDown();
     this.weapons ??= new Weapons(this.sup.scene);

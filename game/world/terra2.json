@@ -1,0 +1,13 @@
+{
+  "_": "Terra-2: el Moll 7, la base, on comença tot.",
+  "models": [
+    {
+      "type": "station",
+      "id": "moll7",
+      "sign": "moll7",
+      "from": "terra2",
+      "offset": [-649.097, -432.732, -2163.658],
+      "faces": [0, null, 0]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+#!/usr/bin/env node
+/**
+ * Comprova el món (game/world/, game/surfaces/) i que tot el que s'hi esmenta existeixi: els llocs, les rutes, les
+ * peces, els fars, les plataformes, les estacions, les naus i els planetes que fan servir les missions
+ * (game/missions, game/simulator) i les estacions (game/stations.json).
+ *
+ *   npm run world:check
+ *
+ * Els llocs són els de les zones (`places`), més els que hi posen els models i les rutes (vegeu `generated`: han de
+ * coincidir amb el que fan `World.model`, `World.station`, `World.draga` i `World.shipyard` a vol/src/world.ts), més
+ * els que posa cada missió (les naus aparcades amb `near`, els objectes) i els de les superfícies. Surt amb 1 si en
+ * falta algun.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const GAME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../game');
+const read = (p) => JSON.parse(fs.readFileSync(path.join(GAME, p), 'utf8'));
+const jsons = (dir) => fs.readdirSync(path.join(GAME, dir)).filter((f) => f.endsWith('.json')).map((f) => [f.replace(/\.json$/, ''), read(`${dir}/${f}`)]);
+
+const errors = [];
+const fail = (where, what) => errors.push(`${where}: ${what}`);
+
+// ─── El món ──────────────────────────────────────────────────────────────────
+
+const system = read('world/system.json');
+const planets = new Set(system.planets.map((p) => p.id));
+const zoneFiles = new Map(jsons('world').filter(([id]) => id !== 'system'));
+for (const id of system.zones) if (!zoneFiles.has(id)) fail('world/system.json', `la zona «${id}» no té fitxer (game/world/${id}.json)`);
+for (const id of zoneFiles.keys()) if (!system.zones.includes(id)) fail(`world/${id}.json`, 'no és a la llista de zones de system.json');
+
+const places = new Set();
+const pads = new Set();
+const routes = new Set();
+const pieces = new Set();
+const beacons = new Set();
+const add = (set, id, where) => {
+  if (set.has(id)) fail(where, `«${id}» està repetit`);
+  set.add(id);
+};
+
+/** Els llocs (i plataformes i rutes) que posa cada model (com a vol/src/world.ts). */
+function generated(m, where) {
+  if (m.type === 'beacon') {
+    add(beacons, m.id, where);
+    if (m.pad) {
+      add(places, m.pad.id, where);
+      add(pads, m.pad.id, where);
+    }
+    if (m.ringPlace) add(places, m.ringPlace.id, where);
+  } else if (m.type === 'station') {
+    for (const s of ['', '-mouth', '-near', '-outside', '-pad1', '-pad2', '-pad3']) add(places, m.id + s, where);
+    for (const k of [1, 2, 3]) add(pads, `${m.id}-pad${k}`, where);
+    if (m.approach) add(routes, m.approach.route, where);
+    for (const id of Object.keys(m.places ?? {})) add(places, id, where);
+  } else if (m.type === 'draga') {
+    for (let k = 1; k <= 8; k++) add(places, `draga-valve${k}`, where);
+    for (let k = 1; k <= 4; k++) add(places, `draga-bomb${k}`, where);
+    for (const id of ['draga-master', 'draga-pad', 'draga-hangar', 'draga-maw', 'draga-front']) add(places, id, where);
+    add(pads, 'draga-pad', where);
+  } else if (m.type === 'shipyard') {
+    for (const s of ['', '-entrance', '-near', '-exit', '-guards', '-compressor']) add(places, m.id + s, where);
+    for (let k = 1; k <= 4; k++) for (const s of ['door', 'hangar']) add(places, `${m.id}-${s}${k}`, where);
+    add(routes, m.id, where);
+  } else fail(where, `model desconegut: ${m.type}`);
+}
+
+for (const id of system.zones) {
+  const z = zoneFiles.get(id);
+  if (!z) continue;
+  const where = `world/${id}.json`;
+  for (const p of Object.keys(z.places ?? {})) add(places, p, where);
+  for (const m of z.models ?? []) generated(m, where);
+  for (const r of z.routes ?? []) {
+    add(routes, r.id, where);
+    if (r.start) add(places, r.start.place, where);
+  }
+  for (const p of z.pieces ?? []) add(pieces, p.id, where);
+}
+// Les referències dins del món (un cop se saben tots els llocs).
+const isPos = (v) => Array.isArray(v) && v.length === 3 && v.every((x) => typeof x === 'number');
+for (const id of system.zones) {
+  const z = zoneFiles.get(id);
+  if (!z) continue;
+  const where = `world/${id}.json`;
+  const from = (o, what) => {
+    if (o.pos) {
+      if (!isPos(o.pos)) fail(where, `${what}: «pos» ha de ser [x, y, z]`);
+    } else if (!o.from || !(planets.has(o.from) || places.has(o.from))) fail(where, `${what}: falta «pos», o «from» no és cap planeta ni lloc (${o.from})`);
+  };
+  for (const [p, o] of Object.entries(z.places ?? {})) from(o, `el lloc «${p}»`);
+  for (const m of z.models ?? []) {
+    from(m, `el model «${m.id}»`);
+    if (typeof m.faces === 'string' && !planets.has(m.faces)) fail(where, `el model «${m.id}» mira cap a un planeta que no hi és: ${m.faces}`);
+  }
+  for (const s of z.siphons ?? []) if (!planets.has(s.target)) fail(where, `la xucladora apunta a un planeta que no hi és: ${s.target}`);
+  if (z.reef && !places.has(z.reef)) fail(where, `l'escull és un lloc que no hi és: ${z.reef}`);
+  for (const r of z.rocks ?? []) {
+    for (const a of r.avoid ?? []) if (!places.has(a.place)) fail(where, `les roques (${r.type}) eviten un lloc que no hi és: ${a.place}`);
+    if (r.place && !places.has(r.place)) fail(where, `les roques (${r.type}) són al voltant d'un lloc que no hi és: ${r.place}`);
+    if (r.route && !routes.has(r.route)) fail(where, `les roques (${r.type}) obren una ruta que no hi és: ${r.route}`);
+  }
+}
+
+// ─── Les superfícies ─────────────────────────────────────────────────────────
+
+const surfaces = new Map(jsons('surfaces'));
+/** Els llocs de les superfícies (la plataforma de la vila, la torre). */
+const surfacePlaces = new Set();
+for (const [id, s] of surfaces) {
+  if (!planets.has(id)) fail(`surfaces/${id}.json`, 'no hi ha cap planeta amb aquest nom a world/system.json');
+  if (s.sky && !planets.has(s.sky.planet)) fail(`surfaces/${id}.json`, `el planeta del cel no hi és: ${s.sky.planet}`);
+  if (s.village) surfacePlaces.add('village');
+  if (s.tower) surfacePlaces.add('tower');
+}
+
+// ─── Estacions, flota, missions ──────────────────────────────────────────────
+
+const stations = read('stations.json');
+const fleet = read('fleet.json');
+const fleetShips = new Set(Object.keys(fleet.ships ?? {}));
+for (const [id, e] of Object.entries(stations)) {
+  const where = `stations.json (${id})`;
+  if (e.surface) {
+    if (!surfaces.has(e.surface)) fail(where, `la superfície no té fitxer: game/surfaces/${e.surface}.json`);
+    continue;
+  }
+  if (!places.has(e.place)) fail(where, `el lloc no hi és: ${e.place}`);
+  if (!places.has(e.near)) fail(where, `el lloc «near» no hi és: ${e.near}`);
+  for (const p of e.pads ?? []) if (!pads.has(p)) fail(where, `la plataforma no hi és: ${p}`);
+  for (const n of e.ships ?? []) if (!fleetShips.has(n.ship)) fail(where, `la nau no és a fleet.json: ${n.ship}`);
+}
+
+/** Les claus de les missions que són llocs, rutes, peces, fars, plataformes. */
+const PLACE_KEYS = new Set(['place', 'facing', 'respawn', 'meet', 'near', 'zone', 'from', 'interaction', 'measure', 'land', 'dock']);
+const KINDS = { rings: routes, pieces, beaconLight: beacons, landSurface: surfacePlaces };
+
+function checkMission(file, m) {
+  const where = file;
+  // Els llocs que posa la missió mateixa: les naus aparcades (`near`), els objectes i els blancs.
+  const own = new Set([...(m.parked ?? []).map((a) => a.near).filter(Boolean), ...(m.objects ?? []).map((o) => o.id), ...(m.targets ?? []).map((o) => o.id), 'control']);
+  const parkedShips = new Set((m.parked ?? []).map((a) => a.ship));
+  if (m.station && !stations[m.station]) fail(where, `l'estació no és a stations.json: ${m.station}`);
+  const walk = (v, key, trail) => {
+    if (Array.isArray(v)) return v.forEach((x) => walk(x, key, trail));
+    if (v && typeof v === 'object') return Object.entries(v).forEach(([k, x]) => walk(x, k, `${trail}.${k}`));
+    if (typeof v !== 'string') return;
+    if (PLACE_KEYS.has(key)) {
+      // («dock» és la nau de la mànega, «land» pot ser una plataforma)
+      if (key === 'dock' && parkedShips.has(v)) return;
+      if (!places.has(v) && !own.has(v) && !pads.has(v) && !surfacePlaces.has(v)) fail(where, `${trail}: el lloc no hi és: ${v}`);
+    } else if (KINDS[key] && !KINDS[key].has(v)) fail(where, `${trail}: no hi és: ${v}`);
+    else if (key === 'surface' && !surfaces.has(v)) fail(where, `${trail}: no hi ha superfície per a ${v}`);
+  };
+  walk(m, '', '');
+}
+for (const dir of ['missions', 'simulator']) for (const [id, m] of jsons(dir)) checkMission(`${dir}/${id}.json`, m);
+
+if (errors.length) {
+  console.error(`El món té ${errors.length} ${errors.length === 1 ? 'problema' : 'problemes'}:`);
+  for (const e of errors) console.error(`  - ${e}`);
+  process.exit(1);
+}
+console.log(`El món està bé: ${system.zones.length} zones, ${places.size} llocs, ${routes.size} rutes, ${surfaces.size} superfície${surfaces.size === 1 ? '' : 's'}.`);
