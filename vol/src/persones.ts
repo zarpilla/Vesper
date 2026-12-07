@@ -112,11 +112,14 @@ export class Person {
   }
 }
 
-/** On es posen, al costat de la plataforma (en unitats de l'hangar: la nau fa 1,6 d'ample). */
+/**
+ * On es posen, al costat de la plataforma (en unitats de l'hangar: la nau fa 1,6 de llarg i gira al mig, així que
+ * escombra un cercle d'1,13 de radi com a molt; les persones, a més d'1,3 del centre).
+ */
 export const SPOTS: [number, number][] = [
-  [-0.85, 0.65],
-  [-1.25, 0.35],
-  [-0.45, 1.0],
+  [-1.1, 0.75],
+  [-1.45, 0.3],
+  [-0.6, 1.2],
 ];
 
 /** Una ombra suau als peus (es comparteix). */

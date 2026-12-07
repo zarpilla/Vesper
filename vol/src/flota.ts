@@ -84,6 +84,11 @@ export interface StationDef {
   /** On és la plataforma al fons (en fraccions de la imatge, 1920×1080): el centre x, y i l'amplada. */
   pad?: [number, number, number];
   /**
+   * Les persones pintades al fons a tocar de la plataforma: x, z i alçada, en unitats de l'hangar (la nau fa 1,6). Hi
+   * va un cilindre invisible que tapa la nau quan hi passa per darrere (si no, la nau en 3D les travessa).
+   */
+  standing?: [number, number, number][];
+  /**
    * Un lloc a la superfície d'un planeta (el seu id, p. ex. `tebia`), no a l'espai: s'hi aterra a la plataforma de la
    * superfície, i no té plataformes ni rodalies a l'espai (`place` és el planeta, per al mapa).
    */

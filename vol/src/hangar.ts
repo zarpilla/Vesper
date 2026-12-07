@@ -326,6 +326,8 @@ export class Hangar {
   private crowdKey = '';
   /** A quin costat de la plataforma són les persones (1 o −1): el que es veu a la pantalla. Es tria en obrir. */
   private crowdSide = 0;
+  /** Els oclusors de les persones pintades al fons (vegeu `standing` a flota.ts). */
+  private readonly painted = new THREE.Group();
 
   constructor(private readonly tp: Season, private readonly host: HangarHost) {
     const tabs = $('hgtabs');
@@ -362,6 +364,7 @@ export class Hangar {
     this.support.add(shadow);
     this.scene.add(this.support);
     this.scene.add(this.crowd);
+    this.scene.add(this.painted);
     const cv = $('hgcv') as HTMLCanvasElement;
     cv.addEventListener('pointerdown', (e) => {
       this.drag = e.clientX;
@@ -438,6 +441,14 @@ export class Hangar {
     const background = $('hgbg');
     background.style.backgroundImage = url ? `url(${url})` : '';
     background.style.setProperty('--fx', `${est?.focus ?? 30}%`);
+    // (només escriuen la profunditat: no es veuen, però el que de la nau queda al darrere no es pinta)
+    this.painted.clear();
+    for (const [x, z, alt] of (url && est?.standing) || []) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, alt, 10), new THREE.MeshBasicMaterial({ colorWrite: false }));
+      m.position.set(x, alt / 2, z);
+      m.renderOrder = -1;
+      this.painted.add(m);
+    }
     this.render();
     this.last = performance.now();
     requestAnimationFrame(() => this.frame());
@@ -672,6 +683,10 @@ export class Hangar {
       const k = 1.6 / Math.max(sz.x, sz.z);
       m.scale.multiplyScalar(k);
       m.position.y = -bb.min.y * k + 0.02;
+      // (centrada a l'eix de gir: si no, una nau llarga escombra més enllà i travessa les persones del costat)
+      const c0 = bb.getCenter(new THREE.Vector3());
+      m.position.x = -c0.x * k;
+      m.position.z = -c0.z * k;
       this.model = m;
       this.support.add(m);
       this.support.scale.setScalar(1);
