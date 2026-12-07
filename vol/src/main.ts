@@ -27,7 +27,7 @@ import { Sala } from './sala';
 import { So } from './so';
 import { TX, t } from './textos';
 import type { Estat, SalaArt, SalaDef } from './sala';
-import { EscortBrain, GuideBrain, HunterBrain, leadPoint, PatrolBrain, PhaseGuideBrain, RetreatBrain, WatchBrain, XucladoraBrain, makeShip, modelNau, modelObjecte } from './ships';
+import { EscortBrain, GuideBrain, HunterBrain, leadPoint, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, XucladoraBrain, makeShip, modelNau, modelObjecte } from './ships';
 import type { BrainCtx, Kind, Ship } from './ships';
 import { World, glowSprite } from './world';
 
@@ -370,6 +370,12 @@ class Game {
    */
   private sortintDe: string | null = null;
 
+  /**
+   * En enlairar-se d'una plataforma, el raig d'aproximació treu la nau a poc a poc fins a fora (`cap`), i després et
+   * torna els controls, amb poc gas: així no surts disparada contra l'estació.
+   */
+  private sortida: { cap: THREE.Vector3; t: number } | null = null;
+
   private enlaira() {
     const a = this.aterrada, p = this.player;
     temporada.estacio = null;
@@ -379,17 +385,35 @@ class Game {
     this.aterrada = null;
     this.sortintDe = a.id;
     if (!pl) return;
-    // Al moll d'una estació, la nau es gira cap a la sortida (en aterrar, mirava cap a dins).
+    // Cap on surt: al moll d'una estació, per la boca (en aterrar, la nau mirava cap a dins); si no (el far), amunt.
     const est = estacioDePlataforma(a.id);
     const fora = est ? this.world.llocs[`${ESTACIONS[est]!.lloc}-fora`] : undefined;
-    if (fora) {
-      const dir = fora.pos.clone().sub(p.pos).projectOnPlane(pl.up).normalize();
-      p.obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), dir, pl.up));
-      p.obj.updateMatrixWorld();
-    }
+    const cap = fora ? fora.pos.clone() : pl.pos.clone().addScaledVector(pl.up, 70);
+    const dir = cap.clone().sub(p.pos).normalize();
+    // (de cara a la sortida; si surt amunt, el morro amunt i la coberta enrere)
+    const up = Math.abs(dir.dot(pl.up)) > 0.9 ? p.forward().negate().projectOnPlane(dir).normalize() : pl.up;
+    p.obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), dir, up));
+    p.obj.updateMatrixWorld();
     p.obj.position.addScaledVector(pl.up, 2);
     p.vel.copy(pl.up).multiplyScalar(6);
-    this.input.throttle = Math.max(this.input.throttle, 0.25);
+    this.sortida = { cap, t: 0 };
+  }
+
+  /** La sortida guiada (vegeu `sortida`): la nau va sola cap a fora, a poc a poc. */
+  private guiaSortida(dt: number) {
+    const s = this.sortida, p = this.player;
+    if (!s) return;
+    s.t += dt;
+    const d = p.pos.distanceTo(s.cap);
+    if (!p.alive || this.aterrada || d < 20 || s.t > 14) {
+      this.sortida = null;
+      this.input.throttle = 0.3;
+      return;
+    }
+    steer(p, s.cap, 2);
+    p.controls.throttle = Math.min(1, THREE.MathUtils.clamp(d * 0.3, 12, 35) / p.spec.maxSpeed);
+    p.controls.boost = false;
+    p.controls.fire = false;
   }
 
   /** Et poden disparar els canons: fa poc que una guarda t'ha disparat. */
@@ -1139,6 +1163,7 @@ class Game {
       p.limit = Math.min(p.limit, this.capAprox / p.spec.maxSpeed);
     }
     if (this.aterrada) Object.assign(p.controls, { pitch: 0, yaw: 0, roll: 0, throttle: 0, boost: false });
+    this.guiaSortida(dt);
     const ctx: BrainCtx = {
       now,
       ships: this.ships,
@@ -1362,6 +1387,7 @@ class Game {
     if (bt) avis = `${bt.def.nom} a tret: dispara (${this.input.device === 'comandament' ? 'X' : this.input.device === 'tactil' ? 'Dispara' : 'clic o Espai'})`;
     if (!avis && this.potDisparar && !this.missio?.armes && this.classe.canons && p.alive)
       avis = `Et disparen: ara et pots defensar (${this.input.device === 'comandament' ? 'X' : this.input.device === 'tactil' ? 'Dispara' : 'clic o Espai'})`;
+    if (this.sortida) avis = 'El raig d\'aproximació et treu a fora…';
     if (this.avisCreuer && now < this.avisCreuer.until) avis = this.avisCreuer.text;
     else if (p.cruising) avis = `Creuer · ${this.how === 'Prem E' ? 'C' : this.input.device === 'comandament' ? 'Y' : 'Creuer'} per sortir-ne`;
     this.hud.prompt(avis);
