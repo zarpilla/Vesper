@@ -1,10 +1,23 @@
 #!/bin/bash
-# Juga totes les missions amb el pilot automàtic i en fa un resum (uns 25 minuts).
+# Prova de totes les missions: les juga amb el pilot automàtic (uns 15–25 minuts) i en fa un resum.
+#   ./tots.sh                 totes
+#   ./tots.sh drassana gola   només aquestes
+# Si el joc no corre a localhost:5199, l'engega (i l'atura en acabar). Surt amb 1 si alguna missió no s'acaba:
+# passa-la abans d'un commit gran de Vesper. «ajudes» = cops que el pilot s'ha encallat i s'ha hagut de recol·locar
+# (no és un error del joc, però si en surten de noves, mireu-ho). Una missió que no s'acaba es torna a jugar un cop.
 cd "$(dirname "$0")"
-for m in quatre-anys per-si-de-cas bombones sis rovell far-ferrum draga drassana gola aire-en-caixes antenes correu diposit fiblo respiradors tortuga-aire ulls-escull; do ./juga.sh $m 420; done | tee ${TMPDIR:-/tmp}/vesper-partida.log | python3 -c '
-import sys, json
-for l in sys.stdin:
-    m, _, r = l.strip().partition(" ")
-    try: d = json.loads(json.loads(r))
-    except Exception: print(m, "ERROR"); continue
-    print(f"{m:15} {\"FETA\" if d[\"completed\"] else \"NO \"} {d[\"t\"]:6.0f} s  buc mín {d[\"minHull\"]:.2f}  morts {d[\"morts\"]}  ajudes {len(d.get(\"ajudes\", []))}")'
+MISSIONS=${*:-quatre-anys per-si-de-cas bombones sis rovell far-ferrum draga drassana gola aire-en-caixes antenes correu diposit fiblo respiradors tortuga-aire ulls-escull}
+LOG=${TMPDIR:-/tmp}/vesper-partida.log
+VITE=
+if ! curl -s -o /dev/null http://localhost:5199/; then
+  (cd ../vol && exec npx vite --port 5199 --strictPort > "${TMPDIR:-/tmp}/vesper-vite.log" 2>&1) &
+  VITE=$!
+  for i in $(seq 30); do curl -s -o /dev/null http://localhost:5199/ && break; sleep 1; done
+fi
+# (el pilot automàtic no sempre s'amaga bé de les guardes: una missió que no acaba es torna a jugar un cop)
+juga() { R=$(./juga.sh "$1" 420); echo "$R" | grep -q 'completed\\":true' || R=$(./juga.sh "$1" 420); echo "$R"; }
+for m in $MISSIONS; do juga "$m"; done | tee "$LOG" | python3 resum.py || { echo "Detall: $LOG"; false; }
+R=$?
+[ -n "$VITE" ] && pkill -P "$VITE" 2>/dev/null; [ -n "$VITE" ] && kill "$VITE" 2>/dev/null
+./nv.sh tanca >/dev/null 2>&1
+exit $R

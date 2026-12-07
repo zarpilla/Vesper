@@ -264,10 +264,16 @@ g.closeTria(0);                                       // tria la primera opció 
 
 ## Jugar-hi sol (pilot automàtic)
 
-[proves/](proves/) té un pilot automàtic que juga totes les missions sense ningú: `proves/tots.sh` (amb el joc a
-`localhost:5199`; uns 25 minuts) en treu, per a cada missió, si s'acaba, el temps, el buc mínim, les morts i les
-«ajudes» (quan s'encalla contra l'estació o la Draga el teletransporta). `proves/juga.sh <missio>` en fa una. En
-prova (`?missio=`), si la nau activa no pot fer la missió, el joc n'agafa una que sí.
+[proves/](proves/) té un pilot automàtic que juga totes les missions sense ningú. **Passeu `proves/tots.sh` abans de
+cada commit gran de Vesper**: les juga totes (uns 25 minuts; si el joc no corre a `localhost:5199`, l'engega) i en
+treu, per a cada missió, si s'acaba, el temps, el buc mínim, les morts i les «ajudes» (quan s'encalla contra un sòlid,
+el pilot es recol·loca). Surt amb error si alguna missió no s'acaba. `proves/tots.sh drassana gola` en fa unes
+quantes, i `proves/juga.sh <missio>` una sola. En prova (`?missio=`), si la nau activa no pot fer la missió, el joc
+n'agafa una que sí.
+
+El pilot no busca camins: encara necessita ajudes a la draga (l'hangar), la drassana (el compressor) i la gola
+(rodejar la Draga), i no sempre s'amaga bé de les guardes (a «sis» i a «draga» de vegades no ho aconsegueix en 7
+minuts). Per això una missió que no s'acaba es torna a jugar un cop.
 
 ## Què falta (per ordre)
 
