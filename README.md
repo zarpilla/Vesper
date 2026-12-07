@@ -173,20 +173,40 @@ comu.py. El joc no hi deixa passar les naus, i també tallen la vista i els tret
 
 Les estacions, la Cantimplora i els planetes són **sales en 2D**, com les de les aventures d'Aigua Verne: s'hi mira,
 s'hi parla i s'hi tria, i el que es tria es guarda al navegador (`vesper.estat`) i surt després a la ràdio i al final
-(p. ex. l'indicatiu: «{indicatiu}, aquí l'Iri»). L'Iri i la Vet són els sprites d'Aigua Verne. El lector és
-[vol/src/sala.ts](vol/src/sala.ts).
+(p. ex. l'indicatiu: «{indicatiu}, aquí l'Iri»). El lector és [vol/src/sala.ts](vol/src/sala.ts).
 
 Cada sala té dues parts:
 
-- **L'art**, que fa un programa. Les sales noves es fan amb **Blender, pixelades a 48 colors**:
-  [sales/blender/terra2_hangar.py](sales/blender/terra2_hangar.py) construeix el hangar (amb els mateixos models de la
-  Cantimplora i la Gavina que surten a l'espai), en fa el render i apunta on queda cada cosa i la gent a la imatge
-  (peces comunes a [sala_comu.py](sales/blender/sala_comu.py)); [sales/blender/sala.py](sales/blender/sala.py) en fa
-  `game/sales/terra2-hangar/` (el fons pixelat, `sala.json` i els sprites). Tot plegat: `npm run sales -w vesper`
-  (un minut i mig). La previsualització amb la gent és a `sales/blender/sortida/<sala>/previa.png`.
+- **L'art.** Les sales ja no són pixel art: són renders de Blender **realistes** (llum de cinema, pols a l'aire,
+  contrallum), amb el mateix aspecte que la intro. La gent és dins de la imatge, petita i a contrallum (siluetes:
+  l'Iri amb els cabells arrissats i la jaqueta marró, la Vet amb el monyo, les ulleres i el mono blau), i es clica com
+  qualsevol cosa (`sala.json` porta `"realista": true`, rectangles a `things` i cap sprite). El hangar de Terra-2 és
+  el pla `sala` de [intro/blender/moll.py](intro/blender/moll.py), i [intro/blender/munta.py](intro/blender/munta.py)
+  en fa `game/sales/terra2-hangar/` (`fons.jpg` i `sala.json`). L'antic hangar pixelat (`sales/blender/`) es guarda
+  només de referència.
 - **El contingut**, escrit a mà: [game/sales/terra2-hangar.json](game/sales/terra2-hangar.json). Les coses
   (`nom`, `mira`, o `surt` per a la sortida), la gent (`parla`, cap on mira) i les converses: nodes amb `linies`
   (`[qui, text]`, `null` és la narradora), `fixa` (valors a l'estat), `opcions` (amb `si`, `unCop`, `va`, `fi`) o `va`.
+
+## La intro
+
+En començar una partida nova surt una intro de cinema (uns 40 s), abans de la primera sala; es pot tornar a veure des
+del menú («Mira la intro») i es pot saltar (Esc, Espai, Enter). Estil realista i sobri, a la manera de Dune o Andor,
+sense guerra: el sistema de Vesper, la Draga xuclant l'aire d'una lluna, el moll 7 de Terra-2 a dins (pols, llum de
+sol per la porta), l'Iri i la Vet esperant, la pilot que arriba, i la Gavina que surt. Després, el títol.
+
+- Els plans són a [intro/blender/](intro/blender/): [espai.py](intro/blender/espai.py) (`sistema`, `lluna`,
+  `draga`) i [moll.py](intro/blender/moll.py) (`moll`, `pilot`, `surt`, i `sala`, el fons de la sala), amb les peces
+  comunes a [intro_comu.py](intro/blender/intro_comu.py): Cycles amb la GPU (OptiX), 1280×536 (2,39:1), 24 fps, AgX,
+  els models `.glb` del joc amb brutícia i panells, planetes amb les textures de `models/planetes/`, i persones fetes
+  amb segments (només es veuen de lluny, a contrallum).
+- Un pla sol, o un fotograma de prova: `blender -b -P intro/blender/moll.py -- --pla pilot --fotograma 120`
+  (`--prova` per a menys mostres).
+- Tot: `npm run intro -w vesper` (render_tot.sh + munta.py; unes **dues hores** amb una RTX 3060). Els fotogrames
+  queden a `intro/blender/sortida/` (no es desen al git); `munta.py` en fa `game/intro/intro.mp4` (H.264, fosos
+  encadenats) i `intro.json` (quan comença cada pla).
+- El text de la narradora és a `game/textos` (`intro.1`…`intro.6`, `intro.titol`) i a quin pla va, a
+  [vol/src/intro.ts](vol/src/intro.ts). El so (un pad greu i el vent del hangar) el fa el joc, sense fitxers.
 
 ## Una missió és un JSON
 
@@ -241,6 +261,13 @@ g.mission.phase; g.far.llum; g.radio.current;
 g.step(1 / 30, false);                                // sense dibuixar: molt més de pressa
 g.closeTria(0);                                       // tria la primera opció d'una decisió
 ```
+
+## Jugar-hi sol (pilot automàtic)
+
+[proves/](proves/) té un pilot automàtic que juga totes les missions sense ningú: `proves/tots.sh` (amb el joc a
+`localhost:5199`; uns 25 minuts) en treu, per a cada missió, si s'acaba, el temps, el buc mínim, les morts i les
+«ajudes» (quan s'encalla contra l'estació o la Draga el teletransporta). `proves/juga.sh <missio>` en fa una. En
+prova (`?missio=`), si la nau activa no pot fer la missió, el joc n'agafa una que sí.
 
 ## Què falta (per ordre)
 

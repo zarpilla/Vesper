@@ -15,6 +15,7 @@ import { Hangar, renderDiari } from './hangar';
 import { Hud } from './hud';
 import type { Marker } from './hud';
 import { Input } from './input';
+import { Intro } from './intro';
 import { Manega } from './manega';
 import { Mapa, Radar } from './mapa';
 import type { EstacioMapa, Punt } from './mapa';
@@ -38,7 +39,7 @@ const PROVA = MISSIONS.find((m) => m.id === new URLSearchParams(location.search)
 // Les sales: el contingut (game/sales/<sala>.json) i l'art (game/sales/<sala>/, el fa games/vesper/sales/blender/).
 const SALES = import.meta.glob('../../game/sales/*.json', { eager: true, import: 'default' }) as Record<string, SalaDef>;
 const SALES_ART = import.meta.glob('../../game/sales/*/sala.json', { eager: true, import: 'default' }) as Record<string, Omit<SalaArt, 'sprites'> & { fons: string }>;
-const SALES_PNG = import.meta.glob('../../game/sales/*/**/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const SALES_PNG = import.meta.glob('../../game/sales/*/**/*.{png,jpg}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const SPRITES = import.meta.glob('../../game/sales/*/personatges/*.json', { eager: true, import: 'default' }) as Record<string, Omit<SalaArt['sprites'][string], 'url'>>;
 
 function salaArt(id: string): SalaArt | null {
@@ -958,6 +959,11 @@ class Game {
     $('controls').innerHTML = CONTROLS_HTML;
     $('controls2').innerHTML = CONTROLS_HTML;
     $('go').addEventListener('click', () => this.start());
+    // Tornar a mirar la intro, des del menú (i en acabar, al menú).
+    $('veuintro').addEventListener('click', () => {
+      $('menu').classList.add('hidden');
+      this.intro.play(() => $('menu').classList.remove('hidden'));
+    });
     $('reinicia').addEventListener('click', () => {
       if (PROVA) {
         location.search = '';
@@ -990,6 +996,10 @@ class Game {
    * Del menú. En una prova, la missió. A la temporada: si és nova, la sala de la primera missió (i la missió); si
    * t'havies quedat en un hangar, hi tornes; si no, on era la nau.
    */
+  /** La intro ja s'ha vist en aquesta sessió (per no tornar-la a fer en tornar al menú i començar). */
+  private introVista = false;
+  readonly intro = new Intro();
+
   start() {
     $('menu').classList.add('hidden');
     $('hud').classList.remove('hidden');
@@ -997,6 +1007,14 @@ class Game {
     this.estatBlancsMon();
     const m = PROVA ?? this.missioAcceptada;
     const ambSala = m?.sala && (PROVA || this.partidaNova);
+    // Una partida nova comença amb la intro (el vídeo), i després la sala.
+    if (m && ambSala && !PROVA && !this.introVista) {
+      this.introVista = true;
+      $('hud').classList.add('hidden');
+      this.state = 'sala';
+      this.intro.play(() => this.start());
+      return;
+    }
     if (m && ambSala) {
       const def = SALES[`../../game/sales/${m.sala}.json`];
       const art = salaArt(m.sala!);
@@ -1038,6 +1056,12 @@ class Game {
 
   /** A volar: comença una missió a l'espai, al seu lloc d'inici. */
   fly(m: Missio, colloca: boolean) {
+    // A la prova d'una missió (?missio=), si la nau activa no la pot fer, se'n pren una que sí (p. ex. la Vespa per al Fibló).
+    if (PROVA === m && potFer(nauActiva(temporada).classe, m.nau)) {
+      const ok = temporada.flota.find((n) => !potFer(n.classe, m.nau)) ?? nauNova(temporada, m.nau?.classes?.[0] ?? Object.keys(CLASSES).find((k) => !potFer(k, m.nau))!, null);
+      temporada.activa = ok.id;
+      this.equipaNau();
+    }
     $('menu').classList.add('hidden');
     $('hud').classList.remove('hidden');
     this.iniciaMissio(m, colloca);
@@ -1276,10 +1300,11 @@ class Game {
     // Les feines (prémer E), i els avisos del que s'està fent.
     let avis: string | null = avisRuta ?? avisManega ?? this.remolcAvis;
     let vermell = false;
+    let feina: string | null = null;
     for (const wi of this.mission?.waitingInteractions ?? []) {
       const zone = this.world.llocs[wi];
       if (!zone || !p.alive || p.pos.distanceTo(zone.pos) >= zone.radi) continue;
-      avis = `${this.how} ${t(this.mission?.current?.accio ?? 'accio.far')}`;
+      avis = feina = `${this.how} ${t(this.mission?.current?.accio ?? 'accio.far')}`;
       if (f.interact) {
         this.mission!.interact(wi);
         if (wi === 'far-ferrum-anell') this.so.far();
@@ -1309,14 +1334,17 @@ class Game {
     const at = trobaCond(fq, 'atraca');
     const atl = at ? this.world.llocs[at.atraca] : undefined;
     const amarra = avisAprox ? null : this.amarratge(f.interact);
-    if (avisAprox) avis = avisAprox;
+    // (aterrada al costat d'una feina, p. ex. la vàlvula mestra des de la plataforma de l'hangar: mana la feina)
+    if (avisAprox && !(feina && this.aterrada)) avis = avisAprox;
+    else if (feina) avis = feina;
     else if (amarra) avis = amarra;
     else if (at && atl && p.alive && !this.world.plataformes[at.atraca]) {
       const d = p.pos.distanceTo(atl.pos), vmax = at.velocitat ?? 8;
       if (d < 160) avis = `${t(`lloc.${at.atraca}`)}: ${Math.max(0, Math.round(d - atl.radi))} m · velocitat ${Math.round(p.speed)} (cal menys de ${vmax}${p.speed >= vmax ? ': frena amb S' : ''})`;
     }
     const am = trobaCond(fq, 'amagada');
-    if (am && this.mission && p.alive) {
+    // (mentre hi ha alguna cosa per enganxar al cable, l'avís és aquest: primer s'enganxa, després t'amagues)
+    if (am && this.mission && p.alive && !(this.remolc && !this.remolc.enganxat)) {
       const vist = this.now - this.lastSeen;
       const caçant = this.ships.some((s) => s.equip === 'draga' && s.brain instanceof HunterBrain && !s.brain.perduda);
       if (this.now - this.vistaFa < 1) {
@@ -2017,7 +2045,8 @@ class Game {
     }
     for (const { ship } of this.parked) punts.push({ pos: ship.pos, color: '#e67a28', forma: 'nau', label: ship.name });
     const desti = this.completedAt === null ? this.destiActual() : null;
-    if (desti) {
+    // (si el destí és un blanc, ja hi ha la seva marca: no se n'hi posa una altra al damunt)
+    if (desti && !this.blancs.some((b) => b.pos === desti.pos)) {
       list.push({ pos: desti.pos, label: desti.label, cls: 'desti' });
       punts.push({ pos: desti.pos, color: '#ffd166', forma: 'desti' });
     }

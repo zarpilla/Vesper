@@ -62,9 +62,16 @@
       <div id="seats"></div>
       <details id="diarimenu"><summary>Diari de missions</summary><div id="diari"></div></details>
       <div class="controls" id="controls"></div>
-      <div class="botons"><button class="go" id="go" type="button">Vola</button><button class="link" id="reinicia" type="button">Torna a començar la temporada</button></div>
+      <div class="botons"><button class="go" id="go" type="button">Vola</button><button class="link" id="veuintro" type="button">Mira la intro</button><button class="link" id="reinicia" type="button">Torna a començar la temporada</button></div>
       <details id="prova"><summary>Prova una missió sola</summary><div id="missions" role="group" aria-label="Missions"></div></details>
     </div>
+  </div>
+
+  <div id="intro" class="hidden">
+    <video id="introvideo" playsinline preload="auto"></video>
+    <div id="introtext"></div>
+    <div id="introtitol"><h1 id="introtitolh"></h1><p id="introtitolp"></p></div>
+    <button id="introsalta" type="button">Salta la intro ›</button>
   </div>
 
   <div id="sala" class="hidden">

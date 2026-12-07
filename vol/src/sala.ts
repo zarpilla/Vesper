@@ -73,6 +73,8 @@ export interface SalaArt {
   anims: Record<string, { frames: number; ms: number; url: string }>;
   things: Record<string, { rect: [number, number, number, number] }>;
   gent: Record<string, { x: number; y: number; scale: number }>;
+  /** Art de render sense pixelar (la intro i el Moll 7): es dibuixa suau, i la gent és dins del fons. */
+  realista?: boolean;
   sprites: Record<string, { url: string; w: number; h: number; feet: { x: number; y: number }; artScale: number; tags: Record<string, { from: number; count: number; ms: number }> }>;
 }
 
@@ -118,7 +120,8 @@ export class Sala {
     this.cv.width = art.w;
     this.cv.height = art.h;
     this.g = this.cv.getContext('2d')!;
-    this.g.imageSmoothingEnabled = false;
+    this.g.imageSmoothingEnabled = !!art.realista;
+    this.cv.classList.toggle('realista', !!art.realista);
   }
 
   async open() {

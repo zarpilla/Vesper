@@ -1,0 +1,203 @@
+window.AP = (() => {
+  const g = __vesper;
+  const V = g.player.pos.constructor;
+  const clamp = (v, a = -1, b = 1) => Math.max(a, Math.min(b, v));
+  const st = { log: [], fase: null, t0: 0, minHull: 999, morts: 0, ajudes: [], creuer: false, eTog: false, encallat: 0, lastPos: null, amagatall: null };
+  const frame = () => ({ pitch: 0, yaw: 0, roll: 0, throttle: 0.6, boost: false, fire: false, interact: false, pause: false, creuer: false, mapa: false });
+
+  function enemics() {
+    return g.ships.filter((s) => s.alive && s.equip === 'draga' && !s.passive);
+  }
+
+  function amagatall(p) {
+    const en = enemics();
+    if (!en.length) return null;
+    const c = new V();
+    for (const s of en) c.add(s.pos);
+    c.multiplyScalar(1 / en.length);
+    let best = null, bd = 1e9;
+    for (const r of g.world.roques) {
+      if (r.r < 14) continue;
+      const d = r.pos.distanceTo(p.pos);
+      // una roca entre la nau i les guardes, o a l'altra banda, no gaire lluny
+      const lluny = r.pos.distanceTo(c);
+      const score = d - lluny * 0.6;
+      if (d < 900 && score < bd) { bd = score; best = r; }
+    }
+    if (!best) return p.pos.clone().add(p.pos.clone().sub(c).normalize().multiplyScalar(600));
+    return best.pos.clone().add(best.pos.clone().sub(c).normalize().multiplyScalar(best.r + 18));
+  }
+
+  function read() {
+    const f = frame();
+    const p = g.player;
+    if (!p.alive || g.state !== 'joc') return f;
+    const fq = g.fq;
+    const am = fq && JSON.stringify(fq).includes('"amagada"');
+    const fwd = p.forward(), right = new V(1, 0, 0).applyQuaternion(p.obj.quaternion), up = new V(0, 1, 0).applyQuaternion(p.obj.quaternion);
+    let desti = g.destiActual();
+    let tgt = desti ? desti.pos.clone() : null;
+    const rem = g.remolc && !g.remolc.enganxat && g.objectes.get(g.remolc.id);
+    if (rem) tgt = rem.obj.position.clone();
+    else if (am && enemics().length) {
+      if (!st.amagatall || g.now % 3 < 0.04) st.amagatall = amagatall(p);
+      tgt = st.amagatall;
+    }
+    if (!tgt && g.mission) {
+      const wi = g.mission.waitingInteractions.map((id) => g.world.llocs[id]).filter(Boolean).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
+      if (wi) tgt = wi.pos.clone();
+    }
+    if (!tgt && g.peces && g.world.peces[g.peces]) {
+      const q = g.world.peces[g.peces].queden.slice().sort((a, b) => a.distanceTo(p.pos) - b.distanceTo(p.pos))[0];
+      if (q) tgt = q.clone();
+    }
+    if (!tgt) {
+      // sense destí: si hi ha xucladores per tapar, la més propera; si no, endavant poc a poc
+      const x = g.ships.filter((s) => s.alive && s.kind === 'xucladora' && !s.tapada && !s.passive).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
+      if (x) tgt = x.pos.clone();
+      else {
+        const e = enemics().sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
+        if (e && (g.potDisparar)) tgt = e.pos.clone();
+      }
+    }
+    st.tgt = tgt;
+    if (tgt) {
+      const d = tgt.clone().sub(p.pos);
+      const dist = d.length();
+      d.normalize();
+      // esquivar roques: si n'hi ha una al camí (fins a 260 m, o fins al destí), desviar-se cap a fora
+      let pitjor = null, pd = 1e9;
+      for (const r of g.world.roques) {
+        const v = r.pos.clone().sub(p.pos);
+        const al = v.dot(d);
+        if (al < 0 || al > Math.min(260, dist + r.r)) continue;
+        const lat = v.clone().sub(d.clone().multiplyScalar(al));
+        const marge = r.r + 16;
+        if (lat.length() < marge && al < pd) { pd = al; pitjor = { lat, marge, r }; }
+      }
+      if (pitjor && pitjor.r.pos.distanceTo(tgt) > pitjor.r.r + 4) {
+        const fora = pitjor.lat.lengthSq() > 1 ? pitjor.lat.clone().normalize().multiplyScalar(-1) : up.clone();
+        d.add(fora.multiplyScalar(1.4)).normalize();
+      }
+      const x = d.dot(right), y = d.dot(up), z = d.dot(fwd);
+      f.yaw = clamp(Math.atan2(x, z) * 2.2);
+      f.pitch = clamp(Math.atan2(y, z) * 2.2);
+      f.roll = clamp(right.y * 2.5);
+      const alin = z > 0.95;
+      const lent = fq && (JSON.stringify(fq).includes('"atraca"') || JSON.stringify(fq).includes('"acobla"'));
+      const vmax = g.ruta && g.world.rutes[g.ruta] ? g.world.rutes[g.ruta].vmax : Infinity;
+      let thr = clamp(dist / 260, 0.18, 1);
+      if (pitjor) thr = Math.min(thr, 0.5);
+      if (lent) thr = clamp(dist / 500, 0.04, 0.8);
+      if (!alin) thr = Math.min(thr, 0.45);
+      if (vmax < 1e5) thr = Math.min(thr, (vmax * 0.8) / 95);
+      f.throttle = thr;
+      // la mànega (que es mou): entrar per darrere, encarada com la mànega, a la velocitat de la nau i una mica més
+      const mg = lent && JSON.stringify(fq).includes('"acobla"') && [...g.manegues.values()].sort((a, b) => a.punta.distanceTo(p.pos) - b.punta.distanceTo(p.pos))[0];
+      if (mg) {
+        const dm = mg.punta.distanceTo(p.pos);
+        const ap = mg.punta.clone().addScaledVector(mg.dir, -Math.min(40, dm * 0.6));
+        const dd = ap.sub(p.pos).normalize();
+        const x2 = dd.dot(right), y2 = dd.dot(up), z2 = dd.dot(fwd);
+        f.yaw = clamp(Math.atan2(x2, z2) * 2.5);
+        f.pitch = clamp(Math.atan2(y2, z2) * 2.5);
+        const vol = mg.nau.speed + clamp(dm * 0.2, 1.5, 9);
+        f.throttle = clamp(vol / p.spec.maxSpeed, 0.02, 1);
+        f.boost = false;
+      }
+      f.boost = dist > 700 && alin && !lent && vmax > 1e5;
+      const enRuta = g.ruta && g.world.rutes[g.ruta] && g.world.rutes[g.ruta].seguent && vmax > 1e5;
+      if (enRuta && z > 0.9) { f.throttle = 1; f.boost = z > 0.985 && g.world.rutes[g.ruta].radi >= 12; }
+      // el creuer per anar lluny (un cop)
+      if (dist > 3000 && alin && !p.cruising && !st.creuer) { f.creuer = true; st.creuer = true; }
+      if (p.cruising && dist < 1500) f.creuer = true;
+      if (dist < 1500) st.creuer = false;
+      // disparar: si es pot i el que hi ha davant és un blanc o una guarda
+      if (g.potDisparar && g.classe.canons) {
+        const davant = (q, r) => { const v = q.clone().sub(p.pos); const dd = v.length(); return dd < 420 && v.normalize().dot(fwd) > Math.cos(Math.atan2(r, dd)); };
+        if (g.blancs.some((b) => !b.fet && davant(b.pos, (b.def.radi || 14) * 0.9)) || enemics().some((s) => davant(s.pos, 10))) f.fire = true;
+      }
+      if (g.classe.capacitats.includes('fiblo') && enemics().some((s) => s.kind === 'guarda' && s.inhibida <= g.now && s.pos.distanceTo(p.pos) < 300 && s.pos.clone().sub(p.pos).normalize().dot(fwd) > 0.97)) f.fire = true;
+    } else {
+      f.throttle = 0.3;
+      f.roll = clamp(right.y * 2.5);
+    }
+    // si en Fibló: anar a caçar guardes quan la fase ho demana
+    const prompt = document.getElementById('prompt');
+    const ptxt = prompt.classList.contains('hidden') ? '' : prompt.textContent || '';
+    if (/Prem E|\bE\b per|amb E|\(E\)/.test(ptxt)) { st.eTog = !st.eTog; f.interact = st.eTog; }
+    if (g.aterrada) {
+      const lluny = tgt && tgt.distanceTo(p.pos) > 60;
+      f.throttle = lluny ? 1 : 0;
+      if (lluny) f.pitch = 0.6;
+    }
+    return f;
+  }
+
+  function opcions() {
+    // les decisions en vol: tria la primera
+    if (g.triaOberta || (document.getElementById('tria') && !document.getElementById('tria').classList.contains('hidden'))) {
+      try { g.closeTria(0); } catch (e) { /* res */ }
+    }
+  }
+
+  function corre(segons) {
+    const orig = g.input.read.bind(g.input);
+    g.input.read = () => read();
+    const n = Math.round(segons * 30);
+    for (let i = 0; i < n; i++) {
+      opcions();
+      if (g.state === 'fi' || (g.mission && g.mission.done && g.completedAt !== null && g.now - g.completedAt > 2)) break;
+      g.step(1 / 30, false);
+      const p = g.player;
+      // ajuda: encallada contra un sòlid més de 4 s lluny del destí → es posa a la vora del destí, per la banda de fora
+      if (p.alive && g.state === 'joc' && !g.aterrada && st.tgt && p.speed < 4 && st.tgt.distanceTo(p.pos) > 45) {
+        st.encallat += 1 / 30;
+        if (st.encallat > 4) {
+          const so = g.world.solids.slice().sort((a, b) => a.centre.distanceTo(st.tgt) - b.centre.distanceTo(st.tgt))[0];
+          const ru = g.ruta && g.world.rutes[g.ruta];
+          const at = (JSON.stringify(g.fq).match(/"atraca":"([^"]+)"/) || [])[1];
+          const pl = at && g.world.plataformes[at];
+          if (ru && ru.seguent && ru.seguent.equals(st.tgt)) {
+            const i = ru.punts.findIndex((q) => q.equals(st.tgt));
+            const prev = i > 0 ? ru.punts[i - 1] : p.pos;
+            p.obj.position.copy(st.tgt.clone().addScaledVector(st.tgt.clone().sub(prev).normalize(), -14));
+          } else if (pl) p.obj.position.copy(pl.pos.clone().addScaledVector(pl.up, 10));
+          else if (g.blancs.some((b) => b.pos.equals(st.tgt)) && (g.world.rutes[(JSON.stringify(g.fq).match(/"anells":"([^"]+)"/) || [])[1]])) {
+            const ru = g.world.rutes[(JSON.stringify(g.fq).match(/"anells":"([^"]+)"/) || [])[1]];
+            // un blanc a la paret d'un túnel: des del punt del túnel més proper
+            const q = ru.punts.slice().sort((a, b) => a.distanceTo(st.tgt) - b.distanceTo(st.tgt))[0];
+            p.obj.position.copy(q);
+          }
+          else {
+            const fora = so ? st.tgt.clone().sub(so.centre).normalize() : new V(0, 1, 0);
+            p.obj.position.copy(st.tgt.clone().addScaledVector(fora, 90));
+          }
+          p.obj.lookAt(st.tgt.clone().multiplyScalar(2).sub(p.obj.position));
+          st.ajudes.push([st.fase, +(g.now - st.t0).toFixed(1)]);
+          st.encallat = 0;
+        }
+      } else st.encallat = 0;
+      if (p.alive) st.minHull = Math.min(st.minHull, p.hull / p.spec.hull);
+      const fase = g.mission && g.mission.current && g.mission.current.id;
+      if (fase !== st.fase) {
+        st.log.push([fase, +(g.now - st.t0).toFixed(1), Math.round(p.hull)]);
+        st.fase = fase;
+      }
+    }
+    g.input.read = orig;
+    return estat();
+  }
+
+  function estat() {
+    const g2 = g, p = g2.player;
+    return JSON.stringify({ missio: g2.missio && g2.missio.id, fase: st.fase, t: +(g2.now - st.t0).toFixed(1), done: !!(g2.mission && g2.mission.done), completed: g2.completedAt !== null, state: g2.state, hull: Math.round(p.hull), minHull: +st.minHull.toFixed(2), morts: g2.deaths, log: st.log, ajudes: st.ajudes, obj: document.getElementById('objtext').textContent.slice(0, 90), prompt: document.getElementById('prompt').classList.contains('hidden') ? null : document.getElementById('prompt').textContent.slice(0, 80) });
+  }
+
+  function reset() {
+    st.log = []; st.fase = null; st.t0 = g.now; st.minHull = 999; st.creuer = false; st.amagatall = null; st.ajudes = []; st.encallat = 0;
+  }
+
+  return { corre, estat, reset, st };
+})();
+'ok'

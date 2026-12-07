@@ -1,0 +1,9 @@
+#!/bin/bash
+# diag.sh <missio> <segons> <expr js>
+cd "$(dirname "$0")"
+nj() { for i in 1 2 3 4 5; do R=$(timeout 240 ./nv.sh js "$1" 2>/dev/null) && [ -n "$R" ] && { echo "$R"; return 0; }; sleep 3; done; echo ERR; }
+for i in 1 2 3; do timeout 90 ./nv.sh obre "http://localhost:5199/?missio=$1" >/dev/null 2>&1 && break; done
+sleep 6
+nj "$(cat helpers.js)" >/dev/null; nj "$(cat autopilot.js)" >/dev/null
+nj "__vesper.start(); AP.reset(); 'ok'" >/dev/null
+for ((s=0; s<$2; s+=20)); do nj "AP.corre(20); (()=>{const g=__vesper,p=g.player; $3})()"; done

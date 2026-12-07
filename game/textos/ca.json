@@ -230,7 +230,15 @@
     "lloc.draga-bomba4": "Bomba 4",
     "lloc.kessel-antena1": "Antena 1",
     "lloc.kessel-antena2": "Antena 2",
-    "lloc.kessel-antena3": "Antena 3"
+    "lloc.kessel-antena3": "Antena 3",
+    "intro.1": "Vesper. Quatre anys després.",
+    "intro.2": "«L'aigua ja és el passat», va dir la Kessel. «L'aire és el futur.»",
+    "intro.3": "La Draga xucla l'aire de les llunes i l'embotella. A 0,30 el respir.",
+    "intro.4": "Terra-2. Moll 7. Aquí la Junta arregla naus amb el que pot.",
+    "intro.5": "L'Iri i la Vet ja no porten aigua. Ara volen per la Junta.",
+    "intro.6": "Només els faltava una pilot.",
+    "intro.titol": "Vesper",
+    "intro.temporada": "Temporada 1 · Respira"
   },
   "radio": {
     "iri-hola": {

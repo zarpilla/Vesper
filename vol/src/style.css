@@ -270,3 +270,23 @@ body.tactil #radar { right: auto; left: 16px; bottom: 120px; width: 120px; heigh
   #hgbarres { grid-template-columns: 1fr; }
   #diari .hglist { grid-template-columns: 1fr; }
 }
+
+/* La intro: el vídeo panoràmic, el text de la narradora a sota i el títol al final */
+#intro { position: fixed; inset: 0; background: #000; z-index: 60; display: flex; align-items: center; justify-content: center; }
+#intro.hidden { display: none; }
+#introvideo { width: 100%; max-height: 100%; aspect-ratio: 1280 / 536; object-fit: contain; background: #000; }
+#introtext { position: absolute; left: 50%; bottom: 9vh; transform: translateX(-50%); width: min(880px, 90vw); text-align: center;
+  font: 400 clamp(17px, 2.3vw, 26px)/1.4 'IBM Plex Sans', sans-serif; color: #f2ead8; letter-spacing: 0.01em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 2px #000; opacity: 0; transition: opacity 0.9s ease; pointer-events: none; }
+#introtext.on { opacity: 1; }
+#introtitol { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
+#introtitol.on { opacity: 1; }
+#introtitol h1 { font: 600 clamp(56px, 11vw, 150px)/1 'Saira Condensed', 'IBM Plex Sans', sans-serif; letter-spacing: 0.32em;
+  margin: 0 0 0 0.32em; color: #f2ead8; text-transform: uppercase; }
+#introtitol p { font: 400 clamp(14px, 1.8vw, 20px)/1 'IBM Plex Sans', sans-serif; letter-spacing: 0.3em; color: #d8b888;
+  text-transform: uppercase; margin-top: 18px; }
+#introsalta { position: absolute; right: 18px; bottom: 16px; background: rgba(0, 0, 0, 0.35); color: #cfc6b4; border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px; padding: 6px 12px; font: 500 14px 'IBM Plex Sans', sans-serif; cursor: pointer; opacity: 0.7; }
+#introsalta:hover, #introsalta:focus-visible { opacity: 1; outline: none; border-color: #7ef0d0; }
+#salacv.realista { image-rendering: auto; }
