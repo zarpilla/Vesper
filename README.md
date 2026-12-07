@@ -200,7 +200,7 @@ comu.py. El joc no hi deixa passar les naus, i també tallen la vista i els tret
   (amb `onlyIf`, `goTo`, `end`, i `does` per demanar una cosa al joc) o `goTo`. Cada una surt un cop (es guarda a la
   partida), si no és `repeat`.
 - **El simulador**: reptes curts (`game/simulator/*.json`, missions amb `simulator: {gold, silver, bronze, merit}`, en
-  segons): anells, entre roques, atracar, la mànega i dianes. Hi vas directament des de l'hangar i en acabar hi
+  segons): anells, entre roques, atracar, la mànega, dianes, el remolc (`sim-tow`, amb cable) i els drons (`sim-sting`, amb el fibló de la Vespa). Hi vas directament des de l'hangar i en acabar hi
   tornes; no compten a la temporada. A dalt es tria la nau (qualsevol de l'estació; si no és la que pilotes, de sèrie), i
   el temps volat compta per a la seva llicència. Es guarda el millor temps i la medalla, i l'or, el primer cop, dona mèrit. Els
   circuits són al món ([world.ts](vol/src/world.ts), `sim-*`). Es prova un repte sol amb `?mission=sim-rings`.

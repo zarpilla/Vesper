@@ -935,6 +935,16 @@ export class World {
     const simR0 = simR[0]!, simRdir = simR0.clone().sub(simR[1]!).normalize();
     this.places['sim-rocks'] = { pos: simR0.clone().addScaledVector(simRdir, 200), radius: 40 };
     this.places['sim-rocks-watch'] = { pos: simR0.clone(), radius: 30 };
+    // El remolc (per a l'Escarabat): un dipòsit de pràctica, i una boia on deixar-lo, al camp de proves.
+    const simT = new THREE.Vector3(-900, 1500, 0);
+    this.places['sim-tow'] = { pos: simT.clone().add(new THREE.Vector3(0, 0, 700)), radius: 50 };
+    this.places['sim-tow-tank'] = { pos: simT.clone(), radius: 60 };
+    this.places['sim-tow-goal'] = { pos: simT.clone().add(new THREE.Vector3(-380, 160, -1300)), radius: 90 };
+    // El fibló (per a la Vespa): drons de pràctica que surten de lluny i et busquen.
+    const simS = new THREE.Vector3(0, 2400, -900);
+    this.places['sim-sting'] = { pos: simS.clone().add(new THREE.Vector3(0, 0, 500)), radius: 50 };
+    this.places['sim-sting-watch'] = { pos: simS.clone(), radius: 50 };
+    this.places['sim-sting-drones'] = { pos: simS.clone().add(new THREE.Vector3(0, 0, -600)), radius: 120 };
 
     const toHelix = this.helix.position.clone().normalize();
     this.places['helix'] = { pos: toHelix.multiplyScalar(1500), radius: 180 };
