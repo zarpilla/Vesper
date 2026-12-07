@@ -326,9 +326,13 @@ class Game {
       get inMission() {
         return !!game.missionDef;
       },
+      // Si plou a la Tèbia: el que digui la missió; si no, com es veu des de l'espai (vegeu `rainState`): sec fins que
+      // cau la torre de la Kessel o s'atura la Draga. (null: el de l'adreça, per provar)
       weather: () => {
         const s = game.missionDef?.surface;
-        return s ? s.weather === 'wet' : null;
+        if (s) return s.weather === 'wet';
+        if (TEST_SURFACE) return null;
+        return season.done.includes('draga') || season.done.includes('kessel-tower') || state['kesselTower'] === 'down';
       },
       load: () => game.mission?.current?.load ?? 1,
       missionPrompt: () => game.surfacePrompt(),

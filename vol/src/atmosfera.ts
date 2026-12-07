@@ -88,7 +88,8 @@ export class Atmosphere {
     this.plasma.visible = false;
     h.world.scene.add(this.plasma);
     addEventListener('keydown', (e) => {
-      if (e.code !== 'KeyV' || e.repeat || this.state !== 'inside' || !this.sup) return;
+      // (només per provar, amb ?surface: en una partida, la V és la vista de la cabina)
+      if (!TEST_SURFACE || e.code !== 'KeyV' || e.repeat || this.state !== 'inside' || !this.sup) return;
       this.sup.setWeather(!this.sup.clouds);
       this.h.hud.banner(t(this.sup.clouds ? 'ui.world.atmosphere.prototypeClouds' : 'ui.world.atmosphere.prototypeDry'));
       setTimeout(() => this.h.hud.banner(null), 1600);

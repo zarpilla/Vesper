@@ -1385,7 +1385,8 @@ export class World {
    */
   rainState(done: string[]) {
     const draga = done.includes('draga'), maw = done.includes('maw');
-    const tebia = draga ? (done.includes('tortoise-air') ? 0.9 : 0.7) : 0;
+    // (a la Tèbia hi torna a ploure quan cau la torre de la Kessel, o quan la Draga s'atura)
+    const tebia = draga || done.includes('kessel-tower') ? (done.includes('tortoise-air') ? 0.9 : 0.7) : 0;
     this.airForce = draga ? 1 : 0.55;
     if (this.cloudsOf.tebia) this.setClouds(this.cloudsOf.tebia, tebia);
     if (this.cloudsOf.gris) this.setClouds(this.cloudsOf.gris, maw ? 0.75 : 0);

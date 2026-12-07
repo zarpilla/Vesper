@@ -29,7 +29,7 @@
   ],
   "surface": {
     "planet": "tebia",
-    "weather": "wet"
+    "weather": "dry"
   },
   "respawn": "station-near",
   "phases": [
