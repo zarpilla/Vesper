@@ -59,6 +59,22 @@
       "vida": 60,
       "radi": 14,
       "model": "antena"
+    },
+    {
+      "id": "antena4",
+      "lloc": "kessel-antena4",
+      "nom": "Antena 4",
+      "vida": 60,
+      "radi": 14,
+      "model": "antena"
+    },
+    {
+      "id": "antena5",
+      "lloc": "kessel-antena5",
+      "nom": "Antena 5",
+      "vida": 60,
+      "radi": 14,
+      "model": "antena"
     }
   ],
   "reaparicio": "escull-entrada",
@@ -74,6 +90,14 @@
           },
           "des_de": "draga-guardes",
           "actitud": "patrulla"
+        },
+        {
+          "als": 1,
+          "naus": {
+            "guarda": 2
+          },
+          "des_de": "kessel-antena5",
+          "actitud": "mira"
         }
       ],
       "durant": [
@@ -84,6 +108,15 @@
           },
           "radio": [
             "kessel-an-cega"
+          ]
+        },
+        {
+          "quan": {
+            "destruits": "antena",
+            "almenys": 3
+          },
+          "radio": [
+            "kessel-an-dues"
           ]
         }
       ],
@@ -120,7 +153,7 @@
   "enAcabar": [
     {
       "dona": {
-        "credits": 180,
+        "credits": 260,
         "merit": 2
       }
     }

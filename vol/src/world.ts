@@ -949,9 +949,9 @@ export class World {
     this.llocs['draga-guardes'] = { pos: dragaPos.clone().add(new THREE.Vector3(0, 120, 0)), radi: 360 };
     // Els encàrrecs de les estacions: on espia el Mussol (de cara a la Draga, des de l'escull).
     this.llocs['draga-mirador'] = { pos: dragaPos.clone().addScaledVector(toDraga, -650).add(new THREE.Vector3(0, 80, 0)), radi: 90 };
-    // Les antenes de la Kessel (un encàrrec): per damunt de l'escull, on vigilen el camí de la Draga.
+    // Les antenes de la Kessel (un encàrrec): per damunt de l'escull, on vigilen el camí de la Draga (la 5, a tocar de la Draga).
     const perp = new THREE.Vector3(-toDraga.z, 0, toDraga.x).normalize();
-    for (const [k, along, side, up] of [[1, -1250, 260, 200], [2, -820, -340, 230], [3, -420, 300, 260]] as const)
+    for (const [k, along, side, up] of [[1, -1250, 260, 200], [2, -820, -340, 230], [3, -420, 300, 260], [4, -1050, -120, 330], [5, -330, -240, 190]] as const)
       this.llocs[`kessel-antena${k}`] = { pos: dragaPos.clone().addScaledVector(toDraga, along).addScaledVector(perp, side).add(new THREE.Vector3(0, up, 0)), radi: 40 };
 
     // El cinturó de roques al voltant del far, sense tapar el camí d'arribada. Sis formes de roca (lila, gris i de

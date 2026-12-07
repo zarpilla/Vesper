@@ -205,8 +205,8 @@
     "missio.gola.obj.fugir": "Fuig a l'escull i amaga't fins que et perdin",
     "missio.gola.obj.acoblar": "La Cantimplora t'espera darrere l'escull: acobla't a la mànega",
     "missio.antenes.titol": "Antenes",
-    "missio.antenes.resum": "La Kessel ha posat tres antenes damunt de l'escull per vigilar qui va i qui ve del far. La Mar vol que el camí torni a ser fosc. Amb una nau amb canons, destrueix les tres antenes i surt-ne sense que et vegin.",
-    "missio.antenes.obj.antenes": "Destrueix les tres antenes de la Kessel, damunt de l'escull. Hi ha patrulles",
+    "missio.antenes.resum": "La Kessel ha posat cinc antenes damunt de l'escull per vigilar qui va i qui ve del far. La Mar vol que el camí torni a ser fosc. Amb una nau amb canons, destrueix les cinc antenes, surt-ne sense que et vegin i torna a una estació.",
+    "missio.antenes.obj.antenes": "Destrueix les cinc antenes de la Kessel, damunt de l'escull. Hi ha patrulles, i la més propera a la Draga té guardes",
     "missio.antenes.obj.tornar": "Fet. Allunya't de la Draga i amaga't (8 segons sense que et vegin)",
     "lloc.drassana": "La drassana",
     "lloc.drassana-aprop": "Davant de la drassana",
@@ -231,6 +231,8 @@
     "lloc.kessel-antena1": "Antena 1",
     "lloc.kessel-antena2": "Antena 2",
     "lloc.kessel-antena3": "Antena 3",
+    "lloc.kessel-antena4": "Antena 4",
+    "lloc.kessel-antena5": "Antena 5",
     "intro.1": "Vesper. Quatre anys després.",
     "intro.2": "«L'aigua ja és el passat», va dir la Kessel. «L'aire és el futur.»",
     "intro.3": "La Draga xucla l'aire de les llunes i l'embotella. A 0,30 el respir.",
@@ -1120,11 +1122,15 @@
     },
     "mar-an-hola": {
       "qui": "mar",
-      "text": "Són tres. Pal, plat i un llum vermell. Fes-les callar."
+      "text": "Són cinc. Pal, plat i un llum vermell. L'última és a tocar de la Draga, i té guardes. Fes-les callar."
     },
     "kessel-an-cega": {
       "qui": "kessel",
       "text": "Hem perdut un ull. Patrulles: mireu bé on mireu."
+    },
+    "kessel-an-dues": {
+      "qui": "kessel",
+      "text": "Tres ulls a terra. Guardes de la Draga: que ningú no s'acosti a la quarta ni a la cinquena."
     },
     "mar-an-fet": {
       "qui": "mar",

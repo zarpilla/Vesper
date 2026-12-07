@@ -591,6 +591,7 @@ class Game {
     this.missioT0 = this.now;
     this.deaths = this.rescues = this.vistes = this.tapades = this.avariades = 0;
     this.completedAt = null;
+    this.tornant = false;
     this.aterrada = null;
     this.aprox = false;
     this.rewards = {};
@@ -641,6 +642,11 @@ class Game {
   private bannerFins = 0;
   /** Fins quan dura el compte enrere de l'inici (la nau va recta i no es pot governar). */
   private compteFins = 0;
+  /**
+   * La feina de la missió ja és feta però s'ha de tornar a una base: aterrar a la plataforma d'una estació (o, amb una nau
+   * gran, amarrar-s'hi). Fins aleshores la missió no s'acaba (ni es cobra).
+   */
+  private tornant = false;
 
   private treuBots() {
     for (const b of this.bots.values()) this.removeShip(b.ship);
@@ -667,6 +673,7 @@ class Game {
     this.peces = null;
     for (const g of Object.values(this.world.peces)) g.group.visible = false;
     this.completedAt = null;
+    this.tornant = false;
     // (si s'és aterrada en una plataforma, s'hi continua: p. ex. en acabar una missió al far)
     this.aprox = false;
     this.control = null;
@@ -694,6 +701,34 @@ class Game {
       return `La història continua al tauler ${deEstacio(h.estacio)}: aterra-hi (Tab per al mapa; C, el creuer).`;
     const n = Object.keys(ESTACIONS).reduce((a, e) => a + taulerDe(temporada, e).length, 0);
     return n ? `Hi ha ${n} ${n === 1 ? 'missió' : 'missions'} als taulers de les estacions: aterra en una i mira-la (Tab per al mapa).` : 'Ja has fet totes les missions que hi ha. Vola lliure: les que vénen, aviat.';
+  }
+
+  /** La missió s'acaba de debò (es cobra i surt el resum). */
+  private acabaMissio() {
+    this.tornant = false;
+    this.completedAt = this.now;
+    this.so.fi();
+  }
+
+  private objectiuTornada() {
+    return this.classe.mida === 'gran'
+      ? 'Feina feta. Torna a una estació i amarra-t\'hi (frena a les rodalies i E) per cobrar. Tab, el mapa'
+      : 'Feina feta. Torna a una estació i aterra a la plataforma per cobrar. Tab, el mapa; C, el creuer';
+  }
+
+  /** De tornada: la plataforma (o, amb una nau gran, l'estació) més propera. */
+  private baseMesPropera(): { pos: THREE.Vector3; label: string } | null {
+    let best: { pos: THREE.Vector3; label: string } | null = null, bd = Infinity;
+    for (const [id, e] of Object.entries(ESTACIONS)) {
+      const pad = e.plataformes[0];
+      const pos = this.classe.mida === 'gran' ? this.world.llocs[e.aprop]?.pos : pad ? this.world.plataformes[pad]?.pos : undefined;
+      const d = pos ? pos.distanceTo(this.player.pos) : Infinity;
+      if (pos && d < bd) {
+        bd = d;
+        best = { pos, label: `${nomEstacio(id)} · torna-hi per cobrar` };
+      }
+    }
+    return best;
   }
 
   private trobada(m: Missio) {
@@ -729,8 +764,15 @@ class Game {
       objective: (k) => this.hud.objective(k ? fill(t(k)) ?? t(k) : null),
       reward: (r) => Object.assign(this.rewards, r),
       completed: () => {
-        this.completedAt = this.now;
-        this.so.fi();
+        // Ja a una base (aterrada a una estació, o acabada d'acoblar a la Cantimplora): s'acaba ara. Si no, cal tornar-hi.
+        const fet = this.mission?.current?.fetQuan;
+        const aBase = (this.aterrada && estacioDePlataforma(this.aterrada.id)) || trobaCond(fet, 'acobla');
+        if (aBase) return this.acabaMissio();
+        this.tornant = true;
+        this.so.fase();
+        this.hud.banner('Feina feta: torna a una estació');
+        this.bannerFins = this.now + 2.5;
+        this.hud.objective(this.objectiuTornada());
       },
       anells: (id) => {
         const r = this.world.rutes[id];
@@ -1526,7 +1568,7 @@ class Game {
     }
     const que = align > 0.6 || aprop ? (lliure ? 'el raig t\'estira' : 'hi ha alguna cosa entremig') : 'encara la plataforma';
     // Sense missió: en tocar la plataforma a poc a poc, s'aterra (i s'obre l'hangar).
-    if (!this.mission && d < radi && p.speed < vmax) {
+    if ((!this.mission || this.tornant) && d < radi && p.speed < vmax) {
       this.aterrada = { id: at.atraca, t: 0, gas0: null };
       this.so.aterra();
       p.speed = 0;
@@ -1542,7 +1584,7 @@ class Game {
    */
   private amarratge(activa: boolean): string | null {
     const p = this.player;
-    if (this.mission || PROVA || this.classe.mida !== 'gran' || !p.alive || this.state !== 'joc') return null;
+    if (((this.mission || PROVA) && !this.tornant) || this.classe.mida !== 'gran' || !p.alive || this.state !== 'joc') return null;
     for (const [id, e] of Object.entries(ESTACIONS)) {
       const l = this.world.llocs[e.aprop];
       if (!l || p.pos.distanceTo(l.pos) > l.radi) continue;
@@ -1552,7 +1594,8 @@ class Game {
         p.vel.set(0, 0, 0);
         this.input.throttle = 0;
         this.so.aterra();
-        this.obreHangar(id);
+        if (this.tornant) this.acabaMissio();
+        else this.obreHangar(id);
         return null;
       }
       return `${nomEstacio(id)} · ${this.how} per amarrar-te i anar a l'hangar`;
@@ -1562,7 +1605,7 @@ class Game {
 
   /** Sense missió en marxa: la plataforma d'estació més propera (a l'abast del raig), per aterrar-hi i anar a l'hangar. */
   private padEstacio(): { atraca: string; velocitat: number } | null {
-    if (this.mission || PROVA || this.classe.mida === 'gran' || !this.player.alive) return null;
+    if (((this.mission || PROVA) && !this.tornant) || this.classe.mida === 'gran' || !this.player.alive) return null;
     let best: string | null = null, bd = Game.APROX;
     for (const e of Object.values(ESTACIONS))
       for (const id of e.plataformes) {
@@ -1598,6 +1641,11 @@ class Game {
     p.speed = 0;
     p.vel.set(0, 0, 0);
     if (a.t < 1.5) return 'Aterrant…';
+    // De tornada d'una missió: en tocar la plataforma d'una estació, s'acaba (i es cobra).
+    if (this.tornant && estacioDePlataforma(a.id)) {
+      this.acabaMissio();
+      return 'A la plataforma';
+    }
     // A una estació, sense cap missió en marxa: l'hangar (s'obre sol un cop; E el torna a obrir).
     const est = !this.mission && !PROVA ? estacioDePlataforma(a.id) : null;
     if (est && (!a.hangar || activa)) {
@@ -1780,6 +1828,7 @@ class Game {
 
   /** On cal anar ara (per al mapa, el radar i el creuer). */
   private destiActual(): { pos: THREE.Vector3; label: string } | null {
+    if (this.tornant) return this.baseMesPropera();
     if (this.viatge) {
       const id = this.trobada(this.viatge);
       const l = this.world.llocs[id];
