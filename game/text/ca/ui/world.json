@@ -24,7 +24,8 @@
     "outside": "Més enllà no: gira, o puja per tornar a l'espai",
     "hover": "Suspensió · altura {alt} m · vertical {vs} m/s · amunt/avall per pujar i baixar",
     "hoverNearPad": " · toca la plataforma a poc a poc",
-    "landHint": "Altura {alt} m · per aterrar, frena (S) i baixa a poc a poc"
+    "landHint": "Altura {alt} m · per aterrar, frena (S) i baixa a poc a poc",
+    "tower": "Torre de la Kessel"
   },
   "map": {
     "legend": "Vist des de dalt · cada quadre, 2 km · Tab tanca el mapa",

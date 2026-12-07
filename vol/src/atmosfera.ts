@@ -15,6 +15,7 @@ import type { Ship } from './ships';
 import { steer } from './ships';
 import { t } from './text';
 import type { So } from './so';
+import { Effects, Weapons } from './combat';
 import { Surface } from './superficie';
 import type { World } from './world';
 import { glowSprite } from './world';
@@ -44,6 +45,10 @@ export interface AtmosphereHost {
   load(): number;
   /** El que diu la missió a la superfície (p. ex. «Descarreguen l'aigua · 40%»), o null. */
   missionPrompt(): string | null;
+  /** Es pot disparar (una missió amb armes, i una nau amb canons). */
+  armed(): boolean;
+  /** La torre de la Kessel ja va caure (en una partida d'abans): en tornar-hi, ja no hi és. */
+  towerFallen(): boolean;
   /** «Prem E» (o el botó del comandament). */
   readonly how: string;
   follow(dt: number): void;
@@ -59,6 +64,9 @@ export class Atmosphere {
   /** L'avís per a la jugadora, des de l'espai (o null). */
   warning: string | null = null;
   sup: Surface | null = null;
+  /** Els trets i les explosions a la superfície (a la seva escena). */
+  private weapons: Weapons | null = null;
+  private fx: Effects | null = null;
   private t = 0;
   private targetOutside = 0;
   private readonly normal = new THREE.Vector3();
@@ -166,6 +174,10 @@ export class Atmosphere {
     const clouds = this.h.weather() ?? CLOUDS;
     this.sup ??= new Surface(clouds);
     if (this.sup.clouds !== clouds) this.sup.setWeather(clouds);
+    if (this.h.towerFallen() && !this.sup.towerDown) this.sup.knockDown();
+    this.weapons ??= new Weapons(this.sup.scene);
+    this.fx ??= new Effects(this.sup.scene);
+    this.weapons.clear();
     this.sup.scene.add(p.obj);
     this.sup.enter(p);
     this.plasma.visible = false;
@@ -195,6 +207,7 @@ export class Atmosphere {
       this.h.so.land();
       this.h.input.throttle = 0;
     }
+    this.shoot(dt, f, now);
     if (!p.alive) {
       // (prototip: la nau es torna a posar a dalt, sencera)
       p.revive();
@@ -221,12 +234,45 @@ export class Atmosphere {
     this.h.radio(now);
     const w = innerWidth, hh = innerHeight;
     this.h.hud.bars(p.shield / p.spec.shield, p.hull / p.spec.hull, p.boostEnergy, p.speed, p.controls.throttle);
-    this.h.hud.markers([{ pos: sup.pad, label: t('ui.world.surface.village'), cls: 'destination' }], cam, p.pos, w, hh);
+    const marks = [{ pos: sup.pad, label: t('ui.world.surface.village'), cls: 'destination' }];
+    if (this.h.armed() && !sup.towerDown) marks.push({ pos: sup.towerCentre, label: t('ui.world.surface.tower'), cls: 'enemy' });
+    this.h.hud.markers(marks, cam, p.pos, w, hh);
     this.h.hud.crosshair(p.pos.clone().addScaledVector(p.forward(), 300), cam, w, hh, false);
     const m = this.h.input.mouse, rr = Math.min(w, hh) * 0.38;
     this.h.hud.mouseReticle(this.h.input.mouseSteer && m.active && this.h.input.device === 'keyboard' ? w / 2 + m.x * rr : null, hh / 2 + m.y * rr);
     this.h.so.continuous({ gas: p.controls.throttle, vel: p.speed, turbo: p.boosting, cruise: false, air: false, tension: 0 });
     renderer?.render(sup.scene, cam);
+  }
+
+  /**
+   * Els canons a la superfície (només a les missions amb armes): contra la torre, que és una màquina. Com als blancs de
+   * l'espai, una mica d'ajuda: si gairebé l'encares, el tret hi va dret.
+   */
+  private shoot(dt: number, f: Frame, _now: number) {
+    const sup = this.sup!, p = this.h.player, weapons = this.weapons!, fx = this.fx!;
+    if (this.h.armed() && p.alive && f.fire && p.fireCd <= 0) {
+      const to = sup.towerCentre.clone().sub(p.pos);
+      const dist = to.length();
+      to.normalize();
+      const aim = !sup.towerDown && dist < 1400 && to.dot(p.forward()) > Math.cos(0.18) ? to : p.forward();
+      weapons.fire(p, aim);
+      this.h.so.shot(60, 0);
+      p.fireCd = p.spec.fireInterval;
+    }
+    const target = {
+      pos: sup.towerCentre,
+      radius: 28,
+      owner: p,
+      hit: (dmg: number, at: THREE.Vector3) => {
+        fx.spawn(at, '#9ff7e0', 4, 0.25, 2);
+        if (!sup.hitTower(dmg)) return;
+        fx.explosion(sup.towerCentre, 14);
+        this.h.so.explosion(200);
+        this.h.shakeIt(0.6);
+      },
+    };
+    weapons.update(dt, [], () => {}, (a, b) => b.y < sup.height(b.x, b.z) || a.y < sup.height(a.x, a.z), sup.towerDown ? [] : [target]);
+    fx.update(dt);
   }
 
   /** De nou a l'espai, a sobre d'on s'havia entrat, allunyant-se de la lluna. */

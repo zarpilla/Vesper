@@ -8,6 +8,8 @@
  *    canó porta aigua; la torre de la Kessel encara no xucla;
  *  - seca: la Draga ja hi ha passat. Cel prim i fosc (es veuen estrelles), sense núvols, el riu és una crosta de sal,
  *    pols a l'aire i la torre de la Kessel envia l'aire cap amunt.
+ * Quan la torre cau (es pot destruir a les missions amb armes), hi torna a ploure a poc a poc: primer uns quants núvols
+ * prims, després més, i al final la pluja.
  *
  * El vol: el mateix d'arcade de l'espai, amb gravetat. Amb velocitat, la nau sustenta; a poc a poc (menys de ~35)
  * entra en **suspensió**: es posa plana sola, i amunt/avall (el ratolí o les fletxes) puja i baixa, amb inèrcia.
@@ -15,7 +17,7 @@
  */
 import * as THREE from 'three';
 import type { Frame } from './input';
-import { planetTex } from './models';
+import { instance, materialsNamed, planetTex } from './models';
 import type { Ship } from './ships';
 import { t } from './text';
 
@@ -78,6 +80,11 @@ const riverX = (z: number) => 620 * Math.sin(z / 1300 + 0.4) + 240 * Math.sin(z 
 const VILLAGE = new THREE.Vector3(1400, 230, 900);
 const TOWER = new THREE.Vector3(-1300, 0, -2600);
 const PAD_R = 16;
+/** Els punts de vida de la torre (uns 6 segons de canons, amb la Gavina). */
+const TOWER_HP = 120;
+/** L'altura de la torre (fins a la boca, d'on surt el raig) i el radi de les potes (per xocar-hi). */
+const TOWER_H = 190;
+const TOWER_R = 22;
 
 function baseHeight(x: number, z: number): number {
   let h = 210 + 110 * fbm(x / 1600 + 3.1, z / 1600 - 1.7, 5) + 16 * fbm(x / 170, z / 170, 3);
@@ -196,7 +203,15 @@ export class Surface {
   private readonly dustCloudPos: Float32Array;
   private readonly stars: THREE.Points;
   private readonly towerBeam: THREE.Mesh;
-  private readonly towerLight: THREE.Mesh;
+  /** El cap de la torre (s'amaga quan cau) i els materials de l'anell de llum. */
+  private readonly towerHead: THREE.Object3D;
+  private readonly towerLights: (THREE.MeshBasicMaterial | THREE.MeshStandardMaterial)[];
+  /** On es disparen els trets: el mig del cap de la torre. */
+  readonly towerCentre = new THREE.Vector3();
+  towerHp = TOWER_HP;
+  towerDown = false;
+  /** Com plou (0, seca; 1, amb núvols i pluja). Quan cau la torre, puja a poc a poc fins a 1. */
+  private wetK = 1;
   private readonly padBeam: THREE.Mesh;
   private readonly ferrumMat: THREE.MeshStandardMaterial;
   private readonly sun: THREE.DirectionalLight;
@@ -385,25 +400,41 @@ export class Surface {
     // La torre de la Kessel, a la serralada: amb la lluna seca, envia l'aire cap amunt.
     const th = baseHeight(TOWER.x, TOWER.z);
     TOWER.y = th;
-    const red = new THREE.MeshStandardMaterial({ color: '#3a2a30', roughness: 0.7, metalness: 0.4 });
-    for (let i = 0; i < 4; i++) {
-      const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 4, 170, 8), red);
-      leg.position.set(TOWER.x + Math.cos(a) * 14, th + 85, TOWER.z + Math.sin(a) * 14);
-      leg.rotation.set(Math.sin(a) * 0.08, 0, -Math.cos(a) * 0.08);
-      s.add(leg);
+    const model = instance('tower');
+    if (model) {
+      // (el model de Blender: models/blender/torre.py)
+      model.position.set(TOWER.x, th, TOWER.z);
+      s.add(model);
+      model.updateMatrixWorld(true);
+      this.towerHead = model.getObjectByName('cap') ?? new THREE.Group();
+      this.towerLights = materialsNamed(model, 'torre_llum');
+    } else {
+      // (si el model no carrega: la torre feta amb codi, amb les mateixes mides)
+      const red = new THREE.MeshStandardMaterial({ color: '#3a2a30', roughness: 0.7, metalness: 0.4 });
+      for (let i = 0; i < 4; i++) {
+        const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 4, 170, 8), red);
+        leg.position.set(TOWER.x + Math.cos(a) * 14, th + 85, TOWER.z + Math.sin(a) * 14);
+        leg.rotation.set(Math.sin(a) * 0.08, 0, -Math.cos(a) * 0.08);
+        s.add(leg);
+      }
+      const head = new THREE.Group();
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(26, 12, 22, 16), red);
+      cap.position.set(TOWER.x, th + 175, TOWER.z);
+      const light = new THREE.MeshBasicMaterial({ color: '#e0564a' });
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(26, 2.4, 8, 32), light);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(TOWER.x, th + 187, TOWER.z);
+      head.add(cap, ring);
+      s.add(head);
+      this.towerHead = head;
+      this.towerLights = [light];
     }
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(26, 12, 22, 16), red);
-    cap.position.set(TOWER.x, th + 175, TOWER.z);
-    s.add(cap);
-    this.towerLight = new THREE.Mesh(new THREE.TorusGeometry(26, 2.4, 8, 32), new THREE.MeshBasicMaterial({ color: '#e0564a' }));
-    this.towerLight.rotation.x = Math.PI / 2;
-    this.towerLight.position.set(TOWER.x, th + 187, TOWER.z);
-    s.add(this.towerLight);
+    this.towerCentre.set(TOWER.x, th + 174, TOWER.z);
     const tg = new THREE.CylinderGeometry(60, 20, 1, 16, 1, true);
     tg.translate(0, 0.5, 0);
     this.towerBeam = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ color: '#ff8a7d', transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
-    this.towerBeam.position.set(TOWER.x, th + 190, TOWER.z);
+    this.towerBeam.position.set(TOWER.x, th + TOWER_H, TOWER.z);
     this.towerBeam.scale.y = 6000;
     s.add(this.towerBeam);
 
@@ -413,21 +444,76 @@ export class Surface {
   /** Canvia d'estat (amb núvols o seca): cel, boira, colors del terreny, aigua, pluja, pols i la torre. */
   setWeather(clouds: boolean) {
     this.clouds = clouds;
-    const c = (this.weather = clouds ? WET : DRY);
+    this.water.visible = clouds;
+    this.blend(clouds ? 1 : 0);
+    this.paint(clouds);
+  }
+
+  /**
+   * Entre seca (0) i amb núvols (1): el cel, la boira, les estrelles, el sol, els núvols (de mica en mica: primer uns
+   * quants i prims), la pluja (a partir de 0,6) i la pols. El terra i el riu no canvien (els pinta `setWeather`).
+   */
+  private blend(k: number) {
+    this.wetK = k;
+    const mix = (a: string, b: string) => new THREE.Color(a).lerp(new THREE.Color(b), k).getStyle();
+    const c = (this.weather = {
+      zenith: mix(DRY.zenith, WET.zenith),
+      horizon: mix(DRY.horizon, WET.horizon),
+      fog: [DRY.fog[0] + (WET.fog[0] - DRY.fog[0]) * k, DRY.fog[1] + (WET.fog[1] - DRY.fog[1]) * k],
+      stars: DRY.stars * (1 - k),
+      sun: DRY.sun + (WET.sun - DRY.sun) * k,
+    });
     (this.skyMat.uniforms.uZenit!.value as THREE.Color).set(c.zenith);
     (this.skyMat.uniforms.uHoritzo!.value as THREE.Color).set(c.horizon);
     (this.stars.material as THREE.PointsMaterial).opacity = c.stars;
     this.stars.visible = c.stars > 0;
     this.sun.intensity = c.sun;
-    this.hemi.color.set(clouds ? '#b0a8d8' : '#9a8aa0');
-    this.hemi.intensity = clouds ? 1.0 : 0.6;
-    this.cloudLayer.visible = clouds;
-    this.water.visible = clouds;
-    this.rain.visible = clouds;
-    this.dust.visible = !clouds;
-    this.towerBeam.visible = !clouds;
-    (this.towerLight.material as THREE.MeshBasicMaterial).color.set(clouds ? '#5a2a2a' : '#ff6a5a');
-    this.paint(clouds);
+    this.hemi.color.set(mix('#9a8aa0', '#b0a8d8'));
+    this.hemi.intensity = 0.6 + 0.4 * k;
+    this.cloudLayer.visible = k > 0;
+    this.cloudLayer.children.forEach((o, i) => {
+      // (cada núvol surt quan k passa el seu llindar, i s'espesseix a poc a poc)
+      const th = hash(i, 25) * 0.7;
+      o.visible = k > th;
+      ((o as THREE.Sprite).material as THREE.SpriteMaterial).opacity = 0.9 * Math.min(1, (k - th) / 0.3);
+    });
+    this.rain.visible = k > 0.6;
+    this.dust.visible = k < 0.4;
+    (this.dust.material as THREE.PointsMaterial).opacity = 0.55 * (1 - k / 0.4);
+    this.towerBeam.visible = k < 1 && !this.towerDown;
+    this.lights(this.towerDown ? '#2a1a1e' : k < 1 ? '#ff6a5a' : '#5a2a2a', !this.towerDown && k < 1);
+  }
+
+  /** L'anell de llum de la torre: el color, i si fa llum (quan xucla). */
+  private lights(color: string, on: boolean) {
+    for (const m of this.towerLights) {
+      m.color.set(color);
+      if ('emissive' in m) {
+        m.emissive.set(color);
+        m.emissiveIntensity = on ? 2 : 0;
+      }
+    }
+  }
+
+  /**
+   * Un tret a la torre. Torna true si l'ha fet caure: el cap s'amaga, el raig s'apaga i, a partir d'ara, hi torna a
+   * ploure a poc a poc (`update`).
+   */
+  hitTower(dmg: number): boolean {
+    if (this.towerDown) return false;
+    this.towerHp -= dmg;
+    if (this.towerHp > 0) return false;
+    this.knockDown();
+    return true;
+  }
+
+  /** La torre, caiguda (també en tornar-hi un altre cop, si ja la van fer caure). */
+  knockDown() {
+    this.towerDown = true;
+    this.towerHp = 0;
+    this.towerHead.visible = false;
+    this.towerBeam.visible = false;
+    this.lights('#2a1a1e', false);
   }
 
   private paint(wet: boolean) {
@@ -572,6 +658,21 @@ export class Surface {
       }
     }
 
+    // La torre: no s'hi passa a través (les potes i el cap, mentre hi és).
+    const tdx = p.pos.x - TOWER.x, tdz = p.pos.z - TOWER.z, td = Math.hypot(tdx, tdz);
+    const tr = TOWER_R + (p.pos.y > TOWER.y + 150 && !this.towerDown ? 8 : 0);
+    if (td < tr && p.pos.y < TOWER.y + (this.towerDown ? 160 : TOWER_H)) {
+      const k = (tr - td) / Math.max(td, 0.01);
+      p.obj.position.x += tdx * k;
+      p.obj.position.z += tdz * k;
+      const cop = p.speed * 0.3;
+      if (cop > 4) {
+        p.hit(Math.min(60, cop * 1.6), now);
+        r.crash = Math.min(1.2, cop / 25);
+      }
+      p.speed *= 0.5;
+    }
+
     // A terra (o a la plataforma, que és més alta que el terra del voltant).
     const sun = this.ground(p.pos.x, p.pos.z, this.water.visible ? WATER - 1 : -1e9);
     const below = sun + belly;
@@ -618,7 +719,9 @@ export class Surface {
     const cp = cam.position;
     this.fixed.position.copy(cp);
     // Dins la capa de núvols, tot blanc.
-    const inside = this.clouds ? smooth(CLOUD_LOW - 120, CLOUD_LOW + 60, cp.y) * smooth(CLOUD_HIGH + 140, CLOUD_HIGH - 40, cp.y) : 0;
+    // Quan ha caigut la torre, torna a ploure a poc a poc (uns dos minuts fins que hi ha núvols de debò).
+    if (this.towerDown && this.wetK < 1) this.blend(Math.min(1, this.wetK + dt / 120));
+    const inside = this.wetK > 0 ? smooth(CLOUD_LOW - 120, CLOUD_LOW + 60, cp.y) * smooth(CLOUD_HIGH + 140, CLOUD_HIGH - 40, cp.y) * this.wetK : 0;
     const [n0, f0] = this.weather.fog;
     this.fog.near = n0 * (1 - inside);
     this.fog.far = f0 + (380 - f0) * inside;
@@ -627,12 +730,12 @@ export class Surface {
     this.ferrumMat.opacity = 1 - inside;
     (this.stars.material as THREE.PointsMaterial).opacity = this.weather.stars * (1 - inside);
     // (per sobre dels núvols, el cel és més fosc: s'hi veu més l'espai)
-    const above = this.clouds ? smooth(CLOUD_HIGH, CEILING, cp.y) : 0;
+    const above = smooth(CLOUD_HIGH, CEILING, cp.y) * this.wetK;
     (this.skyMat.uniforms.uZenit!.value as THREE.Color).set(this.weather.zenith).lerp(new THREE.Color('#1a163a'), above * 0.6);
 
     if (this.rain.visible) {
       const below = smooth(CLOUD_LOW, CLOUD_LOW - 200, cp.y);
-      (this.rain.material as THREE.LineBasicMaterial).opacity = 0.35 * below;
+      (this.rain.material as THREE.LineBasicMaterial).opacity = 0.35 * below * Math.min(1, (this.wetK - 0.6) / 0.4);
       const a = this.rainPos;
       for (let i = 0; i < a.length; i += 6) {
         a[i + 1]! -= 70 * dt;

@@ -1,0 +1,21 @@
+{
+  "title": "La torre de la serralada",
+  "summary": "A la Lluna Tèbia ja no hi plou: la Kessel hi ha plantat una torre que xucla l'aire de la lluna i l'envia cap a la Draga. Baixa-hi amb una nau amb canons i fes-la caure. És una màquina: no hi ha ningú a dins. Pel canó del riu sec s'hi arriba sense que et vegin.",
+  "objectives": {
+    "descend": "Baixa a la Lluna Tèbia: acosta-t'hi i entra a l'atmosfera",
+    "tower": "Fes caure la torre de la Kessel, a la serralada del nord (el llum vermell): dispara al cap",
+    "rain": "Torna a l'espai: puja ben amunt"
+  },
+  "radio": {
+    "control-kt-call": "Rovell a {callsign}: la Junta té una feina per a algú amb canons. Passa per l'estació.",
+    "iri-kt-brief": "A la Lluna Tèbia, la Kessel hi ha plantat una torre. Xucla l'aire de la lluna i l'envia cap a la Draga. Per això ja no hi plou.",
+    "vet-kt-machine": "És una màquina: no hi ha ningú a dins. Avui els canons van lliures, però només contra la torre.",
+    "berta-kt-dry": "Aquí la Berta, de la Vila. Des que hi ha la torre, no ha caigut ni una gota. El riu ja és sal.",
+    "berta-kt-canyon": "La torre és a la serralada del nord: el llum vermell. Si vas baix pel canó del riu sec, no et veuran venir.",
+    "vet-kt-head": "Apunta al cap, on hi ha l'anell de llum. Les potes aguanten qualsevol cosa.",
+    "iri-kt-down": "Ha caigut! Ja no xucla.",
+    "berta-kt-sky": "Mireu el cel... Núvols. Prims, però núvols.",
+    "berta-kt-rain": "Plou. Poc, però plou. Gràcies, {callsign}. Ho direm a tota la vila.",
+    "iri-kt-space": "Ja ets a dalt. Torna a una estació, que la Junta et paga la feina."
+  }
+}

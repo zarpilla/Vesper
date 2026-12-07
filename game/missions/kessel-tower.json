@@ -1,0 +1,131 @@
+{
+  "id": "kessel-tower",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "village-water"
+    ]
+  },
+  "meet": "station",
+  "call": [
+    "control-kt-call"
+  ],
+  "start": {
+    "place": "station-outside",
+    "facing": "station-mouth",
+    "radio": [
+      "iri-kt-brief",
+      "vet-kt-machine"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "needs": [
+      "cannons"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "weapons": true,
+  "surface": {
+    "planet": "tebia",
+    "weather": "dry"
+  },
+  "respawn": "station-near",
+  "phases": [
+    {
+      "id": "descend",
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "berta-kt-dry"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "surface": "tebia"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "berta-kt-canyon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "during": [
+        {
+          "at": 45,
+          "radio": [
+            "vet-kt-head"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "surface": "tebia"
+          },
+          {
+            "destroyed": "tower"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "setState": {
+            "kesselTower": "down"
+          }
+        },
+        {
+          "radio": [
+            "iri-kt-down",
+            "berta-kt-sky"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "during": [
+        {
+          "at": 50,
+          "radio": [
+            "berta-kt-rain"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "not": {
+          "surface": "tebia"
+        }
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "iri-kt-space"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "credits": 250,
+        "merit": 2
+      }
+    }
+  ]
+}

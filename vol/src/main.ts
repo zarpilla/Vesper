@@ -300,6 +300,8 @@ class Game {
       },
       load: () => game.mission?.current?.load ?? 1,
       missionPrompt: () => game.surfacePrompt(),
+      armed: () => !!game.missionDef?.weapons && game.cls.cannons > 0,
+      towerFallen: () => state['kesselTower'] === 'down',
       get how() {
         return game.how;
       },
@@ -931,6 +933,8 @@ class Game {
       hidden: () => this.now - this.lastSeen,
       stunned: () => this.stunned,
       destroyed: (prefix) => {
+        // (la torre de la Kessel és a la superfície de la Lluna Tèbia, no a l'espai)
+        if (prefix === 'tower' && this.missionDef?.surface) return { doneCount: this.atm.sup?.towerDown ? 1 : 0, total: 1 };
         const bs = this.targets.filter((b) => b.def.id.startsWith(prefix));
         return { doneCount: bs.filter((b) => b.done).length, total: bs.length };
       },
