@@ -15,7 +15,9 @@
   },
   "ship": {
     "level": 1,
-    "maxSize": "medium"
+    "classes": [
+      "cormorant"
+    ]
   },
   "slots": [
     {

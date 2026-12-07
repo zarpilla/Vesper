@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "npm run dev --prefix vol",
     "build": "npm run build --prefix vol",
-    "models": "for m in gavina xucladora guarda far cantimplora estacio draga falzia llavor mussol mula cigonya escarabat vespa tortuga drassana torre; do ${BLENDER:-$HOME/.local/opt/blender-5.2.5-linux-x64/blender} -b -P models/blender/$m.py -- ${RENDER:+--render} || exit 1; done",
+    "models": "for m in gavina xucladora guarda far cantimplora estacio draga falzia llavor mussol mula cigonya escarabat vespa tortuga corb drassana torre; do ${BLENDER:-$HOME/.local/opt/blender-5.2.5-linux-x64/blender} -b -P models/blender/$m.py -- ${RENDER:+--render} || exit 1; done",
     "planetes": "python3 models/planetes.py",
     "intro": "bash intro/blender/render_tot.sh && python3 intro/blender/munta.py"
   }

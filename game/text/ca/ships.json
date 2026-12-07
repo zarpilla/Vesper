@@ -44,7 +44,7 @@
   "stork": {
     "name": "Cigonya",
     "role": "Mèdica",
-    "desc": "Porta lliteres i l'anell de cura: recarrega l'escut de qui vola al teu costat i passa aire a les càpsules.",
+    "desc": "Porta lliteres i la creu de menta: recarrega l'escut de qui vola al teu costat i passa aire a les càpsules.",
     "withArticle": "la Cigonya"
   },
   "mule": {
@@ -56,13 +56,19 @@
   "beetle": {
     "name": "Escarabat",
     "role": "Remolcador",
-    "desc": "Pinces al davant i un torn al darrere: arrossega coses grosses gairebé sense frenar.",
+    "desc": "Un buc quadrat amb quatre gòndoles, defenses al morro i el torn del cable a popa: arrossega coses grosses gairebé sense frenar.",
     "withArticle": "l'Escarabat"
+  },
+  "cormorant": {
+    "name": "Corb marí",
+    "role": "Arrossegador",
+    "desc": "L'arrossegador de la Vet: coberta oberta per a les peces, un torn, la mànega i quatre gòndoles de maniobra. Lent de girar, però hi cap de tot.",
+    "withArticle": "el Corb marí"
   },
   "tortoise": {
     "name": "Tortuga",
     "role": "Gran",
-    "desc": "La nau grossa de la Junta: dotze contenidors, dipòsits d'aire i una mànega. No cap a les plataformes: s'amarra a fora de les estacions.",
+    "desc": "La nau grossa de la Junta: una biga llarga amb sis dipòsits i una mànega. No cap a les plataformes: s'amarra a fora de les estacions.",
     "withArticle": "la Tortuga"
   }
 }

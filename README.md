@@ -36,7 +36,7 @@ La partida es guarda al navegador (`vesper.season`: missions, flota, inventari, 
 A Vesper no hi ha botiga: les naus de la flota de cada estació són **teves quan en tens la llicència**, i la
 llicència es guanya amb **hores de simulador** amb aquella nau (al simulador es pot pilotar qualsevol nau de
 l'estació, encara que no en tinguis la llicència; una hora són 60 s de simulador, `SIM_HOUR` a flota.ts). La
-Gavina, la Mula, la Falzia i la Llavor les tens des del principi. Els **mòduls** es guanyen fent
+Gavina, la Mula, la Falzia, la Llavor i el Corb marí les tens des del principi. Els **mòduls** es guanyen fent
 missions (van a l'inventari i es posen a l'hangar, un per ranura). Les dades són a
 [game/fleet.json](game/fleet.json) (classes i mòduls) i [game/stations.json](game/stations.json) (on n'hi ha i les
 hores de simulador que calen, `license`); els comptes, a [flota.ts](vol/src/flota.ts).
@@ -50,6 +50,7 @@ hores de simulador que calen, `license`); els comptes, a [flota.ts](vol/src/flot
 | Mula | Rovell | Càrrega: sis contenidors | Bodega gran |
 | Cigonya (2 h) | Rovell | Mèdica | Cura (l'escut de qui vola a prop), remolc |
 | Escarabat (3 h) | Rovell | Remolcador | Remolc fort (gairebé no frena), canons |
+| Corb marí | Far | L'arrossegador de la Vet: coberta, torn i mànega (la missió 2 es fa amb ell) | Remolc, canons |
 | Vespa (6 h) | Moll 7 | La que pica | Fibló: apaga motors, no destrueix |
 | Tortuga (8 h) | Moll 7 | La nau gran: no cap a les plataformes, s'amarra a fora (`E`) | Bodega enorme, mànega |
 
@@ -164,7 +165,7 @@ RENDER=1 npm run models -w vesper     # i també un render de cada un (models/<n
 | Far | [far.py](models/blender/far.py) | El far de Ferrum, amb l'anell que gira i la plataforma d'aterrar (`pad`) |
 | La Cantimplora | [cantimplora.py](models/blender/cantimplora.py) | La nau de l'Iri i la Vet (les proporcions del model canònic d'Aigua Verne). A la missió 1, la guia; a les altres, la mànega de repostatge; i al hangar de Terra-2 |
 | Estació Rovell | [estacio.py](models/blender/estacio.py) | L'estació de la Junta a l'òrbita de Ferrum (i el Moll 7 de Terra-2: el mateix model, amb el rètol `nom_moll7`): el pal, l'anell que gira i el moll amb tres plataformes (`pad1..3`, `boca_moll`) |
-| La flota | [falzia.py](models/blender/falzia.py), [llavor.py](models/blender/llavor.py), [mussol.py](models/blender/mussol.py), [mula.py](models/blender/mula.py), [cigonya.py](models/blender/cigonya.py), [escarabat.py](models/blender/escarabat.py), [vespa.py](models/blender/vespa.py), [tortuga.py](models/blender/tortuga.py) | Les naus de la Junta que es poden pilotar (vegeu «La flota») |
+| La flota | [falzia.py](models/blender/falzia.py), [llavor.py](models/blender/llavor.py), [mussol.py](models/blender/mussol.py), [mula.py](models/blender/mula.py), [cigonya.py](models/blender/cigonya.py), [escarabat.py](models/blender/escarabat.py), [vespa.py](models/blender/vespa.py), [tortuga.py](models/blender/tortuga.py), [corb.py](models/blender/corb.py) | Les naus de la Junta que es poden pilotar (vegeu «La flota»). Fetes amb les peces de [naus.py](models/blender/naus.py), a partir de les propostes de [propostes/](models/blender/propostes/) |
 | La Draga | [draga.py](models/blender/draga.py) | La nau gegant de la Kessel: la boca (i la `gola`, que es destrueix a la missió 10), els vuit dipòsits amb les vàlvules (`valvula1..8`), l'hangar de babord (`hangar`, `pad_hangar`, `valvula_mestra`) |
 | La drassana | [drassana.py](models/blender/drassana.py) | On la Kessel fa les guardes (missió 9): un túnel tancat de 640 m amb quatre comportes estretes (`porta1..4`, l'obertura), quatre hangars a les parets i el compressor del fons (`blanc_hangar1..4`, `blanc_compressor`: es poden destruir), `entrada`, `sortida` i `llum*` |
 | La torre de la Kessel | [torre.py](models/blender/torre.py) | A la serralada de la Lluna Tèbia (a la superfície): xucla l'aire de la lluna cap a la Draga. El `cap` s'amaga quan cau (encàrrec «La torre de la serralada»), la marca `boca` és d'on surt el raig, i el material `torre_llum` s'apaga |
