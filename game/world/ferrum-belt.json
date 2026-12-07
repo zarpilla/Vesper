@@ -121,7 +121,9 @@
     {"id": "mar-old-convoy", "pos": [523.9, -89.7, -199.4], "model": "radio", "radio": ["mar-oc-1", "mar-oc-2", "mar-oc-3"]},
     {"id": "kessel-rights", "pos": [-173.1, -63.6, -675.6], "model": "beacon", "radio": ["kessel-kr-1", "kessel-kr-2", "kessel-kr-3"]},
     {"id": "transport-manifest", "pos": [-910, 70, 193], "model": "beacon", "radio": ["kessel-tm-1", "kessel-tm-2", "kessel-tm-3"]},
-    {"id": "yacht-invoices", "pos": [-772, -74, -992], "model": "blackbox", "radio": ["lingot-yi-1", "lingot-yi-2", "lingot-yi-3", "lingot-yi-4"]}
+    {"id": "yacht-invoices", "pos": [-772, -74, -992], "model": "blackbox", "radio": ["lingot-yi-1", "lingot-yi-2", "lingot-yi-3", "lingot-yi-4"]},
+    {"id": "sis-night-log", "pos": [-735, 52, -440], "model": "radio", "when": {"sis": "towed"}, "radio": ["sis-nl-1", "sis-nl-2", "sis-nl-3", "sis-nl-4"]},
+    {"id": "d6-relay", "pos": [-735, 52, -440], "model": "beacon", "when": {"sis": "dismantled"}, "radio": ["kessel-d6-1", "sis-d6-2", "sis-d6-3", "kessel-d6-4"]}
   ],
   "sights": [
     {"id": "investor-wreck", "pos": [-793, -80, -979], "model": "yacht", "radius": 160}

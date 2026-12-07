@@ -26,8 +26,8 @@ import { mapToWorld, worldToMap } from './mapa';
 import { shipModel } from './ships';
 import { character, t, missionKey } from './text';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
-import { THREADS, proofFound, proofsFound, threadSolved } from './fils';
-import { CORNER_SPOTS, DROPS, DROPS_PER_PATCH, RECORDINGS, dropsFound, dropsLeft } from './descobertes';
+import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
+import { CORNER_SPOTS, DROPS, DROPS_PER_PATCH, RECORDINGS, dropsFound, dropsLeft, shown } from './descobertes';
 import type { Person } from './objectius';
 import { Person as Figure, SPOTS } from './persones';
 
@@ -246,7 +246,7 @@ export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void
     const txt = el('div');
     txt.append(
       el('p', 'kicker', t('ui.notebook.thread')),
-      el('h3', '', `${t(`threads.${th.id}.title`)} · ${solved ? t('ui.notebook.threadSolved') : t(`threads.${th.id}.count`, { n: found.length, total: th.proofs.length })}`),
+      el('h3', '', `${t(`threads.${th.id}.title`)} · ${solved ? t('ui.notebook.threadSolved') : t(`threads.${th.id}.count`, { n: found.length, total: threadProofs(th).length })}`),
     );
     const head = el('div', 'hgobjhead');
     head.append(txt);
@@ -257,7 +257,7 @@ export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void
       li.append(el('span', '', t(`threads.${th.id}.proofs.${pr.id}.entry`)));
       ul.append(li);
     }
-    const next = th.proofs.find((pr) => !proofFound(tp, pr));
+    const next = threadProofs(th).find((pr) => !proofFound(tp, pr));
     if (solved) ul.append(el('li', 'next', t(`threads.${th.id}.done`)));
     else if (next) {
       const li = el('li', '');
@@ -281,7 +281,7 @@ export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void
     box.append(ul);
   }
   const heard = RECORDINGS.filter((r) => tp.recordings?.includes(r.id));
-  box.append(el('h4', '', t('ui.notebook.recordings', { n: heard.length, total: RECORDINGS.length })));
+  box.append(el('h4', '', t('ui.notebook.recordings', { n: heard.length, total: RECORDINGS.filter(shown).length })));
   if (!heard.length) box.append(el('p', 'hgempty', t('ui.notebook.noRecordings')));
   else {
     const ul = el('ul', 'hgneeds hglist2');

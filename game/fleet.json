@@ -272,6 +272,11 @@
       "type": "scanner",
       "scan": 0.8
     },
+    "drone-eye": {
+      "type": "stealth",
+      "stealth": 0.15,
+      "scan": 0.3
+    },
     "matte-paint": {
       "type": "stealth",
       "stealth": 0.25

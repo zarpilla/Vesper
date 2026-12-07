@@ -9,6 +9,8 @@
  *   - Coses vistes (`sights`): una nau trencada, unes restes. Només cal acostar-s'hi: queden al quadern com a prova
  *     d'un fil (vegeu fils.ts).
  *   - Fars (`lighthouses`): vegeu fars.ts.
+ * Les gravacions i les coses vistes poden dependre del que s'ha triat (`when`, valors de l'estat: p. ex. què vas fer
+ * d'en Sis); si no hi lliga, no hi són.
  * I el mapa: el que l'escàner ha captat de passada (a menys de `SENSE` metres) i encara no saps què és, hi surt com a
  * «?» (`Season.sensed`); dins la zona d'un far encès, tot el que no has trobat.
  */
@@ -19,13 +21,14 @@ import type { Line } from './converses';
 import type { Mission } from './mission';
 import { radioWho } from './text';
 import type { LighthouseJ } from './fars';
+import type { State } from './converses';
 
 type V3 = [number, number, number];
 interface ZoneFinds {
   drops?: { id: string; pos: V3 }[];
-  recordings?: { id: string; pos: V3; model: string; radio: string[] }[];
+  recordings?: { id: string; pos: V3; model: string; radio: string[]; when?: State }[];
   corners?: { id: string; place: string }[];
-  sights?: { id: string; pos: V3; model: string; radius: number }[];
+  sights?: { id: string; pos: V3; model: string; radius: number; when?: State }[];
   lighthouses?: LighthouseJ[];
   controls?: ControlJ[];
   storms?: StormJ[];
@@ -58,6 +61,12 @@ export const RECORDINGS = ZONES.flatMap((z) => z.recordings ?? []);
 export const SIGHTS = ZONES.flatMap((z) => z.sights ?? []);
 export const CONTROLS = ZONES.flatMap((z) => z.controls ?? []);
 export const STORMS = ZONES.flatMap((z) => z.storms ?? []);
+
+/** L'estat de la partida (el que s'ha triat), per a `when`: el posa main.ts en arrencar. */
+let STATE: State = {};
+export const useState = (s: State) => void (STATE = s);
+/** Si una troballa (o una prova d'un fil) hi és, segons el que s'ha triat. */
+export const shown = (x: { when?: State }) => !x.when || Object.entries(x.when).every(([k, v]) => STATE[k] === v);
 
 /** On és ara un control: un dels seus llocs, que canvia a cada missió feta. */
 export const controlPost = (c: ControlJ, tp: Season) => c.posts[tp.done.length % c.posts.length]!;

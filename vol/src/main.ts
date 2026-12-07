@@ -36,9 +36,9 @@ import { World, glowSprite } from './world';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
 import { CornerMark, Find } from './troballes';
-import { CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, controlPost, stormOn } from './descobertes';
+import { CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, controlPost, shown, stormOn, useState } from './descobertes';
 import { Lighthouse } from './fars';
-import { solveThreads } from './fils';
+import { solveThreads, threadLines } from './fils';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -79,6 +79,7 @@ const save = (k: string, v: unknown) => {
 };
 const state: State = load<State>(STATE_KEY, {});
 const saveState = () => save(STATE_KEY, state);
+useState(state);
 
 /** La partida: les missions, la flota, l'inventari (vegeu partida.ts). */
 const season = loadSeason();
@@ -2408,7 +2409,7 @@ class Game {
     }
     for (const r of RECORDINGS) {
       const f = this.found.recs.get(r.id)!;
-      f.group.visible = free && !season.recordings?.includes(r.id);
+      f.group.visible = free && shown(r) && !season.recordings?.includes(r.id);
       if (!f.group.visible) continue;
       f.update(dt, this.now);
       if (!p.alive || this.landed || p.pos.distanceTo(f.group.position) > 30) continue;
@@ -2426,7 +2427,8 @@ class Game {
     // Les coses vistes: n'hi ha prou d'acostar-s'hi (es queden al món: són restes).
     for (const x of SIGHTS) {
       const f = this.found.sights.get(x.id)!;
-      f.group.visible = true;
+      f.group.visible = shown(x);
+      if (!f.group.visible) continue;
       f.update(dt, this.now);
       if (!free || !p.alive || season.sights?.includes(x.id) || p.pos.distanceTo(f.group.position) > x.radius) continue;
       (season.sights ??= []).push(x.id);
@@ -2446,8 +2448,8 @@ class Game {
         return true;
       };
       for (const d of DROPS) if (!season.drops?.includes(d.id)) sense(d.id, d.pos, SENSE);
-      for (const r of RECORDINGS) if (!season.recordings?.includes(r.id)) sense(r.id, r.pos, SENSE);
-      for (const x of SIGHTS) if (!season.sights?.includes(x.id)) sense(x.id, x.pos, SENSE);
+      for (const r of RECORDINGS) if (shown(r) && !season.recordings?.includes(r.id)) sense(r.id, r.pos, SENSE);
+      for (const x of SIGHTS) if (shown(x) && !season.sights?.includes(x.id)) sense(x.id, x.pos, SENSE);
       for (const lh of this.lighthouses)
         if (!lh.lit && sense(lh.def.id, lh.group.position, SENSE_LIGHTHOUSE)) {
           this.hud.banner(t('ui.notebook.lighthouseSensed'));
@@ -2560,7 +2562,7 @@ class Game {
   /** Si amb el que s'acaba de trobar es resol algun fil: la conclusió per ràdio (després del que s'estigui dient). */
   private threadNews() {
     for (const th of solveThreads(season)) {
-      this.radio.say(th.conclusion);
+      this.radio.say(threadLines(th));
       this.hud.banner(t(`threads.${th.id}.done`));
       this.bannerFins = this.now + 4;
     }
@@ -3166,8 +3168,8 @@ class Game {
       else if ((lightShows && clear(pos)) || season.sensed?.includes(id)) finds.push({ pos, kind: 'signal' });
     };
     for (const d of DROPS) add(d.id, new THREE.Vector3(...d.pos), !!season.drops?.includes(d.id), false);
-    for (const r of RECORDINGS) add(r.id, new THREE.Vector3(...r.pos), !!season.recordings?.includes(r.id));
-    for (const x of SIGHTS) add(x.id, new THREE.Vector3(...x.pos), !!season.sights?.includes(x.id));
+    for (const r of RECORDINGS) if (shown(r)) add(r.id, new THREE.Vector3(...r.pos), !!season.recordings?.includes(r.id));
+    for (const x of SIGHTS) if (shown(x)) add(x.id, new THREE.Vector3(...x.pos), !!season.sights?.includes(x.id));
     for (const c of CORNER_SPOTS) {
       const pos = this.world.places[c.place]?.pos;
       if (!pos) continue;

@@ -1,0 +1,65 @@
+{
+  "id": "where-sis",
+  "after": "sis",
+  "proofs": [
+    {
+      "id": "night",
+      "recording": "sis-night-log",
+      "when": {
+        "sis": "towed"
+      }
+    },
+    {
+      "id": "relay",
+      "recording": "d6-relay",
+      "when": {
+        "sis": "dismantled"
+      }
+    },
+    {
+      "id": "dump",
+      "sight": "drone-dump"
+    },
+    {
+      "id": "d4",
+      "recording": "d4-box"
+    }
+  ],
+  "conclusion": [
+    "iri-ws-1",
+    {
+      "line": "vet-ws-t2",
+      "when": {
+        "sis": "towed"
+      }
+    },
+    {
+      "line": "sis-ws-t3",
+      "when": {
+        "sis": "towed"
+      }
+    },
+    {
+      "line": "vet-ws-d2",
+      "when": {
+        "sis": "dismantled"
+      }
+    },
+    {
+      "line": "sis-ws-d3",
+      "when": {
+        "sis": "dismantled"
+      }
+    },
+    {
+      "line": "iri-ws-d4",
+      "when": {
+        "sis": "dismantled"
+      }
+    },
+    "vet-ws-5"
+  ],
+  "reward": {
+    "module": "drone-eye"
+  }
+}

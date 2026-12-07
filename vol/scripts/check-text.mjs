@@ -113,7 +113,7 @@ function required() {
     const from = `threads/${f}`;
     for (const x of ['title', 'count', 'done']) need(`threads.${th.id}.${x}`, from);
     for (const p of th.proofs) for (const x of ['entry', 'hint']) need(`threads.${th.id}.proofs.${p.id}.${x}`, from);
-    for (const id of th.conclusion) radio.set(id, from);
+    for (const c of th.conclusion) radio.set(typeof c === 'string' ? c : c.line, from);
   }
   need('drops.vet.0', 'descobertes.ts');
   need('drops.vet.1', 'descobertes.ts');

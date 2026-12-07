@@ -1,0 +1,32 @@
+{
+  "title": "On és Sis",
+  "proofs": {
+    "night": {
+      "entry": "En Sis surt de nit de la Cantimplora: busca la D-4, una extractora de la seva cadena.",
+      "hint": "A la nit, la caixa d'en Sis és buida. Al cinturó, allà on el vas trobar, hi ha un senyal amb la seva veu."
+    },
+    "relay": {
+      "entry": "Una balisa de la Draga encara repeteix els informes de D-6, en Sis: la D-4 també feia preguntes.",
+      "hint": "La llumeta de la caixa (3) parpelleja quan passes per on vas trobar en Sis, al cinturó. Allà hi emet alguna cosa."
+    },
+    "dump": {
+      "entry": "A l'escull de la Gris, la Draga hi llença els drons de baixa.",
+      "hint": "La Draga llença els drons que fan preguntes a l'escull de la Gris, a prop seu. Busca-hi un munt de ferralla."
+    },
+    "d4": {
+      "entry": "La caixa negra de la D-4: el seu ull bo encara funciona, i és per a en Sis.",
+      "hint": "Entre els drons de baixa n'hi ha un que encara té la caixa negra encesa."
+    }
+  },
+  "count": "{n} de {total} proves",
+  "done": "Resolt: en Sis és a la Cantimplora, i tens l'ull de dron (posa'l a la nau, a l'hangar).",
+  "radio": {
+    "iri-ws-1": "Ja ho tenim, {callsign}. La D-4 era de la cadena d'en Sis, i també feia preguntes.",
+    "vet-ws-t2": "L'he enxampat tornant amb l'ull de la D-4 a les pinces. Li he muntat: ara hi veu de totes dues bandes.",
+    "sis-ws-t3": "AVALUACIÓ DEL RESCAT: CINC ESTRELLES. LA D-4 EN DONARIA SIS. ERA GENEROSA.",
+    "vet-ws-d2": "He anat a l'escull a buscar el cos de la D-4. Al cervell de la caixa (3) li he trobat lloc.",
+    "sis-ws-d3": "HOLA. SÓC SIS. ARA SÓC UNA MICA D-4. EM SENTO... RENDIBLE, NO. BÉ.",
+    "iri-ws-d4": "Benvingut a la Cantimplora, Sis. Aquí no cal ser rendible.",
+    "vet-ws-5": "I el seu ull vell, el trencat, l'he arreglat. És a l'inventari: un ull de dron veu les llanternes de les guardes abans que elles et vegin."
+  }
+}

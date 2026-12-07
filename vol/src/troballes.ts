@@ -3,6 +3,7 @@
  * suren on diu el lloc. Una llumeta que parpelleja fa que es vegin de prop, entre les roques; de lluny, cal l'escàner.
  */
 import * as THREE from 'three';
+import { instance } from './models';
 
 const metal = (color: string, rough = 0.55) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0.7 });
 
@@ -167,7 +168,26 @@ function yacht(): THREE.Group {
   return g;
 }
 
-const MODELS: Record<string, () => THREE.Group> = { valve, drop, blackbox, radio, beacon, yacht };
+/**
+ * Els drons de baixa de la Draga: set extractores petites com en Sis (grises, apagades, tortes), amuntegades on la Draga
+ * les llença. Fa uns 20 m.
+ */
+function drones(): THREE.Group {
+  const g = new THREE.Group();
+  for (let k = 0; k < 7; k++) {
+    const a = k * 2.1, r = 3 + (k % 3) * 3.5;
+    const m = instance('siphon', { draga: k % 2 ? '#4e4a58' : '#5d5868', draga2: '#6e6878' });
+    const d = m ?? new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: '#5d5868', flatShading: true }));
+    if (m) d.scale.setScalar(0.3);
+    else d.scale.set(2, 1.4, 4);
+    d.position.set(Math.cos(a) * r, Math.sin(a * 1.3) * 2.5, Math.sin(a) * r);
+    d.rotation.set(a * 0.9, a * 1.7, a * 0.4);
+    g.add(d);
+  }
+  return g;
+}
+
+const MODELS: Record<string, () => THREE.Group> = { valve, drop, blackbox, radio, beacon, yacht, drones };
 
 /** Un objecte per trobar: el model, inclinat i girant a poc a poc, amb una llumeta que parpelleja. */
 export class Find {

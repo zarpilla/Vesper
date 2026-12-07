@@ -38,7 +38,11 @@
     {"id": "gris-d4", "pos": [3755.2, 780.4, -7220.9]}
   ],
   "recordings": [
+    {"id": "d4-box", "pos": [3832, 527, -7508], "model": "blackbox", "radio": ["d4-db-1", "d4-db-2", "d4-db-3"]},
     {"id": "draga-phase-two", "pos": [3947.7, 445.1, -7290.2], "model": "beacon", "radio": ["kessel-dp-1", "kessel-dp-2", "kessel-dp-3"]}
+  ],
+  "sights": [
+    {"id": "drone-dump", "pos": [3820, 520, -7520], "model": "drones", "radius": 160}
   ],
   "lighthouses": [
     {"id": "reef-light", "pos": [2950, 560, -7350], "rock": 34, "spin": 0.05, "reveals": {"pos": [4300, 650, -7500], "radius": 1500}, "radio": ["vet-rl-1", "iri-rl-2"]}
