@@ -104,7 +104,7 @@
   },
   "approach": {
     "banner": "Raig d'aproximació",
-    "status": "{place} · {m} m · velocitat {v} de {vmax} · {what}",
+    "status": "{place} · {m} m · velocitat {v} (màx. {vmax}) · {what}",
     "pulling": "el raig t'estira",
     "blocked": "hi ha alguna cosa entremig",
     "blockedDock": "el moll és entremig: s'hi entra per la boca, pel davant",

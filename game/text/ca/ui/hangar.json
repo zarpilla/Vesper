@@ -107,12 +107,12 @@
   "modules": {
     "heading": "{ship} ({n} de {slots})",
     "none": "Cap mòdul. Se'n guanyen fent missions.",
-    "remove": "Treu-la",
+    "remove": "Desmunta",
     "inventory": "Inventari",
     "emptyInventory": "L'inventari és buit.",
     "noRoom": "No hi cap",
     "alreadyHas": "Ja en porta un",
-    "fit": "Posa-la"
+    "fit": "Munta"
   },
   "board": {
     "accepted": "La que has acceptat",
@@ -158,7 +158,7 @@
   },
   "map": {
     "title": "El sistema",
-    "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far (encén-lo i s'aixeca la boira) · 6 o M (Select al comandament) obre i tanca el mapa",
+    "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far (encén-lo i s'aixeca la boira) · 7, M o Back el tanca",
     "aria": "El mapa del sistema: els planetes, les estacions amb la feina que hi ha, on ets, on va la missió i on tens les naus"
   },
   "exitFly": "Surt a volar",

@@ -91,7 +91,7 @@
   "simulator": {
     "lines": [
       "No ho has fet malament, {callsign}. Però als anells anaves tota tensa.",
-      "Cada estació té un simulador, a la pestanya del costat del tauler. Proves curtes: anells, atracar, apuntar. Si t'hi equivoques, no passa res.",
+      "Cada estació té un simulador, a la pestanya Simulador. Proves curtes: anells, atracar, apuntar. Si t'hi equivoques, no passa res.",
       "I si fas or, la Junta t'apunta una mica de mèrit. No li diguis a ningú que ho he dit."
     ]
   },
