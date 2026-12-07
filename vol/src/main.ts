@@ -2587,10 +2587,14 @@ class Game {
     for (const [nameText, m] of this.hoses) {
       const nose = p.pos.clone().addScaledVector(p.forward(), 3.6);
       if (m.attached !== null) {
-        // Enganxada: la nau segueix la mànega.
-        const want = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), m.dir.clone().negate(), new THREE.Vector3(0, 1, 0)));
+        // Enganxada: la nau segueix la mànega, amb el morro dins la cistella i mirant cap a la mànega (`dir`).
+        // (Matrix4.lookAt posa el -Z, el morro, cap al target: el target és `dir`, no `-dir`, o la nau es gira.)
+        const up = new THREE.Vector3(0, 1, 0).applyQuaternion(m.ship.obj.quaternion);
+        const want = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), m.dir, up));
         p.obj.quaternion.slerp(want, 1 - Math.exp(-dt * 4));
-        p.obj.position.copy(m.tip).addScaledVector(p.forward(), -3.2);
+        // La posició s'hi ajusta a poc a poc (sense estirada) i després hi queda clavada.
+        const goal = m.tip.clone().addScaledVector(p.forward(), -3.2);
+        p.obj.position.lerp(goal, m.attached < 0.6 ? 1 - Math.exp(-dt * 6) : 1);
         p.vel.copy(m.ship.vel);
         p.speed = m.ship.speed;
         p.obj.updateMatrixWorld();
@@ -2818,6 +2822,12 @@ class Game {
   private hiddenByCockpit = false;
   private readonly eye = new THREE.Vector3();
 
+  /** Els primers segons d'acoblament a una mànega: la càmera fa el pla de costat (vegeu `updateCamera`). */
+  private hoseShot(): boolean {
+    for (const m of this.hoses.values()) if (m.attached !== null && m.attached < 2.6) return true;
+    return false;
+  }
+
   private updateCamera(dt: number) {
     const cam = this.camera, p = this.player;
     // La vista des de la cabina (V): la càmera als ulls de la pilot (la marca `cabina` del model, o el davant de la
@@ -2843,6 +2853,19 @@ class Game {
       // (el marc es mou una mica quan gires, com si el cap es quedés enrere)
       const c = p.controls;
       $('cabina').style.transform = `translate(${(-c.yaw * 10).toFixed(1)}px, ${(c.pitch * 8).toFixed(1)}px) rotate(${(c.roll * 1.2).toFixed(2)}deg)`;
+    } else if (p.alive && this.hoseShot()) {
+      // Acoblada a la mànega: un pla de costat (la Gavina, la cistella i la mànega cap a la Cantimplora), i torna enrere.
+      const k = Math.max(0.75, p.spec.radius / 3.2) ** 0.85;
+      const q = p.obj.quaternion, f = p.forward();
+      const target = p.pos.clone().addScaledVector(f, 8 * k);
+      const eye = p.pos.clone()
+        .add(new THREE.Vector3(1, 0, 0).applyQuaternion(q).multiplyScalar(24 * k))
+        .add(new THREE.Vector3(0, 1, 0).applyQuaternion(q).multiplyScalar(5 * k))
+        .addScaledVector(f, -3 * k);
+      const want = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(eye, target, new THREE.Vector3(0, 1, 0).applyQuaternion(q)));
+      cam.position.addScaledVector(p.vel, dt);
+      cam.position.lerp(eye, 1 - Math.exp(-dt * 3));
+      cam.quaternion.slerp(want, 1 - Math.exp(-dt * 4));
     } else if (p.alive) {
       // (les naus grosses, més de lluny)
       const k = Math.max(0.75, p.spec.radius / 3.2) ** 0.85;
