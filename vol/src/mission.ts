@@ -196,6 +196,8 @@ export interface Mission {
    * primer cop, dona `merit`.
    */
   simulator?: { gold: number; silver: number; bronze: number; merit?: number };
+  /** Un racó del món (game/corners/): el mòdul que dona el primer cop, i el temps per fer-ho «net». */
+  corner?: { module?: string; gold: number };
   /**
    * A la temporada (viatjant), on comença: quan la jugadora hi arriba (per defecte, `inici.lloc`). Abans, durant el
    * viatge, la ràdio diu `call`.

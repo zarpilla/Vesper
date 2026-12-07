@@ -239,5 +239,14 @@
   "act": {
     "title": "{mission} · Acte {n} de {total}",
     "saved": "Acte {n} desat · Ara: {next}"
+  },
+  "corner": {
+    "sub": "Racó",
+    "module": "Premi",
+    "first": "El primer cop: {module}, a l'inventari.",
+    "again": "Ja el tenies fet. Torna-hi quan vulguis, per baixar el temps.",
+    "clean": "Net! Menys de {time}.",
+    "forClean": "Per fer-lo net: menys de {time}.",
+    "continue": "Continua volant"
   }
 }

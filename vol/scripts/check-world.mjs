@@ -158,7 +158,23 @@ function checkMission(file, m) {
   };
   walk(m, '', '');
 }
-for (const dir of ['missions', 'simulator']) for (const [id, m] of jsons(dir)) checkMission(`${dir}/${id}.json`, m);
+for (const dir of ['missions', 'simulator', 'corners']) for (const [id, m] of jsons(dir)) checkMission(`${dir}/${id}.json`, m);
+// Els racons: cada un, amb la seva missió (game/corners/<id>.json) i el lloc on comença.
+const cornerMissions = new Set(jsons('corners').map(([id]) => id));
+const found = new Set();
+for (const id of system.zones) {
+  const z = zoneFiles.get(id);
+  if (!z) continue;
+  const where = `world/${id}.json`;
+  for (const c of z.corners ?? []) {
+    if (!cornerMissions.has(c.id)) fail(where, `el racó no té missió: game/corners/${c.id}.json`);
+    if (!places.has(c.place)) fail(where, `el racó «${c.id}» és en un lloc que no hi és: ${c.place}`);
+  }
+  for (const x of [...(z.drops ?? []), ...(z.recordings ?? [])]) {
+    add(found, x.id, where);
+    if (!isPos(x.pos)) fail(where, `«${x.id}»: «pos» ha de ser [x, y, z]`);
+  }
+}
 
 // ─── Els objectius del quadern ───────────────────────────────────────────────
 

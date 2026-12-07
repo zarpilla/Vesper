@@ -154,10 +154,12 @@ export interface Person {
   who: string;
   name: string;
   color: string;
-  objective: Objective;
-  talk: string;
+  /** La conversa (un node de la ràdio de l'hangar). */
+  node: string;
   /** Té una cosa nova per dir (no la de «encara falta»). */
   news: boolean;
+  /** El que canvia a la partida en parlar-hi; torna el text de l'avís, si n'hi ha. */
+  act(): string | null;
 }
 
 /** Les persones que hi ha a l'hangar d'una estació, ara. */
@@ -166,7 +168,7 @@ export function peopleAt(tp: Season, station: string): Person[] {
   const add = (who: string, o: Objective, talk: string, news: boolean) => {
     if (!o.talks[talk]) return;
     const c = character(who);
-    out.push({ who, name: c?.name ?? who, color: c?.color ?? '#fff', objective: o, talk, news });
+    out.push({ who, name: c?.name ?? who, color: c?.color ?? '#fff', node: `obj:${o.id}:${talk}`, news, act: () => talked(tp, o, who, talk) });
   };
   for (const o of activeObjectives(tp)) {
     const s = stateOf(tp, o);
@@ -188,9 +190,10 @@ export function peopleAt(tp: Season, station: string): Person[] {
   return out;
 }
 
-/** Has parlat amb una persona: el que canvia a la partida. Torna el text de l'avís, si n'hi ha. */
-export function talked(tp: Season, p: Person): string | null {
-  const o = p.objective, s = stateOf(tp, o);
+/** Has parlat amb una persona d'un objectiu: el que canvia a la partida. Torna el text de l'avís, si n'hi ha. */
+function talked(tp: Season, o: Objective, who: string, talk: string): string | null {
+  const s = stateOf(tp, o);
+  const p = { who, talk };
   if (p.talk === 'open') {
     s.given = true;
     tp.follow ??= o.id;

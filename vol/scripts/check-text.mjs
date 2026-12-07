@@ -55,7 +55,7 @@ function required() {
         else walkRadio(v, from);
       }
   };
-  for (const dir of ['missions', 'simulator']) {
+  for (const dir of ['missions', 'simulator', 'corners']) {
     for (const f of fs.readdirSync(path.join(GAME, dir)).filter((x) => x.endsWith('.json'))) {
       const m = read(path.join(GAME, dir, f));
       const from = `${dir}/${f}`;
@@ -93,6 +93,16 @@ function required() {
       });
     });
   }
+  // El que es troba pel món (game/world): el títol de cada gravació, i les seves línies de ràdio; els racons, com a missions.
+  for (const f of fs.readdirSync(path.join(GAME, 'world')).filter((x) => x.endsWith('.json'))) {
+    const z = read(path.join(GAME, 'world', f));
+    for (const r of z.recordings ?? []) {
+      need(`recordings.${r.id}.title`, `world/${f}`);
+      walkRadio(r, `world/${f}`);
+    }
+  }
+  need('drops.vet.0', 'descobertes.ts');
+  need('drops.vet.1', 'descobertes.ts');
   // Els objectius del quadern: el títol, els passos, cada cosa, i cada línia de cada conversa (vegeu vol/src/objectius.ts).
   for (const f of fs.readdirSync(path.join(GAME, 'objectives')).filter((x) => x.endsWith('.json'))) {
     const o = read(path.join(GAME, 'objectives', f));
@@ -136,7 +146,7 @@ for (const lang of langs) {
   const tab = lang === BASE ? base : table(lang);
   console.log(`${lang}: ${tab.size} textos`);
   report('falten (les dades els demanen)', [...req].filter(([k]) => !tab.has(k)).map(([k, from]) => `${k}  ← ${from}`));
-  const radioKeys = new Set([...tab.keys()].map((k) => /^(?:missions\.[^.]+\.)?radio\.(.+)$/.exec(k)?.[1]).filter(Boolean));
+  const radioKeys = new Set([...tab.keys()].map((k) => /^(?:(?:missions|recordings)\.[^.]+\.)?radio\.(.+)$/.exec(k)?.[1]).filter(Boolean));
   report('línies de ràdio que no existeixen', [...radio].filter(([id]) => !radioKeys.has(id)).map(([id, from]) => `${id}  ← ${from}`));
   report('personatges de la ràdio sense nom', [...new Set([...radioKeys].map((id) => id.split('-')[0]))].filter((w) => !tab.has(`characters.${w}`)));
   if (lang !== BASE) {

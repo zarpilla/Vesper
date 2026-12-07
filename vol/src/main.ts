@@ -22,7 +22,7 @@ import type { MapStation, MapPoint } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Choice } from './mission';
 import { loadModels } from './models';
-import { MISSIONS, MEDAL_NAME, SIMS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, simHours, actOf, actName, ROMAN } from './partida';
+import { MISSIONS, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, simHours, actOf, actName, ROMAN } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import { mmss } from './hangar';
@@ -34,7 +34,8 @@ import type { BrainCtx, Kind, Ship } from './ships';
 import { World, glowSprite } from './world';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
-import { Find } from './troballes';
+import { CornerMark, Find } from './troballes';
+import { CORNER_SPOTS, DROPS, RECORDINGS } from './descobertes';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -42,7 +43,7 @@ const $ = (id: string) => document.getElementById(id) as HTMLElement;
 // Els textos de l'HTML, a l'idioma de la partida (abans que res els faci servir).
 applyStaticText();
 
-const TEST = [...MISSIONS, ...SIMS].find((m) => m.id === new URLSearchParams(location.search).get('mission')) ?? null;
+const TEST = [...MISSIONS, ...SIMS, ...CORNERS].find((m) => m.id === new URLSearchParams(location.search).get('mission')) ?? null;
 /** A la prova d'una missió llarga, `?act=2` la comença a l'acte II (com si es reprengués). */
 const TEST_ACT = Math.max(0, Number(new URLSearchParams(location.search).get('act') ?? 1) - 1);
 
@@ -868,6 +869,8 @@ class Game {
   /** Els objectes dels objectius que hi ha ara al món (`objectiu:cosa`), i els segons escoltats de cada antena. */
   private readonly finds = new Map<string, Find>();
   private readonly listenT = new Map<string, number>();
+  /** El que es troba volant (vegeu descobertes.ts): les gotes, les gravacions i les entrades dels racons. */
+  private found: { drops: Map<string, Find>; recs: Map<string, Find>; corners: Map<string, CornerMark> } | null = null;
   private scanPing = 0;
   /** Fins quan dura el compte enrere de l'inici (la nau va recta i no es pot governar). */
   private countdownUntil = 0;
@@ -1004,7 +1007,7 @@ class Game {
       completed: () => {
         // Ja a una base (aterrada a una estació, o acabada d'acoblar a la Cantimplora): s'acaba ara. Si no, cal tornar-hi.
         const done = this.mission?.current?.doneWhen;
-        const toBase = (this.landed && stationOfPad(this.landed.id)) || findCond(done, 'dock') || this.missionDef?.simulator;
+        const toBase = (this.landed && stationOfPad(this.landed.id)) || findCond(done, 'dock') || this.missionDef?.simulator || this.missionDef?.corner;
         if (toBase) return this.finishMission();
         this.returning = true;
         this.so.phase();
@@ -1655,7 +1658,7 @@ class Game {
       }
     }
     this.updateControl(dt);
-    const objectiveWarning = this.updateObjectives(dt, f.interact);
+    const objectiveWarning = this.updateObjectives(dt, f.interact) ?? this.updateDiscoveries(dt, f.interact);
     if (this.bannerFins && now > this.bannerFins && !this.capsule) {
       this.bannerFins = 0;
       this.hud.banner(null);
@@ -2245,6 +2248,119 @@ class Game {
     return warning;
   }
 
+  /**
+   * El que es troba volant, sense missió: les gotes (passant-hi a tocar), les gravacions (E, i la ràdio les diu) i els
+   * racons (una llum que es veu de lluny; a prop, E, i comença el repte). Torna l'avís de la part de baix, si n'hi ha.
+   */
+  private updateDiscoveries(dt: number, interact: boolean): string | null {
+    const p = this.player;
+    if (!this.found) {
+      const f = (this.found = { drops: new Map<string, Find>(), recs: new Map<string, Find>(), corners: new Map<string, CornerMark>() });
+      for (const d of DROPS) f.drops.set(d.id, new Find('drop', new THREE.Vector3(...d.pos), '#9fd8ff'));
+      for (const r of RECORDINGS) f.recs.set(r.id, new Find(r.model, new THREE.Vector3(...r.pos), '#ff8e6e'));
+      for (const c of CORNER_SPOTS) {
+        const l = this.world.places[c.place];
+        if (l) f.corners.set(c.id, new CornerMark(l.pos, glowSprite('#7ef0d0', 70, 0.8)));
+      }
+      for (const x of [...f.drops.values(), ...f.recs.values(), ...f.corners.values()]) this.world.scene.add(x.group);
+    }
+    const free = !this.mission && !TEST && !this.sim && !this.capsule;
+    const key = t(`ui.game.keys.act.${this.input.device}`);
+    let warning: string | null = null;
+    for (const [id, f] of this.found.drops) {
+      f.group.visible = free && !season.drops?.includes(id);
+      if (!f.group.visible) continue;
+      f.update(dt, this.now);
+      if (p.alive && p.pos.distanceTo(f.group.position) < 14) {
+        (season.drops ??= []).push(id);
+        this.so.piece();
+        this.effects.spawn(f.group.position, '#9fd8ff', 24, 0.5, 1);
+        this.hud.banner(t('ui.notebook.dropGot', { n: season.drops.length, total: DROPS.length }));
+        this.bannerFins = this.now + 2.2;
+        saveSeasonFlag();
+      }
+    }
+    for (const r of RECORDINGS) {
+      const f = this.found.recs.get(r.id)!;
+      f.group.visible = free && !season.recordings?.includes(r.id);
+      if (!f.group.visible) continue;
+      f.update(dt, this.now);
+      if (!p.alive || this.landed || p.pos.distanceTo(f.group.position) > 30) continue;
+      const title = t(`recordings.${r.id}.title`);
+      warning = t('ui.notebook.recordingPrompt', { key, title });
+      if (!interact) continue;
+      (season.recordings ??= []).push(r.id);
+      this.radio.say(r.radio, true);
+      this.so.piece();
+      this.hud.banner(t('ui.notebook.recordingGot', { title }));
+      this.bannerFins = this.now + 3;
+      saveSeasonFlag();
+    }
+    for (const c of CORNER_SPOTS) {
+      const mk = this.found.corners.get(c.id);
+      if (!mk) continue;
+      mk.group.visible = free;
+      if (!free) continue;
+      const best = season.corners?.[c.id];
+      mk.update(dt, this.now, !!best);
+      const d = p.pos.distanceTo(mk.group.position);
+      const title = t(missionKey(c.id, 'title'));
+      if (d < 1500 && !season.cornersSeen?.includes(c.id)) {
+        (season.cornersSeen ??= []).push(c.id);
+        this.hud.banner(t('ui.notebook.cornerSeen', { title }));
+        this.bannerFins = this.now + 3;
+        saveSeasonFlag();
+      }
+      if (d > 60 || !p.alive || this.landed) continue;
+      warning = best ? t('ui.notebook.cornerPromptBest', { key, title, time: mmss(best.time) }) : t('ui.notebook.cornerPrompt', { key, title });
+      if (interact) {
+        this.radio.clear();
+        this.startMission(c.mission, true);
+        return null;
+      }
+    }
+    return warning;
+  }
+
+  /** El final d'un racó: el temps, el millor, i el primer cop, el mòdul. Es continua volant on s'era. */
+  private endCorner(m: Mission) {
+    this.state = 'end';
+    this.map.toggle(false);
+    $('hud').classList.add('hidden');
+    $('endtitle').textContent = t(missionKey(m.id, 'title'));
+    $('end').querySelector('.sub')!.textContent = t('ui.game.corner.sub');
+    const time = this.now - this.missionT0;
+    const c = m.corner!;
+    const before = season.corners?.[m.id];
+    const rows: [string, string][] = [[t('ui.game.end.rows.time'), mmss(time)]];
+    if (this.deaths) rows.push([t('ui.game.end.rows.capsules'), `${this.deaths}`]);
+    const notes: string[] = [t(time <= c.gold ? 'ui.game.corner.clean' : 'ui.game.corner.forClean', { time: mmss(c.gold) })];
+    if (!TEST) {
+      if (!before && c.module) {
+        season.modules.push(c.module);
+        rows.push([t('ui.game.corner.module'), t(`modules.${c.module}`)]);
+        notes.unshift(t('ui.game.corner.first', { module: t(`modules.${c.module}`) }));
+      } else notes.unshift(t('ui.game.corner.again'));
+      if (before) rows.push([t('ui.game.sim.best'), `${mmss(Math.min(time, before.time))}${time < before.time ? t('ui.game.sim.newBest') : ''}`]);
+      (season.corners ??= {})[m.id] = { time: before ? Math.min(before.time, time) : time };
+      saveSeasonFlag();
+    }
+    const fs = $('endstats');
+    fs.replaceChildren();
+    for (const [k, v] of rows) {
+      const a = document.createElement('span');
+      a.textContent = k;
+      const b = document.createElement('b');
+      b.textContent = v;
+      fs.append(a, b);
+    }
+    $('endnote').textContent = notes.join(' ');
+    $('next').classList.toggle('hidden', !!TEST);
+    $('next').textContent = t('ui.game.corner.continue');
+    $('retry').classList.remove('hidden');
+    $('end').classList.remove('hidden');
+  }
+
   /** Una cosa d'un objectiu, feta volant: el cartell, el so, i el HUD al dia. */
   private objectiveNews(text: string, at: THREE.Vector3) {
     this.so.piece();
@@ -2776,6 +2892,7 @@ class Game {
   private end() {
     const m = this.missionDef!;
     if (m.simulator) return this.endSim(m);
+    if (m.corner) return this.endCorner(m);
     // La nau ha tornat tocada (o l'han destruïda): la Vet l'arregla a l'hangar, i pregunta si hi posa un pedaç.
     if (!TEST && this.minHull < 0.75) season.patch = activeShip(season).id;
     this.state = 'end';

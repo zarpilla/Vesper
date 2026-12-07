@@ -23,5 +23,21 @@
   "listen": "Escoltant l'antena · {s} de {total} s",
   "listenSlow": "Massa de pressa per escoltar: frena",
   "listenControl": "Amb la Kessel al darrere no es pot escoltar",
-  "zone": "Zona: {what}"
+  "zone": "Zona: {what}",
+  "corners": "Racons · {n} de {total}",
+  "cornerBest": "Fet · el millor: {time}",
+  "cornerTodo": "Per fer · premi: {module}",
+  "recordings": "Gravacions · {n} de {total}",
+  "noRecordings": "Encara cap. Caixes negres, ràdios velles, balises: n'hi ha pel món, i parlen.",
+  "play": "Escolta-la",
+  "drops": "Gotes · {n} de {total}",
+  "dropsHint": "Bidons petits, amagats entre les roques: passa-hi a tocar. La Vet en canvia {per} per un pedaç ({left} per canviar).",
+  "dropsVet": "En tens {left} per canviar: la Vet és a l'hangar, parla-hi.",
+  "patch": "Un pedaç nou de la Vet: {ship} ({n} gotes)",
+  "dropGot": "Una gota · {n} de {total}",
+  "recordingPrompt": "{key} · Escolta: {title}",
+  "recordingGot": "Gravació: {title}",
+  "cornerPrompt": "{key} · Racó: {title}",
+  "cornerPromptBest": "{key} · Racó: {title} (el millor: {time})",
+  "cornerSeen": "Un racó: {title}. Apuntat al quadern."
 }

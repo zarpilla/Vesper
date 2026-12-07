@@ -1,0 +1,34 @@
+{
+  "id": "corner-wheel",
+  "season": "corner",
+  "number": 0,
+  "corner": {
+    "module": "fast-shield",
+    "gold": 40
+  },
+  "start": {
+    "place": "corner-wheel",
+    "facing": "corner-wheel-start"
+  },
+  "ship": {
+    "level": 1
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "corner-wheel",
+  "phases": [
+    {
+      "id": "rings",
+      "rings": "corner-wheel",
+      "doneWhen": {
+        "rings": "corner-wheel"
+      },
+      "maxSpeed": 35
+    }
+  ],
+  "onEnd": []
+}

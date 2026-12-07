@@ -43,6 +43,12 @@ export const SIMS = Object.values(import.meta.glob('../../game/simulator/*.json'
   (a, b) => a.number - b.number,
 );
 
+/**
+ * Els racons (game/corners/*.json): reptes de vol amagats al món (vegeu descobertes.ts). Com els del simulador, però
+ * es comencen allà on són, volant, i el primer cop donen un mòdul.
+ */
+export const CORNERS = Object.values(import.meta.glob('../../game/corners/*.json', { eager: true, import: 'default' }) as Record<string, Mission>).map(withText);
+
 /** La medalla d'un temps (null si no n'hi ha cap). */
 export function medal(m: Mission, time: number): Medal | null {
   const s = m.simulator;
@@ -58,6 +64,7 @@ export function isJob(m: Mission) {
 
 /** «3 · Bombones», o «Encàrrec · Aire en caixes». */
 export function missionName(m: Mission) {
+  if (m.corner) return t('ui.season.cornerName', { title: t(missionKey(m.id, 'title')) });
   return t('ui.season.missionName', { number: isJob(m) ? t('ui.season.job') : m.number, title: t(missionKey(m.id, 'title')) });
 }
 
@@ -110,6 +117,14 @@ export interface Season {
   objectives?: Record<string, ObjectiveState>;
   /** L'objectiu que segueixes (null o absent: el primer). */
   follow?: string | null;
+  /** Les gotes trobades (ids), i quantes se n'han canviat a la Vet per pedaços. */
+  drops?: string[];
+  dropsSpent?: number;
+  /** Les gravacions escoltades (ids). */
+  recordings?: string[];
+  /** Els racons: els que has vist (i surten al quadern) i el millor temps dels que has fet. */
+  cornersSeen?: string[];
+  corners?: Record<string, { time: number }>;
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */

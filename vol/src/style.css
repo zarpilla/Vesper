@@ -372,3 +372,4 @@ body.touch #radar { right: auto; left: 16px; bottom: 120px; width: 120px; height
 #cabina .llum { fill: #ff4a4a; }
 #cabina .llum.verda { fill: #4aff9a; }
 .hgempty { color: var(--muted); margin: 6px 2px; }
+.hgneeds .hgbtn.small { justify-self: start; padding: 3px 12px; font-size: 13px; margin-top: 2px; }

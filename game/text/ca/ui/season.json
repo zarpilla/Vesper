@@ -51,5 +51,6 @@
     "hose": "Porta una mànega: d'altres s'hi poden acoblar",
     "cannons": "Per defensar-se (si et disparen) i per a les missions amb armes"
   },
-  "act": "acte {n} · {title}"
+  "act": "acte {n} · {title}",
+  "cornerName": "Racó · {title}"
 }
