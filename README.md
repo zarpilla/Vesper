@@ -1,7 +1,7 @@
 Joc d'espai en 3D al sistema de **Vesper**, quatre anys després d'[Aigua Verne](../aigua-verne/README.md): Kessel S.A., amb
 els diners dels inversors del Magnat, ha comprat els drets de l'aire; la seva Draga xucla l'aire de les llunes i apaga
 els fars de la Junta. La jugadora és una pilot nova; l'Iri i la Vet volen
-amb ella. Sense combat entre jugadors. La proposta sencera: [docs/idea-aire-kessel.html](../../docs/idea-aire-kessel.html).
+amb ella. Sense combat entre jugadors. La proposta sencera: [docs/idea-aire-kessel.html](docs/idea-aire-kessel.html).
 
 Ara mateix és un **prototip** amb les deu missions de la temporada 1, «Respira», i vuit encàrrecs de les estacions.
 **No disparem mai primer.** Les missions són de supervivència, de sabotatge contra la Draga i de fugir entre roques;

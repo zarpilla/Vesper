@@ -16,7 +16,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 GAME = HERE.parents[1] / 'game' / 'sales'
 # Els sprites de l'Iri i la Vet: els d'Aigua Verne.
-AV_CHARS = HERE.parents[2] / 'aigua-verne' / 'aigua-verne' / 'src' / 'game' / 'assets' / 'images' / 'characters'
+AV_CHARS = HERE.parents[3] / 'jocs-benne' / 'games' / 'aigua-verne' / 'aigua-verne' / 'src' / 'game' / 'assets' / 'images' / 'characters'
 TAGS = ['IdleD', 'IdleDL', 'TalkD', 'TalkDL', 'BlinkD', 'BlinkDL']
 COLORS = 48
 W, H = 640, 260

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vesper: proposta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap">
+<style>
+/* VOICE occasion, però és un document de treball: pòster espacial a dalt, text calmat a sota
+   IDEA la carta de navegació de la Cantimplora: el sistema de Vesper, els fars de la Junta encesos i la Draga de Kessel que s'hi menja l'aire
+   PICTURE el mapa de Vesper a dalt; més avall, la mateixa escena en 2D i en 3D (aquesta, viva, amb Three.js)
+   COLOUR nit violeta #15112a, tinta clara, menta #7ef0d0 (la Junta, l'aire lliure), vermell Kessel #e0564a, lila de suport
+   TYPE Saira Condensed (lletra de casc de nau) + IBM Plex Sans; Plex Mono només per al JSON
+   LAYOUT títol i premissa a dalt, mapa a tota amplada; seccions a dues columnes; al mòbil, una */
+:root{color-scheme:dark;--bg:#15112a;--bg2:#1d1838;--panel:#221c40;--ink:#ece8f6;--muted:#b3abcc;--line:#3a3264;--light:#7ef0d0;--draga:#e0564a;--lila:#a99cff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,84px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:700;margin-bottom:18px}
+h3{font-size:22px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--light)}
+em{color:var(--light);font-style:normal}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 48px;align-items:end;padding-bottom:20px}
+.pitch{font-size:clamp(18px,1.8vw,21px);margin:0}
+.sub{color:var(--muted);margin-top:10px;font-size:15px}
+.panelprice{display:inline-block;margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:14px;border:1px solid var(--draga);color:#ff8a7d;padding:4px 10px;border-radius:4px}
+.fig{position:relative;height:clamp(340px,44vw,500px);background:radial-gradient(ellipse at 35% 45%,#2a2156 0%,var(--bg) 70%);border-block:1px solid var(--line)}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--muted);padding-top:12px}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;background:var(--k)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{scrollbar-width:none;display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1280px;margin:0 auto}
+nav a{flex:none;color:var(--muted);text-decoration:none;font-size:14.5px;padding:8px 12px;border-radius:6px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel);outline:none}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px 6px}
+.card h3{color:var(--k,var(--ink))}
+.who{font-size:14px;color:var(--muted);margin:-2px 0 8px}
+.alt{background:var(--bg2)}
+.lead{font-size:18px;max-width:70ch}
+.note{color:var(--muted);font-size:15px}
+ul{margin:0 0 12px;padding-left:1.2em}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td.n{font-family:"Saira Condensed",sans-serif;font-size:20px;color:var(--light);white-space:nowrap}
+td b{display:block}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;margin:2px 4px 2px 0}
+.yes{color:var(--light)}.no{color:var(--draga)}.mid{color:var(--lila)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.vs .fig{height:clamp(260px,30vw,380px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0d0a1d}
+.vs figcaption{padding-top:10px}
+.vs figcaption b{font-family:"Saira Condensed",sans-serif;font-size:21px}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px;padding:20px;text-align:center}
+.verdict{border-left:4px solid var(--light);background:var(--panel);padding:16px 20px;border-radius:0 10px 10px 0;margin:20px 0}
+.verdict b{font-family:"Saira Condensed",sans-serif;font-size:22px;display:block;margin-bottom:6px}
+.seats{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
+.seat{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.seat .r{font-family:"Saira Condensed",sans-serif;font-size:19px}
+.seat .p{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--k)}
+.code{position:relative}
+pre{margin:0;background:#0d0a1d;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font:13.5px/1.55 "IBM Plex Mono",ui-monospace,monospace;color:#d9d3ee;max-height:560px}
+.copy{position:absolute;top:10px;right:10px;font:600 14px "IBM Plex Sans",sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer}
+.copy:hover,.copy:focus-visible{border-color:var(--light);outline:none}
+.grow{display:flex;flex-direction:column;gap:8px;margin:8px 0 14px}
+.grow div{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.grow i{display:block;height:14px;border-radius:3px;background:var(--light)}
+.grow span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.act{padding:14px 16px;border-top:3px solid var(--light);background:var(--panel)}
+.act+.act{border-left:1px solid var(--line)}
+.act .n{font-family:"Saira Condensed",sans-serif;color:var(--light);font-size:17px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.pick button{font:600 15px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--light);color:#15112a;border-color:var(--light)}
+.pick button:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+.vs .fig.mv{height:clamp(280px,34vw,420px)}
+.fig.render img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:900px){.cols3,.acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.act+.act{border-left:0}}
+@media(max-width:700px){.top,.cols,.vs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cols3,.acts{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted);font-weight:400}.seat{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.moving{display:none}}
+</style>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:0">
+  <div class="in top">
+    <div>
+      <h1>Vesper</h1>
+      <p class="sub">Continuació d'Aigua Verne · proposta de Mala Herba Soft · desembre de 2026, tercera versió</p>
+    </div>
+    <div>
+      <p class="pitch">Quatre anys després que plogués a Vesper, Kessel S.A., amb els diners dels antics inversors del Magnat, ha comprat els drets de l'aire. La seva flota extractora, la Draga, xucla les atmosferes de les llunes, apaga els fars de la Junta i ven alè embotellat. L'Iri i la Vet tornen a volar, i aquesta vegada no van soles: hi vas tu, amb la teva nau.</p>
+      <span class="panelprice">AIRE KESSEL · 1 alè · 0,30 ₡ ▲</span>
+    </div>
+  </div>
+</header>
+
+<div class="band" style="padding-top:20px;padding-bottom:12px">
+  <div class="in">
+    <div class="fig" id="map" role="img" aria-label="Mapa del sistema de Vesper: a l'esquerra, Terra-2, Aqua, Ferrum i Verdant amb els fars de la Junta encesos; a la dreta, Hèlix i les llunes, territori de la Draga de Kessel; una nau va de Ferrum a la Cruïlla."></div>
+    <div class="key">
+      <span style="--k:var(--light)">Far de la Junta encès</span>
+      <span style="--k:#5b5288">Far apagat, es pot recuperar</span>
+      <span style="--k:var(--draga)">Territori de la Draga</span>
+      <span style="--k:var(--lila)">Rutes segures</span>
+    </div>
+  </div>
+</div>
+
+<nav aria-label="Seccions"><div class="scroll">
+  <a href="#historia">La història</a><a href="#tu">Qui ets tu</a><a href="#bots">Un jugador i bots</a><a href="#naus">Naus que creixen</a><a href="#missions">Missions en JSON</a><a href="#temporada">Temporada 1</a><a href="#dimensio">2D o 3D</a><a href="#volar">Aprendre a volar</a><a href="#models">Models 3D</a><a href="#motor">Motor</a><a href="#fases">Per on començar</a><a href="#preguntes">Decidit i obert</a>
+</div></nav>
+
+<section class="band" id="historia">
+  <div class="in">
+    <h2>La història: l'aire no s'ha acabat, està embotellat</h2>
+    <div class="cols">
+      <div>
+        <p class="lead">A Aigua Verne, el Magnat va caure i va ploure. La Kessel, amb la seva mascareta daurada, ja ho deia: <em>«L'aire és el futur. L'aigua ja és el passat.»</em> I al postcrèdits hi havia l'avís: <em>«Kessel S.A. · Aire Kessel. Perquè respirar no espera.»</em></p>
+        <p>Quatre anys després, la Junta de l'Aigua que van fundar en Ramon i la Juana ha crescut: ara és la <strong>Junta de Vesper</strong>, i manté els <strong>fars</strong>, les balises que donen energia, ràdio i rutes segures entre planetes. L'aigua torna a rajar, a 4 ₡.</p>
+        <p>Però els inversors que pagaven el Magnat no se'n van anar: van canviar de cavall. Amb els seus diners, la Kessel ha fet el que el Magnat no va saber fer: no es juga res, ho automatitza. La <strong>Draga</strong> són centenars de naus extractores sense tripulació que xuclen l'atmosfera de les llunes i de Hèlix, el gegant de gas, i la comprimeixen en bombones. Per vendre-la, necessita que tothom passi pels seus corredors de peatge. Per això apaga els fars.</p>
+        <p>La Kessel és la dolenta d'aquest arc, però no l'única possible. Al darrere hi ha els <strong>inversors</strong>: magnats que no piloten res ni apaguen res, només compren. Quan la Kessel caigui, d'allà en sortirà un altre.</p>
+        <p>Les regles de la casa continuen: els personatges no fan discursos, la crítica és a les coses (els panells de l'alè, la «respiració prèmium», les bombones amb data de caducitat), la dolenta és dolenta de debò i lúcida, i el final serà agredolç.</p>
+      </div>
+      <div>
+        <div class="card" style="--k:var(--light);margin-bottom:12px">
+          <h3>Iri i Vet</h3><p class="who">33 i 35 anys · la Cantimplora</p>
+          <p>La Capitana Or s'ha jubilat i els ha deixat la nau. L'Iri fa de capitana (i encara negocia l'hora d'anar a dormir); la Vet ha omplert la nau de calaixos «per si de cas». Donen missions, i volen al teu costat.</p>
+        </div>
+        <div class="card" style="--k:var(--draga);margin-bottom:12px">
+          <h3>La Kessel</h3><p class="who">Kessel S.A. · la dolenta</p>
+          <p>No vol ser rica: vol que respirar sigui un servei. Parla en mètriques, mai no apuja la veu, i diu «subscripció» on hauria de dir «ofec». Mai no la veus en persona fins al final.</p>
+        </div>
+        <div class="card" style="--k:var(--draga);margin-bottom:12px">
+          <h3>Els inversors</h3><p class="who">Magnats sense cara</p>
+          <p>Es reuneixen en una estació de luxe i parlen de Vesper com d'un full de càlcul. La Kessel els ret comptes. Cada temporada, un d'ells pot fer el pas i convertir-se en el dolent següent.</p>
+        </div>
+        <div class="card" style="--k:var(--lila)">
+          <h3>Sis</h3><p class="who">Un dron de la Draga desertor</p>
+          <p>Una extractora espatllada que ha començat a fer preguntes. Es fa amiga de la Mosca, el dron de la Vet. No entén per què en Diu, el gat, no paga res. Ningú no li ho sap explicar.</p>
+        </div>
+      </div>
+    </div>
+    <p class="note">També tornen en Tomàs (ara pilot, amb llicència i un quadern de menús), la Juana, en Ramon i la Lia. El Magnat Verne, si surt, només fa cua.</p>
+  </div>
+</section>
+
+<section class="band alt" id="tu">
+  <div class="in">
+    <h2>Qui ets tu: una pilot nova de la Junta</h2>
+    <div class="cols">
+      <div>
+        <p>No jugues amb l'Iri ni amb la Vet: si fos així, al multijugador hi hauria cinquanta Iris. Ets una pilot nova, amb nom, cara i nau pròpia, que la Junta envia a la Cantimplora. L'Iri i la Vet són les teves companyes de vol i les que et donen la història.</p>
+        <p>Entre missions voles lliure per Vesper: atraques a estacions, parles amb la gent, fas encàrrecs petits, millores la nau. Les missions són els capítols: tenen història, diàleg, personatges i un final.</p>
+      </div>
+      <div>
+        <h3>Sense competició</h3>
+        <ul>
+          <li><strong>No es pot fer mal a altres jugadors.</strong> L'única enemiga és la Draga.</li>
+          <li><strong>Tothom que ajuda cobra sencer.</strong> No hi ha «l'últim tret» ni botí per robar.</li>
+          <li><strong>Si et destrueixen, no perds res.</strong> Quedes en una càpsula; un bot o una persona et remolca.</li>
+          <li><strong>Res de pagar per guanyar.</strong> Si mai es ven alguna cosa, pintures i insígnies.</li>
+          <li><strong>L'aire no s'acumula.</strong> Els crèdits per sobre d'un sostre s'oxiden i van al fons comú dels fars.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bots">
+  <div class="in">
+    <h2>Un jugador i bots, i les cadires queden obertes</h2>
+    <div class="cols">
+      <div>
+        <p class="lead">Al principi gairebé no hi haurà ningú connectat. Per això cada missió es dissenya per a una persona, i la resta de la tripulació són bots.</p>
+        <p>La idea que ho fa funcionar és la <strong>cadira</strong>: una missió diu quins rols té (pilot, escut, remolc, enginyera) i qui els ocupa si no hi ha ningú. Si arriba una persona, s'asseu en una cadira i el bot se'n va. Si se'n va la persona, el bot torna.</p>
+        <p>Els bots no són naus anònimes: són l'Iri, la Vet, en Tomàs o en Sis, amb veu i frases pròpies. Així una missió en solitari és una missió amb personatges, no una missió buida.</p>
+        <p class="note">Al codi, un bot i una persona són el mateix: un «pilot» que rep ordres. Un les rep d'una IA senzilla; l'altre, d'un teclat, un comandament o la xarxa. Per això el multijugador es pot afegir més tard sense refer les missions.</p>
+      </div>
+      <div>
+        <h3>Exemple: «El far de Ferrum», 4 cadires</h3>
+        <div class="seats" id="seats"></div>
+        <p class="note">Un jugador sol: 1 persona i 3 bots. Dues amigues: 2 persones, 2 bots. Ningú no espera ningú.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="naus">
+  <div class="in">
+    <h2>Les naus creixen; les missions igualen</h2>
+    <div class="cols">
+      <div>
+        <p>La teva nau es fa més potent i més ràpida a mesura que jugues: mòduls nous (motors, escuts, raig tractor, escàners, canons), i cada mòdul millora per nivells. Créixer és una de les alegries del joc, i no cal amagar-la.</p>
+        <p>El que evita que qui més ha jugat guanyi sempre és la <strong>condició de la missió</strong>: cada missió diu amb quina nau s'hi vola. Qui hi entra, nou o veterà, hi entra en les mateixes condicions.</p>
+        <ul>
+          <li><strong>Nivell fix:</strong> la nau de tothom s'ajusta al nivell de la missió, amunt o avall. Una nova que s'hi uneix el primer dia hi és útil.</li>
+          <li><strong>Nau donada:</strong> la missió et deixa una nau concreta (pilotar la Cantimplora, una llançadora de rescat, un caça robat a la Draga).</li>
+          <li><strong>Vol lliure:</strong> fora de les missions, la teva nau és la teva, amb tot el que hi has posat.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>La mateixa nau, dues situacions</h3>
+        <p class="note" style="margin-bottom:6px">La Gavina, la nau d'una jugadora de 40 hores, en vol lliure i dins una missió de nivell 3:</p>
+        <div id="grow"></div>
+        <p class="note">A la missió conserva els seus mòduls (la seva manera de jugar), però amb la potència del nivell 3. Els números són d'exemple.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="missions">
+  <div class="in">
+    <h2>Una missió és un fitxer JSON</h2>
+    <div class="cols">
+      <div>
+        <p class="lead">Si una missió es pot escriure sencera en un fitxer, en podrem fer moltes, i ràpid: sense tocar codi, amb validació i provant-la abans de jugar-la.</p>
+        <p>Ja tenim mig camí fet. El <strong>narrative-core</strong> ja sap llegir de JSON les missions, els objectius, les condicions (<code>flag</code>, <code>var</code>, <code>quest</code>...), els efectes, els diàlegs i les pistes. El que hi falta és la part de l'espai:</p>
+        <ul>
+          <li><strong>on</strong> passa (el lloc d'inici, les zones, els punts de ruta);</li>
+          <li><strong>les cadires</strong> i els bots que les omplen;</li>
+          <li><strong>la condició de la nau</strong>;</li>
+          <li><strong>les onades</strong>: quines naus de la Draga apareixen, quan i on;</li>
+          <li><strong>què canvia al món</strong> quan s'acaba (la llum d'un far, una ruta que s'obre).</li>
+        </ul>
+        <p>Els diàlegs i els textos van a part, com ara, perquè es puguin traduir i posar-hi veu amb les mateixes eines. La mateixa eina de <code>validate</code> diria si una missió té errors, i una eina «jugar» la podria simular sense gràfics.</p>
+      </div>
+      <div class="code">
+        <button class="copy" type="button" id="copybtn">Copia</button>
+<pre id="json">{
+  "id": "far-ferrum",
+  "temporada": "respira",
+  "titol": "mission.far-ferrum.title",
+  "obreQuan": { "quest": "bombones", "status": "completed" },
+
+  "inici": { "lloc": "ferrum-orbita", "dialeg": "far-ferrum-briefing" },
+  "nau": { "nivell": 3 },
+
+  "cadires": [
+    { "rol": "pilot",    "bot": null },
+    { "rol": "escut",    "bot": "vet" },
+    { "rol": "remolc",   "bot": "tomas" },
+    { "rol": "llanca",   "bot": "iri" }
+  ],
+
+  "fases": [
+    { "id": "arribar",
+      "objectiu": "mission.far-ferrum.obj.arribar",
+      "fetQuan": { "zona": "far-ferrum", "qui": "qualsevol" } },
+    { "id": "defensar",
+      "objectiu": "mission.far-ferrum.obj.defensar",
+      "onades": [
+        { "als": 0,  "naus": { "draga-xucladora": 3 }, "des_de": "helix" },
+        { "als": 90, "naus": { "draga-xucladora": 4, "draga-guarda": 1 } }
+      ],
+      "fetQuan": { "onadesAcabades": true },
+      "durant": [
+        { "als": 45, "dialeg": "kessel-radio-1" }
+      ] },
+    { "id": "encendre",
+      "objectiu": "mission.far-ferrum.obj.encendre",
+      "fetQuan": { "interaccio": "far-ferrum-interruptor" } }
+  ],
+
+  "siFalla": { "tornaA": "defensar" },
+
+  "enAcabar": [
+    { "llumFar": "far-ferrum", "suma": 25 },
+    { "obreRuta": "ferrum-cruilla" },
+    { "dona": { "credits": 400, "merit": 3, "modul": "escut-reflector" } },
+    { "startQuest": "la-vaga-de-l-aire" }
+  ]
+}</pre>
+        <p class="note" style="margin-top:10px">Esbós de format. <code>obreQuan</code> i <code>startQuest</code> fan servir les condicions i els efectes que el narrative-core ja té.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="temporada">
+  <div class="in">
+    <h2>Temporada 1, «Respira»: vuit missions per començar</h2>
+    <p class="lead">Les temporades no són dates: són carpetes de missions amb un arc i un final. Se'n poden anar afegint de noves quan estiguin fetes, i cada temporada es tanca amb una missió gran.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>#</th><th>Missió</th><th>Què hi passa</th><th>Cadires</th><th>Es fa</th></tr></thead>
+      <tbody id="missionrows"></tbody>
+    </table></div>
+    <h3 style="margin-top:28px">I després</h3>
+    <div class="acts">
+      <div class="act"><div class="n">Temporada 1</div><h3>Respira</h3><p>Tornar a volar, conèixer la Draga, trobar en Sis, encendre el far de Ferrum.</p></div>
+      <div class="act"><div class="n">Temporada 2</div><h3>El peatge</h3><p>La Kessel tanca Vesper amb corredors de pagament. Cal obrir rutes per on no n'hi ha.</p></div>
+      <div class="act"><div class="n">Temporada 3</div><h3>Hèlix</h3><p>Entrar a la refineria del gegant de gas. En Sis torna a la factoria on el van fer.</p></div>
+      <div class="act"><div class="n">Temporada 4</div><h3>Alè</h3><p>Final de l'arc. La Kessel cau per la seva pròpia lògica, com el Magnat. I entre els inversors, algú altre ja compra alguna cosa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dimensio">
+  <div class="in">
+    <h2>2D o 3D: la mateixa escena, de les dues maneres</h2>
+    <p class="lead">La Cantimplora passa pel costat del far de Ferrum mentre una xucladora de la Draga s'emporta l'aire de la lluna. A l'esquerra, en 2D vist des de dalt. A la dreta, en 3D de veritat: s'està dibuixant ara mateix al navegador, amb formes simples.</p>
+    <div class="vs">
+      <figure style="margin:0">
+        <div class="fig" id="flat" role="img" aria-label="Vista 2D des de dalt: la Cantimplora, el far de Ferrum amb el seu anell, una nau de la Draga xuclant aire d'una lluna, i els indicadors de la interfície."></div>
+        <figcaption><b>2D, vist des de dalt</b><br><span class="note">Llegible, barat de dibuixar, perfecte al mòbil. Però l'espai sembla un tauler, i les batalles, un joc de taula.</span></figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div class="fig" id="three"><div class="fallback" id="fb">Carregant l'escena 3D...</div></div>
+        <figcaption><b>3D, càmera darrere la nau</b><br><span class="note">Escala, profunditat, la lluna enorme al fons. Fet amb unes 100 línies i cap model: amb models de Blender seria molt millor.</span></figcaption>
+      </figure>
+    </div>
+    <div class="verdict">
+      <b>La meva opinió: 3D. Però 3D d'arcade, no de simulador.</b>
+      <p>Al principi vaig recomanar 2D per prudència. Canvio d'opinió, per quatre motius:</p>
+      <ul>
+        <li><strong>Tu l'imagines en 3D.</strong> Un joc llarg es fa amb ganes, i les ganes compten.</li>
+        <li><strong>L'espai és el 3D més fàcil que hi ha.</strong> No hi ha terreny, ni edificis, ni personatges caminant, ni animacions d'esquelet. Hi ha naus, planetes, estacions i llum. Poc i gran.</li>
+        <li><strong>A la web funciona.</strong> L'escena d'aquí al costat ho prova: Three.js, sense instal·lar res, també al mòbil.</li>
+        <li><strong>No perdem la nostra feina.</strong> Seguim amb TypeScript, el narrative-core, les eines de validació i la publicació a malaherbasoft.cat i itch.io.</li>
+      </ul>
+      <p style="margin:0">Les dues condicions perquè no se'ns mengi: <strong>vol d'arcade</strong> (la nau va on apuntes, sense inèrcia de física real, amb assistència per apuntar; al mòbil, un dit dirigeix i l'altre dispara) i <strong>art low-poly</strong> de colors plans, que s'assembli a l'estil de casa i que es pugui fer amb poca gent.</p>
+    </div>
+    <h3>I les estacions, en 2D</h3>
+    <p>L'espai, en 3D. Però quan atraques, l'estació és una il·lustració en 2D amb la gent, les converses i els encàrrecs, com una sala dels nostres jocs. És el que fan molts jocs d'espai (Vendetta mateix té les estacions com a menús), i ens permet aprofitar l'estil d'Aigua Verne, el narrative-core i les veus tal com les fem ara.</p>
+  </div>
+</section>
+
+<section class="band alt" id="volar">
+  <div class="in">
+    <h2>Aprendre a volar: primer sense trets, i física per atracar</h2>
+    <p class="lead">El primer vol ho ha confirmat: volar és divertit, però controlar, apuntar i disparar alhora és massa per començar. El joc ha d'ensenyar una cosa cada vegada.</p>
+    <div class="cols">
+      <div>
+        <h3>Les tres primeres missions, sense disparar</h3>
+        <ul>
+          <li><strong>1 · Quatre anys després:</strong> seguir l'Iri entre anells de llum, de Terra-2 a Aqua. Només girar i accelerar.</li>
+          <li><strong>2 · Per si de cas:</strong> buscar peces entre les roques del cinturó de Ferrum per a la Vet, i atracar a la Cantimplora.</li>
+          <li><strong>3 · Bombones:</strong> escortar la Juana mentre mesura l'aire d'una lluna. La Draga hi és, però encara no ataca: s'aprèn a mirar-la, no a abatre-la.</li>
+        </ul>
+        <p>Els trets arriben a la missió 4. L'ajuda a apuntar és forta al principi i es pot afluixar (o treure) a les opcions.</p>
+      </div>
+      <div>
+        <h3>Dos modes de vol</h3>
+        <div class="card" style="--k:var(--draga);margin-bottom:12px">
+          <h3>Combat · arcade</h3>
+          <p>La nau va on apuntes i frena sola. Així es pot pensar en l'enemic, no en la física. És el que hi ha al prototip.</p>
+        </div>
+        <div class="card" style="--k:var(--light)">
+          <h3>Precisió · física</h3>
+          <p>Prop d'una estació o en una plataforma d'aterratge: la nau té inèrcia i es mou amb propulsors de maniobra (de costat, amunt, avall, girar sense avançar). Atracar és un petit repte, com aparcar bé. S'hi entra sol en arribar a la zona d'atracada.</p>
+        </div>
+        <p class="note" style="margin-top:12px">Aterrar en planetes (amb terreny, gravetat i atmosfera) és molta més feina: millor començar per plataformes en estacions, asteroides i llunes petites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="models">
+  <div class="in">
+    <h2>Models 3D: com es veurien, i qui els fa</h2>
+    <p class="lead">Ningú de l'equip no fa servir Blender, i no cal: la IA pot fer els models. Hi ha diverses maneres de fer-ho, i es veuen diferent. Tres són aquí de veritat (A, B i D), i les pots girar arrossegant.</p>
+    <div class="pick" role="group" aria-label="Què vols veure">
+      <button type="button" data-m="nau" aria-pressed="true">La teva nau</button>
+      <button type="button" data-m="xucladora" aria-pressed="false">Xucladora de la Draga</button>
+      <button type="button" data-m="far" aria-pressed="false">Far de la Junta</button>
+    </div>
+    <div class="vs">
+      <figure style="margin:0">
+        <div class="fig mv" id="mvA"><div class="fallback">Carregant...</div></div>
+        <figcaption><b>A · Formes simples</b><br><span class="note">El que fa servir el prototip: caixes, cons i cilindres. Unes 20 línies per model. Serveix per provar, però sembla de joguina.</span></figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div class="fig mv" id="mvB"><div class="fallback">Carregant...</div></div>
+        <figcaption><b>B · La IA escriu el model en codi</b><br><span class="note">Mateixa tècnica, més feina: perfils girats, ales amb bisell, motors amb tovera, tubs, llums, rètols. Unes 120 línies per model.</span></figcaption>
+      </figure>
+    </div>
+
+
+    <h3 style="margin-top:30px">D · La IA fa servir Blender: la nau, feta</h3>
+    <p style="max-width:70ch">Blender 5.2 a l'ordinador, sense obrir-lo: un programa en Python (<code>games/vesper/models/blender/gavina.py</code>) construeix la nau peça a peça, talla les ranures de panell, les reixetes i les preses d'aire, bisella totes les vores, cou les ombres dels racons i n'exporta un fitxer <code>.glb</code>. Tornar-la a fer, amb un canvi, són 15 segons.</p>
+    <div class="vs">
+      <figure style="margin:0">
+        <div class="fig mv" id="mvD"><div class="fallback">Carregant el model de Blender...</div></div>
+        <figcaption><b>Al joc</b><br><span class="note">El <code>.glb</code> de Blender, amb la mateixa llum que A i B: és com es veuria volant. 46 peces, 3.618 triangles, 290 KB.</span></figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div class="fig mv render"><img src="../models/gavina-render.jpg" alt="La Gavina renderitzada amb Blender: casc blanc amb puntes corall, cabina verda, ranures de panell, reixetes, canons i l'escut de la Junta a l'ala."></div>
+        <figcaption><b>Render de Blender</b><br><span class="note">La mateixa nau amb el renderitzador de Blender (Cycles). Serveix per a portades i la pàgina d'itch.io; al joc no es veu així.</span></figcaption>
+      </figure>
+    </div>
+
+    <h3 style="margin-top:28px">Les cinc maneres</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Manera</th><th>Com es fa</th><th>Com queda</th><th>Coherència</th><th>Cost</th><th>Aquí</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Manera"><b>A · Formes simples</b></td><td data-l="Com es fa">Claude, en codi</td><td data-l="Com queda">Joguina</td><td data-l="Coherència">Total</td><td data-l="Cost">Res</td><td data-l="Aquí"><span class="tag yes">Viu, a dalt</span></td></tr>
+        <tr><td data-l="Manera"><b>B · La IA escriu el model en codi</b></td><td data-l="Com es fa">Claude, en codi (Three.js). Es revisa i es canvia com qualsevol altre codi</td><td data-l="Com queda">Low-poly net, amb detall. Formes geomètriques; no gaire orgànic</td><td data-l="Coherència">Total: la mateixa paleta i les mateixes peces per a tot</td><td data-l="Cost">Res</td><td data-l="Aquí"><span class="tag yes">Viu, a dalt</span></td></tr>
+        <tr><td data-l="Manera"><b>C · Kit lliure</b> (Kenney, Quaternius)</td><td data-l="Com es fa">Es baixa un paquet de models i es tria</td><td data-l="Com queda">Net i polit, però genèric: no són les nostres naus, i altres jocs fan servir les mateixes</td><td data-l="Coherència">Bona dins el kit; costa barrejar-ne dos</td><td data-l="Cost">Gratis (CC0)</td><td data-l="Aquí"><span class="tag mid">Cal baixar-lo a mà</span></td></tr>
+        <tr style="background:color-mix(in srgb,var(--light) 10%,transparent)"><td data-l="Manera"><b>D · La IA fa servir Blender</b></td><td data-l="Com es fa">Claude escriu un programa en Python que Blender executa sense obrir-se, i en surt un fitxer .glb</td><td data-l="Com queda">Com B, però més ric: bisells de debò, forats i encaixos, ombres als racons cuites a la textura, desgast</td><td data-l="Coherència">Total</td><td data-l="Cost">Res (Blender és lliure; només cal a l'ordinador on es fan els models, no per jugar)</td><td data-l="Aquí"><span class="tag yes">Viu, a dalt (la nau)</span></td></tr>
+        <tr><td data-l="Manera"><b>E · Generador de text o imatge a 3D</b> (Meshy, Tripo, Rodin...)</td><td data-l="Com es fa">Una il·lustració de la nau (com les que ja fem per a les sales) es converteix en model amb textura</td><td data-l="Com queda">Ric i pintat, però tou: formes fondes, massa polígons, i cada model d'un estil diferent</td><td data-l="Coherència">Difícil</td><td data-l="Cost">Servei de pagament segons l'ús; cal mirar-ne la llicència</td><td data-l="Aquí"><span class="tag mid">Cal un compte</span></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="verdict">
+      <b>Ara que l'hem vist: D per a les naus i les estacions, B per al que es genera sol.</b>
+      <ul>
+        <li><strong>D es veu millor, i costa el mateix.</strong> Les ranures, les reixetes, els bisells i les ombres dels racons fan que sembli una nau de debò, i no una joguina. Ho faig jo igual que B: un fitxer de codi al repositori que es pot revisar i tornar a executar.</li>
+        <li><strong>B per a la quantitat:</strong> roques, runes, variants de la Draga que el joc fa amb una llavor aleatòria. No cal Blender, i en surten mil de diferents.</li>
+        <li><strong>E per al que no és geomètric:</strong> una criatura, un casc, una escultura. No per a les naus, perquè cada una sortiria d'un estil.</li>
+        <li><strong>C, no.</strong> Són naus d'altres jocs.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="motor">
+  <div class="in">
+    <h2>Motor: Three.js per a l'espai, el nostre nucli per a la història</h2>
+    <p>Benne queda fora: és un motor d'aventura de sales fixes, sense vol ni 3D. Però potser les estacions en 2D es poden fer amb peces seves (o amb el mateix Phaser). Per a l'espai:</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Opció</th><th>Què és</th><th>Què aprofitem</th><th>Web i mòbil</th><th>Per a nosaltres</th></tr></thead>
+      <tbody>
+        <tr style="background:color-mix(in srgb,var(--light) 10%,transparent)"><td data-l="Opció"><b>Three.js</b></td><td data-l="Què és">Llibreria 3D per a la web, la més feta servir</td><td data-l="Què aprofitem">TypeScript, narrative-core, eines, publicació</td><td data-l="Web i mòbil"><span class="tag yes">Sí, lleuger</span></td><td data-l="Per a nosaltres">La recomanació. Molta documentació i exemples; el joc el muntem nosaltres</td></tr>
+        <tr><td data-l="Opció"><b>Babylon.js</b></td><td data-l="Què és">Motor 3D web més complet (física, inspector, eines)</td><td data-l="Què aprofitem">El mateix</td><td data-l="Web i mòbil"><span class="tag yes">Sí, més pesat</span></td><td data-l="Per a nosaltres">Igual de vàlid. Dona més coses fetes, a canvi de més mida</td></tr>
+        <tr><td data-l="Opció"><b>Godot 4</b></td><td data-l="Què és">Motor complet, amb editor</td><td data-l="Què aprofitem">Gairebé res</td><td data-l="Web i mòbil"><span class="tag mid">Web limitada en 3D</span></td><td data-l="Per a nosaltres">Bo si volguéssim apps natives; ens fa començar de zero</td></tr>
+        <tr><td data-l="Opció"><b>Phaser (2D)</b></td><td data-l="Què és">El que hi ha a sota de Benne</td><td data-l="Què aprofitem">Tot</td><td data-l="Web i mòbil"><span class="tag yes">Sí</span></td><td data-l="Per a nosaltres">Si al final es fa en 2D. També serveix per a les estacions</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:14px">Per al multijugador, quan arribi: <strong>Colyseus</strong>, un servidor de jocs en TypeScript. Però com que al principi tot és un jugador i bots, el servidor del començament només ha de guardar el que és comú (la llum dels fars, el fons comú), i això ho fa una API petita com la de les estadístiques.</p>
+  </div>
+</section>
+
+<section class="band" id="fases">
+  <div class="in">
+    <h2>Per on començar: quatre passos, cada un jugable</h2>
+    <div class="cols">
+      <div>
+        <h3>1 · Volar</h3>
+        <p>Un prototip 3D: la Cantimplora (o la teva nau), el far de Ferrum, la lluna, tres xucladores. Controls de teclat, ratolí, comandament i dit. L'Iri volant al teu costat com a bot. Una sola missió, ja en JSON. Pregunta a respondre: <strong>és divertit volar?</strong> Si no, ho sabrem aviat i amb poca feina feta.</p>
+        <h3>2 · Temporada 1</h3>
+        <p>Les vuit missions, les estacions en 2D amb diàlegs i veus, el mapa de Vesper, les millores de la nau, les condicions de missió. Un jugador i bots. Es publica.</p>
+      </div>
+      <div>
+        <h3>3 · El món compartit</h3>
+        <p>La llum dels fars i el fons comú, al servidor: el que fa una jugadora es nota al mapa de tothom, encara que no coincideixin mai.</p>
+        <h3>4 · Les cadires, per a persones</h3>
+        <p>Quan hi hagi gent: entrar a la missió d'una altra persona i ocupar la cadira d'un bot. Colyseus, missatges ràpids («cal remolc», «gràcies») i, si cal, xat.</p>
+        <p class="note">Mentrestant, cada mes o dos, missions noves en JSON.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="preguntes">
+  <div class="in">
+    <h2>Decidit i obert</h2>
+    <div class="cols">
+      <div>
+        <h3>Decidit</h3>
+        <ul>
+          <li><strong>3D, i vol 3D lliure.</strong> El prototip ja vola així.</li>
+          <li><strong>Una pilot nova;</strong> l'Iri i la Vet, companyes.</li>
+          <li><strong>Quatre anys després</strong> d'Aigua Verne.</li>
+          <li><strong>La Kessel surt aviat per ràdio:</strong> a la primera onada del far de Ferrum.</li>
+          <li><strong>Nom: Vesper.</strong> En català és un eixam de vespes, i les vespes piquen.</li>
+          <li><strong>El recurs és l'aire,</strong> com anunciava Aigua Verne. Darrere la Kessel hi ha els inversors i els magnats; d'aquí en poden sortir altres dolents.</li>
+          <li><strong>Models fets amb Blender</strong> (manera D), per Claude, en Python. La Gavina, la xucladora, la guarda i el far ja volen al prototip.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Obert</h3>
+        <ul>
+          <li><strong>El mode de precisió:</strong> només per atracar, o també quan voles sense enemics a prop?</li>
+          <li><strong>Missions com a Iri o Vet:</strong> alguna, amb «nau donada» (pilotar la Cantimplora)?</li>
+          <li><strong>So i veus:</strong> la ràdio amb veus com als altres jocs, o només text a l'espai?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="in">Proposta per discutir, tercera versió. Noms, xifres i missions són d'exemple. Els personatges i el món són els d'Aigua Verne.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const seats=[
+  ['Pilot','#7ef0d0','Tu',''],
+  ['Escut','#a99cff','Bot: la Vet','o una persona'],
+  ['Remolc','#a99cff','Bot: en Tomàs','o una persona'],
+  ['Llança','#a99cff','Bot: l\'Iri','o una persona']
+];
+document.getElementById('seats').innerHTML=seats.map(s=>`<div class="seat"><span class="r">${s[0]}</span><span class="p"><span class="dot" style="--k:${s[1]}"></span>${s[2]}${s[3]?`<span class="note">· ${s[3]}</span>`:''}</span></div>`).join('');
+
+const stats=[['Velocitat',92,55],['Escut',85,50],['Raig tractor',70,45],['Canons',60,40]];
+document.getElementById('grow').innerHTML=['Vol lliure','Missió de nivell 3'].map((t,k)=>`<p style="margin:8px 0 4px;font-weight:600">${t}</p><div class="grow">${stats.map(s=>`<div><span>${s[0]}</span><i style="width:${s[k+1]}%;${k?'background:var(--lila)':''}"></i><span>${s[k+1]}</span></div>`).join('')}</div>`).join('');
+
+const missions=[
+  ['1','Quatre anys després','La Junta t\'envia a la Cantimplora. Seguir l\'Iri entre anells de llum, de Terra-2 a Aqua. Primer panell: «AIRE KESSEL».','Tu + Iri','Vol, sense trets'],
+  ['2','Per si de cas','La Vet necessita peces del cinturó de Ferrum. Buscar-les entre roques i atracar a la Cantimplora amb el mode de precisió.','Tu + Vet','Recollida i atracada, sense trets'],
+  ['3','Bombones','Una xucladora de la Draga buida l\'aire d\'una lluna. Escortar la Juana mentre ho mesura. La Draga encara no ataca.','Tu + Iri + Juana','Escorta, sense trets'],
+  ['4','Sis','Un dron de la Draga avariat demana ajuda per ràdio, amb veu de manual. Remolcar-lo o desmuntar-lo.','Tu + Vet','Remolc, decisió'],
+  ['5','El far de Ferrum','La Kessel apaga el far. Defensar-lo de dues onades i tornar-lo a encendre.','4 cadires','Defensa'],
+  ['6','La vaga de l\'aire','Els miners de Ferrum no paguen la «respiració prèmium». Portar-los aire de la Junta passant pel peatge.','3 cadires','Transport, evasió'],
+  ['7','El quadern d\'en Tomàs','En Tomàs s\'ha perdut a les tempestes de Hèlix. Seguir les seves notes (i els seus menús) per trobar-lo.','Tu + Sis','Rescat, exploració'],
+  ['8','Respira','Tots els fars de la Junta, a la vegada. La Draga ve de debò. Final de temporada.','6 cadires','Batalla gran']
+];
+document.getElementById('missionrows').innerHTML=missions.map(m=>`<tr><td class="n" data-l="#">${esc(m[0])}</td><td data-l="Missió"><b>${esc(m[1])}</b></td><td data-l="Què hi passa">${esc(m[2])}</td><td data-l="Cadires">${esc(m[3])}</td><td data-l="Es fa">${esc(m[4])}</td></tr>`).join('');
+
+const btn=document.getElementById('copybtn');
+btn.addEventListener('click',()=>{const t=document.getElementById('json').textContent;
+  navigator.clipboard.writeText(t).then(()=>{btn.textContent='Copiat';setTimeout(()=>btn.textContent='Copia',1500)}).catch(()=>{btn.textContent='No s\'ha pogut copiar'})});
+
+/* Mapa de Vesper */
+const box=document.getElementById('map');
+const nodes=[
+  {x:.1,y:.52,n:'Terra-2',on:1,big:1},{x:.22,y:.22,n:'Aqua',on:1,big:1},{x:.27,y:.8,n:'Verdant',on:1},
+  {x:.38,y:.5,n:'La Cruïlla',on:1},{x:.5,y:.78,n:'Ferrum',on:.55,big:1},{x:.5,y:.2,n:'Palau (Banc)',on:.3},
+  {x:.64,y:.42,n:'Lluna Tèbia',on:0},{x:.73,y:.16,n:'',on:0},{x:.74,y:.76,n:'Lluna Gris',on:0},{x:.9,y:.46,n:'Hèlix',on:-1,big:1}
+];
+const links=[[0,1],[0,2],[0,3],[1,3],[2,3],[1,5],[3,5],[3,4],[2,4],[3,6],[5,7],[6,7],[6,8],[4,8],[6,9],[8,9],[7,9]];
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const stars=Array.from({length:150},()=>[rnd(),rnd(),rnd()]);
+const drawMap=()=>{
+  const W=box.clientWidth,H=box.clientHeight,sm=W<560;
+  const P=nodes.map(d=>({...d,X:d.x*W,Y:d.y*H}));
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><defs>
+  <radialGradient id="glow"><stop offset="0" stop-color="#7ef0d0" stop-opacity=".55"/><stop offset="1" stop-color="#7ef0d0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gas" cx=".4" cy=".35"><stop offset="0" stop-color="#f08a6e"/><stop offset=".6" stop-color="#9c2f3a"/><stop offset="1" stop-color="#3a1424"/></radialGradient>
+  <linearGradient id="tide" x1="0" x2="1"><stop offset="0" stop-color="#e0564a" stop-opacity="0"/><stop offset=".35" stop-color="#e0564a" stop-opacity=".15"/><stop offset="1" stop-color="#7a1f2a" stop-opacity=".5"/></linearGradient>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="9" stroke="#e0564a" stroke-opacity=".2" stroke-width="2"/></pattern></defs>`;
+  s+=stars.map(t=>`<circle cx="${(t[0]*W).toFixed(1)}" cy="${(t[1]*H).toFixed(1)}" r="${(t[2]*1.3+.3).toFixed(2)}" fill="#ece8f6" opacity="${(t[2]*.5+.15).toFixed(2)}"/>`).join('');
+  const tx=W*.58;
+  const tide=`M${tx} 0 C${tx-W*.05} ${H*.3},${tx+W*.04} ${H*.55},${tx-W*.02} ${H*.75} S${tx+W*.03} ${H},${tx} ${H} L${W} ${H} L${W} 0Z`;
+  s+=`<path d="${tide}" fill="url(#tide)"/><path d="${tide}" fill="url(#hatch)"/>`;
+  s+=links.map(([a,b])=>{const A=P[a],B=P[b],ok=A.on>0&&B.on>0;return `<line x1="${A.X}" y1="${A.Y}" x2="${B.X}" y2="${B.Y}" stroke="${ok?'#a99cff':'#5b5288'}" stroke-width="${ok?2:1.2}" stroke-dasharray="${ok?'':'4 6'}" opacity="${ok?.75:.6}"/>`}).join('');
+  P.forEach(d=>{
+    const r=(d.big?11:8)*(sm?.8:1);
+    if(d.on>0)s+=`<circle cx="${d.X}" cy="${d.Y}" r="${r*4.2*d.on}" fill="url(#glow)"/>`;
+    if(d.on===-1)s+=`<circle cx="${d.X}" cy="${d.Y}" r="${r*2.6}" fill="url(#gas)"/><ellipse cx="${d.X}" cy="${d.Y}" rx="${r*4}" ry="${r*.9}" fill="none" stroke="#e0564a" stroke-opacity=".6" stroke-width="1.5"/>`;
+    else s+=`<circle cx="${d.X}" cy="${d.Y}" r="${r}" fill="${d.on>0?'#15112a':'#211b3d'}" stroke="${d.on>0?'#7ef0d0':'#5b5288'}" stroke-width="2.5"/>`+(d.on>0?`<circle cx="${d.X}" cy="${d.Y}" r="${r*.45}" fill="#7ef0d0" opacity="${d.on}"/>`:'');
+    const lab=d.on===-1?r*2.6:r;
+    if(d.n&&!(sm&&!d.big))s+=`<text x="${d.X}" y="${d.Y+lab+18}" text-anchor="middle" fill="${d.on===-1?'#ff8a7d':d.on>0?'#ece8f6':'#b3abcc'}" font-family="IBM Plex Sans,sans-serif" font-size="14" style="paint-order:stroke;stroke:#15112a;stroke-width:4px">${d.n}${d.on>0&&d.on<1?' · '+Math.round(d.on*100)+'%':''}</text>`;
+  });
+  const a=P[4],b=P[3];
+  s+=`<g class="moving"><g><animateMotion dur="9s" repeatCount="indefinite" path="M${a.X} ${a.Y} L${b.X} ${b.Y}" rotate="auto"/><path d="M8 0 L-6 -6 L-3 0 L-6 6Z" fill="#ece8f6" stroke="#7ef0d0"/></g></g>`;
+  if(!sm)s+=`<text x="${W-16}" y="${H-16}" text-anchor="end" fill="#ff8a7d" font-family="Saira Condensed,sans-serif" font-size="18" style="paint-order:stroke;stroke:#15112a;stroke-width:4px">La Draga avança des de Hèlix</text>`;
+  box.innerHTML=s+'</svg>';
+};
+const mapObs=new ResizeObserver(drawMap);mapObs.observe(box);
+
+/* Escena 2D, vista des de dalt */
+const flat=document.getElementById('flat');
+const drawFlat=()=>{
+  const W=flat.clientWidth,H=flat.clientHeight,u=Math.min(W,H)/100;
+  const st=stars.slice(0,70).map(t=>`<circle cx="${t[0]*W}" cy="${t[1]*H}" r="${t[2]+.3}" fill="#ece8f6" opacity="${t[2]*.5+.1}"/>`).join('');
+  const fx=W*.62,fy=H*.42,cx=W*.32,cy=H*.68,mx=W*.98,my=H*.02,dx=W*.8,dy=H*.2;
+  flat.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${st}
+  <circle cx="${mx}" cy="${my}" r="${u*34}" fill="#4b4370"/><circle cx="${mx}" cy="${my}" r="${u*38}" fill="none" stroke="#e0564a" stroke-opacity=".35" stroke-width="${u*3}" stroke-dasharray="${u*2} ${u*3}"/>
+  <path d="M${dx} ${dy} L${mx-u*24} ${my+u*20}" stroke="#e0564a" stroke-width="${u*2.5}" stroke-opacity=".5" stroke-dasharray="${u} ${u*1.5}"/>
+  <g transform="translate(${dx} ${dy}) rotate(-35)"><path d="M${u*6} 0 L${-u*5} ${-u*5} L${-u*3} 0 L${-u*5} ${u*5}Z" fill="#7a1f2a" stroke="#e0564a" stroke-width="1.5"/></g>
+  <circle cx="${fx}" cy="${fy}" r="${u*16}" fill="url(#fg)"/><defs><radialGradient id="fg"><stop offset="0" stop-color="#7ef0d0" stop-opacity=".5"/><stop offset="1" stop-color="#7ef0d0" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="${fx}" cy="${fy}" r="${u*8}" fill="none" stroke="#a99cff" stroke-width="${u*2}"/><circle cx="${fx}" cy="${fy}" r="${u*3}" fill="#7ef0d0"/>
+  <g transform="translate(${cx} ${cy}) rotate(-28)"><rect x="${-u*6}" y="${-u*3}" width="${u*11}" height="${u*6}" rx="${u*3}" fill="#c8c2e6" stroke="#15112a"/><rect x="${u*3}" y="${-u*1.6}" width="${u*4}" height="${u*3.2}" rx="${u}" fill="#7ef0d0"/><rect x="${-u*8}" y="${-u*2.6}" width="${u*2}" height="${u*1.6}" fill="#ffb27a"/><rect x="${-u*8}" y="${u}" width="${u*2}" height="${u*1.6}" fill="#ffb27a"/></g>
+  <path d="M${cx+u*8} ${cy-u*4} Q${W*.48} ${H*.58} ${fx-u*10} ${fy+u*6}" fill="none" stroke="#7ef0d0" stroke-opacity=".5" stroke-dasharray="3 5"/>
+  <rect x="12" y="${H-34}" width="${Math.min(150,W*.4)}" height="8" rx="4" fill="#3a3264"/><rect x="12" y="${H-34}" width="${Math.min(150,W*.4)*.7}" height="8" rx="4" fill="#7ef0d0"/>
+  <text x="12" y="${H-42}" fill="#b3abcc" font-size="13" font-family="IBM Plex Sans,sans-serif">Escut</text>
+  <text x="${fx}" y="${fy+u*13}" text-anchor="middle" fill="#ece8f6" font-size="13" font-family="IBM Plex Sans,sans-serif" style="paint-order:stroke;stroke:#0d0a1d;stroke-width:4px">Far de Ferrum</text></svg>`;
+};
+const flatObs=new ResizeObserver(drawFlat);flatObs.observe(flat);
+
+/* Escena 3D */
+window.startThree=()=>{
+  const host=document.getElementById('three'),fb=document.getElementById('fb');
+  if(!window.THREE){fb.textContent='No s\'ha pogut carregar Three.js.';return}
+  const T=window.THREE;let R;
+  try{R=new T.WebGLRenderer({antialias:true})}catch(e){fb.textContent='Aquest navegador no té WebGL.';return}
+  fb.remove();host.appendChild(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const S=new T.Scene();S.background=new T.Color('#0d0a1d');S.fog=new T.Fog('#0d0a1d',200,520);
+  const cam=new T.PerspectiveCamera(55,1,.1,1000);
+  S.add(new T.AmbientLight('#6b5fa8',.55));
+  const sun=new T.DirectionalLight('#ffe2c4',1.2);sun.position.set(-60,40,30);S.add(sun);
+  const sg=new T.BufferGeometry(),sp=[];for(let i=0;i<900;i++){const v=new T.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar(500);sp.push(v.x,v.y,v.z)}
+  sg.setAttribute('position',new T.Float32BufferAttribute(sp,3));S.add(new T.Points(sg,new T.PointsMaterial({color:'#ece8f6',size:1.2})));
+  const flatM=(c,e)=>new T.MeshStandardMaterial({color:c,flatShading:true,roughness:.8,emissive:e||'#000'});
+  const moon=new T.Mesh(new T.IcosahedronGeometry(95,2),flatM('#5b5288'));moon.position.set(70,25,-300);S.add(moon);
+  const halo=new T.Mesh(new T.TorusGeometry(108,2.6,6,60),new T.MeshBasicMaterial({color:'#e0564a',transparent:true,opacity:.35}));halo.position.copy(moon.position);halo.rotation.x=1.3;S.add(halo);
+  const far=new T.Group();
+  const ring=new T.Mesh(new T.TorusGeometry(9,1.4,8,24),flatM('#a99cff'));far.add(ring);
+  const mast=new T.Mesh(new T.CylinderGeometry(1,1.6,22,8),flatM('#c8c2e6'));mast.rotation.x=Math.PI/2;far.add(mast);
+  const lamp=new T.Mesh(new T.IcosahedronGeometry(2.6,1),new T.MeshBasicMaterial({color:'#7ef0d0'}));far.add(lamp);
+  const pl=new T.PointLight('#7ef0d0',2,90);far.add(pl);far.position.set(-16,-2,-70);S.add(far);
+  const ship=new T.Group();
+  const body=new T.Mesh(new T.CylinderGeometry(2.2,2.6,9,10),flatM('#c8c2e6'));body.rotation.x=Math.PI/2;ship.add(body);
+  const nose=new T.Mesh(new T.ConeGeometry(2.2,3.5,10),flatM('#c8c2e6'));nose.rotation.x=-Math.PI/2;nose.position.z=-6.2;ship.add(nose);
+  const glass=new T.Mesh(new T.BoxGeometry(2.4,1,2.2),flatM('#7ef0d0','#1c5a4c'));glass.position.set(0,2,-3.5);ship.add(glass);
+  [-3.4,3.4].forEach(x=>{const e=new T.Mesh(new T.CylinderGeometry(.9,1.1,5,8),flatM('#8a82b4'));e.rotation.x=Math.PI/2;e.position.set(x,-.4,2.4);ship.add(e);
+    const f=new T.Mesh(new T.CircleGeometry(.85,10),new T.MeshBasicMaterial({color:'#ffb27a'}));f.position.set(x,-.4,4.95);ship.add(f)});
+  S.add(ship);
+  const draga=[];for(let i=0;i<3;i++){const d=new T.Mesh(new T.OctahedronGeometry(3.2,0),flatM('#7a1f2a','#3a0a10'));d.scale.set(1,.6,1.8);S.add(d);draga.push(d)}
+  const beamG=new T.CylinderGeometry(.4,2.5,1,6,1,true);beamG.translate(0,.5,0);
+  const beam=new T.Mesh(beamG,new T.MeshBasicMaterial({color:'#e0564a',transparent:true,opacity:.28}));S.add(beam);
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const size=()=>{const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();frame(still?4:t)};
+  let t=0;
+  const frame=tt=>{
+    const pos=u=>new T.Vector3(Math.sin(u*.5)*9,Math.sin(u*.7)*2.5,40-((u*12)%220));
+    const p=pos(tt),q=pos(tt+.1);
+    ship.position.copy(p);if(q.z<p.z)ship.lookAt(q);ship.rotateY(Math.PI);ship.rotateZ(-Math.cos(tt*.5)*.35);
+    const back=new T.Vector3(0,9,34).applyQuaternion(ship.quaternion).add(ship.position);
+    const ahead=new T.Vector3(0,0,-30).applyQuaternion(ship.quaternion).add(ship.position);
+    if(still||cam.position.distanceTo(back)>60)cam.position.copy(back);else cam.position.lerp(back,.08);cam.lookAt(ahead);
+    ring.rotation.z=tt*.3;lamp.scale.setScalar(1+Math.sin(tt*3)*.12);
+    draga.forEach((d,i)=>{const b=tt*.2+i*2.1;d.position.set(30+Math.cos(b)*16,10+i*7,-180+Math.sin(b)*16);d.lookAt(moon.position)});
+    const d0=draga[0].position,dir=new T.Vector3().subVectors(moon.position,d0),len=dir.length()-95;
+    beam.position.copy(d0);beam.scale.set(1,len,1);beam.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());
+    R.render(S,cam);
+  };
+  const ro3=new ResizeObserver(size);ro3.observe(host);
+  if(!still){const loop=()=>{t+=1/60;frame(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+};
+}
+</script>
+<script>
+/* Models 3D: A (formes simples, com al prototip) i B (la IA escriu el model en codi, amb més feina). */
+window.startModels=()=>{
+  const T=window.THREE;if(!T)return;
+  const hosts=[document.getElementById('mvA'),document.getElementById('mvB')];
+  const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
+  const glow=(color,s)=>{const sp=new T.Sprite(new T.SpriteMaterial({map:glowTex,color,blending:T.AdditiveBlending,depthWrite:false,transparent:true}));sp.scale.setScalar(s);return sp};
+  const M=(color,o={})=>new T.MeshStandardMaterial(Object.assign({color,flatShading:true,roughness:.55,metalness:.25},o));
+  const mesh=(geo,mat,p,r)=>{const m=new T.Mesh(geo,mat);if(p)m.position.set(p[0],p[1],p[2]);if(r)m.rotation.set(r[0],r[1],r[2]);return m};
+  const V2=a=>a.map(([x,y])=>new T.Vector2(x,y));
+  /* Un perfil que gira al voltant de l'eix: y del perfil = cap endavant (-Z). */
+  const lathe=(pts,seg,mat)=>{const g=new T.LatheGeometry(V2(pts),seg);g.rotateX(-Math.PI/2);return new T.Mesh(g,mat)};
+  const extrude=(pts,depth,bevel,mat)=>{const s=new T.Shape(V2(pts));const g=new T.ExtrudeGeometry(s,{depth,bevelEnabled:bevel>0,bevelThickness:bevel,bevelSize:bevel,bevelSegments:1});g.translate(0,0,-depth/2);return new T.Mesh(g,mat)};
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=4;return t};
+
+  /* ── A: formes simples ── */
+  const A={
+    nau(){const g=new T.Group(),m=M('#f4f1fb');
+      g.add(mesh(new T.CylinderGeometry(.8,1.2,6,8),m,[0,0,0],[Math.PI/2,0,0]));
+      g.add(mesh(new T.ConeGeometry(.8,2.6,8),m,[0,0,-4.3],[-Math.PI/2,0,0]));
+      g.add(mesh(new T.BoxGeometry(1,.6,1.8),M('#1a3b40',{emissive:'#ff9e7a',emissiveIntensity:.4}),[0,.85,-1.4]));
+      g.add(mesh(new T.BoxGeometry(7.4,.22,2),m,[0,-.1,1]));
+      for(const sx of[-1,1]){g.add(mesh(new T.BoxGeometry(.5,.9,2.4),M('#ff9e7a'),[sx*3.7,0,1]));
+        g.add(mesh(new T.CylinderGeometry(.45,.55,2.4,8),M('#4b4370'),[sx*1.3,-.2,2.7],[Math.PI/2,0,0]));
+        const e=glow('#ffb27a',2.4);e.position.set(sx*1.3,-.2,4.1);g.add(e)}
+      g.add(mesh(new T.BoxGeometry(.2,1.5,1.6),M('#ff9e7a'),[0,1,2.3]));return g},
+    xucladora(){const g=new T.Group();
+      const b=mesh(new T.OctahedronGeometry(1,0),M('#5a1a24',{emissive:'#3a0a10',emissiveIntensity:.5}));b.scale.set(5.5,3.6,12);g.add(b);
+      g.add(mesh(new T.TorusGeometry(3.4,.9,6,12),M('#e0564a',{emissive:'#e0564a',emissiveIntensity:.6}),[0,0,-11]));
+      for(const sx of[-1,1]){g.add(mesh(new T.CylinderGeometry(.7,.7,14,6),M('#8a3040'),[sx*4.6,-.5,0],[Math.PI/2,0,0]));
+        g.add(mesh(new T.SphereGeometry(2.1,8,6),M('#8a82b4'),[sx*3.4,2.4,6]))}
+      const e=glow('#ff5a4a',5);e.position.set(0,1.4,-8);g.add(e);return g},
+    far(){const g=new T.Group(),m=M('#c8c2e6'),d=M('#4b4370');
+      g.add(mesh(new T.CylinderGeometry(3,4.5,100,8),m));
+      g.add(mesh(new T.ConeGeometry(9,22,8),d,[0,-58,0],[Math.PI,0,0]));
+      g.add(mesh(new T.IcosahedronGeometry(8,1),new T.MeshBasicMaterial({color:'#7ef0d0'}),[0,56,0]));
+      g.add(mesh(new T.ConeGeometry(10,8,8),d,[0,67,0]));
+      const l=glow('#7ef0d0',70);l.position.y=56;g.add(l);
+      g.add(mesh(new T.TorusGeometry(30,2.8,8,40),M('#a99cff'),[0,0,0],[Math.PI/2,0,0]));
+      for(const sx of[-1,1])g.add(mesh(new T.BoxGeometry(46,.6,16),M('#2c3f7a'),[sx*30,-30,0]));return g}
+  };
+
+  /* ── B: la IA escriu el model en codi ── */
+  const white=M('#eeeaf7',{roughness:.45}),coral=M('#ff8e6e',{roughness:.5}),dark=M('#3b3462',{roughness:.7}),steel=M('#9a93bf',{metalness:.5,roughness:.4});
+  const glass=M('#10333a',{emissive:'#2a9f86',emissiveIntensity:.35,metalness:.7,roughness:.15});
+  const B={
+    nau(){const g=new T.Group();
+      g.add(lathe([[0,-5],[1.05,-5],[1.35,-3.6],[1.5,-1],[1.42,1.5],[1.15,3.6],[.7,5.3],[.25,6.4],[0,6.8]],10,white));
+      g.add(mesh(new T.CylinderGeometry(1.53,1.53,.7,10,1,true),coral,[0,0,.6],[Math.PI/2,0,0]));
+      g.add(mesh(new T.CylinderGeometry(1.48,1.48,.25,10,1,true),coral,[0,0,-.3],[Math.PI/2,0,0]));
+      const can=mesh(new T.SphereGeometry(.9,12,6,0,Math.PI*2,0,Math.PI/2),glass,[0,1.05,-2.7]);can.scale.set(1,.85,2.4);g.add(can);
+      g.add(mesh(new T.BoxGeometry(.12,.12,4),dark,[0,1.85,-2.6]));
+      for(const sx of[-1,1]){
+        const wing=extrude([[1.1,-2.6],[6.2,.6],[6.6,2.5],[1.1,2.3]],.32,.12,white);wing.rotation.x=Math.PI/2;wing.position.y=-.25;wing.scale.x=sx;g.add(wing);
+        const tip=extrude([[5.4,.15],[6.25,.62],[6.65,2.5],[5.6,2.42]],.46,.08,coral);tip.rotation.x=Math.PI/2;tip.position.y=-.25;tip.scale.x=sx;g.add(tip);
+        const stripe=extrude([[2.2,-1.3],[2.9,-1],[2.9,2.3],[2.2,2.3]],.4,.04,coral);stripe.rotation.x=Math.PI/2;stripe.position.y=-.25;stripe.scale.x=sx;g.add(stripe);
+        const nav=glow(sx<0?'#ff4a4a':'#4aff9a',1.6);nav.position.set(sx*6.7,-.25,1.6);g.add(nav);
+        const nac=lathe([[0,2.4],[.42,2],[.62,1.2],[.64,-1.4],[.78,-1.8],[.72,-2.1],[.5,-2.1]],8,steel);nac.position.set(sx*2.05,-.35,3.1);g.add(nac);
+        g.add(mesh(new T.CircleGeometry(.48,8),new T.MeshBasicMaterial({color:'#ffcf9e'}),[sx*2.05,-.35,5.18]));
+        const e=glow('#ffb27a',3.2);e.position.set(sx*2.05,-.35,5.5);g.add(e);
+        g.add(mesh(new T.BoxGeometry(.9,.25,1.6),dark,[sx*1.45,-.3,2.9]));
+        const fin=extrude([[-4.9,0],[-2.6,0],[-3.9,2.1],[-5.1,2.1]],.18,.06,white);fin.rotation.order='ZYX';fin.rotation.set(0,Math.PI/2,sx*-.38);fin.position.set(sx*.55,.9,0);g.add(fin);
+        const fintip=extrude([[-4.0,1.6],[-3.65,1.6],[-3.9,2.1],[-5.1,2.1],[-4.9,1.6]],.26,.03,coral);fintip.rotation.order='ZYX';fintip.rotation.set(0,Math.PI/2,sx*-.38);fintip.position.set(sx*.55,.9,0);g.add(fintip);
+      }
+      seed=11;for(let i=0;i<9;i++){const w=.25+rnd()*.5,l=.3+rnd()*.9;g.add(mesh(new T.BoxGeometry(w,.18,l),i%3?dark:steel,[(rnd()-.5)*1.4,1.38-Math.abs(rnd()-.5)*.3,.2+rnd()*3.6]))}
+      g.add(mesh(new T.CylinderGeometry(.04,.04,1.6,4),steel,[.5,2.1,3.2]));
+      const logo=mesh(new T.RingGeometry(.35,.55,12),new T.MeshBasicMaterial({color:'#7ef0d0',side:T.DoubleSide}),[-4,.05,1.3],[-Math.PI/2,0,0]);g.add(logo);
+      g.add(mesh(new T.CircleGeometry(.18,8),new T.MeshBasicMaterial({color:'#7ef0d0',side:T.DoubleSide}),[-4,.06,1.3],[-Math.PI/2,0,0]));
+      return g},
+    xucladora(){const g=new T.Group();
+      const hull=M('#5c1c27',{emissive:'#2a0810',emissiveIntensity:.4,roughness:.7}),hull2=M('#7a2833',{roughness:.6});
+      const body=lathe([[0,-12],[2.6,-12],[4.2,-10.5],[5.6,-8],[5.1,-7],[6.1,-5],[5.5,-4],[6.3,-2],[5.7,-1],[6.3,1],[5.6,2],[6,4],[4.8,7],[3.8,10]],7,hull);body.scale.y=.75;g.add(body);
+      const funnel=lathe([[3.6,9.8],[4.6,11.4],[6.4,13],[7.4,13.6]],14,M('#e0564a',{emissive:'#a02018',emissiveIntensity:.5,side:T.DoubleSide}));funnel.scale.y=.75;g.add(funnel);
+      for(let i=0;i<14;i++){const a=i/14*Math.PI*2;const c=mesh(new T.ConeGeometry(.45,1.8,4),M('#2a0a10'),[Math.cos(a)*7*1,Math.sin(a)*7*.75,-13.2],[-Math.PI/2+.0,0,0]);c.lookAt(0,0,-9);c.rotateX(Math.PI/2);g.add(c)}
+      const throat=glow('#ff5a3a',9);throat.position.set(0,0,-10.5);g.add(throat);
+      const band=tex(256,32,(c,w,h)=>{c.fillStyle='#1a0508';c.fillRect(0,0,w,h);c.fillStyle='#ff8e6e';for(let x=-h;x<w;x+=28){c.beginPath();c.moveTo(x,h);c.lineTo(x+14,h);c.lineTo(x+14+h,0);c.lineTo(x+h,0);c.fill()}});
+      band.wrapS=T.RepeatWrapping;band.repeat.x=3;
+      const bandM=mesh(new T.CylinderGeometry(6.35,6.35,1.2,7,1,true),new T.MeshStandardMaterial({map:band,flatShading:true,roughness:.7,side:T.DoubleSide}),[0,0,5.2],[Math.PI/2,0,0]);bandM.scale.set(1,1,.75);g.add(bandM);
+      for(const sx of[-1,1])for(let i=0;i<4;i++){const z=-5+i*3.6;
+        const tank=mesh(new T.CylinderGeometry(1.15,1.15,2.9,8),M('#9a93bf',{metalness:.45,roughness:.35}),[sx*6.2,2.3,z],[Math.PI/2,0,0]);g.add(tank);
+        for(const e of[-1,1])g.add(mesh(new T.SphereGeometry(1.15,8,4,0,Math.PI*2,0,Math.PI/2),M('#9a93bf',{metalness:.45,roughness:.35}),[sx*6.2,2.3,z+e*1.45],[e*Math.PI/2,0,0]));
+        g.add(mesh(new T.CylinderGeometry(1.2,1.2,.35,8),M('#e0564a',{emissive:'#701010',emissiveIntensity:.4}),[sx*6.2,2.3,z],[Math.PI/2,0,0]))}
+      for(const sx of[-1,1]){const curve=new T.CatmullRomCurve3([new T.Vector3(sx*4.2,-1.2,-10),new T.Vector3(sx*6.6,-1.8,-6),new T.Vector3(sx*7.2,.6,-2),new T.Vector3(sx*7,1.6,8)]);
+        g.add(new T.Mesh(new T.TubeGeometry(curve,24,.42,6),M('#2e1018',{roughness:.8})));
+        g.add(mesh(new T.BoxGeometry(1.4,.5,9),hull2,[sx*4.3,-3.2,0]))}
+      for(let i=0;i<3;i++){const a=i/3*Math.PI*2+Math.PI/2,x=Math.cos(a)*2.2,y=Math.sin(a)*1.6;
+        const n=lathe([[1,0],[1.1,-1.2],[.8,-1.6]],8,M('#2a0a10'));n.position.set(x,y,12.2);g.add(n);
+        const e=glow('#ff6a4a',4);e.position.set(x,y,14);g.add(e)}
+      g.add(mesh(new T.BoxGeometry(1.2,.8,1.8),hull2,[0,4.1,-6]));
+      const eye=glow('#ff3a2a',3.4);eye.position.set(0,4.4,-7);g.add(eye);
+      const plate=tex(256,64,(c,w,h)=>{c.fillStyle='#ece8f6';c.fillRect(0,0,w,h);c.fillStyle='#5c1c27';c.font='bold 34px "Saira Condensed", sans-serif';c.textAlign='center';c.fillText('KESSEL S.A.',w/2,44)});
+      g.add(mesh(new T.BoxGeometry(.4,2.2,8),hull2,[0,5.2,1.5]));
+      for(const sx of[-1,1]){const p=mesh(new T.PlaneGeometry(7,1.75),new T.MeshBasicMaterial({map:plate}),[sx*.22,5.2,1.5],[0,sx*Math.PI/2,0]);g.add(p)}
+      return g},
+    far(){const g=new T.Group();
+      const mast=lathe([[4.5,-50],[3.4,-46],[3.4,-30],[4.2,-28],[4.2,-24],[3.2,-22],[3.2,10],[4,12],[4,16],[3,18],[3,44],[5,48],[5,50]],8,M('#d9d3ee'));mast.rotation.x=Math.PI/2;g.add(mast);
+      const base=lathe([[0,-72],[3,-70],[7,-60],[9,-52],[6,-50]],8,M('#4b4370'));base.rotation.x=Math.PI/2;g.add(base);
+      for(let i=0;i<4;i++){const f=extrude([[0,0],[9,0],[3,14],[0,14]],.8,.2,M('#ff8e6e'));f.position.y=-68;f.rotation.y=i*Math.PI/2;g.add(f)}
+      g.add(mesh(new T.IcosahedronGeometry(6.5,1),new T.MeshBasicMaterial({color:'#9ff7e0'}),[0,56,0]));
+      for(let i=0;i<6;i++){const a=i/6*Math.PI*2;g.add(mesh(new T.CylinderGeometry(.45,.45,14,4),M('#4b4370'),[Math.cos(a)*8.5,56,Math.sin(a)*8.5]))}
+      g.add(mesh(new T.CylinderGeometry(9.5,9.5,1.4,12),M('#4b4370'),[0,49,0]));
+      const cap=lathe([[11,0],[9,3],[4,6],[0,7]],12,M('#4b4370'));cap.rotation.x=Math.PI/2;cap.position.y=63;g.add(cap);
+      g.add(mesh(new T.CylinderGeometry(.2,.2,12,4),M('#c8c2e6'),[0,75,0]));
+      const tip=glow('#ff6a5a',4);tip.position.y=81;g.add(tip);
+      const l=glow('#7ef0d0',80);l.position.y=56;g.add(l);
+      g.add(mesh(new T.TorusGeometry(30,2.6,8,48),M('#a99cff',{metalness:.4,roughness:.35}),[0,0,0],[Math.PI/2,0,0]));
+      g.add(mesh(new T.TorusGeometry(30,1,6,48),M('#4b4370'),[0,-2.6,0],[Math.PI/2,0,0]));
+      const win=new T.MeshBasicMaterial({color:'#7ef0d0'});
+      for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const mod=new T.Group();
+        mod.add(mesh(new T.BoxGeometry(9,5,7),M(i%2?'#d9d3ee':'#c8c2e6')));
+        for(let k=0;k<3;k++)mod.add(mesh(new T.BoxGeometry(1.4,1,.2),win,[-2.6+k*2.6,.6,-3.55]));
+        mod.position.set(Math.cos(a)*30,0,Math.sin(a)*30);mod.lookAt(0,0,0);g.add(mod);
+        const s=glow('#7ef0d0',3.5);s.position.set(Math.cos(a+.39)*30,2.6,Math.sin(a+.39)*30);g.add(s)}
+      for(let i=0;i<4;i++){const a=i/4*Math.PI*2+Math.PI/4;const sp=mesh(new T.CylinderGeometry(.9,.9,26,6),M('#c8c2e6'),[Math.cos(a)*16,0,Math.sin(a)*16],[0,0,Math.PI/2]);sp.rotation.y=-a;g.add(sp)}
+      const cells=tex(256,96,(c,w,h)=>{c.fillStyle='#16224a';c.fillRect(0,0,w,h);for(let x=0;x<16;x++)for(let y=0;y<6;y++){c.fillStyle=(x+y)%5?'#2c4590':'#3a58b0';c.fillRect(x*16+1,y*16+1,14,14)}});
+      for(const sx of[-1,1]){g.add(mesh(new T.BoxGeometry(48,.6,18),new T.MeshStandardMaterial({map:cells,roughness:.3,metalness:.4}),[sx*34,-30,0]));
+        g.add(mesh(new T.BoxGeometry(48.6,.9,.9),M('#c8c2e6'),[sx*34,-30,9.2]));g.add(mesh(new T.BoxGeometry(48.6,.9,.9),M('#c8c2e6'),[sx*34,-30,-9.2]));
+        g.add(mesh(new T.CylinderGeometry(.9,.9,8,6),M('#c8c2e6'),[sx*6,-30,0],[0,0,Math.PI/2]))}
+      const flag=tex(128,64,(c,w,h)=>{c.fillStyle='#15112a';c.fillRect(0,0,w,h);c.strokeStyle='#7ef0d0';c.lineWidth=7;c.beginPath();c.arc(64,32,18,0,7);c.stroke();c.fillStyle='#7ef0d0';c.beginPath();c.arc(64,32,6,0,7);c.fill()});
+      g.add(mesh(new T.PlaneGeometry(9,4.5),new T.MeshBasicMaterial({map:flag,side:T.DoubleSide}),[0,-14,3.5]));
+      return g}
+  };
+
+  const views=hosts.map((host,i)=>{
+    let R;try{R=new T.WebGLRenderer({antialias:true})}catch(e){host.firstElementChild.textContent='Aquest navegador no té WebGL.';return null}
+    host.firstElementChild.remove();host.appendChild(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));
+    const S=new T.Scene();S.background=new T.Color('#0d0a1d');
+    S.add(new T.HemisphereLight('#8f84c8','#1a1030',.75));
+    const key=new T.DirectionalLight('#ffe6cc',1.25);key.position.set(-3,4,3);S.add(key);
+    const rim=new T.DirectionalLight('#7ef0d0',.35);rim.position.set(4,1,-4);S.add(rim);
+    const cam=new T.PerspectiveCamera(35,1,.1,2000);
+    const holder=new T.Group();S.add(holder);
+    const v={R,S,cam,holder,host,yaw:.7,pitch:.35,drag:null,size:10,set(name){
+      while(holder.children.length)holder.remove(holder.children[0]);
+      const m=(i?B:A)[name]();holder.add(m);
+      const box=new T.Box3().setFromObject(m),c=box.getCenter(new T.Vector3());m.position.sub(c);
+      v.size=box.getSize(new T.Vector3()).length();draw()}};
+    const draw=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;
+      const d=v.size*(w<h?1.35:1.0);cam.position.set(Math.sin(v.yaw)*Math.cos(v.pitch)*d,Math.sin(v.pitch)*d,Math.cos(v.yaw)*Math.cos(v.pitch)*d);
+      cam.near=d/100;cam.far=d*10;cam.lookAt(0,0,0);cam.updateProjectionMatrix();R.render(S,cam)};
+    v.draw=draw;
+    R.domElement.addEventListener('pointerdown',e=>{v.drag={x:e.clientX,y:e.clientY};R.domElement.setPointerCapture(e.pointerId)});
+    R.domElement.addEventListener('pointermove',e=>{if(!v.drag)return;v.yaw-=(e.clientX-v.drag.x)*.01;v.pitch=Math.max(-1.2,Math.min(1.2,v.pitch+(e.clientY-v.drag.y)*.01));v.drag={x:e.clientX,y:e.clientY};views.forEach(o=>{if(o&&o!==v){o.yaw=v.yaw;o.pitch=v.pitch}});views.forEach(o=>o&&o.draw())});
+    const up=()=>{v.drag=null};R.domElement.addEventListener('pointerup',up);R.domElement.addEventListener('pointercancel',up);
+    R.domElement.style.touchAction='pan-y';R.domElement.style.cursor='grab';
+    new ResizeObserver(draw).observe(host);
+    return v});
+
+  /* ── D: el .glb que fa Blender ── */
+  const hostD=document.getElementById('mvD');
+  if(hostD){const fb=hostD.firstElementChild;
+    if(!T.GLTFLoader){fb.textContent='No s\'ha pogut carregar el lector de models.'}
+    else{let R=null;try{R=new T.WebGLRenderer({antialias:true})}catch(e){fb.textContent='Aquest navegador no té WebGL.'}
+      if(R){R.setPixelRatio(Math.min(devicePixelRatio,2));
+        const S=new T.Scene();S.background=new T.Color('#0d0a1d');
+        S.add(new T.HemisphereLight('#8f84c8','#1a1030',.75));
+        const key=new T.DirectionalLight('#ffe6cc',1.25);key.position.set(-3,4,3);S.add(key);
+        const rim=new T.DirectionalLight('#7ef0d0',.35);rim.position.set(4,1,-4);S.add(rim);
+        const cam=new T.PerspectiveCamera(35,1,.1,2000);const holder=new T.Group();S.add(holder);
+        const toS=x=>x<=.0031308?x*12.92:1.055*Math.pow(x,1/2.4)-.055;
+        const vD={R,S,cam,holder,host:hostD,yaw:views[0]?views[0].yaw:.7,pitch:.35,drag:null,size:10,set(){}};
+        const drawD=()=>{const w=hostD.clientWidth,h=hostD.clientHeight;if(!w||!holder.children.length)return;R.setSize(w,h,false);cam.aspect=w/h;
+          const dd=vD.size*(w<h?1.35:1.0);cam.position.set(Math.sin(vD.yaw)*Math.cos(vD.pitch)*dd,Math.sin(vD.pitch)*dd,Math.cos(vD.yaw)*Math.cos(vD.pitch)*dd);
+          cam.near=dd/100;cam.far=dd*10;cam.lookAt(0,0,0);cam.updateProjectionMatrix();R.render(S,cam)};
+        vD.draw=drawD;
+        new T.GLTFLoader().load('../models/gavina.glb',gl=>{
+          const m=gl.scene;
+          m.traverse(o=>{if(!o.isMesh)return;const mats=Array.isArray(o.material)?o.material:[o.material];
+            mats.forEach(mt=>{if(mt.userData.fixed)return;mt.userData.fixed=true;mt.color&&mt.color.convertLinearToSRGB();mt.emissive&&mt.emissive.convertLinearToSRGB();mt.flatShading=true;mt.needsUpdate=true});
+            const c=o.geometry.attributes.color;if(c){const k=c.normalized?(c.array instanceof Uint8Array?255:65535):1;const out=new Float32Array(c.count*c.itemSize);
+              for(let i=0;i<c.array.length;i++){const v=c.array[i]/k;out[i]=(i%c.itemSize===3)?v:toS(v)}o.geometry.setAttribute('color',new T.BufferAttribute(out,c.itemSize))}});
+          holder.add(m);const box=new T.Box3().setFromObject(m),ctr=box.getCenter(new T.Vector3());m.position.sub(ctr);vD.size=box.getSize(new T.Vector3()).length();
+          fb.remove();hostD.appendChild(R.domElement);R.domElement.style.touchAction='pan-y';R.domElement.style.cursor='grab';
+          R.domElement.addEventListener('pointerdown',e=>{vD.drag={x:e.clientX,y:e.clientY};R.domElement.setPointerCapture(e.pointerId)});
+          R.domElement.addEventListener('pointermove',e=>{if(!vD.drag)return;vD.yaw-=(e.clientX-vD.drag.x)*.01;vD.pitch=Math.max(-1.2,Math.min(1.2,vD.pitch+(e.clientY-vD.drag.y)*.01));vD.drag={x:e.clientX,y:e.clientY};drawD()});
+          const up=()=>{vD.drag=null};R.domElement.addEventListener('pointerup',up);R.domElement.addEventListener('pointercancel',up);
+          new ResizeObserver(drawD).observe(hostD);views.push(vD);drawD()},
+          undefined,()=>{fb.textContent='No s\'ha pogut carregar el model. Obre la pàgina des d\'un servidor local (p. ex. npx serve a jocs/), no com a fitxer.'})}}}
+  const buttons=[...document.querySelectorAll('.pick button')];
+  const choose=name=>{buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===name)));views.forEach(v=>v&&v.set(name))};
+  buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.m)));
+  choose('nau');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen=new Set([hosts[1]]);let visible=true;const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));visible=seen.size>0});io.observe(hosts[1]);if(hostD)io.observe(hostD);
+  let last=performance.now();
+  const loop=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;
+    if(visible&&!still)views.forEach(v=>{if(v&&!views.some(o=>o&&o.drag)){v.yaw+=dt*.35;v.draw()}});
+    requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onload="startThree();const l=document.createElement('script');l.src='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js';l.onload=l.onerror=()=>startModels();document.body.appendChild(l)" onerror="startThree()"></script>
+</body>
+</html>
