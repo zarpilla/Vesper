@@ -107,6 +107,7 @@
     "status": "{place} · {m} m · velocitat {v} de {vmax} · {what}",
     "pulling": "el raig t'estira",
     "blocked": "hi ha alguna cosa entremig",
+    "blockedDock": "el moll és entremig: s'hi entra per la boca, pel davant",
     "face": "encara la plataforma"
   },
   "mooring": {

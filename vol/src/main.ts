@@ -1882,7 +1882,9 @@ class Game {
       const pull = near ? 3 : (3 + 9 * (1 - k)) * ((align - 0.6) / 0.4);
       p.obj.position.addScaledVector(dir, Math.min(d, pull * dt));
     }
-    const what = t(align > 0.6 || near ? (free ? 'ui.game.approach.pulling' : 'ui.game.approach.blocked') : 'ui.game.approach.face');
+    // (si el que hi ha entremig és el moll mateix, que s'hi entra per la boca: per sota o pel costat no s'hi arriba)
+    const dock = !free && this.world.solids.some((so) => so.id === at.land.replace(/-pad\d$/, '') && so.blocks(p.pos, pl.pos));
+    const what = t(align > 0.6 || near ? (free ? 'ui.game.approach.pulling' : dock ? 'ui.game.approach.blockedDock' : 'ui.game.approach.blocked') : 'ui.game.approach.face');
     // Sense missió: en tocar la plataforma a poc a poc, s'aterra (i s'obre l'hangar).
     if ((!this.mission || this.returning) && d < radius && p.speed < vmax) {
       this.landed = { id: at.land, t: 0, gas0: null };

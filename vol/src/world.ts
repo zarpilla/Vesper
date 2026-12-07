@@ -1369,6 +1369,10 @@ export class World {
       l.position.copy(mouth).addScaledVector(fwd, -k).add(new THREE.Vector3(0, 12, 0));
       s.add(l);
     }
+    // I una de freda a sota: si no, la panxa del moll es veu negra del tot (des de sota no hi toca el sol).
+    const under = new THREE.PointLight('#9a90d8', 900, 160, 1.4);
+    under.position.copy(mouth).addScaledVector(fwd, -45).add(new THREE.Vector3(0, -60, 0));
+    s.add(under);
     this.places[`${id}-near`] = { pos: mouth.clone().addScaledVector(fwd, 420), radius: 160 };
     this.places[`${id}-outside`] = { pos: mouth.clone().addScaledVector(fwd, 240), radius: 70 };
     return { mouth, fwd };
