@@ -1,0 +1,96 @@
+{
+  "id": "four-years",
+  "season": "breathe",
+  "number": 1,
+  "type": "story",
+  "station": "moll7",
+  "start": {
+    "place": "cantimplora",
+    "facing": "ferrum-corridor",
+    "radio": [
+      "iri-q-leave",
+      "vet-q-rings"
+    ],
+    "effects": [
+      {
+        "beaconLight": "ferrum-beacon",
+        "set": 100
+      }
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    },
+    {
+      "role": "guide",
+      "bot": "iri",
+      "ship": "cantimplora"
+    }
+  ],
+  "phases": [
+    {
+      "id": "corridor",
+      "rings": "ferrum-corridor",
+      "during": [
+        {
+          "when": {
+            "rings": "ferrum-corridor",
+            "atLeast": 3
+          },
+          "radio": [
+            "iri-q-good"
+          ]
+        },
+        {
+          "when": {
+            "rings": "ferrum-corridor",
+            "atLeast": 5
+          },
+          "radio": [
+            "vet-q-draga",
+            "iri-q-we-look"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "rings": "ferrum-corridor"
+      }
+    },
+    {
+      "id": "beacon",
+      "doneWhen": {
+        "land": "beacon-pad",
+        "speed": 6
+      }
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "iri-q-beacon",
+        "vet-q-for-now",
+        "vet-q-object",
+        "iri-q-welcome"
+      ]
+    },
+    {
+      "give": {
+        "merit": 1
+      }
+    }
+  ],
+  "show": [
+    {
+      "state": "callsign"
+    },
+    {
+      "state": "object"
+    }
+  ]
+}

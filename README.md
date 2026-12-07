@@ -28,14 +28,14 @@ cacen. Te'n lliures si t'amagues prou estona o aterres. Si et destrueixen, et **
 la Junta et porta a l'estació més propera on tinguis una altra nau (o al Moll 7, amb una Gavina), i la recuperes
 quan acabis una missió o pagant 80 ₡ a l'hangar.
 
-La partida es guarda al navegador (`vesper.temporada`: missions, flota, inventari, diari; vegeu
-[partida.ts](vol/src/partida.ts)). Amb `?missio=<id>` a l'adreça es prova una missió sola.
+La partida es guarda al navegador (`vesper.season`: missions, flota, inventari, diari; vegeu
+[partida.ts](vol/src/partida.ts)). Amb `?mission=<id>` a l'adreça es prova una missió sola (els ids són en anglès: `sis`, `shipyard`, `maw`...).
 
 ## La flota
 
 A Vesper no hi ha botiga: **la Junta et deixa les naus** quan tens prou mèrit, i els **mòduls** es guanyen fent
 missions (van a l'inventari i es posen a l'hangar, un per ranura). Les dades són a
-[game/flota.json](game/flota.json) (classes i mòduls) i [game/estacions.json](game/estacions.json) (on n'hi ha i el
+[game/fleet.json](game/fleet.json) (classes i mòduls) i [game/stations.json](game/stations.json) (on n'hi ha i el
 mèrit que cal); els comptes, a [flota.ts](vol/src/flota.ts).
 
 | Nau | On | Què és | Sap fer |
@@ -178,19 +178,20 @@ comu.py. El joc no hi deixa passar les naus, i també tallen la vista i els tret
 ## L'hangar: el fons, la ràdio, el simulador i els pedaços
 
 - **El fons**: un render de cada estació per dins, 1920×1080, amb la plataforma buida a l'esquerra (`game/hangars/`;
-  a [game/estacions.json](game/estacions.json), `fons` i `plataforma`, on és a la imatge, perquè la nau en 3D s'hi
+  a [game/stations.json](game/stations.json), `background` i `pad`, on és a la imatge, perquè la nau en 3D s'hi
   posi al damunt). El del Moll 7 és el pla `hangar` de [intro/blender/moll.py](intro/blender/moll.py); els de Rovell
   i el far, [intro/blender/hangars.py](intro/blender/hangars.py). Tots tres: `intro/blender/render_hangars.sh` (uns
   minuts cada un). Les persones hi són petites i fora de la plataforma.
 - **La ràdio de l'estació** ([vol/src/converses.ts](vol/src/converses.ts), les dades a
-  [game/converses.json](game/converses.json)): quan surt cada conversa (`quan`: `nova`, `feta`, `capturada`,
-  `modul`, `pedac`; `on`, una estació; `obliga`, no t'enlaires fins que s'acaba) i els nodes: `linies` (`[qui,
-  text]`, `null` és la narradora), `fixa` (valors a l'estat, `vesper.estat`), `opcions` (amb `si`, `va`, `fi`, i `fa`
-  per demanar una cosa al joc) o `va`. Cada una surt un cop (es guarda a la partida), si no és `repeteix`.
-- **El simulador**: reptes curts (`game/simulador/*.json`, missions amb `simulador: {or, plata, bronze, merit}`, en
+  [game/conversations.json](game/conversations.json)): quan surt cada conversa (`when`: `new`, `done`, `captured`,
+  `module`, `patch`; `at`, una estació; `blocking`, no t'enlaires fins que s'acaba) i els nodes: `lines` (qui parla a
+  cada línia, `null` és la narradora; el text, a game/text), `setState` (valors a l'estat, `vesper.state`), `options`
+  (amb `onlyIf`, `goTo`, `end`, i `does` per demanar una cosa al joc) o `goTo`. Cada una surt un cop (es guarda a la
+  partida), si no és `repeat`.
+- **El simulador**: reptes curts (`game/simulator/*.json`, missions amb `simulator: {gold, silver, bronze, merit}`, en
   segons): anells, entre roques, atracar, la mànega i dianes. Hi vas directament des de l'hangar i en acabar hi
   tornes; no compten a la temporada. Es guarda el millor temps i la medalla, i l'or, el primer cop, dona mèrit. Els
-  circuits són al món ([world.ts](vol/src/world.ts), `sim-*`). Es prova un repte sol amb `?missio=sim-anells`.
+  circuits són al món ([world.ts](vol/src/world.ts), `sim-*`). Es prova un repte sol amb `?mission=sim-rings`.
 - **Els pedaços de la Vet**: si la nau torna d'una missió amb menys del 75% de buc, a l'hangar la Vet l'arregla de
   franc i pregunta si hi posa un pedaç. Es veu a la nau (`decoraPedacos` a [ships.ts](vol/src/ships.ts)).
 
@@ -211,49 +212,76 @@ sol per la porta), l'Iri i la Vet esperant, la pilot que arriba, i la Gavina que
 - Tot: `npm run intro -w vesper` (render_tot.sh + munta.py; unes **dues hores** amb una RTX 3060). Els fotogrames
   queden a `intro/blender/sortida/` (no es desen al git); `munta.py` en fa `game/intro/intro.mp4` (H.264, fosos
   encadenats) i `intro.json` (quan comença cada pla).
-- El text de la narradora és a `game/textos` (`intro.1`…`intro.6`, `intro.titol`) i a quin pla va, a
+- El text de la narradora és a `game/text/ca/intro.json` (`1`…`6`, `title`) i a quin pla va, a
   [vol/src/intro.ts](vol/src/intro.ts). El so (un pad greu i el vent del hangar) el fa el joc, sense fitxers.
 
 ## Una missió és un JSON
 
-[game/missions/far-ferrum.json](game/missions/far-ferrum.json), amb els textos a part a
-[game/textos/ca.json](game/textos/ca.json). El lector és [vol/src/mission.ts](vol/src/mission.ts).
+[game/missions/ferrum-beacon.json](game/missions/ferrum-beacon.json). Tot el que és intern (camps, valors, ids) és en
+anglès; la missió no porta cap text: els textos són a [game/text/ca/missions/ferrum-beacon.json](game/text/ca/missions/ferrum-beacon.json)
+(vegeu «Textos i idiomes»). El lector és [vol/src/mission.ts](vol/src/mission.ts).
 
 | Camp | Què és |
 |---|---|
-| `numero`, `resum` | L'ordre dins la temporada (els encàrrecs, 0) i el text del menú i del tauler |
-| `tipus`, `estacio`, `requereix` | `historia` (per ordre) o `encarrec`; l'estació on surt al tauler; i què cal per veure-hi (`missions`, `merit`) |
-| `trobada`, `crida` | On comença quan s'hi arriba volant (un lloc) i la ràdio que et crida cap allà. Sense `trobada`, comença on acaba l'anterior |
-| `simulador` | Només als reptes del simulador (game/simulador/): els temps de les medalles |
-| `inici` | On comença (`lloc`), cap on mira (`mirant`), les primeres línies de `radio` i `efectes` |
-| `nau` | `nivell`: les condicions dels bots i les guardes. Per a la teva nau: `classes` (quines hi serveixen), `cal` (capacitats, p. ex. `remolc`) i `midaMax` (`mitjana`: la Tortuga no hi cap) |
-| `cadires` | Els rols; `bot` diu qui l'ocupa si no hi ha ningú (`null` és la jugadora): `iri`, `vet`, `juana`, `tomas`. Amb `nau`, una altra nau (l'Iri amb la Cantimplora); amb `segueix: "fase"`, el bot va al lloc de cada fase i s'hi espera (la Juana) |
-| `aparcades[]` | Naus aturades (la Cantimplora): `nau`, `lloc`, `mirant`, i els llocs que s'hi creen, `atrac` i `aprop`. Amb `vol` (`velocitat`, `radi`), la nau vola en cercle al voltant del lloc. Amb una mànega, s'hi acobla amb la condició `acobla` |
-| `armes`, `blancs[]` | Una missió de disparar: els canons es poden fer servir sempre. Els blancs són el que es destrueix: `id`, `lloc`, `nom`, `vida` (punts de mal), `radi`; amb `model` (`antena`, `bomba`) el joc el posa al lloc (i `mirant`, cap on mira); sense, és una peça `blanc_*` d'un model del món. Un cop feta la missió, les peces del món es queden destruïdes |
-| `objectes[]` | Coses de la missió a l'espai, que es poden remolcar: `id`, `model` (`sis`), `lloc`, `nom`, `dit` («en Sis») |
-| `reaparicio` | On tornes si et destrueixen (per defecte, al costat del far) |
-| `mostra[]` | Files de més a la pantalla final: `etiqueta` i `valor`, amb valors de l'estat («{sisNom}») |
-| `fases[]` | En ordre. Cadascuna té `objectiu` i `fetQuan`, i opcionalment `anells` (la ruta que es veu), `peces` (les que es poden recollir), `remolca` (un objecte, enganxat al cable), `accio` (el text de l'avís), `velocitatMax` (un límit, com al corredor de l'estació), `tria` (una decisió en vol), `onades`, `durant`, `fallaQuan`, `siFalla`, `enAcabar`, i `seguent` o `fi` (per a les branques) |
-| `tria` | `pregunta` i `opcions[]` (`text`, `fixa`, `radio`, `va`: la fase on es va). El joc s'atura fins que es tria, i s'obre quan la ràdio calla |
-| `onades[]` | `als` (segons des que comença la fase), `naus` (`{ "xucladora": 3 }`), `des_de` (un lloc), `actitud` (`mira`: vigilen sense atacar; `patrulla`: fan una ronda amb la llanterna i, si et veuen, donen l'alarma i et cacen) |
-| `durant[]` | Ràdio a un moment (`als`) o quan es compleix una condició (`quan`) |
-| `siFalla` | `radio`, `efectes` i `tornaA` (la fase on es torna) |
-| `enAcabar` | Efectes: `radio`, `llumFar` (`posa` o `suma`), `dona` (`credits`, `merit`, `modul`), `fixa` (a l'estat), `amaga` (un objecte) |
+| `number` | L'ordre dins la temporada (els encàrrecs, 0) |
+| `type`, `station`, `requires` | `story` (per ordre) o `job` (un encàrrec); l'estació on surt al tauler; i què cal per veure-hi (`missions`, `merit`) |
+| `meet`, `call` | On comença quan s'hi arriba volant (un lloc) i la ràdio que et crida cap allà. Sense `meet`, comença on acaba l'anterior |
+| `simulator` | Només als reptes del simulador (game/simulator/): els temps de les medalles (`gold`, `silver`, `bronze`) i el `merit` |
+| `start` | On comença (`place`), cap on mira (`facing`), les primeres línies de `radio` i `effects` |
+| `ship` | `level`: les condicions dels bots i les guardes. Per a la teva nau: `classes` (quines hi serveixen), `needs` (capacitats, p. ex. `tow`) i `maxSize` (`medium`: la Tortuga no hi cap) |
+| `slots` | Les cadires: `role` i `bot`, qui l'ocupa si no hi ha ningú (`null` és la jugadora): `iri`, `vet`, `juana`, `tomas`. Amb `ship`, una altra nau (l'Iri amb la Cantimplora); amb `follow: "phase"`, el bot va al lloc de cada fase i s'hi espera (la Juana) |
+| `parked[]` | Naus aturades (la Cantimplora): `ship`, `place`, `facing`, i el lloc que s'hi crea, `near`. Amb `flight` (`speed`, `radius`), la nau vola en cercle al voltant del lloc. Amb una mànega, s'hi acobla amb la condició `dock` |
+| `weapons`, `targets[]` | Una missió de disparar: els canons es poden fer servir sempre. Els blancs són el que es destrueix: `id`, `place`, `hp` (punts de mal), `radius`; amb `model` (`antenna`, `bomb`) el joc el posa al lloc (i `facing`); sense, és una peça `blanc_*` d'un model del món. Un cop feta la missió, les peces del món es queden destruïdes |
+| `objects[]` | Coses de la missió a l'espai, que es poden remolcar: `id`, `model` (`sis`), `place` |
+| `respawn` | On tornes si et destrueixen (per defecte, al costat del far) |
+| `show[]` | Files de més a la pantalla final: un valor de l'estat (`state`, p. ex. `sis`) |
+| `phases[]` | En ordre. Cadascuna té `id` i `doneWhen`, i opcionalment `rings` (la ruta que es veu), `pieces` (les que es poden recollir), `tow` (un objecte, enganxat al cable), `action` (l'avís, de game/text/<idioma>/actions.json), `maxSpeed` (un límit, com al corredor de l'estació), `choice` (una decisió en vol), `waves`, `during`, `failWhen`, `onFail`, `onEnd`, i `next` o `end` (per a les branques) |
+| `choice` | `options[]` (`setState`, `radio`, `goTo`: la fase on es va). El joc s'atura fins que es tria, i s'obre quan la ràdio calla |
+| `waves[]` | `at` (segons des que comença la fase), `ships` (`{ "siphon": 3 }`), `from` (un lloc), `attitude` (`watch`: vigilen sense atacar; `patrol`: fan una ronda amb la llanterna i, si et veuen, donen l'alarma i et cacen) |
+| `during[]` | Ràdio a un moment (`at`) o quan es compleix una condició (`when`) |
+| `onFail` | `radio`, `effects` i `backTo` (la fase on es torna) |
+| `onEnd` | Efectes: `radio`, `beaconLight` (`set` o `add`), `give` (`credits`, `merit`, `module`), `setState` (a l'estat), `hide` (un objecte) |
 
-Condicions, amb la forma de les del narrative-core: `zona` (+ `qui`: `jugador` o `qualsevol`), `onadesAcabades`,
-`interaccio`, `llumFar` (+ `menysDe` / `almenys`), `anells` (una ruta passada sencera, o `almenys` tants anells),
-`peces` (igual), `mesura` (un lloc i els `segons` que cal ser-hi: la feina avança només mentre hi ets, amb una barra),
-`temps` (segons des que comença la fase: per a `fallaQuan`, un encàrrec amb pressa), `inhibides` (guardes sense motors pel fibló),
-`destruits` (els blancs amb un `id` que comença així: tots, o `almenys` tants),
-`atraca` (aterrar a una plataforma per sota d'una `velocitat`, per defecte 8; si el lloc és una plataforma d'un model,
-amb el raig d'aproximació), `acobla` (el morro a la cistella d'una
-mànega, lent i alineat, durant uns `segons`), `amagada` (tants segons sense que cap guarda et vegi ni en tingui cap a
-menys de 300), `remolcant` (un objecte, enganxat), `estat`
-(+ `es`: el que s'ha triat), i `all` / `any` / `not`. Les línies de ràdio poden dur valors de l'estat entre claus; si en falta un, la línia no es diu.
+Condicions, amb la forma de les del narrative-core: `zone` (+ `who`: `player` o `anyone`), `wavesDone`,
+`interaction`, `beaconLight` (+ `lessThan` / `atLeast`), `rings` (una ruta passada sencera, o `atLeast` tants anells),
+`pieces` (igual), `measure` (un lloc i els `seconds` que cal ser-hi: la feina avança només mentre hi ets, amb una barra),
+`time` (segons des que comença la fase: per a `failWhen`, un encàrrec amb pressa), `stunned` (guardes sense motors pel fibló),
+`destroyed` (els blancs amb un `id` que comença així: tots, o `atLeast` tants),
+`land` (aterrar a una plataforma per sota d'una `speed`, per defecte 8; si el lloc és una plataforma d'un model,
+amb el raig d'aproximació), `dock` (el morro a la cistella d'una mànega, lent i alineat, durant uns `seconds`),
+`hidden` (tants segons sense que cap guarda et vegi ni en tingui cap a menys de 300), `towing` (un objecte, enganxat),
+`state` (+ `is`: el que s'ha triat), i `all` / `any` / `not`. Les línies de ràdio poden dur valors de l'estat entre
+claus (`{callsign}`); si en falta un, la línia no es diu.
 
-Els llocs (`far-ferrum`, `cantimplora`, `cinturo-ferrum`, `lluna-tebia`, `estacio-aprop`, `estacio-pad2`,
-`escull-entrada`, `draga-pad`, `draga-valvula1`, `drassana-porta1`, `draga-bomba1`, `kessel-antena1`...), les rutes d'anells (`corredor-ferrum`, `drassana`, amb anells petits) i els grups de peces (`cinturo-ferrum`) els defineix el món, a
-[world.ts](vol/src/world.ts).
+Els llocs (`ferrum-beacon`, `cantimplora`, `ferrum-belt`, `lluna-tebia`, `station-near`, `station-pad2`,
+`reef-entrance`, `draga-pad`, `draga-valve1`, `shipyard-door1`, `draga-bomb1`, `kessel-antenna1`...), les rutes
+d'anells (`ferrum-corridor`, `shipyard`, amb anells petits) i els grups de peces (`ferrum-belt`) els defineix el món,
+a [world.ts](vol/src/world.ts). Els noms propis (Cantimplora, Draga, Rovell, Ferrum, Moll 7, la Lluna Tèbia, la Gris,
+les persones) es queden en català als ids; la resta és en anglès. Els noms de dins dels models de Blender (`boca`,
+`cano`, `blanc_*`...) i els fitxers dels models (`models/gavina.glb`) no han canviat.
+
+## Textos i idiomes
+
+Cap text que vegi la jugadora no és al codi ni a les dades: tot és a `game/text/<idioma>/` (ara només `ca`), i el
+codi el demana per clau amb `t()` ([vol/src/text.ts](vol/src/text.ts)). La clau és el camí del fitxer i el camí dins
+el JSON: el `title` de `game/text/ca/missions/sis.json` és `missions.sis.title`.
+
+- **Missions** (`missions/<id>.json`): claus per convenció, sense escriure-les a la missió: `title`, `summary`,
+  `objectives.<fase>`, `choices.<fase>.question` i `.options` (en ordre), `objects.<id>.name` i `.phrase`,
+  `targets.<id>`, `show.<valor>`, i `radio.<línia>`: les línies de ràdio que només diu aquella missió.
+- **Ràdio**: les línies que diuen diverses missions o el codi són a `radio.json`. Qui parla és el principi de l'id
+  (`vet-s-signal`: la Vet; el nom i el color, a `characters.json` i [game/characters.json](game/characters.json)).
+  Les veus gravades, quan n'hi hagi, aniran a `game/audio/<idioma>/radio/<id>.mp3` (o `.ogg`): el joc les fa sonar si
+  hi són.
+- **Converses de l'hangar** (`conversations.json`): el text de cada línia i de cada opció, a la mateixa posició que a
+  [game/conversations.json](game/conversations.json), que només diu qui parla.
+- **La resta**: `places`, `ships`, `modules`, `actions`, `stations`, `intro`, `states` (els textos dels valors
+  triats: «la cinta bona»), `planets` i `ui/*` (la interfície: `ui.game`, `ui.hangar`, `ui.world`, `ui.page`...).
+  L'index.html es tradueix amb atributs `data-t`.
+- **L'idioma**: `?lang=en` a l'adreça, o `localStorage['vesper.lang']`, o el del navegador si n'hi ha textos; si no,
+  el català. Si a un idioma li falta una clau, surt la catalana (i un avís a la consola).
+- **Comprovar-los**: `npm run text:check -w vol` (o `cd vol && npm run text:check`) diu quins textos falten o
+  sobren a cada idioma, si alguna línia de ràdio no existeix, o si una traducció no té els mateixos `{valors}`.
 
 ## Provar-lo sense jugar
 
@@ -263,9 +291,9 @@ sense pantalla de `/revisa-joc` gairebé no fa córrer `requestAnimationFrame`):
 ```js
 const g = __vesper; g.start();
 for (let i = 0; i < 30 * 60; i++) g.step(1 / 30);   // un minut de joc
-g.mission.phase; g.far.llum; g.radio.current;
+g.mission.current; g.far.glowLight; g.radio.current;
 g.step(1 / 30, false);                                // sense dibuixar: molt més de pressa
-g.closeTria(0);                                       // tria la primera opció d'una decisió
+g.closeChoice(0);                                       // tria la primera opció d'una decisió
 ```
 
 ## Jugar-hi sol (pilot automàtic)
@@ -273,8 +301,8 @@ g.closeTria(0);                                       // tria la primera opció 
 [proves/](proves/) té un pilot automàtic que juga totes les missions sense ningú. **Passeu `proves/tots.sh` abans de
 cada commit gran de Vesper**: les juga totes (uns 25 minuts; si el joc no corre a `localhost:5199`, l'engega) i en
 treu, per a cada missió, si s'acaba, el temps, el buc mínim, les morts i les «ajudes» (quan s'encalla contra un sòlid,
-el pilot es recol·loca). Surt amb error si alguna missió no s'acaba. `proves/tots.sh drassana gola` en fa unes
-quantes, i `proves/juga.sh <missio>` una sola. En prova (`?missio=`), si la nau activa no pot fer la missió, el joc
+el pilot es recol·loca). Surt amb error si alguna missió no s'acaba. `proves/tots.sh shipyard maw` en fa unes
+quantes, i `proves/juga.sh <missio>` una sola. En prova (`?mission=`), si la nau activa no pot fer la missió, el joc
 n'agafa una que sí.
 
 El pilot no busca camins: encara necessita ajudes a la draga (l'hangar), la drassana (el compressor) i la gola

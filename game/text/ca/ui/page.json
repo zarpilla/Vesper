@@ -1,0 +1,53 @@
+{
+  "title": "Vesper · prototip de vol",
+  "hud": {
+    "beacon": "Far de Ferrum",
+    "shield": "Escut",
+    "hull": "Buc",
+    "turbo": "Turbo",
+    "speedUnit": "m/s",
+    "radar": "Radar"
+  },
+  "touch": {
+    "boost": "Turbo",
+    "cruise": "Creuer",
+    "map": "Mapa",
+    "act": "Activa",
+    "sting": "Fibló",
+    "pause": "Pausa"
+  },
+  "menu": {
+    "title": "Vesper",
+    "log": "Diari de missions",
+    "go": "Vola",
+    "intro": "Mira la intro",
+    "restart": "Torna a començar la temporada",
+    "test": "Prova una missió sola",
+    "missions": "Missions"
+  },
+  "intro": {
+    "skip": "Salta la intro ›"
+  },
+  "choice": {
+    "sub": "Decideixes tu",
+    "note": "Tria amb el ratolí, amb les tecles <kbd>1</kbd> <kbd>2</kbd>, o amb la palanca i <kbd>A</kbd>."
+  },
+  "hangar": {
+    "sub": "Hangar",
+    "rain": "La Kessel ven la pluja que ja no caurà",
+    "exit": "Enlaira't",
+    "ship": "La nau, en gran (arrossega per girar-la)",
+    "tabs": "Hangar"
+  },
+  "pause": {
+    "title": "Pausa",
+    "continue": "Continua",
+    "exitSim": "Surt del simulador"
+  },
+  "end": {
+    "sub": "Missió completada",
+    "next": "Continua el viatge",
+    "retry": "Torna-hi",
+    "back": "Torna al menú"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "siphon": {
+    "name": "Xucladora"
+  },
+  "guard": {
+    "name": "Guarda"
+  },
+  "cantimplora": {
+    "name": "Cantimplora"
+  },
+  "juana": {
+    "name": "Juana"
+  },
+  "gull": {
+    "name": "Gavina",
+    "role": "Polivalent",
+    "desc": "La Gavina de la Junta: ni la més ràpida ni la més forta, però ho fa tot bé. Té cable de remolc i dos canons (només per defensar-se).",
+    "withArticle": "la Gavina"
+  },
+  "swift": {
+    "name": "Falzia",
+    "role": "Ràpida",
+    "desc": "Ales de falç i un sol motor gros. Correu, missatges, carreres. Gairebé no té escut: que no t'agafin.",
+    "withArticle": "la Falzia"
+  },
+  "seed": {
+    "name": "Llavor",
+    "role": "Càpsula",
+    "desc": "Una plaça i res més. Molt petita i molt àgil: passa per on no hi cap res. Si et toquen, et toquen.",
+    "withArticle": "la Llavor"
+  },
+  "owl": {
+    "name": "Mussol",
+    "role": "Sigil",
+    "desc": "Mat i fosca, sense llums. Les guardes i les patrulles et veuen de molt més a prop.",
+    "withArticle": "el Mussol"
+  },
+  "wasp": {
+    "name": "Vespa",
+    "role": "Fibló",
+    "desc": "La que pica. El fibló apaga els motors d'una guarda uns segons, sense destruir-la. Es pot fer servir sempre.",
+    "withArticle": "la Vespa"
+  },
+  "stork": {
+    "name": "Cigonya",
+    "role": "Mèdica",
+    "desc": "Porta lliteres i l'anell de cura: recarrega l'escut de qui vola al teu costat i passa aire a les càpsules.",
+    "withArticle": "la Cigonya"
+  },
+  "mule": {
+    "name": "Mula",
+    "role": "Càrrega",
+    "desc": "Sis contenidors i quatre motors. Lenta com un armari, però no la tomba res.",
+    "withArticle": "la Mula"
+  },
+  "beetle": {
+    "name": "Escarabat",
+    "role": "Remolcador",
+    "desc": "Pinces al davant i un torn al darrere: arrossega coses grosses gairebé sense frenar.",
+    "withArticle": "l'Escarabat"
+  },
+  "tortoise": {
+    "name": "Tortuga",
+    "role": "Gran",
+    "desc": "La nau grossa de la Junta: dotze contenidors, dipòsits d'aire i una mànega. No cap a les plataformes: s'amarra a fora de les estacions.",
+    "withArticle": "la Tortuga"
+  }
+}

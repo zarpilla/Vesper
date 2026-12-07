@@ -1,0 +1,22 @@
+{
+  "title": "Antenes",
+  "summary": "La Kessel ha posat cinc antenes damunt de l'escull per vigilar qui va i qui ve del far. La Mar vol que el camí torni a ser fosc. Amb una nau amb canons, destrueix les cinc antenes, surt-ne sense que et vegin i torna a una estació.",
+  "objectives": {
+    "antennas": "Destrueix les cinc antenes de la Kessel, damunt de l'escull. Hi ha patrulles, i la més propera a la Draga té guardes",
+    "return": "Fet. Allunya't de la Draga i amaga't (8 segons sense que et vegin)"
+  },
+  "targets": {
+    "antenna1": "Antena 1",
+    "antenna2": "Antena 2",
+    "antenna3": "Antena 3",
+    "antenna4": "Antena 4",
+    "antenna5": "Antena 5"
+  },
+  "radio": {
+    "mar-an-call": "La Kessel ha posat antenes damunt de l'escull. Ens veuen arribar d'una hora lluny.",
+    "mar-an-hello": "Són cinc. Pal, plat i un llum vermell. L'última és a tocar de la Draga, i té guardes. Fes-les callar.",
+    "kessel-an-blind": "Hem perdut un ull. Patrulles: mireu bé on mireu.",
+    "kessel-an-two": "Tres ulls a terra. Guardes de la Draga: que ningú no s'acosti a la quarta ni a la cinquena.",
+    "mar-an-done": "Ja no ens veuen. El camí del far torna a ser fosc, com ha de ser."
+  }
+}

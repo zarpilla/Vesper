@@ -1,0 +1,23 @@
+{
+  "title": "Quatre anys després",
+  "summary": "Comences al moll 7 de Terra-2, on t'esperen l'Iri, la Vet i la teva Gavina nova. Després, a l'òrbita, segueixes la Cantimplora pel corredor de la Junta.",
+  "objectives": {
+    "corridor": "Segueix la Cantimplora: passa pel mig dels anells del corredor",
+    "beacon": "Aterra a la plataforma del far de Ferrum"
+  },
+  "show": {
+    "callsign": "El teu indicatiu",
+    "object": "Per si de cas"
+  },
+  "radio": {
+    "iri-q-leave": "{callsign}, aquí l'Iri, des del pont de la Cantimplora. Tu darrere nostre, i passa pel mig dels anells.",
+    "vet-q-rings": "Si et perds, busca l'anell que brilla més. O la nau verda i grossa: som nosaltres.",
+    "iri-q-good": "Molt bé! Ara una mica més de gas. El corredor fa corbes.",
+    "vet-q-draga": "Allò vermell que xucla la Lluna Tèbia és la Draga, de la Kessel.",
+    "iri-q-we-look": "Avui només mirem. I ens en recordem.",
+    "iri-q-beacon": "El far de Ferrum. Llum verda: tot en ordre.",
+    "vet-q-for-now": "Per ara.",
+    "vet-q-object": "I {object}, me l'apunto. Per si de cas.",
+    "iri-q-welcome": "Benvinguda a la Junta, {callsign}."
+  }
+}

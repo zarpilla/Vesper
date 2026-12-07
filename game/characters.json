@@ -1,0 +1,32 @@
+{
+  "iri": {
+    "color": "#7ef0d0"
+  },
+  "vet": {
+    "color": "#b9aeff"
+  },
+  "kessel": {
+    "color": "#ff7a6b"
+  },
+  "tomas": {
+    "color": "#ffb27a"
+  },
+  "juana": {
+    "color": "#ffd166"
+  },
+  "sis": {
+    "color": "#d8d0ea"
+  },
+  "control": {
+    "color": "#9fd8ff"
+  },
+  "mar": {
+    "color": "#7ef0d0"
+  },
+  "moll": {
+    "color": "#ffd9a0"
+  },
+  "miner": {
+    "color": "#ffd166"
+  }
+}

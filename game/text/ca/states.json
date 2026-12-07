@@ -1,0 +1,11 @@
+{
+  "sis": {
+    "towed": "remolcat fins a la Cantimplora",
+    "dismantled": "desmuntat (el cervell, a la caixa 3)"
+  },
+  "object": {
+    "tape": "la cinta bona",
+    "light": "el llum de mà",
+    "screw": "el cargol que no és d'enlloc"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "sim-targets",
+  "season": "simulator",
+  "number": 5,
+  "simulator": {
+    "gold": 35,
+    "silver": 50,
+    "bronze": 75,
+    "merit": 1
+  },
+  "start": {
+    "place": "sim-targets",
+    "facing": "sim-targets-watch",
+    "radio": [
+      "iri-sim-targets"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "cannons"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "weapons": true,
+  "targets": [
+    {
+      "id": "target1",
+      "place": "sim-target1",
+      "hp": 40,
+      "radius": 14,
+      "model": "antenna",
+      "facing": "sim-targets"
+    },
+    {
+      "id": "target2",
+      "place": "sim-target2",
+      "hp": 40,
+      "radius": 14,
+      "model": "antenna",
+      "facing": "sim-targets"
+    },
+    {
+      "id": "target3",
+      "place": "sim-target3",
+      "hp": 40,
+      "radius": 14,
+      "model": "antenna",
+      "facing": "sim-targets"
+    },
+    {
+      "id": "target4",
+      "place": "sim-target4",
+      "hp": 40,
+      "radius": 14,
+      "model": "antenna",
+      "facing": "sim-targets"
+    },
+    {
+      "id": "target5",
+      "place": "sim-target5",
+      "hp": 40,
+      "radius": 14,
+      "model": "antenna",
+      "facing": "sim-targets"
+    },
+    {
+      "id": "target6",
+      "place": "sim-target6",
+      "hp": 40,
+      "radius": 14,
+      "model": "antenna",
+      "facing": "sim-targets"
+    }
+  ],
+  "respawn": "sim-targets",
+  "phases": [
+    {
+      "id": "targets",
+      "doneWhen": {
+        "destroyed": "target"
+      }
+    }
+  ],
+  "onEnd": []
+}

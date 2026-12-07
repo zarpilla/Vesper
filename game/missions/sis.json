@@ -1,296 +1,279 @@
 {
   "id": "sis",
-  "temporada": "respira",
-  "numero": 4,
-  "tipus": "historia",
-  "estacio": "far",
-  "titol": "missio.sis.titol",
-  "resum": "missio.sis.resum",
-  "inici": {
-    "lloc": "cantimplora-sortida",
-    "mirant": "sis-senyal",
+  "season": "breathe",
+  "number": 4,
+  "type": "story",
+  "station": "beacon",
+  "start": {
+    "place": "cantimplora-exit",
+    "facing": "sis-signal",
     "radio": [
-      "vet-s-senyal",
-      "sis-s-auxili",
+      "vet-s-signal",
+      "sis-s-mayday",
       "vet-s-draga",
-      "iri-s-ves"
+      "iri-s-go"
     ]
   },
-  "nau": {
-    "nivell": 1,
-    "cal": [
-      "remolc"
+  "ship": {
+    "level": 1,
+    "needs": [
+      "tow"
     ],
-    "midaMax": "mitjana"
+    "maxSize": "medium"
   },
-  "cadires": [
+  "slots": [
     {
-      "rol": "pilot",
+      "role": "pilot",
       "bot": null
     },
     {
-      "rol": "escut",
+      "role": "shield",
       "bot": "vet"
     }
   ],
-  "aparcades": [
+  "parked": [
     {
-      "nau": "cantimplora",
-      "lloc": "cantimplora",
-      "mirant": "far-ferrum",
-      "aprop": "cantimplora-aprop"
+      "ship": "cantimplora",
+      "place": "cantimplora",
+      "facing": "ferrum-beacon",
+      "near": "cantimplora-near"
     }
   ],
-  "objectes": [
+  "objects": [
     {
       "id": "sis",
       "model": "sis",
-      "lloc": "sis-senyal",
-      "nom": "Sis",
-      "dit": "en Sis"
+      "place": "sis-signal"
     }
   ],
-  "reaparicio": "cantimplora-sortida",
-  "fases": [
+  "respawn": "cantimplora-exit",
+  "phases": [
     {
-      "id": "trobar",
-      "objectiu": "missio.sis.obj.trobar",
-      "durant": [
+      "id": "find",
+      "during": [
         {
-          "als": 20,
+          "at": 20,
           "radio": [
-            "sis-s-auxili2"
+            "sis-s-mayday2"
           ]
         }
       ],
-      "fetQuan": {
-        "zona": "sis",
-        "qui": "jugador"
+      "doneWhen": {
+        "zone": "sis",
+        "who": "player"
       },
-      "enAcabar": [
+      "onEnd": [
         {
           "radio": [
-            "sis-s-hola",
-            "vet-s-petit",
-            "sis-s-baixa"
+            "sis-s-hello",
+            "vet-s-small",
+            "sis-s-down"
           ]
         }
       ]
     },
     {
-      "id": "triar",
-      "objectiu": "missio.sis.obj.triar",
-      "tria": {
-        "pregunta": "missio.sis.tria",
-        "opcions": [
+      "id": "choose",
+      "choice": {
+        "options": [
           {
-            "text": "missio.sis.tria.remolca",
-            "fixa": {
-              "sis": "remolcat",
-              "sisNom": "remolcat fins a la Cantimplora"
+            "setState": {
+              "sis": "towed"
             },
             "radio": [
-              "sis-s-gracies",
+              "sis-s-thanks",
               "vet-s-cable"
             ],
-            "va": "remolcar"
+            "goTo": "tow"
           },
           {
-            "text": "missio.sis.tria.desmunta",
-            "fixa": {
-              "sis": "desmuntat",
-              "sisNom": "desmuntat (el cervell, a la caixa 3)"
+            "setState": {
+              "sis": "dismantled"
             },
             "radio": [
-              "vet-s-desmunta",
-              "sis-s-costos"
+              "vet-s-dismantle",
+              "sis-s-costs"
             ],
-            "va": "desmuntar"
+            "goTo": "dismantle"
           }
         ]
       }
     },
     {
-      "id": "remolcar",
-      "objectiu": "missio.sis.obj.remolcar",
-      "remolca": "sis",
-      "onades": [
+      "id": "tow",
+      "tow": "sis",
+      "waves": [
         {
-          "als": 6,
-          "naus": {
-            "guarda": 3
+          "at": 6,
+          "ships": {
+            "guard": 3
           },
-          "des_de": "sis-guardes"
+          "from": "sis-guards"
         }
       ],
-      "durant": [
+      "during": [
         {
-          "als": 4,
+          "at": 4,
           "radio": [
-            "kessel-s-propietat",
-            "kessel-s-pagueu"
+            "kessel-s-property",
+            "kessel-s-pay"
           ]
         },
         {
-          "als": 8,
+          "at": 8,
           "radio": [
-            "vet-s-fuig",
-            "vet-s-roques"
+            "vet-s-flee",
+            "vet-s-rocks"
           ]
         }
       ],
-      "fetQuan": {
+      "doneWhen": {
         "all": [
           {
-            "remolcant": "sis"
+            "towing": "sis"
           },
           {
-            "amagada": 12
+            "hidden": 12
           }
         ]
       },
-      "enAcabar": [
+      "onEnd": [
         {
           "radio": [
-            "vet-s-perdut"
+            "vet-s-lost"
           ]
         }
       ]
     },
     {
-      "id": "portar",
-      "objectiu": "missio.sis.obj.portar",
-      "remolca": "sis",
-      "fetQuan": {
+      "id": "carry",
+      "tow": "sis",
+      "doneWhen": {
         "all": [
           {
-            "zona": "cantimplora-aprop",
-            "qui": "jugador"
+            "zone": "cantimplora-near",
+            "who": "player"
           },
           {
-            "remolcant": "sis"
+            "towing": "sis"
           }
         ]
       },
-      "fi": true,
-      "enAcabar": [
+      "end": true,
+      "onEnd": [
         {
-          "amaga": "sis"
+          "hide": "sis"
         },
         {
           "radio": [
-            "vet-s-grua",
-            "sis-s-bodega",
-            "vet-s-tres",
-            "iri-s-benvingut"
+            "vet-s-crane",
+            "sis-s-hold",
+            "vet-s-three",
+            "iri-s-welcome"
           ]
         }
       ]
     },
     {
-      "id": "desmuntar",
-      "objectiu": "missio.sis.obj.desmuntar",
-      "accio": "accio.desmunta",
-      "durant": [
+      "id": "dismantle",
+      "action": "dismantle",
+      "during": [
         {
-          "als": 3,
+          "at": 3,
           "radio": [
-            "kessel-s-propietat",
-            "kessel-s-pagueu",
-            "vet-s-afanya"
+            "kessel-s-property",
+            "kessel-s-pay",
+            "vet-s-hurry"
           ]
         }
       ],
-      "fetQuan": {
-        "mesura": "sis",
-        "segons": 10
+      "doneWhen": {
+        "measure": "sis",
+        "seconds": 10
       },
-      "enAcabar": [
+      "onEnd": [
         {
-          "amaga": "sis"
+          "hide": "sis"
         },
         {
           "radio": [
-            "vet-s-cervell",
-            "sis-s-dorm"
+            "vet-s-brain",
+            "sis-s-sleeps"
           ]
         }
       ]
     },
     {
-      "id": "fugir",
-      "objectiu": "missio.sis.obj.fugir",
-      "onades": [
+      "id": "flee",
+      "waves": [
         {
-          "als": 1,
-          "naus": {
-            "guarda": 3
+          "at": 1,
+          "ships": {
+            "guard": 3
           },
-          "des_de": "sis-guardes"
+          "from": "sis-guards"
         }
       ],
-      "durant": [
+      "during": [
         {
-          "als": 2,
+          "at": 2,
           "radio": [
-            "vet-s-fuig",
-            "vet-s-roques"
+            "vet-s-flee",
+            "vet-s-rocks"
           ]
         }
       ],
-      "fetQuan": {
-        "amagada": 12
+      "doneWhen": {
+        "hidden": 12
       },
-      "enAcabar": [
+      "onEnd": [
         {
           "radio": [
-            "vet-s-perdut"
+            "vet-s-lost"
           ]
         }
       ]
     },
     {
-      "id": "tornar",
-      "objectiu": "missio.sis.obj.acoblar",
-      "durant": [
+      "id": "return",
+      "during": [
         {
-          "als": 30,
+          "at": 30,
           "radio": [
-            "vet-p-pista"
+            "vet-p-hint"
           ]
         }
       ],
-      "fetQuan": {
-        "acobla": "cantimplora",
-        "segons": 3
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 3
       },
-      "enAcabar": [
+      "onEnd": [
         {
           "radio": [
-            "vet-s-caixa",
-            "iri-s-pregunta",
-            "vet-s-per-si"
+            "vet-s-box",
+            "iri-s-question",
+            "vet-s-just-case"
           ]
         }
       ]
     }
   ],
-  "enAcabar": [
+  "onEnd": [
     {
-      "dona": {
+      "give": {
         "credits": 150,
         "merit": 2,
-        "modul": "cable-llarg"
+        "module": "long-cable"
       }
     }
   ],
-  "mostra": [
-    {
-      "etiqueta": "En Sis",
-      "valor": "{sisNom}"
-    }
+  "call": [
+    "iri-s-call"
   ],
-  "crida": [
-    "iri-s-crida"
+  "show": [
+    {
+      "state": "sis"
+    }
   ]
 }

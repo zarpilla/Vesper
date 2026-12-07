@@ -11,25 +11,25 @@ import { glowSprite } from './world';
 
 const N = 22, M = 7, R = 0.32;
 
-export class Manega {
+export class Hose {
   readonly group = new THREE.Group();
   /** On cal ficar el morro (el centre de la boca de la cistella). */
-  readonly punta = new THREE.Vector3();
+  readonly tip = new THREE.Vector3();
   /** Cap on ha de mirar el morro per entrar-hi (de la cistella cap a la mànega). */
   readonly dir = new THREE.Vector3(0, 0, -1);
   /** Enganxada: els segons que fa que s'hi ha acoblat (null si no ho és). */
-  enganxada: number | null = null;
+  attached: number | null = null;
   private readonly tube: THREE.Mesh;
   private readonly pos: THREE.BufferAttribute;
-  private readonly cistella: THREE.Group;
-  private readonly anellMat: THREE.MeshBasicMaterial;
+  private readonly basket: THREE.Group;
+  private readonly ringMat: THREE.MeshBasicMaterial;
   private readonly glow: THREE.Sprite;
-  private readonly tubMat: THREE.MeshStandardMaterial;
+  private readonly tubeMat: THREE.MeshStandardMaterial;
   private readonly curve = new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]);
   private readonly anchorL: THREE.Vector3;
   private readonly restL: THREE.Vector3;
 
-  constructor(readonly nau: Ship) {
+  constructor(readonly ship: Ship) {
     // D'on penja: sota la popa (la Cantimplora fa ≈36 de llarg i 14 de gruix; el morro és -Z, la popa a +18).
     this.anchorL = new THREE.Vector3(0, -4.6, 12);
     this.restL = new THREE.Vector3(0, -14, 58);
@@ -44,42 +44,42 @@ export class Manega {
         idx.push(a, c, b, b, c, d);
       }
     geo.setIndex(idx);
-    this.tubMat = new THREE.MeshStandardMaterial({ color: '#cec6a4', roughness: 0.7, flatShading: true, emissive: '#000000' });
-    this.tube = new THREE.Mesh(geo, this.tubMat);
+    this.tubeMat = new THREE.MeshStandardMaterial({ color: '#cec6a4', roughness: 0.7, flatShading: true, emissive: '#000000' });
+    this.tube = new THREE.Mesh(geo, this.tubeMat);
     this.tube.frustumCulled = false;
     this.group.add(this.tube);
 
     // La cistella: un con obert (la boca, enrere) amb nervis, i l'anell de llum.
-    this.cistella = new THREE.Group();
+    this.basket = new THREE.Group();
     const con = new THREE.Mesh(
       new THREE.CylinderGeometry(0.7, 3.4, 4.2, 14, 1, true),
       new THREE.MeshStandardMaterial({ color: '#4c423c', roughness: 0.6, side: THREE.DoubleSide, flatShading: true }),
     );
     con.rotation.x = -Math.PI / 2;
     con.position.z = 2.1;
-    this.cistella.add(con);
+    this.basket.add(con);
     for (let k = 0; k < 8; k++) {
       const a = (k / 8) * Math.PI * 2;
       const rib = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 4.6), new THREE.MeshStandardMaterial({ color: '#e67a28' }));
       rib.position.set(Math.cos(a) * 2.1, Math.sin(a) * 2.1, 2.1);
       rib.lookAt(Math.cos(a) * 3.4, Math.sin(a) * 3.4, 4.2);
-      this.cistella.add(rib);
+      this.basket.add(rib);
     }
-    this.anellMat = new THREE.MeshBasicMaterial({ color: '#7ef0d0' });
-    const anell = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.22, 6, 24), this.anellMat);
-    anell.position.z = 4.2;
-    this.cistella.add(anell);
+    this.ringMat = new THREE.MeshBasicMaterial({ color: '#7ef0d0' });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.22, 6, 24), this.ringMat);
+    ring.position.z = 4.2;
+    this.basket.add(ring);
     this.glow = glowSprite('#7ef0d0', 9, 0.7);
     this.glow.position.z = 4.2;
-    this.cistella.add(this.glow);
-    this.group.add(this.cistella);
+    this.basket.add(this.glow);
+    this.group.add(this.basket);
   }
 
   update(dt: number, t: number) {
-    const o = this.nau.obj;
+    const o = this.ship.obj;
     o.updateMatrixWorld();
-    const calma = this.enganxada !== null ? 0.25 : 1;
-    const sway = new THREE.Vector3(Math.sin(t * 0.9) * 2.4, Math.sin(t * 1.3 + 1) * 1.5, Math.sin(t * 0.6) * 1.2).multiplyScalar(calma);
+    const calm = this.attached !== null ? 0.25 : 1;
+    const sway = new THREE.Vector3(Math.sin(t * 0.9) * 2.4, Math.sin(t * 1.3 + 1) * 1.5, Math.sin(t * 0.6) * 1.2).multiplyScalar(calm);
     const a = o.localToWorld(this.anchorL.clone());
     const end = o.localToWorld(this.restL.clone().add(sway));
     const back = o.localToWorld(this.anchorL.clone().add(new THREE.Vector3(0, -6, 12))).sub(a);
@@ -91,9 +91,9 @@ export class Manega {
     // La punta: la boca de la cistella, una mica més enllà del final de la mànega.
     const tan = this.curve.getTangent(1).normalize();
     this.dir.copy(tan).negate();
-    this.punta.copy(end).addScaledVector(tan, 4.2);
-    this.cistella.position.copy(end);
-    this.cistella.lookAt(end.clone().add(tan));
+    this.tip.copy(end).addScaledVector(tan, 4.2);
+    this.basket.position.copy(end);
+    this.basket.lookAt(end.clone().add(tan));
 
     // El tub: anells al llarg de la corba.
     const p = new THREE.Vector3(), tg = new THREE.Vector3(), n = new THREE.Vector3(), b = new THREE.Vector3();
@@ -118,23 +118,23 @@ export class Manega {
     this.tube.geometry.computeVertexNormals();
 
     // La llum: menta quan espera, groga i batent quan passa l'aire.
-    if (this.enganxada !== null) {
-      this.enganxada += dt;
+    if (this.attached !== null) {
+      this.attached += dt;
       const k = 0.5 + 0.5 * Math.sin(t * 8);
-      this.anellMat.color.set('#ffd166');
+      this.ringMat.color.set('#ffd166');
       this.glow.material.color.set('#ffd166');
       this.glow.material.opacity = 0.5 + 0.5 * k;
-      this.tubMat.emissive.setRGB(0.25 * k, 0.18 * k, 0.02);
+      this.tubeMat.emissive.setRGB(0.25 * k, 0.18 * k, 0.02);
     } else {
-      this.anellMat.color.set('#7ef0d0');
+      this.ringMat.color.set('#7ef0d0');
       this.glow.material.color.set('#7ef0d0');
       this.glow.material.opacity = 0.45 + 0.35 * Math.sin(t * 3);
-      this.tubMat.emissive.setRGB(0, 0, 0);
+      this.tubeMat.emissive.setRGB(0, 0, 0);
     }
   }
 
   /** Allibera la Gavina (s'acaba la fase). */
-  allibera() {
-    this.enganxada = null;
+  release() {
+    this.attached = null;
   }
 }

@@ -1,0 +1,38 @@
+{
+  "title": "La drassana",
+  "summary": "Al costat de la Draga, la Kessel té una drassana: un túnel llarg on fa i repara les guardes. La Junta ha decidit que n'hi ha prou. Aquest cop els canons es poden fer servir: entra pel túnel, passa per les comportes (estretes), destrueix els quatre hangars i el compressor del fons, i fuig.",
+  "objectives": {
+    "door": "Arriba a la boca de la drassana. Les guardes de la porta ja et disparen: ara pots disparar tu (clic o Espai)",
+    "tunnel": "Passa per les obertures de les comportes i destrueix els quatre hangars (les portes vermelles de les parets)",
+    "compressor": "Destrueix el compressor, al fons del túnel",
+    "flee": "Fuig! Surt de la drassana i perd les guardes (12 segons sense que et vegin). El túnel també amaga"
+  },
+  "targets": {
+    "hangar1": "Hangar 1",
+    "hangar2": "Hangar 2",
+    "hangar3": "Hangar 3",
+    "hangar4": "Hangar 4",
+    "compressor": "Compressor"
+  },
+  "radio": {
+    "juana-dr-call": "La Junta s'ha reunit. Ho han votat. Hem de parlar de la drassana de la Kessel.",
+    "vet-dr-call": "Vine a la drassana, al costat de la Draga. I porta els canons a punt. Sí, ho he dit jo.",
+    "iri-dr-hello": "Allò és la drassana. Hi fan les guardes que ens disparen.",
+    "vet-dr-cannons": "Avui els canons van lliures. No cal esperar que et disparin. Però a les persones, no: a les màquines.",
+    "iri-dr-plan": "A dins hi ha quatre comportes amb un forat petit. Passa pel forat. Si toques la paret, et fas mal.",
+    "kessel-dr-visit": "Visita no programada a la drassana 2. Guàrdies de porta: atenció.",
+    "vet-dr-inside": "Ja hi ets. Els hangars tenen la porta vermella, a les parets. Dispara-hi.",
+    "iri-dr-one": "Un hangar menys! Les guardes que hi havia a dins ja no surten.",
+    "vet-dr-narrow": "Les obertures fan llum. Frena abans, apunta, i passa. No cal córrer.",
+    "kessel-dr-hangars": "Els hangars tenen assegurança. Vosaltres, no.",
+    "iri-dr-hint": "Si te n'has deixat un, gira: el túnel és prou ample per fer mitja volta.",
+    "vet-dr-compressor": "Al fons hi ha el compressor: la columna amb anells vermells. Sense ell, la drassana no fa res.",
+    "kessel-dr-alarm": "Alarma a la drassana 2. Totes les guardes de la Draga, cap allà.",
+    "vet-dr-flee": "Molt bé! Ara surt per l'altra boca, o torna al túnel. Que no et vegin.",
+    "iri-dr-tunnel": "Les parets del túnel no deixen veure res. Fes-les servir.",
+    "vet-dr-lost": "T'han perdut. Torna a casa, que avui has fet molt.",
+    "juana-dr-end": "Sense drassana, la Kessel no pot fer guardes noves. Les que té, les haurà de cuidar.",
+    "kessel-dr-cost": "Cost operatiu, segona part. Ho apuntaré al vostre nom. En lletra grossa.",
+    "iri-dr-end": "I ningú no ha pres mal. Només les màquines. Així sí."
+  }
+}

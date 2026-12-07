@@ -1,159 +1,152 @@
 {
   "id": "rovell",
-  "temporada": "respira",
-  "numero": 5,
-  "tipus": "historia",
-  "estacio": "far",
-  "titol": "missio.rovell.titol",
-  "resum": "missio.rovell.resum",
-  "trobada": "estacio-aprop",
-  "crida": [
-    "juana-r-crida",
-    "iri-r-crida"
+  "season": "breathe",
+  "number": 5,
+  "type": "story",
+  "station": "beacon",
+  "meet": "station-near",
+  "call": [
+    "juana-r-call",
+    "iri-r-call"
   ],
-  "inici": {
-    "lloc": "estacio-aprop",
-    "mirant": "estacio-boca",
+  "start": {
+    "place": "station-near",
+    "facing": "station-mouth",
     "radio": [
-      "control-r-hola",
-      "control-r-passadis",
-      "vet-r-anells"
+      "control-r-hello",
+      "control-r-passage",
+      "vet-r-rings"
     ]
   },
-  "nau": {
-    "nivell": 1,
-    "midaMax": "mitjana"
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
   },
-  "cadires": [
+  "slots": [
     {
-      "rol": "pilot",
+      "role": "pilot",
       "bot": null
     }
   ],
-  "aparcades": [
+  "parked": [
     {
-      "nau": "cantimplora",
-      "lloc": "rovell-cantimplora",
-      "mirant": "estacio",
-      "aprop": "cantimplora-aprop",
-      "vol": {
-        "velocitat": 16,
-        "radi": 260
+      "ship": "cantimplora",
+      "place": "rovell-cantimplora",
+      "facing": "station",
+      "near": "cantimplora-near",
+      "flight": {
+        "speed": 16,
+        "radius": 260
       }
     }
   ],
-  "reaparicio": "estacio-aprop",
-  "fases": [
+  "respawn": "station-near",
+  "phases": [
     {
-      "id": "passadis",
-      "objectiu": "missio.rovell.obj.passadis",
-      "anells": "aproximacio-rovell",
-      "velocitatMax": 25,
-      "durant": [
+      "id": "passage",
+      "rings": "rovell-approach",
+      "maxSpeed": 25,
+      "during": [
         {
-          "quan": {
-            "anells": "aproximacio-rovell",
-            "almenys": 3
+          "when": {
+            "rings": "rovell-approach",
+            "atLeast": 3
           },
           "radio": [
-            "control-r-be"
+            "control-r-good"
           ]
         }
       ],
-      "fetQuan": {
-        "anells": "aproximacio-rovell"
+      "doneWhen": {
+        "rings": "rovell-approach"
       }
     },
     {
-      "id": "aterrar",
-      "objectiu": "missio.rovell.obj.aterrar",
-      "durant": [
+      "id": "land",
+      "during": [
         {
-          "als": 30,
+          "at": 30,
           "radio": [
-            "control-r-pista"
+            "control-r-hint"
           ]
         }
       ],
-      "fetQuan": {
-        "atraca": "estacio-pad2",
-        "velocitat": 6
+      "doneWhen": {
+        "land": "station-pad2",
+        "speed": 6
       },
-      "enAcabar": [
+      "onEnd": [
         {
           "radio": [
-            "control-r-fet",
-            "juana-r-hola",
-            "juana-r-aire",
+            "control-r-done",
+            "juana-r-hello",
+            "juana-r-air",
             "juana-r-draga",
-            "juana-r-valvules",
-            "iri-r-algu",
-            "vet-r-clau"
+            "juana-r-valves",
+            "iri-r-someone",
+            "vet-r-key"
           ]
         }
       ]
     },
     {
-      "id": "descarrega",
-      "objectiu": "missio.rovell.obj.descarrega",
-      "accio": "accio.descarrega",
-      "fetQuan": {
-        "mesura": "estacio-pad2",
-        "segons": 24
+      "id": "unload",
+      "action": "unload",
+      "doneWhen": {
+        "measure": "station-pad2",
+        "seconds": 24
       },
-      "enAcabar": [
+      "onEnd": [
         {
           "radio": [
-            "control-r-sortida"
+            "control-r-exit"
           ]
         }
       ]
     },
     {
-      "id": "sortir",
-      "objectiu": "missio.rovell.obj.sortir",
-      "fetQuan": {
-        "zona": "estacio-fora",
-        "qui": "jugador"
+      "id": "leave",
+      "doneWhen": {
+        "zone": "station-outside",
+        "who": "player"
       },
-      "enAcabar": [
+      "onEnd": [
         {
           "radio": [
-            "vet-r-acobla",
-            "vet-r-pista"
+            "vet-r-dock",
+            "vet-r-hint"
           ]
         }
       ]
     },
     {
-      "id": "acoblar",
-      "objectiu": "missio.rovell.obj.acoblar",
-      "durant": [
+      "id": "dock",
+      "during": [
         {
-          "als": 40,
+          "at": 40,
           "radio": [
-            "iri-r-pista2"
+            "iri-r-hint2"
           ]
         }
       ],
-      "fetQuan": {
-        "acobla": "cantimplora",
-        "segons": 3
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 3
       }
     }
   ],
-  "enAcabar": [
+  "onEnd": [
     {
       "radio": [
-        "vet-r-ple",
-        "iri-r-anem"
+        "vet-r-full",
+        "iri-r-lets-go"
       ]
     },
     {
-      "dona": {
+      "give": {
         "credits": 120,
         "merit": 2,
-        "modul": "escut-rapid"
+        "module": "fast-shield"
       }
     }
   ]

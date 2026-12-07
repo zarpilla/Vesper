@@ -1,0 +1,82 @@
+{
+  "id": "courier",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "meet": "ferrum-beacon",
+  "call": [
+    "mar-c-call"
+  ],
+  "start": {
+    "place": "ferrum-beacon-respawn",
+    "facing": "cantimplora"
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "swift"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "phases": [
+    {
+      "id": "exit",
+      "doneWhen": {
+        "zone": "ferrum-corridor",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-c-now"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "rings": "ferrum-corridor",
+      "doneWhen": {
+        "rings": "ferrum-corridor"
+      },
+      "failWhen": {
+        "time": 45
+      },
+      "onFail": {
+        "radio": [
+          "mar-c-late"
+        ],
+        "backTo": "exit"
+      }
+    },
+    {
+      "id": "deliver",
+      "doneWhen": {
+        "land": "beacon-pad"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "mar-c-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "credits": 100,
+        "merit": 1,
+        "module": "fine-fins"
+      }
+    }
+  ]
+}

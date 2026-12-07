@@ -1,0 +1,92 @@
+{
+  "id": "tortoise-air",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "canisters"
+    ]
+  },
+  "meet": "moll7-near",
+  "call": [
+    "moll-t-call"
+  ],
+  "start": {
+    "place": "moll7-near",
+    "facing": "moll7"
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "tortoise"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "moon-path",
+  "phases": [
+    {
+      "id": "go",
+      "waves": [
+        {
+          "at": 40,
+          "ships": {
+            "guard": 3
+          },
+          "from": "moon-guards",
+          "attitude": "watch"
+        }
+      ],
+      "doneWhen": {
+        "zone": "moon-measure-1",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "juana-t-hello"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unload",
+      "action": "unload",
+      "doneWhen": {
+        "measure": "moon-measure-1",
+        "seconds": 15
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "juana-t-done",
+            "kessel-t-watch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "doneWhen": {
+        "zone": "station-near",
+        "who": "player"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "credits": 300,
+        "merit": 3,
+        "module": "fast-shield"
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@
  */
 import * as THREE from 'three';
 import { flat, glowSprite } from './world';
-import type { Far, Ruta } from './world';
+import type { Far, Route } from './world';
 import { instance, markers } from './models';
 import type { ModelName } from './models';
 
@@ -45,14 +45,14 @@ export interface Spec {
   spread: number;
 }
 
-export type Kind = 'jugador' | 'iri' | 'vet' | 'juana' | 'xucladora' | 'guarda' | 'cantimplora';
-export type Equip = 'junta' | 'draga';
+export type Kind = 'player' | 'iri' | 'vet' | 'juana' | 'siphon' | 'guard' | 'cantimplora';
+export type Team = 'junta' | 'draga';
 
 /** Les condicions de la nau les posa la missió (`nau.nivell`): qui hi entra, hi entra igual. */
-export function specFor(kind: Kind, nivell: number): Spec {
-  const n = Math.max(1, nivell) - 1;
+export function specFor(kind: Kind, level: number): Spec {
+  const n = Math.max(1, level) - 1;
   switch (kind) {
-    case 'jugador':
+    case 'player':
       return { maxSpeed: 95 + n * 6, boostSpeed: 200 + n * 8, accel: 75, turn: 1.9, roll: 2.8, shield: 100 + n * 15, hull: 100 + n * 10, regen: 16, fireInterval: 0.11, damage: 7 + n, radius: 3.2, spread: 0 };
     case 'iri':
       return { maxSpeed: 105, boostSpeed: 190, accel: 75, turn: 1.7, roll: 2.4, shield: 120, hull: 100, regen: 14, fireInterval: 0.18, damage: 4, radius: 3.2, spread: 0.03 };
@@ -64,9 +64,9 @@ export function specFor(kind: Kind, nivell: number): Spec {
       return { maxSpeed: 92, boostSpeed: 170, accel: 70, turn: 1.6, roll: 2.2, shield: 200, hull: 120, regen: 18, fireInterval: 99, damage: 0, radius: 3.2, spread: 0 };
     case 'vet':
       return { maxSpeed: 100, boostSpeed: 180, accel: 70, turn: 1.6, roll: 2.2, shield: 160, hull: 100, regen: 18, fireInterval: 0.22, damage: 3, radius: 3.2, spread: 0.04 };
-    case 'xucladora':
+    case 'siphon':
       return { maxSpeed: 55, boostSpeed: 55, accel: 25, turn: 0.7, roll: 0.6, shield: 60, hull: 150, regen: 3, fireInterval: 99, damage: 0, radius: 12, spread: 0 };
-    case 'guarda':
+    case 'guard':
       return { maxSpeed: 112, boostSpeed: 160, accel: 85, turn: 1.6, roll: 2.2, shield: 0, hull: 42, regen: 0, fireInterval: 0.4, damage: 4, radius: 3.4, spread: 0.045 };
   }
 }
@@ -82,7 +82,7 @@ export interface Model {
 }
 
 /** Color de corall de la Gavina per a cada pilot. */
-const PILOT_COLOR: Partial<Record<Kind, string>> = { jugador: '#ff8e6e', iri: '#7ef0d0', vet: '#a99cff', juana: '#ffd166' };
+const PILOT_COLOR: Partial<Record<Kind, string>> = { player: '#ff8e6e', iri: '#7ef0d0', vet: '#a99cff', juana: '#ffd166' };
 
 /** El model de Blender, amb una flama a cada marca `sortida`. Null si no s'ha carregat. */
 function modelBlender(name: ModelName, scale: number, flame: string, flameSize: number, recolor: Record<string, string> = {}): Model | null {
@@ -106,23 +106,23 @@ function modelBlender(name: ModelName, scale: number, flame: string, flameSize: 
  * El model d'una nau de la flota (la jugadora): el de Blender de la classe, amb el corall del seu color, i una peça per
  * cada mòdul que porta (vegeu `decoraModuls`).
  */
-export function modelNau(model: ModelName, escala: number, flama: number, moduls: string[] = [], pedacos: number[] = []): Model {
-  const m = modelBlender(model, escala, '#ffb27a', flama, { coral: PILOT_COLOR.jugador! }) ?? modelCaca('#d9d3ee', PILOT_COLOR.jugador!);
-  decoraModuls(m, moduls);
-  decoraPedacos(m, pedacos);
+export function shipModel(model: ModelName, scale: number, flame: number, modules: string[] = [], patches: number[] = []): Model {
+  const m = modelBlender(model, scale, '#ffb27a', flame, { coral: PILOT_COLOR.player! }) ?? hunterModel('#d9d3ee', PILOT_COLOR.player!);
+  decorateModules(m, modules);
+  decoratePatches(m, patches);
   return m;
 }
 
 /** Els colors dels pedaços de la Vet: xapes que no fan joc amb res (com els de la Cantimplora). */
-const COLORS_PEDAC = ['#8a8f96', '#a0623a', '#5f7a6a', '#c9a06a', '#6a6890', '#9a4a3a'];
+const PATCH_COLORS = ['#8a8f96', '#a0623a', '#5f7a6a', '#c9a06a', '#6a6890', '#9a4a3a'];
 
 /**
  * Els pedaços de la Vet: per a cada llavor, una xapa petita (d'un color que no toca) clavada al buc, amb quatre
  * reblons. On va: es tira un raig des de fora (en una direcció que surt de la llavor) cap al centre de la nau, i la
  * xapa es posa on toca, de cara a fora. Sempre al mateix lloc per a la mateixa llavor.
  */
-export function decoraPedacos(m: Model, pedacos: number[]) {
-  if (!pedacos.length) return;
+export function decoratePatches(m: Model, patches: number[]) {
+  if (!patches.length) return;
   const g = m.group;
   g.updateMatrixWorld(true);
   const meshes: THREE.Mesh[] = [];
@@ -138,32 +138,32 @@ export function decoraPedacos(m: Model, pedacos: number[]) {
   const sz = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
   const u = Math.min(sz.x, sz.z) / 10;
   const rc = new THREE.Raycaster();
-  const reblo = flat('#2a2630');
+  const rivet = flat('#2a2630');
   const inv = new THREE.Matrix4().copy(g.matrixWorld).invert();
-  for (const llavor of pedacos) {
-    let x = llavor >>> 0;
+  for (const seed of patches) {
+    let x = seed >>> 0;
     const rnd = () => ((x = (Math.imul(x, 1664525) + 1013904223) >>> 0) / 4294967296);
-    for (let prova = 0; prova < 6; prova++) {
+    for (let test = 0; test < 6; test++) {
       // (sobretot per dalt i pels costats, que és on es veu)
       const dir = new THREE.Vector3(rnd() * 2 - 1, 0.2 + rnd() * 0.9, rnd() * 2 - 1).normalize();
-      const desde = c.clone().addScaledVector(dir, Math.max(sz.x, sz.y, sz.z) * 2).applyMatrix4(g.matrixWorld);
+      const from = c.clone().addScaledVector(dir, Math.max(sz.x, sz.y, sz.z) * 2).applyMatrix4(g.matrixWorld);
       const cap = c.clone().add(new THREE.Vector3((rnd() - 0.5) * sz.x * 0.5, 0, (rnd() - 0.5) * sz.z * 0.6)).applyMatrix4(g.matrixWorld);
-      rc.set(desde, cap.sub(desde).normalize());
+      rc.set(from, cap.sub(from).normalize());
       const hit = rc.intersectObjects(meshes, false)[0];
       if (!hit?.face) continue;
       const p = hit.point.clone().applyMatrix4(inv);
       const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld).transformDirection(inv).normalize();
       const w = u * (0.9 + rnd() * 0.9), h = u * (0.6 + rnd() * 0.7);
-      const xapa = new THREE.Mesh(new THREE.BoxGeometry(w, h, u * 0.06), flat(COLORS_PEDAC[Math.floor(rnd() * COLORS_PEDAC.length)]!));
-      xapa.position.copy(p).addScaledVector(n, u * 0.04);
-      xapa.lookAt(xapa.position.clone().add(n));
-      xapa.rotateZ(rnd() * Math.PI);
+      const sheet = new THREE.Mesh(new THREE.BoxGeometry(w, h, u * 0.06), flat(PATCH_COLORS[Math.floor(rnd() * PATCH_COLORS.length)]!));
+      sheet.position.copy(p).addScaledVector(n, u * 0.04);
+      sheet.lookAt(sheet.position.clone().add(n));
+      sheet.rotateZ(rnd() * Math.PI);
       for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
-        const r = new THREE.Mesh(new THREE.SphereGeometry(u * 0.07, 5, 4), reblo);
+        const r = new THREE.Mesh(new THREE.SphereGeometry(u * 0.07, 5, 4), rivet);
         r.position.set(sx * (w / 2 - u * 0.12), sy * (h / 2 - u * 0.12), u * 0.04);
-        xapa.add(r);
+        sheet.add(r);
       }
-      g.add(xapa);
+      g.add(sheet);
       break;
     }
   }
@@ -176,8 +176,8 @@ export function decoraPedacos(m: Model, pedacos: number[]) {
  * doble, una placa a la panxa; la pintura mat, la nau fosca; el cable fort, un torn a la cua; la bodega de més, un
  * contenidor a sota; els canons dobles, dos canons més.
  */
-export function decoraModuls(m: Model, moduls: string[]) {
-  if (!moduls.length) return;
+export function decorateModules(m: Model, modules: string[]) {
+  if (!modules.length) return;
   const g = m.group;
   g.updateMatrixWorld(true);
   const bb = new THREE.Box3();
@@ -187,34 +187,34 @@ export function decoraModuls(m: Model, moduls: string[]) {
   if (bb.isEmpty()) return;
   const sz = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
   const u = Math.min(sz.x, sz.z) / 10;
-  const acer = flat('#9a93bf'), fosc = flat('#2e2850'), menta = flat('#7ef0d0', '#7ef0d0', 1.2), coral = flat(PILOT_COLOR.jugador!);
-  const posa = (geo: THREE.BufferGeometry, mat: THREE.Material, x: number, y: number, z: number, rx = 0, rz = 0) => {
+  const steel = flat('#9a93bf'), dark = flat('#2e2850'), mint = flat('#7ef0d0', '#7ef0d0', 1.2), coral = flat(PILOT_COLOR.player!);
+  const set = (geo: THREE.BufferGeometry, mat: THREE.Material, x: number, y: number, z: number, rx = 0, rz = 0) => {
     const o = new THREE.Mesh(geo, mat);
     o.position.set(x, y, z);
     o.rotation.set(rx, 0, rz);
     g.add(o);
     return o;
   };
-  for (const mod of moduls) {
-    if (mod === 'motor-fi')
+  for (const mod of modules) {
+    if (mod === 'tuned-engine')
       for (const e of m.engines) {
         const p = g.worldToLocal(e.getWorldPosition(new THREE.Vector3()));
-        posa(new THREE.TorusGeometry(u * 0.55, u * 0.12, 6, 14), menta, p.x, p.y, p.z - u * 0.6);
+        set(new THREE.TorusGeometry(u * 0.55, u * 0.12, 6, 14), mint, p.x, p.y, p.z - u * 0.6);
       }
-    if (mod === 'turbo-net') for (const e of m.engines) (e.material as THREE.SpriteMaterial).color.set('#9ff7e0');
-    if (mod === 'aletes-fines')
-      for (const s of [-1, 1]) posa(new THREE.BoxGeometry(u * 0.15, u * 1.3, u * 1.6), coral, c.x + s * (sz.x / 2 - u * 0.1), c.y + u * 0.6, c.z + sz.z * 0.2);
-    if (mod === 'escut-reflector') {
-      posa(new THREE.CylinderGeometry(u * 0.9, u * 0.3, u * 0.35, 12), acer, c.x, bb.max.y + u * 0.35, c.z + sz.z * 0.1, -0.5);
-      posa(new THREE.SphereGeometry(u * 0.18, 8, 6), menta, c.x, bb.max.y + u * 0.6, c.z + sz.z * 0.1 - u * 0.2);
+    if (mod === 'clean-turbo') for (const e of m.engines) (e.material as THREE.SpriteMaterial).color.set('#9ff7e0');
+    if (mod === 'fine-fins')
+      for (const s of [-1, 1]) set(new THREE.BoxGeometry(u * 0.15, u * 1.3, u * 1.6), coral, c.x + s * (sz.x / 2 - u * 0.1), c.y + u * 0.6, c.z + sz.z * 0.2);
+    if (mod === 'reflector-shield') {
+      set(new THREE.CylinderGeometry(u * 0.9, u * 0.3, u * 0.35, 12), steel, c.x, bb.max.y + u * 0.35, c.z + sz.z * 0.1, -0.5);
+      set(new THREE.SphereGeometry(u * 0.18, 8, 6), mint, c.x, bb.max.y + u * 0.6, c.z + sz.z * 0.1 - u * 0.2);
     }
-    if (mod === 'escut-rapid')
+    if (mod === 'fast-shield')
       for (const s of [-1, 1]) {
-        posa(new THREE.CylinderGeometry(u * 0.3, u * 0.3, sz.z * 0.28, 8), fosc, c.x + s * u * 1.1, bb.max.y - u * 0.1, c.z + sz.z * 0.15, Math.PI / 2);
-        posa(new THREE.TorusGeometry(u * 0.33, u * 0.06, 4, 10), menta, c.x + s * u * 1.1, bb.max.y - u * 0.1, c.z + sz.z * 0.15);
+        set(new THREE.CylinderGeometry(u * 0.3, u * 0.3, sz.z * 0.28, 8), dark, c.x + s * u * 1.1, bb.max.y - u * 0.1, c.z + sz.z * 0.15, Math.PI / 2);
+        set(new THREE.TorusGeometry(u * 0.33, u * 0.06, 4, 10), mint, c.x + s * u * 1.1, bb.max.y - u * 0.1, c.z + sz.z * 0.15);
       }
-    if (mod === 'buc-doble') posa(new THREE.BoxGeometry(sz.x * 0.3, u * 0.35, sz.z * 0.5), fosc, c.x, bb.min.y + u * 0.1, c.z);
-    if (mod === 'pintura-mat') {
+    if (mod === 'double-hull') set(new THREE.BoxGeometry(sz.x * 0.3, u * 0.35, sz.z * 0.5), dark, c.x, bb.min.y + u * 0.1, c.z);
+    if (mod === 'matte-paint') {
       const mat = new Map<THREE.Material, THREE.Material>();
       g.traverse((o) => {
         const mesh = o as THREE.Mesh;
@@ -230,14 +230,14 @@ export function decoraModuls(m: Model, moduls: string[]) {
         mesh.material = x;
       });
     }
-    if (mod === 'cable-llarg') {
-      posa(new THREE.CylinderGeometry(u * 0.5, u * 0.5, u * 1.4, 10), fosc, c.x, bb.min.y + u * 0.3, bb.max.z - u * 0.9, 0, Math.PI / 2);
-      posa(new THREE.TorusGeometry(u * 0.3, u * 0.08, 4, 8), acer, c.x, bb.min.y + u * 0.1, bb.max.z - u * 0.1, Math.PI / 2);
+    if (mod === 'long-cable') {
+      set(new THREE.CylinderGeometry(u * 0.5, u * 0.5, u * 1.4, 10), dark, c.x, bb.min.y + u * 0.3, bb.max.z - u * 0.9, 0, Math.PI / 2);
+      set(new THREE.TorusGeometry(u * 0.3, u * 0.08, 4, 8), steel, c.x, bb.min.y + u * 0.1, bb.max.z - u * 0.1, Math.PI / 2);
     }
-    if (mod === 'bodega-extra') posa(new THREE.BoxGeometry(u * 1.6, u * 1.1, sz.z * 0.32), flat('#c9a06a'), c.x, bb.min.y - u * 0.4, c.z + sz.z * 0.05);
-    if (mod === 'canons-dobles')
+    if (mod === 'extra-hold') set(new THREE.BoxGeometry(u * 1.6, u * 1.1, sz.z * 0.32), flat('#c9a06a'), c.x, bb.min.y - u * 0.4, c.z + sz.z * 0.05);
+    if (mod === 'double-cannons')
       for (const s of [-1, 1]) {
-        const can = posa(new THREE.CylinderGeometry(u * 0.13, u * 0.13, sz.z * 0.38, 6), acer, c.x + s * u * 0.9, bb.min.y + u * 0.2, bb.min.z + sz.z * 0.3, Math.PI / 2);
+        const can = set(new THREE.CylinderGeometry(u * 0.13, u * 0.13, sz.z * 0.38, 6), steel, c.x + s * u * 0.9, bb.min.y + u * 0.2, bb.min.z + sz.z * 0.3, Math.PI / 2);
         const mk = new THREE.Object3D();
         mk.position.set(0, sz.z * 0.19, 0);
         can.add(mk);
@@ -247,16 +247,16 @@ export function decoraModuls(m: Model, moduls: string[]) {
 }
 
 function modelFor(kind: Kind): Model {
-  if (kind === 'xucladora') {
-    const m = modelBlender('xucladora', 1, '#ff6a4a', 6);
-    if (!m) return modelXucladora();
+  if (kind === 'siphon') {
+    const m = modelBlender('siphon', 1, '#ff6a4a', 6);
+    if (!m) return siphonModel();
     m.beam = beamMesh();
     return m;
   }
-  if (kind === 'cantimplora') return modelBlender('cantimplora', 1, '#ffb27a', 7) ?? modelXucladora();
-  if (kind === 'guarda') return modelBlender('guarda', 1, '#ff6a4a', 2.6) ?? modelGuarda();
+  if (kind === 'cantimplora') return modelBlender('cantimplora', 1, '#ffb27a', 7) ?? siphonModel();
+  if (kind === 'guard') return modelBlender('guard', 1, '#ff6a4a', 2.6) ?? guardModel();
   const fallback = ['#d9d3ee', PILOT_COLOR[kind] ?? '#ff9e7a'];
-  return modelBlender('gavina', 0.8, '#ffb27a', 2.4, { coral: PILOT_COLOR[kind]! }) ?? modelCaca(fallback[0]!, fallback[1]!);
+  return modelBlender('gull', 0.8, '#ffb27a', 2.4, { coral: PILOT_COLOR[kind]! }) ?? hunterModel(fallback[0]!, fallback[1]!);
 }
 
 function beamMesh(): THREE.Mesh {
@@ -270,7 +270,7 @@ function beamMesh(): THREE.Mesh {
   return beam;
 }
 
-function modelCaca(main: string, accent: string): Model {
+function hunterModel(main: string, accent: string): Model {
   const g = new THREE.Group();
   const m = flat(main);
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.2, 6, 8), m);
@@ -308,7 +308,7 @@ function modelCaca(main: string, accent: string): Model {
   return { group: g, engines };
 }
 
-function modelXucladora(): Model {
+function siphonModel(): Model {
   const g = new THREE.Group();
   const body = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), flat('#5a1a24', '#3a0a10', 0.5));
   body.scale.set(5.5, 3.6, 12);
@@ -334,7 +334,7 @@ function modelXucladora(): Model {
   return { group: g, engines, beam: beamMesh() };
 }
 
-function modelGuarda(): Model {
+function guardModel(): Model {
   const g = new THREE.Group();
   const body = new THREE.Mesh(new THREE.ConeGeometry(1.3, 7, 5), flat('#3a1424', '#5a0a14', 0.4));
   body.rotation.x = -Math.PI / 2;
@@ -364,11 +364,11 @@ export interface BrainCtx {
   player: Ship;
   far: Far;
   /** Si des d'un punt se'n veu un altre (cap roca ni nau grossa entremig). */
-  veu(a: THREE.Vector3, b: THREE.Vector3): boolean;
+  sees(a: THREE.Vector3, b: THREE.Vector3): boolean;
   /** Una guarda veu la jugadora. */
-  vista(guarda: Ship): void;
+  view(guard: Ship): void;
   /** Una guarda de patrulla ha vist la jugadora: dona l'alarma. */
-  alarma(guarda: Ship): void;
+  alarm(guard: Ship): void;
 }
 
 const FWD = new THREE.Vector3(0, 0, -1);
@@ -404,19 +404,19 @@ export class Ship {
   /** El creuer: per viatjar lluny, molt de pressa i girant poc. */
   cruising = false;
   /** Una xucladora tapada (missió del far): ja no xucla, i se'n va. */
-  tapada = false;
+  capped = false;
   /** Una guarda de patrulla, amb la llanterna (el con de la vista). */
-  llanterna?: THREE.Mesh;
+  lantern?: THREE.Mesh;
   /** 0..1: com costa de veure (la jugadora amb el Mussol, la pintura mat). */
-  sigil = 0;
+  stealth = 0;
   /** Fins quan té els motors apagats (el fibló de la Vespa): va a la deriva, no veu ni dispara. */
-  inhibida = 0;
+  stunned = 0;
   private pr = 0;
   private yr = 0;
   private rr = 0;
 
-  constructor(readonly name: string, readonly kind: Kind, readonly equip: Equip, nivell: number) {
-    this.spec = specFor(kind, nivell);
+  constructor(readonly name: string, readonly kind: Kind, readonly equip: Team, level: number) {
+    this.spec = specFor(kind, level);
     const model = modelFor(kind);
     this.obj = model.group;
     this.engines = model.engines;
@@ -432,7 +432,7 @@ export class Ship {
   }
 
   /** Canvia de nau (la jugadora, a l'hangar): un altre model i unes altres xifres. Torna sencera. */
-  equipa(model: Model, spec: Spec) {
+  equipModules(model: Model, spec: Spec) {
     this.obj.clear();
     for (const c of [...model.group.children]) this.obj.add(c);
     this.engines = model.engines;
@@ -479,7 +479,7 @@ export class Ship {
     let target = c.throttle * s.maxSpeed * this.limit;
     this.boosting = c.boost && this.boostEnergy > 0.02 && !this.cruising;
     if (this.cruising) {
-      target = CREUER;
+      target = CRUISE;
       this.boostEnergy = Math.min(1, this.boostEnergy + dt * 0.14);
     } else if (this.boosting) {
       target = s.boostSpeed * this.limit;
@@ -489,8 +489,8 @@ export class Ship {
     }
     const dv = target - this.speed;
     // (en sortir del creuer es frena de pressa, perquè no s'entri a les roques a 700)
-    const fre = this.speed > s.boostSpeed ? 420 : s.accel * 1.6;
-    this.speed += THREE.MathUtils.clamp(dv, -fre * dt, (this.cruising ? 240 : s.accel * (this.boosting ? 2 : 1)) * dt);
+    const brake = this.speed > s.boostSpeed ? 420 : s.accel * 1.6;
+    this.speed += THREE.MathUtils.clamp(dv, -brake * dt, (this.cruising ? 240 : s.accel * (this.boosting ? 2 : 1)) * dt);
     // Vol d'arcade: la velocitat segueix el morro, amb una mica de lliscament.
     const f = this.forward().multiplyScalar(this.speed);
     this.vel.lerp(f, 1 - Math.exp(-dt * 4));
@@ -500,9 +500,9 @@ export class Ship {
     if (now - this.lastHit > 3 && this.shield < s.shield) this.shield = Math.min(s.shield, this.shield + s.regen * dt);
     this.fireCd -= dt;
     const glow = 1.2 + (this.speed / s.maxSpeed) * 1.6 + (this.boosting ? 1.8 : 0);
-    const base = this.kind === 'xucladora' || this.kind === 'cantimplora' ? 4 : this.kind === 'guarda' ? 1.4 : 1.5;
-    const apagat = this.inhibida > now ? 0.15 : 1;
-    for (const e of this.engines) e.scale.setScalar(base * glow * apagat * ((e.userData.k as number | undefined) ?? 1));
+    const base = this.kind === 'siphon' || this.kind === 'cantimplora' ? 4 : this.kind === 'guard' ? 1.4 : 1.5;
+    const off = this.stunned > now ? 0.15 : 1;
+    for (const e of this.engines) e.scale.setScalar(base * glow * off * ((e.userData.k as number | undefined) ?? 1));
   }
 
   hit(dmg: number, now: number) {
@@ -522,10 +522,10 @@ export class Ship {
 }
 
 /** La velocitat del creuer. */
-export const CREUER = 700;
+export const CRUISE = 700;
 
-export function makeShip(name: string, kind: Kind, equip: Equip, nivell: number): Ship {
-  return new Ship(name, kind, equip, nivell);
+export function makeShip(name: string, kind: Kind, equip: Team, level: number): Ship {
+  return new Ship(name, kind, equip, level);
 }
 
 // ─── Pilotar cap a un punt ──────────────────────────────────────────────────
@@ -562,7 +562,7 @@ export class EscortBrain implements Brain {
     c.fire = false;
     ship.cruising = p.cruising && p.alive;
     if (!p.alive) {
-      steer(ship, ctx.far.anell.clone().add(new THREE.Vector3(80, 40, 80)));
+      steer(ship, ctx.far.ringPos.clone().add(new THREE.Vector3(80, 40, 80)));
       c.throttle = 0.4;
       c.boost = false;
       return;
@@ -590,7 +590,7 @@ export class HunterBrain implements Brain {
   private look = 0;
   private sees = false;
   /** Quan s'ha rendit (ja no la busca). */
-  perduda = false;
+  lost = false;
 
   constructor(private readonly onLost?: (ship: Ship) => void, seen?: THREE.Vector3, now = 0) {
     if (seen) {
@@ -599,7 +599,7 @@ export class HunterBrain implements Brain {
     }
   }
 
-  get veient() {
+  get seeing() {
     return this.sees;
   }
 
@@ -616,12 +616,12 @@ export class HunterBrain implements Brain {
       const toP = p.pos.clone().sub(ship.pos).normalize();
       const front = ship.forward().dot(toP) > 0.35;
       // (el sigil de la jugadora: la veuen de més a prop)
-      this.sees = p.alive && d < (recent ? 750 : 480) * (1 - p.sigil * 0.6) && (recent || front) && ctx.veu(ship.pos, p.pos);
+      this.sees = p.alive && d < (recent ? 750 : 480) * (1 - p.stealth * 0.6) && (recent || front) && ctx.sees(ship.pos, p.pos);
       if (this.sees) {
         this.seenAt = ctx.now;
         this.last.copy(p.pos);
-        this.perduda = false;
-        ctx.vista(ship);
+        this.lost = false;
+        ctx.view(ship);
       }
     }
     const since = ctx.now - this.seenAt;
@@ -642,8 +642,8 @@ export class HunterBrain implements Brain {
       c.throttle = 0.7;
       return;
     }
-    if (!this.perduda) {
-      this.perduda = true;
+    if (!this.lost) {
+      this.lost = true;
       this.onLost?.(ship);
     }
     const a = ctx.now * 0.2 + ship.tag;
@@ -660,10 +660,10 @@ export class PatrolBrain implements Brain {
   private readonly phase: number;
   private readonly dir: number;
   private look = Math.random() * 0.3;
-  static readonly ABAST = 300;
+  static readonly REACH = 300;
   static readonly CON = 0.42;
 
-  constructor(private readonly centre: THREE.Vector3, private readonly radi: number, private readonly alt: number, k: number) {
+  constructor(private readonly centre: THREE.Vector3, private readonly radius: number, private readonly alt: number, k: number) {
     this.phase = k * 2.1 + Math.random();
     this.dir = k % 2 ? 1 : -1;
   }
@@ -673,7 +673,7 @@ export class PatrolBrain implements Brain {
     c.fire = false;
     c.boost = false;
     const a = ctx.now * 0.09 * this.dir + this.phase;
-    const t = new THREE.Vector3(Math.cos(a) * this.radi, this.alt + Math.sin(a * 2) * 40, Math.sin(a) * this.radi).add(this.centre);
+    const t = new THREE.Vector3(Math.cos(a) * this.radius, this.alt + Math.sin(a * 2) * 40, Math.sin(a) * this.radius).add(this.centre);
     steer(ship, t, 2);
     c.throttle = 0.42;
     this.look -= dt;
@@ -681,7 +681,7 @@ export class PatrolBrain implements Brain {
     this.look = 0.15;
     const to = p.pos.clone().sub(ship.pos);
     const d = to.length();
-    if (d < PatrolBrain.ABAST * (1 - p.sigil * 0.6) && ship.forward().angleTo(to) < PatrolBrain.CON && ctx.veu(ship.pos, p.pos)) ctx.alarma(ship);
+    if (d < PatrolBrain.REACH * (1 - p.stealth * 0.6) && ship.forward().angleTo(to) < PatrolBrain.CON && ctx.sees(ship.pos, p.pos)) ctx.alarm(ship);
   }
 }
 
@@ -699,10 +699,10 @@ export class RetreatBrain implements Brain {
 }
 
 /** Xucladora: va cap al far, s'hi para a prop i li xucla la llum. */
-export class XucladoraBrain implements Brain {
+export class SiphonBrain implements Brain {
   private readonly slot: THREE.Vector3;
   constructor(far: Far, from: THREE.Vector3) {
-    const dir = from.clone().sub(far.anell).normalize();
+    const dir = from.clone().sub(far.ringPos).normalize();
     dir.x += (Math.random() - 0.5) * 1.2;
     dir.y += (Math.random() - 0.5) * 0.8;
     dir.z += (Math.random() - 0.5) * 1.2;
@@ -731,22 +731,22 @@ export class XucladoraBrain implements Brain {
 export class GuideBrain implements Brain {
   private next = 0;
 
-  constructor(private readonly ruta: Ruta) {}
+  constructor(private readonly route: Route) {}
 
   think(ship: Ship, _dt: number, ctx: BrainCtx) {
     const c = ship.controls;
     c.fire = false;
     c.boost = false;
-    const p = this.ruta.punts;
+    const p = this.route.points;
     while (this.next < p.length && ship.pos.distanceTo(p[this.next]!) < 30) this.next++;
-    const target = p[this.next] ?? ctx.far.anell.clone().add(new THREE.Vector3(40, 60, 120));
+    const target = p[this.next] ?? ctx.far.ringPos.clone().add(new THREE.Vector3(40, 60, 120));
     steer(ship, target, 2.4);
-    const ahead = this.next - this.ruta.passats;
+    const ahead = this.next - this.route.passed;
     const gap = ship.pos.distanceTo(ctx.player.pos);
     let throttle = 0.75;
     if (ahead >= 2 || gap > 260) throttle = 0.15;
     else if (gap < 70) throttle = 0.95;
-    if (this.next >= p.length && ship.pos.distanceTo(ctx.far.anell) < 260) throttle = 0.1;
+    if (this.next >= p.length && ship.pos.distanceTo(ctx.far.ringPos) < 260) throttle = 0.1;
     c.throttle = throttle;
   }
 }
@@ -803,10 +803,10 @@ export class PhaseGuideBrain implements Brain {
 }
 
 /** Els objectes de les missions que hi ha a l'espai: en Sis (una extractora petita de la Draga, avariada). */
-export function modelObjecte(name: string): THREE.Group {
+export function objectModel(name: string): THREE.Group {
   const g = new THREE.Group();
   if (name === 'sis') {
-    const m = instance('xucladora', { draga: '#6b6478', draga2: '#8a8296' });
+    const m = instance('siphon', { draga: '#6b6478', draga2: '#8a8296' });
     if (m) {
       m.scale.setScalar(0.32);
       g.add(m);
@@ -818,22 +818,22 @@ export function modelObjecte(name: string): THREE.Group {
     // L'ull: un llum que fa pampallugues (és avariat).
     const eye = glowSprite('#ffd166', 4);
     eye.position.set(0, 1.2, -3);
-    eye.name = 'ull';
+    eye.name = 'eye';
     g.add(eye);
   }
-  if (name === 'capsula') {
+  if (name === 'capsule') {
     // Una càpsula de miners a la deriva (una Llavor groga), amb la balisa d'auxili.
-    const m = instance('llavor', { coral: '#ffd166' });
+    const m = instance('seed', { coral: '#ffd166' });
     if (m) {
       m.scale.setScalar(0.9);
       g.add(m);
     } else g.add(new THREE.Mesh(new THREE.SphereGeometry(1.4, 10, 8), flat('#ece8f6')));
     const sos = glowSprite('#ff6a5a', 5);
     sos.position.set(0, 2, 0);
-    sos.name = 'ull';
+    sos.name = 'eye';
     g.add(sos);
   }
-  if (name === 'diposit') {
+  if (name === 'tank') {
     // Un dipòsit d'aire abandonat: un cilindre gros amb cèrcols (l'Escarabat el pot arrossegar).
     const tank = new THREE.Mesh(new THREE.CapsuleGeometry(3.2, 9, 4, 12), flat('#9a93bf'));
     tank.rotation.x = Math.PI / 2;
@@ -843,12 +843,12 @@ export function modelObjecte(name: string): THREE.Group {
       c.position.z = z;
       g.add(c);
     }
-    const llum = glowSprite('#7ef0d0', 4);
-    llum.position.set(0, 3.6, 0);
-    llum.name = 'ull';
-    g.add(llum);
+    const light = glowSprite('#7ef0d0', 4);
+    light.position.set(0, 3.6, 0);
+    light.name = 'eye';
+    g.add(light);
   }
-  if (name === 'antena') {
+  if (name === 'antenna') {
     // Una antena de la Kessel (els seus ulls a l'espai): un pal, una parabòlica i un llum vermell.
     const base = new THREE.Mesh(new THREE.CylinderGeometry(4, 5, 3, 8), flat('#5c1c27'));
     g.add(base);
@@ -861,17 +861,17 @@ export function modelObjecte(name: string): THREE.Group {
     plat.rotation.x = -Math.PI / 2.4;
     g.add(plat);
     for (const sx of [-1, 1]) {
-      const placa = new THREE.Mesh(new THREE.BoxGeometry(9, 0.4, 4), flat('#2e2850'));
-      placa.position.set(sx * 7, 8, 0);
-      g.add(placa);
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(9, 0.4, 4), flat('#2e2850'));
+      plate.position.set(sx * 7, 8, 0);
+      g.add(plate);
     }
-    const llum = glowSprite('#ff6a5a', 6);
-    llum.position.set(0, 28, 0);
-    llum.name = 'ull';
-    g.add(llum);    // (el lloc és el mig del pal: on s'apunta)
+    const light = glowSprite('#ff6a5a', 6);
+    light.position.set(0, 28, 0);
+    light.name = 'eye';
+    g.add(light);    // (el lloc és el mig del pal: on s'apunta)
     for (const c of g.children) c.position.y -= 12;
   }
-  if (name === 'bomba') {
+  if (name === 'bomb') {
     // Una bomba de la gola de la Draga: un cilindre gros, amb anells que fan llum vermella i una canonada.
     const cos = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 22, 12), flat('#6b2430'));
     cos.rotation.x = Math.PI / 2;
@@ -882,15 +882,15 @@ export function modelObjecte(name: string): THREE.Group {
       g.add(c);
     }
     for (const sz of [-1, 1]) {
-      const tapa = new THREE.Mesh(new THREE.CylinderGeometry(6, 9, 3, 12), flat('#2e2850'));
-      tapa.rotation.x = Math.PI / 2;
-      tapa.position.z = sz * 12.5;
-      tapa.scale.y = sz;
-      g.add(tapa);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(6, 9, 3, 12), flat('#2e2850'));
+      cap.rotation.x = Math.PI / 2;
+      cap.position.z = sz * 12.5;
+      cap.scale.y = sz;
+      g.add(cap);
     }
-    const llum = glowSprite('#ff6a5a', 10);
-    llum.name = 'ull';
-    g.add(llum);
+    const light = glowSprite('#ff6a5a', 10);
+    light.name = 'eye';
+    g.add(light);
   }
   return g;
 }

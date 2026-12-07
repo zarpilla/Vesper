@@ -8,13 +8,13 @@
  */
 import type { Controls } from './ships';
 
-export type Device = 'teclat' | 'comandament' | 'tactil';
+export type Device = 'keyboard' | 'gamepad' | 'touch';
 
 export interface Frame extends Controls {
   interact: boolean;
   pause: boolean;
-  creuer: boolean;
-  mapa: boolean;
+  cruise: boolean;
+  map: boolean;
 }
 
 const clamp = (v: number, a = -1, b = 1) => Math.max(a, Math.min(b, v));
@@ -27,17 +27,17 @@ export class Input {
   mouseSteer = true;
   invert = false;
   throttle = 0.6;
-  device: Device = 'teclat';
+  device: Device = 'keyboard';
   private readonly stick = { id: -1, ox: 0, oy: 0, x: 0, y: 0 };
   private readonly touchBtn = { boost: false, interact: false, fire: false };
   private padPrev: boolean[] = [];
 
-  constructor(el: HTMLElement, touch: { base: HTMLElement; knob: HTMLElement; boost: HTMLElement; act: HTMLElement; creuer: HTMLElement; mapa: HTMLElement; fiblo?: HTMLElement }) {
+  constructor(el: HTMLElement, touch: { base: HTMLElement; knob: HTMLElement; boost: HTMLElement; act: HTMLElement; cruise: HTMLElement; map: HTMLElement; sting?: HTMLElement }) {
     addEventListener('keydown', (e) => {
       if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
       if (!e.repeat) this.edges.add(e.code);
       this.keys.add(e.code);
-      this.device = 'teclat';
+      this.device = 'keyboard';
       if (e.code === 'KeyM' && !e.repeat) this.mouseSteer = !this.mouseSteer;
       if (e.code === 'KeyY' && !e.repeat) this.invert = !this.invert;
     });
@@ -58,7 +58,7 @@ export class Input {
         this.mouse.x = clamp((e.clientX - r.left - r.width / 2) / s);
         this.mouse.y = clamp((e.clientY - r.top - r.height / 2) / s);
         this.mouse.active = true;
-        this.device = 'teclat';
+        this.device = 'keyboard';
       } else if (e.pointerId === this.stick.id) {
         this.stick.x = clamp((e.clientX - this.stick.ox) / 60);
         this.stick.y = clamp((e.clientY - this.stick.oy) / 60);
@@ -71,8 +71,8 @@ export class Input {
         if (e.button === 2) this.mouse.boost = true;
         return;
       }
-      this.device = 'tactil';
-      document.body.classList.add('tactil');
+      this.device = 'touch';
+      document.body.classList.add('touch');
       if (e.clientX < innerWidth * 0.55 && this.stick.id < 0) {
         this.stick.id = e.pointerId;
         this.stick.ox = e.clientX;
@@ -103,8 +103,8 @@ export class Input {
         e.stopPropagation();
         this.edges.add(edge);
       });
-    tap(touch.creuer, 'touch-creuer');
-    tap(touch.mapa, 'touch-mapa');
+    tap(touch.cruise, 'touch-creuer');
+    tap(touch.map, 'touch-mapa');
     const hold = (b: HTMLElement, key: 'boost' | 'interact' | 'fire') => {
       b.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
@@ -122,7 +122,7 @@ export class Input {
     };
     hold(touch.boost, 'boost');
     hold(touch.act, 'interact');
-    if (touch.fiblo) hold(touch.fiblo, 'fire');
+    if (touch.sting) hold(touch.sting, 'fire');
   }
 
   /** Esborra els tocs pendents (en sortir del menú, que el clic de «Vola» no compti). */
@@ -133,7 +133,7 @@ export class Input {
 
   read(dt: number): Frame {
     const k = this.keys;
-    const f: Frame = { pitch: 0, yaw: 0, roll: 0, throttle: this.throttle, boost: false, fire: false, interact: false, pause: false, creuer: false, mapa: false };
+    const f: Frame = { pitch: 0, yaw: 0, roll: 0, throttle: this.throttle, boost: false, fire: false, interact: false, pause: false, cruise: false, map: false };
 
     if (k.has('KeyW')) this.throttle = clamp(this.throttle + dt * 0.8, 0, 1);
     if (k.has('KeyS')) this.throttle = clamp(this.throttle - dt * 0.8, 0, 1);
@@ -145,7 +145,7 @@ export class Input {
     if (k.has('ArrowDown')) f.pitch -= 1;
     if (k.has('ShiftLeft') || k.has('ShiftRight') || this.mouse.boost) f.boost = true;
     if (k.has('Space') || this.mouse.fire) f.fire = true;
-    if (this.mouseSteer && this.mouse.active && this.device === 'teclat') {
+    if (this.mouseSteer && this.mouse.active && this.device === 'keyboard') {
       f.yaw += dead(this.mouse.x, 0.06);
       f.pitch -= dead(this.mouse.y, 0.06);
     }
@@ -158,8 +158,8 @@ export class Input {
       const bv = (i: number) => p.buttons[i]?.value ?? 0;
       const lx = dead(ax(0), 0.15), ly = dead(ax(1), 0.15), rx = dead(ax(2), 0.2);
       const any = lx || ly || rx || p.buttons.some((b) => b.pressed);
-      if (any) this.device = 'comandament';
-      if (this.device !== 'comandament') continue;
+      if (any) this.device = 'gamepad';
+      if (this.device !== 'gamepad') continue;
       f.yaw += lx;
       f.pitch -= ly;
       f.roll += rx;
@@ -171,13 +171,13 @@ export class Input {
       const now = p.buttons.map((b) => b.pressed);
       if (now[0] && !this.padPrev[0]) f.interact = true;
       if (now[9] && !this.padPrev[9]) f.pause = true;
-      if (now[3] && !this.padPrev[3]) f.creuer = true;
-      if (now[8] && !this.padPrev[8]) f.mapa = true;
+      if (now[3] && !this.padPrev[3]) f.cruise = true;
+      if (now[8] && !this.padPrev[8]) f.map = true;
       this.padPrev = now;
       break;
     }
 
-    if (this.device === 'tactil') {
+    if (this.device === 'touch') {
       f.yaw += this.stick.x;
       f.pitch -= this.stick.y;
       f.throttle = 0.75;
@@ -185,7 +185,7 @@ export class Input {
       f.fire ||= this.touchBtn.fire;
     }
 
-    f.throttle = this.device === 'tactil' ? f.throttle : this.throttle;
+    f.throttle = this.device === 'touch' ? f.throttle : this.throttle;
     if (this.invert) f.pitch = -f.pitch;
     f.pitch = clamp(f.pitch);
     f.yaw = clamp(f.yaw);
@@ -193,8 +193,8 @@ export class Input {
     const e = this.edges;
     if (e.has('KeyE') || e.has('KeyF') || e.has('Enter') || e.has('touch-act')) f.interact = true;
     if (e.has('Escape') || e.has('KeyP')) f.pause = true;
-    if (e.has('KeyC') || e.has('touch-creuer')) f.creuer = true;
-    if (e.has('Tab') || e.has('touch-mapa')) f.mapa = true;
+    if (e.has('KeyC') || e.has('touch-creuer')) f.cruise = true;
+    if (e.has('Tab') || e.has('touch-mapa')) f.map = true;
     e.clear();
     return f;
   }

@@ -1,0 +1,10 @@
+{
+  "title": "Anells",
+  "summary": "Dotze anells de llum, en eslàlom, al camp de proves. Passa'ls tots, en ordre, tan de pressa com puguis.",
+  "objectives": {
+    "rings": "Passa pels dotze anells, en ordre."
+  },
+  "radio": {
+    "iri-sim-rings": "Simulador, {callsign}. Dotze anells. No pensis en el rellotge: pensa en el següent anell."
+  }
+}

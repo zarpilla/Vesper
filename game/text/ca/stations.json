@@ -1,0 +1,17 @@
+{
+  "moll7": {
+    "name": "Moll 7 · Terra-2",
+    "from": "del Moll 7",
+    "to": "al Moll 7"
+  },
+  "rovell": {
+    "name": "Estació Rovell",
+    "from": "de l'Estació Rovell",
+    "to": "a l'Estació Rovell"
+  },
+  "beacon": {
+    "name": "Far de Ferrum",
+    "from": "del far de Ferrum",
+    "to": "al far de Ferrum"
+  }
+}

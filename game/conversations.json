@@ -1,0 +1,218 @@
+{
+  "_": "Les converses de l'hangar: les diu la ràdio de l'estació quan passa alguna cosa (vegeu vol/src/converses.ts). Cada una surt un cop, si no és `repeat`. `when`: new (partida nova), done (una missió), captured, module (has guanyat el primer mòdul), patch (la Vet t'ha reparat la nau). `at`: només en aquesta estació. `blocking`: no t'enlaires fins que s'acaba. Les opcions amb `does` demanen una cosa al joc (patch). `lines` diu qui parla a cada línia (null: el narrador); el text és a game/text/<idioma>/conversations.json, a la mateixa posició.",
+  "conversations": [
+    {
+      "id": "welcome",
+      "at": "moll7",
+      "when": {
+        "new": true
+      },
+      "blocking": true,
+      "node": "arrival"
+    },
+    {
+      "id": "patch",
+      "when": {
+        "patch": true
+      },
+      "repeat": true,
+      "node": "patch"
+    },
+    {
+      "id": "captured",
+      "when": {
+        "captured": true
+      },
+      "repeat": true,
+      "node": "captured"
+    },
+    {
+      "id": "simulator",
+      "when": {
+        "done": "four-years"
+      },
+      "node": "simulator"
+    },
+    {
+      "id": "beacon-first",
+      "at": "beacon",
+      "node": "beacon-first"
+    },
+    {
+      "id": "rovell-first",
+      "at": "rovell",
+      "node": "rovell-first"
+    },
+    {
+      "id": "module-first",
+      "when": {
+        "module": true
+      },
+      "node": "module"
+    },
+    {
+      "id": "announcement",
+      "when": {
+        "done": "canisters"
+      },
+      "node": "announcement"
+    },
+    {
+      "id": "draga-empty",
+      "when": {
+        "done": "maw"
+      },
+      "node": "maw"
+    }
+  ],
+  "nodes": {
+    "arrival": {
+      "lines": [
+        null,
+        "iri",
+        "vet",
+        "iri"
+      ],
+      "options": [
+        {
+          "setState": {
+            "callsign": "Gavina"
+          },
+          "lines": [
+            "iri",
+            "vet"
+          ],
+          "goTo": "arrival-box"
+        },
+        {
+          "setState": {
+            "callsign": "Espurna"
+          },
+          "lines": [
+            "iri"
+          ],
+          "goTo": "arrival-box"
+        },
+        {
+          "setState": {
+            "callsign": "Rovell"
+          },
+          "lines": [
+            "vet",
+            "iri"
+          ],
+          "goTo": "arrival-box"
+        }
+      ]
+    },
+    "arrival-box": {
+      "lines": [
+        "vet",
+        "vet"
+      ],
+      "options": [
+        {
+          "setState": {
+            "object": "tape"
+          },
+          "lines": [
+            "vet"
+          ],
+          "goTo": "arrival-end"
+        },
+        {
+          "setState": {
+            "object": "light"
+          },
+          "lines": [
+            "vet"
+          ],
+          "goTo": "arrival-end"
+        },
+        {
+          "setState": {
+            "object": "screw"
+          },
+          "lines": [
+            "vet",
+            "vet"
+          ],
+          "goTo": "arrival-end"
+        }
+      ]
+    },
+    "arrival-end": {
+      "lines": [
+        "iri",
+        "iri"
+      ]
+    },
+    "patch": {
+      "lines": [
+        "vet",
+        "vet"
+      ],
+      "options": [
+        {
+          "does": "patch",
+          "lines": [
+            "vet"
+          ],
+          "end": true
+        },
+        {
+          "lines": [
+            "vet"
+          ],
+          "end": true
+        }
+      ]
+    },
+    "captured": {
+      "lines": [
+        "vet",
+        "iri"
+      ]
+    },
+    "simulator": {
+      "lines": [
+        "iri",
+        "iri",
+        "vet"
+      ]
+    },
+    "beacon-first": {
+      "lines": [
+        "mar",
+        "mar"
+      ]
+    },
+    "rovell-first": {
+      "lines": [
+        "control",
+        "juana"
+      ]
+    },
+    "module": {
+      "lines": [
+        "vet",
+        "vet"
+      ]
+    },
+    "announcement": {
+      "lines": [
+        "vet",
+        "iri",
+        "vet"
+      ]
+    },
+    "maw": {
+      "lines": [
+        "iri",
+        "vet",
+        "iri",
+        "vet"
+      ]
+    }
+  }
+}

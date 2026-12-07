@@ -17,17 +17,18 @@ import * as THREE from 'three';
 import type { Frame } from './input';
 import { planetTex } from './models';
 import type { Ship } from './ships';
+import { t } from './text';
 
 /** La mida del terreny (la part jugable és la del mig, `JUGABLE`). */
-const MIDA = 12000;
+const SIZE = 12000;
 const SEG = 480;
-const JUGABLE = 3900;
+const PLAYABLE = 3900;
 /** Per sobre d'aquesta altura es torna a l'espai. */
-export const SOSTRE = 2000;
+export const CEILING = 2000;
 const G = 3.4;
-const NUVOL_BAIX = 900;
-const NUVOL_ALT = 1250;
-const AIGUA = 30;
+const CLOUD_LOW = 900;
+const CLOUD_HIGH = 1250;
+const WATER = 30;
 const UP = new THREE.Vector3(0, 1, 0);
 
 // ─── Soroll ─────────────────────────────────────────────────────────────────
@@ -73,12 +74,12 @@ const smooth = (a: number, b: number, v: number) => {
 // ─── La regió: la Vila Tèbia, el canó del riu i la serralada de la Kessel ──────
 
 /** El riu (el canó): la x del centre a cada z. */
-const riuX = (z: number) => 620 * Math.sin(z / 1300 + 0.4) + 240 * Math.sin(z / 470 + 1.3);
-const VILA = new THREE.Vector3(1400, 230, 900);
-const TORRE = new THREE.Vector3(-1300, 0, -2600);
+const riverX = (z: number) => 620 * Math.sin(z / 1300 + 0.4) + 240 * Math.sin(z / 470 + 1.3);
+const VILLAGE = new THREE.Vector3(1400, 230, 900);
+const TOWER = new THREE.Vector3(-1300, 0, -2600);
 const PAD_R = 16;
 
-function alcadaBase(x: number, z: number): number {
+function baseHeight(x: number, z: number): number {
   let h = 210 + 110 * fbm(x / 1600 + 3.1, z / 1600 - 1.7, 5) + 16 * fbm(x / 170, z / 170, 3);
   // Les muntanyes de les vores (amaguen el final del món).
   const e = Math.max(Math.abs(x), Math.abs(z));
@@ -90,25 +91,25 @@ function alcadaBase(x: number, z: number): number {
 }
 
 /** L'altura del terreny (la funció que fa la malla; per xocar es fa servir la malla mateixa, `Superficie.alcada`). */
-function alcadaTerreny(x: number, z: number): number {
-  let h = alcadaBase(x, z);
+function terrainHeight(x: number, z: number): number {
+  let h = baseHeight(x, z);
   // El canó del riu.
-  const d = Math.abs(x - riuX(z)) + 40 * fbm(x / 300, z / 300, 2);
-  const fons = 18 + 5 * fbm(x / 90, z / 90, 2);
-  h = fons + (h - fons) * smooth(55, 250, d);
+  const d = Math.abs(x - riverX(z)) + 40 * fbm(x / 300, z / 300, 2);
+  const background = 18 + 5 * fbm(x / 90, z / 90, 2);
+  h = background + (h - background) * smooth(55, 250, d);
   // L'altiplà de la vila (pla).
-  const dv = Math.hypot(x - VILA.x, z - VILA.z);
-  h = VILA.y + (h - VILA.y) * smooth(230, 460, dv);
+  const dv = Math.hypot(x - VILLAGE.x, z - VILLAGE.z);
+  h = VILLAGE.y + (h - VILLAGE.y) * smooth(230, 460, dv);
   // El turó de la torre (una mica aplanat).
-  const dt = Math.hypot(x - TORRE.x, z - TORRE.z);
-  const ht = alcadaBase(TORRE.x, TORRE.z);
+  const dt = Math.hypot(x - TOWER.x, z - TOWER.z);
+  const ht = baseHeight(TOWER.x, TOWER.z);
   h = ht + (h - ht) * smooth(40, 140, dt);
   return h;
 }
 
 // ─── Textures fetes amb codi ──────────────────────────────────────────────────
 
-function texturaDetall(): THREE.Texture {
+function detailTexture(): THREE.Texture {
   const n = 256, c = document.createElement('canvas');
   c.width = c.height = n;
   const g = c.getContext('2d')!;
@@ -132,13 +133,13 @@ function texturaDetall(): THREE.Texture {
   g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(MIDA / 24, MIDA / 24);
+  t.repeat.set(SIZE / 24, SIZE / 24);
   t.anisotropy = 8;
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
 
-function texturaNuvol(): THREE.Texture {
+function cloudTexture(): THREE.Texture {
   const n = 128, c = document.createElement('canvas');
   c.width = c.height = n;
   const g = c.getContext('2d')!;
@@ -158,74 +159,74 @@ function texturaNuvol(): THREE.Texture {
 
 // ─── Els dos estats de la lluna ─────────────────────────────────────────────
 
-interface Clima {
-  zenit: string;
-  horitzo: string;
-  boira: [number, number];
-  estrelles: number;
-  sol: number;
+interface Weather {
+  zenith: string;
+  horizon: string;
+  fog: [number, number];
+  stars: number;
+  sun: number;
 }
-const HUMIDA: Clima = { zenit: '#4e4a8a', horitzo: '#c8c0dc', boira: [500, 7500], estrelles: 0, sol: 2.6 };
-const SECA: Clima = { zenit: '#120f26', horitzo: '#b39a9c', boira: [1200, 11000], estrelles: 0.7, sol: 3.4 };
-const COLOR_NUVOL = new THREE.Color('#ebe6f2');
+const WET: Weather = { zenith: '#4e4a8a', horizon: '#c8c0dc', fog: [500, 7500], stars: 0, sun: 2.6 };
+const DRY: Weather = { zenith: '#120f26', horizon: '#b39a9c', fog: [1200, 11000], stars: 0.7, sun: 3.4 };
+const CLOUD_COLOR = new THREE.Color('#ebe6f2');
 
-export interface PasSuperficie {
-  avis: string | null;
+export interface SurfaceStep {
+  warning: string | null;
   /** Un cop (0..1, per sacsejar la càmera). */
-  xoc: number;
-  aterra: boolean;
-  surt: boolean;
+  crash: number;
+  land: boolean;
+  leave: boolean;
 }
 
-export class Superficie {
+export class Surface {
   readonly scene = new THREE.Scene();
-  nuvols: boolean;
+  clouds: boolean;
   /** On cal aterrar (el centre de la plataforma). */
   readonly pad = new THREE.Vector3();
-  private readonly alcades = new Float32Array((SEG + 1) * (SEG + 1));
-  private readonly terreny: THREE.Mesh;
-  private readonly cel: THREE.Mesh;
-  private readonly celMat: THREE.ShaderMaterial;
-  private readonly fixos = new THREE.Group();
-  private readonly capaNuvols = new THREE.Group();
-  private readonly aigua: THREE.Mesh;
-  private readonly pluja: THREE.LineSegments;
-  private readonly plujaPos: Float32Array;
-  private readonly pols: THREE.Points;
-  private readonly polsPos: Float32Array;
-  private readonly estrelles: THREE.Points;
-  private readonly raigTorre: THREE.Mesh;
-  private readonly llumTorre: THREE.Mesh;
-  private readonly raigPad: THREE.Mesh;
+  private readonly heights = new Float32Array((SEG + 1) * (SEG + 1));
+  private readonly terrain: THREE.Mesh;
+  private readonly sky: THREE.Mesh;
+  private readonly skyMat: THREE.ShaderMaterial;
+  private readonly fixed = new THREE.Group();
+  private readonly cloudLayer = new THREE.Group();
+  private readonly water: THREE.Mesh;
+  private readonly rain: THREE.LineSegments;
+  private readonly rainPos: Float32Array;
+  private readonly dust: THREE.Points;
+  private readonly dustCloudPos: Float32Array;
+  private readonly stars: THREE.Points;
+  private readonly towerBeam: THREE.Mesh;
+  private readonly towerLight: THREE.Mesh;
+  private readonly padBeam: THREE.Mesh;
   private readonly ferrumMat: THREE.MeshStandardMaterial;
-  private readonly sol: THREE.DirectionalLight;
+  private readonly sun: THREE.DirectionalLight;
   private readonly hemi: THREE.HemisphereLight;
   private readonly fog: THREE.Fog;
-  private clima: Clima = HUMIDA;
+  private weather: Weather = WET;
   private vy = 0;
-  private aterrada: { pos: THREE.Vector3; gas0: number | null; t: number; pad: boolean } | null = null;
+  private landed: { pos: THREE.Vector3; gas0: number | null; t: number; pad: boolean } | null = null;
   private t = 0;
 
-  constructor(nuvols: boolean) {
-    this.nuvols = nuvols;
+  constructor(clouds: boolean) {
+    this.clouds = clouds;
     const s = this.scene;
     this.fog = new THREE.Fog('#c8c0dc', 500, 7500);
     s.fog = this.fog;
-    const solDir = new THREE.Vector3(-0.62, 0.3, 0.72).normalize();
-    this.sol = new THREE.DirectionalLight('#ffe2c8', 2.6);
-    this.sol.position.copy(solDir).multiplyScalar(100);
-    s.add(this.sol);
+    const sunDirection = new THREE.Vector3(-0.62, 0.3, 0.72).normalize();
+    this.sun = new THREE.DirectionalLight('#ffe2c8', 2.6);
+    this.sun.position.copy(sunDirection).multiplyScalar(100);
+    s.add(this.sun);
     this.hemi = new THREE.HemisphereLight('#a99fd0', '#3a3044', 0.9);
     s.add(this.hemi);
 
     // El cel: un degradat de l'horitzó al zenit, amb el sol (i el blanc de dins dels núvols).
-    this.celMat = new THREE.ShaderMaterial({
+    this.skyMat = new THREE.ShaderMaterial({
       uniforms: {
         uZenit: { value: new THREE.Color() },
         uHoritzo: { value: new THREE.Color() },
-        uSol: { value: solDir },
+        uSol: { value: sunDirection },
         uBlanc: { value: 0 },
-        uNuvol: { value: COLOR_NUVOL },
+        uNuvol: { value: CLOUD_COLOR },
       },
       vertexShader: `varying vec3 vD; void main() { vD = normalize((modelMatrix * vec4(position, 1.0)).xyz - cameraPosition);
         gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); }`,
@@ -240,9 +241,9 @@ export class Superficie {
       depthWrite: false,
       fog: false,
     });
-    this.cel = new THREE.Mesh(new THREE.SphereGeometry(60000, 32, 16), this.celMat);
-    this.cel.renderOrder = -2;
-    s.add(this.cel);
+    this.sky = new THREE.Mesh(new THREE.SphereGeometry(60000, 32, 16), this.skyMat);
+    this.sky.renderOrder = -2;
+    s.add(this.sky);
 
     // Les estrelles (només es veuen amb el cel prim).
     const sp: number[] = [];
@@ -252,9 +253,9 @@ export class Superficie {
     }
     const sg = new THREE.BufferGeometry();
     sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
-    this.estrelles = new THREE.Points(sg, new THREE.PointsMaterial({ color: '#ece8f6', size: 1.6, sizeAttenuation: false, fog: false, transparent: true, depthWrite: false }));
-    this.estrelles.renderOrder = -1;
-    s.add(this.estrelles);
+    this.stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: '#ece8f6', size: 1.6, sizeAttenuation: false, fog: false, transparent: true, depthWrite: false }));
+    this.stars.renderOrder = -1;
+    s.add(this.stars);
 
     // Ferrum, enorme al cel (la Lluna Tèbia en té la meitat del cel).
     const ferrumTex = planetTex('ferrum');
@@ -265,190 +266,190 @@ export class Superficie {
     ferrum.rotation.set(0.4, 2.1, 0.2);
     ferrum.renderOrder = -1;
     s.add(ferrum);
-    this.fixos.add(this.cel, this.estrelles, ferrum);
-    s.add(this.fixos);
+    this.fixed.add(this.sky, this.stars, ferrum);
+    s.add(this.fixed);
 
     // El terreny.
-    const geo = new THREE.PlaneGeometry(MIDA, MIDA, SEG, SEG);
+    const geo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < pos.count; i++) {
-      const h = alcadaTerreny(pos.getX(i), pos.getZ(i));
+      const h = terrainHeight(pos.getX(i), pos.getZ(i));
       pos.setY(i, h);
-      this.alcades[i] = h;
+      this.heights[i] = h;
     }
     geo.computeVertexNormals();
     geo.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(pos.count * 3), 3));
-    this.terreny = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, map: texturaDetall(), roughness: 1, metalness: 0 }));
-    s.add(this.terreny);
+    this.terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, map: detailTexture(), roughness: 1, metalness: 0 }));
+    s.add(this.terrain);
     // Més enllà del terreny, una plana dins la boira (perquè no s'acabi el món a l'horitzó).
-    const vora = new THREE.Mesh(new THREE.RingGeometry(5800, 60000, 64, 1), new THREE.MeshStandardMaterial({ color: '#5d5470', roughness: 1 }));
-    vora.rotation.x = -Math.PI / 2;
-    vora.position.y = 300;
-    s.add(vora);
+    const edge = new THREE.Mesh(new THREE.RingGeometry(5800, 60000, 64, 1), new THREE.MeshStandardMaterial({ color: '#5d5470', roughness: 1 }));
+    edge.rotation.x = -Math.PI / 2;
+    edge.position.y = 300;
+    s.add(edge);
 
     // L'aigua del riu (amb núvols).
-    this.aigua = new THREE.Mesh(
-      new THREE.PlaneGeometry(MIDA, MIDA),
+    this.water = new THREE.Mesh(
+      new THREE.PlaneGeometry(SIZE, SIZE),
       new THREE.MeshStandardMaterial({ color: '#3a5a72', roughness: 0.12, metalness: 0.2, transparent: true, opacity: 0.88 }),
     );
-    this.aigua.rotation.x = -Math.PI / 2;
-    this.aigua.position.y = AIGUA;
-    s.add(this.aigua);
+    this.water.rotation.x = -Math.PI / 2;
+    this.water.position.y = WATER;
+    s.add(this.water);
 
     // La capa de núvols: trossos (no un sostre sencer), perquè des de sota es vegi el cel entre mig.
-    const nt = texturaNuvol();
+    const nt = cloudTexture();
     for (let i = 0; i < 340; i++) {
-      const m = new THREE.SpriteMaterial({ map: nt, color: COLOR_NUVOL, transparent: true, opacity: 0.9, depthWrite: false });
+      const m = new THREE.SpriteMaterial({ map: nt, color: CLOUD_COLOR, transparent: true, opacity: 0.9, depthWrite: false });
       const sp = new THREE.Sprite(m);
       const x = (hash(i, 21) - 0.5) * 14000, z = (hash(i, 22) - 0.5) * 14000;
       // (més espessos al voltant d'on s'entra, perquè la travessa sigui de debò)
-      sp.position.set(x, NUVOL_BAIX + hash(i, 23) * (NUVOL_ALT - NUVOL_BAIX), z);
+      sp.position.set(x, CLOUD_LOW + hash(i, 23) * (CLOUD_HIGH - CLOUD_LOW), z);
       const sc = 500 + hash(i, 24) * 800;
       sp.scale.set(sc * 1.6, sc, 1);
-      this.capaNuvols.add(sp);
+      this.cloudLayer.add(sp);
     }
-    s.add(this.capaNuvols);
+    s.add(this.cloudLayer);
 
     // La pluja: ratlles al voltant de la càmera.
-    this.plujaPos = new Float32Array(1400 * 6);
+    this.rainPos = new Float32Array(1400 * 6);
     for (let i = 0; i < 1400; i++) {
       const x = (hash(i, 31) - 0.5) * 300, y = hash(i, 32) * 200, z = (hash(i, 33) - 0.5) * 300;
-      this.plujaPos.set([x, y, z, x - 0.4, y - 3.5, z], i * 6);
+      this.rainPos.set([x, y, z, x - 0.4, y - 3.5, z], i * 6);
     }
     const pg = new THREE.BufferGeometry();
-    pg.setAttribute('position', new THREE.BufferAttribute(this.plujaPos, 3));
-    this.pluja = new THREE.LineSegments(pg, new THREE.LineBasicMaterial({ color: '#c9d4ec', transparent: true, opacity: 0.35, depthWrite: false }));
-    this.pluja.frustumCulled = false;
-    s.add(this.pluja);
+    pg.setAttribute('position', new THREE.BufferAttribute(this.rainPos, 3));
+    this.rain = new THREE.LineSegments(pg, new THREE.LineBasicMaterial({ color: '#c9d4ec', transparent: true, opacity: 0.35, depthWrite: false }));
+    this.rain.frustumCulled = false;
+    s.add(this.rain);
 
     // La pols (seca).
-    this.polsPos = new Float32Array(900 * 3);
-    for (let i = 0; i < 900; i++) this.polsPos.set([(hash(i, 41) - 0.5) * 400, (hash(i, 42) - 0.5) * 160, (hash(i, 43) - 0.5) * 400], i * 3);
+    this.dustCloudPos = new Float32Array(900 * 3);
+    for (let i = 0; i < 900; i++) this.dustCloudPos.set([(hash(i, 41) - 0.5) * 400, (hash(i, 42) - 0.5) * 160, (hash(i, 43) - 0.5) * 400], i * 3);
     const dg = new THREE.BufferGeometry();
-    dg.setAttribute('position', new THREE.BufferAttribute(this.polsPos, 3));
-    this.pols = new THREE.Points(dg, new THREE.PointsMaterial({ color: '#d8c2b8', size: 0.3, transparent: true, opacity: 0.55, depthWrite: false }));
-    this.pols.frustumCulled = false;
-    s.add(this.pols);
+    dg.setAttribute('position', new THREE.BufferAttribute(this.dustCloudPos, 3));
+    this.dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: '#d8c2b8', size: 0.3, transparent: true, opacity: 0.55, depthWrite: false }));
+    this.dust.frustumCulled = false;
+    s.add(this.dust);
 
     // La vila: la plataforma, cúpules i cisternes.
-    this.pad.set(VILA.x, VILA.y + 1.6, VILA.z);
-    const metall = new THREE.MeshStandardMaterial({ color: '#4a4652', roughness: 0.6, metalness: 0.5 });
-    const blanc = new THREE.MeshStandardMaterial({ color: '#cfc9d6', roughness: 0.8 });
-    const pad = new THREE.Mesh(new THREE.CylinderGeometry(PAD_R, PAD_R + 2, 1.6, 40), metall);
-    pad.position.set(VILA.x, VILA.y + 0.8, VILA.z);
+    this.pad.set(VILLAGE.x, VILLAGE.y + 1.6, VILLAGE.z);
+    const metal = new THREE.MeshStandardMaterial({ color: '#4a4652', roughness: 0.6, metalness: 0.5 });
+    const target = new THREE.MeshStandardMaterial({ color: '#cfc9d6', roughness: 0.8 });
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(PAD_R, PAD_R + 2, 1.6, 40), metal);
+    pad.position.set(VILLAGE.x, VILLAGE.y + 0.8, VILLAGE.z);
     s.add(pad);
-    const cercle = new THREE.Mesh(new THREE.RingGeometry(PAD_R - 3, PAD_R - 2, 48), new THREE.MeshBasicMaterial({ color: '#7ef0d0' }));
-    cercle.rotation.x = -Math.PI / 2;
-    cercle.position.set(VILA.x, VILA.y + 1.65, VILA.z);
-    s.add(cercle);
+    const circle = new THREE.Mesh(new THREE.RingGeometry(PAD_R - 3, PAD_R - 2, 48), new THREE.MeshBasicMaterial({ color: '#7ef0d0' }));
+    circle.rotation.x = -Math.PI / 2;
+    circle.position.set(VILLAGE.x, VILLAGE.y + 1.65, VILLAGE.z);
+    s.add(circle);
     for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2;
       const l = new THREE.Mesh(new THREE.SphereGeometry(0.45, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffd166' }));
-      l.position.set(VILA.x + Math.cos(a) * (PAD_R + 0.5), VILA.y + 1.8, VILA.z + Math.sin(a) * (PAD_R + 0.5));
+      l.position.set(VILLAGE.x + Math.cos(a) * (PAD_R + 0.5), VILLAGE.y + 1.8, VILLAGE.z + Math.sin(a) * (PAD_R + 0.5));
       s.add(l);
     }
-    const raigGeo = new THREE.CylinderGeometry(8.5, 8.5, 1, 20, 1, true);
-    raigGeo.translate(0, 0.5, 0);
-    this.raigPad = new THREE.Mesh(raigGeo, new THREE.MeshBasicMaterial({ color: '#7ef0d0', transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-    this.raigPad.position.set(VILA.x, VILA.y + 1.6, VILA.z);
-    this.raigPad.scale.y = 160;
-    s.add(this.raigPad);
+    const beamGeo = new THREE.CylinderGeometry(8.5, 8.5, 1, 20, 1, true);
+    beamGeo.translate(0, 0.5, 0);
+    this.padBeam = new THREE.Mesh(beamGeo, new THREE.MeshBasicMaterial({ color: '#7ef0d0', transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    this.padBeam.position.set(VILLAGE.x, VILLAGE.y + 1.6, VILLAGE.z);
+    this.padBeam.scale.y = 160;
+    s.add(this.padBeam);
     for (let i = 0; i < 9; i++) {
       const a = 0.4 + (i / 9) * Math.PI * 1.7, r = 95 + hash(i, 51) * 90;
-      const x = VILA.x + Math.cos(a) * r, z = VILA.z + Math.sin(a) * r;
+      const x = VILLAGE.x + Math.cos(a) * r, z = VILLAGE.z + Math.sin(a) * r;
       if (i % 3 === 2) {
         // Una cisterna (amb el nivell de l'aigua pintat: on és seca, buida).
-        const c = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 26, 24), blanc);
-        c.position.set(x, VILA.y + 13, z);
+        const c = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 26, 24), target);
+        c.position.set(x, VILLAGE.y + 13, z);
         s.add(c);
-        const tapa = new THREE.Mesh(new THREE.SphereGeometry(9, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2), metall);
-        tapa.position.set(x, VILA.y + 26, z);
-        s.add(tapa);
+        const capMesh = new THREE.Mesh(new THREE.SphereGeometry(9, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2), metal);
+        capMesh.position.set(x, VILLAGE.y + 26, z);
+        s.add(capMesh);
       } else {
         const r2 = 14 + hash(i, 52) * 14;
-        const d = new THREE.Mesh(new THREE.SphereGeometry(r2, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), blanc);
-        d.position.set(x, VILA.y - 1, z);
+        const d = new THREE.Mesh(new THREE.SphereGeometry(r2, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), target);
+        d.position.set(x, VILLAGE.y - 1, z);
         s.add(d);
         const fin = new THREE.Mesh(new THREE.SphereGeometry(1.2, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffcf8a' }));
-        fin.position.set(x + r2 * 0.7, VILA.y + r2 * 0.45, z);
+        fin.position.set(x + r2 * 0.7, VILLAGE.y + r2 * 0.45, z);
         s.add(fin);
       }
     }
 
     // La torre de la Kessel, a la serralada: amb la lluna seca, envia l'aire cap amunt.
-    const th = alcadaBase(TORRE.x, TORRE.z);
-    TORRE.y = th;
-    const vermell = new THREE.MeshStandardMaterial({ color: '#3a2a30', roughness: 0.7, metalness: 0.4 });
+    const th = baseHeight(TOWER.x, TOWER.z);
+    TOWER.y = th;
+    const red = new THREE.MeshStandardMaterial({ color: '#3a2a30', roughness: 0.7, metalness: 0.4 });
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
-      const pota = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 4, 170, 8), vermell);
-      pota.position.set(TORRE.x + Math.cos(a) * 14, th + 85, TORRE.z + Math.sin(a) * 14);
-      pota.rotation.set(Math.sin(a) * 0.08, 0, -Math.cos(a) * 0.08);
-      s.add(pota);
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 4, 170, 8), red);
+      leg.position.set(TOWER.x + Math.cos(a) * 14, th + 85, TOWER.z + Math.sin(a) * 14);
+      leg.rotation.set(Math.sin(a) * 0.08, 0, -Math.cos(a) * 0.08);
+      s.add(leg);
     }
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(26, 12, 22, 16), vermell);
-    cap.position.set(TORRE.x, th + 175, TORRE.z);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(26, 12, 22, 16), red);
+    cap.position.set(TOWER.x, th + 175, TOWER.z);
     s.add(cap);
-    this.llumTorre = new THREE.Mesh(new THREE.TorusGeometry(26, 2.4, 8, 32), new THREE.MeshBasicMaterial({ color: '#e0564a' }));
-    this.llumTorre.rotation.x = Math.PI / 2;
-    this.llumTorre.position.set(TORRE.x, th + 187, TORRE.z);
-    s.add(this.llumTorre);
+    this.towerLight = new THREE.Mesh(new THREE.TorusGeometry(26, 2.4, 8, 32), new THREE.MeshBasicMaterial({ color: '#e0564a' }));
+    this.towerLight.rotation.x = Math.PI / 2;
+    this.towerLight.position.set(TOWER.x, th + 187, TOWER.z);
+    s.add(this.towerLight);
     const tg = new THREE.CylinderGeometry(60, 20, 1, 16, 1, true);
     tg.translate(0, 0.5, 0);
-    this.raigTorre = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ color: '#ff8a7d', transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
-    this.raigTorre.position.set(TORRE.x, th + 190, TORRE.z);
-    this.raigTorre.scale.y = 6000;
-    s.add(this.raigTorre);
+    this.towerBeam = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ color: '#ff8a7d', transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    this.towerBeam.position.set(TOWER.x, th + 190, TOWER.z);
+    this.towerBeam.scale.y = 6000;
+    s.add(this.towerBeam);
 
-    this.posaClima(nuvols);
+    this.setWeather(clouds);
   }
 
   /** Canvia d'estat (amb núvols o seca): cel, boira, colors del terreny, aigua, pluja, pols i la torre. */
-  posaClima(nuvols: boolean) {
-    this.nuvols = nuvols;
-    const c = (this.clima = nuvols ? HUMIDA : SECA);
-    (this.celMat.uniforms.uZenit!.value as THREE.Color).set(c.zenit);
-    (this.celMat.uniforms.uHoritzo!.value as THREE.Color).set(c.horitzo);
-    (this.estrelles.material as THREE.PointsMaterial).opacity = c.estrelles;
-    this.estrelles.visible = c.estrelles > 0;
-    this.sol.intensity = c.sol;
-    this.hemi.color.set(nuvols ? '#b0a8d8' : '#9a8aa0');
-    this.hemi.intensity = nuvols ? 1.0 : 0.6;
-    this.capaNuvols.visible = nuvols;
-    this.aigua.visible = nuvols;
-    this.pluja.visible = nuvols;
-    this.pols.visible = !nuvols;
-    this.raigTorre.visible = !nuvols;
-    (this.llumTorre.material as THREE.MeshBasicMaterial).color.set(nuvols ? '#5a2a2a' : '#ff6a5a');
-    this.pinta(nuvols);
+  setWeather(clouds: boolean) {
+    this.clouds = clouds;
+    const c = (this.weather = clouds ? WET : DRY);
+    (this.skyMat.uniforms.uZenit!.value as THREE.Color).set(c.zenith);
+    (this.skyMat.uniforms.uHoritzo!.value as THREE.Color).set(c.horizon);
+    (this.stars.material as THREE.PointsMaterial).opacity = c.stars;
+    this.stars.visible = c.stars > 0;
+    this.sun.intensity = c.sun;
+    this.hemi.color.set(clouds ? '#b0a8d8' : '#9a8aa0');
+    this.hemi.intensity = clouds ? 1.0 : 0.6;
+    this.cloudLayer.visible = clouds;
+    this.water.visible = clouds;
+    this.rain.visible = clouds;
+    this.dust.visible = !clouds;
+    this.towerBeam.visible = !clouds;
+    (this.towerLight.material as THREE.MeshBasicMaterial).color.set(clouds ? '#5a2a2a' : '#ff6a5a');
+    this.paint(clouds);
   }
 
-  private pinta(humida: boolean) {
-    const geo = this.terreny.geometry, pos = geo.attributes.position as THREE.BufferAttribute;
+  private paint(wet: boolean) {
+    const geo = this.terrain.geometry, pos = geo.attributes.position as THREE.BufferAttribute;
     const nor = geo.attributes.normal as THREE.BufferAttribute, col = geo.attributes.color as THREE.BufferAttribute;
-    const pols = new THREE.Color(humida ? '#8a84a6' : '#a8949c');
-    const roca = new THREE.Color('#5a5068'), fosca = new THREE.Color('#3a3346');
-    const liquen = new THREE.Color(humida ? '#5c7a70' : '#8c7e74');
-    const llit = new THREE.Color(humida ? '#4a4658' : '#ddd5da');
-    const vila = new THREE.Color('#77708a');
+    const dust = new THREE.Color(wet ? '#8a84a6' : '#a8949c');
+    const rock = new THREE.Color('#5a5068'), darkColor = new THREE.Color('#3a3346');
+    const lichen = new THREE.Color(wet ? '#5c7a70' : '#8c7e74');
+    const bed = new THREE.Color(wet ? '#4a4658' : '#ddd5da');
+    const village = new THREE.Color('#77708a');
     const c = new THREE.Color();
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), pend = 1 - nor.getY(i);
       const n = fbm(x / 420, z / 420, 3);
-      c.copy(pols);
+      c.copy(dust);
       // (les planes baixes: líquens si plou; morts si no)
-      c.lerp(liquen, smooth(0.0, 0.35, n) * smooth(330, 230, y) * smooth(0.12, 0.04, pend) * 0.8);
-      c.lerp(roca, smooth(0.18, 0.42, pend));
-      c.lerp(fosca, smooth(0.45, 0.7, pend) * 0.7);
+      c.lerp(lichen, smooth(0.0, 0.35, n) * smooth(330, 230, y) * smooth(0.12, 0.04, pend) * 0.8);
+      c.lerp(rock, smooth(0.18, 0.42, pend));
+      c.lerp(darkColor, smooth(0.45, 0.7, pend) * 0.7);
       // El llit del riu: mullat o una crosta de sal (amb esquerdes).
-      const d = Math.abs(x - riuX(z));
-      const llitK = smooth(95, 45, d) * smooth(60, 30, y);
-      if (llitK > 0) {
-        const esquerda = humida ? 1 : 0.82 + 0.18 * smooth(0.04, 0.1, Math.abs(fbm(x / 14, z / 14, 2)));
-        c.lerp(llit, llitK).multiplyScalar(1 - llitK * (1 - esquerda));
+      const d = Math.abs(x - riverX(z));
+      const bedK = smooth(95, 45, d) * smooth(60, 30, y);
+      if (bedK > 0) {
+        const left = wet ? 1 : 0.82 + 0.18 * smooth(0.04, 0.1, Math.abs(fbm(x / 14, z / 14, 2)));
+        c.lerp(bed, bedK).multiplyScalar(1 - bedK * (1 - left));
       }
-      c.lerp(vila, smooth(260, 200, Math.hypot(x - VILA.x, z - VILA.z)) * 0.7);
+      c.lerp(village, smooth(260, 200, Math.hypot(x - VILLAGE.x, z - VILLAGE.z)) * 0.7);
       c.multiplyScalar(0.88 + 0.22 * (n * 0.5 + 0.5));
       col.setXYZ(i, c.r, c.g, c.b);
     }
@@ -456,38 +457,38 @@ export class Superficie {
   }
 
   /** L'altura del terreny en un punt (la de la malla, interpolada). */
-  alcada(x: number, z: number): number {
-    const fx = THREE.MathUtils.clamp((x + MIDA / 2) / (MIDA / SEG), 0, SEG - 1e-3);
-    const fz = THREE.MathUtils.clamp((z + MIDA / 2) / (MIDA / SEG), 0, SEG - 1e-3);
+  height(x: number, z: number): number {
+    const fx = THREE.MathUtils.clamp((x + SIZE / 2) / (SIZE / SEG), 0, SEG - 1e-3);
+    const fz = THREE.MathUtils.clamp((z + SIZE / 2) / (SIZE / SEG), 0, SEG - 1e-3);
     const ix = Math.floor(fx), iz = Math.floor(fz), u = fx - ix, v = fz - iz;
-    const a = this.alcades[iz * (SEG + 1) + ix]!, b = this.alcades[iz * (SEG + 1) + ix + 1]!;
-    const c = this.alcades[(iz + 1) * (SEG + 1) + ix]!, d = this.alcades[(iz + 1) * (SEG + 1) + ix + 1]!;
+    const a = this.heights[iz * (SEG + 1) + ix]!, b = this.heights[iz * (SEG + 1) + ix + 1]!;
+    const c = this.heights[(iz + 1) * (SEG + 1) + ix]!, d = this.heights[(iz + 1) * (SEG + 1) + ix + 1]!;
     // (els triangles de PlaneGeometry: a-c-b i c-d-b)
     return u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
   }
 
-  private altura(p: THREE.Vector3): number {
-    return p.y - Math.max(this.alcada(p.x, p.z), this.aigua.visible ? AIGUA : -1e9);
+  private altitude(p: THREE.Vector3): number {
+    return p.y - Math.max(this.height(p.x, p.z), this.water.visible ? WATER : -1e9);
   }
 
   /** Posa la nau on s'arriba de l'espai: per sobre dels núvols, mirant cap a la vila i baixant una mica. */
-  entra(p: Ship) {
+  enter(p: Ship) {
     const from = new THREE.Vector3(-2200, 1500, 3400);
-    p.place(from, VILA.clone().add(new THREE.Vector3(0, 700, 0)));
+    p.place(from, VILLAGE.clone().add(new THREE.Vector3(0, 700, 0)));
     p.speed = 80;
     p.vel.copy(p.forward()).multiplyScalar(80);
     this.vy = 0;
-    this.aterrada = null;
+    this.landed = null;
   }
 
   /** Un pas: el vol amb gravetat, aterrar i xocar. */
-  step(dt: number, now: number, p: Ship, f: Frame): PasSuperficie {
+  step(dt: number, now: number, p: Ship, f: Frame): SurfaceStep {
     this.t += dt;
-    const r: PasSuperficie = { avis: null, xoc: 0, aterra: false, surt: false };
+    const r: SurfaceStep = { warning: null, crash: 0, land: false, leave: false };
     const belly = Math.max(1.4, p.spec.radius * 0.5);
 
-    if (this.aterrada) {
-      const a = this.aterrada;
+    if (this.landed) {
+      const a = this.landed;
       a.t += dt;
       a.gas0 ??= f.throttle;
       const fh = p.forward().setY(0);
@@ -502,14 +503,14 @@ export class Superficie {
       p.update(0, now);
       this.vy = 0;
       if (f.throttle > a.gas0 + 0.12 && a.t > 0.8) {
-        this.aterrada = null;
+        this.landed = null;
         this.vy = 7;
-        r.avis = 'Enlairant…';
+        r.warning = t('ui.world.surface.takingOff');
         return r;
       }
-      r.avis = a.pad
-        ? 'A la plataforma de la Vila Tèbia · W per enlairar-te · per tornar a l\'espai, puja per sobre dels núvols'
-        : 'A terra · W per enlairar-te';
+      r.warning = a.pad
+        ? t('ui.world.surface.onPad')
+        : t('ui.world.surface.onGround');
       return r;
     }
 
@@ -527,8 +528,8 @@ export class Superficie {
       p.obj.quaternion.slerp(q, 1 - Math.exp(-dt * 2.5 * susp));
     }
     // En suspensió, els propulsors aguanten gairebé tot el pes; amunt/avall hi afegeix o en treu.
-    const empenta = susp * (G * 0.86 + pitchIn * 6.5);
-    this.vy += (-G * susp + empenta) * dt;
+    const push = susp * (G * 0.86 + pitchIn * 6.5);
+    this.vy += (-G * susp + push) * dt;
     this.vy *= Math.exp(-dt * (0.5 + 2.5 * lift));
     p.obj.position.y += this.vy * dt;
     // A prop de la plataforma i a poc a poc, el raig t'estira cap al centre (com a les estacions).
@@ -540,39 +541,39 @@ export class Superficie {
     }
 
     // Els límits de la regió: una paret tova.
-    const lim = JUGABLE;
-    let fora = false;
+    const lim = PLAYABLE;
+    let outside = false;
     for (const ax of ['x', 'z'] as const) {
       const v = p.obj.position[ax];
       if (Math.abs(v) > lim) {
         p.obj.position[ax] = Math.sign(v) * (lim + (Math.abs(v) - lim) * 0.9);
-        fora = true;
+        outside = true;
       }
     }
 
     // A terra.
-    const sol = Math.max(this.alcada(p.pos.x, p.pos.z), this.aigua.visible ? AIGUA - 1 : -1e9);
-    const sota = sol + belly;
-    if (p.pos.y < sota) {
-      const caiguda = -(p.vel.y + this.vy);
-      const horit = Math.hypot(p.vel.x, p.vel.z);
+    const sun = Math.max(this.height(p.pos.x, p.pos.z), this.water.visible ? WATER - 1 : -1e9);
+    const below = sun + belly;
+    if (p.pos.y < below) {
+      const fall = -(p.vel.y + this.vy);
+      const horiz = Math.hypot(p.vel.x, p.vel.z);
       const dPad = Math.hypot(p.pos.x - this.pad.x, p.pos.z - this.pad.z);
-      const enPad = dPad < PAD_R;
-      const e = 6, nx = this.alcada(p.pos.x + e, p.pos.z) - this.alcada(p.pos.x - e, p.pos.z), nz = this.alcada(p.pos.x, p.pos.z + e) - this.alcada(p.pos.x, p.pos.z - e);
-      const pla = Math.hypot(nx, nz) / (2 * e) < 0.2;
-      const aigua = this.aigua.visible && sol <= AIGUA;
-      p.obj.position.y = sota;
-      if (caiguda < 5.5 && horit < 10 && (enPad || (pla && !aigua))) {
-        this.aterrada = { pos: new THREE.Vector3(p.pos.x, (enPad ? this.pad.y : sol) + belly, p.pos.z), gas0: null, t: 0, pad: enPad };
-        r.aterra = true;
+      const onPad = dPad < PAD_R;
+      const e = 6, nx = this.height(p.pos.x + e, p.pos.z) - this.height(p.pos.x - e, p.pos.z), nz = this.height(p.pos.x, p.pos.z + e) - this.height(p.pos.x, p.pos.z - e);
+      const shot = Math.hypot(nx, nz) / (2 * e) < 0.2;
+      const water = this.water.visible && sun <= WATER;
+      p.obj.position.y = below;
+      if (fall < 5.5 && horiz < 10 && (onPad || (shot && !water))) {
+        this.landed = { pos: new THREE.Vector3(p.pos.x, (onPad ? this.pad.y : sun) + belly, p.pos.z), gas0: null, t: 0, pad: onPad };
+        r.land = true;
         return r;
       }
-      const cop = caiguda + horit * 0.25;
+      const cop = fall + horiz * 0.25;
       if (cop > 4) {
         p.hit(Math.min(60, cop * 1.6), now);
-        r.xoc = Math.min(1.2, cop / 25);
+        r.crash = Math.min(1.2, cop / 25);
       }
-      this.vy = Math.max(this.vy, Math.max(2, caiguda * 0.35));
+      this.vy = Math.max(this.vy, Math.max(2, fall * 0.35));
       p.vel.y = Math.max(p.vel.y, 0);
       p.speed *= 0.85;
       // (el morro cap amunt, perquè no s'hi torni a clavar)
@@ -580,38 +581,38 @@ export class Superficie {
     }
     p.obj.updateMatrixWorld();
 
-    if (p.pos.y > SOSTRE) r.surt = true;
-    const alt = Math.round(this.altura(p.pos));
+    if (p.pos.y > CEILING) r.leave = true;
+    const alt = Math.round(this.altitude(p.pos));
     const vs = p.vel.y + this.vy;
     const dPad = Math.round(Math.hypot(p.pos.x - this.pad.x, p.pos.z - this.pad.z));
-    if (fora) r.avis = 'Més enllà no: gira, o puja per tornar a l\'espai';
+    if (outside) r.warning = t('ui.world.surface.outside');
     else if (susp > 0.5)
-      r.avis = `Suspensió · altura ${alt} m · vertical ${vs.toFixed(1)} m/s · amunt/avall per pujar i baixar${dPad < 120 ? ' · toca la plataforma a poc a poc' : ''}`;
-    else if (alt < 60 || dPad < 400) r.avis = `Altura ${alt} m · per aterrar, frena (S) i baixa a poc a poc`;
+      r.warning = t('ui.world.surface.hover', { alt, vs: vs.toFixed(1) }) + (dPad < 120 ? t('ui.world.surface.hoverNearPad') : '');
+    else if (alt < 60 || dPad < 400) r.warning = t('ui.world.surface.landHint', { alt });
     return r;
   }
 
   /** Abans de dibuixar: el cel segueix la càmera; els núvols de dins, la pluja i la pols. */
   update(dt: number, cam: THREE.Camera) {
     const cp = cam.position;
-    this.fixos.position.copy(cp);
+    this.fixed.position.copy(cp);
     // Dins la capa de núvols, tot blanc.
-    const dins = this.nuvols ? smooth(NUVOL_BAIX - 120, NUVOL_BAIX + 60, cp.y) * smooth(NUVOL_ALT + 140, NUVOL_ALT - 40, cp.y) : 0;
-    const [n0, f0] = this.clima.boira;
-    this.fog.near = n0 * (1 - dins);
-    this.fog.far = f0 + (380 - f0) * dins;
-    this.fog.color.set(this.clima.horitzo).lerp(COLOR_NUVOL, dins);
-    this.celMat.uniforms.uBlanc!.value = dins * 0.95;
-    this.ferrumMat.opacity = 1 - dins;
-    (this.estrelles.material as THREE.PointsMaterial).opacity = this.clima.estrelles * (1 - dins);
+    const inside = this.clouds ? smooth(CLOUD_LOW - 120, CLOUD_LOW + 60, cp.y) * smooth(CLOUD_HIGH + 140, CLOUD_HIGH - 40, cp.y) : 0;
+    const [n0, f0] = this.weather.fog;
+    this.fog.near = n0 * (1 - inside);
+    this.fog.far = f0 + (380 - f0) * inside;
+    this.fog.color.set(this.weather.horizon).lerp(CLOUD_COLOR, inside);
+    this.skyMat.uniforms.uBlanc!.value = inside * 0.95;
+    this.ferrumMat.opacity = 1 - inside;
+    (this.stars.material as THREE.PointsMaterial).opacity = this.weather.stars * (1 - inside);
     // (per sobre dels núvols, el cel és més fosc: s'hi veu més l'espai)
-    const sobre = this.nuvols ? smooth(NUVOL_ALT, SOSTRE, cp.y) : 0;
-    (this.celMat.uniforms.uZenit!.value as THREE.Color).set(this.clima.zenit).lerp(new THREE.Color('#1a163a'), sobre * 0.6);
+    const above = this.clouds ? smooth(CLOUD_HIGH, CEILING, cp.y) : 0;
+    (this.skyMat.uniforms.uZenit!.value as THREE.Color).set(this.weather.zenith).lerp(new THREE.Color('#1a163a'), above * 0.6);
 
-    if (this.pluja.visible) {
-      const sota = smooth(NUVOL_BAIX, NUVOL_BAIX - 200, cp.y);
-      (this.pluja.material as THREE.LineBasicMaterial).opacity = 0.35 * sota;
-      const a = this.plujaPos;
+    if (this.rain.visible) {
+      const below = smooth(CLOUD_LOW, CLOUD_LOW - 200, cp.y);
+      (this.rain.material as THREE.LineBasicMaterial).opacity = 0.35 * below;
+      const a = this.rainPos;
       for (let i = 0; i < a.length; i += 6) {
         a[i + 1]! -= 70 * dt;
         a[i + 4]! -= 70 * dt;
@@ -620,28 +621,28 @@ export class Superficie {
           a[i + 4]! += 200;
         }
       }
-      this.pluja.geometry.attributes.position!.needsUpdate = true;
-      this.pluja.position.set(cp.x, cp.y, cp.z);
+      this.rain.geometry.attributes.position!.needsUpdate = true;
+      this.rain.position.set(cp.x, cp.y, cp.z);
     }
-    if (this.pols.visible) {
-      const a = this.polsPos;
+    if (this.dust.visible) {
+      const a = this.dustCloudPos;
       for (let i = 0; i < a.length; i += 3) {
         a[i]! += 9 * dt;
         a[i + 2]! += 3 * dt;
         if (a[i]! > 200) a[i]! -= 400;
         if (a[i + 2]! > 200) a[i + 2]! -= 400;
       }
-      this.pols.geometry.attributes.position!.needsUpdate = true;
-      this.pols.position.copy(cp);
+      this.dust.geometry.attributes.position!.needsUpdate = true;
+      this.dust.position.copy(cp);
     }
     // El raig de la plataforma batega una mica; la torre, quan xucla, també.
-    (this.raigPad.material as THREE.MeshBasicMaterial).opacity = 0.11 + 0.05 * Math.sin(this.t * 3);
-    if (this.raigTorre.visible) (this.raigTorre.material as THREE.MeshBasicMaterial).opacity = 0.12 + 0.04 * Math.sin(this.t * 1.7);
+    (this.padBeam.material as THREE.MeshBasicMaterial).opacity = 0.11 + 0.05 * Math.sin(this.t * 3);
+    if (this.towerBeam.visible) (this.towerBeam.material as THREE.MeshBasicMaterial).opacity = 0.12 + 0.04 * Math.sin(this.t * 1.7);
   }
 
   /** La càmera no pot entrar sota terra. */
-  limitaCamera(cam: THREE.Camera) {
-    const g = this.alcada(cam.position.x, cam.position.z) + 2.5;
+  limitCamera(cam: THREE.Camera) {
+    const g = this.height(cam.position.x, cam.position.z) + 2.5;
     if (cam.position.y < g) cam.position.y = g;
   }
 }

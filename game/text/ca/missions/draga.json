@@ -1,0 +1,37 @@
+{
+  "title": "Vuit vàlvules",
+  "summary": "La Draga és a la Lluna Gris, amb vuit dipòsits plens de l'aire de la Lluna Tèbia. Arriba-hi d'amagat per l'escull, obre les vàlvules sense que les patrulles et vegin, entra a l'hangar per la vàlvula mestra, i fuig entre les roques fins a la Cantimplora.",
+  "objectives": {
+    "reef": "Travessa l'escull fins a la Draga. Les patrulles porten llanterna: no t'hi posis davant",
+    "valves": "Obre les vuit vàlvules dels dipòsits (les rodes grogues). Si et veuen, amaga't",
+    "hangar": "Entra a l'hangar de babord i atura't a la plataforma vermella (a menys de 6)",
+    "master": "Obre la vàlvula mestra, al fons de l'hangar",
+    "flee": "Fuig! Surt de l'hangar i amaga't entre les roques de l'escull fins que et perdin",
+    "dock": "La Cantimplora t'espera darrere l'escull: acobla't a la mànega"
+  },
+  "radio": {
+    "juana-d-call": "{callsign}, la Draga és a la Lluna Gris. Davant té un escull de roques: és el camí per arribar-hi sense que et vegin.",
+    "vet-d-call": "Nosaltres t'esperarem amb la Cantimplora darrere l'escull. Porta la clau anglesa. És broma: ja la porto jo.",
+    "iri-d-hello": "Aquí és. La Draga. Mira quina boca. S'està bevent la Lluna Gris.",
+    "vet-d-lanterns": "Les patrulles porten llanterna. On no hi arriba la llum, no et veuen. I les roques, i la mateixa Draga, també tapen.",
+    "iri-d-plan": "No volem fer mal a ningú: només obrir aixetes. Que l'aire torni on era.",
+    "vet-d-rocks": "Ves de roca en roca. Mira el radar: el con groc és on mira cada patrulla.",
+    "vet-d-valves": "Ja hi ets. Els dipòsits són al llom. Cada un té una roda groga: acosta-t'hi i prem E.",
+    "iri-d-one": "Una! Mira com surt l'aire. Ve de la Lluna Tèbia, i hi torna.",
+    "kessel-d-pressure": "Pont de la Draga: hi ha una pèrdua de pressió als dipòsits. Que algú ho miri, si us plau.",
+    "vet-d-rings": "Ja ho saben. Però no saben on ets. No et deixis veure.",
+    "iri-d-hint": "Les rodes grogues: quatre a cada banda dels dipòsits.",
+    "vet-d-master": "Totes vuit! Ara la mestra: és dins de l'hangar de babord, al fons. Si l'obres, no la poden tancar.",
+    "iri-d-hangar": "Entra a poc a poc i atura't a la plataforma vermella. Les guardes de dins dormen.",
+    "vet-d-inside": "Dins de la Draga. Ningú ho ha fet mai. La mestra és la roda grossa del fons.",
+    "kessel-d-alarm": "Alarma general. Hi ha un intrús a l'hangar. Totes les guardes, ara. Ara.",
+    "vet-d-flee": "Fet! Ara surt d'aquí i fica't a l'escull. Corre!",
+    "iri-d-rocks": "A les roques, {callsign}! Si no et veuen, no et poden seguir.",
+    "kessel-d-investors": "Expliqueu-me com ho dic als inversors. No, de fet, no m'ho expliqueu.",
+    "vet-d-lost": "T'han perdut. Vine cap a la Cantimplora, darrere l'escull, i acobla't.",
+    "juana-d-moon": "La Lluna Tèbia ha recuperat aire. Molt. Les dades em fan pampallugues.",
+    "kessel-d-cost": "Interessant. Ho apuntaré com a cost operatiu. I us apuntaré a vosaltres.",
+    "iri-d-end": "Ens ha apuntat. Bé: així sabrà com ens diem.",
+    "vet-d-just-case": "He guardat una roda groga. Per si de cas."
+  }
+}

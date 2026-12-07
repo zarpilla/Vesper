@@ -1,0 +1,171 @@
+{
+  "id": "ferrum-beacon",
+  "season": "breathe",
+  "number": 6,
+  "type": "story",
+  "station": "rovell",
+  "start": {
+    "place": "ferrum-approach",
+    "facing": "ferrum-beacon",
+    "radio": [
+      "iri-hello",
+      "vet-vibration",
+      "iri-checkup",
+      "vet-four"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    },
+    {
+      "role": "helper",
+      "bot": "iri"
+    },
+    {
+      "role": "shield",
+      "bot": "vet"
+    },
+    {
+      "role": "tow",
+      "bot": "tomas"
+    }
+  ],
+  "phases": [
+    {
+      "id": "arrive",
+      "doneWhen": {
+        "zone": "ferrum-beacon",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-loses-light",
+            "iri-contacts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cap",
+      "waves": [
+        {
+          "at": 3,
+          "ships": {
+            "siphon": 3
+          },
+          "from": "helix"
+        },
+        {
+          "at": 50,
+          "ships": {
+            "siphon": 2,
+            "guard": 3
+          },
+          "from": "helix"
+        }
+      ],
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "vet-f-caps"
+          ]
+        },
+        {
+          "at": 22,
+          "radio": [
+            "kessel-good-morning",
+            "kessel-audit",
+            "iri-audit"
+          ]
+        },
+        {
+          "at": 53,
+          "radio": [
+            "vet-stinging",
+            "iri-vesper"
+          ]
+        },
+        {
+          "when": {
+            "beaconLight": "ferrum-beacon",
+            "lessThan": 35
+          },
+          "radio": [
+            "vet-half-gas"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "wavesDone": true
+      },
+      "failWhen": {
+        "beaconLight": "ferrum-beacon",
+        "lessThan": 1
+      },
+      "onFail": {
+        "radio": [
+          "iri-off",
+          "vet-screws"
+        ],
+        "effects": [
+          {
+            "beaconLight": "ferrum-beacon",
+            "set": 60
+          }
+        ],
+        "backTo": "cap"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-clean"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "doneWhen": {
+        "interaction": "ferrum-beacon-ring"
+      }
+    },
+    {
+      "id": "land",
+      "doneWhen": {
+        "land": "beacon-pad",
+        "speed": 6
+      }
+    }
+  ],
+  "onEnd": [
+    {
+      "beaconLight": "ferrum-beacon",
+      "set": 100
+    },
+    {
+      "radio": [
+        "iri-light-green",
+        "kessel-cost",
+        "vet-noted"
+      ]
+    },
+    {
+      "give": {
+        "credits": 400,
+        "merit": 3,
+        "module": "reflector-shield"
+      }
+    }
+  ],
+  "call": [
+    "iri-f-call"
+  ]
+}

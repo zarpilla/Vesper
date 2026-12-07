@@ -1,0 +1,224 @@
+{
+  "you": "Tu",
+  "youInSeat": "tu",
+  "defaultShip": "La nau",
+  "botShip": "{ship} ({name})",
+  "defaults": {
+    "callsign": "pilot"
+  },
+  "roles": {
+    "pilot": "Pilot",
+    "decoy": "Esquer",
+    "shield": "Escut",
+    "tow": "Remolc",
+    "guide": "Guia",
+    "helper": "Ajuda",
+    "measure": "Mesura"
+  },
+  "controls": "\n  <div><h3>Ratolí i teclat</h3>El ratolí apunta: com més lluny del centre, més gira.<br>\n  <kbd>W</kbd> <kbd>S</kbd> gas · <kbd>A</kbd> <kbd>D</kbd> rodolar<br>\n  Clic dret o <kbd>Maj</kbd> turbo · <kbd>E</kbd> activa<br>Clic o <kbd>Espai</kbd> dispara (només si et disparen) o pica (la Vespa)<br><kbd>C</kbd> creuer · <kbd>Tab</kbd> mapa · <kbd>Esc</kbd> pausa<br>\n  <kbd>M</kbd> ratolí sí/no · <kbd>Y</kbd> inverteix · <kbd>N</kbd> so</div>\n  <div><h3>Comandament</h3>Palanca esquerra apunta<br>Palanca dreta rodola<br>\n  <kbd>LT</kbd> o <kbd>RT</kbd> turbo · <kbd>LB</kbd> <kbd>RB</kbd> gas<br><kbd>A</kbd> activa · <kbd>X</kbd> dispara · <kbd>Y</kbd> creuer · <kbd>Back</kbd> mapa</div>\n  <div><h3>Pantalla tàctil</h3>Un dit a l'esquerra apunta<br>Botons a la dreta: turbo, activa, creuer i mapa (i «Dispara» quan et disparen)</div>",
+  "sound": {
+    "off": "So apagat (N)",
+    "on": "So encès (N)"
+  },
+  "how": {
+    "keyboard": "Prem E",
+    "gamepad": "Prem A",
+    "touch": "Toca «Activa»"
+  },
+  "keys": {
+    "act": {
+      "keyboard": "E",
+      "gamepad": "A",
+      "touch": "Toca «Activa»"
+    },
+    "fire": {
+      "keyboard": "clic o Espai",
+      "gamepad": "X",
+      "touch": "Dispara"
+    },
+    "cruise": {
+      "keyboard": "C",
+      "gamepad": "Y",
+      "touch": "Creuer"
+    },
+    "gas": {
+      "keyboard": "W",
+      "gamepad": "RB",
+      "touch": "Activa"
+    }
+  },
+  "trip": {
+    "title": "Cap a: {mission}",
+    "objective": "Ves a: {place}. Obre el mapa amb Tab; per anar lluny, el creuer (C).",
+    "free": "De viatge"
+  },
+  "free": {
+    "story": "La història continua al tauler {station}: aterra-hi (Tab per al mapa; C, el creuer).",
+    "oneJob": "Hi ha {n} missió als taulers de les estacions: aterra en una i mira-la (Tab per al mapa).",
+    "manyJobs": "Hi ha {n} missions als taulers de les estacions: aterra en una i mira-la (Tab per al mapa).",
+    "allDone": "Ja has fet totes les missions que hi ha. Vola lliure: les que vénen, aviat."
+  },
+  "return": {
+    "banner": "Feina feta: torna a una estació",
+    "large": "Feina feta. Torna a una estació i amarra-t'hi (frena a les rodalies i E) per cobrar. Tab, el mapa",
+    "small": "Feina feta. Torna a una estació i aterra a la plataforma per cobrar. Tab, el mapa; C, el creuer",
+    "base": "{station} · torna-hi per cobrar"
+  },
+  "menu": {
+    "testSub": "Prototip · prova de la missió {mission} (sense viatge)",
+    "fly": "Vola",
+    "backToSeason": "Torna a la temporada",
+    "sub": "Prototip · Temporada 1, «Respira»",
+    "start": "Comença",
+    "continue": "Continua",
+    "now": "Ara: {mission}",
+    "story": "La història: {mission}",
+    "seasonEnd": "Fi de la temporada (de moment)",
+    "atBoard": " (Al tauler {station}.)",
+    "allDone": "Has fet totes les missions de la història que hi ha. Als taulers de les estacions hi ha encàrrecs, o pots volar lliure.",
+    "seat": "{role}: <b>{who}</b>",
+    "bot": "{name} (bot)",
+    "confirmRestart": "Tornar a començar la temporada? Es perd el que has fet (l'indicatiu, les decisions, els crèdits)."
+  },
+  "countdown": {
+    "mouse": "{n} · centra el ratolí"
+  },
+  "prompt": {
+    "noFirstShot": "No disparem primer: només si et disparen",
+    "ringFast": "Massa de pressa: l'anell no compta (cal menys de {vmax}). Frena amb S i torna-hi.",
+    "wrongShip": "{why} per a aquesta missió: canvia de nau en un hangar",
+    "work": "{how} {action}",
+    "cap": "{how} per tapar-li la boca a la xucladora",
+    "measuring": "{action}… {pct}%",
+    "measureBack": "Torna al punt: la feina s'atura si te n'allunyes",
+    "landZone": "{place}: {m} m · velocitat {v} (cal menys de {vmax}{brake})",
+    "landZoneBrake": ": frena amb S",
+    "seen": "Et veuen: posa roques entremig",
+    "hidden": "Amagada: {s} de {total} s sense que et vegin",
+    "targetInRange": "{target} a tret: dispara ({key})",
+    "shotAt": "Et disparen: ara et pots defensar ({key})",
+    "exitBeam": "El raig d'aproximació et treu a fora…",
+    "cruise": "Creuer · {key} per sortir-ne"
+  },
+  "approach": {
+    "banner": "Raig d'aproximació",
+    "status": "{place} · {m} m · velocitat {v} de {vmax} · {what}",
+    "pulling": "el raig t'estira",
+    "blocked": "hi ha alguna cosa entremig",
+    "face": "encara la plataforma"
+  },
+  "mooring": {
+    "brake": "{station} · frena per amarrar-te (menys de 15)",
+    "moor": "{station} · {how} per amarrar-te i anar a l'hangar"
+  },
+  "landing": {
+    "landing": "Aterrant…",
+    "onPad": "A la plataforma",
+    "station": "{station} · {key} per a l'hangar · {gas} per enlairar-te",
+    "takeOff": "A la plataforma · {gas} per enlairar-te"
+  },
+  "control": {
+    "escaped": "T'has escapat del control",
+    "stopCruise": "Control de la Kessel!",
+    "banner": "Control de la Kessel",
+    "captured": "La Kessel s'ha quedat {ship}, la teva nau (amb els mòduls). La Junta t'ha portat {station}{gull}. La recuperes quan acabis una missió, o pagant 80 ₡.",
+    "capturedGull": ", amb una Gavina"
+  },
+  "cruise": {
+    "notNow": "Ara no",
+    "cable": "Amb el cable enganxat no es pot anar en creuer",
+    "beam": "Dins el raig d'aproximació, no: aterra",
+    "hose": "Primer deslliga't de la mànega",
+    "guards": "Hi ha guardes a prop: amb el creuer, et veurien de lluny",
+    "obstacle": "No: hi ha {obstacle} al davant (gira'l cap a l'espai buit)",
+    "hit": "T'han tocat: creuer aturat",
+    "stopObstacle": "Creuer aturat: {obstacle} al davant",
+    "arriving": "Arribes: {place}",
+    "stopGuards": "Creuer aturat: guardes a prop",
+    "crashed": "Creuer aturat: has xocat"
+  },
+  "dest": {
+    "withMission": "{place} · {mission}",
+    "hose": "La mànega de la Cantimplora",
+    "ring": "Anell {n} de {total}"
+  },
+  "hose": {
+    "docked": "Acoblada: passa l'aire… {pct}%",
+    "approach": "Mànega: {m} m · velocitat {v}{relative} (cal menys de {vmax}) · {align}",
+    "relative": " respecte a la Cantimplora",
+    "aligned": "ben encarada",
+    "align": "encara-la: el morro cap a la mànega"
+  },
+  "tow": {
+    "attach": "{how} per enganxar {thing} al cable",
+    "near": "Acosta't a {thing} per enganxar-lo al cable"
+  },
+  "capsule": {
+    "captured": "Càpsula. Les guardes de la Kessel se t'enduen la nau…",
+    "tomas": "Càpsula. En Tomàs et ve a remolcar.",
+    "junta": "Càpsula. La Junta et recull."
+  },
+  "alarm": "T'han vist!",
+  "markers": {
+    "piece": "Peça",
+    "target": "{name} · {pct}%",
+    "capped": "Tapada",
+    "stunned": "Sense motors"
+  },
+  "touch": {
+    "sting": "Fibló",
+    "fire": "Dispara"
+  },
+  "map": {
+    "trip": "De viatge: {mission}",
+    "free": "Vesper · de viatge"
+  },
+  "end": {
+    "completed": "Missió completada",
+    "rows": {
+      "time": "Temps",
+      "rescues": "Rescats d'en Tomàs",
+      "capsules": "Càpsules",
+      "beaconLight": "Llum del far",
+      "capped": "Xucladores tapades",
+      "brokenDown": "Guardes avariades",
+      "seen": "Cops que t'han vist",
+      "rings": "Anells",
+      "pieces": "Peces per a la Vet",
+      "credits": "Crèdits",
+      "merit": "Mèrit",
+      "module": "Mòdul nou",
+      "ship": "Nau",
+      "season": "A la temporada",
+      "recovered": "Recuperada"
+    },
+    "values": {
+      "percent": "{n}%",
+      "ofTotal": "{n} de {total}",
+      "credits": "{n} ₡",
+      "module": "{module} (a l'inventari: es posa a l'hangar)",
+      "season": "{credits} ₡ · mèrit {merit}",
+      "recovered": "{ship}, al Moll 7"
+    },
+    "toHangar": "A l'hangar {station}",
+    "continueTrip": "Continua el viatge",
+    "testNote": "Era una prova: el que has fet no compta a la temporada.",
+    "storyNote": "La història continua amb «{mission}», al tauler {station}. {more}",
+    "moreAtBoard": "Hi ha més feina al tauler.",
+    "flyToStation": "Vola fins a una estació (Tab, el mapa).",
+    "allDone": "Has fet totes les missions de la història que hi ha, de moment. Als taulers de les estacions hi ha encàrrecs."
+  },
+  "sim": {
+    "sub": "Simulador",
+    "medal": "Medalla",
+    "noMedal": "Cap (encara)",
+    "best": "El teu millor",
+    "newBest": " (nou!)",
+    "gold": "Or. Ja vola sola.",
+    "forGold": "Per a l'or: {time}.",
+    "forSilver": "Per a la plata: {time}.",
+    "forBronze": "Per al bronze: {time}.",
+    "testNote": "{note} Era una prova: no es guarda.",
+    "backToHangar": "Torna a l'hangar"
+  }
+}

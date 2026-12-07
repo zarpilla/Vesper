@@ -1,5 +1,6 @@
 /** La interfície damunt del 3D: tot és HTML, així es llegeix bé a qualsevol mida i es tradueix fàcil. */
 import * as THREE from 'three';
+import { t } from './text';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -15,10 +16,10 @@ export class Hud {
   private readonly rname = $('rname');
   private readonly rtext = $('rtext');
   private readonly radioBox = $('radio');
-  private readonly farbar = $('farbar');
-  private readonly farpct = $('farpct');
-  private readonly shield = $('b-escut');
-  private readonly hull = $('b-buc');
+  private readonly beaconbar = $('beaconbar');
+  private readonly beaconpct = $('beaconpct');
+  private readonly shield = $('b-shield');
+  private readonly hull = $('b-hull');
   private readonly boost = $('b-turbo');
   private readonly speed = $('speed');
   private readonly gas = $('gas');
@@ -59,14 +60,14 @@ export class Hud {
     this.gas.style.height = `${gas * 100}%`;
   }
 
-  far(llum: number) {
-    this.farbar.style.width = `${llum}%`;
-    this.farbar.classList.toggle('low', llum < 35);
-    this.farpct.textContent = `${Math.round(llum)}%`;
+  far(light: number) {
+    this.beaconbar.style.width = `${light}%`;
+    this.beaconbar.classList.toggle('low', light < 35);
+    this.beaconpct.textContent = `${Math.round(light)}%`;
   }
 
   /** Posa un element a la posició de pantalla d'un punt 3D. Torna si és visible. */
-  private project(p: THREE.Vector3, cam: THREE.Camera, w: number, h: number): { x: number; y: number; on: boolean } {
+  private project(p: THREE.Vector3, cam: THREE.Camera, w: number, h: number): { x: number; y: number; at: boolean } {
     this.v.copy(p).project(cam);
     let x = (this.v.x + 1) / 2 * w, y = (1 - this.v.y) / 2 * h;
     const behind = this.v.z > 1;
@@ -75,15 +76,15 @@ export class Hud {
       y = h - y;
     }
     const m = 36;
-    const on = !behind && x > m && x < w - m && y > m && y < h - m;
-    if (!on) {
+    const at = !behind && x > m && x < w - m && y > m && y < h - m;
+    if (!at) {
       let dx = x - w / 2, dy = y - h / 2;
       if (behind && Math.hypot(dx, dy) < 1) dy = 1;
       const s = Math.min((w / 2 - m) / Math.abs(dx || 1e-6), (h / 2 - m) / Math.abs(dy || 1e-6));
       x = w / 2 + dx * s;
       y = h / 2 + dy * s;
     }
-    return { x, y, on };
+    return { x, y, at };
   }
 
   markers(list: Marker[], cam: THREE.Camera, from: THREE.Vector3, w: number, h: number) {
@@ -102,11 +103,11 @@ export class Hud {
       }
       const r = this.project(m.pos, cam, w, h);
       d.style.display = '';
-      d.className = `mk ${m.cls}${r.on ? '' : ' edge'}`;
+      d.className = `mk ${m.cls}${r.at ? '' : ' edge'}`;
       d.style.transform = `translate(${r.x}px, ${r.y}px)`;
       const dist = Math.round(from.distanceTo(m.pos));
       // A la vora només hi ha lloc per a la fletxa; el nom, només el del far (perquè no s'hi trepitgin).
-      (d.lastChild as HTMLElement).textContent = r.on ? `${m.label} · ${dist} m` : m.cls === 'far' ? m.label : '';
+      (d.lastChild as HTMLElement).textContent = r.at ? t('ui.world.hud.markerDistance', { label: m.label, dist }) : m.cls === 'beacon' ? m.label : '';
     });
   }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-  <title>Vesper · prototip de vol</title>
+  <title data-t="ui.page.title">Vesper · prototip de vol</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
 </head>
@@ -18,10 +18,10 @@
 
     <div id="obj" class="hidden"><div class="mt" id="mtitle"></div><div id="objtext"></div></div>
 
-    <div id="farbox">
-      <span>Far de Ferrum</span>
-      <div class="bar"><i id="farbar"></i></div>
-      <b id="farpct"></b>
+    <div id="beaconbox">
+      <span data-t="ui.page.hud.beacon">Far de Ferrum</span>
+      <div class="bar"><i id="beaconbar"></i></div>
+      <b id="beaconpct"></b>
     </div>
 
     <div id="crew"></div>
@@ -29,14 +29,14 @@
     <div id="stats">
       <div class="gas"><i id="gas"></i></div>
       <div class="rows">
-        <div class="row"><span>Escut</span><div class="bar"><i id="b-escut" class="escut"></i></div></div>
-        <div class="row"><span>Buc</span><div class="bar"><i id="b-buc" class="buc"></i></div></div>
-        <div class="row"><span>Turbo</span><div class="bar"><i id="b-turbo" class="turbo"></i></div></div>
+        <div class="row"><span data-t="ui.page.hud.shield">Escut</span><div class="bar"><i id="b-shield" class="shield"></i></div></div>
+        <div class="row"><span data-t="ui.page.hud.hull">Buc</span><div class="bar"><i id="b-hull" class="hull"></i></div></div>
+        <div class="row"><span data-t="ui.page.hud.turbo">Turbo</span><div class="bar"><i id="b-turbo" class="turbo"></i></div></div>
       </div>
-      <div class="spd"><b id="speed">0</b><span>m/s</span></div>
+      <div class="spd"><b id="speed">0</b><span data-t="ui.page.hud.speedUnit">m/s</span></div>
     </div>
 
-    <canvas id="radar" aria-label="Radar"></canvas>
+    <canvas id="radar" aria-label="Radar" data-t-aria="ui.page.hud.radar"></canvas>
     <div id="radio" class="hidden"><b id="rname"></b><span id="rtext"></span></div>
     <div id="prompt" class="hidden"></div>
     <div id="banner" class="hidden"></div>
@@ -45,91 +45,91 @@
 
   <div id="touch">
     <div id="tbase"><div id="tknob"></div></div>
-    <button id="tboost" type="button">Turbo</button>
-    <button id="tcreuer" type="button">Creuer</button>
-    <button id="tmapa" type="button">Mapa</button>
-    <button id="tact" type="button">Activa</button>
-    <button id="tfiblo" type="button" class="hidden">Fibló</button>
-    <button id="tpause" type="button" aria-label="Pausa">II</button>
+    <button id="tboost" type="button" data-t="ui.page.touch.boost">Turbo</button>
+    <button id="tcruise" type="button" data-t="ui.page.touch.cruise">Creuer</button>
+    <button id="tmap" type="button" data-t="ui.page.touch.map">Mapa</button>
+    <button id="tact" type="button" data-t="ui.page.touch.act">Activa</button>
+    <button id="tsting" type="button" class="hidden" data-t="ui.page.touch.sting">Fibló</button>
+    <button id="tpause" type="button" aria-label="Pausa" data-t-aria="ui.page.touch.pause">II</button>
   </div>
 
   <div id="menu" class="overlay">
     <div class="card">
-      <h1>Vesper</h1>
+      <h1 data-t="ui.page.menu.title">Vesper</h1>
       <p class="sub" id="menusub"></p>
       <h2 id="menutitle"></h2>
-      <p id="menuresum"></p>
+      <p id="menusummary"></p>
       <div id="seats"></div>
-      <details id="diarimenu"><summary>Diari de missions</summary><div id="diari"></div></details>
+      <details id="logmenu"><summary data-t="ui.page.menu.log">Diari de missions</summary><div id="log"></div></details>
       <div class="controls" id="controls"></div>
-      <div class="botons"><button class="go" id="go" type="button">Vola</button><button class="link" id="veuintro" type="button">Mira la intro</button><button class="link" id="reinicia" type="button">Torna a començar la temporada</button></div>
-      <details id="prova"><summary>Prova una missió sola</summary><div id="missions" role="group" aria-label="Missions"></div></details>
+      <div class="buttons"><button class="go" id="go" type="button" data-t="ui.page.menu.go">Vola</button><button class="link" id="introvoice" type="button" data-t="ui.page.menu.intro">Mira la intro</button><button class="link" id="restart" type="button" data-t="ui.page.menu.restart">Torna a començar la temporada</button></div>
+      <details id="test"><summary data-t="ui.page.menu.test">Prova una missió sola</summary><div id="missions" role="group" aria-label="Missions" data-t-aria="ui.page.menu.missions"></div></details>
     </div>
   </div>
 
   <div id="intro" class="hidden">
     <video id="introvideo" playsinline preload="auto"></video>
     <div id="introtext"></div>
-    <div id="introtitol"><h1 id="introtitolh"></h1><p id="introtitolp"></p></div>
-    <button id="introsalta" type="button">Salta la intro ›</button>
+    <div id="introtitle"><h1 id="introtitleh"></h1><p id="introtitlep"></p></div>
+    <button id="introskip" type="button" data-t="ui.page.intro.skip">Salta la intro ›</button>
   </div>
 
-  <div id="tria" class="overlay hidden">
+  <div id="choice" class="overlay hidden">
     <div class="card">
-      <p class="sub">Decideixes tu</p>
-      <h2 id="triaq"></h2>
-      <div id="triaops"></div>
-      <p class="note">Tria amb el ratolí, amb les tecles <kbd>1</kbd> <kbd>2</kbd>, o amb la palanca i <kbd>A</kbd>.</p>
+      <p class="sub" data-t="ui.page.choice.sub">Decideixes tu</p>
+      <h2 id="choiceq"></h2>
+      <div id="choiceops"></div>
+      <p class="note" data-t-html="ui.page.choice.note">Tria amb el ratolí, amb les tecles <kbd>1</kbd> <kbd>2</kbd>, o amb la palanca i <kbd>A</kbd>.</p>
     </div>
   </div>
 
-  <div id="hangar" class="hidden" role="dialog" aria-labelledby="hgnom">
-    <div id="hgfons" aria-hidden="true"></div>
+  <div id="hangar" class="hidden" role="dialog" aria-labelledby="hgname">
+    <div id="hgbg" aria-hidden="true"></div>
     <header class="hghead">
-      <div><p class="sub">Hangar</p><h1 id="hgnom"></h1></div>
-      <div id="hgpluja" title="La Kessel ven la pluja que ja no caurà"></div>
-      <div id="hgcompte"></div>
-      <button class="go" id="hgsurt" type="button">Enlaira't</button>
+      <div><p class="sub" data-t="ui.page.hangar.sub">Hangar</p><h1 id="hgname"></h1></div>
+      <div id="hgrain" data-t-title="ui.page.hangar.rain" title="La Kessel ven la pluja que ja no caurà"></div>
+      <div id="hgaccount"></div>
+      <button class="go" id="hgexit" type="button" data-t="ui.page.hangar.exit">Enlaira't</button>
     </header>
-    <p id="hgavis" class="hidden"></p>
-    <div class="hgcos">
-      <section class="hgnau">
-        <div class="hgescena">
-          <canvas id="hgcv" aria-label="La nau, en gran (arrossega per girar-la)"></canvas>
-          <div class="hgetiqueta"><h2 id="hgnaunom"></h2><p class="sub" id="hgnaurol"></p></div>
+    <p id="hgnotice" class="hidden"></p>
+    <div class="hgbody">
+      <section class="hgship">
+        <div class="hgscene">
+          <canvas id="hgcv" data-t-aria="ui.page.hangar.ship" aria-label="La nau, en gran (arrossega per girar-la)"></canvas>
+          <div class="hglabel"><h2 id="hgshipname"></h2><p class="sub" id="hgshiprole"></p></div>
           <div id="hgradio" class="hidden" role="log" aria-live="polite"><p id="hgrtext"></p><div id="hgrops"></div></div>
         </div>
       </section>
-      <section class="hgdreta">
-        <nav id="hgtabs" role="tablist" aria-label="Hangar"></nav>
+      <section class="hgright">
+        <nav id="hgtabs" role="tablist" aria-label="Hangar" data-t-aria="ui.page.hangar.tabs"></nav>
         <div id="hgpanel"></div>
-        <div id="hgfitxa" class="hgfitxa">
-          <p id="hgnaudesc"></p>
-          <div id="hgbarres"></div>
+        <div id="hgcard" class="hgcard">
+          <p id="hgshipdesc"></p>
+          <div id="hgbars"></div>
           <div id="hgcaps"></div>
-          <div id="hgranures"></div>
+          <div id="hgslots"></div>
         </div>
       </section>
     </div>
   </div>
 
-  <div id="mapa" class="hidden"><canvas id="mapacv"></canvas></div>
+  <div id="map" class="hidden"><canvas id="mapcv"></canvas></div>
 
-  <div id="pausa" class="overlay hidden">
+  <div id="pause" class="overlay hidden">
     <div class="card">
-      <h2>Pausa</h2>
+      <h2 data-t="ui.page.pause.title">Pausa</h2>
       <div class="controls" id="controls2"></div>
-      <div class="botons"><button class="go" id="continua" type="button">Continua</button><button class="link hidden" id="surtsim" type="button">Surt del simulador</button></div>
+      <div class="buttons"><button class="go" id="continua" type="button" data-t="ui.page.pause.continue">Continua</button><button class="link hidden" id="exitsim" type="button" data-t="ui.page.pause.exitSim">Surt del simulador</button></div>
     </div>
   </div>
 
-  <div id="fi" class="overlay hidden">
+  <div id="end" class="overlay hidden">
     <div class="card">
-      <p class="sub">Missió completada</p>
-      <h1 id="fititle"></h1>
-      <div id="fistats"></div>
-      <p class="note" id="finota"></p>
-      <div class="botons"><button class="go" id="seguent" type="button">Continua el viatge</button><button class="go hidden" id="tornahi" type="button">Torna-hi</button><button class="link" id="torna" type="button">Torna al menú</button></div>
+      <p class="sub" data-t="ui.page.end.sub">Missió completada</p>
+      <h1 id="endtitle"></h1>
+      <div id="endstats"></div>
+      <p class="note" id="endnote"></p>
+      <div class="buttons"><button class="go" id="next" type="button" data-t="ui.page.end.next">Continua el viatge</button><button class="go hidden" id="retry" type="button" data-t="ui.page.end.retry">Torna-hi</button><button class="link" id="back" type="button" data-t="ui.page.end.back">Torna al menú</button></div>
     </div>
   </div>
 </div>

@@ -1,0 +1,61 @@
+{
+  "title": "Sis",
+  "summary": "Un dron avariat de la Draga demana ajuda per ràdio. Busca'l entre les roques i decideix què en fas. Després vindran les guardes: no tens armes, així que tocarà amagar-se.",
+  "objectives": {
+    "find": "Troba el senyal d'auxili, entre les roques del cinturó",
+    "choose": "Decideix què en fas",
+    "tow": "Les guardes venen a buscar en Sis. Fuig amb ell al cable i amaga't entre les roques fins que et perdin",
+    "carry": "Porta en Sis fins a la Cantimplora",
+    "dismantle": "Queda't al costat d'en Sis mentre la Vet el desmunta. Afanya't: venen guardes",
+    "flee": "Guardes! Fuig i amaga't entre les roques fins que et perdin",
+    "return": "Torna a la Cantimplora i acobla't a la mànega"
+  },
+  "choices": {
+    "choose": {
+      "question": "Què en fas, d'en Sis?",
+      "options": [
+        "Remolca'l fins a la Cantimplora (aniràs més lenta).",
+        "Desmunta'l aquí mateix: la Vet en vol les peces."
+      ]
+    }
+  },
+  "objects": {
+    "sis": {
+      "name": "Sis",
+      "phrase": "en Sis"
+    }
+  },
+  "show": {
+    "sis": "En Sis"
+  },
+  "radio": {
+    "vet-s-signal": "{callsign}, tinc un senyal estrany. Una veu de manual. Ve del cinturó.",
+    "sis-s-mayday": "AUXILI. UNITAT D-6 AVARIADA. SI US PLAU, AVALUEU LA MEVA EXPERIÈNCIA DE RESCAT.",
+    "vet-s-draga": "És de la Draga. Però demana ajuda.",
+    "iri-s-go": "Ves-hi tu, {callsign}. La Vet t'acompanya. Jo vigilo des del pont.",
+    "sis-s-mayday2": "AUXILI. LA MEVA BATERIA ÉS AL 4 %. EL MEU OPTIMISME, AL 3 %.",
+    "sis-s-hello": "HOLA. SÓC SIS. ABANS ERA D-6. M'HAN DONAT DE BAIXA.",
+    "vet-s-small": "És petit. I té un ull trencat.",
+    "sis-s-down": "UNA EXTRACTORA QUE FA PREGUNTES NO ÉS RENDIBLE. AIXÒ DIU EL MEU INFORME.",
+    "sis-s-thanks": "GRÀCIES. AFEGEIXO «GRÀCIES» AL MEU VOCABULARI.",
+    "vet-s-cable": "T'he enganxat el cable. Vas més lenta, però va bé: ell no pesa gaire.",
+    "vet-s-dismantle": "...D'acord. Queda't a prop. Primer el cervell, amb compte: aquest me'l quedo.",
+    "sis-s-costs": "ENTENC. ESTALVI DE COSTOS.",
+    "kessel-s-property": "Aquesta unitat és propietat de Kessel S.A.",
+    "kessel-s-pay": "Retorneu-la. O pagueu-la. Totes dues opcions ens van bé.",
+    "sis-s-hold": "AQUESTA BODEGA TÉ MOLTES CAIXES. N'HI HA UNA DE BUIDA.",
+    "vet-s-three": "La (3). Era per si de cas.",
+    "iri-s-welcome": "Benvingut a la Cantimplora, Sis. Aquí no cal ser rendible.",
+    "vet-s-brain": "Fet. El cervell, a la caixa (3). Per si de cas.",
+    "sis-s-sleeps": "BONA NIT. AVALUEU... LA... MEVA...",
+    "vet-s-box": "He desat el cervell a la bodega. Fa una llumeta.",
+    "iri-s-question": "Vet. Per què te l'has quedat?",
+    "vet-s-just-case": "Per si de cas.",
+    "iri-s-call": "{callsign}, torna cap a la Cantimplora. La Vet ha sentit una cosa molt estranya per la ràdio.",
+    "vet-s-flee": "Guardes de la Draga! Venen per en Sis, i per tu. No tens armes: fuig!",
+    "vet-s-rocks": "Fica't entre les roques. Si no et veuen, et perden. Una roca entremig val més que cent trets.",
+    "vet-s-lost": "Ens han perdut. Ara, a poc a poc, cap a casa.",
+    "vet-s-hurry": "Afanya't no: m'afanyo jo. Tu vigila. Ja venen.",
+    "vet-s-crane": "Ja el tinc. La grua de la bodega l'agafa. Amb compte, que té un ull trencat."
+  }
+}

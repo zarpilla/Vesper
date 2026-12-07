@@ -1,0 +1,10 @@
+{
+  "title": "La mànega",
+  "summary": "La Cantimplora espera amb la mànega de repostatge estesa. Fica-hi el morro i aguanta-t'hi tres segons.",
+  "objectives": {
+    "dock": "Acobla't a la mànega de la Cantimplora (tres segons)."
+  },
+  "radio": {
+    "vet-sim-hose": "La mànega no et ve a buscar. Tu hi vas, a poc a poc, i quan hi ets, quieta."
+  }
+}

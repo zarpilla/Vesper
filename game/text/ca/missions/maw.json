@@ -1,0 +1,36 @@
+{
+  "title": "La gola",
+  "summary": "La Draga encara xucla l'aire de la Lluna Gris. Ho fa amb la gola, al fons de la boca, i quatre bombes al voltant de la vora. Destrueix les bombes, després la gola, i que la Draga no torni a xuclar res. La Cantimplora t'espera darrere l'escull.",
+  "objectives": {
+    "reef": "Travessa l'escull fins a la Draga. Les patrulles porten llanterna",
+    "bombs": "Destrueix les quatre bombes que hi ha al voltant de la boca de la Draga",
+    "maw": "Ara la gola: dispara cap al fons de la boca",
+    "flee": "Fuig a l'escull i amaga't fins que et perdin",
+    "dock": "La Cantimplora t'espera darrere l'escull: acobla't a la mànega"
+  },
+  "targets": {
+    "bomb1": "Bomba 1",
+    "bomb2": "Bomba 2",
+    "bomb3": "Bomba 3",
+    "bomb4": "Bomba 4",
+    "maw": "La gola"
+  },
+  "radio": {
+    "juana-g-call": "La Draga encara xucla la Lluna Gris. Ja sé com aturar-la per sempre.",
+    "iri-g-hello": "La gola és al fons de la boca. Quatre bombes al voltant la fan anar.",
+    "vet-g-plan": "Primer passa l'escull sense que et vegin. A la Draga, ja podràs disparar.",
+    "vet-g-bombs": "Les bombes són els cilindres vermells, al voltant de la boca. Totes quatre.",
+    "kessel-g-bomb": "Aquesta bomba era nova. Bé: era.",
+    "iri-g-one": "Una més i la gola es queda sense força.",
+    "vet-g-maw": "Ara, la gola. Posa't davant de la boca, però no gaire a prop: encara xucla.",
+    "kessel-g-no": "No. No, no. Això no està en cap pressupost.",
+    "juana-g-beam": "El raig s'ha apagat! La Lluna Gris ja no perd aire!",
+    "vet-g-flee": "I ara corre cap a l'escull. Venen totes.",
+    "kessel-g-last": "Totes les guardes. Totes. Les que queden.",
+    "vet-g-lost": "Ja no et veuen. La Cantimplora és darrere l'escull.",
+    "juana-g-end": "Sense gola, la Draga és una ampolla buida molt gran.",
+    "kessel-g-end": "La Kessel S.A. es retira d'aquest sistema. Per ara. Us enviarem la factura.",
+    "iri-g-end": "Que l'enviï. La pagarem amb aire.",
+    "vet-g-end": "Dues llunes respiren. I no hem disparat a ningú. Només a coses."
+  }
+}

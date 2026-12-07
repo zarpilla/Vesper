@@ -1,0 +1,39 @@
+{
+  "id": "sim-rocks",
+  "season": "simulator",
+  "number": 2,
+  "simulator": {
+    "gold": 35,
+    "silver": 50,
+    "bronze": 75,
+    "merit": 1
+  },
+  "start": {
+    "place": "sim-rocks",
+    "facing": "sim-rocks-watch",
+    "radio": [
+      "vet-sim-rocks"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "sim-rocks",
+  "phases": [
+    {
+      "id": "rocks",
+      "rings": "sim-rocks",
+      "doneWhen": {
+        "rings": "sim-rocks"
+      }
+    }
+  ],
+  "onEnd": []
+}

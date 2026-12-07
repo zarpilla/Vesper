@@ -1,0 +1,97 @@
+{
+  "id": "tank",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "meet": "station",
+  "call": [
+    "control-d-call"
+  ],
+  "start": {
+    "place": "station-outside",
+    "facing": "station-mouth"
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "beetle"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "tank",
+      "model": "tank",
+      "place": "lost-tank"
+    }
+  ],
+  "respawn": "station-near",
+  "phases": [
+    {
+      "id": "find",
+      "doneWhen": {
+        "zone": "tank",
+        "who": "player"
+      }
+    },
+    {
+      "id": "carry",
+      "tow": "tank",
+      "waves": [
+        {
+          "at": 20,
+          "ships": {
+            "guard": 2
+          },
+          "from": "sis-guards"
+        }
+      ],
+      "during": [
+        {
+          "at": 18,
+          "radio": [
+            "kessel-d-ours",
+            "vet-d-beetle"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "station-near",
+            "who": "player"
+          },
+          {
+            "towing": "tank"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "hide": "tank"
+        },
+        {
+          "radio": [
+            "control-d-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "credits": 220,
+        "merit": 2,
+        "module": "double-hull"
+      }
+    }
+  ]
+}

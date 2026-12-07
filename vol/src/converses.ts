@@ -3,128 +3,138 @@
  * la nau, la Vet t'ha reparat la nau), la ràdio de l'estació diu unes línies a la franja de baix de l'hangar, i de
  * vegades et dona a triar. No cal anar a buscar ningú.
  *
- * Les dades són a game/converses.json:
- *   - `converses`: quan surt cada una (`quan`, `on`) i per quin node comença. Surten un cop (es guarda a la partida),
- *     si no són `repeteix`. Si en toquen diverses, van una darrere l'altra, en l'ordre del fitxer.
- *   - `nodes`: el graf. Un node diu unes línies ([qui, text]; qui null és la narradora), pot fixar valors a l'estat
- *     (`fixa`), i acaba amb unes `opcions`, anant a un altre node (`va`) o tancant. Una opció pot demanar una cosa al
- *     joc (`fa`), anar a un node (`va`), tancar (`fi`), o, sense res, tornar a les opcions del mateix node.
+ * Les dades són a game/conversations.json, i els textos a game/text/<idioma>/conversations.json:
+ *   - `conversations`: quan surt cada una (`when`, `at`) i per quin node comença. Surten un cop (es guarda a la
+ *     partida), si no són `repeat`. Si en toquen diverses, van una darrere l'altra, en l'ordre del fitxer.
+ *   - `nodes`: el graf. Un node diu unes línies (`lines`: qui parla a cada una; null és la narradora; el text és a
+ *     `conversations.<node>.lines.<n>`), pot fixar valors a l'estat (`setState`), i acaba amb unes `options` (el text,
+ *     a `conversations.<node>.options.<n>.text`), anant a un altre node (`goTo`) o tancant. Una opció pot demanar una
+ *     cosa al joc (`does`), anar a un node (`goTo`), tancar (`end`), o, sense res, tornar a les opcions del mateix node.
  */
-import dades from '../../game/converses.json';
+import dades from '../../game/conversations.json';
+import { character, t } from './text';
 
 export type Valor = string | boolean;
-export type Estat = Record<string, Valor>;
-export type Linia = [string | null, string];
+export type State = Record<string, Valor>;
+/** Qui parla (null: la narradora) i la clau del text. */
+export type Line = [string | null, string];
 
-export interface Opcio {
+export interface ConvOption {
   text: string;
   /** Només si aquesta clau de l'estat és certa (o, amb `!` davant, si no ho és). */
-  si?: string;
-  linies?: Linia[];
-  fixa?: Estat;
+  onlyIf?: string;
+  lines?: Line[];
+  setState?: State;
   /** Una cosa que fa el joc (p. ex. `pedac`). */
-  fa?: string;
-  va?: string;
-  fi?: boolean;
+  does?: string;
+  goTo?: string;
+  end?: boolean;
 }
 
 export interface Node {
-  linies?: Linia[];
-  fixa?: Estat;
-  opcions?: Opcio[];
-  va?: string;
+  lines?: Line[];
+  setState?: State;
+  options?: ConvOption[];
+  goTo?: string;
 }
 
-export interface Quan {
-  nova?: boolean;
-  feta?: string;
-  capturada?: boolean;
-  modul?: boolean;
-  pedac?: boolean;
+export interface When {
+  new?: boolean;
+  done?: string;
+  captured?: boolean;
+  module?: boolean;
+  patch?: boolean;
 }
 
-export interface Conversa {
+export interface Conversation {
   id: string;
   /** Només en aquesta estació. */
-  on?: string;
-  quan?: Quan;
+  at?: string;
+  when?: When;
   /** No t'enlaires fins que s'acaba. */
-  obliga?: boolean;
-  repeteix?: boolean;
+  blocking?: boolean;
+  repeat?: boolean;
   node: string;
 }
 
-const D = dades as unknown as { converses: Conversa[]; nodes: Record<string, Node> };
-export const CONVERSES = D.converses;
-export const NODES = D.nodes;
+type DataOption = Omit<ConvOption, 'text' | 'lines'> & { lines?: (string | null)[] };
+type DataNode = Omit<Node, 'lines' | 'options'> & { lines?: (string | null)[]; options?: DataOption[] };
+const D = dades as unknown as { conversations: Conversation[]; nodes: Record<string, DataNode> };
+export const CONVERSATIONS = D.conversations;
+/** Els nodes, amb la clau del text de cada línia i de cada opció. */
+export const NODES: Record<string, Node> = Object.fromEntries(
+  Object.entries(D.nodes).map(([id, n]) => {
+    const k = `conversations.${id}`;
+    const node: Node = {
+      ...n,
+      lines: n.lines?.map((who, i): Line => [who, `${k}.lines.${i}`]),
+      options: n.options?.map((o, i) => ({ ...o, text: `${k}.options.${i}.text`, lines: o.lines?.map((who, j): Line => [who, `${k}.options.${i}.lines.${j}`]) })),
+    };
+    return [id, node];
+  }),
+);
 
 /** El que passa ara (per triar quines converses toquen). */
-export interface Situacio {
-  estacio: string;
-  nova: boolean;
-  fetes: string[];
-  capturada: boolean;
-  modul: boolean;
-  pedac: boolean;
+export interface Situation {
+  station: string;
+  new: boolean;
+  done: string[];
+  captured: boolean;
+  module: boolean;
+  patch: boolean;
   /** Les que ja han sortit. */
-  vistes: string[];
+  views: string[];
 }
 
-export function toquen(s: Situacio): Conversa[] {
-  return CONVERSES.filter((c) => {
-    if (!c.repeteix && s.vistes.includes(c.id)) return false;
-    if (c.on && c.on !== s.estacio) return false;
-    const q = c.quan ?? {};
-    if (q.nova && !s.nova) return false;
-    if (q.feta && !s.fetes.includes(q.feta)) return false;
-    if (q.capturada && !s.capturada) return false;
-    if (q.modul && !s.modul) return false;
-    if (q.pedac && !s.pedac) return false;
+export function due(s: Situation): Conversation[] {
+  return CONVERSATIONS.filter((c) => {
+    if (!c.repeat && s.views.includes(c.id)) return false;
+    if (c.at && c.at !== s.station) return false;
+    const q = c.when ?? {};
+    if (q.new && !s.new) return false;
+    if (q.done && !s.done.includes(q.done)) return false;
+    if (q.captured && !s.captured) return false;
+    if (q.module && !s.module) return false;
+    if (q.patch && !s.patch) return false;
     return true;
   });
 }
 
-export interface Qui {
-  nom: string;
-  color: string;
-}
-
-export interface ConversaHost {
-  estat: Estat;
-  qui: Record<string, Qui>;
-  desa(): void;
+export interface ConversationHost {
+  state: State;
+  save(): void;
   /** Omple els {valors} d'un text (null si en falta algun). */
   fill(s: string): string | null;
   /** Una opció demana una cosa al joc. */
-  fa(accio: string): void;
+  does(action: string): void;
   /** Una conversa s'ha acabat (es marca com a vista). */
-  vista(c: Conversa): void;
+  view(c: Conversation): void;
   /** Ja no en queda cap. */
-  fi(): void;
+  end(): void;
 }
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
 /** La franja de ràdio de l'hangar (#hgradio): diu les converses que toquen, una darrere l'altra. */
-export class Converses {
-  private cua: Conversa[] = [];
-  private ara: Conversa | null = null;
-  private pending: Linia[] = [];
+export class Conversations {
+  private tail: Conversation[] = [];
+  private currentConv: Conversation | null = null;
+  private pending: Line[] = [];
   private after: (() => void) | null = null;
-  private triant: string | null = null;
+  private choosing: string | null = null;
   /** Valors de més per als textos ({nau}). */
   vars: Record<string, string> = {};
 
-  constructor(private readonly host: ConversaHost) {
+  constructor(private readonly host: ConversationHost) {
     $('hgradio').addEventListener('click', () => this.advance());
     addEventListener('keydown', (e) => {
-      if (!this.actiu || $('hangar').classList.contains('hidden')) return;
-      if ((e.key === ' ' || e.key === 'Enter') && !this.triant) {
+      if (!this.active || $('hangar').classList.contains('hidden')) return;
+      if ((e.key === ' ' || e.key === 'Enter') && !this.choosing) {
         e.preventDefault();
         this.advance();
       }
       const k = Number(e.key);
-      if (this.triant && k >= 1) {
+      if (this.choosing && k >= 1) {
         const bs = $('hgrops').querySelectorAll('button');
         (bs[k - 1] as HTMLButtonElement | undefined)?.click();
       }
@@ -132,56 +142,56 @@ export class Converses {
   }
 
   /** Hi ha una conversa en marxa. */
-  get actiu() {
-    return !!this.ara;
+  get active() {
+    return !!this.currentConv;
   }
 
   /** Hi ha una conversa en marxa que no et deixa enlairar. */
-  get obliga() {
-    return !!(this.ara?.obliga || this.cua.some((c) => c.obliga));
+  get blocking() {
+    return !!(this.currentConv?.blocking || this.tail.some((c) => c.blocking));
   }
 
-  comença(cs: Conversa[]) {
-    this.cua = [...cs];
-    this.seguent();
+  begin(cs: Conversation[]) {
+    this.tail = [...cs];
+    this.next();
   }
 
   /** Para i amaga (en tancar l'hangar). */
-  para() {
-    this.cua = [];
-    this.ara = null;
+  stop() {
+    this.tail = [];
+    this.currentConv = null;
     this.pending = [];
     this.after = null;
-    this.triant = null;
+    this.choosing = null;
     $('hgradio').classList.add('hidden');
   }
 
-  private seguent() {
-    const c = this.cua.shift();
-    this.ara = c ?? null;
+  private next() {
+    const c = this.tail.shift();
+    this.currentConv = c ?? null;
     if (!c) {
       $('hgradio').classList.add('hidden');
-      this.host.fi();
+      this.host.end();
       return;
     }
     $('hgradio').classList.remove('hidden');
     this.play(c.node);
   }
 
-  private acaba() {
-    if (this.ara) this.host.vista(this.ara);
-    this.seguent();
+  private finish() {
+    if (this.currentConv) this.host.view(this.currentConv);
+    this.next();
   }
 
-  private text(s: string): string {
-    const v = s.replace(/\{(\w+)\}/g, (m, k: string) => this.vars[k] ?? m);
+  private text(key: string): string {
+    const v = t(key).replace(/\{(\w+)\}/g, (m, k: string) => this.vars[k] ?? m);
     return this.host.fill(v) ?? v.replace(/\{\w+\}/g, '');
   }
 
-  private fixa(f?: Estat) {
+  private setState(f?: State) {
     if (!f) return;
-    Object.assign(this.host.estat, f);
-    this.host.desa();
+    Object.assign(this.host.state, f);
+    this.host.save();
   }
 
   /** Diu un node (també ho fan les proves). */
@@ -189,27 +199,27 @@ export class Converses {
     const n = NODES[id];
     if (!n) {
       console.warn(`Converses: no hi ha el node «${id}»`);
-      return this.acaba();
+      return this.finish();
     }
-    this.fixa(n.fixa);
-    this.say(n.linies ?? [], () => {
-      if (n.opcions) this.tria(id);
-      else if (n.va) this.play(n.va);
-      else this.acaba();
+    this.setState(n.setState);
+    this.say(n.lines ?? [], () => {
+      if (n.options) this.choice(id);
+      else if (n.goTo) this.play(n.goTo);
+      else this.finish();
     });
   }
 
-  private say(ls: Linia[], then: () => void) {
+  private say(ls: Line[], then: () => void) {
     this.pending = [...ls];
     this.after = then;
-    this.triant = null;
+    this.choosing = null;
     $('hgrops').replaceChildren();
     this.advance();
   }
 
   /** La línia següent (clic a la franja, espai o retorn). */
   advance() {
-    if (this.triant || !this.ara) return;
+    if (this.choosing || !this.currentConv) return;
     const l = this.pending.shift();
     if (!l) {
       const a = this.after;
@@ -218,31 +228,31 @@ export class Converses {
       return;
     }
     const [who, text] = l;
-    const q = who ? this.host.qui[who] : undefined;
+    const q = who ? character(who) : undefined;
     const p = $('hgrtext');
     p.replaceChildren();
     if (q) {
       const b = document.createElement('b');
-      b.textContent = `${q.nom}: `;
+      b.textContent = `${q.name}: `;
       b.style.color = q.color;
       p.append(b);
     }
     const s = document.createElement('span');
     s.textContent = this.text(text);
-    if (!who) s.className = 'narra';
+    if (!who) s.className = 'narrator';
     p.append(s);
-    $('hgradio').classList.add('mes');
+    $('hgradio').classList.add('more');
   }
 
-  private tria(nodeId: string) {
+  private choice(nodeId: string) {
     const n = NODES[nodeId]!;
-    this.triant = nodeId;
-    $('hgradio').classList.remove('mes');
+    this.choosing = nodeId;
+    $('hgradio').classList.remove('more');
     const box = $('hgrops');
     box.replaceChildren();
     let k = 0;
-    (n.opcions ?? []).forEach((o, i) => {
-      if (o.si && (o.si.startsWith('!') ? this.host.estat[o.si.slice(1)] : !this.host.estat[o.si])) return;
+    (n.options ?? []).forEach((o, i) => {
+      if (o.onlyIf && (o.onlyIf.startsWith('!') ? this.host.state[o.onlyIf.slice(1)] : !this.host.state[o.onlyIf])) return;
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'hgbtn';
@@ -258,21 +268,21 @@ export class Converses {
 
   /** Tria una opció (també ho fan les proves). */
   pick(nodeId: string, i: number) {
-    const o = NODES[nodeId]?.opcions?.[i];
-    if (!o || this.triant !== nodeId) return;
-    this.triant = null;
+    const o = NODES[nodeId]?.options?.[i];
+    if (!o || this.choosing !== nodeId) return;
+    this.choosing = null;
     $('hgrops').replaceChildren();
-    this.fixa(o.fixa);
-    if (o.fa) this.host.fa(o.fa);
-    this.say(o.linies ?? [], () => {
-      if (o.va) this.play(o.va);
-      else if (o.fi) this.acaba();
-      else this.tria(nodeId);
+    this.setState(o.setState);
+    if (o.does) this.host.does(o.does);
+    this.say(o.lines ?? [], () => {
+      if (o.goTo) this.play(o.goTo);
+      else if (o.end) this.finish();
+      else this.choice(nodeId);
     });
   }
 
   /** Per a les proves: on és la conversa. */
-  get on() {
-    return { conversa: this.ara?.id ?? null, triant: this.triant, pending: this.pending.length, opcions: [...$('hgrops').querySelectorAll('button')].map((b) => b.textContent) };
+  get at() {
+    return { conversation: this.currentConv?.id ?? null, choosing: this.choosing, pending: this.pending.length, options: [...$('hgrops').querySelectorAll('button')].map((b) => b.textContent) };
   }
 }

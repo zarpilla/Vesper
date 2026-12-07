@@ -3,7 +3,7 @@ window.AP = (() => {
   const V = g.player.pos.constructor;
   const clamp = (v, a = -1, b = 1) => Math.max(a, Math.min(b, v));
   const st = { log: [], fase: null, t0: 0, minHull: 999, morts: 0, ajudes: [], creuer: false, eTog: false, encallat: 0, lastPos: null, amagatall: null };
-  const frame = () => ({ pitch: 0, yaw: 0, roll: 0, throttle: 0.6, boost: false, fire: false, interact: false, pause: false, creuer: false, mapa: false });
+  const frame = () => ({ pitch: 0, yaw: 0, roll: 0, throttle: 0.6, boost: false, fire: false, interact: false, pause: false, cruise: false, map: false });
 
   function enemics() {
     return g.ships.filter((s) => s.alive && s.equip === 'draga' && !s.passive);
@@ -16,7 +16,7 @@ window.AP = (() => {
     for (const s of en) c.add(s.pos);
     c.multiplyScalar(1 / en.length);
     let best = null, bd = 1e9;
-    for (const r of g.world.roques) {
+    for (const r of g.world.rocks) {
       if (r.r < 14) continue;
       const d = r.pos.distanceTo(p.pos);
       // una roca entre la nau i les guardes, o a l'altra banda, no gaire lluny
@@ -31,38 +31,38 @@ window.AP = (() => {
   function read() {
     const f = frame();
     const p = g.player;
-    if (!p.alive || g.state !== 'joc') return f;
+    if (!p.alive || g.state !== 'game') return f;
     const fq = g.fq;
-    const am = fq && JSON.stringify(fq).includes('"amagada"');
+    const am = fq && JSON.stringify(fq).includes('"hidden"');
     const fwd = p.forward(), right = new V(1, 0, 0).applyQuaternion(p.obj.quaternion), up = new V(0, 1, 0).applyQuaternion(p.obj.quaternion);
-    let desti = g.destiActual();
+    let desti = g.currentDestination();
     let tgt = desti ? desti.pos.clone() : null;
-    const rem = g.remolc && !g.remolc.enganxat && g.objectes.get(g.remolc.id);
+    const rem = g.tow && !g.tow.attached && g.objects.get(g.tow.id);
     if (rem) tgt = rem.obj.position.clone();
     else if (am && enemics().length) {
       if (!st.amagatall || g.now % 3 < 0.04) st.amagatall = amagatall(p);
       tgt = st.amagatall;
     }
     // el fibló (fase que demana guardes sense motors): a la cua de la guarda activa més propera
-    if (!tgt && g.classe.capacitats.includes('fiblo') && fq && JSON.stringify(fq).includes('"inhibides"')) {
-      const gu = enemics().filter((s) => s.kind === 'guarda' && s.inhibida <= g.now).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
+    if (!tgt && g.cls.abilities.includes('sting') && fq && JSON.stringify(fq).includes('"stunned"')) {
+      const gu = enemics().filter((s) => s.kind === 'guard' && s.stunned <= g.now).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
       if (gu) tgt = gu.pos.distanceTo(p.pos) > 120 ? gu.pos.clone().addScaledVector(gu.forward(), -60) : gu.pos.clone();
     }
     if (!tgt && g.mission) {
-      const wi = g.mission.waitingInteractions.map((id) => g.world.llocs[id]).filter(Boolean).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
+      const wi = g.mission.waitingInteractions.map((id) => g.world.places[id]).filter(Boolean).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
       if (wi) tgt = wi.pos.clone();
     }
-    if (!tgt && g.peces && g.world.peces[g.peces]) {
-      const q = g.world.peces[g.peces].queden.slice().sort((a, b) => a.distanceTo(p.pos) - b.distanceTo(p.pos))[0];
+    if (!tgt && g.pieces && g.world.pieces[g.pieces]) {
+      const q = g.world.pieces[g.pieces].remaining.slice().sort((a, b) => a.distanceTo(p.pos) - b.distanceTo(p.pos))[0];
       if (q) tgt = q.clone();
     }
     if (!tgt) {
       // sense destí: si hi ha xucladores per tapar, la més propera; si no, endavant poc a poc
-      const x = g.ships.filter((s) => s.alive && s.kind === 'xucladora' && !s.tapada && !s.passive).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
+      const x = g.ships.filter((s) => s.alive && s.kind === 'siphon' && !s.capped && !s.passive).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
       if (x) tgt = x.pos.clone();
       else {
         const e = enemics().sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
-        if (e && (g.potDisparar)) tgt = e.pos.clone();
+        if (e && (g.canFire)) tgt = e.pos.clone();
       }
     }
     st.tgt = tgt;
@@ -72,7 +72,7 @@ window.AP = (() => {
       d.normalize();
       // esquivar roques: si n'hi ha una al camí (fins a 260 m, o fins al destí), desviar-se cap a fora
       let pitjor = null, pd = 1e9;
-      for (const r of g.world.roques) {
+      for (const r of g.world.rocks) {
         const v = r.pos.clone().sub(p.pos);
         const al = v.dot(d);
         if (al < 0 || al > Math.min(260, dist + r.r)) continue;
@@ -89,43 +89,43 @@ window.AP = (() => {
       f.pitch = clamp(Math.atan2(y, z) * 2.2);
       f.roll = clamp(right.y * 2.5);
       const alin = z > 0.95;
-      const lent = fq && (JSON.stringify(fq).includes('"atraca"') || JSON.stringify(fq).includes('"acobla"'));
-      const vmax = g.ruta && g.world.rutes[g.ruta] ? g.world.rutes[g.ruta].vmax : Infinity;
+      const lent = fq && (JSON.stringify(fq).includes('"land"') || JSON.stringify(fq).includes('"dock"'));
+      const vmax = g.route && g.world.routes[g.route] ? g.world.routes[g.route].vmax : Infinity;
       let thr = clamp(dist / 260, 0.18, 1);
       if (pitjor) thr = Math.min(thr, 0.5);
       if (lent) thr = clamp(dist / 500, 0.04, 0.8);
       if (!alin) thr = Math.min(thr, 0.45);
       if (vmax < 1e5) thr = Math.min(thr, (vmax * 0.8) / 95);
       // un blanc: s'hi acosta fins a tret i s'hi queda davant (no s'hi estampa)
-      const esBlanc = g.blancs.some((b) => !b.fet && b.pos.equals(tgt));
+      const esBlanc = g.targets.some((b) => !b.done && b.pos.equals(tgt));
       if (esBlanc) thr = clamp((dist - 70) / 200, 0, 0.6);
       f.throttle = thr;
       // la mànega (que es mou): entrar per darrere, encarada com la mànega, a la velocitat de la nau i una mica més
-      const mg = lent && JSON.stringify(fq).includes('"acobla"') && [...g.manegues.values()].sort((a, b) => a.punta.distanceTo(p.pos) - b.punta.distanceTo(p.pos))[0];
+      const mg = lent && JSON.stringify(fq).includes('"dock"') && [...g.hoses.values()].sort((a, b) => a.tip.distanceTo(p.pos) - b.tip.distanceTo(p.pos))[0];
       if (mg) {
-        const dm = mg.punta.distanceTo(p.pos);
-        const ap = mg.punta.clone().addScaledVector(mg.dir, -Math.min(40, dm * 0.6));
+        const dm = mg.tip.distanceTo(p.pos);
+        const ap = mg.tip.clone().addScaledVector(mg.dir, -Math.min(40, dm * 0.6));
         const dd = ap.sub(p.pos).normalize();
         const x2 = dd.dot(right), y2 = dd.dot(up), z2 = dd.dot(fwd);
         f.yaw = clamp(Math.atan2(x2, z2) * 2.5);
         f.pitch = clamp(Math.atan2(y2, z2) * 2.5);
-        const vol = mg.nau.speed + clamp(dm * 0.2, 1.5, 9);
+        const vol = mg.ship.speed + clamp(dm * 0.2, 1.5, 9);
         f.throttle = clamp(vol / p.spec.maxSpeed, 0.02, 1);
         f.boost = false;
       }
       f.boost = dist > 700 && alin && !lent && vmax > 1e5;
-      const enRuta = g.ruta && g.world.rutes[g.ruta] && g.world.rutes[g.ruta].seguent && vmax > 1e5;
-      if (enRuta && z > 0.9 && !esBlanc) { f.throttle = 1; f.boost = z > 0.985 && g.world.rutes[g.ruta].radi >= 12; }
+      const enRuta = g.route && g.world.routes[g.route] && g.world.routes[g.route].next && vmax > 1e5;
+      if (enRuta && z > 0.9 && !esBlanc) { f.throttle = 1; f.boost = z > 0.985 && g.world.routes[g.route].radius >= 12; }
       // el creuer per anar lluny (un cop)
-      if (dist > 3000 && alin && !p.cruising && !st.creuer) { f.creuer = true; st.creuer = true; }
-      if (p.cruising && dist < 1500) f.creuer = true;
-      if (dist < 1500) st.creuer = false;
+      if (dist > 3000 && alin && !p.cruising && !st.cruise) { f.cruise = true; st.cruise = true; }
+      if (p.cruising && dist < 1500) f.cruise = true;
+      if (dist < 1500) st.cruise = false;
       // disparar: si es pot i el que hi ha davant és un blanc o una guarda
-      if (g.potDisparar && g.classe.canons) {
+      if (g.canFire && g.cls.cannons) {
         const davant = (q, r) => { const v = q.clone().sub(p.pos); const dd = v.length(); return dd < 420 && v.normalize().dot(fwd) > Math.cos(Math.atan2(r, dd)); };
-        if (g.blancs.some((b) => !b.fet && davant(b.pos, (b.def.radi || 14) * 0.9)) || enemics().some((s) => davant(s.pos, 10))) f.fire = true;
+        if (g.targets.some((b) => !b.done && davant(b.pos, (b.def.radius || 14) * 0.9)) || enemics().some((s) => davant(s.pos, 10))) f.fire = true;
       }
-      if (g.classe.capacitats.includes('fiblo') && enemics().some((s) => s.kind === 'guarda' && s.inhibida <= g.now && s.pos.distanceTo(p.pos) < 300 && s.pos.clone().sub(p.pos).normalize().dot(fwd) > 0.97)) f.fire = true;
+      if (g.cls.abilities.includes('sting') && enemics().some((s) => s.kind === 'guard' && s.stunned <= g.now && s.pos.distanceTo(p.pos) < 300 && s.pos.clone().sub(p.pos).normalize().dot(fwd) > 0.97)) f.fire = true;
     } else {
       f.throttle = 0.3;
       f.roll = clamp(right.y * 2.5);
@@ -134,7 +134,7 @@ window.AP = (() => {
     const prompt = document.getElementById('prompt');
     const ptxt = prompt.classList.contains('hidden') ? '' : prompt.textContent || '';
     if (/Prem E|\bE\b per|amb E|\(E\)/.test(ptxt)) { st.eTog = !st.eTog; f.interact = st.eTog; }
-    if (g.aterrada) {
+    if (g.landed) {
       const lluny = tgt && tgt.distanceTo(p.pos) > 60;
       f.throttle = lluny ? 1 : 0;
       if (lluny) f.pitch = 0.6;
@@ -144,8 +144,8 @@ window.AP = (() => {
 
   function opcions() {
     // les decisions en vol: tria la primera
-    if (g.triaOberta || (document.getElementById('tria') && !document.getElementById('tria').classList.contains('hidden'))) {
-      try { g.closeTria(0); } catch (e) { /* res */ }
+    if (g.choiceOpen || (document.getElementById('choice') && !document.getElementById('choice').classList.contains('hidden'))) {
+      try { g.closeChoice(0); } catch (e) { /* res */ }
     }
   }
 
@@ -155,26 +155,26 @@ window.AP = (() => {
     const n = Math.round(segons * 30);
     for (let i = 0; i < n; i++) {
       opcions();
-      if (g.state === 'fi' || (g.mission && g.mission.done && g.completedAt !== null && g.now - g.completedAt > 2)) break;
+      if (g.state === 'end' || (g.mission && g.mission.done && g.completedAt !== null && g.now - g.completedAt > 2)) break;
       g.step(1 / 30, false);
       const p = g.player;
       // ajuda: encallada contra un sòlid més de 4 s lluny del destí → es posa a la vora del destí, per la banda de fora
-      if (p.alive && g.state === 'joc' && !g.aterrada && st.tgt && p.speed < 4 && st.tgt.distanceTo(p.pos) > 45) {
+      if (p.alive && g.state === 'game' && !g.landed && st.tgt && p.speed < 4 && st.tgt.distanceTo(p.pos) > 45) {
         st.encallat += 1 / 30;
         if (st.encallat > 4) {
           const so = g.world.solids.slice().sort((a, b) => a.centre.distanceTo(st.tgt) - b.centre.distanceTo(st.tgt))[0];
-          const ru = g.ruta && g.world.rutes[g.ruta];
-          const at = (JSON.stringify(g.fq).match(/"atraca":"([^"]+)"/) || [])[1];
-          const pl = at && g.world.plataformes[at];
-          if (ru && ru.seguent && ru.seguent.equals(st.tgt)) {
-            const i = ru.punts.findIndex((q) => q.equals(st.tgt));
-            const prev = i > 0 ? ru.punts[i - 1] : p.pos;
+          const ru = g.route && g.world.routes[g.route];
+          const at = (JSON.stringify(g.fq).match(/"land":"([^"]+)"/) || [])[1];
+          const pl = at && g.world.pads[at];
+          if (ru && ru.next && ru.next.equals(st.tgt)) {
+            const i = ru.points.findIndex((q) => q.equals(st.tgt));
+            const prev = i > 0 ? ru.points[i - 1] : p.pos;
             p.obj.position.copy(st.tgt.clone().addScaledVector(st.tgt.clone().sub(prev).normalize(), -14));
           } else if (pl) p.obj.position.copy(pl.pos.clone().addScaledVector(pl.up, 10));
-          else if (g.blancs.some((b) => b.pos.equals(st.tgt)) && (g.world.rutes[(JSON.stringify(g.fq).match(/"anells":"([^"]+)"/) || [])[1]])) {
-            const ru = g.world.rutes[(JSON.stringify(g.fq).match(/"anells":"([^"]+)"/) || [])[1]];
+          else if (g.targets.some((b) => b.pos.equals(st.tgt)) && (g.world.routes[(JSON.stringify(g.fq).match(/"rings":"([^"]+)"/) || [])[1]])) {
+            const ru = g.world.routes[(JSON.stringify(g.fq).match(/"rings":"([^"]+)"/) || [])[1]];
             // un blanc a la paret d'un túnel: des del punt del túnel més proper
-            const q = ru.punts.slice().sort((a, b) => a.distanceTo(st.tgt) - b.distanceTo(st.tgt))[0];
+            const q = ru.points.slice().sort((a, b) => a.distanceTo(st.tgt) - b.distanceTo(st.tgt))[0];
             p.obj.position.copy(q);
           }
           else {
@@ -199,11 +199,11 @@ window.AP = (() => {
 
   function estat() {
     const g2 = g, p = g2.player;
-    return JSON.stringify({ missio: g2.missio && g2.missio.id, fase: st.fase, t: +(g2.now - st.t0).toFixed(1), done: !!(g2.mission && g2.mission.done), completed: g2.completedAt !== null, state: g2.state, hull: Math.round(p.hull), minHull: +st.minHull.toFixed(2), morts: g2.deaths, log: st.log, ajudes: st.ajudes, obj: document.getElementById('objtext').textContent.slice(0, 90), prompt: document.getElementById('prompt').classList.contains('hidden') ? null : document.getElementById('prompt').textContent.slice(0, 80) });
+    return JSON.stringify({ missio: g2.missionDef && g2.missionDef.id, fase: st.fase, t: +(g2.now - st.t0).toFixed(1), done: !!(g2.mission && g2.mission.done), completed: g2.completedAt !== null, state: g2.state, hull: Math.round(p.hull), minHull: +st.minHull.toFixed(2), morts: g2.deaths, log: st.log, ajudes: st.ajudes, obj: document.getElementById('objtext').textContent.slice(0, 90), prompt: document.getElementById('prompt').classList.contains('hidden') ? null : document.getElementById('prompt').textContent.slice(0, 80) });
   }
 
   function reset() {
-    st.log = []; st.fase = null; st.t0 = g.now; st.minHull = 999; st.creuer = false; st.amagatall = null; st.ajudes = []; st.encallat = 0;
+    st.log = []; st.fase = null; st.t0 = g.now; st.minHull = 999; st.cruise = false; st.amagatall = null; st.ajudes = []; st.encallat = 0;
   }
 
   return { corre, estat, reset, st };

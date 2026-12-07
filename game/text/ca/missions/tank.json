@@ -1,0 +1,20 @@
+{
+  "title": "El dipòsit perdut",
+  "summary": "Al cinturó hi ha un dipòsit d'aire de la Junta que es va perdre fa anys, i encara és ple. Amb l'Escarabat (el remolcador) enganxa'l i porta'l a Rovell. La Kessel diu que és seu.",
+  "objectives": {
+    "find": "Troba el dipòsit, al cinturó de Ferrum (el llum verd)",
+    "carry": "Enganxa'l (E) i porta'l a l'Estació Rovell. Si et disparen, defensa't"
+  },
+  "objects": {
+    "tank": {
+      "name": "Dipòsit 14",
+      "phrase": "el dipòsit"
+    }
+  },
+  "radio": {
+    "control-d-call": "Rovell a {callsign}: hem trobat el dipòsit 14, el que vam perdre. Ple. L'Escarabat el pot portar.",
+    "kessel-d-ours": "Aquest dipòsit és en territori de Kessel S.A. Per tant, és de Kessel S.A.",
+    "vet-d-beetle": "Tu tira. L'Escarabat no nota el pes. Si et disparen, respon: ets tu qui porta l'aire.",
+    "control-d-done": "Dipòsit 14, a casa. Hi ha aire per a tot un mes al barri de baix."
+  }
+}

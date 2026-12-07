@@ -1,0 +1,18 @@
+{
+  "title": "Dianes",
+  "summary": "Sis dianes velles de la Junta, quietes, a diferents distàncies. Apunta i dispara. Aquí sí: són de llauna.",
+  "objectives": {
+    "targets": "Destrueix les sis dianes."
+  },
+  "targets": {
+    "target1": "Diana 1",
+    "target2": "Diana 2",
+    "target3": "Diana 3",
+    "target4": "Diana 4",
+    "target5": "Diana 5",
+    "target6": "Diana 6"
+  },
+  "radio": {
+    "iri-sim-targets": "Sis dianes. No es mouen ni disparen. Aprofita-ho, que a fora no serà així."
+  }
+}

@@ -6,22 +6,22 @@
  */
 import introUrl from '../../game/intro/intro.mp4?url';
 import introJson from '../../game/intro/intro.json';
-import { t } from './textos';
+import { t } from './text';
 
-interface Pla {
+interface Shot {
   id: string;
   t0: number;
   t1: number;
 }
 
 /** Les línies: en quin pla, quan (segons des que comença el pla) i quant duren. */
-const LINIES: { pla: string; a: number; dura: number; text: string }[] = [
-  { pla: 'sistema', a: 1.4, dura: 4.0, text: 'intro.1' },
-  { pla: 'lluna', a: 0.8, dura: 5.4, text: 'intro.2' },
-  { pla: 'draga', a: 0.5, dura: 4.6, text: 'intro.3' },
-  { pla: 'moll', a: 1.0, dura: 5.8, text: 'intro.4' },
-  { pla: 'pilot', a: 0.6, dura: 4.2, text: 'intro.5' },
-  { pla: 'pilot', a: 5.0, dura: 3.6, text: 'intro.6' },
+const LINES: { shot: string; a: number; lasts: number; text: string }[] = [
+  { shot: 'system', a: 1.4, lasts: 4.0, text: 'intro.1' },
+  { shot: 'moon', a: 0.8, lasts: 5.4, text: 'intro.2' },
+  { shot: 'draga', a: 0.5, lasts: 4.6, text: 'intro.3' },
+  { shot: 'moll', a: 1.0, lasts: 5.8, text: 'intro.4' },
+  { shot: 'pilot', a: 0.6, lasts: 4.2, text: 'intro.5' },
+  { shot: 'pilot', a: 5.0, lasts: 3.6, text: 'intro.6' },
 ];
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
@@ -30,66 +30,66 @@ export class Intro {
   private readonly el = $('intro');
   private readonly video = $('introvideo') as HTMLVideoElement;
   private readonly sub = $('introtext');
-  private readonly titol = $('introtitol');
+  private readonly title = $('introtitle');
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private raf = 0;
-  private reintent = 0;
-  private acabada = false;
+  private retry = 0;
+  private finished = false;
   private onEnd: () => void = () => {};
 
   /** Fa la intro; `fi` es crida quan s'acaba o se salta. */
-  play(fi: () => void) {
-    this.onEnd = fi;
-    this.acabada = false;
+  play(end: () => void) {
+    this.onEnd = end;
+    this.finished = false;
     this.el.classList.remove('hidden');
     this.sub.textContent = '';
     this.sub.classList.remove('on');
-    this.titol.classList.remove('on');
-    $('introtitolh').textContent = t('intro.titol');
-    $('introtitolp').textContent = t('intro.temporada');
+    this.title.classList.remove('on');
+    $('introtitleh').textContent = t('intro.title');
+    $('introtitlep').textContent = t('intro.season');
     this.video.src = introUrl;
     this.video.currentTime = 0;
     this.video.muted = true;
-    this.video.onended = () => this.titolFinal();
+    this.video.onended = () => this.endTitle();
     // (si el navegador no el pot fer anar, el títol i prou; si l'atura per estalviar, p. ex. amb la pestanya amagada,
     // es reprèn quan es torna a veure)
     void this.video.play().catch((e: unknown) => {
-      if ((e as { name?: string })?.name === 'NotSupportedError') this.titolFinal();
+      if ((e as { name?: string })?.name === 'NotSupportedError') this.endTitle();
     });
-    this.video.onerror = () => this.titolFinal();
+    this.video.onerror = () => this.endTitle();
     document.addEventListener('visibilitychange', this.onVisible);
     this.so();
     addEventListener('keydown', this.onKey);
-    $('introsalta').onclick = () => this.acaba();
+    $('introskip').onclick = () => this.finish();
     this.raf = requestAnimationFrame(this.tick);
   }
 
   private readonly onKey = (e: KeyboardEvent) => {
     if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
-      this.acaba();
+      this.finish();
     }
   };
 
   private readonly onVisible = () => {
-    if (!this.acabada && document.visibilityState === 'visible' && this.video.paused && !this.video.ended) void this.video.play().catch(() => {});
+    if (!this.finished && document.visibilityState === 'visible' && this.video.paused && !this.video.ended) void this.video.play().catch(() => {});
   };
 
   private readonly tick = () => {
-    if (this.acabada) return;
+    if (this.finished) return;
     const tt = this.video.currentTime;
-    if (this.video.paused && !this.video.ended && performance.now() - this.reintent > 1000) {
-      this.reintent = performance.now();
+    if (this.video.paused && !this.video.ended && performance.now() - this.retry > 1000) {
+      this.retry = performance.now();
       void this.video.play().catch(() => {});
     }
-    const plans = (introJson as { plans: Pla[] }).plans;
+    const plans = (introJson as { shots: Shot[] }).shots;
     let text = '';
-    for (const l of LINIES) {
-      const p = plans.find((x) => x.id === l.pla);
+    for (const l of LINES) {
+      const p = plans.find((x) => x.id === l.shot);
       if (!p) continue;
       const t0 = p.t0 + l.a;
-      if (tt >= t0 && tt < t0 + l.dura) text = t(l.text);
+      if (tt >= t0 && tt < t0 + l.lasts) text = t(l.text);
     }
     if (text !== this.sub.dataset.text) {
       this.sub.dataset.text = text;
@@ -97,9 +97,9 @@ export class Intro {
       this.sub.classList.toggle('on', !!text);
     }
     // El vent puja al hangar, i baixa a l'espai.
-    const surt = plans.find((x) => x.id === 'moll');
-    if (this.ctx && this.vent && surt) {
-      const v = tt > surt.t0 - 0.5 ? 0.16 : 0.03;
+    const leave = plans.find((x) => x.id === 'moll');
+    if (this.ctx && this.vent && leave) {
+      const v = tt > leave.t0 - 0.5 ? 0.16 : 0.03;
       this.vent.gain.setTargetAtTime(v, this.ctx.currentTime, 0.8);
     }
     this.raf = requestAnimationFrame(this.tick);
@@ -156,10 +156,10 @@ export class Intro {
   }
 
   /** El títol, damunt del negre; després, el joc. */
-  private titolFinal() {
-    if (this.acabada) return;
+  private endTitle() {
+    if (this.finished) return;
     this.sub.classList.remove('on');
-    this.titol.classList.add('on');
+    this.title.classList.add('on');
     if (this.ctx && this.master) {
       // Un cop greu en sortir el títol.
       const ctx = this.ctx;
@@ -174,12 +174,12 @@ export class Intro {
       o.start();
       o.stop(ctx.currentTime + 3.2);
     }
-    window.setTimeout(() => this.acaba(), 4200);
+    window.setTimeout(() => this.finish(), 4200);
   }
 
-  private acaba() {
-    if (this.acabada) return;
-    this.acabada = true;
+  private finish() {
+    if (this.finished) return;
+    this.finished = true;
     cancelAnimationFrame(this.raf);
     removeEventListener('keydown', this.onKey);
     document.removeEventListener('visibilitychange', this.onVisible);

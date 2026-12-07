@@ -1,0 +1,22 @@
+{
+  "title": "Respiradors",
+  "summary": "Una càpsula de miners va a la deriva al cinturó de Ferrum i se'ls acaba l'aire. Agafa la Cigonya, estabilitza-la (queda't al costat mentre els passes aire) i remolca-la fins a Rovell.",
+  "objectives": {
+    "find": "Troba la càpsula: el senyal vermell, al cinturó de Ferrum",
+    "air": "Queda't al costat de la càpsula mentre la Cigonya els passa aire",
+    "tow": "Enganxa la càpsula al cable (E) i porta-la a l'Estació Rovell"
+  },
+  "objects": {
+    "capsule": {
+      "name": "Càpsula 3",
+      "phrase": "la càpsula"
+    }
+  },
+  "radio": {
+    "control-r2-call": "Rovell a {callsign}: senyal d'auxili al cinturó. Una càpsula de miners, sense aire. La Cigonya és a punt.",
+    "miner-r-hello": "Sou de la Junta? Som tres aquí dins i ja respirem a mitges.",
+    "miner-r-breathe": "Ja entra! Ja entra. L'Anselm torna a dir bestieses: bon senyal.",
+    "control-r2-received": "Us tenim. Deixeu-la a fora, que ja la recollim.",
+    "miner-r-thanks": "Quan baixis a les mines, pregunta per la Càpsula 3. Et convidem a sopar."
+  }
+}

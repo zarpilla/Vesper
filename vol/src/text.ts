@@ -1,0 +1,125 @@
+/**
+ * Els textos del joc, per idiomes: game/text/<idioma>/**.json. Cap text que vegi la jugadora no és al codi ni a les
+ * dades (missions, converses, flota): tot va per claus.
+ *
+ * La clau d'un text és el camí del fitxer (sense l'idioma ni .json, amb punts) i el camí dins el JSON: el «title» de
+ * game/text/ca/missions/sis.json és `missions.sis.title`; la primera línia de la conversa «arrival» de
+ * game/text/ca/conversations.json és `conversations.arrival.lines.0`.
+ *
+ * Les missions no porten text: el fitxer de textos de cada missió fa servir claus per convenció (vegeu `missionKey`).
+ * La ràdio també va per idioma: el text a la missió que la fa servir (`radio`) o, si és de més d'una, a radio.json, i l'àudio gravat, si n'hi ha, a
+ * game/audio/<idioma>/radio/<id>.mp3, amb el mateix id. Qui parla és el principi de l'id («vet-s-signal»: la Vet).
+ *
+ * L'idioma: `?lang=` a l'adreça, o el que s'hagi triat abans (localStorage `vesper.lang`), o el del navegador si n'hi
+ * ha textos; si no, el català. Si a un idioma li falta una clau, es fa servir la del català (i s'avisa a la consola).
+ */
+import charactersJson from '../../game/characters.json';
+
+const FILES = import.meta.glob('../../game/text/*/**/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
+const AUDIO = import.meta.glob('../../game/audio/*/radio/*.{mp3,ogg}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+
+export const DEFAULT_LANG = 'ca';
+
+/** Els idiomes que tenen textos. */
+export const LANGS = [...new Set(Object.keys(FILES).map((p) => p.split('/')[4]!))].sort();
+
+function pickLang(): string {
+  const want = [
+    new URLSearchParams(location.search).get('lang'),
+    (() => {
+      try {
+        return localStorage.getItem('vesper.lang');
+      } catch {
+        return null;
+      }
+    })(),
+    navigator.language?.slice(0, 2),
+  ];
+  return want.find((l): l is string => !!l && LANGS.includes(l)) ?? DEFAULT_LANG;
+}
+
+export const LANG = pickLang();
+
+/** Aplana un JSON de textos: { a: { b: "x" }, c: ["y"] } → { "ns.a.b": "x", "ns.c.0": "y" }. */
+function flatten(prefix: string, v: unknown, out: Map<string, string>) {
+  if (typeof v === 'string') out.set(prefix, v);
+  else if (Array.isArray(v)) v.forEach((x, i) => flatten(`${prefix}.${i}`, x, out));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) flatten(prefix ? `${prefix}.${k}` : k, x, out);
+}
+
+function table(lang: string): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const [p, v] of Object.entries(FILES)) {
+    const parts = p.split('/');
+    if (parts[4] !== lang) continue;
+    flatten(parts.slice(5).join('.').replace(/\.json$/, ''), v, out);
+  }
+  return out;
+}
+
+const TABLE = table(LANG);
+const FALLBACK = LANG === DEFAULT_LANG ? TABLE : table(DEFAULT_LANG);
+const warned = new Set<string>();
+
+/** Si hi ha text per a aquesta clau (a l'idioma o en català). */
+export const has = (k: string) => TABLE.has(k) || FALLBACK.has(k);
+
+/** El text d'una clau. Si no n'hi ha, avisa (un cop) i torna la clau, perquè es vegi. */
+export function t(k: string, vars?: Record<string, string | number>): string {
+  let s = TABLE.get(k);
+  if (s === undefined) {
+    s = FALLBACK.get(k);
+    if (!warned.has(k)) {
+      warned.add(k);
+      console.warn(s === undefined ? `Text que falta: ${k}` : `Text que falta en ${LANG}: ${k} (es fa servir el ${DEFAULT_LANG})`);
+    }
+    if (s === undefined) return k;
+  }
+  return vars ? s.replace(/\{(\w+)\}/g, (m, v: string) => (vars[v] !== undefined ? String(vars[v]) : m)) : s;
+}
+
+/** Els fills d'una clau («missions.sis.choices.choose.options» → els textos de cada opció, en ordre). */
+export function list(k: string): string[] {
+  const out: string[] = [];
+  for (let i = 0; has(`${k}.${i}`); i++) out.push(t(`${k}.${i}`));
+  return out;
+}
+
+/** La clau d'un text d'una missió: `missionKey('sis', 'objectives', 'find')` → `missions.sis.objectives.find`. */
+export const missionKey = (missionId: string, ...path: string[]) => ['missions', missionId, ...path].join('.');
+
+/** Els personatges que parlen per ràdio: el nom (per idioma) i el color (game/characters.json). */
+const CHARACTER_DATA = charactersJson as Record<string, { color: string }>;
+export function character(id: string): { name: string; color: string } | undefined {
+  const c = CHARACTER_DATA[id];
+  return c ? { name: t(`characters.${id}`), color: c.color } : undefined;
+}
+
+/** Qui diu una línia de ràdio: el principi de l'id. */
+export const radioWho = (id: string) => id.split('-')[0]!;
+
+/** On és cada línia de ràdio: els ids són únics, siguin a la missió (`missions.<id>.radio.<línia>`) o a radio.json. */
+const RADIO = new Map<string, string>();
+for (const k of [...FALLBACK.keys(), ...TABLE.keys()]) {
+  const m = /^(?:missions\.[^.]+\.)?radio\.(.+)$/.exec(k);
+  if (m) RADIO.set(m[1]!, k);
+}
+
+/** Una línia de ràdio, o null si no existeix. */
+export function radioLine(id: string): { who: string; text: string; audio: string | null } | null {
+  const k = RADIO.get(id);
+  if (!k) return null;
+  return { who: radioWho(id), text: t(k), audio: AUDIO[`../../game/audio/${LANG}/radio/${id}.mp3`] ?? AUDIO[`../../game/audio/${LANG}/radio/${id}.ogg`] ?? null };
+}
+
+/**
+ * Els textos de l'HTML (index.html): `data-t="clau"` posa el text, `data-t-html="clau"` l'HTML (textos amb <kbd>, <br>),
+ * `data-t-title` i `data-t-aria` el títol i l'aria-label.
+ */
+export function applyStaticText(root: ParentNode = document) {
+  for (const e of root.querySelectorAll<HTMLElement>('[data-t]')) e.textContent = t(e.dataset.t!);
+  for (const e of root.querySelectorAll<HTMLElement>('[data-t-html]')) e.innerHTML = t(e.dataset.tHtml!);
+  for (const e of root.querySelectorAll<HTMLElement>('[data-t-title]')) e.title = t(e.dataset.tTitle!);
+  for (const e of root.querySelectorAll<HTMLElement>('[data-t-aria]')) e.setAttribute('aria-label', t(e.dataset.tAria!));
+  document.documentElement.lang = LANG;
+}

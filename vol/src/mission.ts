@@ -6,61 +6,61 @@
  * `all`/`any`/`not` les combinen), amb les de l'espai: `zona`, `onadesAcabades`, `interaccio`, `llumFar`, `anells`,
  * `peces`, `mesura`, `atraca`, `acobla`, `amagada`, `remolcant` i `estat`.
  */
-import type { Capacitat, Mida } from './flota';
-import type { Estat } from './converses';
+import type { Ability, Size } from './flota';
+import type { State } from './converses';
 
 export type Cond =
-  | { zona: string; qui?: 'jugador' | 'qualsevol' }
-  | { onadesAcabades: true }
-  | { interaccio: string }
-  | { llumFar: string; menysDe?: number; almenys?: number }
+  | { zone: string; who?: 'player' | 'anyone' }
+  | { wavesDone: true }
+  | { interaction: string }
+  | { beaconLight: string; lessThan?: number; atLeast?: number }
   /** Els anells passats d'una ruta: tots, o `almenys` tants. */
-  | { anells: string; almenys?: number }
+  | { rings: string; atLeast?: number }
   /** Les peces recollides d'un grup: totes, o `almenys` tantes. */
-  | { peces: string; almenys?: number }
+  | { pieces: string; atLeast?: number }
   /** La jugadora ha estat `segons` (en total, durant la fase) dins un lloc: el temps que algú hi fa una feina. */
-  | { mesura: string; segons: number }
+  | { measure: string; seconds: number }
   /** La jugadora és al punt d'atracada (una plataforma) i va prou a poc a poc (`velocitat`, per defecte 8). */
-  | { atraca: string; velocitat?: number }
+  | { land: string; speed?: number }
   /** La jugadora ha ficat el morro a la mànega de repostatge d'una nau (la Cantimplora) i hi ha estat `segons`. */
-  | { acobla: string; segons?: number }
+  | { dock: string; seconds?: number }
   /** Fa `segons` que cap guarda veu la jugadora (i ja han sortit totes les naus de la fase). */
-  | { amagada: number }
+  | { hidden: number }
   /** La jugadora duu aquest objecte enganxat al cable. */
-  | { remolcant: string }
+  | { towing: string }
   /** Un valor de l'estat (el que s'ha triat): que hi sigui, o que sigui `es`. */
-  | { estat: string; es?: string }
+  | { state: string; is?: string }
   /** Fa almenys tants segons que ha començat la fase (per a `fallaQuan`: un encàrrec amb pressa). */
-  | { temps: number }
+  | { time: number }
   /** Les guardes que la jugadora ha deixat sense motors amb el fibló (la Vespa) durant la fase. */
-  | { inhibides: number }
+  | { stunned: number }
   /** Els blancs destruïts (els de la missió que comencen per `destruits`): tots, o `almenys` tants. */
-  | { destruits: string; almenys?: number }
+  | { destroyed: string; atLeast?: number }
   | { all: Cond[] }
   | { any: Cond[] }
   | { not: Cond };
 
-export type Efecte =
+export type Effect =
   | { radio: string[] }
-  | { llumFar: string; posa?: number; suma?: number }
-  | { dona: { credits?: number; merit?: number; modul?: string } }
+  | { beaconLight: string; set?: number; add?: number }
+  | { give: { credits?: number; merit?: number; module?: string } }
   /** Fixa valors a l'estat (com a les converses de l'hangar). */
-  | { fixa: Estat }
+  | { setState: State }
   /** Treu un objecte de la missió (p. ex. en Sis, un cop desmuntat). */
-  | { amaga: string };
+  | { hide: string };
 
-export interface Onada {
+export interface Wave {
   /** Segons des que comença la fase. */
-  als: number;
+  at: number;
   /** Quantes naus de cada tipus. */
-  naus: Record<string, number>;
+  ships: Record<string, number>;
   /** Un lloc del món. */
-  des_de: string;
+  from: string;
   /**
    * `ataca` (per defecte): les guardes cacen la jugadora si la veuen (les xucladores van al far). `mira`: vigilen de
    * prop, però no disparen. `patrulla`: fan voltes al voltant del lloc amb la llanterna, i si la veuen donen l'alarma.
    */
-  actitud?: 'ataca' | 'mira' | 'patrulla';
+  attitude?: 'attack' | 'watch' | 'patrol';
 }
 
 /**
@@ -68,173 +68,175 @@ export interface Onada {
  * lloc del món; si hi ha `model`, el joc el posa (`antena`); si no, és una peça d'un model del món (les portes dels
  * hangars de la drassana: la marca `blanc_*`, que el món apunta al lloc).
  */
-export interface Blanc {
+export interface Target {
   id: string;
-  lloc: string;
-  nom: string;
+  place: string;
+  name: string;
   /** Quants trets aguanta (en punts de mal). */
-  vida: number;
+  hp: number;
   /** Fins on toquen els trets (per defecte, 14). */
-  radi?: number;
+  radius?: number;
   model?: string;
   /** Cap on mira l'objecte que posa el joc (un lloc): les bombes de la Draga, de cara a la boca. */
-  mirant?: string;
+  facing?: string;
 }
 
 /** Una decisió en ple vol: la pregunta i les opcions. La fase s'acaba quan se'n tria una. */
-export interface Tria {
-  pregunta: string;
-  opcions: { text: string; fixa?: Estat; radio?: string[]; va?: string }[];
+export interface Choice {
+  question: string;
+  options: { text: string; setState?: State; radio?: string[]; goTo?: string }[];
 }
 
 /** Una cosa de la missió que hi ha a l'espai (en Sis): es pot remolcar. */
-export interface Objecte {
+export interface MissionObject {
   id: string;
   model: string;
-  lloc: string;
-  nom: string;
+  place: string;
+  name: string;
   /** Com se'n parla en una frase («en Sis»); si no hi és, el nom. */
-  dit?: string;
+  phrase?: string;
 }
 
 /**
  * Una nau de la Junta que espera (la Cantimplora): s'hi xoca, i porta la mànega de repostatge per acoblar-s'hi. Es
  * diu pel nom de la nau (`acobla: "cantimplora"`).
  */
-export interface Aparcada {
-  nau: string;
-  lloc: string;
-  mirant: string;
+export interface Parked {
+  ship: string;
+  place: string;
+  facing: string;
   /** El lloc de les rodalies (per tornar-hi), que el joc defineix en posar-la. */
-  aprop?: string;
+  near?: string;
   /** Si vola: fa voltes (un cercle de `radi`, cap a la dreta) a aquesta velocitat. */
-  vol?: { velocitat: number; radi: number };
+  flight?: { speed: number; radius: number };
 }
 
-export interface Durant {
-  als?: number;
-  quan?: Cond;
+export interface During {
+  at?: number;
+  when?: Cond;
   radio: string[];
 }
 
-export interface Fase {
+export interface Phase {
   id: string;
-  objectiu: string;
+  /** La clau del text de l'objectiu: la posa el lector (`missions.<missió>.objectives.<fase>`); no va al JSON. */
+  objective: string;
   /** La ruta d'anells que es veu durant la fase. */
-  anells?: string;
+  rings?: string;
   /** Les peces que es veuen (i es poden recollir) durant la fase. */
-  peces?: string;
+  pieces?: string;
   /** L'objecte que la jugadora remolca durant la fase. */
-  remolca?: string;
+  tow?: string;
   /** El text de l'avís d'interacció («Prem E per ...»). */
-  accio?: string;
+  action?: string;
   /** La velocitat màxima per passar els anells (aproximació a un moll): si es passa més de pressa, no compta. */
-  velocitatMax?: number;
+  maxSpeed?: number;
   /** Una decisió: la fase s'acaba en triar (i no cal `fetQuan`). */
-  tria?: Tria;
-  fetQuan?: Cond;
+  choice?: Choice;
+  doneWhen?: Cond;
   /** Després d'aquesta fase, la fase `seguent` en comptes de la de sota; o `fi`, la missió s'acaba. */
-  seguent?: string;
-  fi?: boolean;
-  onades?: Onada[];
-  durant?: Durant[];
-  fallaQuan?: Cond;
-  siFalla?: { radio?: string[]; efectes?: Efecte[]; tornaA: string };
-  enAcabar?: Efecte[];
+  next?: string;
+  end?: boolean;
+  waves?: Wave[];
+  during?: During[];
+  failWhen?: Cond;
+  onFail?: { radio?: string[]; effects?: Effect[]; backTo: string };
+  onEnd?: Effect[];
 }
 
-export interface Cadira {
-  rol: string;
+export interface Slot {
+  role: string;
   /** Qui l'ocupa si no hi ha cap persona; null és la cadira de la jugadora. */
   bot: string | null;
   /** La nau, si no és la de sempre del bot (a la missió 1, l'Iri pilota la Cantimplora). */
-  nau?: string;
+  ship?: string;
   /** `fase`: el bot va cap al lloc de la fase d'ara i s'hi espera (la Juana, a la missió 3). */
-  segueix?: 'fase';
+  follow?: 'phase';
 }
 
-export interface Missio {
+export interface Mission {
   id: string;
-  temporada: string;
+  season: string;
   /** El número dins la temporada (les de la història); els encàrrecs, 0. */
-  numero: number;
+  number: number;
   /** `historia` (per defecte): les de la temporada, en ordre. `encarrec`: feines d'una estació, amb una nau d'allà. */
-  tipus?: 'historia' | 'encarrec';
+  type?: 'story' | 'job';
   /** L'estació on surt al tauler (game/estacions.json). */
-  estacio?: string;
+  station?: string;
   /** Què cal per veure-la al tauler: haver fet unes missions, i un mèrit. */
-  requereix?: { missions?: string[]; merit?: number };
-  titol: string;
+  requires?: { missions?: string[]; merit?: number };
+  title: string;
   /** Un text curt per al menú. */
-  resum: string;
+  summary: string;
   /**
    * Un repte del simulador (game/simulador/): els temps de les medalles, en segons. No compta a la temporada; l'or, el
    * primer cop, dona `merit`.
    */
-  simulador?: { or: number; plata: number; bronze: number; merit?: number };
+  simulator?: { gold: number; silver: number; bronze: number; merit?: number };
   /**
    * A la temporada (viatjant), on comença: quan la jugadora hi arriba (per defecte, `inici.lloc`). Abans, durant el
    * viatge, la ràdio diu `crida`.
    */
-  trobada?: string;
-  crida?: string[];
-  inici: { lloc: string; mirant: string; radio?: string[]; efectes?: Efecte[] };
+  meet?: string;
+  call?: string[];
+  start: { place: string; facing: string; radio?: string[]; effects?: Effect[] };
   /**
    * Les condicions de la nau: `nivell` per als bots i les guardes; `classes` (les naus que hi serveixen), `cal` (el que
    * ha de saber fer) i `midaMax` (fins a quina mida) per a la de la jugadora.
    */
-  nau: { nivell: number; classes?: string[]; cal?: Capacitat[]; midaMax?: Mida };
-  cadires: Cadira[];
+  ship: { level: number; classes?: string[]; needs?: Ability[]; maxSize?: Size };
+  slots: Slot[];
   /** Una missió de disparar: els canons es poden fer servir sempre (no cal que t'hagin disparat abans). */
-  armes?: boolean;
+  weapons?: boolean;
   /** Les coses que es poden destruir (vegeu `Blanc`). */
-  blancs?: Blanc[];
-  aparcades?: Aparcada[];
-  objectes?: Objecte[];
-  fases: Fase[];
-  enAcabar: Efecte[];
+  targets?: Target[];
+  parked?: Parked[];
+  objects?: MissionObject[];
+  phases: Phase[];
+  onEnd: Effect[];
   /** On tornes si et destrueixen (per defecte, al costat del far de Ferrum); hi tornes mirant cap a `inici.mirant`. */
-  reaparicio?: string;
+  respawn?: string;
   /** Files de més a la pantalla final: un nom i un text amb valors de l'estat («{sisNom}»). */
-  mostra?: { etiqueta: string; valor: string }[];
+  /** Files de més a la pantalla final: un valor de l'estat (el nom de la fila, `label`, el posa el lector). */
+  show?: { state: string; label?: string }[];
 }
 
 export interface MissionHost {
-  inZona(lloc: string, qui: 'jugador' | 'qualsevol'): boolean;
-  llumFar(far: string): number;
-  setLlumFar(far: string, v: number): void;
-  spawn(tipus: string, desDe: string, tag: number, actitud: 'ataca' | 'mira' | 'patrulla'): void;
+  inZone(place: string, who: 'player' | 'anyone'): boolean;
+  beaconLight(far: string): number;
+  setBeaconLight(far: string, v: number): void;
+  spawn(type: string, from: string, tag: number, attitude: 'attack' | 'watch' | 'patrol'): void;
   enemiesAlive(tag: number): number;
   clearEnemies(): void;
   radio(ids: string[]): void;
   objective(textKey: string | null): void;
-  reward(r: { credits?: number; merit?: number; modul?: string }): void;
+  reward(r: { credits?: number; merit?: number; module?: string }): void;
   completed(): void;
-  anells(ruta: string): { passats: number; total: number };
-  mostraRuta(ruta: string | null): void;
-  peces(grup: string): { agafades: number; total: number };
-  mostraPeces(grup: string | null): void;
+  rings(route: string): { passed: number; total: number };
+  showRoute(route: string | null): void;
+  pieces(group: string): { taken: number; total: number };
+  showPieces(group: string | null): void;
   /** Si la jugadora és al punt d'atracada `lloc` amb una velocitat per sota de `vel`. */
-  atracada(lloc: string, vel: number): boolean;
+  landedAt(place: string, vel: number): boolean;
   /** Els segons que fa que la jugadora és acoblada a la mànega d'aquesta nau (0 si no ho és). */
-  acoblada(nau: string): number;
+  docked(ship: string): number;
   /** Els segons que fa que cap guarda no veu la jugadora. */
-  amagada(): number;
+  hidden(): number;
   /** Quantes guardes ha deixat sense motors la jugadora durant la fase. */
-  inhibides(): number;
+  stunned(): number;
   /** Quants blancs destruïts tenen un id que comença així, i quants n'hi ha. */
-  destruits(prefix: string): { fets: number; total: number };
+  destroyed(prefix: string): { doneCount: number; total: number };
   /** Comença una fase: les guardes de les fases d'abans se'n van (les que vigilen, no), i la vista torna a zero. */
-  novaFase(run: number): void;
+  newPhase(run: number): void;
   /** S'ha acabat una fase (p. ex. si era una atracada, la nau es queda quieta a la plataforma). */
-  faseFeta(f: Fase): void;
-  estat(clau: string): string | boolean | undefined;
-  fixa(e: Estat): void;
-  amaga(objecte: string): void;
-  remolca(objecte: string | null): void;
-  remolcant(objecte: string): boolean;
+  phaseDone(f: Phase): void;
+  state(key: string): string | boolean | undefined;
+  setState(e: State): void;
+  hide(object: string): void;
+  tow(object: string | null): void;
+  towing(object: string): boolean;
   /** Ensenya la decisió; crida `tria(i)` quan s'ha triat. */
-  tria(t: Tria, tria: (i: number) => void): void;
+  choice(t: Choice, choice: (i: number) => void): void;
 }
 
 export class MissionRunner {
@@ -244,38 +246,38 @@ export class MissionRunner {
   /** Cada vegada que comença (o torna a començar) una fase, un número nou: les naus d'aquell intent. */
   private run = 0;
   private wavesSpawned = new Set<number>();
-  private durantFired = new Set<number>();
+  private duringFired = new Set<number>();
   private interactions = new Set<string>();
   /** Els segons que la jugadora ha passat dins de cada lloc de `mesura`, aquesta fase. */
-  private readonly mesures = new Map<string, number>();
-  private triada: number | null = null;
+  private readonly measures = new Map<string, number>();
+  private chosen: number | null = null;
 
-  constructor(readonly def: Missio, private readonly host: MissionHost) {}
+  constructor(readonly def: Mission, private readonly host: MissionHost) {}
 
   start() {
-    this.apply(this.def.inici.efectes);
-    if (this.def.inici.radio) this.host.radio(this.def.inici.radio);
+    this.apply(this.def.start.effects);
+    if (this.def.start.radio) this.host.radio(this.def.start.radio);
     this.enter(0);
   }
 
-  get current(): Fase | undefined {
-    return this.def.fases[this.phase];
+  get current(): Phase | undefined {
+    return this.def.phases[this.phase];
   }
 
   /** Les interaccions que la fase d'ara espera i encara no s'han fet (per ensenyar «Prem E»). */
   get waitingInteractions(): string[] {
     const f = this.current;
-    return f?.fetQuan && !this.done ? findInteractions(f.fetQuan).filter((x) => !this.interactions.has(x)) : [];
+    return f?.doneWhen && !this.done ? findInteractions(f.doneWhen).filter((x) => !this.interactions.has(x)) : [];
   }
 
-  fet(id: string) {
+  isDone(id: string) {
     return this.interactions.has(id);
   }
 
   /** La feina en marxa (mesura) de la fase: on, quant s'hi ha fet i quant cal, per a la barra del HUD. */
-  get mesura(): { lloc: string; fet: number; cal: number } | null {
-    const c = this.current?.fetQuan && !this.done ? findMesura(this.current.fetQuan) : null;
-    return c ? { lloc: c.mesura, fet: this.mesures.get(c.mesura) ?? 0, cal: c.segons } : null;
+  get measure(): { place: string; done: number; needs: number } | null {
+    const c = this.current?.doneWhen && !this.done ? findMeasure(this.current.doneWhen) : null;
+    return c ? { place: c.measure, done: this.measures.get(c.measure) ?? 0, needs: c.seconds } : null;
   }
 
   interact(id: string) {
@@ -286,34 +288,34 @@ export class MissionRunner {
     this.phase = i;
     this.phaseTime = 0;
     this.run++;
-    this.host.novaFase(this.run);
+    this.host.newPhase(this.run);
     this.wavesSpawned.clear();
-    this.durantFired.clear();
+    this.duringFired.clear();
     this.interactions.clear();
-    this.mesures.clear();
-    this.triada = null;
-    const f = this.def.fases[i];
-    this.host.objective(f?.objectiu ?? null);
-    this.host.mostraRuta(f?.anells ?? null);
-    this.host.mostraPeces(f?.peces ?? null);
-    this.host.remolca(f?.remolca ?? null);
-    if (f?.tria) {
+    this.measures.clear();
+    this.chosen = null;
+    const f = this.def.phases[i];
+    this.host.objective(f?.objective ?? null);
+    this.host.showRoute(f?.rings ?? null);
+    this.host.showPieces(f?.pieces ?? null);
+    this.host.tow(f?.tow ?? null);
+    if (f?.choice) {
       const run = this.run;
-      this.host.tria(f.tria, (k) => {
-        if (this.run === run) this.triada = k;
+      this.host.choice(f.choice, (k) => {
+        if (this.run === run) this.chosen = k;
       });
     }
   }
 
-  private apply(efs: Efecte[] | undefined) {
-    for (const e of efs ?? []) {
+  private apply(effs: Effect[] | undefined) {
+    for (const e of effs ?? []) {
       if ('radio' in e) this.host.radio(e.radio);
-      else if ('llumFar' in e) {
-        const v = e.posa ?? this.host.llumFar(e.llumFar) + (e.suma ?? 0);
-        this.host.setLlumFar(e.llumFar, v);
-      } else if ('dona' in e) this.host.reward(e.dona);
-      else if ('fixa' in e) this.host.fixa(e.fixa);
-      else if ('amaga' in e) this.host.amaga(e.amaga);
+      else if ('beaconLight' in e) {
+        const v = e.set ?? this.host.beaconLight(e.beaconLight) + (e.add ?? 0);
+        this.host.setBeaconLight(e.beaconLight, v);
+      } else if ('give' in e) this.host.reward(e.give);
+      else if ('setState' in e) this.host.setState(e.setState);
+      else if ('hide' in e) this.host.hide(e.hide);
     }
   }
 
@@ -321,41 +323,41 @@ export class MissionRunner {
     if ('all' in c) return c.all.every((x) => this.test(x));
     if ('any' in c) return c.any.some((x) => this.test(x));
     if ('not' in c) return !this.test(c.not);
-    if ('zona' in c) return this.host.inZona(c.zona, c.qui ?? 'qualsevol');
-    if ('interaccio' in c) return this.interactions.has(c.interaccio);
-    if ('llumFar' in c) {
-      const v = this.host.llumFar(c.llumFar);
-      return (c.menysDe === undefined || v < c.menysDe) && (c.almenys === undefined || v >= c.almenys);
+    if ('zone' in c) return this.host.inZone(c.zone, c.who ?? 'anyone');
+    if ('interaction' in c) return this.interactions.has(c.interaction);
+    if ('beaconLight' in c) {
+      const v = this.host.beaconLight(c.beaconLight);
+      return (c.lessThan === undefined || v < c.lessThan) && (c.atLeast === undefined || v >= c.atLeast);
     }
-    if ('anells' in c) {
-      const a = this.host.anells(c.anells);
-      return a.passats >= (c.almenys ?? a.total);
+    if ('rings' in c) {
+      const a = this.host.rings(c.rings);
+      return a.passed >= (c.atLeast ?? a.total);
     }
-    if ('peces' in c) {
-      const a = this.host.peces(c.peces);
-      return a.agafades >= (c.almenys ?? a.total);
+    if ('pieces' in c) {
+      const a = this.host.pieces(c.pieces);
+      return a.taken >= (c.atLeast ?? a.total);
     }
-    if ('mesura' in c) return (this.mesures.get(c.mesura) ?? 0) >= c.segons;
-    if ('atraca' in c) return this.host.atracada(c.atraca, c.velocitat ?? 8);
-    if ('acobla' in c) return this.host.acoblada(c.acobla) >= (c.segons ?? 3);
-    if ('amagada' in c) {
-      const all = (this.current?.onades ?? []).every((_, i) => this.wavesSpawned.has(i));
-      return all && this.host.amagada() >= c.amagada;
+    if ('measure' in c) return (this.measures.get(c.measure) ?? 0) >= c.seconds;
+    if ('land' in c) return this.host.landedAt(c.land, c.speed ?? 8);
+    if ('dock' in c) return this.host.docked(c.dock) >= (c.seconds ?? 3);
+    if ('hidden' in c) {
+      const all = (this.current?.waves ?? []).every((_, i) => this.wavesSpawned.has(i));
+      return all && this.host.hidden() >= c.hidden;
     }
-    if ('remolcant' in c) return this.host.remolcant(c.remolcant);
-    if ('temps' in c) return this.phaseTime >= c.temps;
-    if ('inhibides' in c) return this.host.inhibides() >= c.inhibides;
-    if ('destruits' in c) {
-      const d = this.host.destruits(c.destruits);
-      return d.fets >= (c.almenys ?? d.total);
+    if ('towing' in c) return this.host.towing(c.towing);
+    if ('time' in c) return this.phaseTime >= c.time;
+    if ('stunned' in c) return this.host.stunned() >= c.stunned;
+    if ('destroyed' in c) {
+      const d = this.host.destroyed(c.destroyed);
+      return d.doneCount >= (c.atLeast ?? d.total);
     }
-    if ('estat' in c) {
-      const v = this.host.estat(c.estat);
-      return c.es === undefined ? !!v : v === c.es;
+    if ('state' in c) {
+      const v = this.host.state(c.state);
+      return c.is === undefined ? !!v : v === c.is;
     }
-    if ('onadesAcabades' in c) {
+    if ('wavesDone' in c) {
       const f = this.current;
-      const all = (f?.onades ?? []).every((_, i) => this.wavesSpawned.has(i));
+      const all = (f?.waves ?? []).every((_, i) => this.wavesSpawned.has(i));
       return all && this.host.enemiesAlive(this.run) === 0;
     }
     return false;
@@ -365,75 +367,75 @@ export class MissionRunner {
     const f = this.current;
     if (this.done || !f) return;
     this.phaseTime += dt;
-    f.onades?.forEach((o, i) => {
-      if (this.wavesSpawned.has(i) || this.phaseTime < o.als) return;
+    f.waves?.forEach((o, i) => {
+      if (this.wavesSpawned.has(i) || this.phaseTime < o.at) return;
       this.wavesSpawned.add(i);
-      for (const [tipus, n] of Object.entries(o.naus)) for (let k = 0; k < n; k++) this.host.spawn(tipus, o.des_de, this.run, o.actitud ?? 'ataca');
+      for (const [type, n] of Object.entries(o.ships)) for (let k = 0; k < n; k++) this.host.spawn(type, o.from, this.run, o.attitude ?? 'attack');
     });
-    f.durant?.forEach((d, i) => {
-      if (this.durantFired.has(i)) return;
-      const ok = d.quan ? this.test(d.quan) : this.phaseTime >= (d.als ?? 0);
+    f.during?.forEach((d, i) => {
+      if (this.duringFired.has(i)) return;
+      const ok = d.when ? this.test(d.when) : this.phaseTime >= (d.at ?? 0);
       if (!ok) return;
-      this.durantFired.add(i);
+      this.duringFired.add(i);
       this.host.radio(d.radio);
     });
-    if (f.fallaQuan && this.test(f.fallaQuan) && f.siFalla) {
+    if (f.failWhen && this.test(f.failWhen) && f.onFail) {
       this.host.clearEnemies();
-      if (f.siFalla.radio) this.host.radio(f.siFalla.radio);
-      this.apply(f.siFalla.efectes);
-      const back = this.def.fases.findIndex((x) => x.id === f.siFalla!.tornaA);
+      if (f.onFail.radio) this.host.radio(f.onFail.radio);
+      this.apply(f.onFail.effects);
+      const back = this.def.phases.findIndex((x) => x.id === f.onFail!.backTo);
       this.enter(back >= 0 ? back : this.phase);
       return;
     }
     // La feina (mesura) avança mentre la jugadora és al lloc.
-    const m = f.fetQuan ? findMesura(f.fetQuan) : null;
-    if (m && this.host.inZona(m.mesura, 'jugador')) this.mesures.set(m.mesura, (this.mesures.get(m.mesura) ?? 0) + dt);
+    const m = f.doneWhen ? findMeasure(f.doneWhen) : null;
+    if (m && this.host.inZone(m.measure, 'player')) this.measures.set(m.measure, (this.measures.get(m.measure) ?? 0) + dt);
 
-    let next: string | undefined = f.seguent;
-    if (f.tria) {
-      if (this.triada === null) return;
-      const o = f.tria.opcions[this.triada]!;
-      if (o.fixa) this.host.fixa(o.fixa);
+    let next: string | undefined = f.next;
+    if (f.choice) {
+      if (this.chosen === null) return;
+      const o = f.choice.options[this.chosen]!;
+      if (o.setState) this.host.setState(o.setState);
       if (o.radio) this.host.radio(o.radio);
-      next = o.va ?? next;
-    } else if (!f.fetQuan || !this.test(f.fetQuan)) return;
-    this.host.faseFeta(f);
-    this.apply(f.enAcabar);
-    const to = next ? this.def.fases.findIndex((x) => x.id === next) : this.phase + 1;
-    if (!f.fi && to >= 0 && to < this.def.fases.length) this.enter(to);
+      next = o.goTo ?? next;
+    } else if (!f.doneWhen || !this.test(f.doneWhen)) return;
+    this.host.phaseDone(f);
+    this.apply(f.onEnd);
+    const to = next ? this.def.phases.findIndex((x) => x.id === next) : this.phase + 1;
+    if (!f.end && to >= 0 && to < this.def.phases.length) this.enter(to);
     else {
       this.done = true;
       this.host.objective(null);
-      this.host.mostraPeces(null);
-      this.host.remolca(null);
-      this.apply(this.def.enAcabar);
+      this.host.showPieces(null);
+      this.host.tow(null);
+      this.apply(this.def.onEnd);
       this.host.completed();
     }
   }
 }
 
 /** La primera condició d'un tipus dins d'una altra (p. ex. el lloc on s'ha d'atracar, per al HUD). */
-export function trobaCond<K extends string>(c: Cond | undefined, k: K): Extract<Cond, Record<K, unknown>> | null {
+export function findCond<K extends string>(c: Cond | undefined, k: K): Extract<Cond, Record<K, unknown>> | null {
   if (!c) return null;
   if (k in c) return c as Extract<Cond, Record<K, unknown>>;
   for (const x of 'all' in c ? c.all : 'any' in c ? c.any : []) {
-    const r = trobaCond(x, k);
+    const r = findCond(x, k);
     if (r) return r;
   }
   return null;
 }
 
-function findMesura(c: Cond): { mesura: string; segons: number } | null {
-  if ('mesura' in c) return c;
+function findMeasure(c: Cond): { measure: string; seconds: number } | null {
+  if ('measure' in c) return c;
   for (const x of 'all' in c ? c.all : 'any' in c ? c.any : []) {
-    const r = findMesura(x);
+    const r = findMeasure(x);
     if (r) return r;
   }
   return null;
 }
 
 function findInteractions(c: Cond): string[] {
-  if ('interaccio' in c) return [c.interaccio];
+  if ('interaction' in c) return [c.interaction];
   if ('all' in c) return c.all.flatMap(findInteractions);
   if ('any' in c) return c.any.flatMap(findInteractions);
   return [];

@@ -1,0 +1,244 @@
+{
+  "ships": {
+    "gull": {
+      "model": "gull",
+      "cannons": 3,
+      "scale": 0.8,
+      "size": "small",
+      "radius": 3.2,
+      "flame": 2.4,
+      "speed": 95,
+      "turbo": 200,
+      "acceleration": 75,
+      "turn": 1.9,
+      "roll": 2.8,
+      "shield": 100,
+      "hull": 100,
+      "recharge": 16,
+      "hold": 1,
+      "slots": 3,
+      "abilities": [
+        "cannons",
+        "tow"
+      ]
+    },
+    "swift": {
+      "model": "swift",
+      "cannons": 2,
+      "scale": 0.8,
+      "size": "small",
+      "radius": 2.8,
+      "flame": 3,
+      "speed": 125,
+      "turbo": 265,
+      "acceleration": 100,
+      "turn": 2.1,
+      "roll": 3.3,
+      "shield": 60,
+      "hull": 70,
+      "recharge": 14,
+      "hold": 0,
+      "slots": 2,
+      "abilities": [
+        "cannons"
+      ]
+    },
+    "seed": {
+      "model": "seed",
+      "cannons": 0,
+      "scale": 0.8,
+      "size": "small",
+      "radius": 1.7,
+      "flame": 1,
+      "speed": 78,
+      "turbo": 150,
+      "acceleration": 95,
+      "turn": 2.7,
+      "roll": 3.8,
+      "shield": 30,
+      "hull": 50,
+      "recharge": 10,
+      "hold": 0,
+      "slots": 1,
+      "abilities": [
+        "gaps"
+      ]
+    },
+    "owl": {
+      "model": "owl",
+      "cannons": 2,
+      "scale": 0.8,
+      "size": "small",
+      "radius": 3.4,
+      "flame": 1,
+      "speed": 100,
+      "turbo": 190,
+      "acceleration": 70,
+      "turn": 1.8,
+      "roll": 2.6,
+      "shield": 80,
+      "hull": 80,
+      "recharge": 14,
+      "hold": 0,
+      "slots": 2,
+      "abilities": [
+        "cannons",
+        "stealth"
+      ]
+    },
+    "wasp": {
+      "model": "wasp",
+      "cannons": 0,
+      "scale": 0.8,
+      "size": "small",
+      "radius": 3.0,
+      "flame": 0.9,
+      "speed": 112,
+      "turbo": 225,
+      "acceleration": 88,
+      "turn": 2.2,
+      "roll": 3.0,
+      "shield": 90,
+      "hull": 80,
+      "recharge": 16,
+      "hold": 0,
+      "slots": 2,
+      "abilities": [
+        "sting"
+      ]
+    },
+    "stork": {
+      "model": "stork",
+      "cannons": 0,
+      "scale": 0.8,
+      "size": "medium",
+      "radius": 4.2,
+      "flame": 2,
+      "speed": 88,
+      "turbo": 170,
+      "acceleration": 62,
+      "turn": 1.6,
+      "roll": 2.2,
+      "shield": 170,
+      "hull": 110,
+      "recharge": 30,
+      "hold": 1,
+      "slots": 3,
+      "abilities": [
+        "heal",
+        "tow"
+      ]
+    },
+    "mule": {
+      "model": "mule",
+      "cannons": 0,
+      "scale": 0.8,
+      "size": "medium",
+      "radius": 5.6,
+      "flame": 2.2,
+      "speed": 70,
+      "turbo": 125,
+      "acceleration": 40,
+      "turn": 1.1,
+      "roll": 1.4,
+      "shield": 170,
+      "hull": 220,
+      "recharge": 12,
+      "hold": 6,
+      "slots": 3,
+      "abilities": [
+        "cargo"
+      ]
+    },
+    "beetle": {
+      "model": "beetle",
+      "cannons": 3,
+      "scale": 0.8,
+      "size": "medium",
+      "radius": 4.6,
+      "flame": 3,
+      "speed": 72,
+      "turbo": 135,
+      "acceleration": 52,
+      "turn": 1.25,
+      "roll": 1.6,
+      "shield": 150,
+      "hull": 200,
+      "recharge": 14,
+      "hold": 1,
+      "slots": 3,
+      "abilities": [
+        "cannons",
+        "tow",
+        "strong-tow"
+      ]
+    },
+    "tortoise": {
+      "model": "tortoise",
+      "cannons": 0,
+      "scale": 0.8,
+      "size": "large",
+      "radius": 15,
+      "flame": 5,
+      "speed": 52,
+      "turbo": 80,
+      "acceleration": 22,
+      "turn": 0.6,
+      "roll": 0.6,
+      "shield": 420,
+      "hull": 520,
+      "recharge": 12,
+      "hold": 12,
+      "slots": 4,
+      "abilities": [
+        "cargo",
+        "hose"
+      ]
+    }
+  },
+  "modules": {
+    "tuned-engine": {
+      "type": "engine",
+      "speed": 0.08,
+      "acceleration": 0.12
+    },
+    "clean-turbo": {
+      "type": "turbo",
+      "turbo": 0.12
+    },
+    "fine-fins": {
+      "type": "handling",
+      "turn": 0.12,
+      "roll": 0.15
+    },
+    "reflector-shield": {
+      "type": "shield",
+      "shield": 0.3
+    },
+    "fast-shield": {
+      "type": "shield",
+      "recharge": 0.6
+    },
+    "double-hull": {
+      "type": "hull",
+      "hull": 0.35,
+      "speed": -0.03
+    },
+    "matte-paint": {
+      "type": "stealth",
+      "stealth": 0.25
+    },
+    "long-cable": {
+      "type": "cable",
+      "tow": 0.5
+    },
+    "extra-hold": {
+      "type": "hold",
+      "hold": 1
+    },
+    "double-cannons": {
+      "type": "cannons",
+      "cannons": 0.6
+    }
+  }
+}

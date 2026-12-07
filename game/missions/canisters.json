@@ -1,0 +1,204 @@
+{
+  "id": "canisters",
+  "season": "breathe",
+  "number": 3,
+  "type": "story",
+  "station": "beacon",
+  "start": {
+    "place": "moon-path",
+    "facing": "lluna-tebia",
+    "radio": [
+      "juana-b-hello",
+      "iri-b-juana",
+      "juana-b-measure"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    },
+    {
+      "role": "measure",
+      "bot": "juana",
+      "follow": "fase"
+    },
+    {
+      "role": "helper",
+      "bot": "iri"
+    }
+  ],
+  "phases": [
+    {
+      "id": "go",
+      "doneWhen": {
+        "zone": "moon-measure-1",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "juana-b-point1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "measure1",
+      "action": "measure",
+      "waves": [
+        {
+          "at": 3,
+          "ships": {
+            "guard": 2
+          },
+          "from": "moon-guards",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 4,
+          "radio": [
+            "iri-b-guards",
+            "iri-b-no-shot"
+          ]
+        },
+        {
+          "at": 11,
+          "radio": [
+            "kessel-b-free"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "measure": "moon-measure-1",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "juana-b-datum1",
+            "iri-b-next"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go2",
+      "doneWhen": {
+        "zone": "moon-measure-2",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "juana-b-beam"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "measure2",
+      "action": "measure",
+      "waves": [
+        {
+          "at": 2,
+          "ships": {
+            "guard": 2
+          },
+          "from": "moon-guards",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 2,
+          "radio": [
+            "kessel-b-pleasure",
+            "juana-b-nobody",
+            "kessel-b-contract"
+          ]
+        },
+        {
+          "at": 12,
+          "radio": [
+            "iri-b-hands"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "measure": "moon-measure-2",
+        "seconds": 12
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "juana-b-datum2",
+            "iri-b-beam"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "measure3",
+      "action": "measure",
+      "doneWhen": {
+        "measure": "moon-measure-3",
+        "seconds": 8
+      },
+      "during": [
+        {
+          "at": 3,
+          "radio": [
+            "juana-b-up"
+          ]
+        }
+      ],
+      "onEnd": [
+        {
+          "radio": [
+            "juana-b-datum3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "juana-b-data",
+            "iri-b-and-after",
+            "juana-b-listening"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "land": "beacon-pad",
+        "speed": 6
+      }
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "kessel-b-thanks",
+        "iri-b-us-has-said"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2
+      }
+    }
+  ],
+  "call": [
+    "juana-b-call"
+  ]
+}

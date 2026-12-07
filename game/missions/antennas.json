@@ -1,0 +1,152 @@
+{
+  "id": "antennas",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "shipyard"
+    ]
+  },
+  "meet": "reef-entrance",
+  "call": [
+    "mar-an-call"
+  ],
+  "start": {
+    "place": "reef-entrance",
+    "facing": "kessel-antenna1",
+    "radio": [
+      "mar-an-hello"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "needs": [
+      "cannons"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "weapons": true,
+  "targets": [
+    {
+      "id": "antenna1",
+      "place": "kessel-antenna1",
+      "hp": 60,
+      "radius": 14,
+      "model": "antenna"
+    },
+    {
+      "id": "antenna2",
+      "place": "kessel-antenna2",
+      "hp": 60,
+      "radius": 14,
+      "model": "antenna"
+    },
+    {
+      "id": "antenna3",
+      "place": "kessel-antenna3",
+      "hp": 60,
+      "radius": 14,
+      "model": "antenna"
+    },
+    {
+      "id": "antenna4",
+      "place": "kessel-antenna4",
+      "hp": 60,
+      "radius": 14,
+      "model": "antenna"
+    },
+    {
+      "id": "antenna5",
+      "place": "kessel-antenna5",
+      "hp": 60,
+      "radius": 14,
+      "model": "antenna"
+    }
+  ],
+  "respawn": "reef-entrance",
+  "phases": [
+    {
+      "id": "antennas",
+      "waves": [
+        {
+          "at": 1,
+          "ships": {
+            "guard": 3
+          },
+          "from": "draga-guards",
+          "attitude": "patrol"
+        },
+        {
+          "at": 1,
+          "ships": {
+            "guard": 2
+          },
+          "from": "kessel-antenna5",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "when": {
+            "destroyed": "antenna",
+            "atLeast": 1
+          },
+          "radio": [
+            "kessel-an-blind"
+          ]
+        },
+        {
+          "when": {
+            "destroyed": "antenna",
+            "atLeast": 3
+          },
+          "radio": [
+            "kessel-an-two"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "destroyed": "antenna"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-an-done"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "doneWhen": {
+        "all": [
+          {
+            "hidden": 8
+          },
+          {
+            "not": {
+              "zone": "draga-guards",
+              "who": "player"
+            }
+          }
+        ]
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "credits": 260,
+        "merit": 2
+      }
+    }
+  ]
+}

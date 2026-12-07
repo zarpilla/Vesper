@@ -1,0 +1,100 @@
+{
+  "id": "reef-eyes",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "sis"
+    ]
+  },
+  "meet": "reef-entrance",
+  "call": [
+    "vet-u-call"
+  ],
+  "start": {
+    "place": "reef-entrance",
+    "facing": "draga"
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "owl"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "reef-entrance",
+  "phases": [
+    {
+      "id": "lookout",
+      "waves": [
+        {
+          "at": 1,
+          "ships": {
+            "guard": 4
+          },
+          "from": "draga-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "doneWhen": {
+        "zone": "draga-lookout",
+        "who": "player"
+      }
+    },
+    {
+      "id": "watch",
+      "action": "observe",
+      "doneWhen": {
+        "measure": "draga-lookout",
+        "seconds": 15
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-u-data"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "doneWhen": {
+        "all": [
+          {
+            "hidden": 10
+          },
+          {
+            "not": {
+              "zone": "draga-guards",
+              "who": "player"
+            }
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "iri-u-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "credits": 150,
+        "merit": 2,
+        "module": "matte-paint"
+      }
+    }
+  ]
+}

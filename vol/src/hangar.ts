@@ -12,19 +12,19 @@
  * l'estació (converses.ts), que parla quan passa alguna cosa.
  */
 import * as THREE from 'three';
-import type { Converses } from './converses';
-import { CAPACITAT, CAPACITAT_DESC, CLASSES, ESTACIONS, MODULS, barres, laNau, nomNau, potFer } from './flota';
-import type { Modul, NauMeva } from './flota';
-import type { Efecte, Missio } from './mission';
-import { MISSIONS, NOM_MEDALLA, preuPluja, SIMS, aEstacio, deEstacio, esEncarrec, estatMissio, nauActiva, nauNova, nauPer, nausEstacio, nomEstacio, nomMissio } from './partida';
-import type { Temporada } from './partida';
-import { modelNau } from './ships';
-import { TX, t } from './textos';
+import type { Conversations } from './converses';
+import { ABILITY, ABILITY_DESC, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot } from './flota';
+import type { Module, OwnShip } from './flota';
+import type { Effect, Mission } from './mission';
+import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName } from './partida';
+import type { Season } from './partida';
+import { shipModel } from './ships';
+import { character, t, missionKey } from './text';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
 /** Els fons dels hangars (game/hangars/*.jpg). */
-const FONS = import.meta.glob('../../game/hangars/*.{jpg,png,webp}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const BACKGROUNDS = import.meta.glob('../../game/hangars/*.{jpg,png,webp}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 
 /** Un temps en m:ss. */
 export function mmss(s: number) {
@@ -33,59 +33,58 @@ export function mmss(s: number) {
 
 export interface HangarHost {
   /** La nau que pilotes ha canviat (una altra, o uns altres mòduls). */
-  equipa(): void;
+  equip(): void;
   /** Has acceptat una missió: el viatge hi va. */
-  accepta(m: Missio): void;
+  accept(m: Mission): void;
   /** Has deixat la missió que havies acceptat. */
-  deixa(): void;
-  desa(): void;
+  lend(): void;
+  save(): void;
   /** Tanca l'hangar (enlaira't). */
-  surt(): void;
+  leave(): void;
   /** Un repte del simulador. */
-  simula(m: Missio): void;
+  simulate(m: Mission): void;
 }
 
-export type Pestanya = 'naus' | 'moduls' | 'tauler' | 'simulador' | 'diari';
-const PESTANYES: [Pestanya, string][] = [['naus', 'Naus'], ['moduls', 'Mòduls'], ['tauler', 'Tauler'], ['simulador', 'Simulador'], ['diari', 'Diari']];
+export type Tab = 'ships' | 'modules' | 'tauler' | 'simulator' | 'log';
+const TABS: [Tab, string][] = [['ships', t('ui.hangar.tabs.ships')], ['modules', t('ui.hangar.tabs.modules')], ['tauler', t('ui.hangar.tabs.board')], ['simulator', t('ui.hangar.tabs.simulator')], ['log', t('ui.hangar.tabs.log')]];
 
 /** El que fa un mòdul, en paraules («+8% velocitat · +12% acceleració»). */
-export function efecteModul(m: Modul | undefined): string {
+export function moduleEffect(m: Module | undefined): string {
   if (!m) return '';
-  const noms: [keyof Modul, string][] = [
-    ['velocitat', 'velocitat'], ['turbo', 'turbo'], ['acceleracio', 'acceleració'], ['gir', 'gir'], ['rodolar', 'rodolar'],
-    ['escut', 'escut'], ['buc', 'buc'], ['recarrega', 'recàrrega de l\'escut'], ['sigil', 'sigil'], ['remolc', 'força de remolc'], ['canons', 'mal dels canons'],
-  ];
-  const out = noms.filter(([k]) => m[k]).map(([k, n]) => `${(m[k] as number) > 0 ? '+' : '−'}${Math.round(Math.abs(m[k] as number) * 100)}% ${n}`);
-  if (m.bodega) out.push(`+${m.bodega} contenidor`);
-  return out.join(' · ');
+  const names: (keyof Module)[] = ['speed', 'turbo', 'acceleration', 'turn', 'roll', 'shield', 'hull', 'recharge', 'stealth', 'tow', 'cannons'];
+  const out = names
+    .filter((k) => m[k])
+    .map((k) => t('ui.hangar.effect.percent', { sign: (m[k] as number) > 0 ? '+' : '−', pct: Math.round(Math.abs(m[k] as number) * 100), stat: t(`ui.hangar.effect.${k}`) }));
+  if (m.hold) out.push(t('ui.hangar.effect.hold', { n: m.hold }));
+  return out.join(t('ui.hangar.effect.separator'));
 }
 
 /** El que dona una missió en acabar (sumant les fases). */
-export function recompenses(m: Missio): { credits: number; merit: number; moduls: string[] } {
-  const r = { credits: 0, merit: 0, moduls: [] as string[] };
-  const mira = (efs: Efecte[] | undefined) => {
-    for (const e of efs ?? []) {
-      if (!('dona' in e)) continue;
-      r.credits += e.dona.credits ?? 0;
-      r.merit += e.dona.merit ?? 0;
-      if (e.dona.modul) r.moduls.push(e.dona.modul);
+export function rewards(m: Mission): { credits: number; merit: number; modules: string[] } {
+  const r = { credits: 0, merit: 0, modules: [] as string[] };
+  const mira = (effs: Effect[] | undefined) => {
+    for (const e of effs ?? []) {
+      if (!('give' in e)) continue;
+      r.credits += e.give.credits ?? 0;
+      r.merit += e.give.merit ?? 0;
+      if (e.give.module) r.modules.push(e.give.module);
     }
   };
-  mira(m.enAcabar);
-  for (const f of m.fases) mira(f.enAcabar);
+  mira(m.onEnd);
+  for (const f of m.phases) mira(f.onEnd);
   return r;
 }
 
 /** Què demana la missió a la nau, en paraules. */
-export function nauDemanada(m: Missio): string {
-  const n = m.nau;
+export function requestedShip(m: Mission): string {
+  const n = m.ship;
   const parts: string[] = [];
-  if (n.classes) parts.push(n.classes.map(nomNau).join(' o '));
-  if (!n.classes && n.cal?.length) parts.push('Qualsevol');
-  if (n.cal?.length) parts.push(`amb ${n.cal.map((k) => CAPACITAT[k].toLowerCase()).join(' i ')}`);
-  if (n.midaMax === 'petita') parts.push('petita');
-  if (!parts.length) return n.midaMax === 'mitjana' ? 'Qualsevol, menys la Tortuga (no hi cap)' : 'Qualsevol';
-  return parts.join(', ');
+  if (n.classes) parts.push(n.classes.map(shipClassName).join(t('ui.hangar.request.or')));
+  if (!n.classes && n.needs?.length) parts.push(t('ui.hangar.request.any'));
+  if (n.needs?.length) parts.push(t('ui.hangar.request.with', { abilities: n.needs.map((k) => ABILITY[k].toLowerCase()).join(t('ui.hangar.request.and')) }));
+  if (n.maxSize === 'small') parts.push(t('ui.hangar.request.small'));
+  if (!parts.length) return n.maxSize === 'medium' ? t('ui.hangar.request.anyButBig') : t('ui.hangar.request.any');
+  return parts.join(t('ui.hangar.request.separator'));
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] {
@@ -95,98 +94,97 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''):
   return e;
 }
 
-function boto(text: string, fes: () => void, cls = 'hgbtn', disabled = false): HTMLButtonElement {
+function button(text: string, doIt: () => void, cls = 'hgbtn', disabled = false): HTMLButtonElement {
   const b = el('button', cls, text);
   b.type = 'button';
   b.disabled = disabled;
   b.addEventListener('click', (e) => {
     e.stopPropagation();
-    fes();
+    doIt();
   });
   return b;
 }
 
 /** Una targeta de missió (per al tauler i el diari). */
-function targetaMissio(tp: Temporada, m: Missio, opts: { estacio?: string; accions?: HTMLElement[]; compacta?: boolean } = {}): HTMLElement {
-  const st = estatMissio(tp, m);
-  const c = el('article', `hgmissio ${st.estat}`);
+function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?: HTMLElement[]; compact?: boolean } = {}): HTMLElement {
+  const st = missionStatus(tp, m);
+  const c = el('article', `hgmission ${st.state}`);
   const cap = el('div', 'hgmcap');
-  cap.append(el('span', `tag ${esEncarrec(m) ? 'encarrec' : 'historia'}`, esEncarrec(m) ? 'Encàrrec' : `Història · ${m.numero}`));
-  const estatTxt: Record<string, string> = { feta: 'Feta', acceptada: 'Acceptada', disponible: 'Disponible', bloquejada: 'Encara no' };
-  cap.append(el('span', `estat ${st.estat}`, estatTxt[st.estat]!));
-  c.append(cap, el('h3', '', t(m.titol)));
-  if (!opts.compacta) c.append(el('p', '', t(m.resum)));
+  cap.append(el('span', `tag ${isJob(m) ? 'job' : 'story'}`, isJob(m) ? t('ui.hangar.card.job') : t('ui.hangar.card.story', { number: m.number })));
+  cap.append(el('span', `state ${st.state}`, t(`ui.hangar.card.state.${st.state}`)));
+  c.append(cap, el('h3', '', t(missionKey(m.id, 'title'))));
+  if (!opts.compact) c.append(el('p', '', t(missionKey(m.id, 'summary'))));
   const dl = el('dl');
-  const fila = (k: string, v: string) => {
+  const row = (k: string, v: string) => {
     dl.append(el('dt', '', k), el('dd', '', v));
   };
-  if (m.estacio && !opts.estacio) fila('On', nomEstacio(m.estacio));
-  fila('Nau', nauDemanada(m));
-  const bots = m.cadires.filter((x) => x.bot).map((x) => TX.qui[x.bot!]?.nom ?? x.bot!);
-  if (bots.length && !opts.compacta) fila('Amb', bots.join(', '));
-  const r = recompenses(m);
-  const rec = [r.credits ? `${r.credits} ₡` : '', r.merit ? `mèrit +${r.merit}` : '', ...r.moduls.map((x) => t(`modul.${x}`))].filter(Boolean);
-  if (rec.length) fila('Dona', rec.join(' · '));
-  if (st.motiu) fila('Cal', st.motiu);
-  const d = [...tp.diari].reverse().find((x) => x.id === m.id);
-  if (d) fila('Feta', `${new Date(d.quan).toLocaleDateString('ca')} · amb ${laNau(d.nau)} · ${Math.floor(d.temps / 60)}:${String(Math.floor(d.temps % 60)).padStart(2, '0')}`);
+  if (m.station && !opts.station) row(t('ui.hangar.card.rows.where'), stationName(m.station));
+  row(t('ui.hangar.card.rows.ship'), requestedShip(m));
+  const bots = m.slots.filter((x) => x.bot).map((x) => character(x.bot!)?.name ?? x.bot!);
+  if (bots.length && !opts.compact) row(t('ui.hangar.card.rows.with'), bots.join(', '));
+  const r = rewards(m);
+  const rec = [r.credits ? t('ui.hangar.card.credits', { n: r.credits }) : '', r.merit ? t('ui.hangar.card.merit', { n: r.merit }) : '', ...r.modules.map((x) => t(`modules.${x}`))].filter(Boolean);
+  if (rec.length) row(t('ui.hangar.card.rows.gives'), rec.join(' · '));
+  if (st.reason) row(t('ui.hangar.card.rows.needs'), st.reason);
+  const d = [...tp.log].reverse().find((x) => x.id === m.id);
+  if (d) row(t('ui.hangar.card.rows.done'), t('ui.hangar.card.doneValue', { date: new Date(d.when).toLocaleDateString('ca'), ship: shipName(d.ship), time: `${Math.floor(d.time / 60)}:${String(Math.floor(d.time % 60)).padStart(2, '0')}` }));
   c.append(dl);
-  if (opts.accions?.length) {
-    const a = el('div', 'hgaccions');
-    a.append(...opts.accions);
+  if (opts.actions?.length) {
+    const a = el('div', 'hgactions');
+    a.append(...opts.actions);
     c.append(a);
   }
   return c;
 }
 
 /** El diari: totes les missions, la història i els encàrrecs de cada estació. També el fa servir el menú. */
-export function renderDiari(box: HTMLElement, tp: Temporada) {
+export function renderLog(box: HTMLElement, tp: Season) {
   box.replaceChildren();
-  const hist = MISSIONS.filter((m) => !esEncarrec(m));
-  const fetes = MISSIONS.filter((m) => tp.fetes.includes(m.id)).length;
-  const resum = el('div', 'hgresum');
-  resum.append(
-    el('span', '', `${fetes} de ${MISSIONS.length} missions fetes`),
-    el('span', '', `Mèrit ${tp.merit}`),
-    el('span', '', `${tp.credits} ₡`),
-    el('span', '', `${tp.flota.length} ${tp.flota.length === 1 ? 'nau' : 'naus'}`),
+  const hist = MISSIONS.filter((m) => !isJob(m));
+  const done = MISSIONS.filter((m) => tp.done.includes(m.id)).length;
+  const summary = el('div', 'hgsummary');
+  summary.append(
+    el('span', '', t('ui.hangar.log.missionsDone', { done, total: MISSIONS.length })),
+    el('span', '', t('ui.hangar.log.merit', { n: tp.merit })),
+    el('span', '', t('ui.hangar.log.credits', { n: tp.credits })),
+    el('span', '', t(tp.fleet.length === 1 ? 'ui.hangar.log.oneShip' : 'ui.hangar.log.manyShips', { n: tp.fleet.length })),
   );
-  box.append(resum);
-  const seccio = (titol: string, ms: Missio[]) => {
+  box.append(summary);
+  const section = (title: string, ms: Mission[]) => {
     if (!ms.length) return;
-    box.append(el('h4', '', titol));
+    box.append(el('h4', '', title));
     const g = el('div', 'hglist');
-    for (const m of ms) g.append(targetaMissio(tp, m, { compacta: true }));
+    for (const m of ms) g.append(missionCard(tp, m, { compact: true }));
     box.append(g);
   };
-  seccio('Temporada 1 · «Respira»', hist);
-  for (const id of Object.keys(ESTACIONS)) seccio(`Encàrrecs · ${nomEstacio(id)}`, MISSIONS.filter((m) => esEncarrec(m) && m.estacio === id));
+  section(t('ui.hangar.log.season'), hist);
+  for (const id of Object.keys(STATIONS)) section(t('ui.hangar.log.jobs', { station: stationName(id) }), MISSIONS.filter((m) => isJob(m) && m.station === id));
 }
 
 export class Hangar {
-  private estacio = '';
-  private pest: Pestanya = 'naus';
+  private station = '';
+  private tab: Tab = 'ships';
   /** La nau que es veu en gran: una de teva (id) o una classe de l'estació. */
-  private sel: { nau: NauMeva | null; classe: string } | null = null;
-  private avis: string | null = null;
-  obert = false;
+  private sel: { ship: OwnShip | null; shipCls: string } | null = null;
+  private warning: string | null = null;
+  isOpen = false;
   private renderer: THREE.WebGLRenderer | null = null;
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(32, 1, 0.1, 500);
-  private readonly suport = new THREE.Group();
+  private readonly support = new THREE.Group();
   private model: THREE.Object3D | null = null;
   private modelKey = '';
-  private gir = 0.6;
-  private arrossega: number | null = null;
+  private turn = 0.6;
+  private drag: number | null = null;
   private last = 0;
   /** La ràdio de l'estació (la posa el joc). */
-  converses: Converses | null = null;
+  converses: Conversations | null = null;
 
-  constructor(private readonly tp: Temporada, private readonly host: HangarHost) {
+  constructor(private readonly tp: Season, private readonly host: HangarHost) {
     const tabs = $('hgtabs');
-    for (const [k, nom] of PESTANYES) {
-      const b = boto(nom, () => {
-        this.pest = k;
+    for (const [k, nameText] of TABS) {
+      const b = button(nameText, () => {
+        this.tab = k;
         this.sel = null;
         this.render();
       }, 'hgtab');
@@ -194,17 +192,17 @@ export class Hangar {
       b.setAttribute('role', 'tab');
       tabs.append(b);
     }
-    $('hgsurt').addEventListener('click', () => {
+    $('hgexit').addEventListener('click', () => {
       // Amb una conversa que obliga, encara no: s'assenyala la ràdio (a sota de la nau), que es veu on és.
-      if (this.converses?.obliga) {
+      if (this.converses?.blocking) {
         const r = $('hgradio');
-        r.classList.remove('crida');
+        r.classList.remove('call');
         void r.offsetWidth;
-        r.classList.add('crida');
+        r.classList.add('call');
         r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         return;
       }
-      this.host.surt();
+      this.host.leave();
     });
     // La nau en gran, damunt del fons de l'estació: llums càlides de hangar, i una ombra a terra.
     this.scene.add(new THREE.HemisphereLight('#d8c8ff', '#2a1e18', 1.3));
@@ -214,145 +212,151 @@ export class Hangar {
     const rim = new THREE.DirectionalLight('#7ef0d0', 1.6);
     rim.position.set(6, 3, -8);
     this.scene.add(rim);
-    const ombra = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: ombraTex(), transparent: true, depthWrite: false }));
-    ombra.rotation.x = -Math.PI / 2;
-    ombra.scale.set(1.05, 0.75, 1);
-    ombra.position.y = 0.005;
-    this.suport.add(ombra);
-    this.scene.add(this.suport);
+    const shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.scale.set(1.05, 0.75, 1);
+    shadow.position.y = 0.005;
+    this.support.add(shadow);
+    this.scene.add(this.support);
     const cv = $('hgcv') as HTMLCanvasElement;
     cv.addEventListener('pointerdown', (e) => {
-      this.arrossega = e.clientX;
+      this.drag = e.clientX;
       cv.setPointerCapture(e.pointerId);
     });
     cv.addEventListener('pointermove', (e) => {
-      if (this.arrossega === null) return;
-      this.gir += (e.clientX - this.arrossega) * 0.01;
-      this.arrossega = e.clientX;
+      if (this.drag === null) return;
+      this.turn += (e.clientX - this.drag) * 0.01;
+      this.drag = e.clientX;
     });
-    cv.addEventListener('pointerup', () => (this.arrossega = null));
+    cv.addEventListener('pointerup', () => (this.drag = null));
     addEventListener('keydown', (e) => {
-      if (!this.obert || this.converses?.actiu) return;
-      if (e.code === 'Escape' && !this.converses?.obliga) this.host.surt();
+      if (!this.isOpen || this.converses?.active) return;
+      if (e.code === 'Escape' && !this.converses?.blocking) this.host.leave();
       const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].indexOf(e.code);
       if (i >= 0) {
-        this.pest = PESTANYES[i]![0];
+        this.tab = TABS[i]![0];
         this.sel = null;
         this.render();
       }
     });
   }
 
-  obre(estacio: string, pestanya: Pestanya = 'tauler', avis: string | null = null) {
-    this.estacio = estacio;
-    this.pest = pestanya;
+  openUp(station: string, tab: Tab = 'tauler', warning: string | null = null) {
+    this.station = station;
+    this.tab = tab;
     this.sel = null;
-    this.avis = avis;
-    this.obert = true;
+    this.warning = warning;
+    this.isOpen = true;
     $('hangar').classList.remove('hidden');
-    $('hgnom').textContent = nomEstacio(estacio);
-    const est = ESTACIONS[estacio];
-    const url = est?.fons ? FONS[`../../game/hangars/${est.fons}`] : undefined;
-    const fons = $('hgfons');
-    fons.style.backgroundImage = url ? `url(${url})` : '';
-    fons.style.setProperty('--fx', `${est?.focus ?? 30}%`);
+    $('hgname').textContent = stationName(station);
+    const est = STATIONS[station];
+    const url = est?.background ? BACKGROUNDS[`../../game/hangars/${est.background}`] : undefined;
+    const background = $('hgbg');
+    background.style.backgroundImage = url ? `url(${url})` : '';
+    background.style.setProperty('--fx', `${est?.focus ?? 30}%`);
     this.render();
     this.last = performance.now();
     requestAnimationFrame(() => this.frame());
   }
 
-  tanca() {
-    this.converses?.para();
-    this.obert = false;
+  close() {
+    this.converses?.stop();
+    this.isOpen = false;
     $('hangar').classList.add('hidden');
   }
 
-  private desa() {
-    this.host.desa();
+  private save() {
+    this.host.save();
     this.render();
   }
 
   /** Torna a pintar (p. ex. quan s'acaba una conversa de la ràdio). */
-  refresca() {
-    if (this.obert) this.render();
+  refresh() {
+    if (this.isOpen) this.render();
   }
 
   // ─── Les accions ─────────────────────────────────────────────────────────────
 
   /** Pilota aquesta nau: la que tenies es queda aparcada aquí. */
-  private pilota(n: NauMeva) {
-    const act = nauActiva(this.tp);
+  private pilot(n: OwnShip) {
+    const act = activeShip(this.tp);
     if (act.id === n.id) return;
-    act.on = this.estacio;
-    n.on = null;
-    this.tp.activa = n.id;
+    act.at = this.station;
+    n.at = null;
+    this.tp.active = n.id;
     this.sel = null;
-    this.host.equipa();
-    this.desa();
+    this.host.equip();
+    this.save();
   }
 
   /** L'estació et deixa una nau d'aquesta classe (i la pilotes). */
-  private demana(classe: string) {
-    this.pilota(nauNova(this.tp, classe, this.estacio));
+  private request(cls: string) {
+    this.pilot(newShip(this.tp, cls, this.station));
   }
 
-  private accepta(m: Missio) {
-    const r = nauPer(this.tp, m, this.estacio);
-    if ('motiu' in r) return;
-    if (r.nau) this.pilota(r.nau);
-    else this.demana(r.classe);
-    this.tp.acceptada = m.id;
-    this.host.accepta(m);
-    this.avis = `Acceptada: ${nomMissio(m)}. Quan vulguis, enlaira't.`;
-    this.desa();
+  private accept(m: Mission) {
+    const r = shipFor(this.tp, m, this.station);
+    if ('reason' in r) return;
+    if (r.ship) this.pilot(r.ship);
+    else this.request(r.cls);
+    this.tp.accepted = m.id;
+    this.host.accept(m);
+    this.warning = t('ui.hangar.accepted', { mission: missionName(m) });
+    this.save();
   }
 
   // ─── Pintar ──────────────────────────────────────────────────────────────────
 
   private render() {
     const tp = this.tp;
-    $('hgcompte').textContent = `${tp.credits} ₡ · mèrit ${tp.merit}`;
-    const pluja = preuPluja(tp);
-    $('hgpluja').textContent = `Aire Kessel · pluja a 30 dies · ${pluja.preu.toFixed(2).replace('.', ',')} ₡/l ${pluja.puja ? '▲' : '▼'}`;
-    $('hgpluja').classList.toggle('baixa', !pluja.puja);
-    for (const b of $('hgtabs').children) (b as HTMLElement).setAttribute('aria-selected', String((b as HTMLElement).dataset.k === this.pest));
-    const av = $('hgavis');
-    av.textContent = this.avis ?? '';
-    av.classList.toggle('hidden', !this.avis);
-    const surt = $('hgsurt') as HTMLButtonElement;
-    const espera = !!this.converses?.obliga;
-    surt.classList.toggle('espera', espera);
-    surt.setAttribute('aria-disabled', String(espera));
-    surt.title = espera ? 'Primer, respon la ràdio' : '';
+    $('hgaccount').textContent = t('ui.hangar.account', { credits: tp.credits, merit: tp.merit });
+    const rain = rainPrice(tp);
+    $('hgrain').textContent = t('ui.hangar.rain', { price: rain.price.toFixed(2).replace('.', ','), arrow: rain.rising ? '▲' : '▼' });
+    $('hgrain').classList.toggle('down', !rain.rising);
+    for (const b of $('hgtabs').children) (b as HTMLElement).setAttribute('aria-selected', String((b as HTMLElement).dataset.k === this.tab));
+    const av = $('hgnotice');
+    av.textContent = this.warning ?? '';
+    av.classList.toggle('hidden', !this.warning);
+    const leave = $('hgexit') as HTMLButtonElement;
+    const waiting = !!this.converses?.blocking;
+    leave.classList.toggle('waiting', waiting);
+    leave.setAttribute('aria-disabled', String(waiting));
+    leave.title = waiting ? t('ui.hangar.answerRadioFirst') : '';
     const box = $('hgpanel');
     // La fitxa de la nau, a dalt de les pestanyes de la nau; a les altres, no hi és (es veu la nau i prou).
     // (es treu del tauler abans de buidar-lo: si no, se'n va amb la resta i ja no es troba)
-    const fitxa = $('hgfitxa');
-    box.after(fitxa);
+    const card = $('hgcard');
+    box.after(card);
     box.replaceChildren();
     box.scrollTop = 0;
-    if (this.pest === 'naus' || this.pest === 'moduls') box.append(fitxa);
-    else $('hgpanel').after(fitxa);
-    if (this.pest === 'naus') this.pintaNaus(box);
-    else if (this.pest === 'moduls') this.pintaModuls(box);
-    else if (this.pest === 'tauler') this.pintaTauler(box);
-    else if (this.pest === 'simulador') this.pintaSimulador(box);
-    else renderDiari(box, tp);
-    this.pintaNau();
+    if (this.tab === 'ships' || this.tab === 'modules') box.append(card);
+    else $('hgpanel').after(card);
+    if (this.tab === 'ships') this.paintShips(box);
+    else if (this.tab === 'modules') this.paintModules(box);
+    else if (this.tab === 'tauler') this.paintBoard(box);
+    else if (this.tab === 'simulator') this.paintSimulator(box);
+    else renderLog(box, tp);
+    this.paintShip();
   }
 
   /** La fitxa de la nau en gran (a l'esquerra). */
-  private pintaNau() {
-    const act = nauActiva(this.tp);
-    const sel = this.sel ?? { nau: act, classe: act.classe };
-    const c = CLASSES[sel.classe]!;
-    const moduls = sel.nau?.moduls ?? [];
-    $('hgnaunom').textContent = nomNau(sel.classe);
-    $('hgnaurol').textContent = `${t(`nau.${sel.classe}.rol`)} · ${c.mida}${sel.nau?.id === act.id ? ' · la que pilotes' : sel.nau ? ` · ${sel.nau.on === 'draga' ? 'la té la Kessel' : nomEstacio(sel.nau.on)}` : ' · de l\'estació'}`;
-    $('hgnaudesc').textContent = t(`nau.${sel.classe}.desc`);
-    const bars = $('hgbarres');
+  private paintShip() {
+    const act = activeShip(this.tp);
+    const sel = this.sel ?? { ship: act, shipCls: act.cls };
+    const c = CLASSES[sel.shipCls]!;
+    const modules = sel.ship?.modules ?? [];
+    $('hgshipname').textContent = shipClassName(sel.shipCls);
+    $('hgshiprole').textContent =
+      t('ui.hangar.ship.role', { role: t(`ships.${sel.shipCls}.role`), size: t(`ui.hangar.size.${c.size}`) }) +
+      (sel.ship?.id === act.id
+        ? t('ui.hangar.ship.piloting')
+        : sel.ship
+          ? t('ui.hangar.ship.where', { where: sel.ship.at === 'draga' ? t('ui.hangar.ship.seized') : stationName(sel.ship.at) })
+          : t('ui.hangar.ship.fromStation'));
+    $('hgshipdesc').textContent = t(`ships.${sel.shipCls}.desc`);
+    const bars = $('hgbars');
     bars.replaceChildren();
-    for (const [k, v] of barres(sel.classe, moduls)) {
+    for (const [k, v] of statBars(sel.shipCls, modules)) {
       const row = el('div', 'hgbar');
       const i = el('i');
       i.style.width = `${Math.round(Math.min(1, v) * 100)}%`;
@@ -363,24 +367,24 @@ export class Hangar {
     }
     const caps = $('hgcaps');
     caps.replaceChildren();
-    for (const k of c.capacitats) {
-      const s = el('span', 'cap', CAPACITAT[k]);
-      s.title = CAPACITAT_DESC[k];
+    for (const k of c.abilities) {
+      const s = el('span', 'cap', ABILITY[k]);
+      s.title = ABILITY_DESC[k];
       caps.append(s);
     }
-    if (!c.capacitats.length) caps.append(el('span', 'cap buit', 'Només volar (i de pressa)'));
-    const rn = $('hgranures');
+    if (!c.abilities.length) caps.append(el('span', 'cap buit', t('ui.hangar.ship.onlyFly')));
+    const rn = $('hgslots');
     rn.replaceChildren();
-    for (let k = 0; k < c.ranures; k++) {
-      const m = moduls[k];
-      rn.append(el('span', `ranura${m ? ' plena' : ''}`, m ? t(`modul.${m}`) : 'Ranura buida'));
+    for (let k = 0; k < c.slots; k++) {
+      const m = modules[k];
+      rn.append(el('span', `slot${m ? ' full' : ''}`, m ? t(`modules.${m}`) : t('ui.hangar.ship.emptySlot')));
     }
-    const pedacos = sel.nau?.pedacos ?? [];
-    const key = `${c.model}:${moduls.join(',')}:${pedacos.join(',')}`;
+    const patches = sel.ship?.patches ?? [];
+    const key = `${c.model}:${modules.join(',')}:${patches.join(',')}`;
     if (key !== this.modelKey) {
       this.modelKey = key;
-      if (this.model) this.suport.remove(this.model);
-      const m = modelNau(c.model, c.escala, c.flama, moduls, pedacos).group;
+      if (this.model) this.support.remove(this.model);
+      const m = shipModel(c.model, c.scale, c.flame, modules, patches).group;
       // Que hi càpiga: el mida de la nau a 1 (i la plataforma una mica més gran).
       const bb = new THREE.Box3().setFromObject(m);
       const sz = bb.getSize(new THREE.Vector3());
@@ -388,180 +392,180 @@ export class Hangar {
       m.scale.multiplyScalar(k);
       m.position.y = -bb.min.y * k + 0.02;
       this.model = m;
-      this.suport.add(m);
-      this.suport.scale.setScalar(1);
+      this.support.add(m);
+      this.support.scale.setScalar(1);
     }
   }
 
-  private targetaNau(n: NauMeva | null, classe: string, sub: string, accions: HTMLElement[], cls = ''): HTMLElement {
-    const c = el('article', `hgnaucard ${cls}`);
-    const actual = this.sel ? this.sel.nau?.id === n?.id && this.sel.classe === classe : n?.id === this.tp.activa;
+  private shipCard(n: OwnShip | null, shipCls: string, sub: string, actions: HTMLElement[], cls = ''): HTMLElement {
+    const c = el('article', `hgshipcard ${cls}`);
+    const actual = this.sel ? this.sel.ship?.id === n?.id && this.sel.shipCls === shipCls : n?.id === this.tp.active;
     if (actual) c.classList.add('sel');
     const txt = el('div');
-    txt.append(el('h3', '', nomNau(classe)), el('p', '', `${t(`nau.${classe}.rol`)} · ${sub}`));
-    if (n?.moduls.length) txt.append(el('p', 'moduls', n.moduls.map((m) => t(`modul.${m}`)).join(' · ')));
+    txt.append(el('h3', '', shipClassName(shipCls)), el('p', '', t('ui.hangar.ship.sub', { role: t(`ships.${shipCls}.role`), sub })));
+    if (n?.modules.length) txt.append(el('p', 'modules', n.modules.map((m) => t(`modules.${m}`)).join(' · ')));
     c.append(txt);
-    if (accions.length) {
-      const a = el('div', 'hgaccions');
-      a.append(...accions);
+    if (actions.length) {
+      const a = el('div', 'hgactions');
+      a.append(...actions);
       c.append(a);
     }
     c.tabIndex = 0;
-    const tria = () => {
-      this.sel = { nau: n, classe };
+    const choice = () => {
+      this.sel = { ship: n, shipCls };
       this.render();
     };
-    c.addEventListener('click', tria);
+    c.addEventListener('click', choice);
     c.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') tria();
+      if (e.key === 'Enter') choice();
     });
     return c;
   }
 
-  private pintaNaus(box: HTMLElement) {
-    const tp = this.tp, act = nauActiva(tp);
-    const acc = MISSIONS.find((m) => m.id === tp.acceptada);
-    const avisAcc = (classe: string) => (acc && potFer(classe, acc.nau) ? ` · no serveix per a «${t(acc.titol)}»` : '');
-    box.append(el('h4', '', 'La que pilotes'));
-    box.append(this.targetaNau(act, act.classe, `amb tu${avisAcc(act.classe)}`, []));
-    const aqui = tp.flota.filter((n) => n.on === this.estacio);
-    if (aqui.length) {
-      box.append(el('h4', '', 'Les teves, aparcades aquí'));
-      for (const n of aqui) box.append(this.targetaNau(n, n.classe, `aparcada${avisAcc(n.classe)}`, [boto('Pilota-la', () => this.pilota(n))]));
+  private paintShips(box: HTMLElement) {
+    const tp = this.tp, act = activeShip(tp);
+    const acc = MISSIONS.find((m) => m.id === tp.accepted);
+    const abilityWarning = (cls: string) => (acc && whyNot(cls, acc.ship) ? t('ui.hangar.ships.notForMission', { mission: t(missionKey(acc.id, 'title')) }) : '');
+    box.append(el('h4', '', t('ui.hangar.ships.piloting')));
+    box.append(this.shipCard(act, act.cls, t('ui.hangar.ships.withYou', { warning: abilityWarning(act.cls) }), []));
+    const here = tp.fleet.filter((n) => n.at === this.station);
+    if (here.length) {
+      box.append(el('h4', '', t('ui.hangar.ships.parkedHere')));
+      for (const n of here) box.append(this.shipCard(n, n.cls, t('ui.hangar.ships.parked', { warning: abilityWarning(n.cls) }), [button(t('ui.hangar.ships.pilotIt'), () => this.pilot(n))]));
     }
-    const deixa = nausEstacio(tp, this.estacio);
-    if (deixa.length) {
-      box.append(el('h4', '', 'La Junta te\'n deixa'));
-      for (const x of deixa)
-        box.append(this.targetaNau(null, x.classe, x.bloqueig ?? `lliure${avisAcc(x.classe)}`, [boto(x.bloqueig ? 'Encara no' : 'Agafa-la', () => this.demana(x.classe), 'hgbtn', !!x.bloqueig)], x.bloqueig ? 'bloq' : ''));
+    const lend = stationShips(tp, this.station);
+    if (lend.length) {
+      box.append(el('h4', '', t('ui.hangar.ships.lent')));
+      for (const x of lend)
+        box.append(this.shipCard(null, x.cls, x.lock ?? t('ui.hangar.ships.free', { warning: abilityWarning(x.cls) }), [button(x.lock ? t('ui.hangar.ships.notYet') : t('ui.hangar.ships.takeIt'), () => this.request(x.cls), 'hgbtn', !!x.lock)], x.lock ? 'locked' : ''));
     }
-    const lluny = tp.flota.filter((n) => n.id !== act.id && n.on !== this.estacio);
-    if (lluny.length) {
-      box.append(el('h4', '', 'Les teves, a altres llocs'));
-      for (const n of lluny) {
-        const presa = n.on === 'draga';
-        const acc2 = presa ? [boto(`Recupera-la (80 ₡)`, () => {
+    const far = tp.fleet.filter((n) => n.id !== act.id && n.at !== this.station);
+    if (far.length) {
+      box.append(el('h4', '', t('ui.hangar.ships.elsewhere')));
+      for (const n of far) {
+        const seized = n.at === 'draga';
+        const acc2 = seized ? [button(t('ui.hangar.ships.recover', { n: 80 }), () => {
           tp.credits -= 80;
-          n.on = this.estacio;
-          tp.capturada = null;
-          this.desa();
+          n.at = this.station;
+          tp.captured = null;
+          this.save();
         }, 'hgbtn', tp.credits < 80)] : [];
-        box.append(this.targetaNau(n, n.classe, presa ? 'la té la Kessel (torna sola quan acabis una missió)' : nomEstacio(n.on), acc2, presa ? 'presa' : 'lluny'));
+        box.append(this.shipCard(n, n.cls, seized ? t('ui.hangar.ships.seized') : stationName(n.at), acc2, seized ? 'seized' : 'away'));
       }
     }
   }
 
-  private pintaModuls(box: HTMLElement) {
-    const tp = this.tp, act = nauActiva(tp), c = CLASSES[act.classe]!;
-    box.append(el('h4', '', `${laNau(act.classe).replace(/^la /, 'A la ').replace(/^el /, 'Al ').replace(/^l'/, 'A l\'')} (${act.moduls.length} de ${c.ranures})`));
+  private paintModules(box: HTMLElement) {
+    const tp = this.tp, act = activeShip(tp), c = CLASSES[act.cls]!;
+    box.append(el('h4', '', t('ui.hangar.modules.heading', { ship: shipName(act.cls).replace(/^la /, 'A la ').replace(/^el /, 'Al ').replace(/^l'/, 'A l\''), n: act.modules.length, slots: c.slots })));
     const g = el('div', 'hglist');
-    if (!act.moduls.length) g.append(el('p', 'buit', 'Cap mòdul. Se\'n guanyen fent missions.'));
-    act.moduls.forEach((m, i) => {
-      const card = el('article', 'hgmodul');
-      card.append(el('h3', '', t(`modul.${m}`)), el('p', '', efecteModul(MODULS[m])));
-      const a = el('div', 'hgaccions');
-      a.append(boto('Treu-la', () => {
-        act.moduls.splice(i, 1);
-        tp.moduls.push(m);
-        this.host.equipa();
-        this.desa();
+    if (!act.modules.length) g.append(el('p', 'empty', t('ui.hangar.modules.none')));
+    act.modules.forEach((m, i) => {
+      const card = el('article', 'hgmodule');
+      card.append(el('h3', '', t(`modules.${m}`)), el('p', '', moduleEffect(MODULES[m])));
+      const a = el('div', 'hgactions');
+      a.append(button(t('ui.hangar.modules.remove'), () => {
+        act.modules.splice(i, 1);
+        tp.modules.push(m);
+        this.host.equip();
+        this.save();
       }));
       card.append(a);
       g.append(card);
     });
     box.append(g);
-    box.append(el('h4', '', 'Inventari'));
+    box.append(el('h4', '', t('ui.hangar.modules.inventory')));
     const inv = el('div', 'hglist');
-    if (!tp.moduls.length) inv.append(el('p', 'buit', 'L\'inventari és buit.'));
-    tp.moduls.forEach((m, i) => {
-      const card = el('article', 'hgmodul');
-      card.append(el('h3', '', t(`modul.${m}`)), el('p', '', efecteModul(MODULS[m])));
-      const ple = act.moduls.length >= c.ranures, repetit = act.moduls.includes(m);
-      const a = el('div', 'hgaccions');
-      a.append(boto(ple ? 'No hi cap' : repetit ? 'Ja en porta un' : 'Posa-la', () => {
-        tp.moduls.splice(i, 1);
-        act.moduls.push(m);
-        this.host.equipa();
-        this.desa();
-      }, 'hgbtn', ple || repetit));
+    if (!tp.modules.length) inv.append(el('p', 'empty', t('ui.hangar.modules.emptyInventory')));
+    tp.modules.forEach((m, i) => {
+      const card = el('article', 'hgmodule');
+      card.append(el('h3', '', t(`modules.${m}`)), el('p', '', moduleEffect(MODULES[m])));
+      const full = act.modules.length >= c.slots, repeated = act.modules.includes(m);
+      const a = el('div', 'hgactions');
+      a.append(button(full ? t('ui.hangar.modules.noRoom') : repeated ? t('ui.hangar.modules.alreadyHas') : t('ui.hangar.modules.fit'), () => {
+        tp.modules.splice(i, 1);
+        act.modules.push(m);
+        this.host.equip();
+        this.save();
+      }, 'hgbtn', full || repeated));
       card.append(a);
       inv.append(card);
     });
     box.append(inv);
   }
 
-  private pintaTauler(box: HTMLElement) {
+  private paintBoard(box: HTMLElement) {
     const tp = this.tp;
-    const acc = MISSIONS.find((m) => m.id === tp.acceptada);
+    const acc = MISSIONS.find((m) => m.id === tp.accepted);
     if (acc) {
-      box.append(el('h4', '', 'La que has acceptat'));
-      box.append(targetaMissio(tp, acc, { accions: [boto('Deixa-la', () => {
-        tp.acceptada = null;
-        this.host.deixa();
-        this.avis = null;
-        this.desa();
+      box.append(el('h4', '', t('ui.hangar.board.accepted')));
+      box.append(missionCard(tp, acc, { actions: [button(t('ui.hangar.board.drop'), () => {
+        tp.accepted = null;
+        this.host.lend();
+        this.warning = null;
+        this.save();
       }, 'hgbtn link')] }));
     }
-    const aqui = MISSIONS.filter((m) => m.estacio === this.estacio && m.id !== tp.acceptada);
-    const disp = aqui.filter((m) => estatMissio(tp, m).estat === 'disponible');
-    box.append(el('h4', '', `Al tauler ${deEstacio(this.estacio)}`));
-    if (!disp.length) box.append(el('p', 'buit', 'Ara no hi ha res per fer aquí. Mira el diari: potser n\'hi ha en una altra estació.'));
-    for (const m of disp) {
-      const r = nauPer(tp, m, this.estacio);
+    const here = MISSIONS.filter((m) => m.station === this.station && m.id !== tp.accepted);
+    const avail = here.filter((m) => missionStatus(tp, m).state === 'available');
+    box.append(el('h4', '', t('ui.hangar.board.heading', { station: fromStation(this.station) })));
+    if (!avail.length) box.append(el('p', 'empty', t('ui.hangar.board.nothing')));
+    for (const m of avail) {
+      const r = shipFor(tp, m, this.station);
       let b: HTMLButtonElement;
-      if ('motiu' in r) {
-        b = boto('No pots', () => {}, 'hgbtn', true);
-        const nota = el('p', 'nota', `${r.motiu}${r.on.length ? `: n'hi ha ${r.on.map(aEstacio).join(' i ')}` : ''}.`);
-        const card = targetaMissio(tp, m, { estacio: this.estacio, accions: [b] });
-        card.append(nota);
+      if ('reason' in r) {
+        b = button(t('ui.hangar.board.cannot'), () => {}, 'hgbtn', true);
+        const note = el('p', 'note', r.at.length ? t('ui.hangar.board.reasonWhere', { reason: r.reason, stations: r.at.map(toStation).join(t('ui.hangar.board.and')) }) : t('ui.hangar.board.reason', { reason: r.reason }));
+        const card = missionCard(tp, m, { station: this.station, actions: [b] });
+        card.append(note);
         box.append(card);
         continue;
       }
-      const act = nauActiva(tp);
-      const canvi = r.nau?.id !== act.id;
-      b = boto(canvi ? `Accepta-la amb ${laNau(r.classe)}` : 'Accepta-la', () => this.accepta(m), 'hgbtn go2', !!acc);
-      if (acc) b.title = 'Ja n\'has acceptat una';
-      box.append(targetaMissio(tp, m, { estacio: this.estacio, accions: [b] }));
+      const act = activeShip(tp);
+      const change = r.ship?.id !== act.id;
+      b = button(change ? t('ui.hangar.board.acceptWith', { ship: shipName(r.cls) }) : t('ui.hangar.board.accept'), () => this.accept(m), 'hgbtn go2', !!acc);
+      if (acc) b.title = t('ui.hangar.board.alreadyAccepted');
+      box.append(missionCard(tp, m, { station: this.station, actions: [b] }));
     }
-    const encaraNo = aqui.filter((m) => estatMissio(tp, m).estat === 'bloquejada');
-    if (encaraNo.length) {
-      box.append(el('h4', '', 'Encara no'));
+    const notYet = here.filter((m) => missionStatus(tp, m).state === 'locked');
+    if (notYet.length) {
+      box.append(el('h4', '', t('ui.hangar.board.notYet')));
       const g = el('div', 'hglist');
-      for (const m of encaraNo) g.append(targetaMissio(tp, m, { estacio: this.estacio, compacta: true }));
+      for (const m of notYet) g.append(missionCard(tp, m, { station: this.station, compact: true }));
       box.append(g);
     }
-    const fetes = aqui.filter((m) => estatMissio(tp, m).estat === 'feta');
-    if (fetes.length) {
-      box.append(el('h4', '', 'Fetes'));
+    const done = here.filter((m) => missionStatus(tp, m).state === 'done');
+    if (done.length) {
+      box.append(el('h4', '', t('ui.hangar.board.done')));
       const g = el('div', 'hglist');
-      for (const m of fetes) g.append(targetaMissio(tp, m, { estacio: this.estacio, compacta: true }));
+      for (const m of done) g.append(missionCard(tp, m, { station: this.station, compact: true }));
       box.append(g);
     }
   }
 
-  private pintaSimulador(box: HTMLElement) {
-    const tp = this.tp, act = nauActiva(tp);
-    box.append(el('p', 'intro', 'Proves curtes per aprendre a volar. Si t\'hi equivoques, no passa res: no compten a la temporada i no et poden prendre la nau. L\'or, el primer cop, et dona mèrit.'));
+  private paintSimulator(box: HTMLElement) {
+    const tp = this.tp, act = activeShip(tp);
+    box.append(el('p', 'intro', t('ui.hangar.sim.intro')));
     const g = el('div', 'hglist');
     for (const m of SIMS) {
-      const s = m.simulador!;
-      const fet = tp.simulador?.[m.id];
-      const c = el('article', `hgmissio hgsim${fet?.medalla ? ` ${fet.medalla}` : ''}`);
+      const s = m.simulator!;
+      const done = tp.simulator?.[m.id];
+      const c = el('article', `hgmission hgsim${done?.medal ? ` ${done.medal}` : ''}`);
       const cap = el('div', 'hgmcap');
-      cap.append(el('span', 'tag sim', `Simulador · ${m.numero}`));
-      cap.append(el('span', `medalla ${fet?.medalla ?? 'cap'}`, fet?.medalla ? NOM_MEDALLA[fet.medalla] : fet ? 'Sense medalla' : 'Per provar'));
-      c.append(cap, el('h3', '', t(m.titol)), el('p', '', t(m.resum)));
+      cap.append(el('span', 'tag sim', t('ui.hangar.sim.tag', { number: m.number })));
+      cap.append(el('span', `medalla ${done?.medal ?? 'cap'}`, done?.medal ? MEDAL_NAME[done.medal] : done ? t('ui.hangar.sim.noMedal') : t('ui.hangar.sim.untried')));
+      c.append(cap, el('h3', '', t(missionKey(m.id, 'title'))), el('p', '', t(missionKey(m.id, 'summary'))));
       const dl = el('dl');
-      dl.append(el('dt', '', 'Medalles'), el('dd', '', `or ${mmss(s.or)} · plata ${mmss(s.plata)} · bronze ${mmss(s.bronze)}`));
-      if (fet) dl.append(el('dt', '', 'El teu millor'), el('dd', '', mmss(fet.temps)));
-      if (s.merit) dl.append(el('dt', '', 'L\'or dona'), el('dd', '', fet?.medalla === 'or' ? `mèrit +${s.merit} (ja el tens)` : `mèrit +${s.merit}`));
+      dl.append(el('dt', '', t('ui.hangar.sim.medals')), el('dd', '', t('ui.hangar.sim.medalTimes', { gold: mmss(s.gold), silver: mmss(s.silver), bronze: mmss(s.bronze) })));
+      if (done) dl.append(el('dt', '', t('ui.hangar.sim.best')), el('dd', '', mmss(done.time)));
+      if (s.merit) dl.append(el('dt', '', t('ui.hangar.sim.goldGives')), el('dd', '', done?.medal === 'gold' ? t('ui.hangar.sim.meritOwned', { n: s.merit }) : t('ui.hangar.sim.merit', { n: s.merit })));
       c.append(dl);
-      const motiu = potFer(act.classe, m.nau);
-      const b = boto(motiu ? 'No pots' : fet ? 'Torna-hi' : 'Prova-ho', () => this.host.simula(m), 'hgbtn go2', !!motiu);
-      const a = el('div', 'hgaccions');
+      const reason = whyNot(act.cls, m.ship);
+      const b = button(reason ? t('ui.hangar.sim.cannot') : done ? t('ui.hangar.sim.again') : t('ui.hangar.sim.try'), () => this.host.simulate(m), 'hgbtn go2', !!reason);
+      const a = el('div', 'hgactions');
       a.append(b);
       c.append(a);
-      if (motiu) c.append(el('p', 'nota', `${motiu}. Canvia de nau a la pestanya Naus.`));
+      if (reason) c.append(el('p', 'note', t('ui.hangar.sim.changeShip', { reason })));
       g.append(c);
     }
     box.append(g);
@@ -573,15 +577,15 @@ export class Hangar {
    * La nau, damunt de la plataforma del fons: on cau la plataforma a la pantalla (el fons fa `cover`, amb el focus de
    * l'estació), i la càmera s'allunya perquè la nau en faci més o menys la meitat. Sense fons, al mig de baix.
    */
-  private encaixa(cv: HTMLCanvasElement, w: number, h: number) {
-    const est = ESTACIONS[this.estacio];
-    const pl = est?.fons ? est.plataforma : undefined;
+  private fits(cv: HTMLCanvasElement, w: number, h: number) {
+    const est = STATIONS[this.station];
+    const pl = est?.background ? est.pad : undefined;
     let tx = w / 2, ty = h * 0.62, ample = w * 0.6;
     if (pl) {
-      const fons = $('hgfons').getBoundingClientRect(), r = cv.getBoundingClientRect();
-      const IW = 1920, IH = 1080, k = Math.max(fons.width / IW, fons.height / IH);
+      const background = $('hgbg').getBoundingClientRect(), r = cv.getBoundingClientRect();
+      const IW = 1920, IH = 1080, k = Math.max(background.width / IW, background.height / IH);
       const fx = (est!.focus ?? 30) / 100;
-      const x0 = fons.left + (fons.width - IW * k) * fx, y0 = fons.top + (fons.height - IH * k) / 2;
+      const x0 = background.left + (background.width - IW * k) * fx, y0 = background.top + (background.height - IH * k) / 2;
       tx = x0 + pl[0] * IW * k - r.left;
       ty = y0 + pl[1] * IH * k - r.top;
       ample = pl[2] * IW * k * 0.55;
@@ -594,7 +598,7 @@ export class Hangar {
   }
 
   private frame() {
-    if (!this.obert) return;
+    if (!this.isOpen) return;
     const now = performance.now();
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
@@ -609,9 +613,9 @@ export class Hangar {
       if (cv.width !== Math.round(w * this.renderer.getPixelRatio())) this.renderer.setSize(w, h, false);
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();
-      if (this.arrossega === null) this.gir += dt * 0.35;
-      this.suport.rotation.y = this.gir;
-      this.encaixa(cv, w, h);
+      if (this.drag === null) this.turn += dt * 0.35;
+      this.support.rotation.y = this.turn;
+      this.fits(cv, w, h);
       this.renderer.render(this.scene, this.camera);
     }
     requestAnimationFrame(() => this.frame());
@@ -619,7 +623,7 @@ export class Hangar {
 }
 
 /** Una ombra suau i rodona (un degradat), per posar la nau a terra. */
-function ombraTex(): THREE.Texture {
+function shadowTex(): THREE.Texture {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const g = c.getContext('2d')!;

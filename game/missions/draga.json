@@ -1,150 +1,146 @@
 {
   "id": "draga",
-  "temporada": "respira",
-  "numero": 8,
-  "tipus": "historia",
-  "estacio": "far",
-  "titol": "missio.draga.titol",
-  "resum": "missio.draga.resum",
-  "trobada": "escull-entrada",
-  "crida": [
-    "juana-d-crida",
-    "vet-d-crida"
+  "season": "breathe",
+  "number": 8,
+  "type": "story",
+  "station": "beacon",
+  "meet": "reef-entrance",
+  "call": [
+    "juana-d-call",
+    "vet-d-call"
   ],
-  "inici": {
-    "lloc": "escull-entrada",
-    "mirant": "draga",
+  "start": {
+    "place": "reef-entrance",
+    "facing": "draga",
     "radio": [
-      "iri-d-hola",
-      "vet-d-llanternes",
-      "iri-d-pla"
+      "iri-d-hello",
+      "vet-d-lanterns",
+      "iri-d-plan"
     ]
   },
-  "nau": {
-    "nivell": 1,
-    "midaMax": "mitjana"
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
   },
-  "cadires": [
+  "slots": [
     {
-      "rol": "pilot",
+      "role": "pilot",
       "bot": null
     }
   ],
-  "aparcades": [
+  "parked": [
     {
-      "nau": "cantimplora",
-      "lloc": "gris-cantimplora",
-      "mirant": "escull-gris",
-      "aprop": "cantimplora-aprop",
-      "vol": {
-        "velocitat": 12,
-        "radi": 150
+      "ship": "cantimplora",
+      "place": "gris-cantimplora",
+      "facing": "gris-reef",
+      "near": "cantimplora-near",
+      "flight": {
+        "speed": 12,
+        "radius": 150
       }
     }
   ],
-  "reaparicio": "escull-entrada",
-  "fases": [
+  "respawn": "reef-entrance",
+  "phases": [
     {
-      "id": "escull",
-      "objectiu": "missio.draga.obj.escull",
-      "onades": [
+      "id": "reef",
+      "waves": [
         {
-          "als": 0,
-          "naus": {
-            "guarda": 4
+          "at": 0,
+          "ships": {
+            "guard": 4
           },
-          "des_de": "draga-guardes",
-          "actitud": "patrulla"
+          "from": "draga-guards",
+          "attitude": "patrol"
         }
       ],
-      "durant": [
+      "during": [
         {
-          "als": 25,
+          "at": 25,
           "radio": [
-            "vet-d-roques"
+            "vet-d-rocks"
           ]
         }
       ],
-      "fetQuan": {
-        "zona": "draga",
-        "qui": "jugador"
+      "doneWhen": {
+        "zone": "draga",
+        "who": "player"
       },
-      "enAcabar": [
+      "onEnd": [
         {
           "radio": [
-            "vet-d-valvules"
+            "vet-d-valves"
           ]
         }
       ]
     },
     {
-      "id": "valvules",
-      "objectiu": "missio.draga.obj.valvules",
-      "accio": "accio.valvula",
-      "durant": [
+      "id": "valves",
+      "action": "valve",
+      "during": [
         {
-          "quan": {
-            "interaccio": "draga-valvula1"
+          "when": {
+            "interaction": "draga-valve1"
           },
           "radio": [
-            "iri-d-una"
+            "iri-d-one"
           ]
         },
         {
-          "quan": {
-            "interaccio": "draga-valvula4"
+          "when": {
+            "interaction": "draga-valve4"
           },
           "radio": [
-            "kessel-d-pressio"
+            "kessel-d-pressure"
           ]
         },
         {
-          "quan": {
-            "interaccio": "draga-valvula6"
+          "when": {
+            "interaction": "draga-valve6"
           },
           "radio": [
-            "vet-d-sona"
+            "vet-d-rings"
           ]
         },
         {
-          "als": 90,
+          "at": 90,
           "radio": [
-            "iri-d-pista"
+            "iri-d-hint"
           ]
         }
       ],
-      "fetQuan": {
+      "doneWhen": {
         "all": [
           {
-            "interaccio": "draga-valvula1"
+            "interaction": "draga-valve1"
           },
           {
-            "interaccio": "draga-valvula2"
+            "interaction": "draga-valve2"
           },
           {
-            "interaccio": "draga-valvula3"
+            "interaction": "draga-valve3"
           },
           {
-            "interaccio": "draga-valvula4"
+            "interaction": "draga-valve4"
           },
           {
-            "interaccio": "draga-valvula5"
+            "interaction": "draga-valve5"
           },
           {
-            "interaccio": "draga-valvula6"
+            "interaction": "draga-valve6"
           },
           {
-            "interaccio": "draga-valvula7"
+            "interaction": "draga-valve7"
           },
           {
-            "interaccio": "draga-valvula8"
+            "interaction": "draga-valve8"
           }
         ]
       },
-      "enAcabar": [
+      "onEnd": [
         {
           "radio": [
-            "vet-d-mestra",
+            "vet-d-master",
             "iri-d-hangar"
           ]
         }
@@ -152,103 +148,99 @@
     },
     {
       "id": "hangar",
-      "objectiu": "missio.draga.obj.hangar",
-      "fetQuan": {
-        "atraca": "draga-pad",
-        "velocitat": 6
+      "doneWhen": {
+        "land": "draga-pad",
+        "speed": 6
       },
-      "enAcabar": [
+      "onEnd": [
         {
           "radio": [
-            "vet-d-dins"
+            "vet-d-inside"
           ]
         }
       ]
     },
     {
-      "id": "mestra",
-      "objectiu": "missio.draga.obj.mestra",
-      "accio": "accio.mestra",
-      "fetQuan": {
-        "interaccio": "draga-mestra"
+      "id": "master",
+      "action": "master",
+      "doneWhen": {
+        "interaction": "draga-master"
       },
-      "enAcabar": [
+      "onEnd": [
         {
           "radio": [
-            "kessel-d-alarma",
-            "vet-d-fuig"
+            "kessel-d-alarm",
+            "vet-d-flee"
           ]
         }
       ]
     },
     {
-      "id": "fugir",
-      "objectiu": "missio.draga.obj.fugir",
-      "onades": [
+      "id": "flee",
+      "waves": [
         {
-          "als": 2,
-          "naus": {
-            "guarda": 4
+          "at": 2,
+          "ships": {
+            "guard": 4
           },
-          "des_de": "draga-hangar"
+          "from": "draga-hangar"
         }
       ],
-      "durant": [
+      "during": [
         {
-          "als": 6,
+          "at": 6,
           "radio": [
-            "iri-d-roques"
+            "iri-d-rocks"
           ]
         },
         {
-          "als": 20,
+          "at": 20,
           "radio": [
-            "kessel-d-inversors"
+            "kessel-d-investors"
           ]
         }
       ],
-      "fetQuan": {
-        "amagada": 12
+      "doneWhen": {
+        "hidden": 12
       },
-      "enAcabar": [
+      "onEnd": [
         {
           "radio": [
-            "vet-d-perdut"
+            "vet-d-lost"
           ]
         }
       ]
     },
     {
-      "id": "acoblar",
-      "objectiu": "missio.draga.obj.acoblar",
-      "durant": [
+      "id": "dock",
+      "during": [
         {
-          "als": 35,
+          "at": 35,
           "radio": [
-            "vet-r-pista"
+            "vet-r-hint"
           ]
         }
       ],
-      "fetQuan": {
-        "acobla": "cantimplora",
-        "segons": 3
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 3
       }
     }
   ],
-  "enAcabar": [
+  "onEnd": [
     {
       "radio": [
-        "juana-d-lluna",
+        "juana-d-moon",
         "kessel-d-cost",
-        "iri-d-fi",
-        "vet-d-per-si"
+        "iri-d-end",
+        "vet-d-just-case"
       ]
     },
     {
-      "dona": {
+      "give": {
         "credits": 300,
         "merit": 4,
-        "modul": "turbo-net"
+        "module": "clean-turbo"
       }
     }
   ]

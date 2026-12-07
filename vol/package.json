@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "text:check": "node scripts/check-text.mjs"
   },
   "dependencies": {
     "three": "0.185.0"

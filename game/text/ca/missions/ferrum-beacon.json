@@ -1,0 +1,32 @@
+{
+  "title": "El far de Ferrum",
+  "summary": "La Draga vol apagar el far de Ferrum amb xucladores. Acosta't a cada xucladora i tapa-li la boca (E). No disparem mai primer: però si les guardes et disparen, defensa't. Una guarda tocada no explota, s'avaria i se'n va. La Vet et cobreix i en Tomàs et recull.",
+  "objectives": {
+    "arrive": "Vola fins al far de Ferrum, el llum verd",
+    "cap": "Tapa les xucladores: acosta-t'hi i prem E. Si les guardes et disparen, defensa't (clic o Espai), o posa roques entremig",
+    "light": "Acosta't a l'anell del far i reencén-lo",
+    "land": "Aterra a la plataforma del far"
+  },
+  "radio": {
+    "iri-hello": "{callsign}, aquí l'Iri, des de la Cantimplora. Aquell llum verd és el far de Ferrum: hi anem.",
+    "vet-vibration": "Si notes una vibració a l'esquerra, és normal. Si la notes a la dreta, avisa'm.",
+    "iri-checkup": "La Vet t'ha revisat la nau tres vegades.",
+    "vet-four": "Quatre.",
+    "vet-loses-light": "El far perd llum. Alguna cosa li xucla l'energia.",
+    "iri-contacts": "Contactes des de Hèlix. Xucladores de la Draga. Que no s'acostin al far.",
+    "kessel-good-morning": "Bon dia, pilots. Us parla Kessel S.A. Aquest far crema aire propietat de Kessel S.A.",
+    "kessel-audit": "No és res personal. És una auditoria.",
+    "iri-audit": "Doncs l'auditem a taps.",
+    "vet-stinging": "I ara guardes, que disparen. Posa roques entremig, i jo et recarrego l'escut.",
+    "iri-vesper": "Vesper vol dir eixam de vespes. Les vespes no disparen: piquen on fa mal.",
+    "vet-half-gas": "El far és a mig gas! Les xucladores primer: tapa-les!",
+    "iri-off": "S'ha apagat. Tranquil·la: la Vet l'engega i tornem-hi.",
+    "vet-screws": "Tres cargols i paciència. Ja torna a fer llum.",
+    "vet-clean": "Net. Acosta't a l'anell del far i reencén-lo. Amb carinyo.",
+    "iri-light-green": "Llum verda a Ferrum. Bona feina, pilot.",
+    "kessel-cost": "Interessant. Ho apuntaré com a cost operatiu.",
+    "vet-noted": "...Ens ha apuntat.",
+    "iri-f-call": "{callsign}, el far de Ferrum perd llum! Hi ha xucladores de la Draga. Hi anem tots: vine!",
+    "vet-f-caps": "No tenim armes, però tenim taps. Acosta't a cada xucladora i prem E: escuma de la Junta, a la boca."
+  }
+}

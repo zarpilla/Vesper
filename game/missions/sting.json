@@ -1,0 +1,112 @@
+{
+  "id": "sting",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "pass"
+    ]
+  },
+  "meet": "ferrum-beacon",
+  "call": [
+    "moll-fb-call"
+  ],
+  "start": {
+    "place": "ferrum-approach",
+    "facing": "ferrum-beacon"
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "wasp"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    },
+    {
+      "role": "shield",
+      "bot": "vet"
+    },
+    {
+      "role": "tow",
+      "bot": "tomas"
+    }
+  ],
+  "phases": [
+    {
+      "id": "defense",
+      "waves": [
+        {
+          "at": 3,
+          "ships": {
+            "siphon": 2,
+            "guard": 2
+          },
+          "from": "helix"
+        },
+        {
+          "at": 35,
+          "ships": {
+            "siphon": 2,
+            "guard": 3
+          },
+          "from": "helix"
+        }
+      ],
+      "during": [
+        {
+          "at": 5,
+          "radio": [
+            "vet-fb-sting"
+          ]
+        },
+        {
+          "at": 38,
+          "radio": [
+            "kessel-fb-sting"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "wavesDone": true
+          },
+          {
+            "stunned": 4
+          }
+        ]
+      },
+      "failWhen": {
+        "beaconLight": "ferrum-beacon",
+        "lessThan": 1
+      },
+      "onFail": {
+        "radio": [
+          "mar-fb-off"
+        ],
+        "effects": [
+          {
+            "beaconLight": "ferrum-beacon",
+            "set": 60
+          }
+        ],
+        "backTo": "defense"
+      }
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "credits": 200,
+        "merit": 2,
+        "module": "clean-turbo"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Atracar",
+  "summary": "Entra al moll del Moll 7 i aterra a la plataforma 2, a poc a poc. El raig t'ajuda, però l'últim tram és teu.",
+  "objectives": {
+    "landing": "Aterra a la plataforma 2 del Moll 7, a menys de 6 m/s."
+  },
+  "radio": {
+    "moll-sim-landing": "Moll 7, simulació d'atracada. Plataforma 2. A poc a poc: ningú no ha guanyat mai res aterrant de pressa."
+  }
+}

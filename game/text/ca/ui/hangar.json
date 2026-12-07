@@ -1,0 +1,139 @@
+{
+  "tabs": {
+    "ships": "Naus",
+    "modules": "Mòduls",
+    "board": "Tauler",
+    "simulator": "Simulador",
+    "log": "Diari"
+  },
+  "effect": {
+    "speed": "velocitat",
+    "turbo": "turbo",
+    "acceleration": "acceleració",
+    "turn": "gir",
+    "roll": "rodolar",
+    "shield": "escut",
+    "hull": "buc",
+    "recharge": "recàrrega de l'escut",
+    "stealth": "sigil",
+    "tow": "força de remolc",
+    "cannons": "mal dels canons",
+    "percent": "{sign}{pct}% {stat}",
+    "hold": "+{n} contenidor",
+    "separator": " · "
+  },
+  "request": {
+    "or": " o ",
+    "and": " i ",
+    "any": "Qualsevol",
+    "with": "amb {abilities}",
+    "small": "petita",
+    "anyButBig": "Qualsevol, menys la Tortuga (no hi cap)",
+    "separator": ", "
+  },
+  "size": {
+    "small": "petita",
+    "medium": "mitjana",
+    "large": "gran"
+  },
+  "card": {
+    "job": "Encàrrec",
+    "story": "Història · {number}",
+    "state": {
+      "done": "Feta",
+      "accepted": "Acceptada",
+      "available": "Disponible",
+      "locked": "Encara no"
+    },
+    "rows": {
+      "where": "On",
+      "ship": "Nau",
+      "with": "Amb",
+      "gives": "Dona",
+      "needs": "Cal",
+      "done": "Feta"
+    },
+    "credits": "{n} ₡",
+    "merit": "mèrit +{n}",
+    "doneValue": "{date} · amb {ship} · {time}"
+  },
+  "log": {
+    "missionsDone": "{done} de {total} missions fetes",
+    "merit": "Mèrit {n}",
+    "credits": "{n} ₡",
+    "oneShip": "{n} nau",
+    "manyShips": "{n} naus",
+    "season": "Temporada 1 · «Respira»",
+    "jobs": "Encàrrecs · {station}"
+  },
+  "accepted": "Acceptada: {mission}. Quan vulguis, enlaira't.",
+  "account": "{credits} ₡ · mèrit {merit}",
+  "rain": "Aire Kessel · pluja a 30 dies · {price} ₡/l {arrow}",
+  "answerRadioFirst": "Primer, respon la ràdio",
+  "ship": {
+    "role": "{role} · {size}",
+    "piloting": " · la que pilotes",
+    "seized": "la té la Kessel",
+    "where": " · {where}",
+    "fromStation": " · de l'estació",
+    "onlyFly": "Només volar (i de pressa)",
+    "emptySlot": "Ranura buida",
+    "sub": "{role} · {sub}"
+  },
+  "ships": {
+    "notForMission": " · no serveix per a «{mission}»",
+    "piloting": "La que pilotes",
+    "withYou": "amb tu{warning}",
+    "parkedHere": "Les teves, aparcades aquí",
+    "parked": "aparcada{warning}",
+    "pilotIt": "Pilota-la",
+    "lent": "La Junta te'n deixa",
+    "free": "lliure{warning}",
+    "notYet": "Encara no",
+    "takeIt": "Agafa-la",
+    "elsewhere": "Les teves, a altres llocs",
+    "recover": "Recupera-la ({n} ₡)",
+    "seized": "la té la Kessel (torna sola quan acabis una missió)"
+  },
+  "modules": {
+    "heading": "{ship} ({n} de {slots})",
+    "none": "Cap mòdul. Se'n guanyen fent missions.",
+    "remove": "Treu-la",
+    "inventory": "Inventari",
+    "emptyInventory": "L'inventari és buit.",
+    "noRoom": "No hi cap",
+    "alreadyHas": "Ja en porta un",
+    "fit": "Posa-la"
+  },
+  "board": {
+    "accepted": "La que has acceptat",
+    "drop": "Deixa-la",
+    "heading": "Al tauler {station}",
+    "nothing": "Ara no hi ha res per fer aquí. Mira el diari: potser n'hi ha en una altra estació.",
+    "cannot": "No pots",
+    "reason": "{reason}.",
+    "reasonWhere": "{reason}: n'hi ha {stations}.",
+    "and": " i ",
+    "acceptWith": "Accepta-la amb {ship}",
+    "accept": "Accepta-la",
+    "alreadyAccepted": "Ja n'has acceptat una",
+    "notYet": "Encara no",
+    "done": "Fetes"
+  },
+  "sim": {
+    "intro": "Proves curtes per aprendre a volar. Si t'hi equivoques, no passa res: no compten a la temporada i no et poden prendre la nau. L'or, el primer cop, et dona mèrit.",
+    "tag": "Simulador · {number}",
+    "noMedal": "Sense medalla",
+    "untried": "Per provar",
+    "medals": "Medalles",
+    "medalTimes": "or {gold} · plata {silver} · bronze {bronze}",
+    "best": "El teu millor",
+    "goldGives": "L'or dona",
+    "meritOwned": "mèrit +{n} (ja el tens)",
+    "merit": "mèrit +{n}",
+    "cannot": "No pots",
+    "again": "Torna-hi",
+    "try": "Prova-ho",
+    "changeShip": "{reason}. Canvia de nau a la pestanya Naus."
+  }
+}

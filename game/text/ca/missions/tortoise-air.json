@@ -1,0 +1,15 @@
+{
+  "title": "La Tortuga",
+  "summary": "La Lluna Tèbia s'està quedant sense aire, i la Junta hi porta una Tortuga plena. És enorme i lenta: porta-la fins al punt de mesura 1, queda't-hi mentre descarreguen, i torna a Rovell. La Draga mira.",
+  "objectives": {
+    "go": "Porta la Tortuga fins al punt de mesura 1 de la Lluna Tèbia",
+    "unload": "Queda't al punt mentre descarreguen l'aire",
+    "return": "Torna a l'Estació Rovell"
+  },
+  "radio": {
+    "moll-t-call": "Moll 7 a {callsign}: tenim una Tortuga plena d'aire per a la Lluna Tèbia. Es pilota amb paciència.",
+    "juana-t-hello": "Una Tortuga! Fa anys que no en veia una de plena.",
+    "juana-t-done": "Aire per a la colònia fins a l'hivern. Tu no ho saps, però avui has fet molta gent feliç.",
+    "kessel-t-watch": "Kessel S.A. pren nota de l'aire no autoritzat."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Per si de cas",
+  "summary": "La Vet necessita peces del cinturó de Ferrum. Busca-les entre les roques i torna a la Cantimplora: t'hi acobles a la mànega de repostatge, a poc a poc.",
+  "objectives": {
+    "pieces": "Recull les sis peces del cinturó, entre les roques",
+    "return": "Torna a la Cantimplora",
+    "dock": "Acobla't a la mànega de la Cantimplora: el morro dins la cistella, recta i a poc a poc"
+  },
+  "radio": {
+    "vet-p-list": "{callsign}, aquí la Vet. Necessito peces del cinturó de Ferrum. Sis. Ni una més.",
+    "iri-p-bridge": "Jo em quedo al pont. Algú ha de vigilar el cafè.",
+    "vet-p-rocks": "Les peces brillen groc. Les roques no brillen, però piquen. Compte.",
+    "vet-p-one": "Una! És una vàlvula. O un formatge. Ja ho miraré.",
+    "vet-p-three": "La meitat. Aquesta fa soroll quan la sacseges. Bon senyal.",
+    "iri-p-three": "Per a què les vols, Vet?",
+    "vet-p-five": "Una més i tornem.",
+    "vet-p-all": "Totes sis. Torna a la Cantimplora, que ara ve el difícil.",
+    "iri-p-paint": "Si li dones un cop a la cistella, la Vet t'ho cobrarà en cargols.",
+    "vet-p-inside": "Acoblada! Bona feina, {callsign}. Ja et passo l'aire.",
+    "iri-p-what-are": "I doncs? Per a què són, totes aquestes peces?",
+    "vet-p-just-case": "Per si de cas.",
+    "iri-p-call": "{callsign}, aquí l'Iri. Quan puguis, vine cap a la Cantimplora: la Vet té una llista.",
+    "vet-p-hose": "Ara t'ensenyo a repostar. He tret la mànega per la popa: ves-hi i fica el morro a la cistella. Recta, i a poc a poc.",
+    "iri-p-hint2": "Truc de pilot vella: no persegueixis la cistella. Deixa que vingui ella."
+  }
+}

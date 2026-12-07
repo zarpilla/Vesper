@@ -1,0 +1,38 @@
+{
+  "id": "sim-rings",
+  "season": "simulator",
+  "number": 1,
+  "simulator": {
+    "gold": 20,
+    "silver": 30,
+    "bronze": 45,
+    "merit": 1
+  },
+  "start": {
+    "place": "sim-rings",
+    "facing": "sim-rings-watch",
+    "radio": [
+      "iri-sim-rings"
+    ]
+  },
+  "ship": {
+    "level": 1
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "sim-rings",
+  "phases": [
+    {
+      "id": "rings",
+      "rings": "sim-rings",
+      "doneWhen": {
+        "rings": "sim-rings"
+      }
+    }
+  ],
+  "onEnd": []
+}

@@ -1,0 +1,102 @@
+{
+  "id": "respirators",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "meet": "station",
+  "call": [
+    "control-r2-call"
+  ],
+  "start": {
+    "place": "station-outside",
+    "facing": "station-mouth"
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "stork"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "capsule",
+      "model": "capsule",
+      "place": "drifting-capsule"
+    }
+  ],
+  "respawn": "station-near",
+  "phases": [
+    {
+      "id": "find",
+      "doneWhen": {
+        "zone": "capsule",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "miner-r-hello"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air",
+      "action": "air",
+      "doneWhen": {
+        "measure": "capsule",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "miner-r-breathe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tow",
+      "tow": "capsule",
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "station-near",
+            "who": "player"
+          },
+          {
+            "towing": "capsule"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "hide": "capsule"
+        },
+        {
+          "radio": [
+            "control-r2-received",
+            "miner-r-thanks"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "credits": 120,
+        "merit": 2,
+        "module": "reflector-shield"
+      }
+    }
+  ]
+}

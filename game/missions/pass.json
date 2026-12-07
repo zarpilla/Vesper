@@ -1,0 +1,146 @@
+{
+  "id": "pass",
+  "season": "breathe",
+  "number": 7,
+  "type": "story",
+  "station": "moll7",
+  "meet": "reef-entrance",
+  "call": [
+    "moll-pa-call",
+    "vet-pa-call"
+  ],
+  "start": {
+    "place": "reef-entrance",
+    "facing": "gris-reef",
+    "radio": [
+      "vet-pa-hello",
+      "vet-pa-sting",
+      "iri-pa-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "wasp"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "parked": [
+    {
+      "ship": "cantimplora",
+      "place": "gris-cantimplora",
+      "facing": "gris-reef",
+      "near": "cantimplora-near",
+      "flight": {
+        "speed": 12,
+        "radius": 150
+      }
+    }
+  ],
+  "respawn": "reef-entrance",
+  "phases": [
+    {
+      "id": "patrol",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "gris-reef",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "when": {
+            "stunned": 1
+          },
+          "radio": [
+            "iri-pa-one"
+          ]
+        },
+        {
+          "at": 70,
+          "radio": [
+            "vet-pa-hint"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "stunned": 3
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-pa-open"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lookout",
+      "doneWhen": {
+        "zone": "draga-lookout",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "iri-pa-draga",
+            "kessel-pa-nap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "waves": [
+        {
+          "at": 4,
+          "ships": {
+            "guard": 2
+          },
+          "from": "draga-guards"
+        }
+      ],
+      "during": [
+        {
+          "at": 2,
+          "radio": [
+            "vet-pa-return"
+          ]
+        },
+        {
+          "at": 45,
+          "radio": [
+            "vet-r-hint"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 3
+      }
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "vet-pa-we-enter"
+      ]
+    },
+    {
+      "give": {
+        "credits": 250,
+        "merit": 3,
+        "module": "matte-paint"
+      }
+    }
+  ]
+}

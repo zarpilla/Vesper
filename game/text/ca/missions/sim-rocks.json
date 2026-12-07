@@ -1,0 +1,10 @@
+{
+  "title": "Entre roques",
+  "summary": "Un camí d'anells pel mig del cinturó de Ferrum. Les roques no es mouen, però tampoc s'aparten.",
+  "objectives": {
+    "rocks": "Passa pels anells del cinturó sense tocar les roques."
+  },
+  "radio": {
+    "vet-sim-rocks": "Roques de veritat, temps de mentida. Si en toques una, la que plora és la Gavina, no jo."
+  }
+}

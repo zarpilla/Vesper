@@ -1,0 +1,40 @@
+{
+  "obstacle": {
+    "rocks": "roques",
+    "draga": "la Draga",
+    "beacon": "el far",
+    "shipyard": "la drassana",
+    "station": "l'estació"
+  },
+  "atmosphere": {
+    "prototypeClouds": "Prototip: la lluna amb núvols (V)",
+    "prototypeDry": "Prototip: la lluna seca (V)",
+    "entry": "Entrada a l'atmosfera",
+    "enterPrompt": "{planet} · {how} per entrar a l'atmosfera",
+    "entering": "Entrant a l'atmosfera…",
+    "objective": "Lluna Tèbia (prototip) · aterra a la plataforma de la Vila Tèbia",
+    "crashed": "T'has estavellat: tornes a dalt",
+    "leaving": "Sortint a l'espai…"
+  },
+  "surface": {
+    "village": "Vila Tèbia",
+    "takingOff": "Enlairant…",
+    "onPad": "A la plataforma de la Vila Tèbia · W per enlairar-te · per tornar a l'espai, puja per sobre dels núvols",
+    "onGround": "A terra · W per enlairar-te",
+    "outside": "Més enllà no: gira, o puja per tornar a l'espai",
+    "hover": "Suspensió · altura {alt} m · vertical {vs} m/s · amunt/avall per pujar i baixar",
+    "hoverNearPad": " · toca la plataforma a poc a poc",
+    "landHint": "Altura {alt} m · per aterrar, frena (S) i baixa a poc a poc"
+  },
+  "map": {
+    "legend": "Vist des de dalt · cada quadre, 2 km · Tab tanca el mapa",
+    "stationMissions": {
+      "one": "{station} · {n} missió",
+      "other": "{station} · {n} missions"
+    },
+    "distance": "{dist} m"
+  },
+  "hud": {
+    "markerDistance": "{label} · {dist} m"
+  }
+}

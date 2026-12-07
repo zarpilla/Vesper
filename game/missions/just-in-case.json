@@ -1,0 +1,139 @@
+{
+  "id": "just-in-case",
+  "season": "breathe",
+  "number": 2,
+  "type": "story",
+  "station": "beacon",
+  "start": {
+    "place": "cantimplora-exit",
+    "facing": "ferrum-belt",
+    "radio": [
+      "vet-p-list",
+      "iri-p-bridge",
+      "vet-p-rocks"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    },
+    {
+      "role": "helper",
+      "bot": "vet"
+    }
+  ],
+  "parked": [
+    {
+      "ship": "cantimplora",
+      "place": "cantimplora",
+      "facing": "ferrum-beacon",
+      "near": "cantimplora-near"
+    }
+  ],
+  "respawn": "cantimplora-exit",
+  "phases": [
+    {
+      "id": "pieces",
+      "pieces": "ferrum-belt",
+      "during": [
+        {
+          "when": {
+            "pieces": "ferrum-belt",
+            "atLeast": 1
+          },
+          "radio": [
+            "vet-p-one"
+          ]
+        },
+        {
+          "when": {
+            "pieces": "ferrum-belt",
+            "atLeast": 3
+          },
+          "radio": [
+            "vet-p-three",
+            "iri-p-three"
+          ]
+        },
+        {
+          "when": {
+            "pieces": "ferrum-belt",
+            "atLeast": 5
+          },
+          "radio": [
+            "vet-p-five"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "pieces": "ferrum-belt"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-p-all"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "doneWhen": {
+        "zone": "cantimplora-near",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-p-hose",
+            "iri-p-paint"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dock",
+      "during": [
+        {
+          "at": 25,
+          "radio": [
+            "vet-p-hint"
+          ]
+        },
+        {
+          "at": 60,
+          "radio": [
+            "iri-p-hint2"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 3
+      }
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "vet-p-inside",
+        "iri-p-what-are",
+        "vet-p-just-case"
+      ]
+    },
+    {
+      "give": {
+        "merit": 1,
+        "module": "tuned-engine"
+      }
+    }
+  ],
+  "call": [
+    "iri-p-call"
+  ]
+}

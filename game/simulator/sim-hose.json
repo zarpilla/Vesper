@@ -1,0 +1,47 @@
+{
+  "id": "sim-hose",
+  "season": "simulator",
+  "number": 4,
+  "simulator": {
+    "gold": 60,
+    "silver": 90,
+    "bronze": 130,
+    "merit": 1
+  },
+  "start": {
+    "place": "sim-hose",
+    "facing": "cantimplora",
+    "radio": [
+      "vet-sim-hose"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "parked": [
+    {
+      "ship": "cantimplora",
+      "place": "cantimplora",
+      "facing": "ferrum-beacon",
+      "near": "cantimplora-near"
+    }
+  ],
+  "respawn": "sim-hose",
+  "phases": [
+    {
+      "id": "dock",
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 3
+      }
+    }
+  ],
+  "onEnd": []
+}

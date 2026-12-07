@@ -1,0 +1,101 @@
+{
+  "id": "boxed-air",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "meet": "station",
+  "call": [
+    "control-ac-call"
+  ],
+  "start": {
+    "place": "station-outside",
+    "facing": "station-mouth"
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "mule"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "station-near",
+  "phases": [
+    {
+      "id": "load",
+      "doneWhen": {
+        "land": "station-pad1"
+      }
+    },
+    {
+      "id": "cargo",
+      "action": "load",
+      "doneWhen": {
+        "measure": "station-pad1",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "control-ac-done",
+            "mar-ac-waiting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carry",
+      "waves": [
+        {
+          "at": 2,
+          "ships": {
+            "guard": 3
+          },
+          "from": "rovell-path",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "vet-ac-mule"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "land": "beacon-pad"
+      }
+    },
+    {
+      "id": "unload",
+      "action": "unload",
+      "doneWhen": {
+        "measure": "beacon-pad",
+        "seconds": 6
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "mar-ac-thanks"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "credits": 160,
+        "merit": 1,
+        "module": "extra-hold"
+      }
+    }
+  ]
+}

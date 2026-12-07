@@ -1,0 +1,17 @@
+{
+  "title": "Aire en caixes",
+  "summary": "El far de Ferrum s'ha quedat sense aire de reserva. Carrega sis contenidors a la Mula, a la plataforma 1 de Rovell, i porta'ls al far. La Kessel patrulla el camí: la Mula és lenta i no té canons, així que no t'hi posis davant.",
+  "objectives": {
+    "load": "Aterra a la plataforma 1 de Rovell: hi carreguen l'aire",
+    "cargo": "Queda't a la plataforma mentre et carreguen els contenidors",
+    "carry": "Porta l'aire al far de Ferrum i aterra a la plataforma. Les patrulles porten llanterna: no t'hi posis davant",
+    "unload": "Queda't a la plataforma mentre la Mar descarrega"
+  },
+  "radio": {
+    "control-ac-call": "Rovell a {callsign}: tenim sis contenidors d'aire per al far. La Mula és a la plataforma 1.",
+    "control-ac-done": "Carregat. Sis caixes. Si en perds una, la Mar t'ho dirà.",
+    "mar-ac-waiting": "Aquí la Mar, des del far. T'espero. Ves amb compte pel camí: aquests dies hi passen guardes.",
+    "vet-ac-mule": "La Mula gira com un armari. Pensa els girs abans.",
+    "mar-ac-thanks": "Sis. Totes sis. Gràcies, {callsign}. Aquesta nit el far no s'apaga."
+  }
+}

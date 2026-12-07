@@ -1,0 +1,53 @@
+{
+  "medal": {
+    "gold": "Or",
+    "silver": "Plata",
+    "bronze": "Bronze"
+  },
+  "missionName": "{number} · {title}",
+  "job": "Encàrrec",
+  "inFlight": "en vol",
+  "locked": {
+    "first": "Primer: {mission}",
+    "merit": "Cal mèrit {merit} (en tens {have})",
+    "shipMerit": "Cal mèrit {merit}"
+  },
+  "stats": {
+    "speed": "Velocitat",
+    "turbo": "Turbo",
+    "handling": "Maniobra",
+    "shield": "Escut",
+    "hull": "Buc",
+    "hold": "Bodega"
+  },
+  "whyNot": {
+    "unknownShip": "Nau desconeguda",
+    "needClass": "Cal {ships}",
+    "or": " o ",
+    "needAbility": "Cal una nau amb {ability}",
+    "tooBigF": "{ship} és massa grossa",
+    "tooBigM": "{ship} és massa gros"
+  },
+  "ability": {
+    "tow": "Cable de remolc",
+    "strong-tow": "Remolc fort",
+    "cargo": "Bodega gran",
+    "heal": "Cura",
+    "stealth": "Sigil",
+    "sting": "Fibló",
+    "gaps": "Escletxes",
+    "hose": "Mànega",
+    "cannons": "Canons"
+  },
+  "abilityDesc": {
+    "tow": "Arrossega coses amb un cable (vas més lenta)",
+    "strong-tow": "Remolca gairebé sense perdre velocitat",
+    "cargo": "Porta molts contenidors",
+    "heal": "Recarrega l'escut de qui vola a prop i estabilitza càpsules",
+    "stealth": "Les guardes et veuen de més a prop",
+    "sting": "Un pols que apaga els motors d'una guarda uns segons (no la destrueix)",
+    "gaps": "Tan petita que passa per on no hi cap res",
+    "hose": "Porta una mànega: d'altres s'hi poden acoblar",
+    "cannons": "Per defensar-se (si et disparen) i per a les missions amb armes"
+  }
+}

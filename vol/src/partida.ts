@@ -3,100 +3,121 @@
  * cada nau i quins mòduls porta), els mòduls de l'inventari, el mèrit, els crèdits i el diari. I els comptes de les
  * missions: quines surten al tauler de cada estació i per què n'hi ha que encara no.
  */
-import { CLASSES, ESTACIONS, potFer } from './flota';
-import type { NauMeva } from './flota';
-import type { Missio } from './mission';
-import { t } from './textos';
+import { CLASSES, STATIONS, whyNot } from './flota';
+import type { OwnShip } from './flota';
+import type { Mission } from './mission';
+import { has, missionKey, t } from './text';
 
 /** Les missions (game/missions/*.json): primer les de la història, per ordre; després els encàrrecs. */
-export const MISSIONS = Object.values(import.meta.glob('../../game/missions/*.json', { eager: true, import: 'default' }) as Record<string, Missio>).sort(
-  (a, b) => Number(esEncarrec(a)) - Number(esEncarrec(b)) || a.numero - b.numero || a.id.localeCompare(b.id),
+/**
+ * Les missions no porten text: aquí s'hi posen les claus (i els noms, ja traduïts) per convenció, a partir de l'id de
+ * la missió, de cada fase, objecte i blanc (game/text/<idioma>/missions/<id>.json).
+ */
+function withText(m: Mission): Mission {
+  for (const f of m.phases) {
+    f.objective = missionKey(m.id, 'objectives', f.id);
+    if (f.choice) {
+      f.choice.question = missionKey(m.id, 'choices', f.id, 'question');
+      f.choice.options.forEach((o, i) => (o.text = missionKey(m.id, 'choices', f.id, 'options', String(i))));
+    }
+  }
+  for (const o of m.objects ?? []) {
+    o.name = t(missionKey(m.id, 'objects', o.id, 'name'));
+    if (has(missionKey(m.id, 'objects', o.id, 'phrase'))) o.phrase = t(missionKey(m.id, 'objects', o.id, 'phrase'));
+  }
+  for (const b of m.targets ?? []) b.name = t(missionKey(m.id, 'targets', b.id));
+  for (const x of m.show ?? []) x.label = t(missionKey(m.id, 'show', x.state));
+  return m;
+}
+
+export const MISSIONS = Object.values(import.meta.glob('../../game/missions/*.json', { eager: true, import: 'default' }) as Record<string, Mission>).map(withText).sort(
+  (a, b) => Number(isJob(a)) - Number(isJob(b)) || a.number - b.number || a.id.localeCompare(b.id),
 );
 
 /**
  * Els reptes del simulador (game/simulador/*.json): missions curtes per aprendre a volar. No compten a la temporada (ni
  * al diari ni al tauler); es guarda el millor temps i la medalla (`Missio.simulador`).
  */
-export const SIMS = Object.values(import.meta.glob('../../game/simulador/*.json', { eager: true, import: 'default' }) as Record<string, Missio>).sort(
-  (a, b) => a.numero - b.numero,
+export const SIMS = Object.values(import.meta.glob('../../game/simulator/*.json', { eager: true, import: 'default' }) as Record<string, Mission>).map(withText).sort(
+  (a, b) => a.number - b.number,
 );
 
 /** La medalla d'un temps (null si no n'hi ha cap). */
-export function medalla(m: Missio, temps: number): Medalla | null {
-  const s = m.simulador;
+export function medal(m: Mission, time: number): Medal | null {
+  const s = m.simulator;
   if (!s) return null;
-  return temps <= s.or ? 'or' : temps <= s.plata ? 'plata' : temps <= s.bronze ? 'bronze' : null;
+  return time <= s.gold ? 'gold' : time <= s.silver ? 'silver' : time <= s.bronze ? 'bronze' : null;
 }
 
-export const NOM_MEDALLA: Record<Medalla, string> = { or: 'Or', plata: 'Plata', bronze: 'Bronze' };
+export const MEDAL_NAME: Record<Medal, string> = { gold: t('ui.season.medal.gold'), silver: t('ui.season.medal.silver'), bronze: t('ui.season.medal.bronze') };
 
-export function esEncarrec(m: Missio) {
-  return m.tipus === 'encarrec';
+export function isJob(m: Mission) {
+  return m.type === 'job';
 }
 
 /** «3 · Bombones», o «Encàrrec · Aire en caixes». */
-export function nomMissio(m: Missio) {
-  return `${esEncarrec(m) ? 'Encàrrec' : m.numero} · ${t(m.titol)}`;
+export function missionName(m: Mission) {
+  return t('ui.season.missionName', { number: isJob(m) ? t('ui.season.job') : m.number, title: t(missionKey(m.id, 'title')) });
 }
 
-export interface EntradaDiari {
+export interface LogEntry {
   id: string;
   /** L'estació on s'ha acabat (si s'ha acabat en una plataforma). */
-  estacio: string | null;
+  station: string | null;
   /** La classe de la nau. */
-  nau: string;
+  ship: string;
   /** Segons que ha durat. */
-  temps: number;
+  time: number;
   /** Quan (Date.now()). */
-  quan: number;
+  when: number;
 }
 
-export interface Temporada {
+export interface Season {
   /** (de les partides d'abans de la flota) */
-  seguent: number;
-  fetes: string[];
+  next: number;
+  done: string[];
   /** On era la nau, si no era en una estació. */
   pos?: [number, number, number];
   credits: number;
   merit: number;
   /** Els mòduls de l'inventari (els que no porta cap nau). */
-  moduls: string[];
-  flota: NauMeva[];
+  modules: string[];
+  fleet: OwnShip[];
   /** La nau que pilotes (l'id). */
-  activa: string;
+  active: string;
   /** La missió que has acceptat (hi vas), o null. */
-  acceptada: string | null;
+  accepted: string | null;
   /** L'estació on t'has quedat aterrada (en tornar, hi apareixes, a l'hangar). */
-  estacio: string | null;
-  diari: EntradaDiari[];
+  station: string | null;
+  log: LogEntry[];
   /** Quan t'ha capturat la Kessel l'últim cop (per al missatge de l'hangar). */
-  capturada?: string | null;
+  captured?: string | null;
   /** Les converses de l'hangar que ja han sortit (game/converses.json). */
   converses?: string[];
   /** La nau (l'id) que ha tornat tocada d'una missió: la Vet l'arregla i pregunta si hi posa un pedaç. */
-  pedac?: string | null;
+  patch?: string | null;
   /** El simulador: el millor temps de cada repte, i la millor medalla. */
-  simulador?: Record<string, { temps: number; medalla: Medalla | null }>;
+  simulator?: Record<string, { time: number; medal: Medal | null }>;
 }
 
-export type Medalla = 'or' | 'plata' | 'bronze';
+export type Medal = 'gold' | 'silver' | 'bronze';
 
-export const TEMP_KEY = 'vesper.temporada';
+export const SEASON_KEY = 'vesper.season';
 
-export function carregaTemporada(): Temporada {
-  let raw: Partial<Temporada> = {};
+export function loadSeason(): Season {
+  let raw: Partial<Season> = {};
   try {
-    raw = (JSON.parse(localStorage.getItem(TEMP_KEY) ?? 'null') as Partial<Temporada> | null) ?? {};
+    raw = (JSON.parse(localStorage.getItem(SEASON_KEY) ?? 'null') as Partial<Season> | null) ?? {};
   } catch {
     /* comencem de nou */
   }
-  const tp: Temporada = { seguent: 1, fetes: [], credits: 0, merit: 0, moduls: [], flota: [], activa: '', acceptada: null, estacio: null, diari: [], ...raw };
+  const tp: Season = { next: 1, done: [], credits: 0, merit: 0, modules: [], fleet: [], active: '', accepted: null, station: null, log: [], ...raw };
   // Les partides d'abans de la flota: la Gavina, amb tu.
-  if (!tp.flota.length) tp.flota.push({ id: 'n1', classe: 'gavina', on: null, moduls: [] });
-  if (!tp.flota.some((n) => n.id === tp.activa)) {
-    const n = tp.flota.find((x) => x.on === null) ?? tp.flota[0]!;
-    n.on = null;
-    tp.activa = n.id;
+  if (!tp.fleet.length) tp.fleet.push({ id: 'n1', cls: 'gull', at: null, modules: [] });
+  if (!tp.fleet.some((n) => n.id === tp.active)) {
+    const n = tp.fleet.find((x) => x.at === null) ?? tp.fleet[0]!;
+    n.at = null;
+    tp.active = n.id;
   }
   return tp;
 }
@@ -105,94 +126,94 @@ export function carregaTemporada(): Temporada {
  * La pluja a futurs de la Kessel (el rètol de l'hangar): la Kessel no ven l'aire, ven la pluja que ja no caurà. Puja
  * a cada missió (la Draga treballa) i baixa quan la Junta la para: «Vuit vàlvules» (`draga`) i «La gola» (`gola`).
  */
-export function preuPluja(tp: Temporada): { preu: number; puja: boolean } {
-  const fetes = tp.fetes.filter((id) => MISSIONS.some((m) => m.id === id && !esEncarrec(m)));
-  let preu = 0.42 + fetes.length * 0.05;
-  if (tp.fetes.includes('draga')) preu *= 0.7;
-  if (tp.fetes.includes('gola')) preu *= 0.6;
-  const darrera = fetes[fetes.length - 1];
-  return { preu, puja: darrera !== 'draga' && darrera !== 'gola' };
+export function rainPrice(tp: Season): { price: number; rising: boolean } {
+  const done = tp.done.filter((id) => MISSIONS.some((m) => m.id === id && !isJob(m)));
+  let price = 0.42 + done.length * 0.05;
+  if (tp.done.includes('draga')) price *= 0.7;
+  if (tp.done.includes('maw')) price *= 0.6;
+  const last = done[done.length - 1];
+  return { price, rising: last !== 'draga' && last !== 'maw' };
 }
 
-export function desaTemporada(tp: Temporada) {
+export function saveSeason(tp: Season) {
   try {
-    localStorage.setItem(TEMP_KEY, JSON.stringify(tp));
+    localStorage.setItem(SEASON_KEY, JSON.stringify(tp));
   } catch {
     /* sense desar: no passa res */
   }
 }
 
-export function nauActiva(tp: Temporada): NauMeva {
-  return tp.flota.find((n) => n.id === tp.activa)!;
+export function activeShip(tp: Season): OwnShip {
+  return tp.fleet.find((n) => n.id === tp.active)!;
 }
 
-export function nauNova(tp: Temporada, classe: string, on: string | null): NauMeva {
-  let k = tp.flota.length + 1;
-  while (tp.flota.some((n) => n.id === `n${k}`)) k++;
-  const n: NauMeva = { id: `n${k}`, classe, on, moduls: [] };
-  tp.flota.push(n);
+export function newShip(tp: Season, cls: string, at: string | null): OwnShip {
+  let k = tp.fleet.length + 1;
+  while (tp.fleet.some((n) => n.id === `n${k}`)) k++;
+  const n: OwnShip = { id: `n${k}`, cls, at, modules: [] };
+  tp.fleet.push(n);
   return n;
 }
 
-export const nomEstacio = (id: string | null) => (id ? t(`estacio.${id}`) : 'en vol');
+export const stationName = (id: string | null) => (id ? t(`stations.${id}.name`) : t('ui.season.inFlight'));
 /** «de l'Estació Rovell», «del Moll 7». */
-export const deEstacio = (id: string) => t(`estacio.${id}.de`);
+export const fromStation = (id: string) => t(`stations.${id}.from`);
 /** «a l'Estació Rovell», «al Moll 7». */
-export const aEstacio = (id: string) => t(`estacio.${id}.a`);
+export const toStation = (id: string) => t(`stations.${id}.to`);
 
-export type EstatMissio = 'feta' | 'acceptada' | 'disponible' | 'bloquejada';
+export type MissionStatus = 'done' | 'accepted' | 'available' | 'locked';
 
 /** Com està una missió: feta, l'has acceptada, la pots fer, o encara no (i per què). */
-export function estatMissio(tp: Temporada, m: Missio): { estat: EstatMissio; motiu?: string } {
-  if (tp.fetes.includes(m.id)) return { estat: 'feta' };
-  if (tp.acceptada === m.id) return { estat: 'acceptada' };
-  if (!esEncarrec(m)) {
+export function missionStatus(tp: Season, m: Mission): { state: MissionStatus; reason?: string } {
+  if (tp.done.includes(m.id)) return { state: 'done' };
+  if (tp.accepted === m.id) return { state: 'accepted' };
+  if (!isJob(m)) {
     // La història va per ordre.
-    const abans = MISSIONS.find((x) => !esEncarrec(x) && x.numero < m.numero && !tp.fetes.includes(x.id));
-    if (abans) return { estat: 'bloquejada', motiu: `Primer: ${nomMissio(abans)}` };
+    const before = MISSIONS.find((x) => !isJob(x) && x.number < m.number && !tp.done.includes(x.id));
+    if (before) return { state: 'locked', reason: t('ui.season.locked.first', { mission: missionName(before) }) };
   }
-  for (const id of m.requereix?.missions ?? []) {
-    if (tp.fetes.includes(id)) continue;
+  for (const id of m.requires?.missions ?? []) {
+    if (tp.done.includes(id)) continue;
     const x = MISSIONS.find((y) => y.id === id);
-    return { estat: 'bloquejada', motiu: `Primer: ${x ? nomMissio(x) : id}` };
+    return { state: 'locked', reason: t('ui.season.locked.first', { mission: x ? missionName(x) : id }) };
   }
-  if ((m.requereix?.merit ?? 0) > tp.merit) return { estat: 'bloquejada', motiu: `Cal mèrit ${m.requereix!.merit} (en tens ${tp.merit})` };
-  return { estat: 'disponible' };
+  if ((m.requires?.merit ?? 0) > tp.merit) return { state: 'locked', reason: t('ui.season.locked.merit', { merit: m.requires!.merit!, have: tp.merit }) };
+  return { state: 'available' };
 }
 
 /** Les missions que surten al tauler d'una estació (les que pots fer ara). */
-export function taulerDe(tp: Temporada, estacio: string): Missio[] {
-  return MISSIONS.filter((m) => m.estacio === estacio && estatMissio(tp, m).estat === 'disponible');
+export function boardOf(tp: Season, station: string): Mission[] {
+  return MISSIONS.filter((m) => m.station === station && missionStatus(tp, m).state === 'available');
 }
 
 /** La missió de la història que toca (null si ja s'han fet totes). */
-export function seguentHistoria(tp: Temporada): Missio | null {
-  return MISSIONS.find((m) => !esEncarrec(m) && !tp.fetes.includes(m.id)) ?? null;
+export function nextStory(tp: Season): Mission | null {
+  return MISSIONS.find((m) => !isJob(m) && !tp.done.includes(m.id)) ?? null;
 }
 
 /** Les naus que et deixa una estació ara: les que encara no tens allà, i si te'n falta mèrit. */
-export function nausEstacio(tp: Temporada, estacio: string): { classe: string; bloqueig: string | null }[] {
-  const e = ESTACIONS[estacio];
+export function stationShips(tp: Season, station: string): { cls: string; lock: string | null }[] {
+  const e = STATIONS[station];
   if (!e) return [];
-  return e.naus
-    .filter((x) => CLASSES[x.nau] && !tp.flota.some((n) => n.classe === x.nau && (n.on === estacio || n.id === tp.activa)))
-    .map((x) => ({ classe: x.nau, bloqueig: (x.merit ?? 0) > tp.merit ? `Cal mèrit ${x.merit}` : null }));
+  return e.ships
+    .filter((x) => CLASSES[x.ship] && !tp.fleet.some((n) => n.cls === x.ship && (n.at === station || n.id === tp.active)))
+    .map((x) => ({ cls: x.ship, lock: (x.merit ?? 0) > tp.merit ? t('ui.season.locked.shipMerit', { merit: x.merit! }) : null }));
 }
 
 /**
  * Per acceptar una missió en aquesta estació: amb quina nau es farà. La que pilotes, si hi serveix; si no, una de teva
  * aparcada aquí o una que et deixi l'estació. Null (amb el motiu) si aquí no n'hi ha cap que hi serveixi.
  */
-export function nauPer(tp: Temporada, m: Missio, estacio: string): { nau: NauMeva | null; classe: string } | { motiu: string; on: string[] } {
-  const act = nauActiva(tp);
-  if (!potFer(act.classe, m.nau)) return { nau: act, classe: act.classe };
-  const meva = tp.flota.find((n) => n.on === estacio && !potFer(n.classe, m.nau));
-  if (meva) return { nau: meva, classe: meva.classe };
-  const deixa = nausEstacio(tp, estacio).find((x) => !x.bloqueig && !potFer(x.classe, m.nau));
-  if (deixa) return { nau: null, classe: deixa.classe };
+export function shipFor(tp: Season, m: Mission, station: string): { ship: OwnShip | null; cls: string } | { reason: string; at: string[] } {
+  const act = activeShip(tp);
+  if (!whyNot(act.cls, m.ship)) return { ship: act, cls: act.cls };
+  const own = tp.fleet.find((n) => n.at === station && !whyNot(n.cls, m.ship));
+  if (own) return { ship: own, cls: own.cls };
+  const lend = stationShips(tp, station).find((x) => !x.lock && !whyNot(x.cls, m.ship));
+  if (lend) return { ship: null, cls: lend.cls };
   // On n'hi ha una que hi serveixi.
-  const on = Object.keys(ESTACIONS).filter(
-    (id) => id !== estacio && (tp.flota.some((n) => n.on === id && !potFer(n.classe, m.nau)) || nausEstacio(tp, id).some((x) => !x.bloqueig && !potFer(x.classe, m.nau))),
+  const at = Object.keys(STATIONS).filter(
+    (id) => id !== station && (tp.fleet.some((n) => n.at === id && !whyNot(n.cls, m.ship)) || stationShips(tp, id).some((x) => !x.lock && !whyNot(x.cls, m.ship))),
   );
-  return { motiu: potFer(act.classe, m.nau)!, on };
+  return { reason: whyNot(act.cls, m.ship)!, at };
 }

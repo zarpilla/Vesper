@@ -1,0 +1,23 @@
+{
+  "title": "El pas",
+  "summary": "La Kessel ha posat una patrulla amb llanternes a l'escull de la Gris, el camí cap a la Draga. Agafa la Vespa al Moll 7: el fibló apaga els motors d'una guarda uns segons, sense destruir-la. Acosta-t'hi per l'esquena, que no et vegin, i obre el pas fins al mirador.",
+  "objectives": {
+    "patrol": "Apaga els motors de les tres guardes de la patrulla amb el fibló (clic o Espai). Per l'esquena: si et veuen, criden les altres",
+    "lookout": "El pas és obert: travessa l'escull fins al mirador, abans que tornin a engegar els motors",
+    "return": "Torna a la Cantimplora, a la vora de l'escull, i acobla't a la mànega. Si una guarda s'acosta, pica-la"
+  },
+  "radio": {
+    "moll-pa-call": "Moll 7 a {callsign}: la Kessel ha posat una patrulla a l'escull de la Gris. La Vespa t'espera aquí, al moll.",
+    "vet-pa-call": "Amb canons, per allà no hi passem. Amb la Vespa, sí. Ves-la a buscar al Moll 7.",
+    "vet-pa-hello": "Tres guardes amb llanterna. Miren endavant, mai enrere.",
+    "vet-pa-sting": "Posa't a la cua d'una i pica. El fibló no rebenta res: li apaga els motors uns segons.",
+    "iri-pa-plan": "Si et veuen, criden les altres. Per l'esquena, i sense presses.",
+    "iri-pa-one": "Una a la deriva. Ni se n'ha adonat.",
+    "vet-pa-hint": "Amaga't darrere una roca i deixa-les passar. Després, per darrere.",
+    "vet-pa-open": "El pas és obert! Cap al mirador, abans que tornin a engegar.",
+    "iri-pa-draga": "Allà la tens. La Draga, bevent-se la Gris.",
+    "kessel-pa-nap": "Patrulla de l'escull, informe. Algú m'explica per què tinc tres guardes fent la migdiada?",
+    "vet-pa-we-enter": "Ja sabem com s'hi arriba. La propera vegada, hi entrem.",
+    "vet-pa-return": "Ens han vist. Cap a la Cantimplora, i pica la que se t'acosti."
+  }
+}

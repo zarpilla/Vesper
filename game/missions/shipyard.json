@@ -1,0 +1,218 @@
+{
+  "id": "shipyard",
+  "season": "breathe",
+  "number": 9,
+  "type": "story",
+  "station": "rovell",
+  "meet": "shipyard-near",
+  "call": [
+    "juana-dr-call",
+    "vet-dr-call"
+  ],
+  "start": {
+    "place": "shipyard-near",
+    "facing": "shipyard-entrance",
+    "radio": [
+      "iri-dr-hello",
+      "vet-dr-cannons",
+      "iri-dr-plan"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "cannons"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "weapons": true,
+  "targets": [
+    {
+      "id": "hangar1",
+      "place": "shipyard-hangar1",
+      "hp": 90,
+      "radius": 17
+    },
+    {
+      "id": "hangar2",
+      "place": "shipyard-hangar2",
+      "hp": 90,
+      "radius": 17
+    },
+    {
+      "id": "hangar3",
+      "place": "shipyard-hangar3",
+      "hp": 90,
+      "radius": 17
+    },
+    {
+      "id": "hangar4",
+      "place": "shipyard-hangar4",
+      "hp": 90,
+      "radius": 17
+    },
+    {
+      "id": "compressor",
+      "place": "shipyard-compressor",
+      "hp": 260,
+      "radius": 14
+    }
+  ],
+  "respawn": "shipyard-near",
+  "phases": [
+    {
+      "id": "door",
+      "waves": [
+        {
+          "at": 2,
+          "ships": {
+            "guard": 2
+          },
+          "from": "shipyard-entrance"
+        }
+      ],
+      "during": [
+        {
+          "at": 4,
+          "radio": [
+            "kessel-dr-visit"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "zone": "shipyard-entrance",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-dr-inside"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tunnel",
+      "rings": "shipyard",
+      "during": [
+        {
+          "when": {
+            "destroyed": "hangar",
+            "atLeast": 1
+          },
+          "radio": [
+            "iri-dr-one"
+          ]
+        },
+        {
+          "when": {
+            "destroyed": "hangar",
+            "atLeast": 3
+          },
+          "radio": [
+            "kessel-dr-hangars"
+          ]
+        },
+        {
+          "when": {
+            "rings": "shipyard",
+            "atLeast": 2
+          },
+          "radio": [
+            "vet-dr-narrow"
+          ]
+        },
+        {
+          "at": 70,
+          "radio": [
+            "iri-dr-hint"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "rings": "shipyard"
+          },
+          {
+            "destroyed": "hangar"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-dr-compressor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compressor",
+      "doneWhen": {
+        "destroyed": "compressor"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "kessel-dr-alarm",
+            "vet-dr-flee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flee",
+      "waves": [
+        {
+          "at": 3,
+          "ships": {
+            "guard": 4
+          },
+          "from": "shipyard-guards"
+        }
+      ],
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "iri-dr-tunnel"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "hidden": 12
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "vet-dr-lost"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "juana-dr-end",
+        "kessel-dr-cost",
+        "iri-dr-end"
+      ]
+    },
+    {
+      "give": {
+        "credits": 350,
+        "merit": 4,
+        "module": "double-cannons"
+      }
+    }
+  ]
+}
