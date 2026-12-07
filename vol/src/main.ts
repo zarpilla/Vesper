@@ -53,7 +53,7 @@ function salaArt(id: string): SalaArt | null {
     if (sp) sprites[who] = { ...sp, url: png(`personatges/${who}.png`) };
   }
   const anims: SalaArt['anims'] = {};
-  for (const [k, an] of Object.entries(a.anims as Record<string, { frames: number; ms: number }>)) anims[k] = { ...an, url: png(`${k}.png`) };
+  for (const [k, an] of Object.entries(a.anims as Record<string, { frames: number; ms: number; fitxer?: string }>)) anims[k] = { ...an, url: png(an.fitxer ?? `${k}.png`) };
   return { ...a, fons: png(a.fons), anims, sprites };
 }
 

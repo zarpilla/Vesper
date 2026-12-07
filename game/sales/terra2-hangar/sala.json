@@ -3,7 +3,19 @@
  "h": 536,
  "fons": "fons.jpg",
  "realista": true,
- "anims": {},
+ "anims": {
+  "llums": {
+   "frames": 12,
+   "ms": 110,
+   "fitxer": "llums.jpg",
+   "rect": [
+    601,
+    365,
+    1199,
+    411
+   ]
+  }
+ },
  "things": {
   "gavina": {
    "rect": [

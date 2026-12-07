@@ -6,9 +6,11 @@ fosos encadenats entre plans i fosa des del negre i cap al negre. Fa:
   game/intro/intro.mp4   — H.264, 1280×536, 24 fps, sense so (el so el fa el joc)
   game/intro/intro.json  — quan comença i acaba cada pla (segons), per posar-hi el text del narrador
 
-    python3 games/vesper/intro/blender/munta.py
+    python3 games/vesper/intro/blender/munta.py           (la intro i la sala)
+    python3 games/vesper/intro/blender/munta.py --sala    (només la sala)
 
-I el fons de la sala del joc (game/sales/terra2-hangar/): fons.jpg i sala.json, de sortida/sala/.
+I la sala del joc (game/sales/terra2-hangar/): fons.jpg i sala.json, de sortida/sala/, i l'animació dels llums de la
+plataforma (llums.jpg: una tira de fotogrames d'un tros del fons), de sortida/sala-llums/.
 """
 import json
 import shutil
@@ -55,7 +57,10 @@ def main():
     subprocess.run(args, check=True)
     (dest / 'intro.json').write_text(json.dumps({'durada': round(total, 3), 'plans': plans}, indent=1) + '\n')
     print(f'intro.mp4: {total:.1f} s, {(dest / "intro.mp4").stat().st_size / 1e6:.1f} MB')
+    sala()
 
+
+def sala():
     # La sala: el fons (jpg) i on és cada cosa. Les persones són dins del fons (a contrallum): no hi ha sprites.
     meta = json.loads((OUT / 'sala' / 'meta.json').read_text())
     sala = GAME / 'sales' / 'terra2-hangar'
@@ -64,10 +69,26 @@ def main():
     shutil.rmtree(sala / 'personatges', ignore_errors=True)
     # (l'anunci de la Kessel, des d'aquest pla, queda darrere la Cantimplora: no s'hi pot clicar)
     things = {k: {'rect': v} for k, v in meta['things'].items() if k not in AMAGATS}
-    (sala / 'sala.json').write_text(json.dumps({'w': meta['w'], 'h': meta['h'], 'fons': 'fons.jpg', 'realista': True, 'anims': {},
+    anims = {}
+    # Els llums de la plataforma de la Gavina: una roda de llum (un tros del fons, en una tira, en bucle).
+    ll = OUT / 'sala-llums'
+    fots = sorted(ll.glob('[0-9][0-9][0-9][0-9].png'))
+    if fots:
+        m = json.loads((ll / 'meta.json').read_text())
+        x0, y0, x1, y1 = m['rect']
+        w, h = x1 - x0, y1 - y0
+        tira = Image.new('RGB', (w * len(fots), h))
+        for i, p in enumerate(fots):
+            tira.paste(Image.open(p).convert('RGB').resize((w, h)), (i * w, 0))
+        tira.save(sala / 'llums.jpg', quality=88)
+        anims['llums'] = {'frames': len(fots), 'ms': 110, 'fitxer': 'llums.jpg', 'rect': m['rect']}
+    (sala / 'sala.json').write_text(json.dumps({'w': meta['w'], 'h': meta['h'], 'fons': 'fons.jpg', 'realista': True, 'anims': anims,
                                                 'things': things, 'gent': {}}, indent=1) + '\n')
-    print('sala: fons.jpg, sala.json')
+    print('sala: fons.jpg, sala.json' + (', llums.jpg' if anims else ''))
 
 
 if __name__ == '__main__':
-    main()
+    if '--sala' in sys.argv:
+        sala()
+    else:
+        main()

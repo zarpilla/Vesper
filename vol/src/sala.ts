@@ -70,7 +70,11 @@ export interface SalaArt {
   w: number;
   h: number;
   fons: string;
-  anims: Record<string, { frames: number; ms: number; url: string }>;
+  /**
+   * Animacions del fons: una tira de fotogrames en horitzontal. Sense `rect`, cada fotograma és de la mida de la sala;
+   * amb `rect` ([x0, y0, x1, y1]), només és aquest tros, i s'hi dibuixa al damunt.
+   */
+  anims: Record<string, { frames: number; ms: number; url: string; rect?: [number, number, number, number] }>;
   things: Record<string, { rect: [number, number, number, number] }>;
   gent: Record<string, { x: number; y: number; scale: number }>;
   /** Art de render sense pixelar (la intro i el Moll 7): es dibuixa suau, i la gent és dins del fons. */
@@ -175,7 +179,9 @@ export class Sala {
     g.drawImage(this.imgs.fons!, 0, 0);
     for (const [k, an] of Object.entries(a.anims)) {
       const f = Math.floor(ms / an.ms) % an.frames;
-      g.drawImage(this.imgs[`anim:${k}`]!, f * a.w, 0, a.w, a.h, 0, 0, a.w, a.h);
+      const [x0, y0, x1, y1] = an.rect ?? [0, 0, a.w, a.h];
+      const w = x1 - x0, h = y1 - y0;
+      g.drawImage(this.imgs[`anim:${k}`]!, f * w, 0, w, h, x0, y0, w, h);
     }
     const order = Object.entries(a.gent).sort((x, y) => x[1].y - y[1].y);
     for (const [id, p] of order) this.drawPerson(id, p, ms);

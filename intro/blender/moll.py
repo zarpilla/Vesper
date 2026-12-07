@@ -7,6 +7,8 @@ Plans:
   pilot — a peu de terra, de cara a la porta: la pilot nova entra a contrallum; l'Iri i la Vet es giren.
   surt  — la Gavina s'enlaira i surt per la porta, cap al cel de Terra-2.
   sala  — una imatge quieta: el fons de la sala del joc (game/sales/terra2-hangar/), amb on és cada cosa.
+  sala-llums — la mateixa càmera, només el tros dels llums de la plataforma de la Gavina, que fan una roda (12
+          fotogrames en bucle: l'animació de la sala, `anims.llums`).
 
     blender -b -P moll.py -- --pla moll [--prova | --fotograma N]
 """
@@ -22,7 +24,7 @@ import intro_comu as C  # noqa: E402
 from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 
 PLA = sys.argv[sys.argv.index('--pla') + 1] if '--pla' in sys.argv else 'moll'
-DUR = {'moll': 192, 'pilot': 216, 'surt': 156, 'sala': 1}[PLA]
+DUR = {'moll': 192, 'pilot': 216, 'surt': 156, 'sala': 1, 'sala-llums': 12}[PLA]
 
 comença(40)
 random.seed(11)
@@ -125,6 +127,18 @@ cilindre('plataforma_dins', (GX, GY, 0.0), (GX, GY, 0.08), 9.0, TERRA, 64)
 for k in range(24):         # els llums del cercle
     a = 2 * math.pi * k / 24
     caixa(f'llum_pad{k}', (GX + math.cos(a) * 9.25, GY + math.sin(a) * 9.25, 0.09), (0.3, 0.3, 0.04), MENTA_LLUM)
+if PLA == 'sala-llums':
+    # Una roda de llum que dona la volta al cercle (en bucle): cada llum, el seu material, amb la força animada.
+    for k in range(24):
+        m = llum_mat(f'llum_pad_m{k}', '#7ef0d0', 6)
+        o = bpy.data.objects[f'llum_pad{k}']
+        o.data.materials.clear()
+        o.data.materials.append(m)
+        força = m.node_tree.nodes['Emission'].inputs['Strength']
+        for f in range(1, DUR + 2):
+            fase = (k / 24 - (f - 1) / DUR) % 1
+            força.default_value = 4 + 30 * max(0.0, math.cos(2 * math.pi * fase)) ** 8
+            força.keyframe_insert('default_value', frame=f)
 
 # L'anunci d'Aire Kessel, a la paret de la porta (per dins), a l'esquerra.
 AX = -31
@@ -297,7 +311,7 @@ elif PLA == 'surt':
     mira(cam, (GX - 14, GY - 16, 2.6), (GX - 1, GY + 8, GAV_Z + 5), 60)
     mira(cam, (GX - 10, GY - 10, 3.0), (2, YB + 40, 14), DUR)
     cam.data.lens = 28
-else:  # sala
+else:  # sala, sala-llums
     pi_.posa((0.4, 33.0, 0), math.radians(-20))
     pv.posa((2.6, 34.0, 0), math.radians(25))
     pv.rot('espatlla_e', (0.2, 0, 0.5)); pv.rot('colze_e', (-1.5, 0, 0))
@@ -353,5 +367,30 @@ if PLA == 'sala':
         scene.cycles.samples = 256
     bpy.ops.render.render(write_still=True)
     print('SALA ->', scene.render.filepath, things)
+elif PLA == 'sala-llums':
+    # Només el tros dels llums (amb marge), amb les mateixes mostres que el fons perquè encaixi.
+    scene = C.scene
+    bpy.context.view_layer.update()
+    W, H = scene.render.resolution_x, scene.render.resolution_y
+    xs, ys = [], []
+    for k in range(24):
+        o = bpy.data.objects[f'llum_pad{k}']
+        for c in o.bound_box:
+            v = world_to_camera_view(scene, cam, o.matrix_world @ Vector(c))
+            xs.append(v.x * W)
+            ys.append((1 - v.y) * H)
+    x0, y0, x1, y1 = max(0, int(min(xs)) - 10), max(0, int(min(ys)) - 8), min(W, int(max(xs)) + 10), min(H, int(max(ys)) + 8)
+    scene.render.use_border = True
+    scene.render.use_crop_to_border = True
+    scene.render.border_min_x, scene.render.border_max_x = x0 / W, x1 / W
+    scene.render.border_min_y, scene.render.border_max_y = 1 - y1 / H, 1 - y0 / H
+    scene.render.use_motion_blur = False
+    if not C.PROVA:
+        scene.cycles.samples = 256
+    d = os.path.join(C.OUT, PLA)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, 'meta.json'), 'w') as f:
+        json.dump({'rect': [x0, y0, x1, y1], 'frames': DUR}, f)
+    renderitza(PLA, 1, DUR)
 else:
     renderitza(PLA, 1, DUR)
