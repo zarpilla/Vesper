@@ -18,8 +18,10 @@ from comu import begin, bevel, box, disc, finish, lathe, marker, material, palet
 
 begin('Cantimplora')
 P = paleta()
-OLIVA = material('oliva', '#5a6638', 0.75, 0.15)
-OLIVA2 = material('oliva_fosc', '#3f4826', 0.8, 0.15)
+# (verda: la Vet en diu «la nau verda i grossa»; més saturada que l'oliva d'Aigua Verne, perquè amb la llum taronja de
+# Ferrum no es torni marró)
+OLIVA = material('oliva', '#4f7a36', 0.7, 0.15)
+OLIVA2 = material('oliva_fosc', '#355626', 0.8, 0.15)
 TARONJA = material('taronja', '#e67a28', 0.6)
 CREMA = material('crema_tanc', '#cec6a4', 0.55)
 FERRO = material('ferro', '#4c423c', 0.7, 0.4)
@@ -27,6 +29,12 @@ AVIS = material('avis', '#f6ce46', 0.5)
 FINESTRA = material('finestra', '#ffd282', 0.4, 0, '#ffc070', 2.5)
 ROVELL = material('rovell', '#80401f', 0.9)
 FLAMA, VERMELL, FOSC = P['flama'], P['babord'], P['fosc']
+VERD = P['estribord']
+# (la flama dels motors, taronja i no gaire viva: de popa, dos discos blancs semblaven dos ulls)
+FLAMA = material('flama_cant', '#e07038', 0.5, 0, '#ff7a38', 1.6)
+BLANC = material('llum_popa', '#ffffff', 0.4, 0, '#fff4e0', 4)
+RATLLES = material('ratlles', '#f6ce46', 0.6)
+NEGRE = material('negre_popa', '#1c1a18', 0.7)
 
 # ─── Les mides d'Aigua Verne, passades a les del joc ─────────────────────────
 K = 36 / 462                                  # unitats del joc per unitat d'Aigua Verne
@@ -134,6 +142,34 @@ for s, c in (('e', 40.0), ('b', -40.0)):
     lathe(f'motor_anell_{s}', [(15.8 * K, -1.2), (15.8 * K, -2.0)], TARONJA, (cx, Y(-6), cz), 12)
     disc(f'flama_{s}', (cx, Y(-6) - 5.0, cz), 15 * K, FLAMA, segs=12)
     marker(f'sortida_{s}', (cx, Y(-6) - 5.6, cz))
+
+# ─── La popa, que de darrere es llegeixi com una nau (i no com una cara) ─────
+# Els dos motors van muntats en un bastidor (una biga i dos pilars), que es llegeix com a màquina.
+box('bastidor', (0, Y(-6) - 2.2, -6 * K), (80 * K + 1.2, 1.1, 0.9), FERRO, 0.06)
+for s, c in (('e', 18.0), ('b', -18.0)):
+    box(f'pilar_{s}', (c * K, Y(-6) - 0.6, -6 * K), (0.6, 3.4, 0.7), FERRO, 0.05)
+box('bastidor_avis', (0, Y(-6) - 2.8, -6 * K), (32 * K, 0.08, 0.6), RATLLES, 0.01)
+# La deriva: una aleta alta al llom de la popa, amb el llum blanc de popa al cim.
+r0 = nau_r(18) * K
+box('deriva', (0, Y(18), r0 + 1.9), (0.32, 5.2, 4.2), OLIVA2, 0.06, rot=(-0.35, 0, 0))
+box('deriva_franja', (0, Y(12), r0 + 2.4), (0.36, 2.2, 0.5), TARONJA, 0.03, rot=(-0.35, 0, 0))
+sphere('llum_popa', (0, Y(4), r0 + 3.95), 0.32, BLANC, 2)
+# Els estabilitzadors, de costat, amb els llums de posició: vermell a babord, verd a estribord.
+for s, sg, llum in (('e', 1, VERD), ('b', -1, VERMELL)):
+    r1 = nau_r(22) * K
+    box(f'estab_{s}', (sg * (r1 + 1.6), Y(22), 0.6), (3.6, 4.0, 0.28), OLIVA2, 0.05, rot=(0, sg * -0.12, 0))
+    box(f'estab_franja_{s}', (sg * (r1 + 3.2), Y(22), 0.8), (0.5, 3.6, 0.32), TARONJA, 0.03)
+    sphere(f'llum_{s}', (sg * (r1 + 3.5), Y(20), 0.85), 0.34, llum, 2)
+# Una franja d'avís que travessa la cúpula de popa, entre els motors (ratlles grogues i negres).
+for k in range(7):
+    th = -0.55 + k * 0.183
+    x, y, z = buc(-14, math.pi / 2 + th, 0.6)
+    box(f'avis_popa{k}', (x, y, z), (0.9, 0.18, 0.55), RATLLES if k % 2 == 0 else NEGRE, 0.02, rot=(0.0, -th, 0))
+# La caixa de la mànega, sota la popa (la mànega en penja: vegeu vol/src/manega.ts, `anchorL`), amb el tambor.
+box('manega_caixa', (0, -12.0, -4.1), (2.6, 3.4, 1.4), FERRO, 0.08)
+lathe('manega_tambor', [(0.9, -1.0), (0.9, 1.0)], RATLLES, (0, -12.0, -4.7), 12, rot=(0, math.pi / 2, 0))
+for k in range(4):
+    box(f'manega_xevro{k}', (-0.9 + k * 0.6, -13.75, -4.1), (0.3, 0.06, 1.2), RATLLES if k % 2 == 0 else NEGRE, 0.01)
 
 # ─── Les potes d'aterratge, plegades sota el ventre ─────────────────────────
 for i, l in enumerate((35.0, 225.0, 365.0)):

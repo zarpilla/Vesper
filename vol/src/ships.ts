@@ -256,7 +256,8 @@ function modelFor(kind: Kind): Model {
     m.beam = beamMesh();
     return m;
   }
-  if (kind === 'cantimplora') return modelBlender('cantimplora', 1, '#ffb27a', 7) ?? siphonModel();
+  // (la flama de la Cantimplora, petita i taronja: de popa, dues de grosses i blanques semblaven dos ulls)
+  if (kind === 'cantimplora') return modelBlender('cantimplora', 1, '#ff8a4a', 4.2) ?? siphonModel();
   if (kind === 'guard') return modelBlender('guard', 1, '#ff6a4a', 2.6) ?? guardModel();
   const fallback = ['#d9d3ee', PILOT_COLOR[kind] ?? '#ff9e7a'];
   return modelBlender('gull', 0.8, '#ffb27a', 2.4, { coral: PILOT_COLOR[kind]! }) ?? hunterModel(fallback[0]!, fallback[1]!);
