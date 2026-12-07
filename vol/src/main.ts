@@ -369,6 +369,7 @@ class Game {
           legend: t('ui.hangar.map.legend'),
           time,
           stations: this.mapStations(season.station),
+          marks: this.mapMarks(),
           ...this.mapFinds(),
         }),
       dryMoon: () => this.atm.dry,
@@ -945,7 +946,7 @@ class Game {
       this.prepareScene(m);
       const act = actOf(season, m);
       $('mtitle').textContent = t('ui.game.trip.title', { mission: act ? `${missionName(m)} · ${actName(m, act)}` : missionName(m) });
-      this.hud.objective(t('ui.game.trip.objective', { place: t(`places.${this.meet(m)}`) }));
+      this.hud.objective(this.markObjective() ?? t('ui.game.trip.objective', { place: t(`places.${this.meet(m)}`) }));
       // (una missió llarga que es reprèn no torna a trucar: en arribar, la ràdio diu la de l'acte)
       if (m.call && !act) this.radio.say(m.call);
     } else {
@@ -959,6 +960,8 @@ class Game {
 
   /** Sense missió acceptada: on hi ha feina (la història primer). */
   private freeObjective(): string {
+    const mark = this.markObjective();
+    if (mark) return mark;
     // (l'objectiu que segueixes, del quadern, mana)
     const o = followed(season);
     if (o) {
@@ -2615,6 +2618,9 @@ class Game {
   /** On cal anar ara (per al mapa, el radar i el creuer). */
   private currentDestination(): { pos: THREE.Vector3; label: string } | null {
     if (this.returning) return this.nearestBase();
+    // La fita que has triat a l'hangar, si no ets en una missió (passa davant del viatge: l'has triada tu).
+    const fita = !this.mission && !TEST ? this.markGoing() : null;
+    if (fita) return fita;
     if (this.trip) {
       const id = this.meet(this.trip);
       const l = this.world.places[id];
@@ -3017,6 +3023,7 @@ class Game {
   }
 
   private updateHud() {
+    this.checkMark();
     const p = this.player, w = innerWidth, h = innerHeight;
     this.hud.bars(p.shield / p.spec.shield, p.hull / p.spec.hull, p.boostEnergy, p.speed, p.controls.throttle);
     if (this.missionDef) this.minHull = Math.min(this.minHull, p.alive ? p.hull / p.spec.hull : 0);
@@ -3093,9 +3100,10 @@ class Game {
     for (const [id, b] of this.bots) $(`crew-${id}`)?.classList.toggle('off', !b.ship.alive);
     $('crew-tu')?.classList.toggle('off', !p.alive);
     if (!this.draw) return;
+    if (!TEST) for (const m of season.marks ?? []) if (m.id !== season.markGo) points.push({ pos: new THREE.Vector3(m.x, p.pos.y, m.z), color: '#9fd8ff' });
     this.radar.draw(this.world, p, points, destination?.pos ?? null);
     const title = this.missionDef ? missionName(this.missionDef) : this.trip ? t('ui.game.map.trip', { mission: missionName(this.trip) }) : t('ui.game.map.free');
-    this.map.draw({ world: this.world, player: p, destination, zone: this.objectiveZone(), points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints())], title, time: this.now, stations: TEST ? [] : this.mapStations(null), ...(TEST ? {} : this.mapFinds()) });
+    this.map.draw({ world: this.world, player: p, destination, zone: this.objectiveZone(), points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints())], title, time: this.now, stations: TEST ? [] : this.mapStations(null), marks: TEST ? [] : this.mapMarks(), ...(TEST ? {} : this.mapFinds()) });
   }
 
   /**
@@ -3120,7 +3128,8 @@ class Game {
     const f = this.mission && !this.mission.done ? this.mission.current : null;
     // (de camí a una missió acceptada, el viatge: on començar-la)
     const trip = !f && !this.returning && this.trip ? t('ui.game.trip.objective', { place: t(`places.${this.meet(this.trip)}`) }) : null;
-    this.hud.objective(f ? (fill(t(f.objective)) ?? t(f.objective)) : this.returning ? this.returnObjective() : (trip ?? this.freeObjective()));
+    const mark = !f && !this.returning ? this.markObjective() : null;
+    this.hud.objective(f ? (fill(t(f.objective)) ?? t(f.objective)) : this.returning ? this.returnObjective() : (mark ?? trip ?? this.freeObjective()));
   }
 
   /** A la superfície, la feina de la fase que es fa aterrada a la plataforma (p. ex. descarregar), amb el tant per cent. */
@@ -3187,6 +3196,38 @@ class Game {
     if (!d || season.done.includes('maw')) return null;
     const story = season.done.filter((id) => MISSIONS.some((m) => m.id === id && !isJob(m))).length;
     return { pos: d.pos, radius: (700 + story * 260) * (season.done.includes('draga') ? 0.5 : 1) };
+  }
+
+  /** La fita que segueixes (vegeu `Season.markGo`): al pla, a l'alçada on vas (no en té). */
+  private markGoing(): { pos: THREE.Vector3; label: string } | null {
+    const m = season.marks?.find((x) => x.id === season.markGo);
+    if (!m) return null;
+    const y = this.state === 'game' ? this.player.pos.y : 0;
+    return { pos: new THREE.Vector3(m.x, y, m.z), label: t('ui.game.dest.mark', { name: m.name }) };
+  }
+
+  /** L'objectiu del HUD quan segueixes una fita (passa davant del viatge, com al destí: vegeu `currentDestination`). */
+  private markObjective(): string | null {
+    const m = TEST ? undefined : season.marks?.find((x) => x.id === season.markGo);
+    return m ? t('ui.game.mark.objective', { name: m.name }) : null;
+  }
+
+  /** Les fites, per al mapa. */
+  private mapMarks(): { pos: THREE.Vector3; label: string; active: boolean }[] {
+    return (season.marks ?? []).map((m) => ({ pos: new THREE.Vector3(m.x, 0, m.z), label: m.name, active: m.id === season.markGo }));
+  }
+
+  /** Si has arribat a la fita que segueixes (a menys de 250 m, al pla), ja no la segueixes. */
+  private checkMark() {
+    const m = season.marks?.find((x) => x.id === season.markGo);
+    if (!m || this.mission || TEST) return;
+    const p = this.player.pos;
+    if (Math.hypot(p.x - m.x, p.z - m.z) > 250) return;
+    season.markGo = null;
+    saveSeasonFlag();
+    this.hud.banner(t('ui.game.mark.arrived', { name: m.name }));
+    this.bannerFins = this.now + 2.5;
+    this.restoreObjective();
   }
 
   private mapFleetPoints(): MapPoint[] {

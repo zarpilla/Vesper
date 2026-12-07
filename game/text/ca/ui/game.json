@@ -146,7 +146,12 @@
     "withMission": "{place} · {mission}",
     "hose": "La mànega de la Cantimplora",
     "ring": "Anell {n} de {total}",
-    "surface": "{planet} · entra a l'atmosfera"
+    "surface": "{planet} · entra a l'atmosfera",
+    "mark": "Fita · {name}"
+  },
+  "mark": {
+    "arrived": "Ets a la fita: {name}",
+    "objective": "Ves a la fita «{name}» (al mapa de l'hangar la pots deixar)"
   },
   "hose": {
     "docked": "Acoblada: passa l'aire… {pct}%",

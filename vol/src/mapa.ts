@@ -68,6 +68,8 @@ export interface MapView {
   storms?: { pos: THREE.Vector3; radius: number }[];
   /** Per on ha passat la Draga: allà ja no plou. */
   dry?: { pos: THREE.Vector3; radius: number } | null;
+  /** Les fites que has posat (la que segueixes, `active`). */
+  marks?: { pos: THREE.Vector3; label: string; active: boolean }[];
 }
 
 const FONT = "600 12px 'IBM Plex Sans', sans-serif";
@@ -79,6 +81,22 @@ const FIT_MARGIN = 2500;
 type Bounds = typeof BASE;
 /** El marc de cada canvas, que va cap al que toca a poc a poc (que no salti). */
 const shown = new WeakMap<HTMLCanvasElement, { b: Bounds; time: number }>();
+/** Com es passa del món al canvas, l'últim cop que s'ha dibuixat (per clicar-hi: vegeu `mapToWorld`). */
+const frames = new WeakMap<HTMLCanvasElement, { x0: number; z0: number; k: number; ox: number; oy: number }>();
+
+/** El punt del món (x, z) on cau un clic al mapa (coordenades de la pantalla), o null si encara no s'ha dibuixat. */
+export function mapToWorld(cv: HTMLCanvasElement, cx: number, cy: number): { x: number; z: number } | null {
+  const f = frames.get(cv);
+  if (!f) return null;
+  const r = cv.getBoundingClientRect();
+  return { x: f.x0 + (cx - r.left - f.ox) / f.k, z: f.z0 + (cy - r.top - f.oy) / f.k };
+}
+
+/** On cau al mapa (en píxels del canvas) un punt del món. */
+export function worldToMap(cv: HTMLCanvasElement, x: number, z: number): [number, number] | null {
+  const f = frames.get(cv);
+  return f ? [f.ox + (x - f.x0) * f.k, f.oy + (z - f.z0) * f.k] : null;
+}
 
 /** El marc del mapa: el de sempre, eixamplat fins que hi càpiguen els punts de `keep`. */
 function fitBounds(keep: THREE.Vector3[]): Bounds {
@@ -136,6 +154,7 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
   const ox = (W - (X1 - X0) * k) / 2, oy = (H - (Z1 - Z0) * k) / 2;
   const px = (x: number) => ox + (x - X0) * k;
   const py = (z: number) => oy + (z - Z0) * k;
+  frames.set(cv, { x0: X0, z0: Z0, k, ox, oy });
   const clampP = (x: number, y: number, m = 14): [number, number, boolean] => {
     const cx = THREE.MathUtils.clamp(x, m, W - m), cy = THREE.MathUtils.clamp(y, m, H - m);
     return [cx, cy, cx !== x || cy !== y];
@@ -384,6 +403,28 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     lab(p.label, x + (right ? -10 : 10), y + 15, 4);
   }
 
+  // Les fites: una banderola (la que segueixes, groga).
+  for (const m of v.marks ?? []) {
+    const [x, y] = clampP(px(m.pos.x), py(m.pos.z), 20);
+    const c = m.active ? '#ffd166' : '#9fd8ff';
+    g.strokeStyle = c;
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x, y - 14);
+    g.stroke();
+    g.lineWidth = 1;
+    g.fillStyle = c;
+    g.beginPath();
+    g.moveTo(x, y - 14);
+    g.lineTo(x + 9, y - 10.5);
+    g.lineTo(x, y - 7);
+    g.closePath();
+    g.fill();
+    g.textAlign = 'left';
+    // (la que segueixes ja porta el nom del destí)
+    if (!m.active) lab(m.label, x + 12, y - 9, 6, c);
+  }
   // La zona de l'objectiu: un cercle ratllat que gira a poc a poc (el punt exacte, al mapa no hi és).
   if (zone) {
     const zx = px(zone.pos.x), zy = py(zone.pos.z), zr = Math.max(14, zone.radius * k);

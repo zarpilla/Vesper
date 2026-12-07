@@ -21,6 +21,8 @@ import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
 import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
 import type { Season } from './partida';
+import { MAX_MARKS } from './partida';
+import { mapToWorld, worldToMap } from './mapa';
 import { shipModel } from './ships';
 import { character, t, missionKey } from './text';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
@@ -634,6 +636,58 @@ export class Hangar {
     cv.setAttribute('aria-label', t('ui.hangar.map.aria'));
     box.append(cv);
     this.mapCv = cv;
+    // Les fites: un clic al mapa en posa una (o treu la que hi ha a tocar); a sota, la llista, amb nom.
+    const tp = this.tp;
+    cv.addEventListener('click', (e) => {
+      const r = cv.getBoundingClientRect();
+      const near = (tp.marks ?? []).find((m) => {
+        const q = worldToMap(cv, m.x, m.z);
+        return q && Math.hypot(q[0] - (e.clientX - r.left), q[1] - (e.clientY - r.top)) < 14;
+      });
+      if (near) this.removeMark(near.id);
+      else {
+        const w = mapToWorld(cv, e.clientX, e.clientY);
+        if (!w || (tp.marks?.length ?? 0) >= MAX_MARKS) return;
+        const id = Math.max(0, ...(tp.marks ?? []).map((m) => m.id)) + 1;
+        (tp.marks ??= []).push({ id, name: t('ui.hangar.marks.default', { n: id }), x: Math.round(w.x), z: Math.round(w.z) });
+        this.save();
+        this.render();
+      }
+    });
+    const list = el('div', 'hgmarks');
+    list.append(el('h3', '', t('ui.hangar.marks.heading')), el('p', 'note', t('ui.hangar.marks.hint', { max: MAX_MARKS })));
+    for (const m of tp.marks ?? []) {
+      const row = el('div', `hgmark${tp.markGo === m.id ? ' active' : ''}`);
+      const name = el('input');
+      name.value = m.name;
+      name.maxLength = 30;
+      name.setAttribute('aria-label', t('ui.hangar.marks.name'));
+      name.addEventListener('change', () => {
+        m.name = name.value.trim() || t('ui.hangar.marks.default', { n: m.id });
+        this.save();
+      });
+      // (que les tecles de l'hangar, 1-7 i M, no hi facin res mentre escrius)
+      name.addEventListener('keydown', (e) => e.stopPropagation());
+      const going = tp.markGo === m.id;
+      row.append(
+        name,
+        button(going ? t('ui.hangar.marks.going') : t('ui.hangar.marks.go'), () => {
+          tp.markGo = going ? null : m.id;
+          this.save();
+          this.render();
+        }, `hgbtn${going ? '' : ' go2'}`),
+        button(t('ui.hangar.marks.remove'), () => this.removeMark(m.id)),
+      );
+      list.append(row);
+    }
+    box.append(list);
+  }
+
+  private removeMark(id: number) {
+    this.tp.marks = (this.tp.marks ?? []).filter((m) => m.id !== id);
+    if (this.tp.markGo === id) this.tp.markGo = null;
+    this.save();
+    this.render();
   }
 
   /** La fitxa de la nau en gran (a l'esquerra). */

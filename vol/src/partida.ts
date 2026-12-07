@@ -81,6 +81,17 @@ export interface LogEntry {
   when: number;
 }
 
+/** Una fita del mapa: un punt del pla (sense alçada), amb el nom que li has posat. */
+export interface Mark {
+  id: number;
+  name: string;
+  x: number;
+  z: number;
+}
+
+/** Quantes fites es poden tenir alhora. */
+export const MAX_MARKS = 8;
+
 export interface Season {
   /** (de les partides d'abans de la flota) */
   next: number;
@@ -109,6 +120,9 @@ export interface Season {
   simulator?: Record<string, { time: number; medal: Medal | null }>;
   /** Les proves del simulador fetes amb plata o or, per classe de nau (per a la llicència: vegeu `hasLicense`). */
   simPassed?: Record<string, string[]>;
+  /** Les fites que has posat al mapa de l'hangar, amb nom; `markGo`, la que segueixes (passa davant del viatge). */
+  marks?: Mark[];
+  markGo?: number | null;
   /**
    * Les missions llargues a mitges: a quin acte es reprenen, i els blancs que ja s'hi havien destruït (vegeu
    * `Mission.acts`). S'esborra en acabar-la.
