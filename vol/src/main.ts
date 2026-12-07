@@ -1979,8 +1979,9 @@ class Game {
       this.openHangar(est);
       return null;
     }
-    // Per enlairar-se: més gas (W) o «Activa».
-    if (gas > a.gas0 + 0.12 || (active && !est && !this.mission?.waitingInteractions.length)) {
+    // Per enlairar-se: més gas (W) o «Activa». (No mentre s'acaba la missió: s'hi ha aterrat per cobrar, i la nau es
+    // queda a la plataforma fins al resum, que porta a l'hangar.)
+    if (this.completedAt === null && (gas > a.gas0 + 0.12 || (active && !est && !this.mission?.waitingInteractions.length))) {
       this.takeOff();
       return null;
     }
