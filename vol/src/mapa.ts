@@ -69,7 +69,24 @@ export interface MapView {
 const FONT = "600 12px 'IBM Plex Sans', sans-serif";
 
 /** El mapa: de -5500 a 9000 en X i de -11000 a 3500 en Z (Terra-2 i Hèlix en surten per les vores). */
-const X0 = -5500, X1 = 9000, Z0 = -11000, Z1 = 3500;
+const BASE = { x0: -5500, x1: 9000, z0: -11000, z1: 3500 };
+/** Quan la nau (o l'estació on ets) en surt, el mapa s'eixampla fins que hi cap, amb aquest marge al voltant. */
+const FIT_MARGIN = 2500;
+type Bounds = typeof BASE;
+/** El marc de cada canvas, que va cap al que toca a poc a poc (que no salti). */
+const shown = new WeakMap<HTMLCanvasElement, { b: Bounds; time: number }>();
+
+/** El marc del mapa: el de sempre, eixamplat fins que hi càpiguen els punts de `keep`. */
+function fitBounds(keep: THREE.Vector3[]): Bounds {
+  const b = { ...BASE };
+  for (const p of keep) {
+    b.x0 = Math.min(b.x0, p.x - FIT_MARGIN);
+    b.x1 = Math.max(b.x1, p.x + FIT_MARGIN);
+    b.z0 = Math.min(b.z0, p.z - FIT_MARGIN);
+    b.z1 = Math.max(b.z1, p.z + FIT_MARGIN);
+  }
+  return b;
+}
 
 /** El mapa de Tab, en vol. */
 export class SystemMap {
@@ -100,6 +117,15 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
   const g = cv.getContext('2d')!;
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, W, H);
+  // El marc: s'eixampla si la nau (o l'estació on ets) en surt, i hi va a poc a poc; el primer cop, de cop.
+  const here = stations.find((e) => e.here)?.pos;
+  const want = fitBounds([player?.pos, here].filter((p): p is THREE.Vector3 => !!p));
+  const prev = shown.get(cv);
+  const dt = prev ? THREE.MathUtils.clamp(time - prev.time, 0, 0.5) : 0;
+  const a = prev && dt > 0 ? 1 - Math.exp(-dt * 3) : 1;
+  const b: Bounds = prev && dt > 0 ? { x0: prev.b.x0 + (want.x0 - prev.b.x0) * a, x1: prev.b.x1 + (want.x1 - prev.b.x1) * a, z0: prev.b.z0 + (want.z0 - prev.b.z0) * a, z1: prev.b.z1 + (want.z1 - prev.b.z1) * a } : prev && time === prev.time ? prev.b : want;
+  shown.set(cv, { b, time });
+  const { x0: X0, x1: X1, z0: Z0, z1: Z1 } = b;
   const k = Math.min(W / (X1 - X0), H / (Z1 - Z0));
   const ox = (W - (X1 - X0) * k) / 2, oy = (H - (Z1 - Z0) * k) / 2;
   const px = (x: number) => ox + (x - X0) * k;
@@ -107,6 +133,17 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
   const clampP = (x: number, y: number, m = 14): [number, number, boolean] => {
     const cx = THREE.MathUtils.clamp(x, m, W - m), cy = THREE.MathUtils.clamp(y, m, H - m);
     return [cx, cy, cx !== x || cy !== y];
+  };
+  /** Com `clampP`, però tirant cap a (ax, ay) en línia recta: el punt de la vora per on hi entra la línia. */
+  const clampToward = (x: number, y: number, ax: number, ay: number, m = 14): [number, number] => {
+    let f = 1;
+    const lim = (v: number, a: number, lo: number, hi: number) => {
+      if (v < lo) f = Math.min(f, (lo - a) / (v - a));
+      else if (v > hi) f = Math.min(f, (hi - a) / (v - a));
+    };
+    lim(x, ax, m, W - m);
+    lim(y, ay, m, H - m);
+    return [ax + (x - ax) * Math.max(0, f), ay + (y - ay) * Math.max(0, f)];
   };
 
   // La quadrícula (cada 2000 m).
@@ -308,14 +345,16 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     }
   }
   // On cal anar: un rombe que batega, i la línia des de la nau.
+  // (si la nau és fora del mapa, com a prop del Moll 7, la línia i el triangle surten del mateix punt de la vora)
   const from = player?.pos ?? stations.find((e) => e.here)?.pos;
+  const [dx, dy] = destination ? clampP(px(destination.pos.x), py(destination.pos.z)) : [W / 2, H / 2];
+  const [fx, fy] = !from ? [0, 0] : player ? clampToward(px(from.x), py(from.z), dx, dy) : clampP(px(from.x), py(from.z), 40);
   if (destination) {
-    const [dx, dy] = clampP(px(destination.pos.x), py(destination.pos.z));
     if (from) {
       g.strokeStyle = 'rgba(255, 209, 102, 0.6)';
       g.setLineDash([6, 6]);
       g.beginPath();
-      g.moveTo(px(from.x), py(from.z));
+      g.moveTo(fx, fy);
       g.lineTo(dx, dy);
       g.stroke();
       g.setLineDash([]);
@@ -342,7 +381,7 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
   }
   // La nau: un triangle cap on va.
   if (player) {
-    const [jx, jy] = clampP(px(player.pos.x), py(player.pos.z));
+    const [jx, jy] = [fx, fy];
     const f = player.forward();
     const a = Math.atan2(f.z, f.x);
     g.save();
