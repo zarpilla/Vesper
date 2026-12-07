@@ -67,11 +67,19 @@ export interface EstacioDef {
   plataformes: string[];
   /** Les naus que hi deixa la Junta, i el mèrit que cal. */
   naus: { nau: string; merit?: number }[];
+  /**
+   * El fons de l'hangar (game/hangars/<fons>): un render de l'estació per dins, amb la plataforma buida (la nau en 3D
+   * s'hi posa al damunt). `focus`: quina part de la imatge es veu quan la pantalla és més estreta (0–100, per defecte 30).
+   */
+  fons?: string;
+  focus?: number;
+  /** On és la plataforma al fons (en fraccions de la imatge, 1920×1080): el centre x, y i l'amplada. */
+  plataforma?: [number, number, number];
 }
 
 export const CLASSES = (flotaJson as { naus: Record<string, ClasseNau> }).naus;
 export const MODULS = (flotaJson as { moduls: Record<string, Modul> }).moduls;
-export const ESTACIONS = estacionsJson as Record<string, EstacioDef>;
+export const ESTACIONS = estacionsJson as unknown as Record<string, EstacioDef>;
 
 /** Una nau teva: on és (una estació, o null si hi vas volant) i els mòduls que porta. */
 export interface NauMeva {
@@ -80,6 +88,8 @@ export interface NauMeva {
   /** L'estació on és aparcada; null si és la que pilotes; `draga` si te l'han confiscada. */
   on: string | null;
   moduls: string[];
+  /** Els pedaços de la Vet (es veuen a la nau): una llavor per pedaç, que diu on va i com és. */
+  pedacos?: number[];
 }
 
 /** El que la nau sap fer, a més del vol: per a les missions i l'hangar. */

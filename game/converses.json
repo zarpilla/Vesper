@@ -1,0 +1,102 @@
+{
+  "_": "Les converses de l'hangar: les diu la ràdio de l'estació quan passa alguna cosa (vegeu vol/src/converses.ts). Cada una surt un cop, si no és `repeteix`. `quan`: nova (partida nova), feta (una missió), capturada, modul (has guanyat el primer mòdul), pedac (la Vet t'ha reparat la nau). `on`: només en aquesta estació. `obliga`: no t'enlaires fins que s'acaba. Les opcions amb `fa` demanen una cosa al joc (pedac).",
+  "converses": [
+    { "id": "benvinguda", "on": "moll7", "quan": { "nova": true }, "obliga": true, "node": "arribada" },
+    { "id": "pedac", "quan": { "pedac": true }, "repeteix": true, "node": "pedac" },
+    { "id": "capturada", "quan": { "capturada": true }, "repeteix": true, "node": "capturada" },
+    { "id": "simulador", "quan": { "feta": "quatre-anys" }, "node": "simulador" },
+    { "id": "far-primer", "on": "far", "node": "far-primer" },
+    { "id": "rovell-primer", "on": "rovell", "node": "rovell-primer" },
+    { "id": "modul-primer", "quan": { "modul": true }, "node": "modul" },
+    { "id": "anunci", "quan": { "feta": "bombones" }, "node": "anunci" },
+    { "id": "draga-buida", "quan": { "feta": "gola" }, "node": "gola" }
+  ],
+  "nodes": {
+    "arribada": {
+      "linies": [
+        [null, "Moll 7 de Terra-2. La Junta t'hi ha enviat amb una bossa, una llicència nova i una nau que encara fa olor de pintura."],
+        ["iri", "Tu deus ser la pilot nova. Sóc l'Iri. Benvinguda."],
+        ["vet", "I jo la Vet. La Gavina de la plataforma és teva. No la ratllis el primer dia."],
+        ["iri", "Abans de res: com et dic per ràdio?"]
+      ],
+      "opcions": [
+        { "text": "«Gavina», com la nau.", "fixa": { "indicatiu": "Gavina" }, "linies": [["iri", "Gavina. Clàssic."], ["vet", "A la Junta hi ha quatre Gavines. Ara cinc."]], "va": "arribada-caixa" },
+        { "text": "«Espurna».", "fixa": { "indicatiu": "Espurna" }, "linies": [["iri", "Espurna. Que no sigui literal, si us plau."]], "va": "arribada-caixa" },
+        { "text": "«Rovell».", "fixa": { "indicatiu": "Rovell" }, "linies": [["vet", "Rovell! Per fi algú amb gust."], ["iri", "Ho diu perquè ella ho rovella tot."]], "va": "arribada-caixa" }
+      ]
+    },
+    "arribada-caixa": {
+      "linies": [
+        ["vet", "Abans que pugis: de les meves caixes, agafa'n una cosa. Per si de cas."],
+        ["vet", "Una sola. Tria bé."]
+      ],
+      "opcions": [
+        { "text": "La cinta bona.", "fixa": { "objecte": "cinta", "objecteNom": "la cinta bona" }, "linies": [["vet", "Bona tria. Amb cinta bona es tapa un forat al casc. Un de petit."]], "va": "arribada-fi" },
+        { "text": "El llum de mà.", "fixa": { "objecte": "llum", "objecteNom": "el llum de mà" }, "linies": [["vet", "Per si s'apaga alguna cosa. Últimament s'apaguen moltes coses."]], "va": "arribada-fi" },
+        { "text": "Un cargol que no és d'enlloc.", "fixa": { "objecte": "cargol", "objecteNom": "el cargol que no és d'enlloc" }, "linies": [["vet", "..."], ["vet", "T'entenc perfectament."]], "va": "arribada-fi" }
+      ]
+    },
+    "arribada-fi": {
+      "linies": [
+        ["iri", "Molt bé, {indicatiu}. La feina d'avui és fàcil: et portem pel corredor de la Junta fins al far de Ferrum. Anells de llum, res de trets."],
+        ["iri", "Nosaltres sortim primer amb la Cantimplora. T'esperem a dalt, a l'òrbita. Quan estiguis a punt, enlaira't."]
+      ]
+    },
+    "pedac": {
+      "linies": [
+        ["vet", "{nau} ha tornat amb el buc ple de ratllades. Ja està: com nova, i no et cobro res."],
+        ["vet", "Ara, si vols, hi poso un pedaç. Perquè se'n recordi."]
+      ],
+      "opcions": [
+        { "text": "Posa-hi un pedaç.", "fa": "pedac", "linies": [["vet", "Fet. Cada pedaç és una història."]], "fi": true },
+        { "text": "Deixa-la neta.", "linies": [["vet", "Com vulguis. Les naus netes em fan una mica de pena."]], "fi": true }
+      ]
+    },
+    "capturada": {
+      "linies": [
+        ["vet", "La Kessel s'ha quedat la teva nau. Amb els meus mòduls a dins."],
+        ["iri", "La recuperarem. Mentrestant, vola amb el que hi hagi. I no t'atrapin."]
+      ]
+    },
+    "simulador": {
+      "linies": [
+        ["iri", "No ho has fet malament, {indicatiu}. Però als anells anaves tota tensa."],
+        ["iri", "Cada estació té un simulador, a la pestanya del costat del tauler. Proves curtes: anells, atracar, apuntar. Si t'hi equivoques, no passa res."],
+        ["vet", "I si fas or, la Junta t'apunta una mica de mèrit. No li diguis a ningú que ho he dit."]
+      ]
+    },
+    "far-primer": {
+      "linies": [
+        ["mar", "Benvinguda al far de Ferrum. Sóc la Mar, la farera. Aquí no hi ha gaire espai, però hi ha cafè."],
+        ["mar", "Mentre el far fa llum, els miners del cinturó saben tornar a casa. Si s'apaga, no."]
+      ]
+    },
+    "rovell-primer": {
+      "linies": [
+        ["control", "Control de Rovell. Plataforma assignada, benvinguda a l'estació."],
+        ["juana", "Ja era hora que la Junta enviés algú nou. Aquí, de feina, no en falta. Mira el tauler."]
+      ]
+    },
+    "modul": {
+      "linies": [
+        ["vet", "Tens un mòdul a l'inventari. Els mòduls no serveixen de res a la caixa, eh?"],
+        ["vet", "Pestanya Mòduls, i el poses a una ranura buida. Si no t'agrada, el treus. No es trenca res."]
+      ]
+    },
+    "anunci": {
+      "linies": [
+        ["vet", "Has vist l'anunci nou de l'estació de la Kessel? «PLUJA A FUTURS». Ara es pot comprar la pluja de l'any que ve."],
+        ["iri", "La pluja de qui? Plourà, si no se la queden ells."],
+        ["vet", "La Juana diu que a la Tèbia fa setmanes que no hi ha ni un núvol. I que hi ha gent que ja en compra. Per si de cas."]
+      ]
+    },
+    "gola": {
+      "linies": [
+        ["iri", "La gola de la Draga ja no xucla. La Lluna Gris torna a tenir el seu aire."],
+        ["vet", "Celebrem-ho. Tinc una caixa per a les celebracions."],
+        ["iri", "Està buida, oi?"],
+        ["vet", "Per si de cas."]
+      ]
+    }
+  }
+}

@@ -106,10 +106,67 @@ function modelBlender(name: ModelName, scale: number, flame: string, flameSize: 
  * El model d'una nau de la flota (la jugadora): el de Blender de la classe, amb el corall del seu color, i una peça per
  * cada mòdul que porta (vegeu `decoraModuls`).
  */
-export function modelNau(model: ModelName, escala: number, flama: number, moduls: string[] = []): Model {
+export function modelNau(model: ModelName, escala: number, flama: number, moduls: string[] = [], pedacos: number[] = []): Model {
   const m = modelBlender(model, escala, '#ffb27a', flama, { coral: PILOT_COLOR.jugador! }) ?? modelCaca('#d9d3ee', PILOT_COLOR.jugador!);
   decoraModuls(m, moduls);
+  decoraPedacos(m, pedacos);
   return m;
+}
+
+/** Els colors dels pedaços de la Vet: xapes que no fan joc amb res (com els de la Cantimplora). */
+const COLORS_PEDAC = ['#8a8f96', '#a0623a', '#5f7a6a', '#c9a06a', '#6a6890', '#9a4a3a'];
+
+/**
+ * Els pedaços de la Vet: per a cada llavor, una xapa petita (d'un color que no toca) clavada al buc, amb quatre
+ * reblons. On va: es tira un raig des de fora (en una direcció que surt de la llavor) cap al centre de la nau, i la
+ * xapa es posa on toca, de cara a fora. Sempre al mateix lloc per a la mateixa llavor.
+ */
+export function decoraPedacos(m: Model, pedacos: number[]) {
+  if (!pedacos.length) return;
+  const g = m.group;
+  g.updateMatrixWorld(true);
+  const meshes: THREE.Mesh[] = [];
+  const bb = new THREE.Box3();
+  g.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh || (mesh.material as THREE.Material & { name?: string }).name === 'flama') return;
+    if (mesh instanceof THREE.Sprite) return;
+    meshes.push(mesh);
+    bb.expandByObject(mesh);
+  });
+  if (bb.isEmpty()) return;
+  const sz = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
+  const u = Math.min(sz.x, sz.z) / 10;
+  const rc = new THREE.Raycaster();
+  const reblo = flat('#2a2630');
+  const inv = new THREE.Matrix4().copy(g.matrixWorld).invert();
+  for (const llavor of pedacos) {
+    let x = llavor >>> 0;
+    const rnd = () => ((x = (Math.imul(x, 1664525) + 1013904223) >>> 0) / 4294967296);
+    for (let prova = 0; prova < 6; prova++) {
+      // (sobretot per dalt i pels costats, que és on es veu)
+      const dir = new THREE.Vector3(rnd() * 2 - 1, 0.2 + rnd() * 0.9, rnd() * 2 - 1).normalize();
+      const desde = c.clone().addScaledVector(dir, Math.max(sz.x, sz.y, sz.z) * 2).applyMatrix4(g.matrixWorld);
+      const cap = c.clone().add(new THREE.Vector3((rnd() - 0.5) * sz.x * 0.5, 0, (rnd() - 0.5) * sz.z * 0.6)).applyMatrix4(g.matrixWorld);
+      rc.set(desde, cap.sub(desde).normalize());
+      const hit = rc.intersectObjects(meshes, false)[0];
+      if (!hit?.face) continue;
+      const p = hit.point.clone().applyMatrix4(inv);
+      const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld).transformDirection(inv).normalize();
+      const w = u * (0.9 + rnd() * 0.9), h = u * (0.6 + rnd() * 0.7);
+      const xapa = new THREE.Mesh(new THREE.BoxGeometry(w, h, u * 0.06), flat(COLORS_PEDAC[Math.floor(rnd() * COLORS_PEDAC.length)]!));
+      xapa.position.copy(p).addScaledVector(n, u * 0.04);
+      xapa.lookAt(xapa.position.clone().add(n));
+      xapa.rotateZ(rnd() * Math.PI);
+      for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
+        const r = new THREE.Mesh(new THREE.SphereGeometry(u * 0.07, 5, 4), reblo);
+        r.position.set(sx * (w / 2 - u * 0.12), sy * (h / 2 - u * 0.12), u * 0.04);
+        xapa.add(r);
+      }
+      g.add(xapa);
+      break;
+    }
+  }
 }
 
 /**

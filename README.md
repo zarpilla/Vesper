@@ -14,7 +14,10 @@ bombes i la gola de la Draga). A les màquines, mai a les persones.
 **La temporada és un viatge, d'estació en estació.** Hi ha tres estacions de la Junta: el **Moll 7** (a l'òrbita de
 Terra-2, la base, on comença tot), l'**Estació Rovell** (Ferrum) i el **far de Ferrum**. Quan hi aterres (sense
 cap missió en marxa, el raig d'aproximació també t'hi porta), s'obre l'**hangar** ([hangar.ts](vol/src/hangar.ts)):
-la nau en 3D, les teves naus, les que et deixa l'estació, els mòduls i el **tauler** de missions d'aquella estació.
+la nau en 3D damunt de la plataforma (al fons, un render de l'estació per dins), les teves naus, les que et deixa
+l'estació, els mòduls, el **tauler** de missions d'aquella estació i el **simulador**. A sota, la **ràdio de
+l'estació**: quan passa alguna cosa (arribes per primer cop, tornes d'una missió, la Kessel t'ha pres la nau), l'Iri,
+la Vet o la gent de l'estació hi diuen dues o tres línies, i de vegades et donen a triar.
 Acceptes una missió, t'enlaires i hi vas volant (el mapa, `Tab`, marca les estacions i quantes missions hi ha; el
 creuer, `C`, fa els trajectes llargs). Si la missió demana una altra nau i l'estació en té, l'agafes allà; si no,
 el tauler et diu on n'hi ha. La nau es queda on l'aterres. El **diari** (a l'hangar i al menú) les té totes: les
@@ -58,8 +61,8 @@ perdut* (Escarabat, Rovell), *Correu urgent* (Falzia, far, contra rellotge), *Ul
 *Fibló* (Vespa, Moll 7, després de «El pas»), *La Tortuga* (Moll 7) i *Antenes* (far, amb canons: tres antenes de la Kessel damunt de
 l'escull, després de la drassana).
 
-- **1 · Quatre anys després** (`quatre-anys`): comença a terra, al hangar del moll 7 de Terra-2 (una sala feta amb
-  Blender), on tries l'indicatiu i la Vet et deixa una cosa «per si de cas». Després, seguir la Cantimplora pels anells
+- **1 · Quatre anys després** (`quatre-anys`): després de la intro, comença a l'hangar del Moll 7 de Terra-2, on, per
+  la ràdio, tries l'indicatiu i la Vet et deixa una cosa «per si de cas». Després, seguir la Cantimplora pels anells
   del corredor de la Junta. *Girar i accelerar.*
 - **2 · Per si de cas** (`per-si-de-cas`): sis peces per a la Vet entre les roques del cinturó, i acoblar-se a la
   mànega de repostatge de la Cantimplora, a poc a poc. *Precisió i frenar.*
@@ -172,34 +175,34 @@ simples d'abans.
 és la meitat de cada mida) i `colesf_*` (una esfera; l'escala és el radi), que es fan amb `xoc()` i `xocesf()` de
 comu.py. El joc no hi deixa passar les naus, i també tallen la vista i els trets de les guardes.
 
-## Les sales (a terra)
+## L'hangar: el fons, la ràdio, el simulador i els pedaços
 
-Les estacions, la Cantimplora i els planetes són **sales en 2D**, com les de les aventures d'Aigua Verne: s'hi mira,
-s'hi parla i s'hi tria, i el que es tria es guarda al navegador (`vesper.estat`) i surt després a la ràdio i al final
-(p. ex. l'indicatiu: «{indicatiu}, aquí l'Iri»). El lector és [vol/src/sala.ts](vol/src/sala.ts).
-
-Cada sala té dues parts:
-
-- **L'art.** Les sales ja no són pixel art: són renders de Blender **realistes** (llum de cinema, pols a l'aire,
-  contrallum), amb el mateix aspecte que la intro. La gent és dins de la imatge, petita i a contrallum (siluetes:
-  l'Iri amb els cabells arrissats i la jaqueta marró, la Vet amb el monyo, les ulleres i el mono blau), i es clica com
-  qualsevol cosa (`sala.json` porta `"realista": true`, rectangles a `things` i cap sprite). El hangar de Terra-2 és
-  el pla `sala` de [intro/blender/moll.py](intro/blender/moll.py), i [intro/blender/munta.py](intro/blender/munta.py)
-  en fa `game/sales/terra2-hangar/` (`fons.jpg` i `sala.json`). L'antic hangar pixelat (`sales/blender/`) es guarda
-  només de referència.
-- **El contingut**, escrit a mà: [game/sales/terra2-hangar.json](game/sales/terra2-hangar.json). Les coses
-  (`nom`, `mira`, o `surt` per a la sortida), la gent (`parla`, cap on mira) i les converses: nodes amb `linies`
-  (`[qui, text]`, `null` és la narradora), `fixa` (valors a l'estat), `opcions` (amb `si`, `unCop`, `va`, `fi`) o `va`.
+- **El fons**: un render de cada estació per dins, 1920×1080, amb la plataforma buida a l'esquerra (`game/hangars/`;
+  a [game/estacions.json](game/estacions.json), `fons` i `plataforma`, on és a la imatge, perquè la nau en 3D s'hi
+  posi al damunt). El del Moll 7 és el pla `hangar` de [intro/blender/moll.py](intro/blender/moll.py); els de Rovell
+  i el far, [intro/blender/hangars.py](intro/blender/hangars.py). Tots tres: `intro/blender/render_hangars.sh` (uns
+  minuts cada un). Les persones hi són petites i fora de la plataforma.
+- **La ràdio de l'estació** ([vol/src/converses.ts](vol/src/converses.ts), les dades a
+  [game/converses.json](game/converses.json)): quan surt cada conversa (`quan`: `nova`, `feta`, `capturada`,
+  `modul`, `pedac`; `on`, una estació; `obliga`, no t'enlaires fins que s'acaba) i els nodes: `linies` (`[qui,
+  text]`, `null` és la narradora), `fixa` (valors a l'estat, `vesper.estat`), `opcions` (amb `si`, `va`, `fi`, i `fa`
+  per demanar una cosa al joc) o `va`. Cada una surt un cop (es guarda a la partida), si no és `repeteix`.
+- **El simulador**: reptes curts (`game/simulador/*.json`, missions amb `simulador: {or, plata, bronze, merit}`, en
+  segons): anells, entre roques, atracar, la mànega i dianes. Hi vas directament des de l'hangar i en acabar hi
+  tornes; no compten a la temporada. Es guarda el millor temps i la medalla, i l'or, el primer cop, dona mèrit. Els
+  circuits són al món ([world.ts](vol/src/world.ts), `sim-*`). Es prova un repte sol amb `?missio=sim-anells`.
+- **Els pedaços de la Vet**: si la nau torna d'una missió amb menys del 75% de buc, a l'hangar la Vet l'arregla de
+  franc i pregunta si hi posa un pedaç. Es veu a la nau (`decoraPedacos` a [ships.ts](vol/src/ships.ts)).
 
 ## La intro
 
-En començar una partida nova surt una intro de cinema (uns 40 s), abans de la primera sala; es pot tornar a veure des
+En començar una partida nova surt una intro de cinema (uns 40 s), abans de l'hangar del Moll 7; es pot tornar a veure des
 del menú («Mira la intro») i es pot saltar (Esc, Espai, Enter). Estil realista i sobri, a la manera de Dune o Andor,
 sense guerra: el sistema de Vesper, la Draga xuclant l'aire d'una lluna, el moll 7 de Terra-2 a dins (pols, llum de
 sol per la porta), l'Iri i la Vet esperant, la pilot que arriba, i la Gavina que surt. Després, el títol.
 
 - Els plans són a [intro/blender/](intro/blender/): [espai.py](intro/blender/espai.py) (`sistema`, `lluna`,
-  `draga`) i [moll.py](intro/blender/moll.py) (`moll`, `pilot`, `surt`, i `sala`, el fons de la sala), amb les peces
+  `draga`) i [moll.py](intro/blender/moll.py) (`moll`, `pilot`, `surt`, i `hangar`, el fons de l'hangar del joc), amb les peces
   comunes a [intro_comu.py](intro/blender/intro_comu.py): Cycles amb la GPU (OptiX), 1280×536 (2,39:1), 24 fps, AgX,
   els models `.glb` del joc amb brutícia i panells, planetes amb les textures de `models/planetes/`, i persones fetes
   amb segments (només es veuen de lluny, a contrallum).
@@ -221,7 +224,7 @@ sol per la porta), l'Iri i la Vet esperant, la pilot que arriba, i la Gavina que
 | `numero`, `resum` | L'ordre dins la temporada (els encàrrecs, 0) i el text del menú i del tauler |
 | `tipus`, `estacio`, `requereix` | `historia` (per ordre) o `encarrec`; l'estació on surt al tauler; i què cal per veure-hi (`missions`, `merit`) |
 | `trobada`, `crida` | On comença quan s'hi arriba volant (un lloc) i la ràdio que et crida cap allà. Sense `trobada`, comença on acaba l'anterior |
-| `sala` | Si comença a terra: la sala (game/sales/) abans de volar |
+| `simulador` | Només als reptes del simulador (game/simulador/): els temps de les medalles |
 | `inici` | On comença (`lloc`), cap on mira (`mirant`), les primeres línies de `radio` i `efectes` |
 | `nau` | `nivell`: les condicions dels bots i les guardes. Per a la teva nau: `classes` (quines hi serveixen), `cal` (capacitats, p. ex. `remolc`) i `midaMax` (`mitjana`: la Tortuga no hi cap) |
 | `cadires` | Els rols; `bot` diu qui l'ocupa si no hi ha ningú (`null` és la jugadora): `iri`, `vet`, `juana`, `tomas`. Amb `nau`, una altra nau (l'Iri amb la Cantimplora); amb `segueix: "fase"`, el bot va al lloc de cada fase i s'hi espera (la Juana) |

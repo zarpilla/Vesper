@@ -22,11 +22,12 @@ import type { EstacioMapa, Punt } from './mapa';
 import { MissionRunner, trobaCond } from './mission';
 import type { Blanc, Fase, MissionHost, Missio, Tria } from './mission';
 import { loadModels } from './models';
-import { MISSIONS, TEMP_KEY, aEstacio, deEstacio, carregaTemporada, desaTemporada, esEncarrec, nauActiva, nauNova, nomEstacio, nomMissio, seguentHistoria, taulerDe } from './partida';
-import { Sala } from './sala';
+import { MISSIONS, NOM_MEDALLA, SIMS, TEMP_KEY, aEstacio, deEstacio, carregaTemporada, desaTemporada, esEncarrec, medalla, nauActiva, nauNova, nomEstacio, nomMissio, seguentHistoria, taulerDe } from './partida';
+import { Converses, toquen } from './converses';
+import type { Conversa, Estat } from './converses';
+import { mmss } from './hangar';
 import { So } from './so';
 import { TX, t } from './textos';
-import type { Estat, SalaArt, SalaDef } from './sala';
 import { EscortBrain, GuideBrain, HunterBrain, leadPoint, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, XucladoraBrain, makeShip, modelNau, modelObjecte } from './ships';
 import type { BrainCtx, Kind, Ship } from './ships';
 import { World, glowSprite } from './world';
@@ -34,28 +35,7 @@ import { World, glowSprite } from './world';
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
 // Amb ?missio=<id>, només aquella missió (per provar-la).
-const PROVA = MISSIONS.find((m) => m.id === new URLSearchParams(location.search).get('missio')) ?? null;
-
-// Les sales: el contingut (game/sales/<sala>.json) i l'art (game/sales/<sala>/, el fa games/vesper/sales/blender/).
-const SALES = import.meta.glob('../../game/sales/*.json', { eager: true, import: 'default' }) as Record<string, SalaDef>;
-const SALES_ART = import.meta.glob('../../game/sales/*/sala.json', { eager: true, import: 'default' }) as Record<string, Omit<SalaArt, 'sprites'> & { fons: string }>;
-const SALES_PNG = import.meta.glob('../../game/sales/*/**/*.{png,jpg}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const SPRITES = import.meta.glob('../../game/sales/*/personatges/*.json', { eager: true, import: 'default' }) as Record<string, Omit<SalaArt['sprites'][string], 'url'>>;
-
-function salaArt(id: string): SalaArt | null {
-  const dir = `../../game/sales/${id}`;
-  const a = SALES_ART[`${dir}/sala.json`];
-  if (!a) return null;
-  const png = (f: string) => SALES_PNG[`${dir}/${f}`] ?? '';
-  const sprites: SalaArt['sprites'] = {};
-  for (const who of Object.keys(a.gent)) {
-    const sp = SPRITES[`${dir}/personatges/${who}.json`];
-    if (sp) sprites[who] = { ...sp, url: png(`personatges/${who}.png`) };
-  }
-  const anims: SalaArt['anims'] = {};
-  for (const [k, an] of Object.entries(a.anims as Record<string, { frames: number; ms: number; fitxer?: string }>)) anims[k] = { ...an, url: png(an.fitxer ?? `${k}.png`) };
-  return { ...a, fons: png(a.fons), anims, sprites };
-}
+const PROVA = [...MISSIONS, ...SIMS].find((m) => m.id === new URLSearchParams(location.search).get('missio')) ?? null;
 
 /** El que la jugadora ha triat (l'indicatiu, què s'ha endut, què ha fet amb en Sis...): es guarda al navegador. */
 const ESTAT_KEY = 'vesper.estat';
@@ -190,10 +170,15 @@ class Game {
   readonly player: Ship;
   readonly ships: Ship[] = [];
   readonly bots = new Map<string, Bot>();
-  state: 'menu' | 'sala' | 'joc' | 'pausa' | 'tria' | 'fi' | 'hangar' = 'menu';
+  state: 'menu' | 'intro' | 'joc' | 'pausa' | 'tria' | 'fi' | 'hangar' = 'menu';
   readonly estat = estat;
   readonly temporada = temporada;
-  sala: Sala | null = null;
+  /** La ràdio de l'estació, a l'hangar. */
+  readonly converses: Converses;
+  /** Un repte del simulador en marxa: on tornes en acabar (l'estació i la plataforma). */
+  sim: { estacio: string; pad: string } | null = null;
+  /** El buc més baix de la missió (0–1): si la nau torna tocada, la Vet l'arregla (i pregunta pel pedaç). */
+  private bucMin = 1;
   /** La missió en marxa (null mentre es viatja). */
   missio: Missio | null = null;
   mission: MissionRunner | null = null;
@@ -291,7 +276,25 @@ class Game {
       deixa: () => this.iniciaViatge(null),
       desa: saveTemporada,
       surt: () => this.tancaHangar(),
+      simula: (m) => this.simula(m),
     });
+    this.converses = new Converses({
+      estat,
+      qui: TX.qui,
+      desa: saveEstat,
+      fill,
+      fa: (accio) => {
+        if (accio !== 'pedac') return;
+        const n = temporada.flota.find((x) => x.id === temporada.pedac);
+        if (n) (n.pedacos ??= []).push(Math.floor(Math.random() * 2 ** 31));
+        this.equipaNau();
+        saveTemporada();
+        this.hangar.refresca();
+      },
+      vista: (c) => this.conversaVista(c),
+      fi: () => this.hangar.refresca(),
+    });
+    this.hangar.converses = this.converses;
     const r = this.world.llocs['far-ferrum-reaparicio']!;
     this.player.place(r.pos, this.world.llocs['far-ferrum']!.pos);
 
@@ -331,7 +334,7 @@ class Game {
   equipaNau() {
     const n = nauActiva(temporada), c = CLASSES[n.classe]!;
     const { spec, extres } = specNau(n.classe, n.moduls);
-    this.player.equipa(modelNau(c.model, c.escala, c.flama, n.moduls), spec);
+    this.player.equipa(modelNau(c.model, c.escala, c.flama, n.moduls, n.pedacos), spec);
     this.player.sigil = extres.sigil;
     this.extres = extres;
     $('tfiblo').classList.toggle('hidden', !c.capacitats.includes('fiblo'));
@@ -353,14 +356,86 @@ class Game {
     temporada.pos = [this.player.pos.x, this.player.pos.y, this.player.pos.z];
     saveTemporada();
     this.hangar.obre(estacio, this.missioAcceptada && !avis ? 'naus' : 'tauler', avis);
+    // La ràdio de l'estació: les converses que toquen ara.
+    const n = temporada.flota.find((x) => x.id === temporada.pedac);
+    this.converses.vars = { nau: n ? laNau(n.classe) : 'La nau' };
+    this.converses.comença(
+      toquen({
+        estacio,
+        nova: !temporada.fetes.length,
+        fetes: temporada.fetes,
+        capturada: !!temporada.capturada,
+        modul: temporada.moduls.length > 0,
+        pedac: !!n,
+        vistes: temporada.converses ?? [],
+      }),
+    );
+    this.hangar.refresca();
+  }
+
+  /** Una conversa de l'hangar s'ha acabat: no torna a sortir (i, si era la del pedaç o la captura, ja s'ha dit). */
+  private conversaVista(c: Conversa) {
+    if (!c.repeteix) (temporada.converses ??= []).push(c.id);
+    if (c.quan?.pedac) temporada.pedac = null;
+    if (c.quan?.capturada) temporada.capturada = null;
+    saveTemporada();
+  }
+
+  /** Un repte del simulador, des de l'hangar: hi vas directament, i en acabar tornes a la plataforma. */
+  private simula(m: Missio) {
+    const est = temporada.estacio ?? 'moll7';
+    this.sim = { estacio: est, pad: this.aterrada?.id ?? ESTACIONS[est]!.plataformes[0]! };
+    this.hangar.tanca();
+    this.aterrada = null;
+    this.sortida = null;
+    this.mapa.toggle(false);
+    this.radio.clear();
+    this.state = 'joc';
+    this.input.reset();
+    this.fly(m, true);
+  }
+
+  /** Surt del simulador: a la plataforma de l'estació, i a l'hangar. */
+  private surtSimulador() {
+    const s = this.sim;
+    if (!s) return;
+    if (this.state === 'pausa') this.so.pausa(false);
+    this.sim = null;
+    $('fi').classList.add('hidden');
+    $('pausa').classList.add('hidden');
+    $('surtsim').classList.add('hidden');
+    this.radio.clear();
+    this.iniciaViatge(this.missioAcceptada);
+    this.aterraA(s.pad);
+    this.obreHangar(s.estacio);
+  }
+
+  /** Posa la nau aterrada a una plataforma (sense animació). */
+  private aterraA(pad: string) {
+    const p = this.player, pl = this.world.plataformes[pad];
+    if (!pl) return;
+    p.place(pl.pos.clone().addScaledVector(pl.up, 0.6), pl.pos.clone().add(new THREE.Vector3(1, 0, 0)));
+    p.speed = 0;
+    p.vel.set(0, 0, 0);
+    this.camera.position.copy(p.pos).add(new THREE.Vector3(0, 12, 40));
+    this.aterrada = { id: pad, t: 1.5, gas0: null, hangar: true };
   }
 
   /** Tanca l'hangar i s'enlaira (la nau puja de la plataforma). */
   tancaHangar() {
+    if (this.converses.obliga) return;
     this.hangar.tanca();
     $('hud').classList.remove('hidden');
     this.state = 'joc';
     this.input.reset();
+    // La primera missió: l'Iri i la Vet t'esperen a l'òrbita, amb la Cantimplora (hi apareixes, com abans de la sala).
+    const m = this.missioAcceptada;
+    if (m && m === MISSIONS[0] && !temporada.fetes.length) {
+      temporada.estacio = null;
+      this.aterrada = null;
+      saveTemporada();
+      return this.fly(m, true);
+    }
     this.enlaira();
   }
 
@@ -590,6 +665,7 @@ class Game {
     this.missio = m;
     this.missioT0 = this.now;
     this.deaths = this.rescues = this.vistes = this.tapades = this.avariades = 0;
+    this.bucMin = 1;
     this.completedAt = null;
     this.tornant = false;
     this.aterrada = null;
@@ -766,7 +842,7 @@ class Game {
       completed: () => {
         // Ja a una base (aterrada a una estació, o acabada d'acoblar a la Cantimplora): s'acaba ara. Si no, cal tornar-hi.
         const fet = this.mission?.current?.fetQuan;
-        const aBase = (this.aterrada && estacioDePlataforma(this.aterrada.id)) || trobaCond(fet, 'acobla');
+        const aBase = (this.aterrada && estacioDePlataforma(this.aterrada.id)) || trobaCond(fet, 'acobla') || this.missio?.simulador;
         if (aBase) return this.acabaMissio();
         this.tornant = true;
         this.so.fase();
@@ -996,7 +1072,7 @@ class Game {
     const m = PROVA ?? this.missioAcceptada ?? (this.partidaNova ? MISSIONS[0]! : seguentHistoria(temporada));
     if (PROVA) {
       $('menusub').textContent = `Prototip · prova de la missió ${nomMissio(PROVA)} (sense viatge)`;
-      $('go').textContent = PROVA.sala ? 'Comença' : 'Vola';
+      $('go').textContent = 'Vola';
       $('reinicia').textContent = 'Torna a la temporada';
       $('diarimenu').classList.add('hidden');
     } else {
@@ -1056,6 +1132,16 @@ class Game {
       location.search = '';
     });
     $('seguent').addEventListener('click', () => this.continuaViatge());
+    $('tornahi').addEventListener('click', () => {
+      const m = this.missio;
+      if (!m) return;
+      $('fi').classList.add('hidden');
+      $('hud').classList.remove('hidden');
+      this.radio.clear();
+      this.state = 'joc';
+      this.fly(m, true);
+    });
+    $('surtsim').addEventListener('click', () => this.surtSimulador());
   }
 
   private buildCrew(m: Missio | null) {
@@ -1079,43 +1165,26 @@ class Game {
     if (!PROVA && this.partidaNova) temporada.acceptada = MISSIONS[0]!.id;
     this.estatBlancsMon();
     const m = PROVA ?? this.missioAcceptada;
-    const ambSala = m?.sala && (PROVA || this.partidaNova);
-    // Una partida nova comença amb la intro (el vídeo), i després la sala.
-    if (m && ambSala && !PROVA && !this.introVista) {
-      this.introVista = true;
-      $('hud').classList.add('hidden');
-      this.state = 'sala';
-      this.intro.play(() => this.start());
-      return;
-    }
-    if (m && ambSala) {
-      const def = SALES[`../../game/sales/${m.sala}.json`];
-      const art = salaArt(m.sala!);
-      if (def && art) {
+    // Una partida nova comença amb la intro (el vídeo), i després l'hangar del Moll 7 (amb la benvinguda a la ràdio).
+    if (!PROVA && this.partidaNova) {
+      if (!this.introVista) {
+        this.introVista = true;
         $('hud').classList.add('hidden');
-        this.state = 'sala';
-        this.sala = new Sala(def, art, estat, TX.qui, saveEstat, (s) => fill(s) ?? s.replace(/\{\w+\}/g, ''));
-        this.sala.onExit = () => {
-          this.sala = null;
-          $('hud').classList.remove('hidden');
-          this.fly(m, true);
-        };
-        void this.sala.open();
+        this.state = 'intro';
+        this.intro.play(() => this.start());
         return;
       }
+      temporada.estacio = 'moll7';
     }
     if (PROVA) return this.fly(PROVA, true);
-    if (m && this.partidaNova) return this.fly(m, true);
     const p = this.player;
     // T'havies quedat en un hangar: hi tornes, aterrada a la plataforma.
     const est = temporada.estacio ? ESTACIONS[temporada.estacio] : undefined;
     const pad = est?.plataformes[0];
     const pl = pad ? this.world.plataformes[pad] : undefined;
     if (est && pad && pl) {
-      p.place(pl.pos.clone().addScaledVector(pl.up, 0.6), pl.pos.clone().add(new THREE.Vector3(1, 0, 0)));
-      this.camera.position.copy(p.pos).add(new THREE.Vector3(0, 12, 40));
       this.iniciaViatge(m);
-      this.aterrada = { id: pad, t: 1.5, gas0: null, hangar: true };
+      this.aterraA(pad);
       this.obreHangar(temporada.estacio!);
       return;
     }
@@ -1146,6 +1215,7 @@ class Game {
       this.state = 'pausa';
       this.so.pausa(true);
       $('pausa').classList.remove('hidden');
+      $('surtsim').classList.toggle('hidden', !this.sim);
     } else if (this.state === 'pausa') {
       this.state = 'joc';
       this.so.pausa(false);
@@ -2169,6 +2239,7 @@ class Game {
   private updateHud() {
     const p = this.player, w = innerWidth, h = innerHeight;
     this.hud.bars(p.shield / p.spec.shield, p.hull / p.spec.hull, p.boostEnergy, p.speed, p.controls.throttle);
+    if (this.missio) this.bucMin = Math.min(this.bucMin, p.alive ? p.hull / p.spec.hull : 0);
     this.hud.far(this.far.llum);
     const list: Marker[] = [];
     const punts: Punt[] = [];
@@ -2253,6 +2324,9 @@ class Game {
 
   private end() {
     const m = this.missio!;
+    if (m.simulador) return this.endSim(m);
+    // La nau ha tornat tocada (o l'han destruïda): la Vet l'arregla a l'hangar, i pregunta si hi posa un pedaç.
+    if (!PROVA && this.bucMin < 0.75) temporada.pedac = nauActiva(temporada).id;
     this.state = 'fi';
     this.mapa.toggle(false);
     $('hud').classList.add('hidden');
@@ -2270,8 +2344,6 @@ class Game {
     if (m.fases.some((f) => f.onades?.some((o) => o.actitud === 'patrulla'))) rows.push(['Cops que t\'han vist', `${this.vistes}`]);
     const ruta = m.fases.find((f) => f.anells)?.anells;
     if (ruta) rows.push(['Anells', `${this.world.rutes[ruta]?.passats ?? 0} de ${this.world.rutes[ruta]?.total ?? 0}`]);
-    if (m.sala && typeof estat.indicatiu === 'string') rows.push(['El teu indicatiu', estat.indicatiu]);
-    if (m.sala && typeof estat.objecteNom === 'string') rows.push(['Per si de cas', fill(estat.objecteNom) ?? '']);
     const pg = m.fases.find((f) => f.peces)?.peces;
     if (pg) rows.push(['Peces per a la Vet', `${this.world.peces[pg]?.agafades ?? 0} de ${this.world.peces[pg]?.total ?? 0}`]);
     for (const x of m.mostra ?? []) {
@@ -2316,6 +2388,8 @@ class Game {
     const next = seguentHistoria(temporada);
     const est = this.aterrada && !PROVA ? estacioDePlataforma(this.aterrada.id) : null;
     $('seguent').classList.toggle('hidden', !!PROVA);
+    $('tornahi').classList.add('hidden');
+    $('fi').querySelector('.sub')!.textContent = 'Missió completada';
     $('seguent').textContent = est ? `A l'hangar ${deEstacio(est)}` : 'Continua el viatge';
     $('finota').textContent = PROVA
       ? 'Era una prova: el que has fet no compta a la temporada.'
@@ -2325,7 +2399,50 @@ class Game {
     $('fi').classList.remove('hidden');
   }
 
+  /** El final d'un repte del simulador: el temps, la medalla i el millor; es guarda (si no és una prova). */
+  private endSim(m: Missio) {
+    this.state = 'fi';
+    this.mapa.toggle(false);
+    $('hud').classList.add('hidden');
+    $('fititle').textContent = t(m.titol);
+    $('fi').querySelector('.sub')!.textContent = 'Simulador';
+    const temps = this.now - this.missioT0;
+    const med = medalla(m, temps);
+    const s = m.simulador!;
+    const abans = temporada.simulador?.[m.id];
+    const rows: [string, string][] = [['Temps', mmss(temps)], ['Medalla', med ? NOM_MEDALLA[med] : 'Cap (encara)']];
+    if (this.deaths) rows.push(['Càpsules', `${this.deaths}`]);
+    let nota = med === 'or' ? 'Or. Ja vola sola.' : med ? `Per a ${med === 'plata' ? 'l\'or' : 'la plata'}: ${mmss(med === 'plata' ? s.or : s.plata)}.` : `Per al bronze: ${mmss(s.bronze)}.`;
+    if (!PROVA) {
+      const ordre = ['bronze', 'plata', 'or'];
+      const millor = !abans || temps < abans.temps;
+      const medMillor = ordre.indexOf(med ?? '') > ordre.indexOf(abans?.medalla ?? '') ? med : (abans?.medalla ?? null);
+      (temporada.simulador ??= {})[m.id] = { temps: millor ? temps : abans!.temps, medalla: medMillor };
+      if (med === 'or' && abans?.medalla !== 'or' && s.merit) {
+        temporada.merit += s.merit;
+        rows.push(['Mèrit', `+${s.merit}`]);
+      }
+      if (abans) rows.push(['El teu millor', `${mmss(Math.min(temps, abans.temps))}${millor ? ' (nou!)' : ''}`]);
+      saveTemporada();
+    } else nota = `${nota} Era una prova: no es guarda.`;
+    const fs = $('fistats');
+    fs.replaceChildren();
+    for (const [k, v] of rows) {
+      const a = document.createElement('span');
+      a.textContent = k;
+      const b = document.createElement('b');
+      b.textContent = v;
+      fs.append(a, b);
+    }
+    $('finota').textContent = nota;
+    $('seguent').classList.toggle('hidden', !this.sim);
+    $('seguent').textContent = 'Torna a l\'hangar';
+    $('tornahi').classList.remove('hidden');
+    $('fi').classList.remove('hidden');
+  }
+
   private continuaViatge() {
+    if (this.sim) return this.surtSimulador();
     $('fi').classList.add('hidden');
     $('hud').classList.remove('hidden');
     this.radio.clear();

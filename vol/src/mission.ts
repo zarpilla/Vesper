@@ -7,7 +7,7 @@
  * `peces`, `mesura`, `atraca`, `acobla`, `amagada`, `remolcant` i `estat`.
  */
 import type { Capacitat, Mida } from './flota';
-import type { Estat } from './sala';
+import type { Estat } from './converses';
 
 export type Cond =
   | { zona: string; qui?: 'jugador' | 'qualsevol' }
@@ -44,7 +44,7 @@ export type Efecte =
   | { radio: string[] }
   | { llumFar: string; posa?: number; suma?: number }
   | { dona: { credits?: number; merit?: number; modul?: string } }
-  /** Fixa valors a l'estat (com a les sales). */
+  /** Fixa valors a l'estat (com a les converses de l'hangar). */
   | { fixa: Estat }
   /** Treu un objecte de la missió (p. ex. en Sis, un cop desmuntat). */
   | { amaga: string };
@@ -167,8 +167,11 @@ export interface Missio {
   titol: string;
   /** Un text curt per al menú. */
   resum: string;
-  /** La sala on comença (a terra, abans de volar): games/vesper/game/sales/<sala>.json. */
-  sala?: string;
+  /**
+   * Un repte del simulador (game/simulador/): els temps de les medalles, en segons. No compta a la temporada; l'or, el
+   * primer cop, dona `merit`.
+   */
+  simulador?: { or: number; plata: number; bronze: number; merit?: number };
   /**
    * A la temporada (viatjant), on comença: quan la jugadora hi arriba (per defecte, `inici.lloc`). Abans, durant el
    * viatge, la ràdio diu `crida`.

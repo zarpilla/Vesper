@@ -1183,6 +1183,26 @@
     "vet-pa-tornar": {
       "qui": "vet",
       "text": "Ens han vist. Cap a la Cantimplora, i pica la que se t'acosti."
+    },
+    "sim-iri-anells": {
+      "qui": "iri",
+      "text": "Simulador, {indicatiu}. Dotze anells. No pensis en el rellotge: pensa en el següent anell."
+    },
+    "sim-vet-roques": {
+      "qui": "vet",
+      "text": "Roques de veritat, temps de mentida. Si en toques una, la que plora és la Gavina, no jo."
+    },
+    "sim-control-atracar": {
+      "qui": "moll",
+      "text": "Moll 7, simulació d'atracada. Plataforma 2. A poc a poc: ningú no ha guanyat mai res aterrant de pressa."
+    },
+    "sim-vet-manega": {
+      "qui": "vet",
+      "text": "La mànega no et ve a buscar. Tu hi vas, a poc a poc, i quan hi ets, quieta."
+    },
+    "sim-iri-dianes": {
+      "qui": "iri",
+      "text": "Sis dianes. No es mouen ni disparen. Aprofita-ho, que a fora no serà així."
     }
   },
   "qui": {

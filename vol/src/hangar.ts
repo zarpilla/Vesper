@@ -4,19 +4,32 @@
  *   - Naus: la que pilotes, les teves que són aquí, les que et deixa l'estació (amb prou mèrit) i les que són lluny.
  *   - Mòduls: els que porta la nau i els de l'inventari, per posar i treure.
  *   - Tauler: les missions d'aquesta estació (la que has acceptat, les que pots fer, les que encara no i les fetes).
+ *   - Simulador: reptes curts per aprendre a volar (anells, roques, atracar, la mànega, dianes), amb medalles.
  *   - Diari: totes les missions, per estacions (també surt al menú).
  * Aquí no es paga res per tenir una nau: la Junta te la deixa si tens prou mèrit.
+ *
+ * Al fons hi ha el render de l'estació per dins (game/hangars/), amb la nau en 3D al damunt, i a sota la ràdio de
+ * l'estació (converses.ts), que parla quan passa alguna cosa.
  */
 import * as THREE from 'three';
+import type { Converses } from './converses';
 import { CAPACITAT, CAPACITAT_DESC, CLASSES, ESTACIONS, MODULS, barres, laNau, nomNau, potFer } from './flota';
 import type { Modul, NauMeva } from './flota';
 import type { Efecte, Missio } from './mission';
-import { MISSIONS, aEstacio, deEstacio, esEncarrec, estatMissio, nauActiva, nauNova, nauPer, nausEstacio, nomEstacio, nomMissio } from './partida';
+import { MISSIONS, NOM_MEDALLA, preuPluja, SIMS, aEstacio, deEstacio, esEncarrec, estatMissio, nauActiva, nauNova, nauPer, nausEstacio, nomEstacio, nomMissio } from './partida';
 import type { Temporada } from './partida';
 import { modelNau } from './ships';
 import { TX, t } from './textos';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
+
+/** Els fons dels hangars (game/hangars/*.jpg). */
+const FONS = import.meta.glob('../../game/hangars/*.{jpg,png,webp}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+
+/** Un temps en m:ss. */
+export function mmss(s: number) {
+  return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+}
 
 export interface HangarHost {
   /** La nau que pilotes ha canviat (una altra, o uns altres mòduls). */
@@ -28,10 +41,12 @@ export interface HangarHost {
   desa(): void;
   /** Tanca l'hangar (enlaira't). */
   surt(): void;
+  /** Un repte del simulador. */
+  simula(m: Missio): void;
 }
 
-type Pestanya = 'naus' | 'moduls' | 'tauler' | 'diari';
-const PESTANYES: [Pestanya, string][] = [['naus', 'Naus'], ['moduls', 'Mòduls'], ['tauler', 'Tauler'], ['diari', 'Diari']];
+export type Pestanya = 'naus' | 'moduls' | 'tauler' | 'simulador' | 'diari';
+const PESTANYES: [Pestanya, string][] = [['naus', 'Naus'], ['moduls', 'Mòduls'], ['tauler', 'Tauler'], ['simulador', 'Simulador'], ['diari', 'Diari']];
 
 /** El que fa un mòdul, en paraules («+8% velocitat · +12% acceleració»). */
 export function efecteModul(m: Modul | undefined): string {
@@ -164,6 +179,8 @@ export class Hangar {
   private gir = 0.6;
   private arrossega: number | null = null;
   private last = 0;
+  /** La ràdio de l'estació (la posa el joc). */
+  converses: Converses | null = null;
 
   constructor(private readonly tp: Temporada, private readonly host: HangarHost) {
     const tabs = $('hgtabs');
@@ -177,21 +194,31 @@ export class Hangar {
       b.setAttribute('role', 'tab');
       tabs.append(b);
     }
-    $('hgsurt').addEventListener('click', () => this.host.surt());
-    // La nau en gran: llums de hangar, i una plataforma a sota.
-    this.scene.background = new THREE.Color('#120e26');
-    this.scene.add(new THREE.HemisphereLight('#a99cff', '#1a1030', 1.4));
+    $('hgsurt').addEventListener('click', () => {
+      // Amb una conversa que obliga, encara no: s'assenyala la ràdio (a sota de la nau), que es veu on és.
+      if (this.converses?.obliga) {
+        const r = $('hgradio');
+        r.classList.remove('crida');
+        void r.offsetWidth;
+        r.classList.add('crida');
+        r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        return;
+      }
+      this.host.surt();
+    });
+    // La nau en gran, damunt del fons de l'estació: llums càlides de hangar, i una ombra a terra.
+    this.scene.add(new THREE.HemisphereLight('#d8c8ff', '#2a1e18', 1.3));
     const key = new THREE.DirectionalLight('#ffe6cc', 2.6);
     key.position.set(-6, 9, 8);
     this.scene.add(key);
     const rim = new THREE.DirectionalLight('#7ef0d0', 1.6);
     rim.position.set(6, 3, -8);
     this.scene.add(rim);
-    const pad = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.04, 0.08, 40), new THREE.MeshStandardMaterial({ color: '#2e2850', roughness: 0.8 }));
-    pad.position.y = -0.04;
-    const anell = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.012, 6, 64), new THREE.MeshBasicMaterial({ color: '#7ef0d0' }));
-    anell.rotation.x = Math.PI / 2;
-    this.suport.add(pad, anell);
+    const ombra = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: ombraTex(), transparent: true, depthWrite: false }));
+    ombra.rotation.x = -Math.PI / 2;
+    ombra.scale.set(1.05, 0.75, 1);
+    ombra.position.y = 0.005;
+    this.suport.add(ombra);
     this.scene.add(this.suport);
     const cv = $('hgcv') as HTMLCanvasElement;
     cv.addEventListener('pointerdown', (e) => {
@@ -205,9 +232,9 @@ export class Hangar {
     });
     cv.addEventListener('pointerup', () => (this.arrossega = null));
     addEventListener('keydown', (e) => {
-      if (!this.obert) return;
-      if (e.code === 'Escape') this.host.surt();
-      const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4'].indexOf(e.code);
+      if (!this.obert || this.converses?.actiu) return;
+      if (e.code === 'Escape' && !this.converses?.obliga) this.host.surt();
+      const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].indexOf(e.code);
       if (i >= 0) {
         this.pest = PESTANYES[i]![0];
         this.sel = null;
@@ -224,12 +251,18 @@ export class Hangar {
     this.obert = true;
     $('hangar').classList.remove('hidden');
     $('hgnom').textContent = nomEstacio(estacio);
+    const est = ESTACIONS[estacio];
+    const url = est?.fons ? FONS[`../../game/hangars/${est.fons}`] : undefined;
+    const fons = $('hgfons');
+    fons.style.backgroundImage = url ? `url(${url})` : '';
+    fons.style.setProperty('--fx', `${est?.focus ?? 30}%`);
     this.render();
     this.last = performance.now();
     requestAnimationFrame(() => this.frame());
   }
 
   tanca() {
+    this.converses?.para();
     this.obert = false;
     $('hangar').classList.add('hidden');
   }
@@ -237,6 +270,11 @@ export class Hangar {
   private desa() {
     this.host.desa();
     this.render();
+  }
+
+  /** Torna a pintar (p. ex. quan s'acaba una conversa de la ràdio). */
+  refresca() {
+    if (this.obert) this.render();
   }
 
   // ─── Les accions ─────────────────────────────────────────────────────────────
@@ -274,18 +312,31 @@ export class Hangar {
   private render() {
     const tp = this.tp;
     $('hgcompte').textContent = `${tp.credits} ₡ · mèrit ${tp.merit}`;
+    const pluja = preuPluja(tp);
+    $('hgpluja').textContent = `Aire Kessel · pluja a 30 dies · ${pluja.preu.toFixed(2).replace('.', ',')} ₡/l ${pluja.puja ? '▲' : '▼'}`;
+    $('hgpluja').classList.toggle('baixa', !pluja.puja);
     for (const b of $('hgtabs').children) (b as HTMLElement).setAttribute('aria-selected', String((b as HTMLElement).dataset.k === this.pest));
     const av = $('hgavis');
     av.textContent = this.avis ?? '';
     av.classList.toggle('hidden', !this.avis);
-    const acc = MISSIONS.find((m) => m.id === tp.acceptada);
-    $('hgsurt').textContent = acc ? 'Enlaira\'t' : 'Enlaira\'t';
+    const surt = $('hgsurt') as HTMLButtonElement;
+    const espera = !!this.converses?.obliga;
+    surt.classList.toggle('espera', espera);
+    surt.setAttribute('aria-disabled', String(espera));
+    surt.title = espera ? 'Primer, respon la ràdio' : '';
     const box = $('hgpanel');
+    // La fitxa de la nau, a dalt de les pestanyes de la nau; a les altres, no hi és (es veu la nau i prou).
+    // (es treu del tauler abans de buidar-lo: si no, se'n va amb la resta i ja no es troba)
+    const fitxa = $('hgfitxa');
+    box.after(fitxa);
     box.replaceChildren();
     box.scrollTop = 0;
+    if (this.pest === 'naus' || this.pest === 'moduls') box.append(fitxa);
+    else $('hgpanel').after(fitxa);
     if (this.pest === 'naus') this.pintaNaus(box);
     else if (this.pest === 'moduls') this.pintaModuls(box);
     else if (this.pest === 'tauler') this.pintaTauler(box);
+    else if (this.pest === 'simulador') this.pintaSimulador(box);
     else renderDiari(box, tp);
     this.pintaNau();
   }
@@ -324,11 +375,12 @@ export class Hangar {
       const m = moduls[k];
       rn.append(el('span', `ranura${m ? ' plena' : ''}`, m ? t(`modul.${m}`) : 'Ranura buida'));
     }
-    const key = `${c.model}:${moduls.join(',')}`;
+    const pedacos = sel.nau?.pedacos ?? [];
+    const key = `${c.model}:${moduls.join(',')}:${pedacos.join(',')}`;
     if (key !== this.modelKey) {
       this.modelKey = key;
       if (this.model) this.suport.remove(this.model);
-      const m = modelNau(c.model, c.escala, c.flama, moduls).group;
+      const m = modelNau(c.model, c.escala, c.flama, moduls, pedacos).group;
       // Que hi càpiga: el mida de la nau a 1 (i la plataforma una mica més gran).
       const bb = new THREE.Box3().setFromObject(m);
       const sz = bb.getSize(new THREE.Vector3());
@@ -487,7 +539,59 @@ export class Hangar {
     }
   }
 
+  private pintaSimulador(box: HTMLElement) {
+    const tp = this.tp, act = nauActiva(tp);
+    box.append(el('p', 'intro', 'Proves curtes per aprendre a volar. Si t\'hi equivoques, no passa res: no compten a la temporada i no et poden prendre la nau. L\'or, el primer cop, et dona mèrit.'));
+    const g = el('div', 'hglist');
+    for (const m of SIMS) {
+      const s = m.simulador!;
+      const fet = tp.simulador?.[m.id];
+      const c = el('article', `hgmissio hgsim${fet?.medalla ? ` ${fet.medalla}` : ''}`);
+      const cap = el('div', 'hgmcap');
+      cap.append(el('span', 'tag sim', `Simulador · ${m.numero}`));
+      cap.append(el('span', `medalla ${fet?.medalla ?? 'cap'}`, fet?.medalla ? NOM_MEDALLA[fet.medalla] : fet ? 'Sense medalla' : 'Per provar'));
+      c.append(cap, el('h3', '', t(m.titol)), el('p', '', t(m.resum)));
+      const dl = el('dl');
+      dl.append(el('dt', '', 'Medalles'), el('dd', '', `or ${mmss(s.or)} · plata ${mmss(s.plata)} · bronze ${mmss(s.bronze)}`));
+      if (fet) dl.append(el('dt', '', 'El teu millor'), el('dd', '', mmss(fet.temps)));
+      if (s.merit) dl.append(el('dt', '', 'L\'or dona'), el('dd', '', fet?.medalla === 'or' ? `mèrit +${s.merit} (ja el tens)` : `mèrit +${s.merit}`));
+      c.append(dl);
+      const motiu = potFer(act.classe, m.nau);
+      const b = boto(motiu ? 'No pots' : fet ? 'Torna-hi' : 'Prova-ho', () => this.host.simula(m), 'hgbtn go2', !!motiu);
+      const a = el('div', 'hgaccions');
+      a.append(b);
+      c.append(a);
+      if (motiu) c.append(el('p', 'nota', `${motiu}. Canvia de nau a la pestanya Naus.`));
+      g.append(c);
+    }
+    box.append(g);
+  }
+
   // ─── La nau en 3D ────────────────────────────────────────────────────────────
+
+  /**
+   * La nau, damunt de la plataforma del fons: on cau la plataforma a la pantalla (el fons fa `cover`, amb el focus de
+   * l'estació), i la càmera s'allunya perquè la nau en faci més o menys la meitat. Sense fons, al mig de baix.
+   */
+  private encaixa(cv: HTMLCanvasElement, w: number, h: number) {
+    const est = ESTACIONS[this.estacio];
+    const pl = est?.fons ? est.plataforma : undefined;
+    let tx = w / 2, ty = h * 0.62, ample = w * 0.6;
+    if (pl) {
+      const fons = $('hgfons').getBoundingClientRect(), r = cv.getBoundingClientRect();
+      const IW = 1920, IH = 1080, k = Math.max(fons.width / IW, fons.height / IH);
+      const fx = (est!.focus ?? 30) / 100;
+      const x0 = fons.left + (fons.width - IW * k) * fx, y0 = fons.top + (fons.height - IH * k) / 2;
+      tx = x0 + pl[0] * IW * k - r.left;
+      ty = y0 + pl[1] * IH * k - r.top;
+      ample = pl[2] * IW * k * 0.55;
+    }
+    // (la nau fa 1,6 unitats d'ample; la distància perquè ocupi `ample` píxels)
+    const d = THREE.MathUtils.clamp((1.5 * h) / (2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * ample), 2, 12);
+    this.camera.position.set(0, 1.05, 3.4).setLength(d);
+    this.camera.lookAt(0, 0.1, 0);
+    this.camera.setViewOffset(w, h, w / 2 - tx, h / 2 - ty, w, h);
+  }
 
   private frame() {
     if (!this.obert) return;
@@ -496,7 +600,8 @@ export class Hangar {
     this.last = now;
     const cv = $('hgcv') as HTMLCanvasElement;
     if (!this.renderer) {
-      this.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+      this.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+      this.renderer.setClearColor(0x000000, 0);
       this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     }
     const w = cv.clientWidth, h = cv.clientHeight;
@@ -506,10 +611,23 @@ export class Hangar {
       this.camera.updateProjectionMatrix();
       if (this.arrossega === null) this.gir += dt * 0.35;
       this.suport.rotation.y = this.gir;
-      this.camera.position.set(0, 1.25, 3.1);
-      this.camera.lookAt(0, 0.12, 0);
+      this.encaixa(cv, w, h);
       this.renderer.render(this.scene, this.camera);
     }
     requestAnimationFrame(() => this.frame());
   }
+}
+
+/** Una ombra suau i rodona (un degradat), per posar la nau a terra. */
+function ombraTex(): THREE.Texture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, 'rgba(0,0,0,0.75)');
+  r.addColorStop(0.55, 'rgba(0,0,0,0.35)');
+  r.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = r;
+  g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
 }

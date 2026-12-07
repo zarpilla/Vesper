@@ -1,0 +1,318 @@
+"""
+Els fons dels hangars del joc (game/hangars/<estació>.jpg): una imatge quieta de cada estació per dins, 1920×1080,
+amb la plataforma buida a l'esquerra (el joc hi posa la nau en 3D) i la dreta més tranquil·la (hi va el panell). El
+del Moll 7 és el pla `hangar` de moll.py; aquí, els altres dos (vegeu intro_comu.py):
+
+  rovell — l'Estació Rovell, a l'òrbita de Ferrum: un moll de càrrega rovellat, amb la boca oberta a l'espai i Ferrum
+           a fora. A la plataforma del fons, una Mula aparcada; la Juana espera al costat de la plataforma buida.
+  far    — el far de Ferrum: una sala rodona i petita sota la llanterna, amb una sola plataforma, finestrals amb el
+           cinturó a fora i el raig del far que hi passa. Plantes, cafè i la Mar, la farera.
+
+    blender -b -P hangars.py -- --pla rovell [--prova] [--nomes-mira] [--cam x,y,z,tx,ty,tz]
+
+Després, `python3 hangars_jpg.py` en fa els jpg del joc.
+"""
+import math
+import os
+import random
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from intro_comu import *  # noqa: E402,F403
+import intro_comu as C  # noqa: E402
+from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
+
+PLA = sys.argv[sys.argv.index('--pla') + 1] if '--pla' in sys.argv else 'rovell'
+comença(40)
+random.seed(23)
+C.scene.render.resolution_x, C.scene.render.resolution_y = 1920, 1080
+C.scene.render.use_motion_blur = False
+
+
+def roba(nom, pell, cabell, tronc, cames, botes, coll=None):
+    """Els materials d'una persona de fons (com materials_persones, però per a qualsevol)."""
+    R = dict(
+        pell=mat(f'pell_{nom}', pell, 0.5, sss=0.2),
+        ulls=mat(f'ulls_{nom}', '#1a120c', 0.15),
+        cabell=brut(f'cabell_{nom}', cabell, cabell, 30, (0.4, 0.6), bump=0.4),
+        tronc=brut(f'tronc_{nom}', tronc, tronc, 5, (0.5, 0.8), bump=0.25),
+        cames=brut(f'cames_{nom}', cames, cames, 8, (0.55, 0.85), bump=0.3),
+        botes=brut(f'botes_{nom}', botes, botes, 8, (0.3, 0.55), bump=0.1),
+        ulls_blanc=mat(f'ulls_blanc_{nom}', '#e8e2da', 0.25),
+        boca=mat(f'boca_{nom}', '#8a3a36', 0.5),
+    )
+    R['braços'] = R['avantbraços'] = R['tronc']
+    R['mans'] = R['pell']
+    if coll:
+        R['coll_roba'] = mat(f'coll_{nom}', coll, 0.7)
+    return R
+
+
+def persona(nom, R, alçada, monyo=False):
+    p = Persona(nom, R, alçada)
+    esfera(f'{nom}_cabell', (0, 0.02, 0.13), 0.11, R['cabell'], escala=(1.0, 1.05, 1.0), pare=p.cap)
+    if monyo:
+        esfera(f'{nom}_monyo', (0, 0.09, 0.2), 0.05, R['cabell'], pare=p.cap)
+    return p
+
+
+def model_mida(nom, llargada, lloc, rot):
+    pare, peces = model(nom, 1.0, (0, 0, 0), nom=nom)
+    bpy.context.view_layer.update()
+    pts = [o.matrix_world @ Vector(c) for o in peces if o.type == 'MESH' for c in o.bound_box]
+    mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    mx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    k = llargada / max(mx - mn)
+    pare.scale = (k, k, k)
+    pare.rotation_euler = rot
+    pare.location = lloc
+    pare.location.z = -mn.z * k + 1.2
+    bpy.context.view_layer.update()
+    realista(peces, escala=0.3, brutor=0.45, panell=1.2, colors=colors_glb(nom))
+    for o in peces:
+        if o.name.startswith('flama'):
+            o.hide_render = True
+    return pare
+
+
+def plataforma(nom, x, y, r, m_vora, m_dins, llum_m):
+    cilindre(f'{nom}', (x, y, 0), (x, y, 0.06), r, m_vora, 64)
+    cilindre(f'{nom}_dins', (x, y, 0), (x, y, 0.08), r - 0.5, m_dins, 64)
+    for k in range(24):
+        a = 2 * math.pi * k / 24
+        caixa(f'{nom}_llum{k}', (x + math.cos(a) * (r - 0.25), y + math.sin(a) * (r - 0.25), 0.09), (0.3, 0.3, 0.04), llum_m)
+
+
+cam = camera(24)
+PUNTS = {}
+
+# ═════════════════════════════════════════════════════════════════════════════
+if PLA == 'rovell':
+    TERRA = panells('terra', '#3a3836', '#2e2c2a', 2.0, '#121110', (0.5, 0.85), 0.5, 0.75)
+    PARET = panells('paret', '#6a3e26', '#58321e', 1.6, '#1a100a', (0.45, 0.8), 0.55, 0.8)
+    PARET_F = panells('paret_f', '#3a2a22', '#2e221c', 1.2, '#100a08', (0.45, 0.75), 0.5, 0.6)
+    BIGA = brut('biga', '#2c2622', '#1e1a18', 0.5, (0.4, 0.75), 0.7, 0.12)
+    ACER = brut('acer', '#7a7672', '#5a5652', 1.0, (0.25, 0.5), 0.9, 0.05)
+    PERILL = ratlles('perill', '#d08a20', '#16161a', 0.6)
+    GROC = brut('groc', '#b88a1c', '#7a5a14', 0.8, (0.5, 0.8), 0.0, 0.1)
+    CONT_T = brut('cont_t', '#a04a22', '#7a3618', 1.5, (0.5, 0.8), 0.3, 0.2)
+    CONT_B = brut('cont_b', '#2e4a6a', '#223850', 1.5, (0.5, 0.8), 0.3, 0.2)
+    CONT_G = brut('cont_g', '#6a6a62', '#4a4a44', 1.5, (0.5, 0.8), 0.3, 0.2)
+    TIRA = llum_mat('tira', '#cfe4ff', 7)
+    SODI = llum_mat('sodi', '#ffb060', 14)
+    MENTA = llum_mat('menta', '#7ef0d0', 6)
+    VERMELL = llum_mat('vermell', '#ff3a2a', 18)
+    STENCIL = mat('stencil', '#d8d0c0', 0.8)
+    CAMP = mat('camp', '#4ab8ff', 0.1, 0, '#4ab8ff', 0.35)
+    CAMP.blend_method = 'BLEND' if hasattr(CAMP, 'blend_method') else None
+
+    X0, X1, Y0, YB, HZ = -34, 34, -20, 96, 26
+    BX, BZ = 26, 17        # la boca: mig ample i alçada
+    caixa('terra', (0, (Y0 + YB) / 2, -0.25), (X1 - X0, YB - Y0, 0.5), TERRA)
+    caixa('sostre', (0, (Y0 + YB) / 2, HZ + 0.5), (X1 - X0 + 2, YB - Y0 + 2, 1), PARET_F)
+    caixa('paret_fons', (0, Y0 - 0.5, HZ / 2), (X1 - X0, 1, HZ), PARET)
+    for s, x in ((-1, X0), (1, X1)):
+        caixa(f'paret{s}', (x + s * 0.5, (Y0 + YB) / 2, HZ / 2), (1, YB - Y0, HZ), PARET)
+    caixa('boca_e', ((X0 - BX) / 2, YB + 0.5, HZ / 2), (-X0 - BX, 1.4, HZ), PARET)
+    caixa('boca_d', ((X1 + BX) / 2, YB + 0.5, HZ / 2), (X1 - BX, 1.4, HZ), PARET)
+    caixa('boca_dalt', (0, YB + 0.5, (HZ + BZ) / 2), (2 * BX, 1.4, HZ - BZ), PARET)
+    for s in (-1, 1):
+        caixa(f'boca_marc{s}', (s * (BX + 0.5), YB - 0.3, BZ / 2), (1.0, 1.6, BZ), PERILL, 0.04)
+    caixa('boca_marc_dalt', (0, YB - 0.3, BZ + 0.5), (2 * BX + 2, 1.6, 1.0), PERILL, 0.04)
+    # El camp que aguanta l'aire, a la boca: un vel blau, molt fi.
+    caixa('camp', (0, YB + 0.2, BZ / 2), (2 * BX, 0.05, BZ), boira('camp_vol', 0.02, '#8ad0ff', 0.0))
+    for k in range(9):
+        caixa(f'camp_llum{k}', (-BX + 0.3, YB - 0.2, 1 + k * 2), (0.2, 0.2, 0.6), llum_mat(f'cl{k}', '#6ac8ff', 10))
+        caixa(f'camp_llum_d{k}', (BX - 0.3, YB - 0.2, 1 + k * 2), (0.2, 0.2, 0.6), llum_mat(f'cld{k}', '#6ac8ff', 10))
+    # Les costelles de l'estació (cada 9 m), amb llums freds a sota i grues.
+    for y in range(int(Y0) + 4, int(YB), 9):
+        for s, x in ((-1, X0), (1, X1)):
+            caixa(f'costella{y}{s}', (x - s * 0.9, y, HZ / 2), (1.8, 1.4, HZ), BIGA, 0.05)
+            caixa(f'costella_alt{y}{s}', (x - s * 3.0, y, HZ - 2.0), (4.6, 1.4, 1.2), BIGA, 0.05, rot=(0, s * 0.5, 0))
+        caixa(f'travesser{y}', (0, y, HZ - 1.0), (X1 - X0, 1.0, 1.6), BIGA, 0.03)
+        caixa(f'tira{y}', (0, y, HZ - 1.85), (X1 - X0 - 10, 0.22, 0.06), TIRA)
+    for s in (-1, 1):
+        caixa(f'carril{s}', (s * 22, (Y0 + YB) / 2, HZ - 4), (0.8, YB - Y0, 0.8), BIGA)
+    caixa('grua', (0, 58, HZ - 4.6), (46, 1.8, 1.6), GROC, 0.05)
+    caixa('grua_carro', (10, 58, HZ - 5.8), (3, 2.6, 1.4), BIGA, 0.05)
+    cilindre('grua_cable', (10, 58, HZ - 6.4), (10, 58, 7), 0.05, mat('negre', '#121214', 0.6), 6)
+    caixa('grua_contenidor', (10, 58, 5.6), (2.6, 6, 2.6), CONT_B, 0.03)
+    # Passarel·les i finestres d'oficina amb llum càlida, a l'esquerra (la dreta queda fosca: hi va el panell).
+    caixa('passarella', (X0 + 2.4, (Y0 + YB) / 2, 8.5), (4.8, YB - Y0, 0.25), ACER)
+    caixa('barana', (X0 + 4.7, (Y0 + YB) / 2, 9.6), (0.08, YB - Y0, 0.08), ACER)
+    for y in range(int(Y0) + 6, int(YB) - 6, 12):
+        caixa(f'oficina{y}', (X0 + 0.05, y, 15.5), (0.1, 7, 2.4), llum_mat(f'of{y}', '#ffd0a0', 2.2 if random.random() < 0.7 else 0.2))
+    for s, x in ((-1, X0), (1, X1)):
+        for k, z in enumerate((3.8, 4.5, 12.5)):
+            cilindre(f'tub{s}{k}', (x - s * (1.0 + 0.3 * k), Y0, z), (x - s * (1.0 + 0.3 * k), YB, z), 0.25 - 0.03 * k, ACER if k % 2 else BIGA, 12)
+    rotul('rotul', 'ROVELL', (0, Y0 + 0.1, 17), 5.0, STENCIL, rot=(math.pi / 2, 0, math.pi), extrude=0.02)
+    rotul('rotul2', 'ESTACIÓ DE LA JUNTA · ÒRBITA DE FERRUM', (0, Y0 + 0.1, 13.4), 1.1, STENCIL, rot=(math.pi / 2, 0, math.pi), extrude=0.01)
+    # Les llums de sodi penjades, i les balises vermelles de la boca.
+    for x, y in ((-14, 14), (12, 22), (-10, 48), (14, 66), (-4, 80)):
+        cilindre(f'cable{x}{y}', (x, y, HZ - 1), (x, y, 12), 0.03, BIGA, 6)
+        cilindre(f'pantalla{x}{y}', (x, y, 12.2), (x, y, 11.6), 0.25, BIGA, 20, r2=1.0)
+        esfera(f'bombeta{x}{y}', (x, y, 11.65), 0.2, SODI)
+        llum(f'llum{x}{y}', (x, y, 11.3), 7000, '#ffb870', 0.6, 'SPOT', mira=(x, y, 0), spot=80)
+    for s in (-1, 1):
+        esfera(f'balisa{s}', (s * (BX + 0.5), YB - 1.2, BZ + 1.4), 0.3, VERMELL)
+    # Les plataformes: la 2 (buida, la del joc) a primer terme, la 1 amb una Mula, la 3 amb contenidors.
+    TERRA_P = panells('terra_p', '#45423e', '#3a3734', 1.0, '#141312', (0.45, 0.8), 0.5, 0.6)
+    PX, PY = 6, 38
+    plataforma('pad2', PX, PY, 9.0, GROC, TERRA_P, MENTA)
+    plataforma('pad1', -16, 62, 9.0, GROC, TERRA_P, MENTA)
+    plataforma('pad3', 15, 74, 9.0, GROC, TERRA_P, MENTA)
+    model_mida('mula', 15, (-16, 62, 0), (0, 0, math.radians(150)))
+    for i, (x, y, z, m, r) in enumerate(((13, 72, 0, CONT_T, 0.05), (13, 72, 2.6, CONT_G, -0.08), (17.5, 75, 0, CONT_B, 0.1), (17.5, 76.5, 2.6, CONT_T, 0.0))):
+        caixa(f'cont{i}', (x, y, z + 1.3), (2.6, 6.0, 2.6), m, 0.04, rot=(0, 0, r))
+    for i, (x, y, z, m, r) in enumerate(((-26, 18, 0, CONT_G, 0.0), (-26, 24.4, 0, CONT_T, 0.0), (-26, 21.2, 2.6, CONT_B, 0.05), (24, 14, 0, CONT_T, 0.1))):
+        caixa(f'pila{i}', (x, y, z + 1.3), (2.6, 6.0, 2.6), m, 0.04, rot=(0, 0, r))
+    for i, (x, y) in enumerate(((PX + 11, PY - 4), (PX + 11.8, PY - 3.2), (PX + 11.2, PY - 2.3))):
+        cilindre(f'bombona{i}', (x, y, 0), (x, y, 1.5), 0.3, mat(f'bombona_m{i}', '#d8d0c0', 0.4, 0.3), 16)
+    caixa('carretó', (PX - 10, PY + 8, 0.5), (2.4, 1.4, 1.0), GROC, 0.03)
+    # Fora: Ferrum, gran i rovellat, i el sol de costat.
+    cel_espai(1.0, '#2a1a30', 1.0)
+    planeta('ferrum', (900, 6200, -1800), 3400, 'ferrum', 'ferrum-relleu', '#ffb07a', 2.0, rot=(0.3, 0.2, 1.2))
+    sol = llum('sol', (0, 0, 0), 5.0, '#ffd8b0', 0.01, 'SUN')
+    sol.rotation_euler = Vector((-0.5, -0.8, -0.35)).normalized().to_track_quat('-Z', 'Y').to_euler()
+    llum('farciment', (0, 30, HZ - 4), 30000, '#8aa8d0', 50, 'AREA', mira=(0, 30, 0))
+    llum('boca_llum', (0, YB - 4, 8), 30000, '#ffb880', 30, 'AREA', mira=(0, 40, 0))
+    caixa('pols', (0, (Y0 + YB) / 2, HZ / 2 - 0.5), (X1 - X0 - 1, YB - Y0 - 1, HZ - 1.2), boira('pols', 0.0015, '#d8c0a8', 0.5))
+    # La Juana (taronja de càrrega) i un miner, al costat de la plataforma.
+    juana = persona('juana', roba('juana', '#8a5a3a', '#1a1410', '#c86a2a', '#3a3a3a', '#2a1a10', '#e0d0b0'), 1.7, monyo=True)
+    juana.posa((PX + 8.0, PY - 6.0, 0), math.radians(120))
+    juana.rot('espatlla_e', (0.3, 0, 0.4)); juana.rot('colze_e', (-1.4, 0, 0))
+    caixa('tauleta', (0, -0.12, -0.1), (0.22, 0.02, 0.16), llum_mat('tauleta_m', '#7ef0d0', 1.5), pare=juana.canell_e)
+    miner = persona('miner', roba('miner', '#c89070', '#3a2a1a', '#4a5a4a', '#3a3a32', '#1a1a1a'), 1.78)
+    miner.posa((PX + 10.0, PY - 3.6, 0), math.radians(200))
+    PUNTS.update(plataforma=(PX, PY, 0), juana=juana.arrel.location, boca=(0, YB, BZ / 2))
+    CAM = (20, 14, 6.5, 13, 58, -5)
+
+# ═════════════════════════════════════════════════════════════════════════════
+elif PLA == 'far':
+    TERRA = panells('terra', '#4a4440', '#3e3834', 1.2, '#161412', (0.45, 0.8), 0.3, 0.6)
+    PARET = panells('paret', '#6a625a', '#5a524a', 1.0, '#2a2620', (0.5, 0.8), 0.2, 0.6)
+    BIGA = brut('biga', '#3a3a40', '#2a2a30', 0.5, (0.4, 0.7), 0.7, 0.1)
+    ACER = brut('acer', '#8a8a8e', '#6a6a6e', 1.0, (0.25, 0.5), 0.9, 0.05)
+    VIDRE = mat('vidre', '#a8c8d8', 0.05, 0.0)
+    try:
+        VIDRE.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = 1.0
+    except KeyError:
+        pass
+    GROC = brut('groc', '#b88a1c', '#7a5a14', 0.8, (0.5, 0.8), 0.0, 0.1)
+    MENTA = llum_mat('menta', '#7ef0d0', 6)
+    CALIDA = llum_mat('calida', '#ffd8a0', 10)
+    TERRACOTA = brut('terracota', '#a8583a', '#8a462e', 4, (0.6, 0.9), 0, 0.2)
+    FULLA = brut('fulla', '#3a6a3a', '#2a5a2e', 12, (0.5, 0.8), 0, 0.3)
+    FUSTA = brut('fusta', '#6a4a30', '#4a3220', 3, (0.5, 0.8), 0, 0.2)
+    ROCA = brut('roca', '#4a4058', '#7a6e8e', 0.05, (0.7, 0.95), 0.0, 0.4)
+    STENCIL = mat('stencil', '#3a3630', 0.8)
+
+    # Una sala rodona (radi 15) sota la llanterna: la paret de darrere, de vidre (finestrals amb muntants).
+    R, HZ = 15, 8.5
+    cilindre('terra', (0, 0, -0.5), (0, 0, 0), R + 1, TERRA, 96)
+    cilindre('sostre', (0, 0, HZ), (0, 0, HZ + 0.6), R + 1, PARET, 96)
+    for k in range(40):
+        a = 2 * math.pi * k / 40
+        x, y = math.cos(a) * R, math.sin(a) * R
+        vidre = y > 2          # (el darrere: finestrals; davant, paret)
+        if vidre:
+            caixa(f'muntant{k}', (x, y, HZ / 2), (0.35, 0.5, HZ), BIGA, rot=(0, 0, a))
+        else:
+            caixa(f'paret{k}', (x, y, HZ / 2), (0.6, 3.6, HZ), PARET, rot=(0, 0, a))
+    # (els finestrals: oberts a l'espai, sense vidre al render; només els muntants i un sòcol baix)
+    for k in range(40):
+        a = 2 * math.pi * k / 40
+        if math.sin(a) * R > 2:
+            caixa(f'socol{k}', (math.cos(a) * R, math.sin(a) * R, 0.4), (0.5, 2.5, 0.8), BIGA, rot=(0, 0, a))
+    # La llanterna, a sobre: un forat al sostre amb la lent del far (vidre i llum) que es veu pujar.
+    cilindre('forat', (0, 4, HZ - 0.1), (0, 6, HZ + 0.8), 3.0, llum_mat('lent_llum', '#fff4d0', 3), 48)
+    cilindre('lent', (0, 4, HZ - 1.6), (0, 4, HZ - 0.2), 2.6, mat('lent_m', '#ffe8b0', 0.05, 0, '#ffe0a0', 6), 48)
+    for k in range(8):
+        a = 2 * math.pi * k / 8
+        cilindre(f'tirant{k}', (math.cos(a) * 3.2, 4 + math.sin(a) * 3.2, HZ), (math.cos(a) * 0.8, 4 + math.sin(a) * 0.8, HZ - 2.6), 0.12, ACER, 8)
+    # L'escala de cargol cap a la llanterna (a la dreta), i la plataforma (una sola, a l'esquerra).
+    for k in range(22):
+        a = k * 0.42
+        caixa(f'graó{k}', (9 + math.cos(a) * 1.4, 7 + math.sin(a) * 1.4, 0.4 + k * 0.38), (2.0, 0.8, 0.1), ACER, rot=(0, 0, a))
+    cilindre('pal_escala', (9, 7, 0), (9, 7, HZ), 0.22, BIGA, 12)
+    PX, PY = -3, 0
+    plataforma('pad', PX, PY, 6.5, GROC, panells('terra_p', '#3a3634', '#322e2c', 0.8, '#121110', (0.45, 0.8), 0.4, 0.5), MENTA)
+    # El racó de la Mar: una taula amb tasses, una cafetera, plantes en testos i una làmpada.
+    caixa('taula', (8.5, -3.5, 0.9), (3.0, 1.4, 0.1), FUSTA, 0.02)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            cilindre(f'pota{sx}{sy}', (8.5 + sx * 1.3, -3.5 + sy * 0.55, 0), (8.5 + sx * 1.3, -3.5 + sy * 0.55, 0.85), 0.05, BIGA, 8)
+    for i, (x, y) in enumerate(((7.7, -3.7), (8.5, -3.3))):
+        cilindre(f'tassa{i}', (x, y, 0.95), (x, y, 1.07), 0.05, mat(f'tassa_m{i}', '#e8e0d0', 0.3), 16)
+    caixa('cafetera', (9.6, -3.6, 1.15), (0.35, 0.3, 0.45), mat('cafetera_m', '#2a2a2c', 0.3, 0.8), 0.03)
+    for i, (x, y, r) in enumerate(((11.5, 1, 0.6), (12.5, -1.5, 0.45), (-11, 6, 0.7), (-9, 9, 0.5), (4, 12, 0.5))):
+        cilindre(f'test{i}', (x, y, 0), (x, y, r * 1.2), r, TERRACOTA, 20, r2=r * 0.8)
+        for j in range(7):
+            esfera(f'fulla{i}_{j}', (x + random.uniform(-r, r) * 0.7, y + random.uniform(-r, r) * 0.7, r * 1.2 + random.uniform(0.2, r * 1.6)), random.uniform(0.25, 0.5) * r * 1.4, FULLA, segs=10)
+    cilindre('lampada_peu', (10.5, -4.5, 0), (10.5, -4.5, 1.9), 0.04, BIGA, 8)
+    esfera('lampada', (10.5, -4.5, 2.0), 0.22, CALIDA)
+    llum('lampada_llum', (10.5, -4.5, 1.8), 200, '#ffc890', 0.3)
+    rotul('rotul', 'FAR DE FERRUM', (-9, -R + 2.2, 5.5), 0.9, STENCIL, rot=(math.pi / 2, 0, 0.6), extrude=0.01)
+    # Fora: el cinturó (roques), Ferrum al fons i el raig del far que hi passa.
+    cel_espai(1.0, '#1a2a4a', 1.0)
+    planeta('ferrum', (-2600, 9000, 600), 2600, 'ferrum', 'ferrum-relleu', '#ffb07a', 1.6, rot=(0.2, 0.4, 2.0))
+    for i in range(90):
+        a = random.uniform(math.radians(15), math.radians(165))
+        d = random.uniform(60, 700)
+        p = (math.cos(a) * d, math.sin(a) * d, random.uniform(-80, 60))
+        r = random.uniform(1.5, 14) * (d / 300) ** 0.4
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=r, location=p)
+        o = bpy.context.object
+        o.name = f'roca{i}'
+        o.scale = (1.0, random.uniform(0.6, 1.0), random.uniform(0.6, 0.9))
+        o.rotation_euler = (random.uniform(0, 6), random.uniform(0, 6), random.uniform(0, 6))
+        o.data.materials.append(ROCA)
+    # El raig: un con de llum (volum que fa llum) que surt de la llanterna cap al cinturó.
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.5, radius2=30, depth=900, location=(0, 0, 0))
+    raig = bpy.context.object
+    raig.name = 'raig'
+    rm = bpy.data.materials.new('raig_m')
+    rm.use_nodes = True
+    N, L = rm.node_tree.nodes, rm.node_tree.links
+    N.remove(N['Principled BSDF'])
+    ve = N.new('ShaderNodeVolumePrincipled')
+    ve.inputs['Density'].default_value = 0.0
+    ve.inputs['Emission Strength'].default_value = 0.0012
+    ve.inputs['Emission Color'].default_value = col('#fff0c8')
+    L.new(ve.outputs['Volume'], N['Material Output'].inputs['Volume'])
+    raig.data.materials.append(rm)
+    d = Vector((-0.6, 1.0, 0.05)).normalized()
+    raig.rotation_euler = (-d).to_track_quat('Z', 'Y').to_euler()
+    raig.location = Vector((0, 4, HZ + 4)) + d * 480
+    sol = llum('sol', (0, 0, 0), 2.0, '#ffe8c8', 0.01, 'SUN')
+    sol.rotation_euler = Vector((0.6, -0.7, -0.4)).normalized().to_track_quat('-Z', 'Y').to_euler()
+    llum('sostre_llum', (0, -4, HZ - 0.5), 2500, '#ffe0b8', 10, 'AREA', mira=(0, -4, 0))
+    llum('lent_llum_p', (0, 4, HZ - 1.8), 1500, '#ffe8b0', 1.5)
+    # La Mar, la farera: jersei verd i cabells blancs, amb una tassa.
+    mar = persona('mar', roba('mar', '#c89878', '#e8e2d8', '#3a6a5a', '#4a4038', '#2a1e14', '#e8dcc0'), 1.64, monyo=True)
+    mar.posa((PX + 6.0, PY + 6.5, 0), math.radians(200))
+    mar.rot('espatlla_d', (0.4, 0, -0.3)); mar.rot('colze_d', (-1.6, 0, 0))
+    cilindre('tassa_mar', (0, -0.1, -0.12), (0, -0.1, 0.0), 0.05, mat('tassa_mar_m', '#e06a4a', 0.4), 16, pare=mar.canell_d)
+    PUNTS.update(plataforma=(PX, PY, 0), mar=mar.arrel.location, lent=(0, 4, HZ))
+    CAM = (6, -11, 4.5, 0.5, 13, -1.5)
+
+else:
+    raise SystemExit(f'pla desconegut: {PLA}')
+
+if '--cam' in sys.argv:
+    CAM = tuple(float(x) for x in sys.argv[sys.argv.index('--cam') + 1].split(','))
+mira(cam, CAM[:3], CAM[3:6])
+scene = C.scene
+bpy.context.view_layer.update()
+for nom, p in PUNTS.items():
+    v = world_to_camera_view(scene, cam, Vector(p))
+    print(f'PANTALLA {nom}: x {v.x:.2f} y {1 - v.y:.2f} z {v.z:.1f}')
+if '--nomes-mira' in sys.argv:
+    raise SystemExit
+d = os.path.join(C.OUT, 'hangar')
+os.makedirs(d, exist_ok=True)
+scene.render.filepath = os.path.join(d, f'prova_{PLA}.png' if C.PROVA else f'{PLA}.png')
+if not C.PROVA:
+    scene.cycles.samples = 256
+bpy.ops.render.render(write_still=True)
+print('HANGAR ->', scene.render.filepath)

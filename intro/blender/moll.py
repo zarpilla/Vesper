@@ -6,13 +6,12 @@ Plans:
   moll  — la càmera baixa de la passarel·la del fons: el hangar, la Cantimplora, la Gavina, l'Iri i la Vet, petites.
   pilot — a peu de terra, de cara a la porta: la pilot nova entra a contrallum; l'Iri i la Vet es giren.
   surt  — la Gavina s'enlaira i surt per la porta, cap al cel de Terra-2.
-  sala  — una imatge quieta: el fons de la sala del joc (game/sales/terra2-hangar/), amb on és cada cosa.
-  sala-llums — la mateixa càmera, només el tros dels llums de la plataforma de la Gavina, que fan una roda (12
-          fotogrames en bucle: l'animació de la sala, `anims.llums`).
+  hangar — una imatge quieta, 1920×1080: el fons de l'hangar del Moll 7 al joc (game/hangars/moll7.jpg). La
+          plataforma de la Gavina és buida i queda a l'esquerra (el joc hi posa la nau en 3D); l'Iri i la Vet, al
+          costat, a contrallum. La dreta és més fosca: hi va el panell de l'hangar.
 
     blender -b -P moll.py -- --pla moll [--prova | --fotograma N]
 """
-import json
 import math
 import os
 import random
@@ -24,7 +23,7 @@ import intro_comu as C  # noqa: E402
 from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 
 PLA = sys.argv[sys.argv.index('--pla') + 1] if '--pla' in sys.argv else 'moll'
-DUR = {'moll': 192, 'pilot': 216, 'surt': 156, 'sala': 1, 'sala-llums': 12}[PLA]
+DUR = {'moll': 192, 'pilot': 216, 'surt': 156, 'hangar': 1}[PLA]
 
 comença(40)
 random.seed(11)
@@ -127,27 +126,17 @@ cilindre('plataforma_dins', (GX, GY, 0.0), (GX, GY, 0.08), 9.0, TERRA, 64)
 for k in range(24):         # els llums del cercle
     a = 2 * math.pi * k / 24
     caixa(f'llum_pad{k}', (GX + math.cos(a) * 9.25, GY + math.sin(a) * 9.25, 0.09), (0.3, 0.3, 0.04), MENTA_LLUM)
-if PLA == 'sala-llums':
-    # Una roda de llum que dona la volta al cercle (en bucle): cada llum, el seu material, amb la força animada.
-    for k in range(24):
-        m = llum_mat(f'llum_pad_m{k}', '#7ef0d0', 6)
-        o = bpy.data.objects[f'llum_pad{k}']
-        o.data.materials.clear()
-        o.data.materials.append(m)
-        força = m.node_tree.nodes['Emission'].inputs['Strength']
-        for f in range(1, DUR + 2):
-            fase = (k / 24 - (f - 1) / DUR) % 1
-            força.default_value = 4 + 30 * max(0.0, math.cos(2 * math.pi * fase)) ** 8
-            força.keyframe_insert('default_value', frame=f)
-
-# L'anunci d'Aire Kessel, a la paret de la porta (per dins), a l'esquerra.
+# L'anunci d'Aire Kessel, a la paret de la porta (per dins), a l'esquerra. La Kessel ven la pluja a futurs: una gota
+# daurada a la dreta. El text mira cap a dins (cap a la càmera del pla `moll`), i es llegeix d'esquerra a dreta.
 AX = -31
 caixa('anunci_marc', (AX + 0.0, YB - 0.3, 13), (0.0 + 9.4, 0.4, 6.4), NEGRE, 0.05)
 caixa('anunci', (AX, YB - 0.55, 13), (9, 0.1, 6), ANUNCI)
-rotul('anunci1', 'AIRE', (AX + 0.4, YB - 0.62, 14.4), 2.2, ANUNCI_TEXT, rot=(math.pi / 2, 0, math.pi), align='LEFT')
-rotul('anunci2', 'KESSEL', (AX + 0.4, YB - 0.62, 12.4), 1.9, ANUNCI_TEXT, rot=(math.pi / 2, 0, math.pi), align='LEFT')
-rotul('anunci3', '0,30 ₡ el respir', (AX + 0.4, YB - 0.62, 10.9), 0.7, ANUNCI_TEXT, rot=(math.pi / 2, 0, math.pi), align='LEFT')
-cilindre('anunci_bombona', (AX - 2.6, YB - 0.8, 11), (AX - 2.6, YB - 0.8, 14.6), 0.7, mat('or', '#f0c050', 0.3, 0.6, '#f0b040', 3), 24)
+rotul('anunci1', 'AIRE', (AX - 4.0, YB - 0.62, 14.4), 2.2, ANUNCI_TEXT, rot=(math.pi / 2, 0, 0), align='LEFT')
+rotul('anunci2', 'KESSEL', (AX - 4.0, YB - 0.62, 12.4), 1.9, ANUNCI_TEXT, rot=(math.pi / 2, 0, 0), align='LEFT')
+rotul('anunci3', 'PLUJA A FUTURS', (AX - 4.0, YB - 0.62, 10.9), 0.7, ANUNCI_TEXT, rot=(math.pi / 2, 0, 0), align='LEFT')
+OR = mat('or', '#f0c050', 0.3, 0.6, '#f0b040', 3)
+esfera('anunci_gota', (AX + 3.3, YB - 0.9, 11.9), 0.9, OR)
+cilindre('anunci_gota_punta', (AX + 3.3, YB - 0.9, 12.15), (AX + 3.3, YB - 0.9, 14.2), 0.86, OR, 24, r2=0.0)
 
 # ─── Fora: Terra-2 ───────────────────────────────────────────────────────────
 caixa('desert', (0, YB + 3000, -1), (8000, 6000, 1.6), SORRA)
@@ -315,86 +304,36 @@ elif PLA == 'surt':
     mira(cam, (GX - 14, GY - 16, 2.6), (GX - 1, GY + 8, GAV_Z + 5), 60)
     mira(cam, (GX - 10, GY - 10, 3.0), (2, YB + 40, 14), DUR)
     cam.data.lens = 28
-else:  # sala, sala-llums
-    pi_.posa((0.4, 33.0, 0), math.radians(-20))
-    pv.posa((2.6, 34.0, 0), math.radians(25))
+elif PLA == 'hangar':
+    # La plataforma buida (la nau la posa el joc), i l'Iri i la Vet que esperen al costat.
+    for o in [gav] + list(gav.children_recursive) + [bpy.data.objects[n] for n in bpy.data.objects.keys() if n.startswith(('cavallet', 'escala', 'banc', 'pantalla_banc'))]:
+        o.hide_render = True
+    pi_.posa((GX + 2.0, GY + 11.5, 0), math.radians(150))
+    pv.posa((GX + 3.8, GY + 12.3, 0), math.radians(200))
     pv.rot('espatlla_e', (0.2, 0, 0.5)); pv.rot('colze_e', (-1.5, 0, 0))
     pp.arrel.location = (0, 500, 0)
-    mira(cam, (-2, 14, 1.7), (2.5, 70, 6.0))
-    cam.data.lens = 26
+    CAM = [float(x) for x in sys.argv[sys.argv.index('--cam') + 1].split(',')] if '--cam' in sys.argv else [20, 26, 6.5, 15, 70, -5]
+    mira(cam, tuple(CAM[:3]), tuple(CAM[3:6]))
+    cam.data.lens = 24
+    C.scene.render.resolution_x, C.scene.render.resolution_y = 1920, 1080
 
 suau([cam])
 
-if PLA == 'sala':
-    # El fons de la sala del joc i on és cada cosa (rectangles en píxels de la imatge).
+if PLA == 'hangar':
     scene = C.scene
     bpy.context.view_layer.update()
-    W, H = scene.render.resolution_x, scene.render.resolution_y
-
-    def rect(objs, marge=4):
-        pts = []
-        for o in objs:
-            if isinstance(o, tuple):
-                pts.append(Vector(o))
-                continue
-            for ob in [o] + list(o.children_recursive):
-                if ob.type == 'MESH' and not ob.name.endswith('_ombra'):
-                    pts += [ob.matrix_world @ Vector(c) for c in ob.bound_box]
-        xs, ys = [], []
-        for p in pts:
-            v = world_to_camera_view(scene, cam, p)
-            if v.z <= 0:
-                continue
-            xs.append(v.x * W)
-            ys.append((1 - v.y) * H)
-        return [max(0, int(min(xs)) - marge), max(0, int(min(ys)) - marge), min(W, int(max(xs)) + marge), min(H, int(max(ys)) + marge)]
-
-    obj = bpy.data.objects
-    things = {
-        'gavina': rect([gav]),
-        'cantimplora': rect([cant]),
-        'porta': rect([(-PX, YB, 0), (PX, YB, PZ)], 0),
-        'canonada': rect([(CX - 30, CY, 0), (CX + 30, CY, 0), (CX, CY, 2500)], 6),
-        'anunci': rect([obj['anunci_marc']]),
-        'carro': rect([obj['carro']], 8),
-        'bidons': rect([obj[f'bido{i}'] for i in range(4)]),
-        'caixes': rect([obj[f'caixa{i}'] for i in range(4)]),
-        'iri': rect([pi_.arrel], 6),
-        'vet': rect([pv.arrel], 6),
-    }
-    d = os.path.join(C.OUT, 'sala')
+    for nom, p in (('plataforma', (GX, GY, 0)), ('iri', pi_.arrel.location), ('vet', pv.arrel.location), ('porta', (0, YB, PZ / 2))):
+        v = world_to_camera_view(scene, cam, Vector(p))
+        print(f'PANTALLA {nom}: x {v.x:.2f} y {1 - v.y:.2f} z {v.z:.1f}')
+    if '--nomes-mira' in sys.argv:
+        raise SystemExit
+    d = os.path.join(C.OUT, 'hangar')
     os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, 'meta.json'), 'w') as f:
-        json.dump({'w': W, 'h': H, 'things': things}, f, indent=1)
-    scene.render.filepath = os.path.join(d, 'fons.png')
+    scene.render.filepath = os.path.join(d, 'prova.png' if C.PROVA else 'moll7.png')
     if not C.PROVA:
         scene.cycles.samples = 256
-    bpy.ops.render.render(write_still=True)
-    print('SALA ->', scene.render.filepath, things)
-elif PLA == 'sala-llums':
-    # Només el tros dels llums (amb marge), amb les mateixes mostres que el fons perquè encaixi.
-    scene = C.scene
-    bpy.context.view_layer.update()
-    W, H = scene.render.resolution_x, scene.render.resolution_y
-    xs, ys = [], []
-    for k in range(24):
-        o = bpy.data.objects[f'llum_pad{k}']
-        for c in o.bound_box:
-            v = world_to_camera_view(scene, cam, o.matrix_world @ Vector(c))
-            xs.append(v.x * W)
-            ys.append((1 - v.y) * H)
-    x0, y0, x1, y1 = max(0, int(min(xs)) - 10), max(0, int(min(ys)) - 8), min(W, int(max(xs)) + 10), min(H, int(max(ys)) + 8)
-    scene.render.use_border = True
-    scene.render.use_crop_to_border = True
-    scene.render.border_min_x, scene.render.border_max_x = x0 / W, x1 / W
-    scene.render.border_min_y, scene.render.border_max_y = 1 - y1 / H, 1 - y0 / H
     scene.render.use_motion_blur = False
-    if not C.PROVA:
-        scene.cycles.samples = 256
-    d = os.path.join(C.OUT, PLA)
-    os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, 'meta.json'), 'w') as f:
-        json.dump({'rect': [x0, y0, x1, y1], 'frames': DUR}, f)
-    renderitza(PLA, 1, DUR)
+    bpy.ops.render.render(write_still=True)
+    print('HANGAR ->', scene.render.filepath)
 else:
     renderitza(PLA, 1, DUR)

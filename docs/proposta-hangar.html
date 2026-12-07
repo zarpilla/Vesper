@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vesper · Què fem amb l'hangar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#15112a;--bg2:#1d1838;--panel:#221c40;--ink:#ece8f6;--muted:#b3abcc;--line:#3a3264;--light:#7ef0d0;--draga:#e0564a;--lila:#a99cff;--or:#f2b36b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+.in{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px}
+em{color:var(--light);font-style:normal}
+.lead{font-size:19px;max-width:68ch}
+.note{color:var(--muted);font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px 8px}
+.card.rec{border-color:var(--light);box-shadow:0 0 0 1px var(--light) inset}
+.tag{display:inline-block;font:600 12px/1 "IBM Plex Sans";letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:4px;margin-bottom:10px;background:#2c2550;color:var(--muted)}
+.tag.si{background:#1f4a43;color:var(--light)}
+.tag.no{background:#4a2326;color:#ff8a7d}
+.tag.mig{background:#4a3a20;color:var(--or)}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Saira Condensed";font-size:17px;color:var(--muted);font-weight:500}
+td:first-child{font-weight:600;white-space:nowrap}
+.q{counter-increment:q;position:relative;padding-left:44px;margin-bottom:18px}
+.q::before{content:counter(q);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--light);color:var(--bg);font:700 18px/30px "Saira Condensed";text-align:center}
+
+/* maqueta de l'opció C */
+.mock{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#0d0a1c url(proposta-hangar/moll7-fons.jpg) center/cover;font-size:13px}
+.mock::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,10,28,.15) 0%,rgba(13,10,28,.25) 45%,rgba(13,10,28,.92) 62%)}
+.mock>*{position:absolute;z-index:1}
+.m-tit{left:3%;top:4%;font-family:"Saira Condensed";line-height:1}
+.m-tit small{display:block;color:var(--muted);font:12px "IBM Plex Sans";letter-spacing:.1em;text-transform:uppercase}
+.m-tit b{font-size:clamp(20px,3vw,34px)}
+.m-panel{right:2.5%;top:5%;bottom:5%;width:36%;display:flex;flex-direction:column;gap:6px}
+.m-tabs{display:flex;gap:3px}
+.m-tabs span{flex:1;text-align:center;padding:5px 0;border-radius:5px 5px 0 0;background:#221c40cc;color:var(--muted);font:600 12px "Saira Condensed"}
+.m-tabs span.on{color:var(--ink);box-shadow:0 -2px 0 var(--light) inset}
+.m-tabs span.nou{color:var(--light)}
+.m-card{background:#1a1534e6;border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+.m-card i{font-style:normal;color:var(--light);font-size:11px;letter-spacing:.06em}
+.m-card b{display:block;font-family:"Saira Condensed";font-size:16px}
+.m-card .bar{height:4px;border-radius:2px;background:#2c2550;margin-top:5px}
+.m-card .bar::before{content:"";display:block;height:100%;width:var(--w);background:var(--light);border-radius:2px}
+.m-radio{left:3%;bottom:5%;width:52%;background:#0d0a1ccc;border:1px solid var(--line);border-left:3px solid var(--lila);border-radius:6px;padding:8px 12px}
+.m-radio .qui{color:var(--lila);font-weight:600}
+.m-radio .ops{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.m-radio .ops span{border:1px solid var(--light);color:var(--light);border-radius:4px;padding:2px 8px}
+.m-go{right:2.5%;bottom:5%;background:var(--light);color:var(--bg);font:700 15px "Saira Condensed";padding:7px 16px;border-radius:6px}
+.m-nau{left:44%;top:60%;transform:translate(-50%,-50%);border:2px dashed var(--light);border-radius:50%;width:26%;aspect-ratio:3;opacity:.75}
+.m-nau+span{left:44%;top:66%;transform:translateX(-50%);color:var(--light);font-size:12px;background:#0d0a1ccc;padding:2px 6px;border-radius:4px}
+
+@media (max-width:820px){.cols,.cols3{grid-template-columns:1fr}.mock{aspect-ratio:auto;height:560px}.m-panel{width:auto;left:3%;top:22%;bottom:30%}.m-radio{width:auto;right:3%;bottom:13%}}
+</style>
+</head>
+<body>
+
+<section class="band">
+  <div class="in">
+    <p class="note">Vesper · proposta de treball · 7 de desembre de 2026</p>
+    <h1>Què fem amb l'hangar</h1>
+    <p class="lead" style="margin-top:16px">La sala del Moll 7, la que es clica per zones i on parles amb l'Iri i la Vet, aporta poc. Proposo
+      <em>treure-la</em> i que l'hangar de les naus i les missions sigui l'estació. A la sala li agafem el render de fons,
+      i les converses passen a la ràdio. Dels sistemes nous, en recomano un: el <em>simulador d'entrenament</em>.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <h2>Com és ara</h2>
+    <div class="cols">
+      <figure><img src="proposta-hangar/sala.png" alt="La sala realista del Moll 7: la Cantimplora a l'esquerra, la Gavina a la plataforma, l'Iri i la Vet en silueta"><figcaption>La sala (sala.ts). Només surt al començament de la missió 1.</figcaption></figure>
+      <figure><img src="proposta-hangar/hangar-tauler.png" alt="L'hangar en forma de menú: la Gavina en 3D a l'esquerra i el tauler de missions a la dreta"><figcaption>L'hangar (hangar.ts). Surt cada cop que aterres a una estació.</figcaption></figure>
+    </div>
+    <div class="cols" style="margin-top:22px">
+      <div>
+        <h3>Per què la sala no funciona</h3>
+        <ul>
+          <li><b>No hi ha res a fer.</b> Hi ha nou zones per clicar (bidons, carro, canonada…). Totes diuen una frase i prou. No canvien res.</li>
+          <li><b>Només hi ha dues tries amb efecte.</b> L'indicatiu de ràdio i l'objecte de la Vet. Totes dues caben en una sola pregunta.</li>
+          <li><b>El Moll 7 té dos hangars.</b> La sala i el menú són el mateix lloc, però es veuen diferents i no es relacionen.</li>
+          <li><b>És la sala que surt més cara.</b> Cada estació demanaria un render de Blender, rectangles i diàlegs (tasca 898), per a uns 40 segons de joc.</li>
+          <li><b>És d'un altre joc.</b> L'aventura gràfica és la manera de fer d'Aigua Verne. A Vesper, el que diverteix és volar i atracar.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Què funciona de l'hangar</h3>
+        <ul>
+          <li>Es veu de seguida què pots fer: tries una nau, uns mòduls i una missió, i t'enlaires.</li>
+          <li>Ja hi tenim la nau en 3D i els mòduls que s'hi veuen.</li>
+          <li>Li falta ambient. Ara és un panell violeta, i podria ser qualsevol estació de qualsevol joc.</li>
+          <li>L'Iri i la Vet no hi surten mai. Fora de la ràdio en vol, no les veus enlloc.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Tres camins</h2>
+    <div class="cols3">
+      <div class="card">
+        <span class="tag">A · el mínim</span>
+        <h3>Només el menú</h3>
+        <p>Treiem la sala. L'indicatiu i l'objecte de la Vet es trien a la primera ràdio de la missió 1, que ja admet opcions. L'hangar es queda tal com és.</p>
+        <p class="note"><b>Cost:</b> mig dia.<br><b>Risc:</b> les estacions continuen sense personalitat. Tot és interfície.</p>
+      </div>
+      <div class="card">
+        <span class="tag">B · el gran</span>
+        <h3>Sistemes nous a la sala</h3>
+        <p>Conservem la sala de clicar i hi posem feina: un taller on es repara, un simulador i un despatx on es preparen les missions. Cada zona porta a un sistema.</p>
+        <p class="note"><b>Cost:</b> setmanes, i un render per estació.<br><b>Risc:</b> continua sent clicar per zones, que és el que no agrada, i la sala i el menú farien la mateixa feina.</p>
+      </div>
+      <div class="card rec">
+        <span class="tag si">C · el que recomano</span>
+        <h3>El menú, amb ànima</h3>
+        <p>L'hangar-menú és l'estació. El render de l'estació en fa de fons. L'Iri i la Vet hi parlen en una franja de ràdio, i de sistemes nous només n'hi afegim un: el <b>simulador</b>.</p>
+        <p class="note"><b>Cost:</b> 3–5 dies.<br><b>Risc:</b> baix. Aprofita tot el que ja tenim.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <h2>Com seria el camí C</h2>
+    <div class="mock" role="img" aria-label="Maqueta: el render del Moll 7 de fons, el panell de l'hangar a la dreta amb una pestanya nova de simulador, i la ràdio de la Vet a baix a l'esquerra">
+      <div class="m-tit"><small>Hangar</small><b>Moll 7 · Terra-2</b></div>
+      <div class="m-nau"></div><span>aquí, la teva nau en 3D</span>
+      <div class="m-panel">
+        <div class="m-tabs"><span>Naus</span><span>Mòduls</span><span class="on">Tauler</span><span class="nou">Simulador</span><span>Diari</span></div>
+        <div class="m-card"><i>HISTÒRIA · 2</i><b>Per si de cas</b>Peces de la Gavina i el primer atracatge.</div>
+        <div class="m-card"><i>ENCÀRREC</i><b>Correu urgent</b>Al far, amb la Falzia, contra rellotge.</div>
+        <div class="m-card"><i>SIMULADOR · ATRACAR</i><b>Plataforma amb vent</b>Plata · millor temps 0:41<div class="bar" style="--w:66%"></div></div>
+      </div>
+      <div class="m-radio"><span class="qui">Vet:</span> Has tornat amb el buc ratllat. Et poso un pedaç o el deixes com a record?
+        <div class="ops"><span>Pedaç</span><span>Com a record</span></div></div>
+      <div class="m-go">Enlaira't</div>
+    </div>
+    <p class="note" style="margin-top:8px">Maqueta feta amb el render real del Moll 7. El panell és el mateix hangar d'ara, una mica més estret.</p>
+
+    <div class="cols" style="margin-top:26px">
+      <div>
+        <h3>1 · El fons de l'estació</h3>
+        <p>Darrere el panell posem el render de l'estació, i la nau en 3D s'hi col·loca a sobre de la plataforma. L'ambient del Moll 7 es queda, però sense zones per clicar. Per a cada estació nova n'hi ha prou amb una imatge, sense rectangles ni diàlegs per objecte.</p>
+        <h3>2 · La ràdio de l'estació</h3>
+        <p>L'Iri i la Vet (i la gent de cada estació) diuen dues o tres línies <em>quan passa alguna cosa</em>: tornes d'una missió, hi ha una nau nova, la Kessel t'ha pres la nau, has acceptat una feina. Quan cal, donen una o dues opcions. Fan servir el mateix format de nodes que la ràdio de les missions, i ningú no s'ha d'anar a buscar.</p>
+      </div>
+      <div>
+        <h3>3 · La primera arribada</h3>
+        <p>La partida nova continua començant amb la intro. Després s'obre l'hangar del Moll 7 amb la conversa de benvinguda a la ràdio, on tries l'indicatiu i l'objecte de la Vet. Les línies bones de la sala, com «Ara plou els dimarts» o el bidó del «NO», van a parar aquí o a la ràdio de vol.</p>
+        <h3>4 · El simulador</h3>
+        <p>Una pestanya amb reptes curts, de 30 a 90 segons: passar anells, atracar, atracar amb inèrcia, apuntar a dianes i fugir entre roques. Cada repte té bronze, plata i or. Ve a continuació.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Els sistemes nous, un per un</h2>
+    <table>
+      <tr><th>Sistema</th><th>Què seria</th><th>Encaix amb Vesper</th><th>Proposta</th></tr>
+      <tr><td>Entrenament<br><span class="tag si">Sí, ara</span></td>
+        <td>Reptes de simulador fets amb el mateix motor de vol. Cada repte és un JSON de missió amb <code>simulador: true</code>: no compta al diari, no hi ha Kessel i es pot repetir sense fi.</td>
+        <td><b>Molt bo.</b> Vas dir que controlar, apuntar i disparar alhora costa, i que atracar agrada. Amb el simulador s'aprèn sense por de perdre la nau, i serveix per provar el mode de precisió amb inèrcia. A més, el pilot automàtic ja juga missions, i ens pot calcular els temps de cada medalla.</td>
+        <td>Cinc reptes de començament (anells, atracar, inèrcia, dianes i roques). L'or dona una mica de mèrit, i el primer cop un mòdul cosmètic. 2–3 dies.</td></tr>
+      <tr><td>Reparació<br><span class="tag mig">Petita</span></td>
+        <td>Ara el buc es recupera sencer a cada missió. Una opció és que el dany duri i que la Vet el repari.</td>
+        <td><b>Regular.</b> Si el dany costa diners o temps, és una molèstia en un joc que vol ser amable. Ara bé, els pedaços de la Cantimplora ja són part del món.</td>
+        <td>Sense cost: la Vet repara de franc, però et pregunta si poses un <em>pedaç</em> que es veu a la nau. La teva nau acaba portant la seva història. És de la mateixa família que <code>decoraModuls</code>. 1 dia.</td></tr>
+      <tr><td>Disseny de missions<br><span class="tag no">Ara no</span></td>
+        <td>Hi ha dues maneres d'entendre-ho. Pot ser <b>planificar</b> la missió (ruta, nau, mòduls) o un <b>editor</b> perquè la gent faci missions.</td>
+        <td><b>Planificar</b> ja és el tauler més la tria de nau. <b>L'editor</b> va molt bé amb la idea de comunitat, però vol dir col·locar coses en 3D, validar-les i, per compartir-les, un servidor.</td>
+        <td>De moment, res. Quan hi hagi més missions, ens podem fer un editor intern (per a nosaltres) sobre el JSON. Per obrir-lo a la gent, millor esperar a tenir jugadors.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <h2>Què canviaria al codi</h2>
+    <ul>
+      <li><b>Fora:</b> <code>sala.ts</code> (433 línies), <code>game/sales/</code>, el camp <code>sala</code> de <code>quatre-anys.json</code> i <code>sales/blender/</code>. La tasca 898 queda tancada perquè ja no cal.</li>
+      <li><b>A l'hangar:</b> el fons per estació (un camp <code>fons</code> a <code>estacions.json</code>), la franja de ràdio amb nodes (es pot reaprofitar el graf de <code>sala.ts</code>, que és bo), i la pestanya Simulador.</li>
+      <li><b>Missions:</b> <code>game/missions/sim-*.json</code> i un indicador <code>simulador</code> a <code>mission.ts</code>, perquè no es desi res a la partida.</li>
+      <li><b>Proves:</b> <code>proves/tots.sh</code> també juga els reptes del simulador.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in" style="counter-reset:q">
+    <h2>El que s'ha decidit</h2>
+    <p class="lead" style="margin-bottom:22px">El 7 de desembre: camí <em>C</em>, amb el simulador, els pedaços de la Vet i un render de fons per a cada estació (Moll 7, Rovell i el far).</p>
+    <h3 style="margin-bottom:12px">Les preguntes</h3>
+    <div class="q"><b>Quin camí: A, B o C?</b> Recomano el C.</div>
+    <div class="q"><b>El simulador, el fem?</b> Recomano que sí, i que sigui el primer sistema nou.</div>
+    <div class="q"><b>Pedaços de la Vet: sí o no?</b> Serien cosmètics i de franc, sense que el dany duri de debò.</div>
+    <div class="q"><b>Un render de fons per a cada estació (Rovell, el far)?</b> Cada un són unes quantes hores de Blender. També es poden fer només per a les estacions grans.</div>
+  </div>
+</section>
+
+</body>
+</html>

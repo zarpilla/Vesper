@@ -12,7 +12,7 @@ nj "$(cat helpers.js)" >/dev/null
 nj "$(cat autopilot.js)" >/dev/null
 nj "const g=__vesper; g.start(); 'ok'" >/dev/null
 sleep 1
-nj "const g=__vesper; if (g.state==='sala' && g.sala) { g.sala.estat.indicatiu='Gavina'; g.sala.busy=false; g.sala.use('gavina'); } AP.reset(); 'ok'" >/dev/null
+nj "AP.reset(); 'ok'" >/dev/null
 t=0
 while [ $t -lt $MAX ]; do
   R=$(nj "AP.corre(30)")

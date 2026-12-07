@@ -74,12 +74,6 @@
     <button id="introsalta" type="button">Salta la intro ›</button>
   </div>
 
-  <div id="sala" class="hidden">
-    <div id="salanom"></div>
-    <div id="salawrap"><canvas id="salacv"></canvas><div id="salahover"></div></div>
-    <div id="salapanel"><div id="salatext"></div><div id="salaopcions" class="hidden"></div></div>
-  </div>
-
   <div id="tria" class="overlay hidden">
     <div class="card">
       <p class="sub">Decideixes tu</p>
@@ -90,27 +84,31 @@
   </div>
 
   <div id="hangar" class="hidden" role="dialog" aria-labelledby="hgnom">
+    <div id="hgfons" aria-hidden="true"></div>
     <header class="hghead">
       <div><p class="sub">Hangar</p><h1 id="hgnom"></h1></div>
+      <div id="hgpluja" title="La Kessel ven la pluja que ja no caurà"></div>
       <div id="hgcompte"></div>
       <button class="go" id="hgsurt" type="button">Enlaira't</button>
     </header>
     <p id="hgavis" class="hidden"></p>
     <div class="hgcos">
       <section class="hgnau">
-        <canvas id="hgcv" aria-label="La nau, en gran (arrossega per girar-la)"></canvas>
-        <div class="hgfitxa">
-          <h2 id="hgnaunom"></h2>
-          <p class="sub" id="hgnaurol"></p>
-          <p id="hgnaudesc"></p>
-          <div id="hgbarres"></div>
-          <div id="hgcaps"></div>
-          <div id="hgranures"></div>
+        <div class="hgescena">
+          <canvas id="hgcv" aria-label="La nau, en gran (arrossega per girar-la)"></canvas>
+          <div class="hgetiqueta"><h2 id="hgnaunom"></h2><p class="sub" id="hgnaurol"></p></div>
+          <div id="hgradio" class="hidden" role="log" aria-live="polite"><p id="hgrtext"></p><div id="hgrops"></div></div>
         </div>
       </section>
       <section class="hgdreta">
         <nav id="hgtabs" role="tablist" aria-label="Hangar"></nav>
         <div id="hgpanel"></div>
+        <div id="hgfitxa" class="hgfitxa">
+          <p id="hgnaudesc"></p>
+          <div id="hgbarres"></div>
+          <div id="hgcaps"></div>
+          <div id="hgranures"></div>
+        </div>
       </section>
     </div>
   </div>
@@ -121,7 +119,7 @@
     <div class="card">
       <h2>Pausa</h2>
       <div class="controls" id="controls2"></div>
-      <button class="go" id="continua" type="button">Continua</button>
+      <div class="botons"><button class="go" id="continua" type="button">Continua</button><button class="link hidden" id="surtsim" type="button">Surt del simulador</button></div>
     </div>
   </div>
 
@@ -131,7 +129,7 @@
       <h1 id="fititle"></h1>
       <div id="fistats"></div>
       <p class="note" id="finota"></p>
-      <div class="botons"><button class="go" id="seguent" type="button">Continua el viatge</button><button class="link" id="torna" type="button">Torna al menú</button></div>
+      <div class="botons"><button class="go" id="seguent" type="button">Continua el viatge</button><button class="go hidden" id="tornahi" type="button">Torna-hi</button><button class="link" id="torna" type="button">Torna al menú</button></div>
     </div>
   </div>
 </div>

@@ -850,6 +850,33 @@ export class World {
     this.rutes[corredor.id] = corredor;
     this.llocs['corredor-ferrum'] = { pos: corredor.punts[0]!.clone(), radi: 40 };
 
+    // El simulador (els reptes de l'hangar): un camp de proves per damunt del cinturó, on no hi ha res.
+    const simA = new THREE.Vector3(0, 1600, 600);
+    const anells = new Ruta('sim-anells', Array.from({ length: 12 }, (_, i) => simA.clone().add(new THREE.Vector3(Math.sin(i * 0.8) * 70, Math.sin(i * 0.55) * 45, -i * 120))));
+    s.add(anells.group);
+    this.rutes[anells.id] = anells;
+    this.llocs['sim-anells'] = { pos: simA.clone().add(new THREE.Vector3(0, 0, 260)), radi: 40 };
+    this.llocs['sim-anells-mira'] = { pos: anells.punts[0]!.clone(), radi: 30 };
+    // Les dianes: sis, repartides davant d'on comences (a diferents distàncies i alçades).
+    const simD = new THREE.Vector3(900, 1500, 0);
+    this.llocs['sim-dianes'] = { pos: simD.clone().add(new THREE.Vector3(0, 0, 520)), radi: 50 };
+    this.llocs['sim-dianes-mira'] = { pos: simD.clone(), radi: 50 };
+    for (const [k, x, y, z] of [[1, 0, 0, 200], [2, -160, 60, 60], [3, 170, -50, 20], [4, -60, 140, -160], [5, 240, 90, -220], [6, -260, -90, -300]] as const)
+      this.llocs[`sim-diana${k}`] = { pos: simD.clone().add(new THREE.Vector3(x, y, z)), radi: 30 };
+    // La mànega: comences una mica lluny de la Cantimplora, i t'hi has d'acoblar.
+    this.llocs['sim-manega'] = { pos: new THREE.Vector3(640 + 260, 250 + 70, 2700 - 330), radi: 50 };
+    // Les roques: un camí d'anells pel mig del cinturó (el cinturó s'aparta del camí, i hi ha roques de més als costats).
+    const simR = Array.from({ length: 11 }, (_, i) => {
+      const a = THREE.MathUtils.degToRad(-62 + i * 8), r = 850 + Math.sin(i * 1.7) * 60;
+      return new THREE.Vector3(Math.cos(a) * r, Math.sin(i * 1.3) * 40, Math.sin(a) * r);
+    });
+    const roquesSim = new Ruta('sim-roques', simR);
+    s.add(roquesSim.group);
+    this.rutes[roquesSim.id] = roquesSim;
+    const simR0 = simR[0]!, simRdir = simR0.clone().sub(simR[1]!).normalize();
+    this.llocs['sim-roques'] = { pos: simR0.clone().addScaledVector(simRdir, 200), radi: 40 };
+    this.llocs['sim-roques-mira'] = { pos: simR0.clone(), radi: 30 };
+
     const toHelix = this.helix.position.clone().normalize();
     this.llocs['helix'] = { pos: toHelix.multiplyScalar(1500), radi: 180 };
 
@@ -971,6 +998,7 @@ export class World {
     const n = 260;
     const quins: number[] = [];
     const posats: { p: THREE.Vector3; size: number; sc: THREE.Vector3; q: THREE.Quaternion }[] = [];
+    const r0 = this.roques.length;
     while (posats.length < n) {
       const a = rnd() * Math.PI * 2;
       const r = 420 + rnd() * 900;
@@ -984,6 +1012,32 @@ export class World {
       quins.push(Math.floor(rnd() * geos.length));
       // (la forma fa ≈0,72..1,34 del radi: la col·lisió és una mica més petita que la roca, perquè no faci mal de lluny)
       this.roques.push({ pos: p, r: size * 0.9 });
+    }
+    // El camí del simulador de roques: les del cinturó que hi toquen se n'aparten (fora), i se n'hi posen de més als
+    // costats i entre anell i anell, perquè s'hi hagi de fer eslàlom (amb una llavor pròpia: la resta no canvia).
+    const aprop = (p: THREE.Vector3, marge: number) => simR.some((b, i) => i > 0 && segEsfera(simR[i - 1]!, b, p, marge));
+    for (let i = posats.length - 1; i >= 0; i--)
+      if (aprop(posats[i]!.p, posats[i]!.size + 30)) {
+        posats.splice(i, 1);
+        quins.splice(i, 1);
+        this.roques.splice(r0 + i, 1);
+      }
+    let llavor = 917;
+    const rs = () => ((llavor = (llavor * 48271) % 2147483647) / 2147483647);
+    for (let i = 1; i < simR.length; i++) {
+      const a = simR[i - 1]!, b = simR[i]!, dir = b.clone().sub(a).normalize();
+      const lat = new THREE.Vector3(0, 1, 0).cross(dir).normalize(), up = dir.clone().cross(lat).normalize();
+      for (let k = 0; k < 4; k++) {
+        const size = 8 + rs() * 14;
+        const costat = k % 2 ? 1 : -1;
+        const t = 0.2 + rs() * 0.6;
+        const p = a.clone().lerp(b, t).addScaledVector(lat, costat * (size + 26 + rs() * 22)).addScaledVector(up, (rs() - 0.5) * 50);
+        if (aprop(p, size * 0.9 + 24)) continue;
+        const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rs() * 6, rs() * 6, rs() * 6));
+        posats.push({ p, size, sc: new THREE.Vector3(size, size * (0.7 + rs() * 0.5), size * (0.8 + rs() * 0.4)), q });
+        quins.push(Math.floor(rs() * geos.length));
+        this.roques.push({ pos: p, r: size * 0.9 });
+      }
     }
     // Les de l'escull de la Gris: més juntes, i grosses, perquè s'hi pugui amagar una Gavina.
     const amagatall = this.llocs['gris-cantimplora']!.pos;

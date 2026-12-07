@@ -1,0 +1,100 @@
+{
+  "id": "sim-dianes",
+  "temporada": "simulador",
+  "numero": 5,
+  "titol": "Dianes",
+  "resum": "Sis dianes velles de la Junta, quietes, a diferents distàncies. Apunta i dispara. Aquí sí: són de llauna.",
+  "simulador": {
+    "or": 35,
+    "plata": 50,
+    "bronze": 75,
+    "merit": 1
+  },
+  "inici": {
+    "lloc": "sim-dianes",
+    "mirant": "sim-dianes-mira",
+    "radio": [
+      "sim-iri-dianes"
+    ]
+  },
+  "nau": {
+    "nivell": 1,
+    "cal": [
+      "canons"
+    ]
+  },
+  "cadires": [
+    {
+      "rol": "pilot",
+      "bot": null
+    }
+  ],
+  "armes": true,
+  "blancs": [
+    {
+      "id": "diana1",
+      "lloc": "sim-diana1",
+      "nom": "Diana 1",
+      "vida": 40,
+      "radi": 14,
+      "model": "antena",
+      "mirant": "sim-dianes"
+    },
+    {
+      "id": "diana2",
+      "lloc": "sim-diana2",
+      "nom": "Diana 2",
+      "vida": 40,
+      "radi": 14,
+      "model": "antena",
+      "mirant": "sim-dianes"
+    },
+    {
+      "id": "diana3",
+      "lloc": "sim-diana3",
+      "nom": "Diana 3",
+      "vida": 40,
+      "radi": 14,
+      "model": "antena",
+      "mirant": "sim-dianes"
+    },
+    {
+      "id": "diana4",
+      "lloc": "sim-diana4",
+      "nom": "Diana 4",
+      "vida": 40,
+      "radi": 14,
+      "model": "antena",
+      "mirant": "sim-dianes"
+    },
+    {
+      "id": "diana5",
+      "lloc": "sim-diana5",
+      "nom": "Diana 5",
+      "vida": 40,
+      "radi": 14,
+      "model": "antena",
+      "mirant": "sim-dianes"
+    },
+    {
+      "id": "diana6",
+      "lloc": "sim-diana6",
+      "nom": "Diana 6",
+      "vida": 40,
+      "radi": 14,
+      "model": "antena",
+      "mirant": "sim-dianes"
+    }
+  ],
+  "reaparicio": "sim-dianes",
+  "fases": [
+    {
+      "id": "dianes",
+      "objectiu": "Destrueix les sis dianes.",
+      "fetQuan": {
+        "destruits": "diana"
+      }
+    }
+  ],
+  "enAcabar": []
+}

@@ -13,6 +13,23 @@ export const MISSIONS = Object.values(import.meta.glob('../../game/missions/*.js
   (a, b) => Number(esEncarrec(a)) - Number(esEncarrec(b)) || a.numero - b.numero || a.id.localeCompare(b.id),
 );
 
+/**
+ * Els reptes del simulador (game/simulador/*.json): missions curtes per aprendre a volar. No compten a la temporada (ni
+ * al diari ni al tauler); es guarda el millor temps i la medalla (`Missio.simulador`).
+ */
+export const SIMS = Object.values(import.meta.glob('../../game/simulador/*.json', { eager: true, import: 'default' }) as Record<string, Missio>).sort(
+  (a, b) => a.numero - b.numero,
+);
+
+/** La medalla d'un temps (null si no n'hi ha cap). */
+export function medalla(m: Missio, temps: number): Medalla | null {
+  const s = m.simulador;
+  if (!s) return null;
+  return temps <= s.or ? 'or' : temps <= s.plata ? 'plata' : temps <= s.bronze ? 'bronze' : null;
+}
+
+export const NOM_MEDALLA: Record<Medalla, string> = { or: 'Or', plata: 'Plata', bronze: 'Bronze' };
+
 export function esEncarrec(m: Missio) {
   return m.tipus === 'encarrec';
 }
@@ -54,7 +71,15 @@ export interface Temporada {
   diari: EntradaDiari[];
   /** Quan t'ha capturat la Kessel l'últim cop (per al missatge de l'hangar). */
   capturada?: string | null;
+  /** Les converses de l'hangar que ja han sortit (game/converses.json). */
+  converses?: string[];
+  /** La nau (l'id) que ha tornat tocada d'una missió: la Vet l'arregla i pregunta si hi posa un pedaç. */
+  pedac?: string | null;
+  /** El simulador: el millor temps de cada repte, i la millor medalla. */
+  simulador?: Record<string, { temps: number; medalla: Medalla | null }>;
 }
+
+export type Medalla = 'or' | 'plata' | 'bronze';
 
 export const TEMP_KEY = 'vesper.temporada';
 
@@ -74,6 +99,19 @@ export function carregaTemporada(): Temporada {
     tp.activa = n.id;
   }
   return tp;
+}
+
+/**
+ * La pluja a futurs de la Kessel (el rètol de l'hangar): la Kessel no ven l'aire, ven la pluja que ja no caurà. Puja
+ * a cada missió (la Draga treballa) i baixa quan la Junta la para: «Vuit vàlvules» (`draga`) i «La gola» (`gola`).
+ */
+export function preuPluja(tp: Temporada): { preu: number; puja: boolean } {
+  const fetes = tp.fetes.filter((id) => MISSIONS.some((m) => m.id === id && !esEncarrec(m)));
+  let preu = 0.42 + fetes.length * 0.05;
+  if (tp.fetes.includes('draga')) preu *= 0.7;
+  if (tp.fetes.includes('gola')) preu *= 0.6;
+  const darrera = fetes[fetes.length - 1];
+  return { preu, puja: darrera !== 'draga' && darrera !== 'gola' };
 }
 
 export function desaTemporada(tp: Temporada) {

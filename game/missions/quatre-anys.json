@@ -6,7 +6,6 @@
   "estacio": "moll7",
   "titol": "missio.quatre-anys.titol",
   "resum": "missio.quatre-anys.resum",
-  "sala": "terra2-hangar",
   "inici": {
     "lloc": "cantimplora",
     "mirant": "corredor-ferrum",
@@ -88,6 +87,16 @@
       "dona": {
         "merit": 1
       }
+    }
+  ],
+  "mostra": [
+    {
+      "etiqueta": "El teu indicatiu",
+      "valor": "{indicatiu}"
+    },
+    {
+      "etiqueta": "Per si de cas",
+      "valor": "{objecteNom}"
     }
   ]
 }

@@ -6,7 +6,8 @@
       { "nau": "gavina" },
       { "nau": "vespa", "merit": 6 },
       { "nau": "tortuga", "merit": 8 }
-    ]
+    ],
+    "fons": "moll7.jpg", "plataforma": [0.24, 0.55, 0.5]
   },
   "rovell": {
     "lloc": "estacio", "aprop": "estacio-aprop",
@@ -15,7 +16,8 @@
       { "nau": "mula" },
       { "nau": "cigonya", "merit": 2 },
       { "nau": "escarabat", "merit": 3 }
-    ]
+    ],
+    "fons": "rovell.jpg", "plataforma": [0.25, 0.49, 0.46]
   },
   "far": {
     "lloc": "far-ferrum", "aprop": "far-ferrum",
@@ -24,6 +26,7 @@
       { "nau": "falzia" },
       { "nau": "llavor" },
       { "nau": "mussol", "merit": 5 }
-    ]
+    ],
+    "fons": "far.jpg", "plataforma": [0.19, 0.62, 0.5]
   }
 }
