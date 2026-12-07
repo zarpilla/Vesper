@@ -78,7 +78,8 @@
     "allDone": "Has fet totes les missions de la història que hi ha. Als taulers de les estacions hi ha encàrrecs, o pots volar lliure.",
     "seat": "{role}: <b>{who}</b>",
     "bot": "{name} (bot)",
-    "confirmRestart": "Tornar a començar la temporada? Es perd el que has fet (l'indicatiu, les decisions, els crèdits)."
+    "confirmRestart": "Tornar a començar la temporada? Es perd el que has fet (l'indicatiu, les decisions, els crèdits).",
+    "notebook": "Al quadern: {title}"
   },
   "countdown": {
     "mouse": "{n} · centra el ratolí"
@@ -213,7 +214,8 @@
     "storyNote": "La història continua amb «{mission}», al tauler {station}. {more}",
     "moreAtBoard": "Hi ha més feina al tauler.",
     "flyToStation": "Vola fins a una estació (Tab, el mapa).",
-    "allDone": "Has fet totes les missions de la història que hi ha, de moment. Als taulers de les estacions hi ha encàrrecs."
+    "allDone": "Has fet totes les missions de la història que hi ha, de moment. Als taulers de les estacions hi ha encàrrecs.",
+    "notebookNote": "Al quadern, «{title}»: {step}."
   },
   "sim": {
     "sub": "Simulador",

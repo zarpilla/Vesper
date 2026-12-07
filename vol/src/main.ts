@@ -32,6 +32,9 @@ import { applyStaticText, character, has, missionKey, radioLine, radioWho, t } f
 import { EscortBrain, GuideBrain, HunterBrain, leadPoint, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel } from './ships';
 import type { BrainCtx, Kind, Ship } from './ships';
 import { World, glowSprite } from './world';
+import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
+import type { Step } from './objectius';
+import { Find } from './troballes';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -334,6 +337,7 @@ class Game {
           world: this.world,
           player: null,
           destination: this.currentDestination(),
+          zone: this.objectiveZone(),
           points: this.mapFleetPoints(),
           title: t('ui.hangar.map.title'),
           legend: t('ui.hangar.map.legend'),
@@ -510,6 +514,8 @@ class Game {
     $('hud').classList.remove('hidden');
     this.state = 'game';
     this.input.reset();
+    // (a l'hangar potser has parlat amb algú: el quadern ha canviat)
+    if (!this.trip && !this.missionDef) this.hud.objective(this.freeObjective());
     // La primera missió: l'Iri i la Vet t'esperen a l'òrbita, amb la Cantimplora (hi apareixes, com abans de la sala).
     const m = this.acceptedMission;
     if (m && m === MISSIONS[0] && !season.done.length && !this.atm.inside) {
@@ -859,6 +865,10 @@ class Game {
   }
 
   private bannerFins = 0;
+  /** Els objectes dels objectius que hi ha ara al món (`objectiu:cosa`), i els segons escoltats de cada antena. */
+  private readonly finds = new Map<string, Find>();
+  private readonly listenT = new Map<string, number>();
+  private scanPing = 0;
   /** Fins quan dura el compte enrere de l'inici (la nau va recta i no es pot governar). */
   private countdownUntil = 0;
   /**
@@ -917,6 +927,12 @@ class Game {
 
   /** Sense missió acceptada: on hi ha feina (la història primer). */
   private freeObjective(): string {
+    // (l'objectiu que segueixes, del quadern, mana)
+    const o = followed(season);
+    if (o) {
+      const step = objectiveStep(season, o);
+      return stateOf(season, o).given ? t('ui.notebook.hud', { step: step.text, title: objectiveTitle(o), count: progress(season, o) }) : `${step.text} · ${objectiveTitle(o)}`;
+    }
     const h = nextStory(season);
     if (h?.station && boardOf(season, h.station).includes(h))
       return t('ui.game.free.story', { station: fromStation(h.station) });
@@ -1233,12 +1249,17 @@ class Game {
       renderLog($('log'), season);
     }
     const acc = m && m === this.acceptedMission;
-    $('menutitle').textContent = m
+    // (sense missió acceptada, si al quadern hi ha un objectiu, és el que toca)
+    const o = TEST || acc || this.newGame ? null : followed(season);
+    if (o) {
+      $('menutitle').textContent = t('ui.game.menu.notebook', { title: objectiveTitle(o) });
+      $('menusummary').textContent = objectiveStep(season, o).text;
+    } else $('menutitle').textContent = m
       ? TEST
         ? missionName(m)
         : t(acc || this.newGame ? 'ui.game.menu.now' : 'ui.game.menu.story', { mission: missionName(m) })
       : t('ui.game.menu.seasonEnd');
-    $('menusummary').textContent = m
+    if (!o) $('menusummary').textContent = m
       ? `${t(missionKey(m.id, 'summary'))}${!TEST && !acc && !this.newGame && m.station ? t('ui.game.menu.atBoard', { station: fromStation(m.station) }) : ''}`
       : t('ui.game.menu.allDone');
     $('seats').innerHTML = (m?.slots ?? [])
@@ -1634,6 +1655,7 @@ class Game {
       }
     }
     this.updateControl(dt);
+    const objectiveWarning = this.updateObjectives(dt, f.interact);
     if (this.bannerFins && now > this.bannerFins && !this.capsule) {
       this.bannerFins = 0;
       this.hud.banner(null);
@@ -1645,7 +1667,7 @@ class Game {
     }
 
     // Les feines (prémer E), i els avisos del que s'està fent.
-    let warning: string | null = routeWarning ?? hoseWarning ?? this.towWarning;
+    let warning: string | null = routeWarning ?? hoseWarning ?? this.towWarning ?? objectiveWarning;
     let red = false;
     let work: string | null = null;
     for (const wi of this.mission?.waitingInteractions ?? []) {
@@ -2127,6 +2149,112 @@ class Game {
     return best;
   }
 
+  /**
+   * On cal anar per un pas d'un objectiu: l'estació (la plataforma), o el lloc. Amb una zona, el centre de la zona, fins
+   * que hi ets: a dins, mana l'escàner.
+   */
+  private stepDestination(step: Step): { pos: THREE.Vector3; label: string } | null {
+    if (step.station) {
+      if (season.station === step.station) return null;
+      const e = STATIONS[step.station];
+      const pad = e?.pads[0];
+      const pos = (pad && this.world.pads[pad]?.pos) ?? (e && this.world.places[e.place]?.pos);
+      return pos ? { pos, label: `${stationName(step.station)} · ${step.text}` } : null;
+    }
+    const z = step.zone ? this.world.places[step.zone] : undefined;
+    if (z) return z.pos.distanceTo(this.player.pos) < z.radius ? null : { pos: z.pos, label: t('ui.notebook.zone', { what: step.text }) };
+    const l = step.place ? this.world.places[step.place] : undefined;
+    return l ? { pos: l.pos, label: step.text } : null;
+  }
+
+  /** La zona de l'objectiu que segueixes, per al mapa (null si no en té). */
+  private objectiveZone(): { pos: THREE.Vector3; radius: number; label: string } | null {
+    if (this.mission || TEST) return null;
+    const o = followed(season);
+    const step = o ? objectiveStep(season, o) : null;
+    const z = step?.zone ? this.world.places[step.zone] : undefined;
+    return z && step ? { pos: z.pos, radius: z.radius, label: step.text } : null;
+  }
+
+  /**
+   * Els objectius del quadern, volant (sense missió): els objectes per trobar (es veuen de prop; a la zona, l'escàner
+   * diu si t'hi acostes; a tocar, es recullen amb E) i les antenes per escoltar (a prop, a poc a poc, i sense cap control
+   * de la Kessel al darrere). Torna l'avís de la part de baix, si n'hi ha.
+   */
+  private updateObjectives(dt: number, interact: boolean): string | null {
+    const p = this.player;
+    const needs = this.mission || TEST || this.sim || this.capsule ? [] : worldNeeds(season);
+    // Els objectes: es posen al món quan cal trobar-los, i se'n treuen quan ja no.
+    const want = new Set(needs.filter((x) => x.n.kind === 'find' && x.n.item && x.n.place).map((x) => `${x.o.id}:${x.n.id}`));
+    for (const [k, f] of this.finds)
+      if (!want.has(k)) {
+        this.world.scene.remove(f.group);
+        this.finds.delete(k);
+      }
+    let scan: { text: string; k: number; hot: boolean } | null = null, warning: string | null = null;
+    for (const { o, n } of needs) {
+      const l = n.place ? this.world.places[n.place] : undefined;
+      if (!l) continue;
+      const id = `${o.id}:${n.id}`;
+      const d = p.pos.distanceTo(l.pos);
+      if (n.kind === 'find') {
+        let f = this.finds.get(id);
+        if (!f && n.item) {
+          f = new Find(n.item, l.pos);
+          this.finds.set(id, f);
+          this.world.scene.add(f.group);
+        }
+        f?.update(dt, this.now);
+        const z = this.world.places[n.zone ?? n.place!] ?? l;
+        const reach = Math.max(z.radius * 1.2, 200);
+        if (d > reach + z.pos.distanceTo(l.pos)) continue;
+        const k = THREE.MathUtils.clamp(1 - d / reach, 0, 1);
+        scan = { text: t('ui.notebook.scan'), k, hot: d < l.radius };
+        // (un pip, cada cop més seguit)
+        this.scanPing -= dt;
+        if (this.scanPing <= 0 && p.alive) {
+          this.so.scan(k);
+          this.scanPing = THREE.MathUtils.lerp(1.6, 0.18, k * k);
+        }
+        if (d < l.radius && p.alive && !this.landed) {
+          warning = t('ui.notebook.pickUp', { key: t(`ui.game.keys.act.${this.input.device}`), what: t(`objectives.${o.id}.needs.${n.id}.title`) });
+          if (interact) this.objectiveNews(gotNeed(season, o, n), l.pos);
+        }
+      } else if (n.kind === 'listen') {
+        const r = n.radius ?? l.radius, total = n.seconds ?? 30;
+        if (d > r * 2.5) continue;
+        let s = this.listenT.get(id) ?? 0;
+        if (d < r) {
+          if (this.control) {
+            s = 0;
+            warning = t('ui.notebook.listenControl');
+          } else if (p.speed > (n.maxSpeed ?? 30)) warning = t('ui.notebook.listenSlow');
+          else s += dt;
+          this.listenT.set(id, s);
+          if (s >= total) {
+            this.listenT.delete(id);
+            this.objectiveNews(gotNeed(season, o, n), p.pos);
+            continue;
+          }
+        }
+        scan = { text: t('ui.notebook.listen', { s: Math.floor(s), total }), k: s / total, hot: d < r };
+      }
+    }
+    if (!needs.length) this.scanPing = 0;
+    this.hud.scanner(scan?.text ?? null, scan?.k ?? 0, scan?.hot ?? false);
+    return warning;
+  }
+
+  /** Una cosa d'un objectiu, feta volant: el cartell, el so, i el HUD al dia. */
+  private objectiveNews(text: string, at: THREE.Vector3) {
+    this.so.piece();
+    this.effects.spawn(at, '#ffd166', 30, 0.5, 1.2);
+    this.hud.banner(text);
+    this.bannerFins = this.now + 3;
+    saveSeasonFlag();
+    if (!this.trip) this.hud.objective(this.freeObjective());
+  }
+
   /** On cal anar ara (per al mapa, el radar i el creuer). */
   private currentDestination(): { pos: THREE.Vector3; label: string } | null {
     if (this.returning) return this.nearestBase();
@@ -2135,8 +2263,11 @@ class Game {
       const l = this.world.places[id];
       return l ? { pos: l.pos, label: t('ui.game.dest.withMission', { place: t(`places.${id}`), mission: t(missionKey(this.trip.id, 'title')) }) } : null;
     }
-    // Sense missió: si la història continua al tauler d'una estació, l'estació (la seva plataforma, per aterrar-hi).
+    // Sense missió: l'objectiu que segueixes; si no n'hi ha, si la història continua al tauler d'una estació, l'estació
+    // (la seva plataforma, per aterrar-hi).
     if (!this.mission && !TEST) {
+      const o = followed(season);
+      if (o) return this.stepDestination(objectiveStep(season, o));
       const h = nextStory(season);
       if (!h?.station || season.station === h.station || !boardOf(season, h.station).includes(h)) return null;
       const e = STATIONS[h.station];
@@ -2584,7 +2715,7 @@ class Game {
     if (!this.draw) return;
     this.radar.draw(this.world, p, points, destination?.pos ?? null);
     const title = this.missionDef ? missionName(this.missionDef) : this.trip ? t('ui.game.map.trip', { mission: missionName(this.trip) }) : t('ui.game.map.free');
-    this.map.draw({ world: this.world, player: p, destination, points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints())], title, time: this.now, stations: TEST ? [] : this.mapStations(null) });
+    this.map.draw({ world: this.world, player: p, destination, zone: this.objectiveZone(), points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints())], title, time: this.now, stations: TEST ? [] : this.mapStations(null) });
   }
 
   /**
@@ -2717,8 +2848,11 @@ class Game {
     $('retry').classList.add('hidden');
     $('end').querySelector('.sub')!.textContent = t(late ? 'ui.game.end.late' : 'ui.game.end.completed');
     $('next').textContent = est ? t('ui.game.end.toHangar', { station: fromStation(est) }) : t('ui.game.end.continueTrip');
+    const fo = TEST ? null : followed(season);
     $('endnote').textContent = TEST
       ? t('ui.game.end.testNote')
+      : fo
+        ? t('ui.game.end.notebookNote', { step: objectiveStep(season, fo).text, title: objectiveTitle(fo) })
       : next
         ? t('ui.game.end.storyNote', {
             mission: t(missionKey(next.id, 'title')),

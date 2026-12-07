@@ -81,6 +81,16 @@ export class Hud {
     this.gas.style.height = `${gas * 100}%`;
   }
 
+  /** L'escàner: el text i com d'a prop (0–1); null l'amaga. `hot`: ja hi ets (o ja s'escolta). */
+  scanner(text: string | null, k = 0, hot = false) {
+    const box = $('scanbox');
+    box.classList.toggle('hidden', text === null);
+    if (text === null) return;
+    box.classList.toggle('hot', hot);
+    $('scanlabel').textContent = text;
+    ($('scanbar').style.width = `${Math.round(Math.max(0, Math.min(1, k)) * 100)}%`);
+  }
+
   far(light: number) {
     this.beaconbar.style.width = `${light}%`;
     this.beaconbar.classList.toggle('low', light < 35);

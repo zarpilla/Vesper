@@ -1,0 +1,239 @@
+/**
+ * Els objectius del quadern (game/objectives/*.json): «Ves a Rovell a trobar la Juana», i allà, tres coses per
+ * aconseguir, en l'ordre que vulguis. N'hi ha sempre un de seguit, com a mínim: surt al HUD i marca la seva zona al
+ * mapa. Quan no n'hi ha cap d'obert, el quadern fa servir la història (la missió que toca, al tauler d'una estació).
+ *
+ * Un objectiu passa per tres estats: obert (cal anar a trobar qui el dona; surt en silueta a l'hangar de la seva
+ * estació), donat (les coses que demana: `needs`) i fet (desbloqueja les missions d'`unlocks`). Cada cosa és d'una
+ * mena:
+ *   - find: un objecte en una zona del món (el mapa marca la zona; l'escàner, el punt). Amb `bring`, cal portar-lo a
+ *     qui ha donat l'objectiu.
+ *   - meet: parlar amb algú a l'hangar d'una estació. Amb `job`, abans et demana un favor: un encàrrec del tauler.
+ *   - listen: estar-se a prop d'un lloc uns segons, a poc a poc i sense cap control de la Kessel al darrere.
+ *
+ * Les converses (`talks`) són línies, sense opcions: qui les diu és al JSON de l'objectiu, i el text, a
+ * game/text/<idioma>/objectives/<id>.json (`talks.<conversa>.<n>`). Es diuen per la ràdio de l'hangar (converses.ts).
+ */
+import { NODES } from './converses';
+import type { Line } from './converses';
+import { MISSIONS, missionName, toStation } from './partida';
+import type { Season } from './partida';
+import { character, has, t } from './text';
+
+export interface Need {
+  id: string;
+  kind: 'find' | 'meet' | 'listen';
+  /** find: l'objecte (el model que es veu al món). */
+  item?: string;
+  /** find, listen: el punt exacte (un lloc del món). */
+  place?: string;
+  /** El lloc que es marca al mapa (la zona on buscar). */
+  zone?: string;
+  /** find: cal portar-lo a qui ha donat l'objectiu. */
+  bring?: boolean;
+  /** meet: qui, i a quina estació. */
+  who?: string;
+  at?: string;
+  /** meet: l'encàrrec que demana abans (una missió). */
+  job?: string;
+  /** listen: a quants metres del lloc, quants segons, i a quina velocitat com a molt. */
+  radius?: number;
+  seconds?: number;
+  maxSpeed?: number;
+  /** La nau que hi va bé (només és un consell, al quadern). */
+  advice?: string;
+}
+
+export interface Objective {
+  id: string;
+  kind: 'story' | 'side';
+  opens?: { done?: string[] };
+  giver: { who: string; at: string };
+  needs: Need[];
+  /** Qui diu cada línia de cada conversa (null: la narradora). */
+  talks: Record<string, (string | null)[]>;
+  unlocks?: string[];
+}
+
+/** El que porta la partida de cada objectiu. */
+export interface ObjectiveState {
+  /** Ja te l'han donat (has parlat amb qui el dona). */
+  given?: boolean;
+  /** Les coses fetes. */
+  got: string[];
+  /** Els objectes que portes a bord (els `find` amb `bring`, abans de lliurar-los). */
+  carry: string[];
+  /** Les persones que ja t'han demanat el favor (`meet` amb `job`). */
+  asked: string[];
+  done?: boolean;
+}
+
+export const OBJECTIVES: Objective[] = Object.values(import.meta.glob('../../game/objectives/*.json', { eager: true, import: 'default' }) as Record<string, Objective>);
+
+const key = (o: Objective, ...path: string[]) => ['objectives', o.id, ...path].join('.');
+export const objectiveTitle = (o: Objective) => t(key(o, 'title'));
+export const needTitle = (o: Objective, n: Need) => t(key(o, 'needs', n.id, 'title'));
+
+/** Les converses de les persones, com a nodes de la ràdio de l'hangar (`obj:<objectiu>:<conversa>`). */
+for (const o of OBJECTIVES)
+  for (const [k, who] of Object.entries(o.talks)) NODES[`obj:${o.id}:${k}`] = { lines: who.map((w, i): Line => [w, key(o, 'talks', k, String(i))]) };
+
+export function stateOf(tp: Season, o: Objective): ObjectiveState {
+  tp.objectives ??= {};
+  return (tp.objectives[o.id] ??= { got: [], carry: [], asked: [] });
+}
+
+/** Si un objectiu ja ha sortit (les missions que demana, fetes). */
+export function isOpen(tp: Season, o: Objective): boolean {
+  return (o.opens?.done ?? []).every((id) => tp.done.includes(id));
+}
+
+/** Els objectius oberts o donats, encara no fets (la història primer). */
+export function activeObjectives(tp: Season): Objective[] {
+  return OBJECTIVES.filter((o) => isOpen(tp, o) && !tp.objectives?.[o.id]?.done).sort((a, b) => Number(a.kind !== 'story') - Number(b.kind !== 'story'));
+}
+
+/** L'objectiu que se segueix (el triat al quadern, o el primer). */
+export function followed(tp: Season): Objective | null {
+  const act = activeObjectives(tp);
+  return act.find((o) => o.id === tp.follow) ?? act[0] ?? null;
+}
+
+/** Si una cosa ja és feta (o, si s'ha de portar, si ja és a bord). */
+export const needDone = (s: ObjectiveState, n: Need) => s.got.includes(n.id);
+const allGot = (o: Objective, s: ObjectiveState) => o.needs.every((n) => s.got.includes(n.id));
+
+/** Què toca ara d'una cosa: on cal anar i què s'hi fa. */
+export interface Step {
+  /** El text del HUD i del quadern. */
+  text: string;
+  /** On (l'estació, per aterrar-hi), o el lloc del món. */
+  station?: string;
+  place?: string;
+  /** El lloc que es marca al mapa com a zona. */
+  zone?: string;
+}
+
+/** El que cal fer ara per una cosa no feta encara. */
+export function needStep(tp: Season, o: Objective, n: Need): Step {
+  const s = stateOf(tp, o);
+  if (n.kind === 'find') {
+    if (s.carry.includes(n.id)) return { text: t(key(o, 'needs', n.id, 'carry')), station: o.giver.at };
+    return { text: needTitle(o, n), place: n.place, zone: n.zone ?? n.place };
+  }
+  if (n.kind === 'meet') {
+    if (n.job && s.asked.includes(n.id) && !tp.done.includes(n.job)) {
+      const m = MISSIONS.find((x) => x.id === n.job);
+      if (has(key(o, 'needs', n.id, 'job'))) return { text: t(key(o, 'needs', n.id, 'job')), station: m?.station ?? n.at };
+      return { text: t('ui.notebook.doJob', { mission: m ? missionName(m) : n.job, station: m?.station ? toStation(m.station) : '' }), station: m?.station ?? n.at };
+    }
+    return { text: needTitle(o, n), station: n.at };
+  }
+  return { text: needTitle(o, n), place: n.place, zone: n.zone ?? n.place };
+}
+
+/** El pas que toca d'un objectiu (el de la primera cosa que falta, o tornar a qui te l'ha donat). */
+export function objectiveStep(tp: Season, o: Objective): Step {
+  const s = stateOf(tp, o);
+  if (!s.given) return { text: t(key(o, 'meet')), station: o.giver.at };
+  if (allGot(o, s)) return { text: t(key(o, 'back')), station: o.giver.at };
+  // (primer el que portes a bord: és el que tens més a mà)
+  const carrying = o.needs.find((n) => s.carry.includes(n.id));
+  const n = carrying ?? o.needs.find((x) => !s.got.includes(x.id))!;
+  return needStep(tp, o, n);
+}
+
+/** «1 de 3». */
+export function progress(tp: Season, o: Objective): string {
+  const s = stateOf(tp, o);
+  return t('ui.notebook.count', { n: o.needs.filter((n) => s.got.includes(n.id) && !s.carry.includes(n.id)).length, total: o.needs.length });
+}
+
+/** Una persona a l'hangar d'una estació: qui és i la conversa que té. */
+export interface Person {
+  who: string;
+  name: string;
+  color: string;
+  objective: Objective;
+  talk: string;
+  /** Té una cosa nova per dir (no la de «encara falta»). */
+  news: boolean;
+}
+
+/** Les persones que hi ha a l'hangar d'una estació, ara. */
+export function peopleAt(tp: Season, station: string): Person[] {
+  const out: Person[] = [];
+  const add = (who: string, o: Objective, talk: string, news: boolean) => {
+    if (!o.talks[talk]) return;
+    const c = character(who);
+    out.push({ who, name: c?.name ?? who, color: c?.color ?? '#fff', objective: o, talk, news });
+  };
+  for (const o of activeObjectives(tp)) {
+    const s = stateOf(tp, o);
+    if (o.giver.at === station) {
+      const bring = o.needs.find((n) => s.carry.includes(n.id));
+      if (!s.given) add(o.giver.who, o, 'open', true);
+      else if (bring) add(o.giver.who, o, `bring-${bring.id}`, true);
+      else if (allGot(o, s)) add(o.giver.who, o, 'done', true);
+      else add(o.giver.who, o, 'wait', false);
+    }
+    if (!s.given) continue;
+    for (const n of o.needs) {
+      if (n.kind !== 'meet' || n.at !== station || s.got.includes(n.id)) continue;
+      const who = n.who!;
+      if (n.job && !tp.done.includes(n.job)) add(who, o, s.asked.includes(n.id) ? `${who}-wait` : `${who}-ask`, !s.asked.includes(n.id));
+      else add(who, o, `${who}-done`, true);
+    }
+  }
+  return out;
+}
+
+/** Has parlat amb una persona: el que canvia a la partida. Torna el text de l'avís, si n'hi ha. */
+export function talked(tp: Season, p: Person): string | null {
+  const o = p.objective, s = stateOf(tp, o);
+  if (p.talk === 'open') {
+    s.given = true;
+    tp.follow ??= o.id;
+    return t('ui.notebook.noted', { title: objectiveTitle(o) });
+  }
+  if (p.talk.startsWith('bring-')) {
+    const id = p.talk.slice('bring-'.length);
+    s.carry = s.carry.filter((x) => x !== id);
+    return t('ui.notebook.delivered', { what: needTitle(o, o.needs.find((n) => n.id === id)!), count: progress(tp, o) });
+  }
+  if (p.talk === 'done') {
+    s.done = true;
+    if (tp.follow === o.id) tp.follow = null;
+    return t('ui.notebook.done', { title: objectiveTitle(o) });
+  }
+  const n = o.needs.find((x) => x.kind === 'meet' && x.who === p.who);
+  if (!n) return null;
+  if (p.talk.endsWith('-ask')) {
+    s.asked.push(n.id);
+    return null;
+  }
+  if (p.talk.endsWith('-done')) return got(tp, o, n);
+  return null;
+}
+
+/** Una cosa feta (o, si s'ha de portar, a bord). Torna el text de l'avís. */
+export function got(tp: Season, o: Objective, n: Need): string {
+  const s = stateOf(tp, o);
+  if (!s.got.includes(n.id)) s.got.push(n.id);
+  if (n.bring && !s.carry.includes(n.id)) {
+    s.carry.push(n.id);
+    return t('ui.notebook.found', { what: needTitle(o, n) });
+  }
+  return t('ui.notebook.got', { what: needTitle(o, n), count: progress(tp, o) });
+}
+
+/** Les coses del món que ara es poden fer volant (els find i listen dels objectius donats). */
+export function worldNeeds(tp: Season): { o: Objective; n: Need }[] {
+  const out: { o: Objective; n: Need }[] = [];
+  for (const o of activeObjectives(tp)) {
+    const s = stateOf(tp, o);
+    if (!s.given) continue;
+    for (const n of o.needs) if ((n.kind === 'find' || n.kind === 'listen') && !s.got.includes(n.id)) out.push({ o, n });
+  }
+  return out;
+}

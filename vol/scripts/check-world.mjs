@@ -160,6 +160,43 @@ function checkMission(file, m) {
 }
 for (const dir of ['missions', 'simulator']) for (const [id, m] of jsons(dir)) checkMission(`${dir}/${id}.json`, m);
 
+// ─── Els objectius del quadern ───────────────────────────────────────────────
+
+const characters = read('characters.json');
+const missionIds = new Set(jsons('missions').map(([id]) => id));
+for (const [id, o] of jsons('objectives')) {
+  const where = `objectives/${id}.json`;
+  if (o.id !== id) fail(where, `l'id és «${o.id}» (el fitxer s'hauria de dir ${o.id}.json)`);
+  const station = (s, what) => stations[s] || fail(where, `${what}: l'estació no és a stations.json: ${s}`);
+  const who = (w, what) => characters[w] || fail(where, `${what}: el personatge no és a characters.json: ${w}`);
+  const mission = (m, what) => missionIds.has(m) || fail(where, `${what}: la missió no hi és: ${m}`);
+  station(o.giver.at, 'qui el dona');
+  who(o.giver.who, 'qui el dona');
+  for (const m of o.opens?.done ?? []) mission(m, 'opens');
+  for (const m of o.unlocks ?? []) mission(m, 'unlocks');
+  // Les converses que farà servir el joc (vegeu `peopleAt` a vol/src/objectius.ts).
+  const talks = new Set(['open', 'wait', 'done']);
+  for (const n of o.needs) {
+    const what = `la cosa «${n.id}»`;
+    if (!['find', 'meet', 'listen'].includes(n.kind)) fail(where, `${what}: mena desconeguda: ${n.kind}`);
+    for (const k of ['place', 'zone']) if (n[k] && !places.has(n[k])) fail(where, `${what}: el lloc no hi és: ${n[k]}`);
+    if (n.kind !== 'meet' && !n.place) fail(where, `${what}: li falta «place»`);
+    if (n.kind === 'meet') {
+      station(n.at, what);
+      who(n.who, what);
+      if (n.job) {
+        mission(n.job, what);
+        talks.add(`${n.who}-ask`).add(`${n.who}-wait`);
+      }
+      talks.add(`${n.who}-done`);
+    }
+    if (n.bring) talks.add(`bring-${n.id}`);
+    if (n.advice && !fleetShips.has(n.advice)) fail(where, `${what}: la nau del consell no és a fleet.json: ${n.advice}`);
+  }
+  for (const k of talks) if (!o.talks?.[k]) fail(where, `falta la conversa «${k}»`);
+  for (const k of Object.keys(o.talks ?? {})) if (!talks.has(k)) fail(where, `la conversa «${k}» no la diu ningú`);
+}
+
 if (errors.length) {
   console.error(`El món té ${errors.length} ${errors.length === 1 ? 'problema' : 'problemes'}:`);
   for (const e of errors) console.error(`  - ${e}`);

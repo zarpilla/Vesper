@@ -37,6 +37,8 @@ export interface MapView {
   /** La nau, si vols (en vol); a l'hangar no n'hi ha: hi ha l'estació on ets (`here`). */
   player: Ship | null;
   destination: { pos: THREE.Vector3; label: string } | null;
+  /** La zona de l'objectiu que segueixes (on buscar): un cercle ratllat. */
+  zone?: { pos: THREE.Vector3; radius: number; label: string } | null;
   points: MapPoint[];
   title: string;
   legend: string;
@@ -68,7 +70,7 @@ export class SystemMap {
 
 /** El mapa del sistema en un canvas: el de Tab, en vol, i el de la pestanya Mapa de l'hangar. */
 export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
-  const { world, player, destination, points, title, legend, time, stations } = v;
+  const { world, player, destination, zone, points, title, legend, time, stations } = v;
   const dpr = Math.min(devicePixelRatio, 2);
   const W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
@@ -191,6 +193,27 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     g.fillText(p.label, x + (right ? -10 : 10), y + 15);
   }
 
+  // La zona de l'objectiu: un cercle ratllat que gira a poc a poc (el punt exacte, al mapa no hi és).
+  if (zone) {
+    const zx = px(zone.pos.x), zy = py(zone.pos.z), zr = Math.max(14, zone.radius * k);
+    g.fillStyle = 'rgba(255, 209, 102, 0.1)';
+    g.beginPath();
+    g.arc(zx, zy, zr, 0, Math.PI * 2);
+    g.fill();
+    g.strokeStyle = 'rgba(255, 209, 102, 0.85)';
+    g.lineWidth = 1.5;
+    g.setLineDash([5, 5]);
+    g.lineDashOffset = -time * 8;
+    g.stroke();
+    g.setLineDash([]);
+    g.lineDashOffset = 0;
+    g.lineWidth = 1;
+    if (!destination) {
+      g.fillStyle = '#ffd166';
+      g.textAlign = zx > W - 200 ? 'right' : 'left';
+      g.fillText(zone.label, zx + (zx > W - 200 ? -(zr + 6) : zr + 6), zy);
+    }
+  }
   // On cal anar: un rombe que batega, i la línia des de la nau.
   const from = player?.pos ?? stations.find((e) => e.here)?.pos;
   if (destination) {

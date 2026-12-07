@@ -12,7 +12,9 @@
     "rovell-path": {"pos": [-1050, -90, -760], "radius": 320},
     "drifting-capsule": {"pos": [560, -40, 1180], "radius": 60},
     "lost-tank": {"pos": [-380, 70, 1240], "radius": 60},
-    "helix": {"pos": [806.434, 161.287, -1254.453], "radius": 180}
+    "helix": {"pos": [806.434, 161.287, -1254.453], "radius": 180},
+    "old-valve": {"pos": [-1058, 74, 509], "radius": 30},
+    "old-valve-zone": {"pos": [-900, 60, 640], "radius": 480}
   },
   "models": [
     {

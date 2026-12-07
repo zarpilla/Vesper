@@ -6,6 +6,7 @@
 import { CLASSES, STATIONS, SIM_HOUR, licenseHours, whyNot } from './flota';
 import type { OwnShip } from './flota';
 import type { Mission } from './mission';
+import type { ObjectiveState } from './objectius';
 import { has, missionKey, t } from './text';
 
 /** Les missions (game/missions/*.json): primer les de la història, per ordre; després els encàrrecs. */
@@ -105,7 +106,16 @@ export interface Season {
    * `Mission.acts`). S'esborra en acabar-la.
    */
   progress?: Record<string, { act: number; destroyed: string[] }>;
+  /** Els objectius del quadern (vegeu objectius.ts). */
+  objectives?: Record<string, ObjectiveState>;
+  /** L'objectiu que segueixes (null o absent: el primer). */
+  follow?: string | null;
 }
+
+/** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */
+const LOCKS = new Map<string, string>();
+for (const o of Object.values(import.meta.glob('../../game/objectives/*.json', { eager: true, import: 'default' }) as Record<string, { id: string; unlocks?: string[] }>))
+  for (const m of o.unlocks ?? []) LOCKS.set(m, o.id);
 
 export type Medal = 'gold' | 'silver' | 'bronze';
 
@@ -184,6 +194,8 @@ export function missionStatus(tp: Season, m: Mission): { state: MissionStatus; r
     const x = MISSIONS.find((y) => y.id === id);
     return { state: 'locked', reason: t('ui.season.locked.first', { mission: x ? missionName(x) : id }) };
   }
+  const lock = LOCKS.get(m.id);
+  if (lock && !tp.objectives?.[lock]?.done) return { state: 'locked', reason: t('ui.season.locked.objective', { title: t(`objectives.${lock}.title`) }) };
   if ((m.requires?.merit ?? 0) > tp.merit) return { state: 'locked', reason: t('ui.season.locked.merit', { merit: m.requires!.merit!, have: tp.merit }) };
   return { state: 'available' };
 }

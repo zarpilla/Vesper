@@ -10,7 +10,8 @@
   "locked": {
     "first": "Primer: {mission}",
     "merit": "Cal mèrit {merit} (en tens {have})",
-    "shipLicense": "Sense llicència ({have} de {need} h de simulador)"
+    "shipLicense": "Sense llicència ({have} de {need} h de simulador)",
+    "objective": "Abans, al quadern: {title}"
   },
   "stats": {
     "speed": "Velocitat",

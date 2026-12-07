@@ -10,7 +10,7 @@
  * missions/<id>.json: `title`, `summary`, `objectives.<fase>` per a cada fase, `choices.<fase>.question` i una opció per
  * a cada opció de la decisió, `objects.<id>.name`, `targets.<id>`, `acts.<id>`, `show.<valor>`, i que les línies de ràdio que diu
  * existeixin (a la missió o a radio.json). Les converses (game/conversations.json) demanen el text de cada línia i de
- * cada opció; els personatges que parlen, el seu nom; les naus, estacions, mòduls i accions, el seu.
+ * cada opció; els objectius (game/objectives), el títol, els passos, les coses i les converses; els personatges que parlen, el seu nom; les naus, estacions, mòduls i accions, el seu.
  * Surt amb 1 si falta alguna cosa.
  */
 import fs from 'node:fs';
@@ -92,6 +92,23 @@ function required() {
         if (who) need(`characters.${who}`, from);
       });
     });
+  }
+  // Els objectius del quadern: el títol, els passos, cada cosa, i cada línia de cada conversa (vegeu vol/src/objectius.ts).
+  for (const f of fs.readdirSync(path.join(GAME, 'objectives')).filter((x) => x.endsWith('.json'))) {
+    const o = read(path.join(GAME, 'objectives', f));
+    const from = `objectives/${f}`;
+    const k = (...p) => ['objectives', o.id, ...p].join('.');
+    for (const x of ['title', 'meet', 'back']) need(k(x), from);
+    for (const n of o.needs) {
+      need(k('needs', n.id, 'title'), from);
+      need(k('needs', n.id, 'hint'), from);
+      if (n.bring) need(k('needs', n.id, 'carry'), from);
+    }
+    for (const [talk, who] of Object.entries(o.talks))
+      who.forEach((w, i) => {
+        need(k('talks', talk, String(i)), from);
+        if (w) need(`characters.${w}`, from);
+      });
   }
   const fleet = read(path.join(GAME, 'fleet.json'));
   for (const c of Object.keys(fleet.ships)) for (const p of ['name', 'withArticle', 'role', 'desc']) need(`ships.${c}.${p}`, 'fleet.json');

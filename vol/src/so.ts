@@ -395,6 +395,12 @@ export class So {
     [523, 659, 784, 1047].forEach((f, i) => this.to(f, f, 0.9 - i * 0.1, 'triangle', 0.12, i * 0.14));
   }
 
+  /** L'escàner: un pip, més agut com més a prop (`k`, 0–1). */
+  scan(k: number) {
+    const f = 520 + k * 900;
+    this.to(f, f, 0.07, 'sine', 0.05 + k * 0.05);
+  }
+
   /** Un botó, el mapa. */
   click() {
     this.to(1200, 900, 0.05, 'triangle', 0.06);
