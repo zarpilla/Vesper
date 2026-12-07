@@ -3099,7 +3099,9 @@ class Game {
   /** L'objectiu que toca en tornar de la superfície: el de la fase de la missió, el de tornar a una estació o el de sempre. */
   private restoreObjective() {
     const f = this.mission && !this.mission.done ? this.mission.current : null;
-    this.hud.objective(f ? (fill(t(f.objective)) ?? t(f.objective)) : this.returning ? this.returnObjective() : this.freeObjective());
+    // (de camí a una missió acceptada, el viatge: on començar-la)
+    const trip = !f && !this.returning && this.trip ? t('ui.game.trip.objective', { place: t(`places.${this.meet(this.trip)}`) }) : null;
+    this.hud.objective(f ? (fill(t(f.objective)) ?? t(f.objective)) : this.returning ? this.returnObjective() : (trip ?? this.freeObjective()));
   }
 
   /** A la superfície, la feina de la fase que es fa aterrada a la plataforma (p. ex. descarregar), amb el tant per cent. */
