@@ -47,6 +47,9 @@ const TEST = [...MISSIONS, ...SIMS, ...CORNERS].find((m) => m.id === new URLSear
 /** A la prova d'una missió llarga, `?act=2` la comença a l'acte II (com si es reprengués). */
 const TEST_ACT = Math.max(0, Number(new URLSearchParams(location.search).get('act') ?? 1) - 1);
 
+/** Fins on et segueix un control de la Kessel: segons de persecució i metres des d'on t'han trobat. */
+const CONTROL_MAX_T = 60;
+const CONTROL_MAX_D = 3000;
 /** El que la jugadora ha triat (l'indicatiu, què s'ha endut, què ha fet amb en Sis...): es guarda al navegador. */
 const STATE_KEY = 'vesper.state';
 const load = <T>(k: string, def: T): T => {
@@ -255,7 +258,7 @@ class Game {
   /** El que sap fer la nau que pilotes (sigil, remolc, bodega). */
   private extras: Extras = { stealth: 0, tow: 0, hold: 1 };
   /** Un control de la Kessel: guardes que t'aturen quan viatges (si et destrueixen, et capturen la nau). */
-  private control: { run: number; t0: number } | null = null;
+  private control: { run: number; t0: number; from: THREE.Vector3 } | null = null;
   private controlT = 0;
   private captured = false;
   /** Les guardes que has deixat sense motors amb el fibló, a la fase d'ara. */
@@ -2005,7 +2008,9 @@ class Game {
     if (this.control) {
       const hunting = this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === this.control!.run && !(s.brain instanceof RetreatBrain));
       const lost = hunting.every((s) => s.stunned > this.now || (s.brain instanceof HunterBrain && s.brain.lost));
-      if (this.landed || !hunting.length || (lost && this.now - this.lastSeen > 10)) {
+      // No et segueixen gaire: passat un minut, o a 3 km d'on t'han trobat, se'n tornen.
+      const tired = this.now - this.control.t0 > CONTROL_MAX_T || p.pos.distanceTo(this.control.from) > CONTROL_MAX_D;
+      if (this.landed || !hunting.length || tired || (lost && this.now - this.lastSeen > 10)) {
         this.retire(this.control.run + 1);
         this.control = null;
         this.radio.say(['vet-control-outside']);
@@ -2029,7 +2034,7 @@ class Game {
     if (Math.random() > 0.3 * (1 - p.stealth)) return;
     // Surten pel davant: tres guardes que ja et tenen vista.
     const run = 900 + Math.floor(Math.random() * 1000);
-    this.control = { run, t0: this.now };
+    this.control = { run, t0: this.now, from: p.pos.clone() };
     this.lastSeen = this.viewAgo = this.now;
     this.stopCruise(t('ui.game.control.stopCruise'));
     const front = p.pos.clone().addScaledVector(p.forward(), 650).add(new THREE.Vector3(0, 60, 0));

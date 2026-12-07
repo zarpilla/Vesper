@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import { flat, glowSprite } from './world';
 import type { Far, Route } from './world';
 import { instance, markers } from './models';
+import { keepWeather } from './desgast';
 import type { ModelName } from './models';
 
 export interface Controls {
@@ -67,7 +68,8 @@ export function specFor(kind: Kind, level: number): Spec {
     case 'siphon':
       return { maxSpeed: 55, boostSpeed: 55, accel: 25, turn: 0.7, roll: 0.6, shield: 60, hull: 150, regen: 3, fireInterval: 99, damage: 0, radius: 12, spread: 0 };
     case 'guard':
-      return { maxSpeed: 112, boostSpeed: 160, accel: 85, turn: 1.6, roll: 2.2, shield: 0, hull: 42, regen: 0, fireInterval: 0.4, damage: 4, radius: 3.4, spread: 0.045 };
+      // Una mica més lenta que la jugadora: amb el turbo te n'escapes (si no et deixes encalçar).
+      return { maxSpeed: 92, boostSpeed: 150, accel: 85, turn: 1.6, roll: 2.2, shield: 0, hull: 42, regen: 0, fireInterval: 0.4, damage: 4, radius: 3.4, spread: 0.045 };
   }
 }
 
@@ -225,6 +227,7 @@ export function decorateModules(m: Model, modules: string[]) {
           const n = mm.clone();
           n.color.set('#4a4166');
           n.roughness = 1;
+          keepWeather(mm, n);
           mat.set(mm, (x = n));
         }
         mesh.material = x;
@@ -611,8 +614,9 @@ export class HunterBrain implements Brain {
     if (this.look <= 0) {
       this.look = 0.2;
       const d = ship.pos.distanceTo(p.pos);
-      const recent = ctx.now - this.seenAt < 3;
-      // De prop i encara amb la pista, la veu en qualsevol direcció; si l'ha perduda, només pel davant.
+      const recent = ctx.now - this.seenAt < 1.5;
+      // De prop i encara amb la pista (només un moment), la veu en qualsevol direcció; si l'ha perduda, només pel
+      // davant: un gir brusc o una roca la despisten.
       const toP = p.pos.clone().sub(ship.pos).normalize();
       const front = ship.forward().dot(toP) > 0.35;
       // (el sigil de la jugadora: la veuen de més a prop)
