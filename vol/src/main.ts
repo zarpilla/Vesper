@@ -39,6 +39,8 @@ import { CornerMark, Find } from './troballes';
 import { ALL_DROPS, CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, SURFACE_FINDS, controlPost, shown, stormOn, useState } from './descobertes';
 import type { Surface } from './superficie';
 import { Lighthouse } from './fars';
+import { LEVELS, quality } from './quality';
+import type { QualityMode } from './quality';
 import { solveThreads, threadLines } from './fils';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
@@ -298,8 +300,15 @@ class Game {
 
   constructor() {
     const canvas = $('c') as HTMLCanvasElement;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    // La qualitat gràfica (quality.ts): l'antialiàsing és el de quan s'obre el joc; la resolució canvia en marxa.
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.startSpec.antialias, powerPreference: 'high-performance' });
+    quality.firstGuess(this.renderer);
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality.spec.pixelRatio));
+    quality.onChange = () => {
+      this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality.spec.pixelRatio));
+      this.resize();
+      this.paintQuality();
+    };
     this.weapons = new Weapons(this.world.scene);
     this.effects = new Effects(this.world.scene);
     this.input = new Input($('game'), { base: $('tbase'), knob: $('tknob'), boost: $('tboost'), act: $('tact'), cruise: $('tcruise'), map: $('tmap'), sting: $('tsting') });
@@ -1322,6 +1331,7 @@ class Game {
     });
     $('controls').innerHTML = CONTROLS_HTML;
     $('controls2').innerHTML = CONTROLS_HTML;
+    this.paintQuality();
     $('go').addEventListener('click', () => this.start());
     // Tornar a mirar la intro, des del menú (i en acabar, al menú).
     $('introvoice').addEventListener('click', () => {
@@ -1467,6 +1477,26 @@ class Game {
     }
   }
 
+  /** Els botons de la qualitat gràfica, a la pausa: Auto (i el nivell d'ara), Baixa, Mitjana, Alta. */
+  private paintQuality() {
+    const box = $('qualitybtns');
+    box.replaceChildren();
+    for (const m of ['auto', ...LEVELS] as QualityMode[]) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `qbtn${quality.mode === m ? ' on' : ''}`;
+      b.textContent = t(`ui.page.pause.qualityLevel.${m}`);
+      b.addEventListener('click', () => {
+        quality.choose(m);
+        this.paintQuality();
+      });
+      box.append(b);
+    }
+    const now = t(`ui.page.pause.qualityLevel.${quality.level}`);
+    const aa = quality.spec.antialias !== quality.startSpec.antialias || quality.spec.anisotropy !== quality.startSpec.anisotropy;
+    $('qualitynote').textContent = [quality.mode === 'auto' ? t('ui.page.pause.qualityNow', { level: now }) : '', aa ? t('ui.page.pause.qualityReload') : ''].filter(Boolean).join(' ');
+  }
+
   private resize() {
     const w = innerWidth, h = innerHeight;
     this.renderer.setSize(w, h, false);
@@ -1476,6 +1506,8 @@ class Game {
 
   private frame() {
     const t0 = performance.now();
+    // (els fotogrames de vol, per a la qualitat automàtica: vegeu quality.ts)
+    if (this.state === 'game' && !this.hangar.isOpen && document.visibilityState === 'visible') quality.measure((t0 - this.last) / 1000);
     const dt = Math.min(0.05, (t0 - this.last) / 1000);
     this.last = t0;
     this.step(dt);

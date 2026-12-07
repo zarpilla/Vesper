@@ -383,3 +383,11 @@ body.mapopen #hud { visibility: hidden; }
 #cabina .llum.verda { fill: #4aff9a; }
 .hgempty { color: var(--muted); margin: 6px 2px; }
 .hgneeds .hgbtn.small { justify-self: start; padding: 3px 12px; font-size: 13px; margin-top: 2px; }
+
+/* La qualitat gràfica, a la pausa (vegeu quality.ts). */
+#pause .quality { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px; }
+#pause .quality > span { font: 700 14px var(--display); margin-right: 4px; }
+#qualitybtns { display: flex; gap: 6px; }
+.qbtn { padding: 5px 12px; border: 1px solid rgba(159, 216, 255, 0.35); border-radius: 6px; background: rgba(6, 4, 26, 0.5); color: #c8d8ec; font: 600 13px 'IBM Plex Sans', sans-serif; cursor: pointer; }
+.qbtn.on { border-color: #7ef0d0; color: #7ef0d0; background: rgba(126, 240, 208, 0.12); }
+#qualitynote { flex-basis: 100%; margin: 2px 0 0; font-size: 12.5px; }

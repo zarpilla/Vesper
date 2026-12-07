@@ -11,6 +11,7 @@
  * peces). Aquí hi ha com es fa cada cosa. `npm run world:check` comprova que tot el que s'esmenta existeixi.
  */
 import * as THREE from 'three';
+import { quality } from './quality';
 import { instance, markers, materialsNamed, planetTex } from './models';
 import { t } from './text';
 import systemJson from '../../game/world/system.json';
@@ -309,7 +310,8 @@ export function glowSprite(color: THREE.ColorRepresentation, size: number, opaci
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     transparent: true,
-    opacity,
+    // (els halos costen: amb menys qualitat, brillen menys; vegeu quality.ts)
+    opacity: opacity * quality.startSpec.glow,
   });
   const s = new THREE.Sprite(m);
   s.scale.setScalar(size);

@@ -1,6 +1,7 @@
 // Els models fets amb Blender (games/vesper/models/*.glb, vegeu models/blender/). Es carreguen abans de començar;
 // si un no carrega, el joc fa servir les formes simples de ships.ts i world.ts.
 import * as THREE from 'three';
+import { quality } from './quality';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { keepWeather, weather } from './desgast';
 import cantimploraUrl from '../../models/cantimplora.glb?url';
@@ -46,7 +47,7 @@ export async function loadModels(): Promise<void> {
         const t = await tl.loadAsync(url);
         const name = path.split('/').pop()!.replace(/\.(jpg|png)$/, '');
         if (!name.endsWith('-relleu')) t.colorSpace = THREE.SRGBColorSpace;
-        t.anisotropy = 4;
+        t.anisotropy = Math.min(4, quality.startSpec.anisotropy);
         textures.set(name, t);
       } catch (err) {
         console.warn(`No s'ha pogut carregar la textura ${path}`, err);

@@ -17,6 +17,7 @@
  * S'aterra tocant a poc a poc (a la plataforma de la vila, o a terra si és planera); W per tornar-se a enlairar.
  */
 import * as THREE from 'three';
+import { quality } from './quality';
 import type { Frame } from './input';
 import { instance, materialsNamed, planetTex } from './models';
 import type { Ship } from './ships';
@@ -181,7 +182,7 @@ function detailTexture(): THREE.Texture {
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(SIZE / 24, SIZE / 24);
-  t.anisotropy = 8;
+  t.anisotropy = quality.startSpec.anisotropy;
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
@@ -837,7 +838,8 @@ export class Surface {
     const inside = this.wetK > 0 ? smooth(CLOUD_LOW - 120, CLOUD_LOW + 60, cp.y) * smooth(CLOUD_HIGH + 140, CLOUD_HIGH - 40, cp.y) * this.wetK : 0;
     const [n0, f0] = this.weather.fog;
     this.fog.near = n0 * (1 - inside);
-    this.fog.far = f0 + (380 - f0) * inside;
+    // (amb menys qualitat, la boira arriba abans: vegeu quality.ts)
+    this.fog.far = (f0 + (380 - f0) * inside) * quality.spec.fog;
     this.fog.color.set(this.weather.horizon).lerp(CLOUD_COLOR, inside);
     this.skyMat.uniforms.uBlanc!.value = inside * 0.95;
     this.ferrumMat.opacity = 1 - inside;

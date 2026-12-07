@@ -45,7 +45,16 @@
     "title": "Pausa",
     "continue": "Continua",
     "exitSim": "Surt del simulador",
-    "leaveMission": "Deixa-ho aquí (es reprèn a l'{act})"
+    "leaveMission": "Deixa-ho aquí (es reprèn a l'{act})",
+    "quality": "Gràfics",
+    "qualityLevel": {
+      "auto": "Auto",
+      "low": "Baixos",
+      "mid": "Mitjans",
+      "high": "Alts"
+    },
+    "qualityNow": "Ara: {level} (segons com va l'ordinador).",
+    "qualityReload": "L'antialiàsing i les textures canvien en tornar a obrir el joc."
   },
   "end": {
     "sub": "Missió completada",

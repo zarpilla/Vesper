@@ -1,5 +1,6 @@
 /** Trets i explosions, amb grups de peces reutilitzades (res no es crea durant el joc). */
 import * as THREE from 'three';
+import { quality } from './quality';
 import { BOLT_SPEED } from './ships';
 import type { Ship } from './ships';
 import { glowTex } from './world';
@@ -151,7 +152,8 @@ export class Effects {
     this.spawn(pos, '#ffffff', size * 1.2, 0.35, 2.5);
     this.spawn(pos, '#ffb27a', size * 2, 0.9, 2.2);
     this.spawn(pos, '#e0564a', size * 2.6, 1.4, 1.8);
-    for (let i = 0; i < 10; i++) {
+    // (les espurnes, segons la qualitat: vegeu quality.ts)
+    for (let i = 0, n = Math.round(10 * quality.spec.particles); i < n; i++) {
       const v = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize().multiplyScalar(size * (4 + Math.random() * 6));
       this.spawn(pos, i % 2 ? '#ffb27a' : '#ff6a5a', size * 0.5, 0.6 + Math.random() * 0.8, 0.5, v);
     }
