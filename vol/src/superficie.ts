@@ -108,6 +108,7 @@ function ridged(x: number, y: number, oct = 4): number {
   }
   return s / n;
 }
+const _up = new THREE.Vector3();
 const smooth = (a: number, b: number, v: number) => {
   const t = THREE.MathUtils.clamp((v - a) / (b - a), 0, 1);
   return t * t * (3 - 2 * t);
@@ -699,6 +700,13 @@ export class Surface {
     const susp = 1 - lift;
     const pitchIn = p.controls.pitch;
     p.controls.pitch = pitchIn * (0.15 + 0.85 * lift);
+    // (el morro no passa de ~55° amunt o avall: mantenir amunt fa pujar de pressa, no fer loopings; la nau gira amb
+    // inèrcia, així que més enllà s'hi oposa, i al revés si va de cap per avall)
+    const nose = p.forward().y, up = Math.sign(_up.set(0, 1, 0).applyQuaternion(p.obj.quaternion).y) || 1;
+    if (Math.abs(nose) > 0.8) {
+      const back = -Math.sign(nose) * (Math.abs(nose) - 0.8) * 10 * up;
+      p.controls.pitch = back < 0 ? Math.min(p.controls.pitch, back) : Math.max(p.controls.pitch, back);
+    }
     p.controls.roll *= 0.3 + 0.7 * lift;
     p.update(dt, now);
     if (susp > 0.01) {
@@ -707,14 +715,16 @@ export class Surface {
       const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), fh.normalize(), UP));
       p.obj.quaternion.slerp(q, 1 - Math.exp(-dt * 2.5 * susp));
     }
-    // En suspensió, els propulsors aguanten gairebé tot el pes (sense tocar res, baixa a uns 2 m/s; amb càrrega, més
-    // de pressa); amunt/avall hi afegeix o en treu.
-    const push = susp * (G * 0.7 + pitchIn * 6.5);
+    // En suspensió, a prop de terra els propulsors aguanten gairebé tot el pes (sense tocar res, baixa a uns 2 m/s; amb
+    // càrrega, més de pressa); amunt, lluny de terra, aguanten poc i la nau cau (buida, a uns 12 m/s; carregada, a 16,
+    // com una pedra). Amunt/avall hi afegeix o en treu.
+    const air = this.altitude(p.pos) - belly;
+    const high = smooth(80, 400, air);
+    const push = susp * (G * (0.7 - 0.55 * high) + pitchIn * 6.5);
     this.vy += (-G * this.weight * susp + push) * dt;
-    this.vy *= Math.exp(-dt * (0.5 + 2.5 * lift));
+    this.vy *= Math.exp(-dt * (0.5 - 0.25 * high + 2.5 * lift));
     // A prop de terra, el coixí d'aire dels propulsors: no s'hi arriba a més de 2 + 0,3 m/s per metre d'altura (a
     // terra, menys de 5 m/s: s'hi aterra). Només en suspensió (amb velocitat, s'hi pot xocar).
-    const air = this.altitude(p.pos) - belly;
     if (susp > 0.5 && air < 14) this.vy = Math.max(this.vy, -(2 + Math.max(0, air) * 0.3));
     p.obj.position.y += this.vy * dt;
     // A prop de la plataforma i a poc a poc, el raig t'estira cap al centre (com a les estacions).
@@ -789,6 +799,11 @@ export class Surface {
     else if (susp > 0.5)
       r.warning = t('ui.world.surface.hover', { alt, vs: vs.toFixed(1) }) + (dPad < 120 ? t('ui.world.surface.hoverNearPad') : '');
     else if (alt < 60 || dPad < 400) r.warning = t('ui.world.surface.landHint', { alt });
+    // Pujant, i ja amunt: quant falta per sortir a l'espai.
+    if (!outside && vs > 2 && alt > 300 && CEILING - p.pos.y > 0) {
+      const left = t('ui.world.surface.toSpace', { m: Math.round(CEILING - p.pos.y) });
+      r.warning = r.warning ? `${r.warning} · ${left}` : left;
+    }
     return r;
   }
 

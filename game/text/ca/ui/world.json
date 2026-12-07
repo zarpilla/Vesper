@@ -25,7 +25,8 @@
     "hover": "Suspensió · altura {alt} m · vertical {vs} m/s · amunt/avall per pujar i baixar",
     "hoverNearPad": " · toca la plataforma a poc a poc",
     "landHint": "Altura {alt} m · per aterrar, frena (S) i baixa a poc a poc",
-    "tower": "Torre de la Kessel"
+    "tower": "Torre de la Kessel",
+    "toSpace": "{m} m fins a l'espai"
   },
   "map": {
     "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far (encén-lo i s'aixeca la boira) · Tab tanca el mapa",
