@@ -120,6 +120,7 @@
   },
   "control": {
     "escaped": "T'has escapat del control",
+    "station": "L'estació ha fet fora la Kessel",
     "stopCruise": "Control de la Kessel!",
     "banner": "Control de la Kessel",
     "captured": "La Kessel s'ha quedat {ship}, la teva nau (amb els mòduls). La Junta t'ha portat {station}{gull}. La recuperes quan acabis una missió, o pagant 80 ₡.",

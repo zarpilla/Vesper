@@ -53,6 +53,10 @@ const TEST_ACT = Math.max(0, Number(new URLSearchParams(location.search).get('ac
 /** Fins on et segueix un control de la Kessel: segons de persecució i metres des d'on t'han trobat. */
 const CONTROL_MAX_T = 60;
 const CONTROL_MAX_D = 3000;
+/** A aquesta distància d'una estació, el seu control fa fora les guardes de la Kessel. */
+const CONTROL_STATION_D = 1200;
+/** Qui parla per ràdio a cada estació (quan fa fora les guardes de la Kessel). */
+const STATION_VOICE: Record<string, string> = { moll7: 'moll', rovell: 'control', beacon: 'mar', village: 'berta' };
 /** El que la jugadora ha triat (l'indicatiu, què s'ha endut, què ha fet amb en Sis...): es guarda al navegador. */
 const STATE_KEY = 'vesper.state';
 const load = <T>(k: string, def: T): T => {
@@ -770,6 +774,8 @@ class Game {
   /** Comença una missió. `place`: posa la nau al seu lloc d'inici (si no, es comença on s'és: s'hi ha arribat volant). */
   private startMission(m: Mission, place: boolean) {
     this.trip = null;
+    // Si et seguia un control de la Kessel, l'estació de la missió el fa fora (no entren a la missió).
+    this.shooControl(this.stationNear(CONTROL_STATION_D * 2));
     this.prepareScene(m);
     this.removeBots();
     this.missionDef = m;
@@ -2019,10 +2025,17 @@ class Game {
    */
   private updateControl(dt: number) {
     const p = this.player;
-    if (TEST || this.mission || !p.alive || this.capsule) return;
-    // Les guardes que se'n van, quan ja són lluny, desapareixen.
-    for (const s of this.ships.filter((x) => x.equip === 'draga' && x.brain instanceof RetreatBrain && x.pos.distanceTo(p.pos) > 2500)) this.removeShip(s);
+    if (TEST) return;
+    // Les guardes que se'n van, quan ja són lluny, desapareixen (les d'un control, també durant una missió).
+    for (const s of this.ships.filter((x) => x.equip === 'draga' && x.brain instanceof RetreatBrain && x.pos.distanceTo(p.pos) > 2500 && (!this.mission || x.tag >= 900))) this.removeShip(s);
+    if (this.mission || !p.alive || this.capsule) return;
     if (this.control) {
+      // A prop d'una estació, el seu control les fa fora.
+      const est = this.stationNear(CONTROL_STATION_D);
+      if (est) {
+        this.shooControl(est);
+        return;
+      }
       const hunting = this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === this.control!.run && !(s.brain instanceof RetreatBrain));
       const lost = hunting.every((s) => s.stunned > this.now || (s.brain instanceof HunterBrain && s.brain.lost));
       // No et segueixen gaire: passat un minut, o a 3 km d'on t'han trobat, se'n tornen.
@@ -2060,6 +2073,27 @@ class Game {
     this.radio.say(['kessel-control', 'vet-control'], true);
     this.so.alarm();
     this.hud.banner(t('ui.game.control.banner'));
+    this.bannerFins = this.now + 2.2;
+  }
+
+  /** L'estació que tens a menys de `d` metres (o null). */
+  private stationNear(d: number): string | null {
+    const p = this.player;
+    for (const [id, e] of Object.entries(STATIONS)) {
+      const l = this.world.places[e.place];
+      if (l && l.pos.distanceTo(p.pos) < d) return id;
+    }
+    return null;
+  }
+
+  /** L'estació `est` fa fora les guardes del control: a les estacions, la Kessel no hi entra. */
+  private shooControl(est: string | null) {
+    if (!this.control) return;
+    this.retire(this.control.run + 1);
+    this.control = null;
+    const voice = est ? STATION_VOICE[est] : undefined;
+    this.radio.say(voice ? [`${voice}-control-out`, 'vet-control-station'] : ['vet-control-outside'], true);
+    this.hud.banner(t('ui.game.control.station'));
     this.bannerFins = this.now + 2.2;
   }
 
