@@ -364,6 +364,7 @@ body.mapopen #hud { visibility: hidden; }
 .hgmarks .note { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
 .hgmark { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
 .hgmark input { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid rgba(159, 216, 255, 0.4); border-radius: 6px; background: rgba(6, 4, 26, 0.6); color: #9fd8ff; font: 600 14px 'IBM Plex Sans', sans-serif; }
+.hgmark.padsel { outline: 2px solid #ffd166; outline-offset: 3px; border-radius: 6px; }
 .hgmark.active input { color: #ffd166; border-color: rgba(255, 209, 102, 0.6); }
 .hgsimships { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; }
 .hgsimships > span { color: var(--muted); margin-right: 2px; }

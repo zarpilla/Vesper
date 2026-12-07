@@ -164,6 +164,7 @@
   "marks": {
     "heading": "Fites",
     "hint": "Clica el mapa per posar-hi una fita (fins a {max}); clica-la un altre cop per treure-la. Amb «Ves-hi», el radar i el creuer t'hi porten.",
+    "hintPad": "Amb la palanca esquerra apuntes; A posa una fita (fins a {max}) o treu la que hi ha. La creu tria la fila de sota: X hi vas (o ho deixes), Y la treus. El nom es canvia amb el teclat.",
     "default": "Fita {n}",
     "name": "Nom de la fita",
     "go": "Ves-hi",

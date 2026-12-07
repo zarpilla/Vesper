@@ -322,6 +322,11 @@ export class Hangar {
   /** La pestanya d'abans d'obrir el mapa (B, al comandament, hi torna). */
   private beforeMap: Tab = 'board';
   private padPrev: boolean[] = [];
+  /** El comandament al mapa: el punt de mira (en píxels del canvas; null, al mig) i la fila triada de la llista de fites. */
+  private padCursor: [number, number] | null = null;
+  private markSel = 0;
+  /** S'ha fet servir el comandament a l'hangar (per dir com es posen les fites). */
+  private padUsed = false;
   /** Les persones de l'hangar (en 3D), amb el nom a sobre (un botó, a #hgpeople). */
   private readonly crowd = new THREE.Group();
   private figures: { p: Person; fig: Figure; label: HTMLElement }[] = [];
@@ -422,6 +427,7 @@ export class Hangar {
       if (hit(5)) this.goTab(TABS[(i + 1) % TABS.length]![0]);
       if (hit(8)) this.goTab(this.tab === 'map' ? this.beforeMap : 'map');
       if (hit(1) && this.tab === 'map') this.goTab(this.beforeMap);
+      if (this.tab === 'map') this.padMarks(p, hit);
       this.padPrev = now;
       break;
     }
@@ -638,26 +644,14 @@ export class Hangar {
     this.mapCv = cv;
     // Les fites: un clic al mapa en posa una (o treu la que hi ha a tocar); a sota, la llista, amb nom.
     const tp = this.tp;
-    cv.addEventListener('click', (e) => {
-      const r = cv.getBoundingClientRect();
-      const near = (tp.marks ?? []).find((m) => {
-        const q = worldToMap(cv, m.x, m.z);
-        return q && Math.hypot(q[0] - (e.clientX - r.left), q[1] - (e.clientY - r.top)) < 14;
-      });
-      if (near) this.removeMark(near.id);
-      else {
-        const w = mapToWorld(cv, e.clientX, e.clientY);
-        if (!w || (tp.marks?.length ?? 0) >= MAX_MARKS) return;
-        const id = Math.max(0, ...(tp.marks ?? []).map((m) => m.id)) + 1;
-        (tp.marks ??= []).push({ id, name: t('ui.hangar.marks.default', { n: id }), x: Math.round(w.x), z: Math.round(w.z) });
-        this.save();
-        this.render();
-      }
-    });
+    cv.addEventListener('click', (e) => this.toggleMarkAt(e.clientX, e.clientY));
     const list = el('div', 'hgmarks');
-    list.append(el('h3', '', t('ui.hangar.marks.heading')), el('p', 'note', t('ui.hangar.marks.hint', { max: MAX_MARKS })));
-    for (const m of tp.marks ?? []) {
-      const row = el('div', `hgmark${tp.markGo === m.id ? ' active' : ''}`);
+    list.append(
+      el('h3', '', t('ui.hangar.marks.heading')),
+      el('p', 'note', t(this.padUsed ? 'ui.hangar.marks.hintPad' : 'ui.hangar.marks.hint', { max: MAX_MARKS })),
+    );
+    for (const [i, m] of (tp.marks ?? []).entries()) {
+      const row = el('div', `hgmark${tp.markGo === m.id ? ' active' : ''}${this.padUsed && i === this.markSel ? ' padsel' : ''}`);
       const name = el('input');
       name.value = m.name;
       name.maxLength = 30;
@@ -681,6 +675,81 @@ export class Hangar {
       list.append(row);
     }
     box.append(list);
+  }
+
+  /** Les fites amb el comandament: la palanca esquerra mou el punt de mira; A posa o treu una fita on apunta; la creu
+   *  (amunt i avall) tria una fila de la llista; X hi vas (o ho deixes); Y la treu. */
+  private padMarks(p: Gamepad, hit: (i: number) => boolean) {
+    const cv = this.mapCv;
+    if (!cv) return;
+    const dead = (v: number) => (Math.abs(v) < 0.18 ? 0 : v);
+    const lx = dead(p.axes[0] ?? 0), ly = dead(p.axes[1] ?? 0);
+    const used = lx || ly || [0, 2, 3, 12, 13].some((i) => hit(i));
+    if (used && !this.padUsed) {
+      this.padUsed = true;
+      this.render();
+      return;
+    }
+    const w = cv.clientWidth, h = cv.clientHeight;
+    const c = (this.padCursor ??= [w / 2, h / 2]);
+    c[0] = Math.max(0, Math.min(w, c[0] + lx * 6));
+    c[1] = Math.max(0, Math.min(h, c[1] + ly * 6));
+    const marks = this.tp.marks ?? [];
+    if (hit(0)) {
+      const r = cv.getBoundingClientRect();
+      this.toggleMarkAt(r.left + c[0], r.top + c[1]);
+    }
+    if (marks.length) {
+      this.markSel = Math.min(this.markSel, marks.length - 1);
+      if (hit(12) || hit(13)) {
+        this.markSel = (this.markSel + (hit(13) ? 1 : marks.length - 1)) % marks.length;
+        this.render();
+      }
+      const m = marks[this.markSel]!;
+      if (hit(2)) {
+        this.tp.markGo = this.tp.markGo === m.id ? null : m.id;
+        this.save();
+        this.render();
+      }
+      if (hit(3)) this.removeMark(m.id);
+    }
+  }
+
+  /** Un clic (o A) al mapa, a `cx, cy` de la pantalla: treu la fita que hi ha a tocar o en posa una. */
+  private toggleMarkAt(cx: number, cy: number) {
+    const cv = this.mapCv;
+    if (!cv) return;
+    const tp = this.tp;
+    const r = cv.getBoundingClientRect();
+    const near = (tp.marks ?? []).find((m) => {
+      const q = worldToMap(cv, m.x, m.z);
+      return q && Math.hypot(q[0] - (cx - r.left), q[1] - (cy - r.top)) < 14;
+    });
+    if (near) return this.removeMark(near.id);
+    const w = mapToWorld(cv, cx, cy);
+    if (!w || (tp.marks?.length ?? 0) >= MAX_MARKS) return;
+    const id = Math.max(0, ...(tp.marks ?? []).map((m) => m.id)) + 1;
+    (tp.marks ??= []).push({ id, name: t('ui.hangar.marks.default', { n: id }), x: Math.round(w.x), z: Math.round(w.z) });
+    this.markSel = tp.marks.length - 1;
+    this.save();
+    this.render();
+  }
+
+  /** El punt de mira del comandament, damunt del mapa (que el joc acaba de dibuixar). */
+  private drawPadCursor(cv: HTMLCanvasElement) {
+    if (!this.padUsed || !this.padCursor) return;
+    const g = cv.getContext('2d');
+    if (!g) return;
+    const [x, y] = this.padCursor;
+    g.strokeStyle = '#ffd166';
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.arc(x, y, 9, 0, Math.PI * 2);
+    for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) {
+      g.moveTo(x + a * 5, y + b * 5);
+      g.lineTo(x + a * 14, y + b * 14);
+    }
+    g.stroke();
   }
 
   private removeMark(id: number) {
@@ -1000,7 +1069,10 @@ export class Hangar {
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
     this.pad();
-    if (this.mapCv) this.host.drawMap(this.mapCv, now / 1000);
+    if (this.mapCv) {
+      this.host.drawMap(this.mapCv, now / 1000);
+      this.drawPadCursor(this.mapCv);
+    }
     const cv = $('hgcv') as HTMLCanvasElement;
     if (!this.renderer) {
       this.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
