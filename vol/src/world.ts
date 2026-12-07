@@ -918,7 +918,7 @@ export class World {
       raig.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), cap);
       s.add(raig);
       this.bocaDraga = raig;
-      // La gola de la Draga (missió 9): el fons de la boca, que xucla. Si es destrueix, el raig s'apaga.
+      // La gola de la Draga (missió 10): el fons de la boca, que xucla. Si es destrueix, el raig s'apaga.
       const gola = draga.getObjectByName('gola');
       const solidDraga = this.solids.find((x) => x.id === 'draga')!;
       if (gola) {
@@ -936,7 +936,7 @@ export class World {
       this.llocs['draga-davant'] = { pos: boca.clone().add(gris.position.clone().sub(boca).normalize().multiplyScalar(220)), radi: 90 };
     }
     this.llocs['draga'] = { pos: dragaPos.clone(), radi: 380 };
-    // La drassana de la Kessel: al costat de la Draga, amb la boca cap a Ferrum (missió 8).
+    // La drassana de la Kessel: al costat de la Draga, amb la boca cap a Ferrum (missió 9).
     this.drassana(dragaPos);
     // L'escull: roques davant de la Draga, per on s'hi pot arribar d'amagat (i fugir-ne).
     const toDraga = dragaPos.clone().sub(new THREE.Vector3(3700, 590, -7050)).normalize();

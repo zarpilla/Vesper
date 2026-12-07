@@ -238,7 +238,12 @@
     "intro.5": "L'Iri i la Vet ja no porten aigua. Ara volen per la Junta.",
     "intro.6": "Només els faltava una pilot.",
     "intro.titol": "Vesper",
-    "intro.temporada": "Temporada 1 · Respira"
+    "intro.temporada": "Temporada 1 · Respira",
+    "missio.pas.titol": "El pas",
+    "missio.pas.resum": "La Kessel ha posat una patrulla amb llanternes a l'escull de la Gris, el camí cap a la Draga. Agafa la Vespa al Moll 7: el fibló apaga els motors d'una guarda uns segons, sense destruir-la. Acosta-t'hi per l'esquena, que no et vegin, i obre el pas fins al mirador.",
+    "missio.pas.obj.patrulla": "Apaga els motors de les tres guardes de la patrulla amb el fibló (clic o Espai). Per l'esquena: si et veuen, criden les altres",
+    "missio.pas.obj.mirador": "El pas és obert: travessa l'escull fins al mirador, abans que tornin a engegar els motors",
+    "missio.pas.obj.tornar": "Torna a la Cantimplora, a la vora de l'escull, i acobla't a la mànega. Si una guarda s'acosta, pica-la"
   },
   "radio": {
     "iri-hola": {
@@ -1124,6 +1129,54 @@
     "mar-an-fet": {
       "qui": "mar",
       "text": "Ja no ens veuen. El camí del far torna a ser fosc, com ha de ser."
+    },
+    "moll-pa-crida": {
+      "qui": "moll",
+      "text": "Moll 7 a {indicatiu}: la Kessel ha posat una patrulla a l'escull de la Gris. La Vespa t'espera aquí, al moll."
+    },
+    "vet-pa-crida": {
+      "qui": "vet",
+      "text": "Amb canons, per allà no hi passem. Amb la Vespa, sí. Ves-la a buscar al Moll 7."
+    },
+    "vet-pa-hola": {
+      "qui": "vet",
+      "text": "Tres guardes amb llanterna. Miren endavant, mai enrere."
+    },
+    "vet-pa-fiblo": {
+      "qui": "vet",
+      "text": "Posa't a la cua d'una i pica. El fibló no rebenta res: li apaga els motors uns segons."
+    },
+    "iri-pa-pla": {
+      "qui": "iri",
+      "text": "Si et veuen, criden les altres. Per l'esquena, i sense presses."
+    },
+    "iri-pa-una": {
+      "qui": "iri",
+      "text": "Una a la deriva. Ni se n'ha adonat."
+    },
+    "vet-pa-pista": {
+      "qui": "vet",
+      "text": "Amaga't darrere una roca i deixa-les passar. Després, per darrere."
+    },
+    "vet-pa-obert": {
+      "qui": "vet",
+      "text": "El pas és obert! Cap al mirador, abans que tornin a engegar."
+    },
+    "iri-pa-draga": {
+      "qui": "iri",
+      "text": "Allà la tens. La Draga, bevent-se la Gris."
+    },
+    "kessel-pa-migdiada": {
+      "qui": "kessel",
+      "text": "Patrulla de l'escull, informe. Algú m'explica per què tinc tres guardes fent la migdiada?"
+    },
+    "vet-pa-entrem": {
+      "qui": "vet",
+      "text": "Ja sabem com s'hi arriba. La propera vegada, hi entrem."
+    },
+    "vet-pa-tornar": {
+      "qui": "vet",
+      "text": "Ens han vist. Cap a la Cantimplora, i pica la que se t'acosti."
     }
   },
   "qui": {

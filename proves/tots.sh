@@ -6,7 +6,7 @@
 # passa-la abans d'un commit gran de Vesper. «ajudes» = cops que el pilot s'ha encallat i s'ha hagut de recol·locar
 # (no és un error del joc, però si en surten de noves, mireu-ho). Una missió que no s'acaba es torna a jugar un cop.
 cd "$(dirname "$0")"
-MISSIONS=${*:-quatre-anys per-si-de-cas bombones sis rovell far-ferrum draga drassana gola aire-en-caixes antenes correu diposit fiblo respiradors tortuga-aire ulls-escull}
+MISSIONS=${*:-quatre-anys per-si-de-cas bombones sis rovell far-ferrum pas draga drassana gola aire-en-caixes antenes correu diposit fiblo respiradors tortuga-aire ulls-escull}
 LOG=${TMPDIR:-/tmp}/vesper-partida.log
 VITE=
 if ! curl -s -o /dev/null http://localhost:5199/; then

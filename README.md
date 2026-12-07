@@ -3,7 +3,7 @@ els diners dels inversors del Magnat, ha comprat els drets de l'aire; la seva Dr
 els fars de la Junta. La jugadora és una pilot nova; l'Iri i la Vet volen
 amb ella. Sense combat entre jugadors. La proposta sencera: [docs/idea-aire-kessel.html](../../docs/idea-aire-kessel.html).
 
-Ara mateix és un **prototip** amb les nou missions de la temporada 1, «Respira», i vuit encàrrecs de les estacions.
+Ara mateix és un **prototip** amb les deu missions de la temporada 1, «Respira», i vuit encàrrecs de les estacions.
 **No disparem mai primer.** Les missions són de supervivència, de sabotatge contra la Draga i de fugir entre roques;
 les guardes et disparen, però només si et veuen, i les roques i les naus paren els trets. Si una guarda t'ha
 disparat, durant deu segons et pots defensar amb els canons (clic o `Espai`): una guarda tocada no explota, s'avaria
@@ -55,7 +55,7 @@ doble, la pintura mat, el torn del cable, la caixa de la bodega i dos canons mé
 
 **Encàrrecs** (una per nau nova): *Aire en caixes* (Mula, Rovell), *Respiradors* (Cigonya, Rovell), *El dipòsit
 perdut* (Escarabat, Rovell), *Correu urgent* (Falzia, far, contra rellotge), *Ulls a l'escull* (Mussol, far, sigil),
-*Fibló* (Vespa, Moll 7), *La Tortuga* (Moll 7) i *Antenes* (far, amb canons: tres antenes de la Kessel damunt de
+*Fibló* (Vespa, Moll 7, després de «El pas»), *La Tortuga* (Moll 7) i *Antenes* (far, amb canons: tres antenes de la Kessel damunt de
 l'escull, després de la drassana).
 
 - **1 · Quatre anys després** (`quatre-anys`): comença a terra, al hangar del moll 7 de Terra-2 (una sala feta amb
@@ -71,13 +71,16 @@ l'escull, després de la drassana).
   descarregar, sortir i acoblar-se a la Cantimplora, que vola en òrbita. *Atracar de debò.*
 - **6 · El far de Ferrum** (`far-ferrum`): les xucladores es beuen la llum del far. Sense trets: t'hi acostes i els
   tapes l'embut (`E`), i les guardes et busquen. *Sabotatge i esquivar.*
-- **7 · Vuit vàlvules** (`draga`): entrar per l'escull, esquivant les llanternes de les patrulles, obrir les vuit
+- **7 · El pas** (`pas`, amb la Vespa): la Kessel ha posat una patrulla amb llanternes a l'escull de la Gris. Agafar
+  la Vespa al Moll 7, apagar els motors de les tres guardes amb el fibló per l'esquena, travessar fins al mirador i
+  tornar a la Cantimplora quan us descobreixen. *Presenta la Vespa i el fibló.*
+- **8 · Vuit vàlvules** (`draga`): entrar per l'escull, esquivant les llanternes de les patrulles, obrir les vuit
   vàlvules dels dipòsits de la Draga, aterrar a l'hangar de les guardes, obrir la mestra i fugir entre les roques.
   *Sabotatge, sigil, fugida.*
-- **8 · La drassana** (`drassana`, amb canons): la primera de disparar. Entrar al túnel de la drassana de la Kessel,
+- **9 · La drassana** (`drassana`, amb canons): la primera de disparar. Entrar al túnel de la drassana de la Kessel,
   passar per les obertures estretes de quatre comportes (anells petits), destruir els quatre hangars i el compressor,
   i fugir (el túnel amaga). *Precisió, punteria, fugida.*
-- **9 · La gola** (`gola`, amb canons): passar l'escull, destruir les quatre bombes de la boca de la Draga i la gola
+- **10 · La gola** (`gola`, amb canons): passar l'escull, destruir les quatre bombes de la boca de la Draga i la gola
   (el raig que xucla la Lluna Gris s'apaga), fugir i acoblar-se a la Cantimplora. *El final de la temporada.*
 
 > No és un joc de Benne. És Three.js + TypeScript + Vite, a `vol/`, amb les seves pròpies dependències. No surt als
@@ -154,8 +157,8 @@ RENDER=1 npm run models -w vesper     # i també un render de cada un (models/<n
 | La Cantimplora | [cantimplora.py](models/blender/cantimplora.py) | La nau de l'Iri i la Vet (les proporcions del model canònic d'Aigua Verne). A la missió 1, la guia; a les altres, la mànega de repostatge; i al hangar de Terra-2 |
 | Estació Rovell | [estacio.py](models/blender/estacio.py) | L'estació de la Junta a l'òrbita de Ferrum (i el Moll 7 de Terra-2: el mateix model, amb el rètol `nom_moll7`): el pal, l'anell que gira i el moll amb tres plataformes (`pad1..3`, `boca_moll`) |
 | La flota | [falzia.py](models/blender/falzia.py), [llavor.py](models/blender/llavor.py), [mussol.py](models/blender/mussol.py), [mula.py](models/blender/mula.py), [cigonya.py](models/blender/cigonya.py), [escarabat.py](models/blender/escarabat.py), [vespa.py](models/blender/vespa.py), [tortuga.py](models/blender/tortuga.py) | Les naus de la Junta que es poden pilotar (vegeu «La flota») |
-| La Draga | [draga.py](models/blender/draga.py) | La nau gegant de la Kessel: la boca (i la `gola`, que es destrueix a la missió 9), els vuit dipòsits amb les vàlvules (`valvula1..8`), l'hangar de babord (`hangar`, `pad_hangar`, `valvula_mestra`) |
-| La drassana | [drassana.py](models/blender/drassana.py) | On la Kessel fa les guardes (missió 8): un túnel tancat de 640 m amb quatre comportes estretes (`porta1..4`, l'obertura), quatre hangars a les parets i el compressor del fons (`blanc_hangar1..4`, `blanc_compressor`: es poden destruir), `entrada`, `sortida` i `llum*` |
+| La Draga | [draga.py](models/blender/draga.py) | La nau gegant de la Kessel: la boca (i la `gola`, que es destrueix a la missió 10), els vuit dipòsits amb les vàlvules (`valvula1..8`), l'hangar de babord (`hangar`, `pad_hangar`, `valvula_mestra`) |
+| La drassana | [drassana.py](models/blender/drassana.py) | On la Kessel fa les guardes (missió 9): un túnel tancat de 640 m amb quatre comportes estretes (`porta1..4`, l'obertura), quatre hangars a les parets i el compressor del fons (`blanc_hangar1..4`, `blanc_compressor`: es poden destruir), `entrada`, `sortida` i `llum*` |
 
 Les peces comunes (paleta, bisells, booleans, perfils girats, tubs, rètols, l'ombra cuita als racons) són a
 [comu.py](models/blender/comu.py). El joc les carrega a [models.ts](vol/src/models.ts) i hi busca unes **marques**

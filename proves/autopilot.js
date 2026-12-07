@@ -43,6 +43,11 @@ window.AP = (() => {
       if (!st.amagatall || g.now % 3 < 0.04) st.amagatall = amagatall(p);
       tgt = st.amagatall;
     }
+    // el fibló (fase que demana guardes sense motors): a la cua de la guarda activa més propera
+    if (!tgt && g.classe.capacitats.includes('fiblo') && fq && JSON.stringify(fq).includes('"inhibides"')) {
+      const gu = enemics().filter((s) => s.kind === 'guarda' && s.inhibida <= g.now).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
+      if (gu) tgt = gu.pos.distanceTo(p.pos) > 120 ? gu.pos.clone().addScaledVector(gu.forward(), -60) : gu.pos.clone();
+    }
     if (!tgt && g.mission) {
       const wi = g.mission.waitingInteractions.map((id) => g.world.llocs[id]).filter(Boolean).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
       if (wi) tgt = wi.pos.clone();
