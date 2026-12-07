@@ -13,11 +13,11 @@
       },
       {
         "ship": "wasp",
-        "merit": 6
+        "license": 6
       },
       {
         "ship": "tortoise",
-        "merit": 8
+        "license": 8
       }
     ],
     "background": "moll7.jpg",
@@ -41,11 +41,11 @@
       },
       {
         "ship": "stork",
-        "merit": 2
+        "license": 2
       },
       {
         "ship": "beetle",
-        "merit": 3
+        "license": 3
       }
     ],
     "background": "rovell.jpg",
@@ -70,7 +70,7 @@
       },
       {
         "ship": "owl",
-        "merit": 5
+        "license": 5
       }
     ],
     "background": "beacon.jpg",

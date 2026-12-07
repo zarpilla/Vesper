@@ -3,7 +3,8 @@
  * (game/estacions.json). Aquí només hi ha les dades i els comptes (què pot fer una nau amb uns mòduls, quines naus et
  * deixa una estació); l'hangar ho ensenya i el joc ho fa servir.
  *
- * A Vesper no hi ha botiga: la Junta et deixa naus quan tens prou mèrit, i els mòduls es guanyen fent missions.
+ * A Vesper no hi ha botiga: les naus de la flota són teves quan en tens la llicència (hores de simulador amb aquella
+ * nau), i els mòduls es guanyen fent missions.
  */
 import fleetJson from '../../game/fleet.json';
 import stationsJson from '../../game/stations.json';
@@ -65,8 +66,11 @@ export interface StationDef {
   /** Les rodalies: on s'amarren les naus grosses. */
   near: string;
   pads: string[];
-  /** Les naus que hi deixa la Junta, i el mèrit que cal. */
-  ships: { ship: string; merit?: number }[];
+  /**
+   * Les naus de la flota de l'estació. `license`: les hores de simulador que calen per tenir-ne la llicència (sense,
+   * la tens des del principi). Sense llicència, una nau només es pot pilotar al simulador.
+   */
+  ships: { ship: string; license?: number }[];
   /**
    * El fons de l'hangar (game/hangars/<fons>): un render de l'estació per dins, amb la plataforma buida (la nau en 3D
    * s'hi posa al damunt). `focus`: quina part de la imatge es veu quan la pantalla és més estreta (0–100, per defecte 30).
@@ -194,6 +198,16 @@ export const shipClassName = (cls: string) => t(`ships.${cls}.name`);
 /** Amb l'article: «la Gavina», «el Mussol», «l'Escarabat». */
 export const shipName = (cls: string) => t(`ships.${cls}.withArticle`);
 const Maj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Els segons de simulador que valen una «hora» de llicència (el simulador va de pressa). */
+export const SIM_HOUR = 60;
+
+/** Les hores de simulador que calen per a la llicència d'una classe (0: la tens des del principi). */
+export function licenseHours(cls: string): number {
+  let h = 0;
+  for (const e of Object.values(STATIONS)) for (const x of e.ships) if (x.ship === cls) h = Math.max(h, x.license ?? 0);
+  return h;
+}
 
 /** L'estació d'una plataforma (null si no és de cap estació). */
 export function stationOfPad(pad: string): string | null {

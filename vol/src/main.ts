@@ -9,7 +9,7 @@
 import './style.css';
 import * as THREE from 'three';
 import { Effects, Weapons } from './combat';
-import { CLASSES, STATIONS, stationOfPad, shipName, shipClassName, whyNot, shipSpec } from './flota';
+import { CLASSES, STATIONS, stationOfPad, shipName, shipClassName, whyNot, shipSpec, licenseHours } from './flota';
 import type { Extras } from './flota';
 import { Hangar, renderLog } from './hangar';
 import { Hud } from './hud';
@@ -22,7 +22,7 @@ import type { MapStation, MapPoint } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Choice } from './mission';
 import { loadModels } from './models';
-import { MISSIONS, MEDAL_NAME, SIMS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf } from './partida';
+import { MISSIONS, MEDAL_NAME, SIMS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, simHours } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import { mmss } from './hangar';
@@ -186,8 +186,13 @@ class Game {
   readonly season = season;
   /** La ràdio de l'estació, a l'hangar. */
   readonly converses: Conversations;
-  /** Un repte del simulador en marxa: on tornes en acabar (l'estació i la plataforma). */
-  sim: { station: string; pad: string } | null = null;
+  /**
+   * Un repte del simulador en marxa: on tornes en acabar (l'estació i la plataforma), i amb quina classe de nau (si no
+   * és la que pilotes, de sèrie: les hores compten per a la seva llicència).
+   */
+  sim: { station: string; pad: string; cls: string } | null = null;
+  /** Quan ha començat el tros de simulador que encara no s'ha comptat per a la llicència. */
+  private simT0: number | null = null;
   /** El buc més baix de la missió (0–1): si la nau torna tocada, la Vet l'arregla (i pregunta pel pedaç). */
   private minHull = 1;
   /** La missió en marxa (null mentre es viatja). */
@@ -321,7 +326,7 @@ class Game {
       lend: () => this.startTrip(null),
       save: saveSeasonFlag,
       leave: () => this.closeHangar(),
-      simulate: (m) => this.simulate(m),
+      simulate: (m, cls) => this.simulate(m, cls),
       drawMap: (cv, time) =>
         drawSystemMap(cv, {
           world: this.world,
@@ -388,7 +393,10 @@ class Game {
 
   /** La jugadora pilota la nau activa de la flota (el model, les xifres amb els mòduls i el que sap fer). */
   equipShip() {
-    const n = activeShip(season), c = CLASSES[n.cls]!;
+    const act = activeShip(season);
+    // Al simulador, amb una altra classe: de sèrie (sense mòduls ni pedaços).
+    const n = this.sim && this.sim.cls !== act.cls ? { cls: this.sim.cls, modules: [] as string[], patches: undefined } : act;
+    const c = CLASSES[n.cls]!;
     const { spec, extras } = shipSpec(n.cls, n.modules);
     this.player.equipModules(shipModel(c.model, c.scale, c.flame, n.modules, n.patches), spec);
     this.player.stealth = extras.stealth;
@@ -397,7 +405,18 @@ class Game {
   }
 
   private get cls() {
-    return CLASSES[activeShip(season).cls]!;
+    return CLASSES[this.sim?.cls ?? activeShip(season).cls]!;
+  }
+
+  /** Suma a la llicència de la nau del simulador el temps volat des de l'últim compte. Torna si l'acaba de tenir. */
+  private countSim(): boolean {
+    if (!this.sim || this.simT0 === null || TEST) return false;
+    const cls = this.sim.cls, before = hasLicense(season, cls);
+    const st = (season.simTime ??= {});
+    st[cls] = (st[cls] ?? 0) + Math.max(0, this.now - this.simT0);
+    this.simT0 = null;
+    saveSeasonFlag();
+    return !before && hasLicense(season, cls);
   }
 
   // ─── L'hangar ──────────────────────────────────────────────────────────────────
@@ -440,9 +459,10 @@ class Game {
   }
 
   /** Un repte del simulador, des de l'hangar: hi vas directament, i en acabar tornes a la plataforma. */
-  private simulate(m: Mission) {
+  private simulate(m: Mission, cls: string) {
     const est = season.station ?? 'moll7';
-    this.sim = { station: est, pad: this.landed?.id ?? STATIONS[est]!.pads[0]! };
+    this.sim = { station: est, pad: this.landed?.id ?? STATIONS[est]!.pads[0]!, cls };
+    this.equipShip();
     this.hangar.close();
     this.landed = null;
     this.exit = null;
@@ -458,7 +478,9 @@ class Game {
     const s = this.sim;
     if (!s) return;
     if (this.state === 'pause') this.so.pause(false);
+    this.countSim();
     this.sim = null;
+    this.equipShip();
     $('end').classList.add('hidden');
     $('pause').classList.add('hidden');
     $('exitsim').classList.add('hidden');
@@ -733,6 +755,7 @@ class Game {
     this.removeBots();
     this.missionDef = m;
     this.missionT0 = this.now;
+    if (this.sim) this.simT0 = this.now;
     this.deaths = this.rescues = this.views = this.capped = this.brokenDown = 0;
     this.minHull = 1;
     this.completedAt = null;
@@ -1217,6 +1240,7 @@ class Game {
       $('end').classList.add('hidden');
       $('hud').classList.remove('hidden');
       this.radio.clear();
+      this.countSim();
       this.state = 'game';
       this.fly(m, true);
     });
@@ -2621,6 +2645,8 @@ class Game {
     const time = this.now - this.missionT0;
     const med = medal(m, time);
     const s = m.simulator!;
+    const sc = this.sim?.cls;
+    const licensed = this.countSim();
     const before = season.simulator?.[m.id];
     const rows: [string, string][] = [[t('ui.game.end.rows.time'), mmss(time)], [t('ui.game.sim.medal'), med ? MEDAL_NAME[med] : t('ui.game.sim.noMedal')]];
     if (this.deaths) rows.push([t('ui.game.end.rows.capsules'), `${this.deaths}`]);
@@ -2640,6 +2666,10 @@ class Game {
         rows.push([t('ui.game.end.rows.merit'), `+${s.merit}`]);
       }
       if (before) rows.push([t('ui.game.sim.best'), `${mmss(Math.min(time, before.time))}${best ? t('ui.game.sim.newBest') : ''}`]);
+      if (sc) {
+        const need = licenseHours(sc);
+        if (need) rows.push([t('ui.game.sim.license', { ship: shipClassName(sc) }), licensed ? t('ui.game.sim.licenseNew') : `${Math.min(need, Math.floor(simHours(season, sc)))} / ${need} h`]);
+      }
       saveSeasonFlag();
     } else note = t('ui.game.sim.testNote', { note });
     const fs = $('endstats');

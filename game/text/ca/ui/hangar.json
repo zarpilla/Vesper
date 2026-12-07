@@ -88,13 +88,14 @@
     "parkedHere": "Les teves, aparcades aquí",
     "parked": "aparcada{warning}",
     "pilotIt": "Pilota-la",
-    "lent": "La Junta te'n deixa",
-    "free": "lliure{warning}",
+    "lent": "La flota de l'estació",
+    "free": "tens la llicència{warning}",
     "notYet": "Encara no",
     "takeIt": "Agafa-la",
     "elsewhere": "Les teves, a altres llocs",
     "recover": "Recupera-la ({n} ₡)",
-    "seized": "la té la Kessel (torna sola quan acabis una missió)"
+    "seized": "la té la Kessel (torna sola quan acabis una missió)",
+    "trySim": "Prova-la al simulador"
   },
   "modules": {
     "heading": "{ship} ({n} de {slots})",
@@ -122,7 +123,7 @@
     "done": "Fetes"
   },
   "sim": {
-    "intro": "Proves curtes per aprendre a volar. Si t'hi equivoques, no passa res: no compten a la temporada i no et poden prendre la nau. L'or, el primer cop, et dona mèrit.",
+    "intro": "Proves curtes per aprendre a volar, amb qualsevol nau de l'estació. Si t'hi equivoques, no passa res: no compten a la temporada i no et poden prendre la nau. Les hores de simulador amb una nau te'n donen la llicència, i l'or, el primer cop, et dona mèrit.",
     "tag": "Simulador · {number}",
     "noMedal": "Sense medalla",
     "untried": "Per provar",
@@ -135,8 +136,11 @@
     "cannot": "No pots",
     "again": "Torna-hi",
     "try": "Prova-ho",
-    "changeShip": "{reason}. Canvia de nau a la pestanya Naus.",
-    "none": "Aquí no hi ha simulador: és a les estacions de l'espai."
+    "changeShip": "{reason}. Tria una altra nau a dalt.",
+    "none": "Aquí no hi ha simulador: és a les estacions de l'espai.",
+    "withShip": "Amb:",
+    "licensed": "{ship}: tens la llicència ({h} h de simulador).",
+    "license": "{ship}: {have} de {need} h de simulador per a la llicència. Sense, només la pots pilotar aquí."
   },
   "map": {
     "title": "El sistema",

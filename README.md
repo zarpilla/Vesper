@@ -33,22 +33,25 @@ La partida es guarda al navegador (`vesper.season`: missions, flota, inventari, 
 
 ## La flota
 
-A Vesper no hi ha botiga: **la Junta et deixa les naus** quan tens prou mèrit, i els **mòduls** es guanyen fent
+A Vesper no hi ha botiga: les naus de la flota de cada estació són **teves quan en tens la llicència**, i la
+llicència es guanya amb **hores de simulador** amb aquella nau (al simulador es pot pilotar qualsevol nau de
+l'estació, encara que no en tinguis la llicència; una hora són 60 s de simulador, `SIM_HOUR` a flota.ts). La
+Gavina, la Mula, la Falzia i la Llavor les tens des del principi. Els **mòduls** es guanyen fent
 missions (van a l'inventari i es posen a l'hangar, un per ranura). Les dades són a
-[game/fleet.json](game/fleet.json) (classes i mòduls) i [game/stations.json](game/stations.json) (on n'hi ha i el
-mèrit que cal); els comptes, a [flota.ts](vol/src/flota.ts).
+[game/fleet.json](game/fleet.json) (classes i mòduls) i [game/stations.json](game/stations.json) (on n'hi ha i les
+hores de simulador que calen, `license`); els comptes, a [flota.ts](vol/src/flota.ts).
 
 | Nau | On | Què és | Sap fer |
 |---|---|---|---|
 | Gavina | Moll 7 | Polivalent: la de sempre | Remolc, canons |
 | Falzia | Far | Ràpida, poc escut | Canons |
 | Llavor | Far | Càpsula d'una plaça, molt àgil | Escletxes |
-| Mussol (mèrit 5) | Far | Mat i fosca | Sigil: et veuen de més a prop; canons |
+| Mussol (5 h) | Far | Mat i fosca | Sigil: et veuen de més a prop; canons |
 | Mula | Rovell | Càrrega: sis contenidors | Bodega gran |
-| Cigonya (mèrit 2) | Rovell | Mèdica | Cura (l'escut de qui vola a prop), remolc |
-| Escarabat (mèrit 3) | Rovell | Remolcador | Remolc fort (gairebé no frena), canons |
-| Vespa (mèrit 6) | Moll 7 | La que pica | Fibló: apaga motors, no destrueix |
-| Tortuga (mèrit 8) | Moll 7 | La nau gran: no cap a les plataformes, s'amarra a fora (`E`) | Bodega enorme, mànega |
+| Cigonya (2 h) | Rovell | Mèdica | Cura (l'escut de qui vola a prop), remolc |
+| Escarabat (3 h) | Rovell | Remolcador | Remolc fort (gairebé no frena), canons |
+| Vespa (6 h) | Moll 7 | La que pica | Fibló: apaga motors, no destrueix |
+| Tortuga (8 h) | Moll 7 | La nau gran: no cap a les plataformes, s'amarra a fora (`E`) | Bodega enorme, mànega |
 
 Mòduls: motor afinat, turbo net, aletes fines, escut reflector, escut ràpid, buc doble, pintura mat (sigil), cable
 fort (remolc), bodega de més i canons dobles. **Cada mòdul es veu a la nau** (a l'hangar i en vol): anells de menta
@@ -196,7 +199,8 @@ comu.py. El joc no hi deixa passar les naus, i també tallen la vista i els tret
   partida), si no és `repeat`.
 - **El simulador**: reptes curts (`game/simulator/*.json`, missions amb `simulator: {gold, silver, bronze, merit}`, en
   segons): anells, entre roques, atracar, la mànega i dianes. Hi vas directament des de l'hangar i en acabar hi
-  tornes; no compten a la temporada. Es guarda el millor temps i la medalla, i l'or, el primer cop, dona mèrit. Els
+  tornes; no compten a la temporada. A dalt es tria la nau (qualsevol de l'estació; si no és la que pilotes, de sèrie), i
+  el temps volat compta per a la seva llicència. Es guarda el millor temps i la medalla, i l'or, el primer cop, dona mèrit. Els
   circuits són al món ([world.ts](vol/src/world.ts), `sim-*`). Es prova un repte sol amb `?mission=sim-rings`.
 - **Els pedaços de la Vet**: si la nau torna d'una missió amb menys del 75% de buc, a l'hangar la Vet l'arregla de
   franc i pregunta si hi posa un pedaç. Es veu a la nau (`decoraPedacos` a [ships.ts](vol/src/ships.ts)).

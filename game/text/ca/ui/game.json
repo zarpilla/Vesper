@@ -226,6 +226,8 @@
     "forSilver": "Per a la plata: {time}.",
     "forBronze": "Per al bronze: {time}.",
     "testNote": "{note} Era una prova: no es guarda.",
-    "backToHangar": "Torna a l'hangar"
+    "backToHangar": "Torna a l'hangar",
+    "license": "Llicència · {ship}",
+    "licenseNew": "ja la tens!"
   }
 }

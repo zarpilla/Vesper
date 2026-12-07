@@ -1,23 +1,25 @@
 /**
  * L'hangar d'una estació: s'obre quan aterres a una plataforma de l'estació (o t'hi amarres, amb una nau gran). Hi ha
  * la nau en 3D, i sis pestanyes:
- *   - Naus: la que pilotes, les teves que són aquí, les que et deixa l'estació (amb prou mèrit) i les que són lluny.
+ *   - Naus: la que pilotes, les teves que són aquí, les de la flota de l'estació (teves si en tens la llicència) i les
+ *     que són lluny.
  *   - Mòduls: els que porta la nau i els de l'inventari, per posar i treure.
  *   - Tauler: les missions d'aquesta estació (la que has acceptat, les que pots fer, les que encara no i les fetes).
- *   - Simulador: reptes curts per aprendre a volar (anells, roques, atracar, la mànega, dianes), amb medalles.
+ *   - Simulador: reptes curts per aprendre a volar (anells, roques, atracar, la mànega, dianes), amb medalles, i amb
+ *     qualsevol nau de l'estació: les hores de simulador amb una nau en donen la llicència.
  *   - Diari: totes les missions, per estacions (també surt al menú).
  *   - Mapa: tot el sistema, des de dalt: on ets, on hi ha feina, on va la missió acceptada i on tens les naus.
- * Aquí no es paga res per tenir una nau: la Junta te la deixa si tens prou mèrit.
+ * Aquí no es paga res per tenir una nau: n'hi ha prou amb la llicència.
  *
  * Al fons hi ha el render de l'estació per dins (game/hangars/), amb la nau en 3D al damunt, i a sota la ràdio de
  * l'estació (converses.ts), que parla quan passa alguna cosa.
  */
 import * as THREE from 'three';
 import type { Conversations } from './converses';
-import { ABILITY, ABILITY_DESC, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot } from './flota';
+import { ABILITY, ABILITY_DESC, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseHours } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
-import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName } from './partida';
+import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, simHours } from './partida';
 import type { Season } from './partida';
 import { shipModel } from './ships';
 import { character, t, missionKey } from './text';
@@ -42,8 +44,8 @@ export interface HangarHost {
   save(): void;
   /** Tanca l'hangar (enlaira't). */
   leave(): void;
-  /** Un repte del simulador. */
-  simulate(m: Mission): void;
+  /** Un repte del simulador, amb una classe de nau (la teva, si és la que pilotes; si no, de sèrie). */
+  simulate(m: Mission, cls: string): void;
   /** Dibuixa el mapa del sistema (la pestanya Mapa) en aquest canvas. */
   drawMap(cv: HTMLCanvasElement, time: number): void;
   /** El planeta de l'hangar és sec ara mateix (per al fons dels llocs de la superfície, `backgroundDry`). */
@@ -172,6 +174,8 @@ export class Hangar {
   /** La nau que es veu en gran: una de teva (id) o una classe de l'estació. */
   private sel: { ship: OwnShip | null; shipCls: string } | null = null;
   private warning: string | null = null;
+  /** La nau triada per al simulador (null: la que pilotes). */
+  private simCls: string | null = null;
   isOpen = false;
   private renderer: THREE.WebGLRenderer | null = null;
   private readonly scene = new THREE.Scene();
@@ -317,6 +321,21 @@ export class Hangar {
     this.sel = null;
     this.host.equip();
     this.save();
+  }
+
+  /** Prova una nau de l'estació al simulador (sense llicència, només s'hi pot volar allà). */
+  private trySim(cls: string) {
+    this.goTab('simulator');
+    this.simCls = cls;
+    this.sel = { ship: null, shipCls: cls };
+    this.render();
+  }
+
+  /** Les naus amb què pots anar al simulador aquí: la que pilotes, les teves aparcades i les de la flota de l'estació. */
+  private simClasses(): string[] {
+    const tp = this.tp;
+    const out = [activeShip(tp).cls, ...tp.fleet.filter((n) => n.at === this.station).map((n) => n.cls), ...(STATIONS[this.station]?.ships.map((x) => x.ship) ?? [])];
+    return [...new Set(out)].filter((c) => CLASSES[c]);
   }
 
   /** L'estació et deixa una nau d'aquesta classe (i la pilotes). */
@@ -478,8 +497,15 @@ export class Hangar {
     const lend = stationShips(tp, this.station);
     if (lend.length) {
       box.append(el('h4', '', t('ui.hangar.ships.lent')));
-      for (const x of lend)
-        box.append(this.shipCard(null, x.cls, x.lock ?? t('ui.hangar.ships.free', { warning: abilityWarning(x.cls) }), [button(x.lock ? t('ui.hangar.ships.notYet') : t('ui.hangar.ships.takeIt'), () => this.request(x.cls), 'hgbtn', !!x.lock)], x.lock ? 'locked' : ''));
+      const sim = !STATIONS[this.station]?.surface;
+      for (const x of lend) {
+        const b = x.lock
+          ? sim
+            ? button(t('ui.hangar.ships.trySim'), () => this.trySim(x.cls))
+            : button(t('ui.hangar.ships.notYet'), () => {}, 'hgbtn', true)
+          : button(t('ui.hangar.ships.takeIt'), () => this.request(x.cls));
+        box.append(this.shipCard(null, x.cls, x.lock ?? t('ui.hangar.ships.free', { warning: abilityWarning(x.cls) }), [b], x.lock ? 'locked' : ''));
+      }
     }
     const far = tp.fleet.filter((n) => n.id !== act.id && n.at !== this.station);
     if (far.length) {
@@ -593,6 +619,25 @@ export class Hangar {
       return;
     }
     box.append(el('p', 'intro', t('ui.hangar.sim.intro')));
+    // Amb quina nau: qualsevol de l'estació, encara que no en tinguis la llicència (les hores te la donen).
+    const classes = this.simClasses();
+    const cls = this.simCls && classes.includes(this.simCls) ? this.simCls : act.cls;
+    const tria = el('div', 'hgsimships');
+    tria.append(el('span', '', t('ui.hangar.sim.withShip')));
+    for (const c of classes) {
+      const b = button(shipClassName(c), () => {
+        this.simCls = c;
+        this.sel = { ship: c === act.cls ? act : null, shipCls: c };
+        this.render();
+      }, `hgbtn${c === cls ? ' go2' : ''}`);
+      b.setAttribute('aria-pressed', String(c === cls));
+      tria.append(b);
+    }
+    box.append(tria);
+    const need = licenseHours(cls), have = simHours(tp, cls);
+    box.append(el('p', 'note', hasLicense(tp, cls)
+      ? t('ui.hangar.sim.licensed', { ship: shipClassName(cls), h: Math.floor(have) })
+      : t('ui.hangar.sim.license', { ship: shipClassName(cls), have: Math.floor(have), need })));
     const g = el('div', 'hglist');
     for (const m of SIMS) {
       const s = m.simulator!;
@@ -607,8 +652,8 @@ export class Hangar {
       if (done) dl.append(el('dt', '', t('ui.hangar.sim.best')), el('dd', '', mmss(done.time)));
       if (s.merit) dl.append(el('dt', '', t('ui.hangar.sim.goldGives')), el('dd', '', done?.medal === 'gold' ? t('ui.hangar.sim.meritOwned', { n: s.merit }) : t('ui.hangar.sim.merit', { n: s.merit })));
       c.append(dl);
-      const reason = whyNot(act.cls, m.ship);
-      const b = button(reason ? t('ui.hangar.sim.cannot') : done ? t('ui.hangar.sim.again') : t('ui.hangar.sim.try'), () => this.host.simulate(m), 'hgbtn go2', !!reason);
+      const reason = whyNot(cls, m.ship);
+      const b = button(reason ? t('ui.hangar.sim.cannot') : done ? t('ui.hangar.sim.again') : t('ui.hangar.sim.try'), () => this.host.simulate(m, cls), 'hgbtn go2', !!reason);
       const a = el('div', 'hgactions');
       a.append(b);
       c.append(a);

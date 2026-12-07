@@ -10,7 +10,7 @@
   "locked": {
     "first": "Primer: {mission}",
     "merit": "Cal mèrit {merit} (en tens {have})",
-    "shipMerit": "Cal mèrit {merit}"
+    "shipLicense": "Sense llicència ({have} de {need} h de simulador)"
   },
   "stats": {
     "speed": "Velocitat",

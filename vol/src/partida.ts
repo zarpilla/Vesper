@@ -3,7 +3,7 @@
  * cada nau i quins mòduls porta), els mòduls de l'inventari, el mèrit, els crèdits i el diari. I els comptes de les
  * missions: quines surten al tauler de cada estació i per què n'hi ha que encara no.
  */
-import { CLASSES, STATIONS, whyNot } from './flota';
+import { CLASSES, STATIONS, SIM_HOUR, licenseHours, whyNot } from './flota';
 import type { OwnShip } from './flota';
 import type { Mission } from './mission';
 import { has, missionKey, t } from './text';
@@ -98,6 +98,8 @@ export interface Season {
   patch?: string | null;
   /** El simulador: el millor temps de cada repte, i la millor medalla. */
   simulator?: Record<string, { time: number; medal: Medal | null }>;
+  /** Els segons de simulador amb cada classe de nau (per a la llicència: vegeu `hasLicense`). */
+  simTime?: Record<string, number>;
 }
 
 export type Medal = 'gold' | 'silver' | 'bronze';
@@ -191,13 +193,29 @@ export function nextStory(tp: Season): Mission | null {
   return MISSIONS.find((m) => !isJob(m) && !tp.done.includes(m.id)) ?? null;
 }
 
-/** Les naus que et deixa una estació ara: les que encara no tens allà, i si te'n falta mèrit. */
+/** Les hores de simulador que portes amb una classe de nau. */
+export function simHours(tp: Season, cls: string): number {
+  return (tp.simTime?.[cls] ?? 0) / SIM_HOUR;
+}
+
+/** Si tens la llicència d'una classe: la de sèrie, prou hores de simulador, o ja en tens una (partides d'abans). */
+export function hasLicense(tp: Season, cls: string): boolean {
+  return simHours(tp, cls) >= licenseHours(cls) || tp.fleet.some((n) => n.cls === cls);
+}
+
+/**
+ * Les naus de la flota d'una estació que encara no tens allà, i si te'n falta la llicència (sense, només al
+ * simulador).
+ */
 export function stationShips(tp: Season, station: string): { cls: string; lock: string | null }[] {
   const e = STATIONS[station];
   if (!e) return [];
   return e.ships
     .filter((x) => CLASSES[x.ship] && !tp.fleet.some((n) => n.cls === x.ship && (n.at === station || n.id === tp.active)))
-    .map((x) => ({ cls: x.ship, lock: (x.merit ?? 0) > tp.merit ? t('ui.season.locked.shipMerit', { merit: x.merit! }) : null }));
+    .map((x) => ({
+      cls: x.ship,
+      lock: hasLicense(tp, x.ship) ? null : t('ui.season.locked.shipLicense', { have: Math.floor(simHours(tp, x.ship)), need: licenseHours(x.ship) }),
+    }));
 }
 
 /**

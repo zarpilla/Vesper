@@ -320,3 +320,5 @@ body.touch #radar { right: auto; left: 16px; bottom: 120px; width: 120px; height
 /* La pestanya Mapa de l'hangar: el mapa del sistema omple el panell. */
 #hgpanel.map { padding: 0; overflow: hidden; display: flex; }
 .hgmap { flex: 1; width: 100%; min-height: 320px; display: block; }
+.hgsimships { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.hgsimships > span { color: var(--muted); margin-right: 2px; }
