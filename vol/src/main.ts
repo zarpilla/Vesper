@@ -161,6 +161,8 @@ const STING_S = 10;
 const ROLES: Record<string, string> = Object.fromEntries(['pilot', 'decoy', 'shield', 'tow', 'guide', 'helper', 'measure'].map((r) => [r, t(`ui.game.roles.${r}`)]));
 /** Les línies de quan es tapa una xucladora (es van alternant). */
 const CAP = ['vet-cap-1', 'iri-cap-2', 'vet-cap-3', 'iri-cap-4'];
+/** Els planetes on no es pot baixar, i qui diu per què (per ràdio, el primer cop que t'hi acostes). */
+const NO_LANDING: Record<string, string> = { helix: 'iri-no-land-helix', gris: 'vet-no-land-gris', ferrum: 'iri-no-land-ferrum', terra2: 'vet-no-land-terra2' };
 
 const CONTROLS_HTML = t('ui.game.controls');
 
@@ -1344,6 +1346,7 @@ class Game {
     if (this.landed) Object.assign(p.controls, { pitch: 0, yaw: 0, roll: 0, throttle: 0, boost: false });
     this.exitGuide(dt);
     if (this.atm.space(dt, f.interact && !this.landed)) f.interact = f.fire = f.cruise = false;
+    this.noLanding();
     const ctx: BrainCtx = {
       now,
       ships: this.ships,
@@ -2376,6 +2379,23 @@ class Game {
     this.radar.draw(this.world, p, points, destination?.pos ?? null);
     const title = this.missionDef ? missionName(this.missionDef) : this.trip ? t('ui.game.map.trip', { mission: missionName(this.trip) }) : t('ui.game.map.free');
     this.map.draw({ world: this.world, player: p, destination, points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints())], title, time: this.now, stations: TEST ? [] : this.mapStations(null) });
+  }
+
+  /**
+   * El primer cop que t'acostes a un planeta on no es pot baixar (a menys d'1,3 radis, com l'avís per entrar a la
+   * Lluna Tèbia), l'Iri o la Vet et diuen per què. Un cop per partida: es desa a l'estat (`noLanding.<planeta>`).
+   */
+  private noLanding() {
+    const p = this.player;
+    if (!p.alive || this.atm.inside) return;
+    for (const pl of this.world.planets) {
+      const line = NO_LANDING[pl.id];
+      const k = `noLanding.${pl.id}`;
+      if (!line || state[k] || p.pos.distanceTo(pl.pos) > pl.r * 1.3) continue;
+      state[k] = true;
+      saveState();
+      this.radio.say([line]);
+    }
   }
 
   /** Les estacions, per al mapa del sistema: amb les missions del tauler i les naus teves que hi són aparcades. */
