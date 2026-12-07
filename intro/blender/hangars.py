@@ -7,6 +7,10 @@ del Moll 7 és el pla `hangar` de moll.py; aquí, els altres dos (vegeu intro_co
            a fora. A la plataforma del fons, una Mula aparcada; la Juana espera al costat de la plataforma buida.
   far    — el far de Ferrum: una sala rodona i petita sota la llanterna, amb una sola plataforma, finestrals amb el
            cinturó a fora i el raig del far que hi passa. Plantes, cafè i la Mar, la farera.
+  vila   — la Vila Tèbia, a la superfície de la Lluna Tèbia (a l'aire lliure): la plataforma del port, les cúpules de
+           la vila amb finestres càlides, una Mula de la vila aparcada, la serralada al fons i la Berta, la cap del
+           port. Amb núvols (cel lila i blanc, terra moll); `vila-seca`, la mateixa sense núvols (cel fosc amb
+           estrelles, pols i la llum vermella de la torre de la Kessel a la serralada).
 
     blender -b -P hangars.py -- --pla rovell [--prova] [--nomes-mira] [--cam x,y,z,tx,ty,tz]
 
@@ -296,6 +300,98 @@ elif PLA == 'far':
     PUNTS.update(plataforma=(PX, PY, 0), mar=mar.arrel.location, lent=(0, 4, HZ))
     CAM = (6, -11, 4.5, 0.5, 13, -1.5)
 
+elif PLA in ('vila', 'vila-seca'):
+    SECA = PLA == 'vila-seca'
+    POLS = brut('pols', '#8a84a6' if not SECA else '#a8949c', '#6a6488' if not SECA else '#8a7a80', 0.4, (0.35, 0.7) if not SECA else (0.7, 0.95), 0, 0.5)
+    ROCA = brut('roca_s', '#5a5068', '#3a3346', 0.02, (0.6, 0.9), 0, 0.6)
+    CUPULA = brut('cupula', '#d8d0e0', '#b8b0c8', 2.0, (0.45, 0.7), 0, 0.2)
+    METALL = brut('metall', '#6a6478', '#4a4458', 1.0, (0.3, 0.55), 0.7, 0.1)
+    GROC = brut('groc', '#b88a1c', '#7a5a14', 0.8, (0.5, 0.8), 0.0, 0.1)
+    MENTA = llum_mat('menta', '#7ef0d0', 6)
+    CALIDA = llum_mat('calida', '#ffcf8a', 6)
+    VERMELL = llum_mat('vermell', '#ff3a2a', 30)
+    TERRA_P = panells('terra_p', '#4a4652', '#3e3a46', 1.0, '#141218', (0.45, 0.8) if SECA else (0.2, 0.5), 0.5, 0.6)
+    # El terra: una plana gran amb una mica de relleu, i la serralada al fons (un pla desplaçat amb soroll).
+    bpy.ops.mesh.primitive_plane_add(size=4000, location=(0, 0, 0))
+    terra = bpy.context.object
+    terra.name = 'terra'
+    terra.data.materials.append(POLS)
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=260, y_subdivisions=90, size=1, location=(0, 900, -20))
+    serra = bpy.context.object
+    serra.name = 'serralada'
+    serra.scale = (3200, 900, 1)
+    tx = bpy.data.textures.new('serra_tx', 'CLOUDS')
+    tx.noise_scale = 0.18
+    tx.noise_depth = 6
+    dm = serra.modifiers.new('relleu', 'DISPLACE')
+    dm.texture = tx
+    dm.strength = 380
+    dm.texture_coords = 'LOCAL'
+    serra.data.materials.append(ROCA)
+    bpy.ops.object.shade_smooth()
+    # La plataforma del port (buida, la del joc) a primer terme, a l'esquerra.
+    PX, PY = -3, 18
+    cilindre('pad_base', (PX, PY, 0), (PX, PY, 1.2), 10.5, METALL, 64)
+    plataforma('pad', PX, PY + 0.0, 9.0, GROC, TERRA_P, MENTA)
+    for o in ('pad', 'pad_dins'):
+        bpy.data.objects[o].location.z += 1.2
+    for k in range(24):
+        bpy.data.objects[f'pad_llum{k}'].location.z += 1.2
+    # La vila: cúpules de diferents mides, amb portes i finestres de llum càlida, i passadissos coberts.
+    random.seed(7)
+    CUP = [(22, 46, 9), (36, 70, 12), (6, 74, 7), (-18, 62, 8), (-34, 88, 10), (52, 96, 8), (18, 104, 14), (-6, 120, 9)]
+    for i, (x, y, r) in enumerate(CUP):
+        esfera(f'cup{i}', (x, y, 0), r, CUPULA, escala=(1, 1, 0.8), segs=48)
+        cilindre(f'cup_anell{i}', (x, y, 0), (x, y, 0.8), r + 0.4, METALL, 48)
+        for k in range(3):
+            a = random.uniform(0, 2 * math.pi)
+            caixa(f'fin{i}_{k}', (x + math.cos(a) * r * 0.86, y + math.sin(a) * r * 0.86, r * 0.32), (1.4, 0.3, 0.9), CALIDA, rot=(0, 0, a + math.pi / 2))
+        caixa(f'porta{i}', (x, y - r * 0.98, 1.3), (2.0, 0.6, 2.6), CALIDA)
+    for i, ((x0, y0, _), (x1, y1, _)) in enumerate(zip(CUP, CUP[1:4])):
+        cilindre(f'passadis{i}', (x0, y0, 1.2), (x1, y1, 1.2), 1.3, METALL, 16)
+    # Les antenes i els dipòsits d'aigua de la vila (els de la Mula).
+    for i, (x, y, h) in enumerate(((30, 58, 26), (-26, 76, 20))):
+        cilindre(f'antena{i}', (x, y, 0), (x, y, h), 0.25, METALL, 8)
+        esfera(f'antena_llum{i}', (x, y, h + 0.4), 0.4, VERMELL if i else MENTA)
+    for i, (x, y) in enumerate(((10, 36), (14, 38), (12, 41.5))):
+        cilindre(f'diposit{i}', (x, y, 0), (x, y, 4.5), 1.6, brut(f'dip{i}', '#5a7a8a', '#3a5a6a', 2, (0.4, 0.7), 0.4, 0.1), 32)
+    # Una Mula de la vila, aparcada a la segona plataforma.
+    plataforma('pad2', -30, 54, 9.0, GROC, TERRA_P, MENTA)
+    model_mida('mula', 15, (-30, 54, 0), (0, 0, math.radians(-120)))
+    # Roques escampades per la plana (perquè s'hi vegi la mida).
+    for i in range(70):
+        x, y = random.uniform(-160, 160), random.uniform(-10, 300)
+        if math.hypot(x - PX, y - PY) < 16 or any(math.hypot(x - cx, y - cy) < cr + 4 for cx, cy, cr in CUP) or math.hypot(x + 30, y - 54) < 14:
+            continue
+        r = random.uniform(0.4, 2.6) * (1 + y / 200)
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=r, location=(x, y, r * 0.2))
+        o = bpy.context.object
+        o.name = f'roca{i}'
+        o.scale = (1.0, random.uniform(0.6, 1.0), random.uniform(0.4, 0.7))
+        o.rotation_euler = (random.uniform(0, 6), random.uniform(0, 6), random.uniform(0, 6))
+        o.data.materials.append(ROCA)
+    # El cel: amb núvols, un cel lila clar i boira; seca, fosc, amb estrelles i pols, i la torre a la serralada.
+    if SECA:
+        cel_espai(1.0, '#1a1226', 0.6)
+        caixa('pols_aire', (0, 300, 30), (3000, 700, 80), boira('pols_v', 0.00025, '#b39a9c', 0.4))
+        # (la torre de la Kessel, lluny, a la serralada: el llum vermell i el raig que puja)
+        cilindre('torre', (-150, 600, 30), (-150, 600, 120), 1.6, METALL, 8)
+        esfera('torre_llum', (-150, 600, 122), 3.5, VERMELL)
+        sol = llum('sol', (0, 0, 0), 2.6, '#ffd8c0', 0.01, 'SUN')
+    else:
+        cel_color('#c8c0dc', 0.9)
+        caixa('boira', (0, 400, 100), (3000, 1000, 300), boira('boira_v', 0.0025, '#d8d0e8', 0.2))
+        sol = llum('sol', (0, 0, 0), 1.6, '#e8e0ff', 0.05, 'SUN')
+    sol.rotation_euler = Vector((0.62, -0.72, -0.3)).normalized().to_track_quat('-Z', 'Y').to_euler()
+    llum('pad_farcit', (PX + 4, PY - 6, 8), 6000, '#ffe8d0', 6, 'AREA', mira=(PX, PY, 0))
+    # La Berta, la cap del port: armilla groga de feina, amb una tauleta.
+    berta = persona('berta', roba('berta', '#a8704a', '#3a2418', '#c8a01c', '#3a3846', '#2a1e18', '#e8dcc8'), 1.68, monyo=True)
+    berta.posa((PX + 11.5, PY - 4.0, 0), math.radians(140))
+    berta.rot('espatlla_e', (0.3, 0, 0.4)); berta.rot('colze_e', (-1.4, 0, 0))
+    caixa('tauleta', (0, -0.12, -0.1), (0.22, 0.02, 0.16), llum_mat('tauleta_m', '#7ef0d0', 1.5), pare=berta.canell_e)
+    PUNTS.update(plataforma=(PX, PY, 1.2), pad_e=(PX - 9, PY, 1.2), pad_d=(PX + 9, PY, 1.2), berta=berta.arrel.location)
+    CAM = (16, -14, 6.5, 6, 60, -2)
+
 else:
     raise SystemExit(f'pla desconegut: {PLA}')
 
@@ -313,6 +409,6 @@ d = os.path.join(C.OUT, 'hangar')
 os.makedirs(d, exist_ok=True)
 scene.render.filepath = os.path.join(d, f'prova_{PLA}.png' if C.PROVA else f'{PLA}.png')
 if not C.PROVA:
-    scene.cycles.samples = 256
+    scene.cycles.samples = 160 if PLA.startswith('vila') else 256
 bpy.ops.render.render(write_still=True)
 print('HANGAR ->', scene.render.filepath)

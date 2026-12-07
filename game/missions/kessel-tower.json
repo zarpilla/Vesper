@@ -3,15 +3,15 @@
   "season": "breathe",
   "number": 0,
   "type": "job",
-  "station": "rovell",
+  "station": "village",
   "requires": {
     "missions": [
       "village-water"
     ]
   },
-  "meet": "station",
+  "meet": "lluna-tebia",
   "call": [
-    "control-kt-call"
+    "berta-kt-call"
   ],
   "start": {
     "place": "station-outside",

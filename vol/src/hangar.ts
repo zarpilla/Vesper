@@ -46,6 +46,8 @@ export interface HangarHost {
   simulate(m: Mission): void;
   /** Dibuixa el mapa del sistema (la pestanya Mapa) en aquest canvas. */
   drawMap(cv: HTMLCanvasElement, time: number): void;
+  /** El planeta de l'hangar és sec ara mateix (per al fons dels llocs de la superfície, `backgroundDry`). */
+  dryMoon(): boolean;
 }
 
 export type Tab = 'ships' | 'modules' | 'board' | 'simulator' | 'log' | 'map';
@@ -277,7 +279,8 @@ export class Hangar {
     $('hangar').classList.remove('hidden');
     $('hgname').textContent = stationName(station);
     const est = STATIONS[station];
-    const url = est?.background ? BACKGROUNDS[`../../game/hangars/${est.background}`] : undefined;
+    const file = est?.backgroundDry && this.host.dryMoon() ? est.backgroundDry : est?.background;
+    const url = file ? BACKGROUNDS[`../../game/hangars/${file}`] : undefined;
     const background = $('hgbg');
     background.style.backgroundImage = url ? `url(${url})` : '';
     background.style.setProperty('--fx', `${est?.focus ?? 30}%`);
@@ -584,6 +587,11 @@ export class Hangar {
 
   private paintSimulator(box: HTMLElement) {
     const tp = this.tp, act = activeShip(tp);
+    // (als llocs de la superfície no n'hi ha: el simulador surt a l'espai, a la plataforma de l'estació)
+    if (STATIONS[this.station]?.surface) {
+      box.append(el('p', 'intro', t('ui.hangar.sim.none')));
+      return;
+    }
     box.append(el('p', 'intro', t('ui.hangar.sim.intro')));
     const g = el('div', 'hglist');
     for (const m of SIMS) {

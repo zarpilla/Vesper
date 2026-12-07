@@ -75,6 +75,13 @@ export interface StationDef {
   focus?: number;
   /** On és la plataforma al fons (en fraccions de la imatge, 1920×1080): el centre x, y i l'amplada. */
   pad?: [number, number, number];
+  /**
+   * Un lloc a la superfície d'un planeta (el seu id, p. ex. `tebia`), no a l'espai: s'hi aterra a la plataforma de la
+   * superfície, i no té plataformes ni rodalies a l'espai (`place` és el planeta, per al mapa).
+   */
+  surface?: string;
+  /** El fons quan el planeta és sec (sense núvols). */
+  backgroundDry?: string;
 }
 
 export const CLASSES = (fleetJson as { ships: Record<string, ShipClass> }).ships;

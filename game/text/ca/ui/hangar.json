@@ -135,7 +135,8 @@
     "cannot": "No pots",
     "again": "Torna-hi",
     "try": "Prova-ho",
-    "changeShip": "{reason}. Canvia de nau a la pestanya Naus."
+    "changeShip": "{reason}. Canvia de nau a la pestanya Naus.",
+    "none": "Aquí no hi ha simulador: és a les estacions de l'espai."
   },
   "map": {
     "title": "El sistema",

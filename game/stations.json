@@ -79,5 +79,23 @@
       0.62,
       0.5
     ]
+  },
+  "village": {
+    "place": "lluna-tebia",
+    "near": "lluna-tebia",
+    "pads": [],
+    "surface": "tebia",
+    "ships": [
+      {
+        "ship": "mule"
+      }
+    ],
+    "background": "vila.jpg",
+    "backgroundDry": "vila-seca.jpg",
+    "pad": [
+      0.22,
+      0.55,
+      0.33
+    ]
   }
 }

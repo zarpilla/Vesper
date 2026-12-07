@@ -310,6 +310,7 @@ class Game {
       stopCruise: () => this.stopCruise(null),
       radio: (now) => this.radio.update(now),
       restore: () => this.restoreObjective(),
+      landedPad: (seconds, active) => this.surfacePad(seconds, active),
     });
     this.hangar = new Hangar(season, {
       equip: () => this.equipShip(),
@@ -332,6 +333,7 @@ class Game {
           time,
           stations: this.mapStations(season.station),
         }),
+      dryMoon: () => this.atm.dry,
     });
     this.converses = new Conversations({
       state,
@@ -407,7 +409,9 @@ class Game {
     this.so.continuous(null);
     $('hud').classList.add('hidden');
     season.station = station;
-    season.pos = [this.player.pos.x, this.player.pos.y, this.player.pos.z];
+    // (a la superfície, la posició no és de l'espai: es queda la d'abans)
+    if (!STATIONS[station]?.surface) season.pos = [this.player.pos.x, this.player.pos.y, this.player.pos.z];
+    this.padHangar = true;
     saveSeasonFlag();
     this.hangar.openUp(station, this.acceptedMission && !warning ? 'ships' : 'board', warning);
     // La ràdio de l'estació: les converses que toquen ara.
@@ -484,7 +488,7 @@ class Game {
     this.input.reset();
     // La primera missió: l'Iri i la Vet t'esperen a l'òrbita, amb la Cantimplora (hi apareixes, com abans de la sala).
     const m = this.acceptedMission;
-    if (m && m === MISSIONS[0] && !season.done.length) {
+    if (m && m === MISSIONS[0] && !season.done.length && !this.atm.inside) {
       season.station = null;
       this.landed = null;
       saveSeasonFlag();
@@ -509,6 +513,16 @@ class Game {
     const a = this.landed, p = this.player;
     season.station = null;
     saveSeasonFlag();
+    // A la superfície (l'hangar de la vila): la nau puja de la plataforma, i una feina de la vila comença tot seguit.
+    if (this.atm.inside) {
+      this.atm.takeOff();
+      const m = this.trip;
+      if (m && m.station && STATIONS[m.station]?.surface === this.atm.planet && !whyNot(activeShip(season).cls, m.ship)) {
+        this.startMission(m, false);
+        this.atm.missionWeather();
+      }
+      return;
+    }
     if (!a) return;
     const pl = this.world.pads[a.id];
     this.landed = null;
@@ -851,6 +865,7 @@ class Game {
   private nearestBase(): { pos: THREE.Vector3; label: string } | null {
     let best: { pos: THREE.Vector3; label: string } | null = null, bd = Infinity;
     for (const [id, e] of Object.entries(STATIONS)) {
+      if (e.surface) continue;
       const pad = e.pads[0];
       const pos = this.cls.size === 'large' ? this.world.places[e.near]?.pos : pad ? this.world.pads[pad]?.pos : undefined;
       const d = pos ? pos.distanceTo(this.player.pos) : Infinity;
@@ -1249,6 +1264,12 @@ class Game {
     const p = this.player;
     // T'havies quedat en un hangar: hi tornes, aterrada a la plataforma.
     const est = season.station ? STATIONS[season.station] : undefined;
+    if (est?.surface === this.atm.planet) {
+      this.startTrip(m);
+      this.atm.enterOnPad();
+      this.openHangar(season.station!);
+      return;
+    }
     const pad = est?.pads[0];
     const pl = pad ? this.world.pads[pad] : undefined;
     if (est && pad && pl) {
@@ -1343,6 +1364,8 @@ class Game {
     if (this.atm.inside) {
       // (a la superfície també avança la missió, si és de les que hi baixen)
       if (this.mission && this.completedAt === null) this.mission.update(dt);
+      // (i s'hi pot acabar: de tornada, a la plataforma de la vila)
+      if (this.mission && this.completedAt !== null && now > this.completedAt + 2 && !this.radio.busy) this.end();
       return this.atm.step(dt, f, now, this.draw ? this.renderer : null);
     }
 
@@ -1736,7 +1759,7 @@ class Game {
     const p = this.player;
     if (((this.mission || TEST) && !this.returning) || this.cls.size !== 'large' || !p.alive || this.state !== 'game') return null;
     for (const [id, e] of Object.entries(STATIONS)) {
-      const l = this.world.places[e.near];
+      const l = e.surface ? undefined : this.world.places[e.near];
       if (!l || p.pos.distanceTo(l.pos) > l.radius) continue;
       if (p.speed > 15) return t('ui.game.mooring.brake', { station: stationName(id) });
       if (active) {
@@ -1814,6 +1837,44 @@ class Game {
     return this.mission?.done ? t('ui.game.landing.onPad') : t('ui.game.landing.takeOff', { gas: gasK });
   }
 
+  /** L'estació on la nau és aterrada (una plataforma de l'espai, o la de la vila a la superfície), o null. */
+  private landedStation(): string | null {
+    if (this.landed) return stationOfPad(this.landed.id);
+    return this.atm.sup?.onPad ? this.surfaceStation() : null;
+  }
+
+  /** L'hangar de la vila ja s'ha obert en aquesta aterrada (E el torna a obrir). */
+  private padHangar = false;
+
+  /** El lloc de la superfície on ets (l'id de l'estació, com `village`), o null si no hi ets. */
+  private surfaceStation(): string | null {
+    if (!this.atm.inside) return null;
+    return Object.keys(STATIONS).find((id) => STATIONS[id]!.surface === this.atm.planet) ?? null;
+  }
+
+  /**
+   * Aterrada a la plataforma de la vila (`seconds` que hi ets; 0, si no): com a les estacions, de tornada d'una missió
+   * s'acaba, i sense cap missió en marxa s'obre l'hangar de la vila.
+   */
+  private surfacePad(seconds: number, active: boolean): string | null {
+    if (!seconds) {
+      this.padHangar = false;
+      return null;
+    }
+    const est = this.surfaceStation();
+    if (!est || seconds < 1.2 || this.state !== 'game') return null;
+    if (this.returning) {
+      this.finishMission();
+      return t('ui.game.landing.onPad');
+    }
+    if (this.mission || TEST) return null;
+    if (!this.padHangar || active) {
+      this.openHangar(est);
+      return null;
+    }
+    return t('ui.game.landing.station', { station: stationName(est), key: t(`ui.game.keys.act.${this.input.device}`), gas: t(`ui.game.keys.gas.${this.input.device}`) });
+  }
+
   // ─── Els controls de la Kessel (quan viatges) ─────────────────────────────────
 
   /**
@@ -1873,7 +1934,7 @@ class Game {
     const p = this.player, lost = activeShip(season);
     lost.at = 'draga';
     const prop = (id: string) => this.world.places[STATIONS[id]!.place]?.pos.distanceTo(p.pos) ?? Infinity;
-    const others = season.fleet.filter((n) => n.at && n.at !== 'draga').sort((a, b) => prop(a.at!) - prop(b.at!));
+    const others = season.fleet.filter((n) => n.at && n.at !== 'draga' && STATIONS[n.at]?.pads.length).sort((a, b) => prop(a.at!) - prop(b.at!));
     const fresh = others[0] ?? newShip(season, 'gull', 'moll7');
     const est = fresh.at!;
     fresh.at = null;
@@ -2510,7 +2571,7 @@ class Game {
         season.merit += this.rewards.merit ?? 0;
         if (this.rewards.module) season.modules.push(this.rewards.module);
       }
-      if (!late) season.log.push({ id: m.id, station: this.landed ? stationOfPad(this.landed.id) : null, ship: activeShip(season).cls, time, when: Date.now() });
+      if (!late) season.log.push({ id: m.id, station: this.landedStation(), ship: activeShip(season).cls, time, when: Date.now() });
       if (season.accepted === m.id) season.accepted = null;
       if (!isJob(m)) season.next = m.number + 1;
       // Les naus que tenia la Kessel tornen (la Junta les ha recuperat): al Moll 7.
@@ -2533,7 +2594,7 @@ class Game {
       fs.append(a, b);
     }
     const next = nextStory(season);
-    const est = this.landed && !TEST ? stationOfPad(this.landed.id) : null;
+    const est = TEST ? null : this.landedStation();
     $('next').classList.toggle('hidden', !!TEST);
     $('retry').classList.add('hidden');
     $('end').querySelector('.sub')!.textContent = t(late ? 'ui.game.end.late' : 'ui.game.end.completed');

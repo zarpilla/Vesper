@@ -13,5 +13,10 @@
     "name": "Far de Ferrum",
     "from": "del far de Ferrum",
     "to": "al far de Ferrum"
+  },
+  "village": {
+    "name": "Vila Tèbia",
+    "from": "de la Vila Tèbia",
+    "to": "a la Vila Tèbia"
   }
 }

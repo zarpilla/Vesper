@@ -57,6 +57,11 @@ export interface AtmosphereHost {
   radio(now: number): void;
   /** En tornar a l'espai: l'objectiu de sempre. */
   restore(): void;
+  /**
+   * Cada pas a la superfície: quants segons fa que la nau és aterrada a la plataforma de la vila (0, si no ho és), i si
+   * s'ha premut «Activa». Hi pot obrir l'hangar de la vila; torna el text per a la jugadora (o null).
+   */
+  landedPad(seconds: number, active: boolean): string | null;
 }
 
 export class Atmosphere {
@@ -190,6 +195,34 @@ export class Atmosphere {
     document.getElementById('radar')?.classList.add('hidden');
   }
 
+  /** A la superfície, aterrada a la plataforma de la vila (en tornar a l'hangar de la vila d'una partida desada). */
+  enterOnPad() {
+    const p = this.h.player;
+    this.enter();
+    this.sup!.placeOnPad(p);
+    this.targetOutside = 0;
+    this.t = 2;
+    this.paint(0, 0);
+    this.h.camera.position.copy(p.pos).add(new THREE.Vector3(0, 6, 18).applyQuaternion(p.obj.quaternion));
+    this.h.camera.quaternion.copy(p.obj.quaternion);
+  }
+
+  /** Una missió comença a la superfície mateix: la lluna es posa com la vol la missió (seca o amb núvols). */
+  missionWeather() {
+    const w = this.h.weather();
+    if (this.sup && w !== null && this.sup.clouds !== w) this.sup.setWeather(w);
+  }
+
+  /** S'enlaira de la plataforma de la vila (en sortir de l'hangar). */
+  takeOff() {
+    this.sup?.takeOff();
+  }
+
+  /** La lluna és seca ara mateix (per al fons de l'hangar de la vila). */
+  get dry(): boolean {
+    return this.sup ? !this.sup.wet : !(this.h.weather() ?? CLOUDS);
+  }
+
   /** Un pas a la superfície, sencer (també el dibuix). */
   step(dt: number, f: Frame, now: number, renderer: THREE.WebGLRenderer | null) {
     const sup = this.sup!, p = this.h.player, cam = this.h.camera;
@@ -207,6 +240,8 @@ export class Atmosphere {
       this.h.so.land();
       this.h.input.throttle = 0;
     }
+    const pad = this.state === 'inside' ? this.h.landedPad(sup.onPad, f.interact) : null;
+    if (pad) r.warning = pad;
     this.shoot(dt, f, now);
     if (!p.alive) {
       // (prototip: la nau es torna a posar a dalt, sencera)

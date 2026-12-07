@@ -573,6 +573,29 @@ export class Surface {
     return this.landed?.pad ? this.landed.t : 0;
   }
 
+  /** Amb núvols ara mateix (també mentre torna a ploure, quan ja n'hi ha prou). */
+  get wet(): boolean {
+    return this.wetK > 0.5;
+  }
+
+  /** Posa la nau aterrada a la plataforma de la vila (en tornar a l'hangar de la vila d'una partida desada). */
+  placeOnPad(p: Ship) {
+    const belly = Math.max(1.4, p.spec.radius * 0.5);
+    const pos = new THREE.Vector3(this.pad.x, this.pad.y + belly, this.pad.z);
+    p.place(pos, pos.clone().add(new THREE.Vector3(0, 0, -1)));
+    p.speed = 0;
+    p.vel.set(0, 0, 0);
+    this.vy = 0;
+    this.landed = { pos, gas0: null, t: 1.5, pad: true };
+  }
+
+  /** S'enlaira (en sortir de l'hangar de la vila): la nau puja de la plataforma. */
+  takeOff() {
+    if (!this.landed) return;
+    this.landed = null;
+    this.vy = 7;
+  }
+
   /** Posa la nau on s'arriba de l'espai: per sobre dels núvols, mirant cap a la vila i baixant una mica. */
   enter(p: Ship) {
     const from = new THREE.Vector3(-2200, 1500, 3400);
