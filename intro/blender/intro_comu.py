@@ -16,7 +16,7 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Euler, Vector
+from mathutils import Euler, Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'sortida')
@@ -465,6 +465,69 @@ def _ombra(name, pare, mida=(0.42, 0.52), força=0.95):
     return o
 
 
+def _rampa(u):
+    """Un esvaïment de 0 a 1 (per a u fora de [0, 1] es queda a 0 o a 1)."""
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def _cosí(u):
+    """Com _rampa(), amb un cosí: també el canvi de pendent és suau."""
+    return (1 - math.cos(math.pi * min(1.0, max(0.0, u)))) / 2
+
+
+def _cua(esvaïx, u):
+    """Un esvaïment (`_rampa` o `_cosí`) que arriba abans: la segona meitat ja és gairebé al final, i acaba aturat."""
+    a = esvaïx(u)
+    return a + (1 - a) * esvaïx(2 * u - 1)
+
+
+class Sola:
+    """La sola d'una bota de costat: l'envolupant convexa inferior, de la punta al taló, tal com surt a la bota
+    renderitzada (és corbada, no plana). El peu roda sobre ella: per a cada pas `phi` del peu (negatiu, de talons;
+    positiu, de puntetes) sap on és el contacte amb el terra i, per tant, on ha de ser el turmell perquè la sola hi toqui
+    sense enfonsar-s'hi ni lliscar-hi. `k` és l'escala del personatge: la sola es mesura en les seves unitats i les
+    posicions que torna són al món."""
+
+    def __init__(self, bot, turmell, k):
+        self.k = k
+        oe = bot.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        me = oe.to_mesh()
+        canvi = turmell.matrix_world.inverted() @ oe.matrix_world
+        punts = sorted({(round(p.y, 6), round(p.z, 6)) for p in (canvi @ v.co for v in me.vertices)})
+        oe.to_mesh_clear()
+        env = []
+        for p in punts:          # l'envolupant convexa inferior, de la punta (y petit) al taló
+            while len(env) >= 2 and (env[-1][0] - env[-2][0]) * (p[1] - env[-1][1]) - (env[-1][1] - env[-2][1]) * (p[0] - env[-1][0]) <= 1e-12:
+                env.pop()
+            env.append(p)
+        v = self.v = [Vector((0, y, z)) for y, z in env]
+        self.pla = min(range(len(v)), key=lambda i: v[i].z)       # el punt més baix: el peu pla
+        # El pendent de cada segment (respecte a l'horitzontal, pujant cap al taló) diu a partir de quin pas del peu
+        # el vèrtex del davant és el pivot: el peu roda d'un segment a l'altre.
+        a = [math.atan2(v[i + 1].z - v[i].z, v[i + 1].y - v[i].y) for i in range(len(v) - 1)]
+        self.de = [-x for x in a] + [float('-inf')]
+        # On toca a terra cada vèrtex amb el peu pla i el turmell a l'origen: entre un vèrtex i el següent el peu
+        # roda quan el segment que els uneix queda pla, i el contacte avança el que ha rodat (no llisca).
+        p = self.pla
+        H = self.H = [None] * len(v)
+        H[p] = v[p].copy()
+        for i in range(p, len(v) - 1):
+            H[i + 1] = H[i] + Matrix.Rotation(-a[i], 3, 'X') @ (v[i + 1] - v[i])
+        for i in range(p, 0, -1):
+            H[i - 1] = H[i] + Matrix.Rotation(-a[i - 1], 3, 'X') @ (v[i - 1] - v[i])
+
+    def turmell(self, phi, pla, gir):
+        """On ha de ser el turmell (al món) amb el peu al pas `phi`: `pla` és on seria el turmell amb el peu pla, i
+        `gir`, cap on mira el peu (radians, com a `posa`)."""
+        i = next(j for j in range(len(self.v)) if self.de[j] <= phi)
+        return pla + Matrix.Rotation(gir, 3, 'Z') @ ((self.H[i] - Matrix.Rotation(phi, 3, 'X') @ self.v[i]) * self.k)
+
+    def baix(self, phi):
+        """El punt més baix de la sola al món, per sota del turmell (un nombre negatiu), amb el peu al pas `phi`."""
+        return min((Matrix.Rotation(phi, 3, 'X') @ p).z for p in self.v) * self.k
+
+
 class Persona:
     """Una persona: `arrel` (als peus; es mou i es gira) i les articulacions (`maluc`, `tronc`, `cap`, `espatlla_e`,
     `colze_e`, `cuixa_e`, `genoll_e`... `_e` és l'esquerra de la persona, a +X quan mira cap a -Y)."""
@@ -478,6 +541,7 @@ class Persona:
         A.scale = (k, k, k)
         # (0,908: les soles de les botes toquen a terra; amb 0,93 quedaven a dos o tres dits)
         self.maluc = _buit(f'{nom}_maluc', (0, 0, 0.908), A)
+        self.repos_maluc = self.maluc.location.copy()
         # L'ombra de contacte: amb la llum a contrallum i la pols, sense ella semblava que flotessin.
         self.ombra = _ombra(f'{nom}_ombra', A)
         self.tronc = _buit(f'{nom}_tronc', (0, 0, 0.08), self.maluc)
@@ -538,6 +602,10 @@ class Persona:
             self.rot(f'turmell_{c}', (0, 0, 0), f)
         self.rot('tronc', (0, 0, 0), f)
         self.rot('cap', (0, 0, 0), f)
+        self.maluc.location = self.repos_maluc
+        self.rot('maluc', (0, 0, 0), f)
+        if f is not None:
+            self.maluc.keyframe_insert('location', frame=f)
 
     def rot(self, part, e, f=None):
         o = getattr(self, part)
@@ -553,48 +621,222 @@ class Persona:
             self.arrel.keyframe_insert('location', frame=f)
             self.arrel.keyframe_insert('rotation_euler', frame=f)
 
-    def camina(self, punts, f0, velocitat=1.25, pas=0.68, aturada=True):
-        """Camina per una línia de punts (x, y) a partir del fotograma f0. Torna el fotograma on arriba."""
-        punts = [Vector((x, y, 0)) for x, y in punts]
-        f = f0
-        dist = 0.0
-        segs = []
-        for a, b in zip(punts, punts[1:]):
-            segs.append((a, b, dist))
-            dist += (b - a).length
-        temps = dist / velocitat
-        n = max(2, int(temps * FPS))
-        cicle = 2 * pas / velocitat          # segons per a dues passes
+    def _llargada(self, kappa):
+        """La distància del maluc al turmell amb el genoll doblegat `kappa` radians."""
+        return (self.genoll_e.location + Matrix.Rotation(kappa, 3, 'X') @ self.turmell_e.location).length
+
+    def _cama(self, c, A, gir, phi, M, Rm, f):
+        """La cama `c` perquè el turmell arribi a `A` (al món) i el peu miri cap a `gir` amb el pas `phi`: es resol
+        amb dos ossos (la cuixa i la canyella), amb el genoll cap endavant. `M` és la matriu del maluc i `Rm` la seva
+        rotació al món (junt amb la de l'arrel), sense esperar l'actualització de l'escena."""
+        K = self.genoll_e.location                      # on és el genoll respecte al maluc
+        T = self.turmell_e.location                     # i el turmell respecte al genoll
+        w = M.inverted() @ A - Vector((0.095 * (1 if c == 'e' else -1), 0, 0))
+        # El genoll: l'angle a què la cuixa (K) i la canyella (T) arriben a la distància w (i no més estirades).
+        kappa = math.atan2(K.y, -K.z) + math.acos(max(-1.0, min(1.0, (w.length_squared - K.length_squared - T.length_squared) / (2 * T.length * K.length))))
+        v = K + Matrix.Rotation(kappa, 3, 'X') @ T      # el turmell respecte al maluc, amb la cuixa quieta
+        gamma = math.atan2(v.y, -v.z)                   # amb el genoll doblegat, el turmell queda una mica enrere de l'eixa
+        u = w.normalized()
+        front = Vector((0, -1, 0))
+        denant = (front - u * front.dot(u)).normalized()                 # cap endavant, en el pla de la cama
+        amunt = -(u * math.cos(gamma) + denant * math.sin(gamma))        # l'eixa de la cuixa, cap amunt
+        lateral = denant.cross(u)                                          # perpendicular al pla de la cama: el genoll hi doblega cap endavant
+        cuixa = Matrix((lateral, amunt.cross(lateral), amunt)).transposed()
+        self.rot(f'cuixa_{c}', cuixa.to_euler(), f)
+        self.rot(f'genoll_{c}', (kappa, 0, 0), f)
+        peu = Matrix.Rotation(gir, 3, 'Z') @ Matrix.Rotation(phi, 3, 'X')
+        self.rot(f'turmell_{c}', ((Rm @ cuixa @ Matrix.Rotation(kappa, 3, 'X')).inverted() @ peu).to_euler(), f)
+
+    def camina(self, punts, f0, velocitat=1.25, pas=0.6, aturada=True, braços=(1.0, 1.0), frenada=1.1):
+        """Camina per una línia de punts (x, y) a partir del fotograma f0 i torna el fotograma on arriba. Si `aturada`,
+        els últims `frenada` metres alenteix i es para, amb els peus junts, en repòs. `braços` és quant balancega cada
+        braç (esquerra, dreta): menys, si porta alguna cosa a la mà.
+
+        Els peus no llisquen: cada passa cau on li toca (mig pas per davant del cos) i el peu hi queda clavat mentre
+        fa suport, rodant sobre la sola (de taló, pla i de punta), i les cames es resolen per arribar-hi (`_cama`).
+        El maluc és on arriben les cames: és on més baix quan les dues fan suport i puja al mig de la passa; es gira i
+        s'inclina cap al costat que queda lliure, el tronc i els braços hi van al contrari i el cap s'aguanta."""
+        bpy.context.view_layer.update()
+        k, v0 = self.k, velocitat
+        sola = Sola(bpy.data.objects[f'{self.nom}_bota_e'], self.turmell_e, k)
+        P = [Vector((x, y, 0.0)) for x, y in punts]
+        tros, D = [], 0.0
+        for a, b in zip(P, P[1:]):
+            if (b - a).length > 1e-9:
+                tros.append((a, b - a, D))
+                D += (b - a).length
+
+        def lloc(s):                       # el punt del camí a la longitud recorreguda s (abans del començament es perllonga)
+            for a, d, s0 in tros:
+                if s <= s0 + d.length:
+                    return a + d * ((s - s0) / d.length)
+            return P[-1]
+
+        def rumbo(s):                      # cap on va el camí a la longitud s
+            for a, d, s0 in tros:
+                if s <= s0 + d.length:
+                    return d.normalized()
+            return tros[-1][1].normalized()
+
+        L = min(frenada, D / 2) if aturada else 0.0         # els últims metres, alentint
+        t_recta, t_frena = (D - L) / v0, 2 * L / v0
+        n = int(math.ceil((t_recta + t_frena) * FPS - 1e-6))
+
+        def marxa(t):                      # (longitud recorreguda, velocitat) del cos al temps t
+            if t <= t_recta:
+                return min(D, t * v0), v0
+            u = min(1.0, (t - t_recta) / t_frena) if t_frena else 1.0   # alenteix amb un cosí, suau als dos caps
+            return D - L + L * (u + math.sin(math.pi * u) / math.pi), v0 * (1 + math.cos(math.pi * u)) / 2
+
+        def passa(v):                      # la llargada d'una passa segons la velocitat (més curta quan alenteix)
+            return pas * math.sqrt(min(1.0, v / v0))
+
+        def davant(v):                     # quant cau el peu per davant del cos
+            return 0.42 * passa(v)
+
+        def darrere(v):                    # quant queda el peu per darrere del cos quan s'aixeca
+            return max(0.15, 0.78 * passa(v))
+
+        def aire(v):                       # els segons que un peu passa a l'aire
+            return min(0.5, max(0.35, 0.8 * pas / math.sqrt(max(v, 0.2) * v0)))
+
+        def pas_peu(v):                    # el pas del peu en arribar (de puntetes) i en marxar (de talons)
+            q = min(1.0, v / v0)
+            return -0.45 * q, 0.87 * q
+
+        def passa_peu(c, p, i, v):          # una passa del peu `c`: arriba al fotograma i a la longitud p del camí
+            r = rumbo(p)
+            cama = (self.genoll_e.location + self.turmell_e.location) if c == 'e' else (self.genoll_d.location + self.turmell_d.location)
+            pla = lloc(p) + Vector((-r.y, r.x, 0)) * (0.095 * k * (1 if c == 'e' else -1)) - r * (cama.y * k)   # el turmell del peu pla, on el deixa la cama en repòs
+            pla.z = -sola.v[sola.pla].z * k                # i a l'alçada de la sola
+            return {'creu': i, 'p': p, 'pla': pla, 'gir': math.atan2(r.x, -r.y), 'arribar': pas_peu(v)[0], 'marxar': 0.0, 'v': v, 'A0': None, 'aixeca': None}
+
+        # On cau cada passa. Es camina des d'una mica abans de f0 (ja venia caminant), així el pla comença en plena
+        # marxa: un peu s'aixeca quan l'altre és a terra i el cos ja l'ha deixat prou enrere, i va a l'aire cap a on
+        # trobarà el cos.
+        i0 = -int(2.4 * pas / v0 * FPS) - 1
+        s0 = marxa(i0 / FPS)[0]
+        passos = {'e': [passa_peu('e', s0 - darrere(v0), i0, v0)], 'd': [passa_peu('d', s0 - darrere(v0) + pas, i0 - 4, v0)]}
+        seg = {'e': None, 'd': None}       # la passa cap a on va cada peu, si és a l'aire
+        i = i0
+        while i <= n + 30 and (i <= n or seg['e'] or seg['d']):   # fins que, un cop parat, els dos peus siguin a terra
+            s, v = marxa(i / FPS)
+            for c in 'ed':                 # els peus que arriben a terra
+                if seg[c] and i >= seg[c]['creu']:
+                    passos[c].append(seg[c])
+                    seg[c] = None
+            for c in 'ed':                 # els peus que s'aixequen
+                o = 'd' if c == 'e' else 'e'
+                if not seg[c] and not seg[o] and i >= passos[o][-1]['creu'] + 2 and s >= passos[c][-1]['p'] + darrere(v):
+                    il = i + max(2, round(aire(v) * FPS))
+                    sl, vl = marxa(il / FPS)
+                    pn = min(D, sl + davant(vl))
+                    if aturada and pn >= D - 0.3:      # la passa per aturar-se: el peu cau on acabarà el cos
+                        pn = D
+                    x = passos[c][-1]
+                    x['marxar'], x['aixeca'] = pas_peu(v)[1], i
+                    x['A0'] = sola.turmell(x['marxar'], x['pla'], x['gir'])
+                    seg[c] = passa_peu(c, pn, il, marxa(il / FPS)[1])
+            i += 1
+        n = i - 1
+
+        # Les postures, fotograma a fotograma: on és cada peu (a terra, rodant sobre la sola, o a l'aire), quant pesa,
+        # i fins a quina alçada arribarien les cames.
+        h_repos = self.repos_maluc.z
+        h_mig = -sola.v[sola.pla].z + self._llargada(0.3)         # el maluc al mig de la passa, el genoll una mica doblegat
+        l_max = self._llargada(0.07)                              # la cama gairebé estirada: més no arriba caminant
+        l_dret = self._llargada(0)                                # i estirada del tot (parada, no llisqui)
+        files, g = [], 0.0
         for i in range(n + 1):
-            t = i / FPS
-            d = min(dist, t * velocitat)
-            for a, b, d0 in segs:
-                if d <= d0 + (b - a).length + 1e-6:
-                    u = (d - d0) / max(1e-6, (b - a).length)
-                    pos = a.lerp(b, u)
-                    dirv = (b - a).normalized()
-                    break
-            yaw = math.atan2(dirv.x, -dirv.y)
-            ph = 2 * math.pi * t / cicle
+            s, v = marxa(i / FPS)
+            r = rumbo(s)
+            pos = lloc(s)
+            A, phi, gir_peu, pes, terra = {}, {}, {}, {}, {}
+            for c in 'ed':
+                st = [q for q in passos[c] if q['creu'] <= i]
+                x, u = st[-1], i - st[-1]['creu']
+                if x['aixeca'] is None or i <= x['aixeca']:      # a terra: arriba de taló, s'aplana i marxa de punta
+                    dur = (x['aixeca'] if x['aixeca'] is not None else n + 12) - x['creu']
+                    r1, r0 = min(0.11 * FPS, 0.25 * dur), 0.55 * dur
+                    if u < r1:
+                        phi[c], pes[c] = x['arribar'] * (1 - math.sin(math.pi / 2 * u / r1)), u / r1
+                    elif u < r0:
+                        phi[c], pes[c] = 0.0, 1.0
+                    else:
+                        w = (u - r0) / max(1.0, dur - r0)
+                        phi[c], pes[c] = x['marxar'] * w * w, 1 - w
+                    A[c], gir_peu[c], terra[c] = sola.turmell(phi[c], x['pla'], x['gir']), x['gir'], True
+                else:                                            # a l'aire: puja, avança i es posa de taló
+                    y = passos[c][len(st)]
+                    u = (i - x['aixeca']) / (y['creu'] - x['aixeca'])
+                    A1 = sola.turmell(y['arribar'], y['pla'], y['gir'])
+                    dalt = -sola.v[sola.pla].z * k + 0.13 * math.sqrt(min(1.0, x['v'] / v0))
+                    if u < 0.3:
+                        z, phi[c] = x['A0'].z + (dalt - x['A0'].z) * _cosí(u / 0.3), x['marxar'] + 0.25 * _cosí(u / 0.3)
+                    else:
+                        t = _cua(_cosí, (u - 0.3) / 0.7)           # baixa, es posa de taló i arriba gairebé aturat
+                        z, phi[c] = dalt + (A1.z - dalt) * t, x['marxar'] + 0.25 + (y['arribar'] - x['marxar'] - 0.25) * t
+                    A[c] = x['A0'].lerp(A1, _cua(_rampa, u))
+                    A[c].z = max(z, -sola.baix(phi[c]) + 0.012 * math.sin(math.pi * u))     # per sobre del terra
+                    gir_peu[c], pes[c], terra[c] = x['gir'] + (y['gir'] - x['gir']) * _rampa(u), 0.0, False
+            g += (max(-1.0, min(1.0, (A['e'] - A['d']).dot(r) / (1.1 * pas))) - g) * (1 - math.exp(-1 / (0.07 * FPS)))
+            qv = min(1.0, v / v0)
+            lat = (pes['e'] - pes['d']) / (pes['e'] + pes['d']) if pes['e'] + pes['d'] > 1e-6 else 0.0
+            gir = math.atan2(r.x, -r.y)
+            inclina, gira = -0.07 * lat * qv, -0.085 * g * qv     # el maluc cap al costat lliure; +1 a `g`: l'esquerra davant
+            M = (Matrix.Translation(pos) @ Euler((0, 0, gir)).to_matrix().to_4x4() @ Matrix.Diagonal((k, k, k, 1.0))
+                 @ Matrix.Translation((0.022 * lat * qv, 0, 0)) @ Euler((inclina, 0, gira)).to_matrix().to_4x4())
+            llarg = {c: (M @ Vector((0.095 * (1 if c == 'e' else -1), 0, 0)) - A[c]).xy.length for c in 'ed'}   # maluc–turmell, en horitzontal
+
+            def fins(l):                   # l'alçada màxima del maluc perquè les cames arribin on van, estirant-se fins a `l` (també el peu
+                return min((A[c].z + math.sqrt(max(0.0, (k * l) ** 2 - llarg[c] ** 2))) / k for c in 'ed')   # a l'aire: així baixa a poc a poc a rebre'l)
+
+            files.append(dict(v=v, qv=qv, g=g, lat=lat, pos=pos, gir=gir, A=A, phi=phi, gir_peu=gir_peu, terra=terra,
+                              lim=fins(l_max), dur=fins(l_dret)))
+
+        # L'alçada del maluc: les cames no arriben més amunt de `lim`, i és just quan un peu arriba (estirat) queden
+        # més curtes: és la vall. D'una arribada a l'altra el maluc puja fins al mig de la passa i torna a baixar; en
+        # aturar-se, torna a l'alçada de repòs.
+        valls = sorted(x['creu'] for c in 'ed' for x in passos[c] if -3 <= x['creu'] <= n)       # les arribades de peu
+        mig = round(pas / v0 * FPS)                                                        # mitja passa, en fotogrames
+        if valls:
+            valls = ([valls[0] - mig] if valls[0] > 0 else []) + valls + ([valls[-1] + mig] if valls[-1] < n else [])
+        sostre = files[0]['lim']                   # el límit de les cames pot baixar de cop (cal, perquè el peu arribi al terra), però
+        for i, F in enumerate(files):              # no pot pujar de cop: si no, en deixar anar el peu de darrere el maluc saltaria
+            b = h_mig
+            if valls:
+                kk = max(x for x in range(len(valls) - 1) if valls[x] <= i)
+                w = (i - valls[kk]) / (valls[kk + 1] - valls[kk])
+                baix = [min(F_['lim'] for F_ in files[max(0, min(n, t) - 1):min(n, max(0, t)) + 2]) for t in valls[kk:kk + 2]]   # fons de cada vall
+                b = baix[0] * (1 - w) + baix[1] * w + (h_mig - (baix[0] + baix[1]) / 2) * (1 - math.cos(2 * math.pi * w)) / 2
+            q = 1 - min(1.0, F['v'] / (0.25 * v0))                # en parar-se, el maluc torna a l'alçada de repòs
+            sostre = min(F['lim'], sostre + 0.012)
+            F['h'] = min(min(min(b, h_mig), sostre) * (1 - q) + h_repos * q, F['dur'])
+
+        # Les claus.
+        for i, F in enumerate(files):
             fi = f0 + i
-            self.arrel.location = pos + Vector((0, 0, 0.018 * abs(math.cos(ph))))
-            self.arrel.rotation_euler = (0, 0, yaw)
-            self.arrel.keyframe_insert('location', frame=fi)
-            self.arrel.keyframe_insert('rotation_euler', frame=fi)
-            sw = math.sin(ph)
-            for c, s in (('e', 1), ('d', -1)):
-                a = s * sw                                     # +1: la cama endavant
-                self.rot(f'cuixa_{c}', (-0.42 * a, 0, 0), fi)
-                gen = 0.15 + 0.5 * max(0.0, -math.cos(ph + (0 if s > 0 else math.pi)))
-                self.rot(f'genoll_{c}', (gen, 0, 0), fi)
-                self.rot(f'turmell_{c}', (-0.15 * a, 0, 0), fi)
-                self.rot(f'espatlla_{c}', (0.38 * a, 0, s * 0.08), fi)
-                self.rot(f'colze_{c}', (-0.3 - 0.2 * max(0, a), 0, 0), fi)
-            self.rot('tronc', (0.04, 0, 0.05 * sw), fi)
-            self.rot('maluc', (0, 0, -0.06 * sw), fi)
+            qv, g, lat = F['qv'], F['g'], F['lat']
+            inclina, gira = -0.07 * lat * qv, -0.085 * g * qv
+            self.posa(F['pos'], F['gir'], fi)
+            self.maluc.location = (0.022 * lat * qv, 0, F['h'])
+            self.maluc.rotation_euler = (inclina, 0, gira)
+            self.maluc.keyframe_insert('location', frame=fi)
+            self.maluc.keyframe_insert('rotation_euler', frame=fi)
+            Rm = Euler((0, 0, F['gir'])).to_matrix() @ self.maluc.rotation_euler.to_matrix()
+            M = (Matrix.Translation(F['pos']) @ Euler((0, 0, F['gir'])).to_matrix().to_4x4() @ Matrix.Diagonal((k, k, k, 1.0))
+                 @ Matrix.Translation(self.maluc.location) @ Rm.to_4x4())
+            for c in 'ed':
+                self._cama(c, F['A'][c], F['gir_peu'][c], F['phi'][c], M, Rm, fi)
+            for c, sgn, b in (('e', 1, braços[0]), ('d', -1, braços[1])):
+                enrere = sgn * g                                  # cada braç va al contrari de la cama del mateix costat
+                self.rot(f'espatlla_{c}', (0.05 + 0.42 * qv * enrere * b, 0, sgn * (0.06 + 0.04 * qv)), fi)
+                self.rot(f'colze_{c}', (-(0.25 + 0.4 * qv * b * max(0.0, -enrere)), 0, 0), fi)
+            tronc = (0.05 * qv, -0.6 * inclina, 0.1 * g * qv)     # el tronc, al contrari del maluc; el cap, quiet
+            self.rot('tronc', tronc, fi)
+            self.rot('cap', (-0.6 * tronc[0], -0.75 * (inclina + tronc[1]), -0.85 * (gira + tronc[2])), fi)
         if aturada:
-            self.repos(f0 + n + 6)
-            self.posa(self.arrel.location.copy(), self.arrel.rotation_euler.z, f0 + n + 6)
+            self.repos(f0 + n)
         return f0 + n
 
 

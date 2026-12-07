@@ -265,8 +265,9 @@ elif PLA == 'pilot':
     pi_.posa((-5.0, 46.0, 0), math.radians(178))
     pv.posa((-2.8, 47.0, 0), math.radians(188))
     pv.rot('espatlla_e', (0.2, 0, 0.5)); pv.rot('colze_e', (-1.5, 0, 0))
-    # (entra ja dins, a contrallum, i arriba al costat de les dues cap al final del pla)
-    pp.camina([(-1.2, 64.5), (-3.8, 54)], 1, velocitat=1.35)
+    # (entra ja dins, a contrallum, i arriba al costat de les dues cap al final del pla; porta el casc a la mà
+    # esquerra, per això aquell braç amb prou feines balanceja)
+    pp.camina([(-1.54, 63.12), (-3.8, 54)], 1, velocitat=1.25, pas=0.62, braços=(0.4, 1.0))
     mira(cam, (-6.5, 14, 1.5), (-3.0, 90, 3.5), 1)
     mira(cam, (-6.0, 17, 1.45), (-3.2, 80, 3.0), DUR)
     cam.data.lens = 55
