@@ -34,12 +34,12 @@ La partida es guarda al navegador (`vesper.season`: missions, flota, inventari, 
 ## La flota
 
 A Vesper no hi ha botiga: les naus de la flota de cada estació són **teves quan en tens la llicència**, i la
-llicència es guanya amb **hores de simulador** amb aquella nau (al simulador es pot pilotar qualsevol nau de
-l'estació, encara que no en tinguis la llicència; una hora són 60 s de simulador, `SIM_HOUR` a flota.ts). La
+llicència es guanya fent **les seves proves del simulador** amb aquella nau, amb plata o or (al simulador es pot
+pilotar qualsevol nau de l'estació, encara que no en tinguis la llicència). La
 Gavina, la Mula, la Falzia, la Llavor i el Corb marí les tens des del principi. Els **mòduls** es guanyen fent
 missions (van a l'inventari i es posen a l'hangar, un per ranura). Les dades són a
 [game/fleet.json](game/fleet.json) (classes i mòduls) i [game/stations.json](game/stations.json) (on n'hi ha i les
-hores de simulador que calen, `license`); els comptes, a [flota.ts](vol/src/flota.ts).
+proves del simulador que calen per a la llicència, `license`); els comptes, a [flota.ts](vol/src/flota.ts).
 
 | Nau | On | Què és | Sap fer |
 |---|---|---|---|

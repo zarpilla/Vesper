@@ -129,7 +129,7 @@
     "continue": "Continua · {act}"
   },
   "sim": {
-    "intro": "Proves curtes per aprendre a volar, amb qualsevol nau de l'estació. Si t'hi equivoques, no passa res: no compten a la temporada i no et poden prendre la nau. Les hores de simulador amb una nau te'n donen la llicència, i l'or, el primer cop, et dona mèrit.",
+    "intro": "Proves curtes per aprendre a volar, amb qualsevol nau de l'estació. Si t'hi equivoques, no passa res: no compten a la temporada i no et poden prendre la nau. Cada nau té les seves proves: fes-les amb ella, amb plata o or, i en tindràs la llicència. L'or, el primer cop, et dona mèrit.",
     "tag": "Simulador · {number}",
     "noMedal": "Sense medalla",
     "untried": "Per provar",
@@ -145,8 +145,11 @@
     "changeShip": "{reason}. Tria una altra nau a dalt.",
     "none": "Aquí no hi ha simulador: és a les estacions de l'espai.",
     "withShip": "Amb:",
-    "licensed": "{ship}: tens la llicència ({h} h de simulador).",
-    "license": "{ship}: {have} de {need} h de simulador per a la llicència. Sense, només la pots pilotar aquí."
+    "licensed": "{ship}: tens la llicència.",
+    "license": "Per tenir-ne la llicència, fes {sims} amb {ship}, amb plata o or ({have} de {need}). Sense llicència, només la pots pilotar aquí.",
+    "forLicense": "Llicència",
+    "licenseDone": "feta amb {ship}",
+    "licenseTodo": "cal plata amb {ship}"
   },
   "map": {
     "title": "El sistema",

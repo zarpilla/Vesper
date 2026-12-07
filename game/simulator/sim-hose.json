@@ -17,7 +17,7 @@
   },
   "ship": {
     "level": 1,
-    "maxSize": "medium"
+    "maxSize": "large"
   },
   "slots": [
     {

@@ -6,7 +6,7 @@
  *   - Mòduls: els que porta la nau i els de l'inventari, per posar i treure.
  *   - Tauler: les missions d'aquesta estació (la que has acceptat, les que pots fer, les que encara no i les fetes).
  *   - Simulador: reptes curts per aprendre a volar (anells, roques, atracar, la mànega, dianes), amb medalles, i amb
- *     qualsevol nau de l'estació: les hores de simulador amb una nau en donen la llicència.
+ *     qualsevol nau de l'estació: les proves d'una nau, fetes amb ella amb plata o or, en donen la llicència.
  *   - Diari: totes les missions, per estacions (també surt al menú).
  *   - Mapa: tot el sistema, des de dalt: on ets, on hi ha feina, on va la missió acceptada i on tens les naus.
  * Aquí no es paga res per tenir una nau: n'hi ha prou amb la llicència.
@@ -16,10 +16,10 @@
  */
 import * as THREE from 'three';
 import type { Conversations } from './converses';
-import { ABILITY, ABILITY_DESC, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseHours } from './flota';
+import { ABILITY, ABILITY_DESC, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
-import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, simHours, actOf, actName, ROMAN, nextStory } from './partida';
+import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
 import type { Season } from './partida';
 import { shipModel } from './ships';
 import { character, t, missionKey } from './text';
@@ -828,10 +828,11 @@ export class Hangar {
       tria.append(b);
     }
     box.append(tria);
-    const need = licenseHours(cls), have = simHours(tp, cls);
-    box.append(el('p', 'note', hasLicense(tp, cls)
-      ? t('ui.hangar.sim.licensed', { ship: shipClassName(cls), h: Math.floor(have) })
-      : t('ui.hangar.sim.license', { ship: shipClassName(cls), have: Math.floor(have), need })));
+    const needs = licenseSims(cls), fetes = licenseDone(tp, cls);
+    if (needs.length)
+      box.append(el('p', 'note', hasLicense(tp, cls)
+        ? t('ui.hangar.sim.licensed', { ship: shipClassName(cls) })
+        : t('ui.hangar.sim.license', { ship: shipName(cls), sims: licenseList(cls), have: fetes.length, need: needs.length })));
     const g = el('div', 'hglist');
     for (const m of SIMS) {
       const s = m.simulator!;
@@ -844,6 +845,8 @@ export class Hangar {
       const dl = el('dl');
       dl.append(el('dt', '', t('ui.hangar.sim.medals')), el('dd', '', t('ui.hangar.sim.medalTimes', { gold: mmss(s.gold), silver: mmss(s.silver), bronze: mmss(s.bronze) })));
       if (done) dl.append(el('dt', '', t('ui.hangar.sim.best')), el('dd', '', mmss(done.time)));
+      if (needs.includes(m.id) && !hasLicense(tp, cls))
+        dl.append(el('dt', '', t('ui.hangar.sim.forLicense')), el('dd', '', t(fetes.includes(m.id) ? 'ui.hangar.sim.licenseDone' : 'ui.hangar.sim.licenseTodo', { ship: shipName(cls) })));
       if (s.merit) dl.append(el('dt', '', t('ui.hangar.sim.goldGives')), el('dd', '', done?.medal === 'gold' ? t('ui.hangar.sim.meritOwned', { n: s.merit }) : t('ui.hangar.sim.merit', { n: s.merit })));
       c.append(dl);
       const reason = whyNot(cls, m.ship);

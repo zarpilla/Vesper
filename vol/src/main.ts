@@ -9,7 +9,7 @@
 import './style.css';
 import * as THREE from 'three';
 import { Effects, Weapons } from './combat';
-import { CLASSES, STATIONS, stationOfPad, shipName, shipClassName, whyNot, shipSpec, licenseHours } from './flota';
+import { CLASSES, STATIONS, stationOfPad, shipName, shipClassName, whyNot, shipSpec, licenseSims } from './flota';
 import type { Extras } from './flota';
 import { Hangar, renderLog } from './hangar';
 import { Hud } from './hud';
@@ -22,9 +22,10 @@ import type { MapStation, MapPoint } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Choice } from './mission';
 import { loadModels } from './models';
-import { MISSIONS, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, simHours, actOf, actName, ROMAN } from './partida';
+import { MISSIONS, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, LICENSE_MEDALS, actOf, actName, ROMAN } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
+import type { Medal } from './partida';
 import { mmss } from './hangar';
 import { Atmosphere, TEST_SURFACE } from './atmosfera';
 import { So } from './so';
@@ -197,11 +198,10 @@ class Game {
   readonly converses: Conversations;
   /**
    * Un repte del simulador en marxa: on tornes en acabar (l'estació i la plataforma), i amb quina classe de nau (si no
-   * és la que pilotes, de sèrie: les hores compten per a la seva llicència).
+   * és la que pilotes, de sèrie: les proves fetes amb plata compten per a la seva llicència).
    */
   sim: { station: string; pad: string; cls: string } | null = null;
   /** Quan ha començat el tros de simulador que encara no s'ha comptat per a la llicència. */
-  private simT0: number | null = null;
   /** El buc més baix de la missió (0–1): si la nau torna tocada, la Vet l'arregla (i pregunta pel pedaç). */
   private minHull = 1;
   /** La missió en marxa (null mentre es viatja). */
@@ -418,14 +418,12 @@ class Game {
     return CLASSES[this.sim?.cls ?? activeShip(season).cls]!;
   }
 
-  /** Suma a la llicència de la nau del simulador el temps volat des de l'últim compte. Torna si l'acaba de tenir. */
-  private countSim(): boolean {
-    if (!this.sim || this.simT0 === null || TEST) return false;
+  /** Apunta a la llicència de la nau del simulador una prova feta amb plata o or. Torna si l'acaba de tenir. */
+  private passSim(id: string, med: Medal | null): boolean {
+    if (!this.sim || TEST || !LICENSE_MEDALS.includes(med)) return false;
     const cls = this.sim.cls, before = hasLicense(season, cls);
-    const st = (season.simTime ??= {});
-    st[cls] = (st[cls] ?? 0) + Math.max(0, this.now - this.simT0);
-    this.simT0 = null;
-    saveSeasonFlag();
+    const fetes = ((season.simPassed ??= {})[cls] ??= []);
+    if (!fetes.includes(id)) fetes.push(id);
     return !before && hasLicense(season, cls);
   }
 
@@ -488,7 +486,6 @@ class Game {
     const s = this.sim;
     if (!s) return;
     if (this.state === 'pause') this.so.pause(false);
-    this.countSim();
     this.sim = null;
     this.equipShip();
     $('end').classList.add('hidden');
@@ -767,7 +764,6 @@ class Game {
     this.removeBots();
     this.missionDef = m;
     this.missionT0 = this.now;
-    if (this.sim) this.simT0 = this.now;
     this.deaths = this.rescues = this.views = this.capped = this.brokenDown = 0;
     this.minHull = 1;
     this.completedAt = null;
@@ -1321,7 +1317,6 @@ class Game {
       $('end').classList.add('hidden');
       $('hud').classList.remove('hidden');
       this.radio.clear();
-      this.countSim();
       this.state = 'game';
       this.fly(m, true);
     });
@@ -2996,7 +2991,7 @@ class Game {
     const med = medal(m, time);
     const s = m.simulator!;
     const sc = this.sim?.cls;
-    const licensed = this.countSim();
+    const licensed = this.passSim(m.id, med);
     const before = season.simulator?.[m.id];
     const rows: [string, string][] = [[t('ui.game.end.rows.time'), mmss(time)], [t('ui.game.sim.medal'), med ? MEDAL_NAME[med] : t('ui.game.sim.noMedal')]];
     if (this.deaths) rows.push([t('ui.game.end.rows.capsules'), `${this.deaths}`]);
@@ -3017,8 +3012,9 @@ class Game {
       }
       if (before) rows.push([t('ui.game.sim.best'), `${mmss(Math.min(time, before.time))}${best ? t('ui.game.sim.newBest') : ''}`]);
       if (sc) {
-        const need = licenseHours(sc);
-        if (need) rows.push([t('ui.game.sim.license', { ship: shipClassName(sc) }), licensed ? t('ui.game.sim.licenseNew') : `${Math.min(need, Math.floor(simHours(season, sc)))} / ${need} h`]);
+        const need = licenseSims(sc);
+        if (need.includes(m.id) && (licensed || !hasLicense(season, sc)))
+          rows.push([t('ui.game.sim.license', { ship: shipClassName(sc) }), licensed ? t('ui.game.sim.licenseNew') : `${licenseDone(season, sc).length} / ${need.length}`]);
       }
       saveSeasonFlag();
     } else note = t('ui.game.sim.testNote', { note });

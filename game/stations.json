@@ -13,11 +13,18 @@
       },
       {
         "ship": "wasp",
-        "license": 6
+        "license": [
+          "sim-rings",
+          "sim-rocks",
+          "sim-sting"
+        ]
       },
       {
         "ship": "tortoise",
-        "license": 8
+        "license": [
+          "sim-rings",
+          "sim-hose"
+        ]
       }
     ],
     "background": "moll7.jpg",
@@ -41,11 +48,18 @@
       },
       {
         "ship": "stork",
-        "license": 2
+        "license": [
+          "sim-rings",
+          "sim-tow"
+        ]
       },
       {
         "ship": "beetle",
-        "license": 3
+        "license": [
+          "sim-rings",
+          "sim-tow",
+          "sim-targets"
+        ]
       }
     ],
     "background": "rovell.jpg",
@@ -73,7 +87,11 @@
       },
       {
         "ship": "owl",
-        "license": 5
+        "license": [
+          "sim-rings",
+          "sim-rocks",
+          "sim-targets"
+        ]
       }
     ],
     "background": "beacon.jpg",

@@ -3,7 +3,7 @@
  * cada nau i quins mòduls porta), els mòduls de l'inventari, el mèrit, els crèdits i el diari. I els comptes de les
  * missions: quines surten al tauler de cada estació i per què n'hi ha que encara no.
  */
-import { CLASSES, STATIONS, SIM_HOUR, licenseHours, whyNot } from './flota';
+import { CLASSES, STATIONS, licenseSims, whyNot } from './flota';
 import type { OwnShip } from './flota';
 import type { Mission } from './mission';
 import type { ObjectiveState } from './objectius';
@@ -106,8 +106,8 @@ export interface Season {
   patch?: string | null;
   /** El simulador: el millor temps de cada repte, i la millor medalla. */
   simulator?: Record<string, { time: number; medal: Medal | null }>;
-  /** Els segons de simulador amb cada classe de nau (per a la llicència: vegeu `hasLicense`). */
-  simTime?: Record<string, number>;
+  /** Les proves del simulador fetes amb plata o or, per classe de nau (per a la llicència: vegeu `hasLicense`). */
+  simPassed?: Record<string, string[]>;
   /**
    * Les missions llargues a mitges: a quin acte es reprenen, i els blancs que ja s'hi havien destruït (vegeu
    * `Mission.acts`). S'esborra en acabar-la.
@@ -238,14 +238,24 @@ export function nextStory(tp: Season): Mission | null {
   return MISSIONS.find((m) => !isJob(m) && !tp.done.includes(m.id)) ?? null;
 }
 
-/** Les hores de simulador que portes amb una classe de nau. */
-export function simHours(tp: Season, cls: string): number {
-  return (tp.simTime?.[cls] ?? 0) / SIM_HOUR;
+/** Una medalla que compta per a la llicència. */
+export const LICENSE_MEDALS: (Medal | null)[] = ['silver', 'gold'];
+
+/** Les proves de la llicència d'una classe que ja has fet amb aquella nau (amb plata o or). */
+export function licenseDone(tp: Season, cls: string): string[] {
+  const fet = tp.simPassed?.[cls] ?? [];
+  return licenseSims(cls).filter((id) => fet.includes(id));
 }
 
-/** Si tens la llicència d'una classe: la de sèrie, prou hores de simulador, o ja en tens una (partides d'abans). */
+/** Si tens la llicència d'una classe: la de sèrie, les seves proves del simulador fetes, o ja en tens una (partides d'abans). */
 export function hasLicense(tp: Season, cls: string): boolean {
-  return simHours(tp, cls) >= licenseHours(cls) || tp.fleet.some((n) => n.cls === cls);
+  return licenseDone(tp, cls).length >= licenseSims(cls).length || tp.fleet.some((n) => n.cls === cls);
+}
+
+/** Les proves de la llicència d'una classe, pel seu nom: «Anells», «Entre roques» i «Drons». */
+export function licenseList(cls: string): string {
+  const noms = licenseSims(cls).map((id) => `«${t(missionKey(id, 'title'))}»`);
+  return noms.length < 2 ? (noms[0] ?? '') : `${noms.slice(0, -1).join(', ')} ${t('ui.season.and')} ${noms.at(-1)}`;
 }
 
 /**
@@ -259,7 +269,7 @@ export function stationShips(tp: Season, station: string): { cls: string; lock: 
     .filter((x) => CLASSES[x.ship] && !tp.fleet.some((n) => n.cls === x.ship && (n.at === station || n.id === tp.active)))
     .map((x) => ({
       cls: x.ship,
-      lock: hasLicense(tp, x.ship) ? null : t('ui.season.locked.shipLicense', { have: Math.floor(simHours(tp, x.ship)), need: licenseHours(x.ship) }),
+      lock: hasLicense(tp, x.ship) ? null : t('ui.season.locked.shipLicense', { have: licenseDone(tp, x.ship).length, need: licenseSims(x.ship).length }),
     }));
 }
 
