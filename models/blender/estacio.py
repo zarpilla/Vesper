@@ -124,6 +124,73 @@ for k in range(5):
         tube(f'guia{s}{k}', [(s * 48, Y1, cz + 30 - k * 0.5), (s * 48, y, cz + 2)], 0.5, ACER)
         sphere(f'guia_llum{s}{k}', (s * 48, y, cz + 2), 2, m, 1)
 marker('boca_moll', (0, Y1, cz))
+
+# ─── El moll per dins: que s'entengui que és un moll de càrrega (res al camí de la boca a les plataformes) ─────
+XI, YI, ZF, ZC = X1 - G, Y0 + G, Z0 + G, Z1 - G          # les parets de dins, el terra i el sostre
+# Les costelles de les parets, amb una tira de llum entre l'una i l'altra, i les canonades de baix.
+for k, y in enumerate(range(30, 120, 18)):
+    for s in (-1, 1):
+        box(f'costella{s}{k}', (s * (XI - 1.4), y, cz), (1.8, 1.8, ZC - ZF), GRIS, 0.2)
+        box(f'tira{s}{k}', (s * (XI - 0.9), y + 9, ZC - 6), (0.4, 7, 0.7), SOSTRE, 0)
+for s in (-1, 1):
+    for j, (z, m) in enumerate(((ZF + 4, ROVELL), (ZF + 6.5, ACER), (ZF + 9, JUNTA))):
+        tube(f'canonada{s}{j}', [(s * (XI - 1.2 - j * 0.9), YI + 2, z), (s * (XI - 1.2 - j * 0.9), Y1 - 4, z)], 0.45 - j * 0.1, m)
+    # Ratlles de perill al peu de les parets.
+    for k in range(12):
+        box(f'socol{s}{k}', (s * (XI - 0.7), YI + 4 + k * 8, ZF + 0.8), (0.3, 4, 1.6), AVIS if k % 2 else NEGRE, 0)
+# La paret del fons: la finestra del control, a dalt, i un rètol amb el número de cada plataforma. (al mig, el pal de
+# l'estació entra 2 m dins del moll: un panell el tapa, i el que hi va al davant)
+box('fons_panell', (0, YI + 2.6, cz), (36, 1.2, ZC - ZF), NEGRE, 0.2)
+YF = YI + 3.2
+box('control_marc', (0, YF + 0.6, ZC - 7), (44, 1.2, 7.4), NEGRE, 0.3)
+box('control_rotul_fons', (0, YF + 0.7, ZC - 12.2), (14, 1, 3.4), NEGRE, 0.2)
+box('control_vidre', (0, YF + 1.3, ZC - 7), (42, 0.3, 5.6), FINESTRA, 0)
+text('control_rotul', 'CONTROL', 2.2, SOSTRE, (0, YF + 1.4, ZC - 12.2), (math.pi / 2, 0, math.pi), depth=0.1)
+for i, x in enumerate((32, 0, -32)):
+    # (lluminós sobre negre: la llum del moll toca de ple la paret del fons, i un número crema s'hi perdia)
+    yr = YF if x == 0 else YI
+    box(f'retol_pad{i + 1}', (x, yr + 0.7, ZF + 16), (12, 1, 12), NEGRE, 0.3)
+    for dx, dz, w, h in ((0, 5.6, 12, 0.6), (0, -5.6, 12, 0.6), (5.6, 0, 0.6, 12), (-5.6, 0, 0.6, 12)):
+        box(f'retol_pad{i + 1}_{dx}_{dz}', (x + dx, yr + 1.3, ZF + 16 + dz), (w, 0.3, h), JUNTA, 0)
+    text(f'retol_pad{i + 1}_num', str(i + 1), 8, SOSTRE, (x, yr + 1.4, ZF + 16), (math.pi / 2, 0, math.pi), depth=0.15)
+    # Llums al voltant de l'anell de cada plataforma, i la línia de guia des de la boca (a terra, a ratlles).
+    y = 64
+    for k in range(10):
+        a = 2 * math.pi * k / 10
+        sphere(f'pad{i + 1}_llum{k}', (x + math.cos(a) * 11.4, y + math.sin(a) * 11.4, ZF + 0.3), 0.45, JUNTA if k % 2 else SOSTRE, 1)
+    for k in range(8):
+        box(f'pad{i + 1}_guia{k}', (x, y + 14 + k * 5.4, ZF + 0.06), (1.2, 3.2, 0.12), AVIS, 0)
+    # Un braç de càrrega darrere de cada plataforma (la base, dos trams i la pinça), plegat cap a la nau.
+    bx, by = x + (6 if x <= 0 else -6), 42
+    lathe(f'braç{i + 1}_base', [(0, 1.6), (2.0, 1.6), (2.4, 0), (0, 0)], FOSC, (bx, by, ZF), 12, up=True)
+    box(f'braç{i + 1}_a', (bx, by + 1.6, ZF + 5.2), (1.2, 1.2, 8.4), AVIS, 0.15, rot=(-0.4, 0, 0))
+    box(f'braç{i + 1}_b', (bx, by + 5.6, ZF + 8.6), (1.0, 7.0, 1.0), AVIS, 0.15, rot=(-0.35, 0, 0))
+    box(f'braç{i + 1}_pinça', (bx, by + 8.8, ZF + 7.2), (2.2, 0.8, 2.0), FOSC, 0.1)
+# La grua pont: dos carrils al sostre, el pont, el carro i un contenidor penjat al racó (lluny del camí).
+for s in (-1, 1):
+    box(f'grua_carril{s}', (s * (XI - 5), (YI + Y1) / 2, ZC - 2), (1.6, Y1 - YI - 6, 1.6), FOSC, 0.1)
+box('grua_pont', (0, 34, ZC - 3.4), (2 * XI - 8, 2.4, 2.2), AVIS, 0.15)
+box('grua_carro', (-38, 34, ZC - 5), (5, 4, 2.4), FOSC, 0.15)
+tube('grua_cable', [(-38, 34, ZC - 6), (-38, 34, ZC - 14)], 0.15, NEGRE)
+box('grua_contenidor', (-38, 34, ZC - 17), (5, 11, 5), ROVELL, 0.2)
+box('grua_contenidor_franja', (-38, 34, ZC - 17), (5.2, 2, 5.2), AVIS, 0.1)
+# Dos drons de càrrega, quiets a l'aire, a les vores (el cos, quatre rotors i un llum).
+for k, (x, y, z) in enumerate(((44, 46, ZF + 9), (-44, 94, ZF + 12))):
+    box(f'dron{k}', (x, y, z), (2.6, 2.6, 0.9), GRIS, 0.15)
+    sphere(f'dron{k}_llum', (x, y, z - 0.6), 0.4, JUNTA, 1)
+    for dx, dy in ((1.8, 1.8), (-1.8, 1.8), (1.8, -1.8), (-1.8, -1.8)):
+        disc(f'dron{k}_rotor{dx}{dy}', (x + dx, y + dy, z + 0.5), 1.1, FOSC, facing='+Z', segs=10)
+    box(f'dron{k}_caixa', (x, y, z - 2.2), (1.8, 1.8, 1.8), ROVELL if k else AVIS, 0.1)
+# Més càrrega a les vores: piles de contenidors, bidons i un carretó.
+for k, (x, y, w, d, h, m) in enumerate(((-45, 72, 6, 12, 5, ROVELL), (-45, 72, 6, 10, 4.4, GRIS), (45, 80, 6, 12, 5, GRIS),
+                                         (45, 112, 6, 8, 5, AVIS), (-45, 30, 6, 6, 6, GRIS))):
+    z = ZF + h / 2 + (5 if k == 1 else 0)
+    box(f'contenidor{k}', (x, y, z), (w, d, h), m, 0.2)
+for k in range(6):
+    x, y = 46 - (k % 2) * 2.4, 56 + (k // 2) * 2.4
+    lathe(f'bido{k}', [(0, 3), (1.0, 3), (1.1, 2.8), (1.1, 0.2), (1.0, 0), (0, 0)], (JUNTA, ROVELL, ACER)[k % 3], (x, y, ZF), 10, up=True)
+box('carreto', (-22, 40, ZF + 1), (4, 6, 1.4), AVIS, 0.15)
+box('carreto_carrega', (-22, 40, ZF + 2.6), (3.4, 4, 1.8), GRIS, 0.15)
 # El nom de l'estació, damunt la boca.
 text('nom', 'ROVELL', 14, JUNTA, (0, Y1 + 0.5, Z1 + 10), (math.pi / 2, 0, math.pi), depth=0.6)
 # El mateix model és també el Moll 7 de Terra-2: el joc ensenya un rètol o l'altre (`nom` / `nom_moll7`).
