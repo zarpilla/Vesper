@@ -91,6 +91,9 @@ window.AP = (() => {
       if (lent) thr = clamp(dist / 500, 0.04, 0.8);
       if (!alin) thr = Math.min(thr, 0.45);
       if (vmax < 1e5) thr = Math.min(thr, (vmax * 0.8) / 95);
+      // un blanc: s'hi acosta fins a tret i s'hi queda davant (no s'hi estampa)
+      const esBlanc = g.blancs.some((b) => !b.fet && b.pos.equals(tgt));
+      if (esBlanc) thr = clamp((dist - 70) / 200, 0, 0.6);
       f.throttle = thr;
       // la mànega (que es mou): entrar per darrere, encarada com la mànega, a la velocitat de la nau i una mica més
       const mg = lent && JSON.stringify(fq).includes('"acobla"') && [...g.manegues.values()].sort((a, b) => a.punta.distanceTo(p.pos) - b.punta.distanceTo(p.pos))[0];
@@ -107,7 +110,7 @@ window.AP = (() => {
       }
       f.boost = dist > 700 && alin && !lent && vmax > 1e5;
       const enRuta = g.ruta && g.world.rutes[g.ruta] && g.world.rutes[g.ruta].seguent && vmax > 1e5;
-      if (enRuta && z > 0.9) { f.throttle = 1; f.boost = z > 0.985 && g.world.rutes[g.ruta].radi >= 12; }
+      if (enRuta && z > 0.9 && !esBlanc) { f.throttle = 1; f.boost = z > 0.985 && g.world.rutes[g.ruta].radi >= 12; }
       // el creuer per anar lluny (un cop)
       if (dist > 3000 && alin && !p.cruising && !st.creuer) { f.creuer = true; st.creuer = true; }
       if (p.cruising && dist < 1500) f.creuer = true;

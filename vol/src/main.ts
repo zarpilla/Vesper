@@ -1179,7 +1179,9 @@ class Game {
     if (p.alive && f.fire && p.fireCd <= 0 && !p.cruising && !this.aterrada) {
       const fiblo = this.classe.capacitats.includes('fiblo');
       if (fiblo || (this.classe.canons && this.potDisparar)) {
-        this.weapons.fire(p, p.forward());
+        // (als blancs fixos, una mica d'ajuda: si gairebé l'encares, el tret hi va dret)
+        const bt = fiblo ? null : this.blancATret(0.18);
+        this.weapons.fire(p, bt ? bt.pos.clone().sub(p.pos).normalize() : p.forward());
         if (fiblo) this.so.clic();
         else this.soA(p.pos, (d, pan) => this.so.tret(d * 2, pan));
         p.fireCd = p.spec.fireInterval;
@@ -1352,6 +1354,8 @@ class Game {
         vermell = true;
       } else if (caçant || vist < am.amagada) avis = `Amagada: ${Math.min(am.amagada, Math.floor(vist))} de ${am.amagada} s sense que et vegin`;
     }
+    const bt = !avis && this.missio?.armes && this.classe.canons && p.alive ? this.blancATret(0.45) : null;
+    if (bt) avis = `${bt.def.nom} a tret: dispara (${this.input.device === 'comandament' ? 'X' : this.input.device === 'tactil' ? 'Dispara' : 'clic o Espai'})`;
     if (!avis && this.potDisparar && !this.missio?.armes && this.classe.canons && p.alive)
       avis = `Et disparen: ara et pots defensar (${this.input.device === 'comandament' ? 'X' : this.input.device === 'tactil' ? 'Dispara' : 'clic o Espai'})`;
     if (this.avisCreuer && now < this.avisCreuer.until) avis = this.avisCreuer.text;
@@ -1696,6 +1700,25 @@ class Game {
       this.paraCreuer('Creuer aturat: guardes a prop');
   }
 
+  /**
+   * El blanc de la missió que tens davant (a menys de `angle` radians del morro, a tret i sense res entremig), el més
+   * centrat: per a l'avís «a tret» i l'ajuda a apuntar.
+   */
+  private blancATret(angle: number): (typeof this.blancs)[number] | null {
+    const p = this.player;
+    const fwd = p.forward();
+    let best: (typeof this.blancs)[number] | null = null, ba = angle;
+    for (const b of this.blancs) {
+      if (b.fet) continue;
+      const v = b.pos.clone().sub(p.pos);
+      const d = v.length();
+      if (d > 260 || d < 1) continue;
+      const a = v.angleTo(fwd);
+      if (a < ba && this.world.veu(p.pos, b.pos)) { best = b; ba = a; }
+    }
+    return best;
+  }
+
   /** On cal anar ara (per al mapa, el radar i el creuer). */
   private destiActual(): { pos: THREE.Vector3; label: string } | null {
     if (this.viatge) {
@@ -1710,8 +1733,16 @@ class Game {
       if (m) return { pos: m.punta, label: 'La mànega de la Cantimplora' };
     }
     const ruta = this.ruta ? this.world.rutes[this.ruta] : undefined;
-    if (ruta?.seguent) return { pos: ruta.seguent, label: `Anell ${ruta.passats + 1} de ${ruta.total}` };
     const de = trobaCond(fq, 'destruits');
+    if (ruta?.seguent) {
+      // (si hi ha un blanc per destruir que es veu i és més a prop que l'anell, primer el blanc: el túnel de la
+      // drassana, on els hangars són entre comporta i comporta i un cop passada ja no es veuen)
+      const p = this.player.pos;
+      const da = p.distanceTo(ruta.seguent);
+      const abans = de && this.blancs.find((b) => !b.fet && b.def.id.startsWith(de.destruits) && b.pos.distanceTo(p) < da && this.world.veu(p, b.pos));
+      if (abans) return { pos: abans.pos, label: abans.def.nom };
+      return { pos: ruta.seguent, label: `Anell ${ruta.passats + 1} de ${ruta.total}` };
+    }
     if (de) {
       const p = this.player.pos;
       const queden = this.blancs.filter((b) => !b.fet && b.def.id.startsWith(de.destruits)).sort((a, b) => a.pos.distanceTo(p) - b.pos.distanceTo(p));
