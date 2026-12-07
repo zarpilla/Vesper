@@ -146,6 +146,12 @@ export interface Phase {
   waves?: Wave[];
   during?: During[];
   failWhen?: Cond;
+  /**
+   * Un temps límit que no fa tornar enrere: el cronòmetre de la fase (des del primer anell, si la fase en té; si no, des
+   * que comença) es veu al HUD, i si passa de `seconds` la ràdio diu `radio` i la missió s'acaba sense recompensa (els
+   * `give` no es donen, i a la temporada no compta com a feta: es pot tornar a provar).
+   */
+  limit?: { seconds: number; radio?: string[] };
   onFail?: { radio?: string[]; effects?: Effect[]; backTo: string };
   onEnd?: Effect[];
 }
@@ -266,6 +272,10 @@ export class MissionRunner {
   /** Els segons que la jugadora ha passat dins de cada lloc de `mesura`, aquesta fase. */
   private readonly measures = new Map<string, number>();
   private chosen: number | null = null;
+  /** El cronòmetre del límit (`Fase.limit`): el de la fase d'ara o, si ja s'ha acabat, l'últim. */
+  private limitClock: { time: number; limit: number; running: boolean } | null = null;
+  /** S'ha passat d'un límit: la missió s'acaba igualment, però sense recompensa. */
+  late = false;
 
   constructor(readonly def: Mission, private readonly host: MissionHost) {}
 
@@ -295,6 +305,11 @@ export class MissionRunner {
     return c ? { place: c.measure, done: this.measures.get(c.measure) ?? 0, needs: c.seconds } : null;
   }
 
+  /** El cronòmetre del límit, per al HUD i la pantalla final (null si la missió no en té, o encara no ha començat). */
+  get clock(): { time: number; limit: number; running: boolean } | null {
+    return this.limitClock;
+  }
+
   interact(id: string) {
     this.interactions.add(id);
   }
@@ -310,6 +325,7 @@ export class MissionRunner {
     this.measures.clear();
     this.chosen = null;
     const f = this.def.phases[i];
+    if (f?.limit) this.limitClock = { time: 0, limit: f.limit.seconds, running: false };
     this.host.objective(f?.objective ?? null);
     this.host.showRoute(f?.rings ?? null);
     this.host.showPieces(f?.pieces ?? null);
@@ -324,6 +340,7 @@ export class MissionRunner {
 
   private apply(effs: Effect[] | undefined) {
     for (const e of effs ?? []) {
+      if ('give' in e && this.late) continue;
       if ('radio' in e) this.host.radio(e.radio);
       else if ('beaconLight' in e) {
         const v = e.set ?? this.host.beaconLight(e.beaconLight) + (e.add ?? 0);
@@ -407,6 +424,16 @@ export class MissionRunner {
       this.enter(back >= 0 ? back : this.phase);
       return;
     }
+    // El límit: el cronòmetre corre des del primer anell (o des que comença la fase, si no n'hi ha).
+    const lc = f.limit ? this.limitClock : null;
+    if (f.limit && lc) {
+      if (!lc.running && (!f.rings || this.host.rings(f.rings).passed > 0)) lc.running = true;
+      if (lc.running) lc.time += dt;
+      if (lc.running && !this.late && lc.time > lc.limit) {
+        this.late = true;
+        if (f.limit.radio) this.host.radio(f.limit.radio);
+      }
+    }
     // La feina (mesura) avança mentre la jugadora és al lloc.
     const m = f.doneWhen ? findMeasure(f.doneWhen) : null;
     if (m && this.host.inZone(m.measure, 'player')) this.measures.set(m.measure, (this.measures.get(m.measure) ?? 0) + dt);
@@ -419,6 +446,7 @@ export class MissionRunner {
       if (o.radio) this.host.radio(o.radio);
       next = o.goTo ?? next;
     } else if (!f.doneWhen || !this.test(f.doneWhen)) return;
+    if (lc) lc.running = false;
     this.host.phaseDone(f);
     this.apply(f.onEnd);
     const to = next ? this.def.phases.findIndex((x) => x.id === next) : this.phase + 1;

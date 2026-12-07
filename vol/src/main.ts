@@ -2332,6 +2332,10 @@ class Game {
     const points: MapPoint[] = [];
     if (this.missionDef && this.withSiphons(this.missionDef)) list.push({ pos: this.far.ringPos, label: t('places.ferrum-beacon'), cls: 'beacon' });
     const pieces = this.pieces ? this.world.pieces[this.pieces] : undefined;
+    // Els cronòmetres (només a les missions amb un límit de temps): el total i el del tram amb límit.
+    const timed = this.missionDef?.phases.some((f) => f.limit);
+    const total = (this.completedAt ?? this.now) - this.missionT0;
+    this.hud.clock(timed && this.mission ? total : null, this.mission?.clock ?? null);
     if (pieces)
       for (const q of pieces.remaining) {
         list.push({ pos: q, label: t('ui.game.markers.piece'), cls: 'piece' });
@@ -2465,9 +2469,13 @@ class Game {
     this.map.toggle(false);
     $('hud').classList.add('hidden');
     $('endtitle').textContent = t(missionKey(m.id, 'title'));
-    const time = this.now - this.missionT0;
-    const mm = Math.floor(time / 60), ss = Math.floor(time % 60).toString().padStart(2, '0');
-    const rows: [string, string][] = [[t('ui.game.end.rows.time'), `${mm}:${ss}`]];
+    // (el temps fins que s'ha acabat la missió, el mateix que el cronòmetre del HUD; no els segons de després)
+    const time = (this.completedAt ?? this.now) - this.missionT0;
+    const late = !!this.mission?.late;
+    const rows: [string, string][] = [[t('ui.game.end.rows.time'), mmss(time)]];
+    const lc = this.mission?.clock;
+    if (lc) rows.push([t('ui.game.end.rows.limit'), t(late ? 'ui.game.end.values.limitLate' : 'ui.game.end.values.limitOk', { time: mmss(lc.time), limit: mmss(lc.limit) })]);
+    if (late) rows.push([t('ui.game.end.rows.reward'), t('ui.game.end.values.noReward')]);
     if (m.slots.some((c) => c.bot === 'tomas')) rows.push([t('ui.game.end.rows.rescues'), `${this.rescues}`]);
     else if (this.deaths) rows.push([t('ui.game.end.rows.capsules'), `${this.deaths}`]);
     if (this.withSiphons(m)) {
@@ -2491,13 +2499,14 @@ class Game {
     let returnTrip: string | null = null;
     if (!TEST) {
       // La partida: es guarda ara (si es tanca la pestanya, ja hi és).
-      if (!season.done.includes(m.id)) {
+      // (si s'ha passat del límit, no cobra ni compta com a feta: l'encàrrec es queda al tauler per tornar-hi)
+      if (!late && !season.done.includes(m.id)) {
         season.done.push(m.id);
         season.credits += this.rewards.credits ?? 0;
         season.merit += this.rewards.merit ?? 0;
         if (this.rewards.module) season.modules.push(this.rewards.module);
       }
-      season.log.push({ id: m.id, station: this.landed ? stationOfPad(this.landed.id) : null, ship: activeShip(season).cls, time, when: Date.now() });
+      if (!late) season.log.push({ id: m.id, station: this.landed ? stationOfPad(this.landed.id) : null, ship: activeShip(season).cls, time, when: Date.now() });
       if (season.accepted === m.id) season.accepted = null;
       if (!isJob(m)) season.next = m.number + 1;
       // Les naus que tenia la Kessel tornen (la Junta les ha recuperat): al Moll 7.
@@ -2523,7 +2532,7 @@ class Game {
     const est = this.landed && !TEST ? stationOfPad(this.landed.id) : null;
     $('next').classList.toggle('hidden', !!TEST);
     $('retry').classList.add('hidden');
-    $('end').querySelector('.sub')!.textContent = t('ui.game.end.completed');
+    $('end').querySelector('.sub')!.textContent = t(late ? 'ui.game.end.late' : 'ui.game.end.completed');
     $('next').textContent = est ? t('ui.game.end.toHangar', { station: fromStation(est) }) : t('ui.game.end.continueTrip');
     $('endnote').textContent = TEST
       ? t('ui.game.end.testNote')

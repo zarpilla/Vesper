@@ -1,15 +1,15 @@
 {
   "title": "Correu urgent",
-  "summary": "Un paquet de la Junta ha d'arribar al far de seguida. Agafa la Falzia, ves fins a l'inici del corredor i passa'l sencer en menys de 45 segons. Després, aterra al far.",
+  "summary": "Un paquet de la Junta ha d'arribar al far de seguida. Agafa la Falzia, ves fins a l'inici del corredor i passa'l sencer en menys de 45 segons (del primer anell a l'últim). Després, aterra al far. Si hi tardes més, no hi ha paga.",
   "objectives": {
     "exit": "Ves a l'inici del corredor de la Junta (el primer anell, lluny del far)",
-    "corridor": "Passa tots els anells del corredor en menys de 45 segons",
+    "corridor": "Passa tots els anells del corredor: 45 segons del primer a l'últim",
     "deliver": "Lliura el paquet: aterra a la plataforma del far"
   },
   "radio": {
     "mar-c-call": "{callsign}, la Falzia és la nau més ràpida que tinc. Hi ha un paquet que no pot esperar.",
     "mar-c-now": "Ara! Compto des del primer anell.",
-    "mar-c-late": "Massa lent. Torna a l'inici i torna-hi. La Falzia pot més.",
+    "mar-c-late": "Massa lent: així no et puc pagar. Acaba'l igualment i porta el paquet al far; si vols cobrar, torna-hi des del tauler.",
     "mar-c-done": "Ja és aquí. No em preguntis què hi ha a dins: no ho sé ni jo."
   }
 }

@@ -2,6 +2,11 @@
 import * as THREE from 'three';
 import { t } from './text';
 
+/** Un temps en m:ss. */
+function mmss(s: number) {
+  return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+}
+
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
 export interface Marker {
@@ -31,6 +36,22 @@ export class Hud {
   private readonly markersEl = $('markers');
   private readonly pool: HTMLElement[] = [];
   private readonly v = new THREE.Vector3();
+  private readonly clockBox = $('clock');
+  private readonly clockTotal = $('clocktotal');
+  private readonly clockLeg = $('clockleg');
+  private readonly clockLegRow = $('clocklegrow');
+
+  /** Els cronòmetres: el total de la missió i el del tram amb límit (en vermell si s'hi passa). null: amagats. */
+  clock(total: number | null, leg: { time: number; limit: number; running: boolean } | null) {
+    this.clockBox.classList.toggle('hidden', total === null);
+    if (total === null) return;
+    this.clockTotal.textContent = mmss(total);
+    this.clockLegRow.classList.toggle('hidden', !leg);
+    if (!leg) return;
+    this.clockLeg.textContent = `${mmss(leg.time)} / ${mmss(leg.limit)}`;
+    this.clockLegRow.classList.toggle('late', leg.time > leg.limit);
+    this.clockLegRow.classList.toggle('idle', !leg.running && leg.time === 0);
+  }
 
   objective(text: string | null) {
     this.obj.classList.toggle('hidden', !text);

@@ -176,8 +176,11 @@
   },
   "end": {
     "completed": "Missió completada",
+    "late": "Fora de temps: sense recompensa",
     "rows": {
-      "time": "Temps",
+      "time": "Temps total",
+      "limit": "Temps al corredor",
+      "reward": "Recompensa",
       "rescues": "Rescats d'en Tomàs",
       "capsules": "Càpsules",
       "beaconLight": "Llum del far",
@@ -195,6 +198,9 @@
     },
     "values": {
       "percent": "{n}%",
+      "limitOk": "{time} (límit {limit})",
+      "limitLate": "{time} (límit {limit}: massa lent)",
+      "noReward": "Cap: torna-ho a provar des del tauler",
       "ofTotal": "{n} de {total}",
       "credits": "{n} ₡",
       "module": "{module} (a l'inventari: es posa a l'hangar)",

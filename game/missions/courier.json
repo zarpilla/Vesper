@@ -45,14 +45,11 @@
       "doneWhen": {
         "rings": "ferrum-corridor"
       },
-      "failWhen": {
-        "time": 45
-      },
-      "onFail": {
+      "limit": {
+        "seconds": 45,
         "radio": [
           "mar-c-late"
-        ],
-        "backTo": "exit"
+        ]
       }
     },
     {

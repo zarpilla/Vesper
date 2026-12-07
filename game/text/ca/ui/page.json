@@ -6,7 +6,9 @@
     "hull": "Buc",
     "turbo": "Turbo",
     "speedUnit": "m/s",
-    "radar": "Radar"
+    "radar": "Radar",
+    "clockTotal": "Total",
+    "clockLeg": "Corredor"
   },
   "touch": {
     "boost": "Turbo",
