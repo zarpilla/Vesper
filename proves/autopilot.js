@@ -164,15 +164,17 @@ window.AP = (() => {
         if (st.encallat > 4) {
           const so = g.world.solids.slice().sort((a, b) => a.centre.distanceTo(st.tgt) - b.centre.distanceTo(st.tgt))[0];
           const ru = g.route && g.world.routes[g.route];
-          const at = (JSON.stringify(g.fq).match(/"land":"([^"]+)"/) || [])[1];
-          const pl = at && g.world.pads[at];
+          // (acabada la missió no hi ha fase: es torna a una estació, i el destí és la seva plataforma)
+          const fqs = JSON.stringify(g.fq ?? null);
+          const at = (fqs.match(/"land":"([^"]+)"/) || [])[1];
+          const pl = (at && g.world.pads[at]) || (g.returning && Object.values(g.world.pads).find((x) => x.pos.distanceTo(st.tgt) < 60));
           if (ru && ru.next && ru.next.equals(st.tgt)) {
             const i = ru.points.findIndex((q) => q.equals(st.tgt));
             const prev = i > 0 ? ru.points[i - 1] : p.pos;
             p.obj.position.copy(st.tgt.clone().addScaledVector(st.tgt.clone().sub(prev).normalize(), -14));
           } else if (pl) p.obj.position.copy(pl.pos.clone().addScaledVector(pl.up, 10));
-          else if (g.targets.some((b) => b.pos.equals(st.tgt)) && (g.world.routes[(JSON.stringify(g.fq).match(/"rings":"([^"]+)"/) || [])[1]])) {
-            const ru = g.world.routes[(JSON.stringify(g.fq).match(/"rings":"([^"]+)"/) || [])[1]];
+          else if (g.targets.some((b) => b.pos.equals(st.tgt)) && (g.world.routes[(fqs.match(/"rings":"([^"]+)"/) || [])[1]])) {
+            const ru = g.world.routes[(fqs.match(/"rings":"([^"]+)"/) || [])[1]];
             // un blanc a la paret d'un túnel: des del punt del túnel més proper
             const q = ru.points.slice().sort((a, b) => a.distanceTo(st.tgt) - b.distanceTo(st.tgt))[0];
             p.obj.position.copy(q);
