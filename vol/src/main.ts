@@ -1744,6 +1744,15 @@ class Game {
       const l = this.world.llocs[id];
       return l ? { pos: l.pos, label: `${t(`lloc.${id}`)} · ${t(this.viatge.titol)}` } : null;
     }
+    // Sense missió: si la història continua al tauler d'una estació, l'estació (la seva plataforma, per aterrar-hi).
+    if (!this.mission && !PROVA) {
+      const h = seguentHistoria(temporada);
+      if (!h?.estacio || temporada.estacio === h.estacio || !taulerDe(temporada, h.estacio).includes(h)) return null;
+      const e = ESTACIONS[h.estacio];
+      const pad = e?.plataformes[0];
+      const pos = (pad && this.world.plataformes[pad]?.pos) ?? (e && this.world.llocs[e.lloc]?.pos);
+      return pos ? { pos, label: `${nomEstacio(h.estacio)} · ${t(h.titol)}` } : null;
+    }
     const fq = this.fq;
     const ac = trobaCond(fq, 'acobla');
     if (ac) {
