@@ -19,5 +19,17 @@
     "river": {"curve": [[620, 1300, 0.4], [240, 470, 1.3]], "wobble": 40, "floor": 18, "banks": [55, 250]}
   },
   "village": {"pos": [1400, 230, 900], "plateau": [230, 460], "padRadius": 16},
-  "tower": {"pos": [-1300, -2600], "hill": [40, 140], "hp": 120, "height": 190, "radius": 22}
+  "tower": {"pos": [-1300, -2600], "hill": [40, 140], "hp": 120, "height": 190, "radius": 22},
+  "finds": {
+    "drops": [
+      {"id": "tebia-s1", "pos": [600, -400]},
+      {"id": "tebia-s2", "pos": [-900, 700]},
+      {"id": "tebia-s3", "pos": [2300, -1200]},
+      {"id": "tebia-s4", "pos": [-200, 2100]}
+    ],
+    "recordings": [
+      {"id": "water-carriers", "pos": [900, 1500], "model": "radio", "radio": ["berta-wc-1", "berta-wc-2", "berta-wc-3"]}
+    ],
+    "antenna": {"id": "tebia-antenna", "pos": [-1800, 1200], "radio": ["vet-ta-1", "iri-ta-2"]}
+  }
 }

@@ -36,7 +36,8 @@ import { World, glowSprite } from './world';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
 import { CornerMark, Find } from './troballes';
-import { CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, controlPost, shown, stormOn, useState } from './descobertes';
+import { ALL_DROPS, CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, SURFACE_FINDS, controlPost, shown, stormOn, useState } from './descobertes';
+import type { Surface } from './superficie';
 import { Lighthouse } from './fars';
 import { solveThreads, threadLines } from './fils';
 
@@ -348,6 +349,7 @@ class Game {
       radio: (now) => this.radio.update(now),
       restore: () => this.restoreObjective(),
       landedPad: (seconds, active) => this.surfacePad(seconds, active),
+      surfaceFinds: (sup, dt, active) => this.surfaceFinds(sup, dt, active),
     });
     this.hangar = new Hangar(season, {
       equip: () => this.equipShip(),
@@ -2049,6 +2051,82 @@ class Game {
     return t('ui.game.landing.station', { station: stationName(est), key: t(`ui.game.keys.act.${this.input.device}`), gas: t(`ui.game.keys.gas.${this.input.device}`) });
   }
 
+  /** Les troballes de la superfície on ets (es fan en entrar-hi el primer cop). */
+  private sfound: { sup: Surface; drops: Map<string, Find>; recs: Map<string, Find>; antenna: Find | null } | null = null;
+
+  /**
+   * Les troballes de la superfície (`finds` de game/surfaces/<planeta>.json), sense missió: les gotes (passant-hi a
+   * tocar), les gravacions (E) i l'antena de la Junta, que s'encén aterrant al seu costat; encesa, el visor marca el que
+   * encara no has trobat. Torna l'avís de sota (que mana), la pista (que s'hi afegeix) i les marques.
+   */
+  private surfaceFinds(sup: Surface, dt: number, active: boolean): { warning: string | null; hint: string | null; marks: { pos: THREE.Vector3; label: string; cls: string }[] } {
+    const j = SURFACE_FINDS[this.atm.planet];
+    const out = { warning: null as string | null, hint: null as string | null, marks: [] as { pos: THREE.Vector3; label: string; cls: string }[] };
+    if (!j) return out;
+    if (this.sfound?.sup !== sup) {
+      const at = (x: number, z: number, up: number) => new THREE.Vector3(x, sup.groundY(x, z) + up, z);
+      const f = (this.sfound = { sup, drops: new Map<string, Find>(), recs: new Map<string, Find>(), antenna: null as Find | null });
+      for (const d of j.drops ?? []) f.drops.set(d.id, new Find('drop', at(d.pos[0], d.pos[1], 7), '#9fd8ff'));
+      for (const r of j.recordings ?? []) f.recs.set(r.id, new Find(r.model, at(r.pos[0], r.pos[1], 3), '#ff8e6e'));
+      if (j.antenna) f.antenna = new Find('mast', at(j.antenna.pos[0], j.antenna.pos[1], 0), '#ffd166');
+      for (const x of [...f.drops.values(), ...f.recs.values(), ...(f.antenna ? [f.antenna] : [])]) sup.scene.add(x.group);
+    }
+    const f = this.sfound!, p = this.player;
+    const free = !this.mission && !TEST;
+    const lit = !!j.antenna && !!season.lit?.includes(j.antenna.id);
+    for (const d of j.drops ?? []) {
+      const g = f.drops.get(d.id)!;
+      g.group.visible = free && !season.drops?.includes(d.id);
+      if (!g.group.visible) continue;
+      g.update(dt, this.now);
+      if (lit) out.marks.push({ pos: g.group.position, label: t('ui.notebook.surfaceDrop'), cls: 'ally' });
+      if (p.alive && p.pos.distanceTo(g.group.position) < 16) {
+        (season.drops ??= []).push(d.id);
+        this.so.piece();
+        this.hud.banner(t('ui.notebook.dropGot', { n: season.drops.length, total: ALL_DROPS.length }));
+        this.bannerFins = this.now + 2.2;
+        saveSeasonFlag();
+      }
+    }
+    for (const r of j.recordings ?? []) {
+      const g = f.recs.get(r.id)!;
+      g.group.visible = free && shown(r) && !season.recordings?.includes(r.id);
+      if (!g.group.visible) continue;
+      g.update(dt, this.now);
+      const title = t(`recordings.${r.id}.title`);
+      if (lit) out.marks.push({ pos: g.group.position, label: title, cls: 'ally' });
+      if (!p.alive || p.pos.distanceTo(g.group.position) > 40) continue;
+      out.warning = t('ui.notebook.recordingPrompt', { key: t(`ui.game.keys.act.${this.input.device}`), title });
+      if (!active) continue;
+      (season.recordings ??= []).push(r.id);
+      this.radio.say(r.radio, true);
+      this.so.piece();
+      this.hud.banner(t('ui.notebook.recordingGot', { title }));
+      this.bannerFins = this.now + 3;
+      this.threadNews();
+      saveSeasonFlag();
+    }
+    if (j.antenna && f.antenna) {
+      const a = f.antenna, name = t(`lighthouses.${j.antenna.id}.name`);
+      a.lit = lit;
+      a.group.visible = true;
+      a.update(dt, this.now);
+      const near = Math.hypot(p.pos.x - a.group.position.x, p.pos.z - a.group.position.z);
+      if (!lit && free) {
+        const g = sup.groundedAt;
+        if (g && Math.hypot(g.x - a.group.position.x, g.z - a.group.position.z) < 70) {
+          (season.lit ??= []).push(j.antenna.id);
+          this.so.piece();
+          this.hud.banner(t('ui.notebook.antennaLit', { name }));
+          this.bannerFins = this.now + 3.5;
+          this.radio.say(j.antenna.radio);
+          saveSeasonFlag();
+        } else if (near < 400) out.hint = t('ui.notebook.antennaHint', { name });
+      }
+    }
+    return out;
+  }
+
   // ─── Els controls de la Kessel (quan viatges) ─────────────────────────────────
 
   /**
@@ -2402,7 +2480,7 @@ class Game {
         (season.drops ??= []).push(id);
         this.so.piece();
         this.effects.spawn(f.group.position, '#9fd8ff', 24, 0.5, 1);
-        this.hud.banner(t('ui.notebook.dropGot', { n: season.drops.length, total: DROPS.length }));
+        this.hud.banner(t('ui.notebook.dropGot', { n: season.drops.length, total: ALL_DROPS.length }));
         this.bannerFins = this.now + 2.2;
         saveSeasonFlag();
       }

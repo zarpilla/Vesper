@@ -54,12 +54,32 @@ export interface StormJ {
   offset?: number;
 }
 
+/**
+ * El que es troba a la superfície d'una lluna (`finds` de game/surfaces/<planeta>.json): gotes, gravacions i una antena
+ * de la Junta, que s'encén aterrant-hi al costat (i llavors marca al visor el que encara no has trobat). Les posicions,
+ * [x, z]: l'altura la dona el terreny. Compten amb les de l'espai (`ALL_DROPS`, `ALL_RECORDINGS`).
+ */
+export interface SurfaceFindsJ {
+  drops?: { id: string; pos: [number, number] }[];
+  recordings?: { id: string; pos: [number, number]; model: string; radio: string[]; when?: State }[];
+  antenna?: { id: string; pos: [number, number]; radio: string[] };
+}
+export const SURFACE_FINDS: Record<string, SurfaceFindsJ> = Object.fromEntries(
+  Object.entries(import.meta.glob('../../game/surfaces/*.json', { eager: true, import: 'default' }) as Record<string, { finds?: SurfaceFindsJ }>).map(([k, v]) => [
+    k.replace(/^.*\/|\.json$/g, ''),
+    v.finds ?? {},
+  ]),
+);
+
 const ZONES = Object.values(import.meta.glob('../../game/world/*.json', { eager: true, import: 'default' }) as Record<string, ZoneFinds>);
 
 export const DROPS = ZONES.flatMap((z) => z.drops ?? []);
 export const RECORDINGS = ZONES.flatMap((z) => z.recordings ?? []);
 export const SIGHTS = ZONES.flatMap((z) => z.sights ?? []);
 export const CONTROLS = ZONES.flatMap((z) => z.controls ?? []);
+/** Totes les gotes i gravacions, les de l'espai i les de les superfícies (per comptar-les al quadern). */
+export const ALL_DROPS: { id: string }[] = [...DROPS, ...Object.values(SURFACE_FINDS).flatMap((f) => f.drops ?? [])];
+export const ALL_RECORDINGS: { id: string; radio: string[]; when?: State }[] = [...RECORDINGS, ...Object.values(SURFACE_FINDS).flatMap((f) => f.recordings ?? [])];
 export const STORMS = ZONES.flatMap((z) => z.storms ?? []);
 
 /** L'estat de la partida (el que s'ha triat), per a `when`: el posa main.ts en arrencar. */
@@ -93,7 +113,7 @@ export const dropsLeft = (tp: Season) => dropsFound(tp) - (tp.dropsSpent ?? 0);
 export const recordingLineKey = (rec: string, line: string) => `recordings.${rec}.radio.${line}`;
 
 /** Les gravacions, com a converses de l'hangar (per tornar-les a escoltar des del quadern): `rec:<id>`. */
-for (const r of RECORDINGS) NODES[`rec:${r.id}`] = { lines: r.radio.map((l): Line => [radioWho(l), recordingLineKey(r.id, l)]) };
+for (const r of ALL_RECORDINGS) NODES[`rec:${r.id}`] = { lines: r.radio.map((l): Line => [radioWho(l), recordingLineKey(r.id, l)]) };
 
 /** La Vet, quan tens gotes per canviar: les seves línies (game/text/<idioma>/drops.json). */
 NODES['drops:vet'] = { lines: [['vet', 'drops.vet.0'], ['vet', 'drops.vet.1']] };

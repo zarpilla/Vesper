@@ -13,6 +13,13 @@
       "iri-rl-2": "Ara veiem tot l'escull i la Draga. I ells ens veuen a nosaltres: no t'hi entretinguis."
     }
   },
+  "tebia-antenna": {
+    "name": "L'antena dels aiguaders",
+    "radio": {
+      "vet-ta-1": "Una antena de la Junta, a terra! Guiava els aiguaders de la plana fins a la Vila, quan plovia.",
+      "iri-ta-2": "Ja hi sentim, {callsign}: el que quedi per la plana, t'ho marco al visor."
+    }
+  },
   "tebia-light": {
     "name": "El far de la Tèbia",
     "radio": {

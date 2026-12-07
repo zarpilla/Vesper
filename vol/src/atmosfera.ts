@@ -62,6 +62,8 @@ export interface AtmosphereHost {
    * s'ha premut «Activa». Hi pot obrir l'hangar de la vila; torna el text per a la jugadora (o null).
    */
   landedPad(seconds: number, active: boolean): string | null;
+  /** Les troballes de la superfície (gotes, gravacions, l'antena): l'avís de sota (o null) i les marques del visor. */
+  surfaceFinds(sup: Surface, dt: number, active: boolean): { warning: string | null; hint: string | null; marks: { pos: THREE.Vector3; label: string; cls: string }[] };
 }
 
 export class Atmosphere {
@@ -249,6 +251,9 @@ export class Atmosphere {
     }
     const pad = this.state === 'inside' ? this.h.landedPad(sup.onPad, f.interact) : null;
     if (pad) r.warning = pad;
+    const finds = this.state === 'inside' ? this.h.surfaceFinds(sup, dt, f.interact) : null;
+    if (!pad && finds?.warning) r.warning = finds.warning;
+    else if (!pad && finds?.hint) r.warning = r.warning ? `${r.warning} · ${finds.hint}` : finds.hint;
     this.shoot(dt, f, now);
     if (!p.alive) {
       // (prototip: la nau es torna a posar a dalt, sencera)
@@ -278,6 +283,7 @@ export class Atmosphere {
     this.h.hud.bars(p.shield / p.spec.shield, p.hull / p.spec.hull, p.boostEnergy, p.speed, p.controls.throttle);
     const marks = [{ pos: sup.pad, label: t('ui.world.surface.village'), cls: 'destination' }];
     if (this.h.armed() && !sup.towerDown) marks.push({ pos: sup.towerCentre, label: t('ui.world.surface.tower'), cls: 'enemy' });
+    if (finds) marks.push(...finds.marks);
     this.h.hud.markers(marks, cam, p.pos, w, hh);
     this.h.hud.crosshair(p.pos.clone().addScaledVector(p.forward(), 300), cam, w, hh, false);
     const m = this.h.input.mouse, rr = Math.min(w, hh) * 0.38;

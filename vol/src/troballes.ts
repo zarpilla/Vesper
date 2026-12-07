@@ -187,29 +187,61 @@ function drones(): THREE.Group {
   return g;
 }
 
-const MODELS: Record<string, () => THREE.Group> = { valve, drop, blackbox, radio, beacon, yacht, drones };
+/** Una antena de la Junta vella, a terra: una torre de gelosia de 16 m amb un plat i el llum a dalt. */
+function mast(): THREE.Group {
+  const g = new THREE.Group();
+  const iron = metal('#7a6e64', 0.6);
+  for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 16.2, 5), iron);
+    leg.position.set(x * 1.1, 8, z * 1.1);
+    leg.rotation.set(z * 0.11, 0, -x * 0.11);
+    g.add(leg);
+  }
+  for (const y of [3, 7, 11]) {
+    const s = 2.1 - y * 0.12;
+    for (const [w, d] of [[s * 2, 0.12], [0.12, s * 2]]) {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, d), iron);
+      bar.position.y = y;
+      g.add(bar);
+    }
+  }
+  const dish = new THREE.Mesh(new THREE.SphereGeometry(1.6, 14, 6, 0, Math.PI * 2, 0, Math.PI / 3), metal('#c8ccd0', 0.4));
+  dish.material.side = THREE.DoubleSide;
+  dish.position.set(0.6, 12.5, 0);
+  dish.rotation.z = 1.1;
+  g.add(dish);
+  return g;
+}
+
+const MODELS: Record<string, () => THREE.Group> = { valve, drop, blackbox, radio, beacon, yacht, drones, mast };
 
 /** Un objecte per trobar: el model, inclinat i girant a poc a poc, amb una llumeta que parpelleja. */
 export class Find {
   readonly group = new THREE.Group();
   private readonly light: THREE.Mesh;
   private readonly spin = new THREE.Vector3(Math.random() - 0.5, 1, Math.random() - 0.5).normalize();
+  /** Dret a terra (no sura ni gira), i el llum encès fix si `lit`. */
+  private readonly standing: boolean;
+  lit = false;
 
   constructor(kind: string, pos: THREE.Vector3, lightColor = '#ffd166') {
     const m = (MODELS[kind] ?? valve)();
-    m.rotation.set(0.5, 0, 0.35);
+    this.standing = kind === 'mast';
+    if (!this.standing) m.rotation.set(0.5, 0, 0.35);
     this.group.add(m);
     this.light = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), new THREE.MeshBasicMaterial({ color: lightColor }));
-    const at: Record<string, [number, number, number]> = { drop: [0, 1.1, 0.75], yacht: [0, -0.5, -4.8] };
+    const at: Record<string, [number, number, number]> = { drop: [0, 1.1, 0.75], yacht: [0, -0.5, -4.8], mast: [0, 16.6, 0] };
     this.light.position.set(...(at[kind] ?? [0, 2.2, 1.7]));
     if (kind === 'yacht') this.light.scale.setScalar(2.5);
+    if (kind === 'mast') this.light.scale.setScalar(2);
     m.add(this.light);
     this.group.position.copy(pos);
   }
 
   update(dt: number, now: number) {
-    this.group.rotateOnAxis(this.spin, dt * 0.15);
-    this.light.visible = now % 1.4 < 0.25;
+    if (!this.standing) this.group.rotateOnAxis(this.spin, dt * 0.15);
+    this.light.visible = this.lit || now % 1.4 < 0.25;
+    if (this.lit) (this.light.material as THREE.MeshBasicMaterial).color.set('#7ef0d0');
   }
 }
 

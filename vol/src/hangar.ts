@@ -27,7 +27,7 @@ import { shipModel } from './ships';
 import { character, t, missionKey } from './text';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
-import { CORNER_SPOTS, DROPS, DROPS_PER_PATCH, RECORDINGS, dropsFound, dropsLeft, shown } from './descobertes';
+import { ALL_DROPS, ALL_RECORDINGS, CORNER_SPOTS, DROPS_PER_PATCH, dropsFound, dropsLeft, shown } from './descobertes';
 import type { Person } from './objectius';
 import { Person as Figure, SPOTS } from './persones';
 
@@ -280,8 +280,8 @@ export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void
     }
     box.append(ul);
   }
-  const heard = RECORDINGS.filter((r) => tp.recordings?.includes(r.id));
-  box.append(el('h4', '', t('ui.notebook.recordings', { n: heard.length, total: RECORDINGS.filter(shown).length })));
+  const heard = ALL_RECORDINGS.filter((r) => tp.recordings?.includes(r.id));
+  box.append(el('h4', '', t('ui.notebook.recordings', { n: heard.length, total: ALL_RECORDINGS.filter(shown).length })));
   if (!heard.length) box.append(el('p', 'hgempty', t('ui.notebook.noRecordings')));
   else {
     const ul = el('ul', 'hgneeds hglist2');
@@ -293,7 +293,7 @@ export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void
     }
     box.append(ul);
   }
-  box.append(el('h4', '', t('ui.notebook.drops', { n: dropsFound(tp), total: DROPS.length })));
+  box.append(el('h4', '', t('ui.notebook.drops', { n: dropsFound(tp), total: ALL_DROPS.length })));
   box.append(el('p', 'hgempty', t(dropsLeft(tp) >= DROPS_PER_PATCH ? 'ui.notebook.dropsVet' : 'ui.notebook.dropsHint', { left: dropsLeft(tp), per: DROPS_PER_PATCH })));
 }
 

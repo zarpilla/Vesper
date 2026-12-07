@@ -42,6 +42,8 @@ interface SurfaceJ {
   };
   village: { pos: [number, number, number]; plateau: [number, number]; padRadius: number };
   tower: { pos: [number, number]; hill: [number, number]; hp: number; height: number; radius: number };
+  /** El que s'hi troba volant (vegeu descobertes.ts). */
+  finds?: unknown;
 }
 const SURFACES: Record<string, SurfaceJ> = Object.fromEntries(
   Object.entries(import.meta.glob('../../game/surfaces/*.json', { eager: true, import: 'default' }) as Record<string, SurfaceJ>).map(([k, v]) => [k.replace(/^.*\/|\.json$/g, ''), v]),
@@ -612,6 +614,16 @@ export class Surface {
     const c = this.heights[(iz + 1) * (SEG + 1) + ix]!, d = this.heights[(iz + 1) * (SEG + 1) + ix + 1]!;
     // (els triangles de PlaneGeometry: a-c-b i c-d-b)
     return u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
+  }
+
+  /** On és aterrada la nau, si ho és fora de la plataforma (en un camp, al costat d'una antena...). */
+  get groundedAt(): THREE.Vector3 | null {
+    return this.landed && !this.landed.pad && this.landed.t > 0.6 ? this.landed.pos : null;
+  }
+
+  /** L'altura de terra en un punt, amb l'aigua si n'hi ha (per posar-hi coses). */
+  groundY(x: number, z: number): number {
+    return this.ground(x, z, this.water.visible ? WATER : -1e9);
   }
 
   /** L'altura de terra en un punt: el terreny, l'aigua (`water`, si n'hi ha) o la plataforma de la vila. */
