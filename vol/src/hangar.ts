@@ -484,6 +484,11 @@ export class Hangar {
     this.save();
   }
 
+  /** Obre la pestanya del simulador amb aquesta nau triada (en tornar d'una prova). */
+  toSimulator(cls: string) {
+    this.trySim(cls);
+  }
+
   /** Prova una nau de l'estació al simulador (sense llicència, només s'hi pot volar allà). */
   private trySim(cls: string) {
     this.goTab('simulator');

@@ -515,6 +515,8 @@ class Game {
     this.startTrip(this.acceptedMission);
     this.landAt(s.pad);
     this.openHangar(s.station);
+    // (a la pestanya del simulador, amb la mateixa nau: per a una llicència en calen unes quantes seguides)
+    this.hangar.toSimulator(s.cls);
   }
 
   /** Posa la nau aterrada a una plataforma (sense animació). */
@@ -1338,6 +1340,15 @@ class Game {
     $('retry').addEventListener('click', () => {
       const m = this.missionDef;
       if (!m) return;
+      $('end').classList.add('hidden');
+      $('hud').classList.remove('hidden');
+      this.radio.clear();
+      this.state = 'game';
+      this.fly(m, true);
+    });
+    $('nextsim').addEventListener('click', () => {
+      const m = SIMS.find((x) => x.id === $('nextsim').dataset.id);
+      if (!m || !this.sim) return;
       $('end').classList.add('hidden');
       $('hud').classList.remove('hidden');
       this.radio.clear();
@@ -2583,6 +2594,7 @@ class Game {
     $('next').classList.toggle('hidden', !!TEST);
     $('next').textContent = t('ui.game.corner.continue');
     $('retry').classList.remove('hidden');
+    $('nextsim').classList.add('hidden');
     $('end').classList.remove('hidden');
   }
 
@@ -3259,6 +3271,7 @@ class Game {
     const est = TEST ? null : this.landedStation();
     $('next').classList.toggle('hidden', !!TEST);
     $('retry').classList.add('hidden');
+    $('nextsim').classList.add('hidden');
     $('end').querySelector('.sub')!.textContent = t(late ? 'ui.game.end.late' : 'ui.game.end.completed');
     $('next').textContent = est ? t('ui.game.end.toHangar', { station: fromStation(est) }) : t('ui.game.end.continueTrip');
     const fo = TEST ? null : followed(season);
@@ -3327,6 +3340,15 @@ class Game {
     $('next').classList.toggle('hidden', !this.sim);
     $('next').textContent = t('ui.game.sim.backToHangar');
     $('retry').classList.remove('hidden');
+    // La prova següent que falta per a la llicència (amb la mateixa nau), si n'hi ha.
+    const nextSim = sc && !TEST && !hasLicense(season, sc)
+      ? SIMS.find((x) => x.id !== m.id && licenseSims(sc).includes(x.id) && !licenseDone(season, sc).includes(x.id) && !whyNot(sc, x.ship))
+      : undefined;
+    $('nextsim').classList.toggle('hidden', !nextSim);
+    if (nextSim) {
+      $('nextsim').dataset.id = nextSim.id;
+      $('nextsim').textContent = t('ui.game.sim.nextForLicense', { sim: t(missionKey(nextSim.id, 'title')) });
+    }
     $('end').classList.remove('hidden');
   }
 

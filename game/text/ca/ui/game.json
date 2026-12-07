@@ -233,6 +233,7 @@
     "forBronze": "Per al bronze: {time}.",
     "testNote": "{note} Era una prova: no es guarda.",
     "backToHangar": "Torna a l'hangar",
+    "nextForLicense": "Següent: {sim}",
     "license": "Llicència · {ship}",
     "licenseNew": "ja la tens!"
   },
