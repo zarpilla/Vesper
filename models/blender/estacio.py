@@ -132,9 +132,9 @@ box('retol_fons', (0, Y1 - 1, Z1 + 10), (96, 2, 20), FOSC, 0.3)
 # Un tub que lliga el moll amb el pal.
 box('coll_moll', (0, 10, -71), (30, 22, 30), GRIS, 0.6)
 
-# ─── L'anunci d'Aire Kessel, al pal (fins i tot aquí) ───────────────────────────
+# ─── L'anunci d'Aire Kessel, al pal (fins i tot aquí): la pluja, a futurs ───────────────────────────
 box('anunci', (0, 27, -10), (44, 2, 18), KESSEL, 0.2)
 text('anunci_t1', 'AIRE KESSEL', 5, CREMA, (0, 28.3, -6), (math.pi / 2, 0, math.pi), depth=0.2)
-text('anunci_t2', '0,30 / RESPIR', 3.6, CREMA, (0, 28.3, -14), (math.pi / 2, 0, math.pi), depth=0.2)
+text('anunci_t2', 'PLUJA A FUTURS', 3.6, CREMA, (0, 28.3, -14), (math.pi / 2, 0, math.pi), depth=0.2)
 
 finish('estacio', ao_distance=18.0, cam_dir=(1.0, 1.4, 0.5), lens=35)

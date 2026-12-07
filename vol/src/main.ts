@@ -541,6 +541,7 @@ class Game {
    * de la Draga), senceres si no. `menys`: les d'aquesta missió es deixen com estan (la que es juga ara).
    */
   private estatBlancsMon(menys?: Missio) {
+    this.world.estatPluja(PROVA ? [] : temporada.fetes);
     for (const m of MISSIONS) {
       if (m === menys) continue;
       const fet = !PROVA && temporada.fetes.includes(m.id);

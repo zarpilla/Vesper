@@ -235,7 +235,7 @@
     "lloc.kessel-antena5": "Antena 5",
     "intro.1": "Vesper. Quatre anys després.",
     "intro.2": "«L'aigua ja és el passat», va dir la Kessel. «L'aire és el futur.»",
-    "intro.3": "La Draga xucla l'aire de les llunes i l'embotella. A 0,30 el respir.",
+    "intro.3": "La Draga xucla l'aire de les llunes, se'n queda l'aigua i llença la resta. Allà ja no plou.",
     "intro.4": "Terra-2. Moll 7. Aquí la Junta arregla naus amb el que pot.",
     "intro.5": "L'Iri i la Vet ja no porten aigua. Ara volen per la Junta.",
     "intro.6": "Només els faltava una pilot.",
@@ -274,7 +274,7 @@
     },
     "kessel-bon-dia": {
       "qui": "kessel",
-      "text": "Bon dia, pilots. Us parla Kessel S.A. Aquest far fa servir aire que no consta com a pagat."
+      "text": "Bon dia, pilots. Us parla Kessel S.A. Aquest far crema aire propietat de Kessel S.A."
     },
     "kessel-auditoria": {
       "qui": "kessel",
@@ -454,7 +454,7 @@
     },
     "juana-b-dada1": {
       "qui": "juana",
-      "text": "Aire a 0,7 atmosferes. L'any passat n'hi havia 1,1."
+      "text": "Aire a 0,9 atmosferes. Fa sis mesos n'hi havia 1,1. I ni un núvol."
     },
     "iri-b-seguent": {
       "qui": "iri",
@@ -486,7 +486,7 @@
     },
     "iri-b-raig": {
       "qui": "iri",
-      "text": "I el venen a 0,30 l'alè. Sortim d'aquí."
+      "text": "Se'n queden l'aigua. L'aire, el llencen. Sortim d'aquí."
     },
     "juana-b-dalt": {
       "qui": "juana",
@@ -698,7 +698,7 @@
     },
     "control-r-fet": {
       "qui": "control",
-      "text": "Atracada a la 2. Benvinguda a Rovell. L'aire d'aquí el paguem a la Kessel, no en gasteu gaire."
+      "text": "Atracada a la 2. Benvinguda a Rovell. Aquí ja no plou, i l'aigua la paguem a la Kessel. No en gasteu gaire."
     },
     "juana-r-hola": {
       "qui": "juana",
@@ -710,7 +710,7 @@
     },
     "juana-r-draga": {
       "qui": "juana",
-      "text": "L'aire que hi ha en aquells dipòsits és de la Lluna Tèbia. El venen a 0,30 el respir."
+      "text": "L'aire que hi ha en aquells dipòsits és de la Lluna Tèbia. En treuen l'aigua i la venen a futurs. L'aire que sobra, el llencen a l'espai."
     },
     "juana-r-valvules": {
       "qui": "juana",

@@ -407,6 +407,38 @@ function atmosfera(r: number, color: string, gruix = 1.06, força = 1.2, pot = 3
   return new THREE.Mesh(new THREE.SphereGeometry(r * gruix, 96, 48), mat);
 }
 
+/**
+ * Els núvols d'una lluna: una capa una mica més gran que el planeta, amb una textura de soroll (feta sobre l'esfera,
+ * perquè no hi hagi costura). Comencen invisibles: on la Draga ha passat no hi ha núvols (vegeu `World.estatPluja`).
+ */
+function nuvols(r: number, llavor: number, llindar = 0.47): THREE.Mesh {
+  const W = 512, H = 256;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const g = c.getContext('2d')!;
+  const img = g.createImageData(W, H);
+  for (let y = 0; y < H; y++) {
+    const lat = Math.PI * (y / H - 0.5);
+    for (let x = 0; x < W; x++) {
+      const lon = (2 * Math.PI * x) / W;
+      const px = Math.cos(lat) * Math.cos(lon), py = Math.sin(lat), pz = Math.cos(lat) * Math.sin(lon);
+      const n = fbm3(px * 3 + llavor, py * 6 + llavor, pz * 3, 5);
+      const a = THREE.MathUtils.smoothstep(n, llindar, llindar + 0.15);
+      const i = (y * W + x) * 4;
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = 255;
+      img.data[i + 3] = Math.round(a * 255);
+    }
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshStandardMaterial({ map: t, transparent: true, opacity: 0, depthWrite: false, roughness: 1 });
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r * 1.025, 64, 32), mat);
+  m.visible = false;
+  return m;
+}
+
 /** Els anells d'Hèlix: bandes amb transparència (una textura radial). */
 function anellsHelix(r0: number, r1: number): THREE.Mesh {
   const c = document.createElement('canvas');
@@ -718,6 +750,16 @@ export class World {
    */
   readonly blancsModel: Record<string, { objs: THREE.Object3D[]; solid: Solid; xoc?: string }> = {};
   private bocaDraga: THREE.Mesh | null = null;
+  /**
+   * La pluja de les llunes (`estatPluja`): els núvols, i quanta força té l'aire de cada lluna (0-1). On la Draga ha
+   * xuclat no hi ha núvols i l'aire és prim; quan la Junta la para, tornen.
+   */
+  private readonly nuvolsTebia: THREE.Mesh;
+  private readonly nuvolsGris: THREE.Mesh;
+  private readonly aireGris: THREE.Mesh;
+  private aireTebiaForca = 0.55;
+  /** L'aire sec que la Draga llença a l'espai per darrere (ja n'ha escorregut l'aigua). */
+  private escapDraga: THREE.Mesh | null = null;
 
   constructor() {
     const s = this.scene;
@@ -775,6 +817,10 @@ export class World {
     this.aire = atmosfera(520, '#9fd8ff', 1.12, 1.1, 2.4);
     this.aire.position.copy(moon.position);
     s.add(this.aire);
+    this.nuvolsTebia = nuvols(520, 3.7);
+    this.nuvolsTebia.position.copy(moon.position);
+    s.add(this.nuvolsTebia);
+    this.giren.push([this.nuvolsTebia, 0.012]);
     const mare = new THREE.Group();
     const mareBody = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), flat('#5a1a24', '#3a0a10', 0.6));
     mareBody.scale.set(60, 40, 130);
@@ -812,6 +858,15 @@ export class World {
     gris.position.set(5200, 700, -8600);
     s.add(gris);
     this.planetes.push({ nom: 'Lluna Gris', pos: gris.position, r: 380, color: '#7a7680' });
+    // La Lluna Gris no té ni núvols ni gairebé aire: la Draga se la beu. Tornen quan la gola s'apaga.
+    this.aireGris = atmosfera(380, '#9fd8ff', 1.1, 0.8, 2.6);
+    this.aireGris.position.copy(gris.position);
+    this.aireGris.visible = false;
+    s.add(this.aireGris);
+    this.nuvolsGris = nuvols(380, 11.3, 0.4);
+    this.nuvolsGris.position.copy(gris.position);
+    s.add(this.nuvolsGris);
+    this.giren.push([this.nuvolsGris, 0.015]);
 
     // Terra-2, molt lluny: d'on surts a la missió 1.
     const terra2 = planeta(1500, 'terra2', 1, () => rockyPlanet(1500, 3, 0.03, '#b5854e', '#e0bc80', 3));
@@ -945,13 +1000,26 @@ export class World {
       raig.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), cap);
       s.add(raig);
       this.bocaDraga = raig;
+      // Per dalt, l'aire sec que en surt: la Draga se'n queda l'aigua i llença la resta a l'espai (cap amunt i una mica
+      // enrere, lluny de l'escull per on s'hi arriba).
+      const cua = draga.localToWorld(new THREE.Vector3(0, 70, 40));
+      const enrere = draga.localToWorld(new THREE.Vector3(0, 0, 1)).sub(dragaPos).normalize();
+      const fora = new THREE.Vector3(0, 1, 0).addScaledVector(enrere, 0.35).normalize();
+      const escapGeo = new THREE.CylinderGeometry(25, 220, 1, 14, 1, true);
+      escapGeo.translate(0, 0.5, 0);
+      const escap = new THREE.Mesh(escapGeo, new THREE.MeshBasicMaterial({ color: '#d8c8b4', transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+      escap.position.copy(cua);
+      escap.scale.set(1, 1400, 1);
+      escap.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), fora);
+      s.add(escap);
+      this.escapDraga = escap;
       // La gola de la Draga (missió 10): el fons de la boca, que xucla. Si es destrueix, el raig s'apaga.
       const gola = draga.getObjectByName('gola');
       const solidDraga = this.solids.find((x) => x.id === 'draga')!;
       if (gola) {
         // (la malla té l'origen al centre de la Draga: el disc és a y = 202 de Blender)
         this.llocs['draga-gola'] = { pos: draga.localToWorld(new THREE.Vector3(0, 0, -206)), radi: 40 };
-        this.blancsModel['draga-gola'] = { objs: [gola, raig], solid: solidDraga };
+        this.blancsModel['draga-gola'] = { objs: [gola, raig, escap], solid: solidDraga };
       }
       // Les quatre bombes de la gola, a fora de la vora de la boca (les posa el joc: llocs draga-bomba1..4).
       for (let k = 0; k < 4; k++) {
@@ -1229,6 +1297,25 @@ export class World {
     return { boca, fwd };
   }
 
+  /**
+   * Els núvols i l'aire de les llunes segons les missions fetes. La Lluna Tèbia: sense núvols i amb poc aire fins que
+   * s'obren les vàlvules de la Draga (`draga`), i encara més després de la Tortuga (`tortuga-aire`). La Lluna Gris:
+   * res fins que s'apaga la gola (`gola`).
+   */
+  estatPluja(fetes: string[]) {
+    const draga = fetes.includes('draga'), gola = fetes.includes('gola');
+    const tebia = draga ? (fetes.includes('tortuga-aire') ? 0.9 : 0.7) : 0;
+    this.aireTebiaForca = draga ? 1 : 0.55;
+    this.posaNuvols(this.nuvolsTebia, tebia);
+    this.posaNuvols(this.nuvolsGris, gola ? 0.75 : 0);
+    this.aireGris.visible = gola;
+  }
+
+  private posaNuvols(m: THREE.Mesh, opacitat: number) {
+    (m.material as THREE.MeshStandardMaterial).opacity = opacitat;
+    m.visible = opacitat > 0;
+  }
+
   update(dt: number, t: number, camera: THREE.Camera) {
     this.stars.position.copy(camera.position);
     for (const f of Object.values(this.fars)) f.update(dt, t);
@@ -1246,7 +1333,8 @@ export class World {
       r.mesh.setMatrixAt(r.i, m.compose(r.pos, r.q, r.sc));
     }
     for (const mesh of this.rockMeshes) mesh.instanceMatrix.needsUpdate = true;
-    (this.aire.material as THREE.ShaderMaterial).uniforms.uForca!.value = 1.05 + Math.sin(t * 0.7) * 0.25;
+    (this.aire.material as THREE.ShaderMaterial).uniforms.uForca!.value = (1.05 + Math.sin(t * 0.7) * 0.25) * this.aireTebiaForca;
+    if (this.escapDraga?.visible) (this.escapDraga.material as THREE.MeshBasicMaterial).opacity = 0.06 + Math.sin(t * 2.2 + 1) * 0.02;
     (this.aireBeam.material as THREE.MeshBasicMaterial).opacity = 0.14 + Math.sin(t * 5) * 0.05;
     const c = camera.position, d = this.dustPos;
     for (let i = 0; i < d.length; i += 3) {
