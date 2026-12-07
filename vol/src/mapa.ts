@@ -16,155 +16,216 @@ export interface MapPoint {
   /** Al radar: una guarda que et veu (més grossa i plena), o la llanterna d'una patrulla. */
   sees?: boolean;
   lantern?: THREE.Vector3;
+  /** Al mapa: el nom, sense punt, a sota d'un lloc que ja hi surt (les naus que la Kessel té a la Draga). */
+  below?: boolean;
 }
 
-/** Una estació al mapa: el nom i quantes missions hi té al tauler. */
+/** Una estació al mapa: el nom, quantes missions hi té al tauler i les naus de la flota que hi ha. */
 export interface MapStation {
   pos: THREE.Vector3;
   label: string;
   missions: number;
+  /** Les naus teves aparcades a l'estació (els noms). */
+  ships?: string[];
+  /** L'estació on ets (a l'hangar). */
+  here?: boolean;
+}
+
+/** Tot el que surt al mapa del sistema. */
+export interface MapView {
+  world: World;
+  /** La nau, si vols (en vol); a l'hangar no n'hi ha: hi ha l'estació on ets (`here`). */
+  player: Ship | null;
+  destination: { pos: THREE.Vector3; label: string } | null;
+  points: MapPoint[];
+  title: string;
+  legend: string;
+  time: number;
+  stations: MapStation[];
 }
 
 const FONT = "600 12px 'IBM Plex Sans', sans-serif";
 
 /** El mapa: de -5500 a 9000 en X i de -11000 a 3500 en Z (Terra-2 i Hèlix en surten per les vores). */
+const X0 = -5500, X1 = 9000, Z0 = -11000, Z1 = 3500;
+
+/** El mapa de Tab, en vol. */
 export class SystemMap {
   private readonly cv = document.getElementById('mapcv') as HTMLCanvasElement;
   private readonly box = document.getElementById('map') as HTMLElement;
   open = false;
-  private readonly X0 = -5500;
-  private readonly X1 = 9000;
-  private readonly Z0 = -11000;
-  private readonly Z1 = 3500;
 
   toggle(at = !this.open) {
     this.open = at;
     this.box.classList.toggle('hidden', !at);
   }
 
-  draw(world: World, player: Ship, destination: { pos: THREE.Vector3; label: string } | null, points: MapPoint[], title: string, time: number, stations: MapStation[] = []) {
+  draw(v: Omit<MapView, 'legend'> & { legend?: string }) {
     if (!this.open) return;
-    const cv = this.cv;
-    const dpr = Math.min(devicePixelRatio, 2);
-    const W = cv.clientWidth, H = cv.clientHeight;
-    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
-      cv.width = Math.round(W * dpr);
-      cv.height = Math.round(H * dpr);
-    }
-    const g = cv.getContext('2d')!;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, W, H);
-    const k = Math.min(W / (this.X1 - this.X0), H / (this.Z1 - this.Z0));
-    const ox = (W - (this.X1 - this.X0) * k) / 2, oy = (H - (this.Z1 - this.Z0) * k) / 2;
-    const px = (x: number) => ox + (x - this.X0) * k;
-    const py = (z: number) => oy + (z - this.Z0) * k;
-    const clampP = (x: number, y: number, m = 14): [number, number, boolean] => {
-      const cx = THREE.MathUtils.clamp(x, m, W - m), cy = THREE.MathUtils.clamp(y, m, H - m);
-      return [cx, cy, cx !== x || cy !== y];
-    };
+    drawSystemMap(this.cv, { ...v, legend: v.legend ?? t('ui.world.map.legend') });
+  }
+}
 
-    // La quadrícula (cada 2000 m).
-    g.strokeStyle = 'rgba(126, 240, 208, 0.07)';
-    g.lineWidth = 1;
-    for (let x = Math.ceil(this.X0 / 2000) * 2000; x <= this.X1; x += 2000) {
-      g.beginPath();
-      g.moveTo(px(x), py(this.Z0));
-      g.lineTo(px(x), py(this.Z1));
-      g.stroke();
-    }
-    for (let z = Math.ceil(this.Z0 / 2000) * 2000; z <= this.Z1; z += 2000) {
-      g.beginPath();
-      g.moveTo(px(this.X0), py(z));
-      g.lineTo(px(this.X1), py(z));
-      g.stroke();
-    }
+/** El mapa del sistema en un canvas: el de Tab, en vol, i el de la pestanya Mapa de l'hangar. */
+export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
+  const { world, player, destination, points, title, legend, time, stations } = v;
+  const dpr = Math.min(devicePixelRatio, 2);
+  const W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+  }
+  const g = cv.getContext('2d')!;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, W, H);
+  const k = Math.min(W / (X1 - X0), H / (Z1 - Z0));
+  const ox = (W - (X1 - X0) * k) / 2, oy = (H - (Z1 - Z0) * k) / 2;
+  const px = (x: number) => ox + (x - X0) * k;
+  const py = (z: number) => oy + (z - Z0) * k;
+  const clampP = (x: number, y: number, m = 14): [number, number, boolean] => {
+    const cx = THREE.MathUtils.clamp(x, m, W - m), cy = THREE.MathUtils.clamp(y, m, H - m);
+    return [cx, cy, cx !== x || cy !== y];
+  };
 
-    g.font = FONT;
-    g.textBaseline = 'middle';
-    // Els planetes.
-    for (const pl of world.planets) {
-      const x = px(pl.pos.x), y = py(pl.pos.z), r = Math.max(4, pl.r * k);
-      const [cx, cy, outside] = clampP(x, y, 20);
-      if (outside) {
-        g.fillStyle = pl.color;
-        g.beginPath();
-        g.arc(cx, cy, 5, 0, Math.PI * 2);
-        g.fill();
-        g.fillStyle = 'rgba(236, 232, 246, 0.8)';
-        g.textAlign = cx > W / 2 ? 'right' : 'left';
-        g.fillText(`${pl.name} →`, cx + (cx > W / 2 ? -10 : 10), cy);
-        continue;
-      }
-      const gr = g.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
-      gr.addColorStop(0, pl.color);
-      gr.addColorStop(1, 'rgba(20, 14, 40, 0.9)');
-      g.fillStyle = gr;
-      g.beginPath();
-      g.arc(x, y, r, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = 'rgba(236, 232, 246, 0.85)';
-      g.textAlign = 'center';
-      g.fillText(pl.name, x, y + r + 10);
-    }
-    // El cinturó del far i l'escull de la Gris.
-    g.strokeStyle = 'rgba(179, 171, 204, 0.25)';
-    g.lineWidth = Math.max(2, (1320 - 420) * k);
+  // La quadrícula (cada 2000 m).
+  g.strokeStyle = 'rgba(126, 240, 208, 0.07)';
+  g.lineWidth = 1;
+  for (let x = Math.ceil(X0 / 2000) * 2000; x <= X1; x += 2000) {
     g.beginPath();
-    g.arc(px(0), py(0), ((420 + 1320) / 2) * k, 0, Math.PI * 2);
+    g.moveTo(px(x), py(Z0));
+    g.lineTo(px(x), py(Z1));
     g.stroke();
-    g.lineWidth = 1;
-    g.fillStyle = 'rgba(179, 171, 204, 0.22)';
+  }
+  for (let z = Math.ceil(Z0 / 2000) * 2000; z <= Z1; z += 2000) {
     g.beginPath();
-    g.arc(px(world.reef.pos.x), py(world.reef.pos.z), world.reef.r * k, 0, Math.PI * 2);
-    g.fill();
-    // Els llocs fixos: el far, l'estació, la Draga.
-    const place = (p: THREE.Vector3, color: string, label: string, r = 4) => {
-      // (el que queda fora del mapa, com el Moll 7 de Terra-2, es dibuixa a la vora, amb una fletxa)
-      const [x, y, outside] = clampP(px(p.x), py(p.z), 40);
-      g.fillStyle = color;
-      g.beginPath();
-      g.arc(x, y, r, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = 'rgba(236, 232, 246, 0.9)';
-      const right = x > W - 160;
-      g.textAlign = right ? 'right' : 'left';
-      g.fillText(`${label}${outside ? ' ›' : ''}`, x + (right ? -(r + 5) : r + 5), y);
-    };
-    place(world.beacons['ferrum-beacon']!.ringPos, '#7ef0d0', t('places.ferrum-beacon'), 5);
-    if (world.places['draga']) place(world.places['draga'].pos, '#ff6a5a', t('places.draga'), 5);
-    // Les estacions de la Junta (amb les missions que hi ha al tauler).
-    for (const e of stations) place(e.pos, '#ece8f6', e.missions ? t(`ui.world.map.stationMissions.${e.missions === 1 ? 'one' : 'other'}`, { station: e.label, n: e.missions }) : e.label, e.missions ? 5 : 4);
-    for (const p of points) {
-      if (!p.label) continue;
-      place(p.pos, p.color, p.label, 3.5);
-    }
+    g.moveTo(px(X0), py(z));
+    g.lineTo(px(X1), py(z));
+    g.stroke();
+  }
 
-    // On cal anar: un rombe que batega, i la línia des de la nau.
-    if (destination) {
-      const [dx, dy] = clampP(px(destination.pos.x), py(destination.pos.z));
+  g.font = FONT;
+  g.textBaseline = 'middle';
+  // Els planetes.
+  for (const pl of world.planets) {
+    const x = px(pl.pos.x), y = py(pl.pos.z), r = Math.max(4, pl.r * k);
+    const [cx, cy, outside] = clampP(x, y, 20);
+    if (outside) {
+      g.fillStyle = pl.color;
+      g.beginPath();
+      g.arc(cx, cy, 5, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = 'rgba(236, 232, 246, 0.8)';
+      g.textAlign = cx > W / 2 ? 'right' : 'left';
+      g.fillText(`${pl.name} →`, cx + (cx > W / 2 ? -10 : 10), cy);
+      continue;
+    }
+    const gr = g.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+    gr.addColorStop(0, pl.color);
+    gr.addColorStop(1, 'rgba(20, 14, 40, 0.9)');
+    g.fillStyle = gr;
+    g.beginPath();
+    g.arc(x, y, r, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = 'rgba(236, 232, 246, 0.85)';
+    g.textAlign = 'center';
+    g.fillText(pl.name, x, y + r + 10);
+  }
+  // El cinturó del far i l'escull de la Gris.
+  g.strokeStyle = 'rgba(179, 171, 204, 0.25)';
+  g.lineWidth = Math.max(2, (1320 - 420) * k);
+  g.beginPath();
+  g.arc(px(0), py(0), ((420 + 1320) / 2) * k, 0, Math.PI * 2);
+  g.stroke();
+  g.lineWidth = 1;
+  g.fillStyle = 'rgba(179, 171, 204, 0.22)';
+  g.beginPath();
+  g.arc(px(world.reef.pos.x), py(world.reef.pos.z), world.reef.r * k, 0, Math.PI * 2);
+  g.fill();
+  // Els llocs fixos: el far, l'estació, la Draga.
+  const place = (p: THREE.Vector3, color: string, label: string, r = 4) => {
+    // (el que queda fora del mapa, com el Moll 7 de Terra-2, es dibuixa a la vora, amb una fletxa)
+    const [x, y, outside] = clampP(px(p.x), py(p.z), 40);
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(x, y, r, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = 'rgba(236, 232, 246, 0.9)';
+    const right = x > W - 160;
+    g.textAlign = right ? 'right' : 'left';
+    g.fillText(`${label}${outside ? ' ›' : ''}`, x + (right ? -(r + 5) : r + 5), y);
+  };
+  place(world.beacons['ferrum-beacon']!.ringPos, '#7ef0d0', t('places.ferrum-beacon'), 5);
+  if (world.places['draga']) place(world.places['draga'].pos, '#ff6a5a', t('places.draga'), 5);
+  // Les estacions de la Junta (amb les missions que hi ha al tauler).
+  for (const e of stations) {
+    const label = e.missions ? t(`ui.world.map.stationMissions.${e.missions === 1 ? 'one' : 'other'}`, { station: e.label, n: e.missions }) : e.label;
+    place(e.pos, e.here ? '#ff8e6e' : '#ece8f6', e.here ? t('ui.world.map.here', { place: label }) : label, e.missions || e.here ? 5 : 4);
+    const [x, y] = clampP(px(e.pos.x), py(e.pos.z), 40);
+    // On ets: un anell que batega.
+    if (e.here) {
+      g.strokeStyle = '#ff8e6e';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.arc(x, y, 10 + Math.sin(time * 4) * 2, 0, Math.PI * 2);
+      g.stroke();
+      g.lineWidth = 1;
+    }
+    // Les naus de la flota que hi ha aparcades, a sota del nom.
+    if (e.ships?.length) {
+      const right = x > W - 160;
+      g.fillStyle = '#ffd9a8';
+      g.textAlign = right ? 'right' : 'left';
+      g.fillText(t('ui.world.map.ships', { ships: e.ships.join(', ') }), x + (right ? -10 : 10), y + 15);
+    }
+  }
+  for (const p of points) {
+    if (!p.label) continue;
+    if (!p.below) {
+      place(p.pos, p.color, p.label, 3.5);
+      continue;
+    }
+    const [x, y] = clampP(px(p.pos.x), py(p.pos.z), 40);
+    const right = x > W - 160;
+    g.fillStyle = p.color;
+    g.textAlign = right ? 'right' : 'left';
+    g.fillText(p.label, x + (right ? -10 : 10), y + 15);
+  }
+
+  // On cal anar: un rombe que batega, i la línia des de la nau.
+  const from = player?.pos ?? stations.find((e) => e.here)?.pos;
+  if (destination) {
+    const [dx, dy] = clampP(px(destination.pos.x), py(destination.pos.z));
+    if (from) {
       g.strokeStyle = 'rgba(255, 209, 102, 0.6)';
       g.setLineDash([6, 6]);
       g.beginPath();
-      g.moveTo(px(player.pos.x), py(player.pos.z));
+      g.moveTo(px(from.x), py(from.z));
       g.lineTo(dx, dy);
       g.stroke();
       g.setLineDash([]);
-      const s = 8 + Math.sin(time * 5) * 2;
-      g.strokeStyle = '#ffd166';
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(dx, dy - s);
-      g.lineTo(dx + s, dy);
-      g.lineTo(dx, dy + s);
-      g.lineTo(dx - s, dy);
-      g.closePath();
-      g.stroke();
-      g.lineWidth = 1;
-      g.fillStyle = '#ffd166';
-      g.textAlign = dx > W - 200 ? 'right' : 'left';
-      g.fillText(destination.label, dx + (dx > W - 200 ? -14 : 14), dy - 14);
     }
-    // La nau: un triangle cap on va.
+    const s = 8 + Math.sin(time * 5) * 2;
+    g.strokeStyle = '#ffd166';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(dx, dy - s);
+    g.lineTo(dx + s, dy);
+    g.lineTo(dx, dy + s);
+    g.lineTo(dx - s, dy);
+    g.closePath();
+    g.stroke();
+    g.lineWidth = 1;
+    // (si hi ha una estació al costat, el seu nom ja hi és: el del destí va més amunt)
+    const crowded = stations.some((e) => {
+      const [sx, sy] = clampP(px(e.pos.x), py(e.pos.z), 40);
+      return Math.abs(sx - dx) < 160 && Math.abs(sy - dy) < 24;
+    });
+    g.fillStyle = '#ffd166';
+    g.textAlign = dx > W - 200 ? 'right' : 'left';
+    g.fillText(destination.label, dx + (dx > W - 200 ? -14 : 14), dy - (crowded ? 36 : 14));
+  }
+  // La nau: un triangle cap on va.
+  if (player) {
     const [jx, jy] = clampP(px(player.pos.x), py(player.pos.z));
     const f = player.forward();
     const a = Math.atan2(f.z, f.x);
@@ -180,15 +241,15 @@ export class SystemMap {
     g.closePath();
     g.fill();
     g.restore();
-
-    g.fillStyle = 'rgba(236, 232, 246, 0.9)';
-    g.textAlign = 'left';
-    g.font = "700 20px 'Saira Condensed', sans-serif";
-    g.fillText(title, 16, 22);
-    g.font = FONT;
-    g.fillStyle = 'rgba(179, 171, 204, 0.9)';
-    g.fillText(t('ui.world.map.legend'), 16, 44);
   }
+
+  g.fillStyle = 'rgba(236, 232, 246, 0.9)';
+  g.textAlign = 'left';
+  g.font = "700 20px 'Saira Condensed', sans-serif";
+  g.fillText(title, 16, 22);
+  g.font = FONT;
+  g.fillStyle = 'rgba(179, 171, 204, 0.9)';
+  g.fillText(legend, 16, 44);
 }
 
 /** El radar: un cercle al voltant de la nau, amb el morro amunt. La distància va amb arrel quadrada: el que és a prop

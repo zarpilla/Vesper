@@ -32,7 +32,10 @@
       "one": "{station} · {n} missió",
       "other": "{station} · {n} missions"
     },
-    "distance": "{dist} m"
+    "distance": "{dist} m",
+    "here": "{place} · ets aquí",
+    "ships": "Hi tens: {ships}",
+    "seized": "{ship} (la té la Kessel)"
   },
   "hud": {
     "markerDistance": "{label} · {dist} m"

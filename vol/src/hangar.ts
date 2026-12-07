@@ -1,11 +1,12 @@
 /**
  * L'hangar d'una estació: s'obre quan aterres a una plataforma de l'estació (o t'hi amarres, amb una nau gran). Hi ha
- * la nau en 3D, i quatre pestanyes:
+ * la nau en 3D, i sis pestanyes:
  *   - Naus: la que pilotes, les teves que són aquí, les que et deixa l'estació (amb prou mèrit) i les que són lluny.
  *   - Mòduls: els que porta la nau i els de l'inventari, per posar i treure.
  *   - Tauler: les missions d'aquesta estació (la que has acceptat, les que pots fer, les que encara no i les fetes).
  *   - Simulador: reptes curts per aprendre a volar (anells, roques, atracar, la mànega, dianes), amb medalles.
  *   - Diari: totes les missions, per estacions (també surt al menú).
+ *   - Mapa: tot el sistema, des de dalt: on ets, on hi ha feina, on va la missió acceptada i on tens les naus.
  * Aquí no es paga res per tenir una nau: la Junta te la deixa si tens prou mèrit.
  *
  * Al fons hi ha el render de l'estació per dins (game/hangars/), amb la nau en 3D al damunt, i a sota la ràdio de
@@ -43,10 +44,12 @@ export interface HangarHost {
   leave(): void;
   /** Un repte del simulador. */
   simulate(m: Mission): void;
+  /** Dibuixa el mapa del sistema (la pestanya Mapa) en aquest canvas. */
+  drawMap(cv: HTMLCanvasElement, time: number): void;
 }
 
-export type Tab = 'ships' | 'modules' | 'tauler' | 'simulator' | 'log';
-const TABS: [Tab, string][] = [['ships', t('ui.hangar.tabs.ships')], ['modules', t('ui.hangar.tabs.modules')], ['tauler', t('ui.hangar.tabs.board')], ['simulator', t('ui.hangar.tabs.simulator')], ['log', t('ui.hangar.tabs.log')]];
+export type Tab = 'ships' | 'modules' | 'board' | 'simulator' | 'log' | 'map';
+const TABS: [Tab, string][] = [['ships', t('ui.hangar.tabs.ships')], ['modules', t('ui.hangar.tabs.modules')], ['board', t('ui.hangar.tabs.board')], ['simulator', t('ui.hangar.tabs.simulator')], ['log', t('ui.hangar.tabs.log')], ['map', t('ui.hangar.tabs.map')]];
 
 /** El que fa un mòdul, en paraules («+8% velocitat · +12% acceleració»). */
 export function moduleEffect(m: Module | undefined): string {
@@ -179,15 +182,16 @@ export class Hangar {
   private last = 0;
   /** La ràdio de l'estació (la posa el joc). */
   converses: Conversations | null = null;
+  /** El canvas de la pestanya Mapa (quan hi és). */
+  private mapCv: HTMLCanvasElement | null = null;
+  /** La pestanya d'abans d'obrir el mapa (B, al comandament, hi torna). */
+  private beforeMap: Tab = 'board';
+  private padPrev: boolean[] = [];
 
   constructor(private readonly tp: Season, private readonly host: HangarHost) {
     const tabs = $('hgtabs');
     for (const [k, nameText] of TABS) {
-      const b = button(nameText, () => {
-        this.tab = k;
-        this.sel = null;
-        this.render();
-      }, 'hgtab');
+      const b = button(nameText, () => this.goTab(k), 'hgtab');
       b.dataset.k = k;
       b.setAttribute('role', 'tab');
       tabs.append(b);
@@ -232,16 +236,39 @@ export class Hangar {
     addEventListener('keydown', (e) => {
       if (!this.isOpen || this.converses?.active) return;
       if (e.code === 'Escape' && !this.converses?.blocking) this.host.leave();
-      const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].indexOf(e.code);
-      if (i >= 0) {
-        this.tab = TABS[i]![0];
-        this.sel = null;
-        this.render();
-      }
+      const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6'].indexOf(e.code);
+      if (i >= 0) this.goTab(TABS[i]![0]);
+      if (e.code === 'KeyM') this.goTab(this.tab === 'map' ? this.beforeMap : 'map');
     });
   }
 
-  openUp(station: string, tab: Tab = 'tauler', warning: string | null = null) {
+  /** Canvia de pestanya. */
+  private goTab(k: Tab) {
+    if (k === this.tab) return;
+    if (k === 'map') this.beforeMap = this.tab;
+    this.tab = k;
+    this.sel = null;
+    this.render();
+  }
+
+  /** El comandament, a l'hangar: LB i RB canvien de pestanya, Select obre (i tanca) el mapa, i B en surt. */
+  private pad() {
+    if (this.converses?.active) return;
+    for (const p of navigator.getGamepads?.() ?? []) {
+      if (!p) continue;
+      const now = p.buttons.map((b) => b.pressed);
+      const hit = (i: number) => now[i] && !this.padPrev[i];
+      const i = TABS.findIndex(([k]) => k === this.tab);
+      if (hit(4)) this.goTab(TABS[(i + TABS.length - 1) % TABS.length]![0]);
+      if (hit(5)) this.goTab(TABS[(i + 1) % TABS.length]![0]);
+      if (hit(8)) this.goTab(this.tab === 'map' ? this.beforeMap : 'map');
+      if (hit(1) && this.tab === 'map') this.goTab(this.beforeMap);
+      this.padPrev = now;
+      break;
+    }
+  }
+
+  openUp(station: string, tab: Tab = 'board', warning: string | null = null) {
     this.station = station;
     this.tab = tab;
     this.sel = null;
@@ -333,10 +360,22 @@ export class Hangar {
     else $('hgpanel').after(card);
     if (this.tab === 'ships') this.paintShips(box);
     else if (this.tab === 'modules') this.paintModules(box);
-    else if (this.tab === 'tauler') this.paintBoard(box);
+    else if (this.tab === 'board') this.paintBoard(box);
     else if (this.tab === 'simulator') this.paintSimulator(box);
+    else if (this.tab === 'map') this.paintMap(box);
     else renderLog(box, tp);
+    if (this.tab !== 'map') this.mapCv = null;
+    box.classList.toggle('map', this.tab === 'map');
     this.paintShip();
+  }
+
+  /** La pestanya Mapa: el mapa del sistema, que el joc dibuixa a cada fotograma (vegeu `frame`). */
+  private paintMap(box: HTMLElement) {
+    const cv = el('canvas', 'hgmap');
+    cv.setAttribute('role', 'img');
+    cv.setAttribute('aria-label', t('ui.hangar.map.aria'));
+    box.append(cv);
+    this.mapCv = cv;
   }
 
   /** La fitxa de la nau en gran (a l'esquerra). */
@@ -602,6 +641,8 @@ export class Hangar {
     const now = performance.now();
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
+    this.pad();
+    if (this.mapCv) this.host.drawMap(this.mapCv, now / 1000);
     const cv = $('hgcv') as HTMLCanvasElement;
     if (!this.renderer) {
       this.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });

@@ -308,3 +308,6 @@ body.touch #radar { right: auto; left: 16px; bottom: 120px; width: 120px; height
 #introskip { position: absolute; right: 18px; bottom: 16px; background: rgba(0, 0, 0, 0.35); color: #cfc6b4; border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 6px; padding: 6px 12px; font: 500 14px 'IBM Plex Sans', sans-serif; cursor: pointer; opacity: 0.7; }
 #introskip:hover, #introskip:focus-visible { opacity: 1; outline: none; border-color: #7ef0d0; }
+/* La pestanya Mapa de l'hangar: el mapa del sistema omple el panell. */
+#hgpanel.map { padding: 0; overflow: hidden; display: flex; }
+.hgmap { flex: 1; width: 100%; min-height: 320px; display: block; }

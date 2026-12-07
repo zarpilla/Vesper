@@ -17,7 +17,7 @@ import type { Marker } from './hud';
 import { Input } from './input';
 import { Intro } from './intro';
 import { Hose } from './manega';
-import { SystemMap, Radar } from './mapa';
+import { SystemMap, Radar, drawSystemMap } from './mapa';
 import type { MapStation, MapPoint } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Choice } from './mission';
@@ -308,6 +308,17 @@ class Game {
       save: saveSeasonFlag,
       leave: () => this.closeHangar(),
       simulate: (m) => this.simulate(m),
+      drawMap: (cv, time) =>
+        drawSystemMap(cv, {
+          world: this.world,
+          player: null,
+          destination: this.currentDestination(),
+          points: this.mapFleetPoints(),
+          title: t('ui.hangar.map.title'),
+          legend: t('ui.hangar.map.legend'),
+          time,
+          stations: this.mapStations(season.station),
+        }),
     });
     this.converses = new Conversations({
       state,
@@ -385,7 +396,7 @@ class Game {
     season.station = station;
     season.pos = [this.player.pos.x, this.player.pos.y, this.player.pos.z];
     saveSeasonFlag();
-    this.hangar.openUp(station, this.acceptedMission && !warning ? 'ships' : 'tauler', warning);
+    this.hangar.openUp(station, this.acceptedMission && !warning ? 'ships' : 'board', warning);
     // La ràdio de l'estació: les converses que toquen ara.
     const n = season.fleet.find((x) => x.id === season.patch);
     this.converses.vars = { ship: n ? shipName(n.cls) : t('ui.game.defaultShip') };
@@ -2364,13 +2375,28 @@ class Game {
     if (!this.draw) return;
     this.radar.draw(this.world, p, points, destination?.pos ?? null);
     const title = this.missionDef ? missionName(this.missionDef) : this.trip ? t('ui.game.map.trip', { mission: missionName(this.trip) }) : t('ui.game.map.free');
-    const stations: MapStation[] = TEST
-      ? []
-      : Object.entries(STATIONS).flatMap(([id, e]) => {
-          const l = this.world.places[e.place];
-          return l ? [{ pos: l.pos, label: stationName(id), missions: boardOf(season, id).length }] : [];
-        });
-    this.map.draw(this.world, p, destination, points.filter((x) => x.label), title, this.now, stations);
+    this.map.draw({ world: this.world, player: p, destination, points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints())], title, time: this.now, stations: TEST ? [] : this.mapStations(null) });
+  }
+
+  /** Les estacions, per al mapa del sistema: amb les missions del tauler i les naus teves que hi són aparcades. */
+  private mapStations(here: string | null): MapStation[] {
+    return Object.entries(STATIONS).flatMap(([id, e]) => {
+      const l = this.world.places[e.place];
+      if (!l) return [];
+      const ships = season.fleet.filter((n) => n.at === id).map((n) => shipClassName(n.cls));
+      return [{ pos: l.pos, label: stationName(id), missions: boardOf(season, id).length, ships, here: id === here }];
+    });
+  }
+
+  /** Les naus de la flota que no són a cap estació (la Kessel se les ha quedat a la Draga), per al mapa. */
+  private mapFleetPoints(): MapPoint[] {
+    const out: MapPoint[] = [];
+    for (const n of season.fleet) {
+      if (!n.at || STATIONS[n.at]) continue;
+      const l = this.world.places[n.at];
+      if (l) out.push({ pos: l.pos, color: '#ffd9a8', label: t('ui.world.map.seized', { ship: shipClassName(n.cls) }), below: true });
+    }
+    return out;
   }
 
   // ─── El final d'una missió ─────────────────────────────────────────────────────

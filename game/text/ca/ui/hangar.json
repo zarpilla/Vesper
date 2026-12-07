@@ -4,7 +4,8 @@
     "modules": "Mòduls",
     "board": "Tauler",
     "simulator": "Simulador",
-    "log": "Diari"
+    "log": "Diari",
+    "map": "Mapa"
   },
   "effect": {
     "speed": "velocitat",
@@ -135,5 +136,10 @@
     "again": "Torna-hi",
     "try": "Prova-ho",
     "changeShip": "{reason}. Canvia de nau a la pestanya Naus."
+  },
+  "map": {
+    "title": "El sistema",
+    "legend": "Vist des de dalt · cada quadre, 2 km · 6 o M (Select al comandament) obre i tanca el mapa",
+    "aria": "El mapa del sistema: els planetes, les estacions amb la feina que hi ha, on ets, on va la missió i on tens les naus"
   }
 }
