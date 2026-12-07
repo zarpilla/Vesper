@@ -4,6 +4,7 @@
   "number": 5,
   "type": "story",
   "station": "beacon",
+  "requires": {"missions": ["canisters", "just-in-case"]},
   "meet": "station-near",
   "call": [
     "juana-r-call",

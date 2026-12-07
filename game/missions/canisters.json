@@ -4,6 +4,7 @@
   "number": 3,
   "type": "story",
   "station": "beacon",
+  "requires": {"missions": ["four-years"]},
   "start": {
     "place": "moon-path",
     "facing": "lluna-tebia",

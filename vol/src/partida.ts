@@ -227,12 +227,10 @@ export type MissionStatus = 'done' | 'accepted' | 'available' | 'locked';
 export function missionStatus(tp: Season, m: Mission): { state: MissionStatus; reason?: string } {
   if (tp.done.includes(m.id)) return { state: 'done' };
   if (tp.accepted === m.id) return { state: 'accepted' };
-  if (!isJob(m)) {
-    // La història va per ordre.
-    const before = MISSIONS.find((x) => !isJob(x) && x.number < m.number && !tp.done.includes(x.id));
-    if (before) return { state: 'locked', reason: t('ui.season.locked.first', { mission: missionName(before) }) };
-  }
-  for (const id of m.requires?.missions ?? []) {
+  // La història va per ordre: cada missió demana l'anterior, tret que digui quines li calen (`requires.missions`; així
+  // n'hi ha que es poden fer en un altre ordre).
+  const prev = !isJob(m) && !m.requires?.missions ? MISSIONS.filter((x) => !isJob(x) && x.number < m.number).at(-1) : undefined;
+  for (const id of prev ? [prev.id] : (m.requires?.missions ?? [])) {
     if (tp.done.includes(id)) continue;
     const x = MISSIONS.find((y) => y.id === id);
     return { state: 'locked', reason: t('ui.season.locked.first', { mission: x ? missionName(x) : id }) };

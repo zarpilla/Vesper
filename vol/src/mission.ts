@@ -188,7 +188,8 @@ export interface Mission {
   station?: string;
   /** La missió que obre un fil del quadern (game/threads/): surt al tauler quan el fil es resol. */
   thread?: string;
-  /** Què cal per veure-la al tauler: haver fet unes missions, i un mèrit. */
+  /** Què cal per veure-la al tauler: haver fet unes missions, i un mèrit. A la història, sense `missions` cal l'anterior;
+   *  amb `missions`, només aquestes (i es pot fer abans que alguna de número més baix). */
   requires?: { missions?: string[]; merit?: number };
   title: string;
   /** Un text curt per al menú. */

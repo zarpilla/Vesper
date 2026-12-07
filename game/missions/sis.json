@@ -4,6 +4,7 @@
   "number": 4,
   "type": "story",
   "station": "beacon",
+  "requires": {"missions": ["just-in-case"]},
   "start": {
     "place": "cantimplora-exit",
     "facing": "sis-signal",

@@ -4,6 +4,7 @@
   "number": 6,
   "type": "story",
   "station": "rovell",
+  "requires": {"missions": ["rovell", "sis"]},
   "start": {
     "place": "ferrum-approach",
     "facing": "ferrum-beacon",
