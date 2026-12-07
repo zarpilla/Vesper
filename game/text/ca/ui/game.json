@@ -96,6 +96,7 @@
     "landZoneBrake": ": frena amb S",
     "seen": "Et veuen: posa roques entremig",
     "hidden": "Amagada: {s} de {total} s sense que et vegin",
+    "searchedNear": "Una guarda et busca a prop: allunya-te'n, o que no et trobi darrere les roques",
     "targetInRange": "{target} a tret: dispara ({key})",
     "shotAt": "Et disparen: ara et pots defensar ({key})",
     "exitBeam": "El raig d'aproximació et treu a fora…",

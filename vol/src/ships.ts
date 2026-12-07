@@ -633,7 +633,8 @@ export class HunterBrain implements Brain {
       const d = p.pos.distanceTo(ship.pos);
       leadPoint(ship.pos, p, this.aim);
       const ang = steer(ship, this.aim);
-      c.throttle = d > 220 ? 1 : 0.6;
+      // (de molt a prop no s'hi enganxa: es queda a tret, i una jugadora ràpida se'n pot escapar)
+      c.throttle = d > 220 ? 1 : d > 90 ? 0.6 : 0.2;
       c.boost = d > 500 && ship.boostEnergy > 0.5;
       if (this.sees && ang < 0.14 && d < 600) this.wantsFire = true;
       return;

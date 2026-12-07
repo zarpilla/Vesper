@@ -1746,10 +1746,13 @@ class Game {
     if (am && this.mission && p.alive && !(this.tow && !this.tow.attached)) {
       const seen = this.now - this.lastSeen;
       const hunting = this.ships.some((s) => s.equip === 'draga' && s.brain instanceof HunterBrain && !s.brain.lost);
+      // (una guarda que et busca a prop, encara que no et vegi, no deixa comptar: cal allunyar-se'n)
+      const near = this.ships.some((s) => s.equip === 'draga' && s.alive && s.brain instanceof HunterBrain && !s.brain.lost && s.pos.distanceTo(p.pos) < 300);
       if (this.now - this.viewAgo < 1) {
         warning = t('ui.game.prompt.seen');
         red = true;
-      } else if (hunting || seen < am.hidden) warning = t('ui.game.prompt.hidden', { s: Math.min(am.hidden, Math.floor(seen)), total: am.hidden });
+      } else if (near) warning = t('ui.game.prompt.searchedNear');
+      else if (hunting || seen < am.hidden) warning = t('ui.game.prompt.hidden', { s: Math.min(am.hidden, Math.floor(seen)), total: am.hidden });
     }
     const bt = !warning && this.missionDef?.weapons && this.cls.cannons && p.alive ? this.targetInRange(0.45) : null;
     if (bt) warning = t('ui.game.prompt.targetInRange', { target: bt.def.name, key: t(`ui.game.keys.fire.${this.input.device}`) });
