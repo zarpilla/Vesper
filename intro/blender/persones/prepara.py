@@ -3,7 +3,7 @@
 Les persones de la intro: models i animacions de Microsoft Rocketbox (llicència MIT, vegeu LLICENCIA.md), d'una
 versió fixa del repositori. Aquest script els descarrega a persones/cache/ (fora de git) i hi prepara les textures:
 les repinta perquè la roba sigui la dels nostres personatges (l'Iri i la Vet, com a Aigua Verne; la pilot, amb la
-granota crema i el corall de la Gavina) i les redueix a 1024 px en JPG.
+granota crema i el corall de la Bessona) i les redueix a 1024 px en JPG.
 
     python3 intro/blender/persones/prepara.py
 
@@ -32,7 +32,9 @@ MODELS = {
 ANIMS = {
     'static': ['f_gestic_talk_self-assured_01', 'f_gestic_presentation_right_01', 'f_gestic_listen_accept_02',
                'f_gestic_listen_neutral_01', 'f_idle_dust_01', 'f_idle_neutral_01', 'f_idle_look_around_02',
-               'f_hold_bag_idle_01', 'f_gestic_talk_relaxed_01'],
+               'f_hold_bag_idle_01', 'f_gestic_talk_relaxed_01', 'f_wave_01', 'f_wave_02', 'f_idle_breathe_01',
+               'f_gestic_listen_relaxed_01', 'f_hold_bag_listen', 'f_gestic_talk_neutral_02',
+               'f_idle_neutral_02', 'f_idle_neutral_04'],
     'xy': ['f_walk_self-assured', 'f_walk_stop'],
 }
 

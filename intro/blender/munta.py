@@ -18,8 +18,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'sortida'
 GAME = HERE.parents[1] / 'game'
-PLANS = ['sistema', 'lluna', 'draga', 'moll', 'pilot', 'surt']
-ID = dict(zip(PLANS, ['system', 'moon', 'draga', 'moll', 'pilot', 'leave']))   # com els anomena el joc (vol/src/intro.ts)
+PLANS = ['sistema', 'lluna', 'draga', 'moll', 'surt']
+ID = dict(zip(PLANS, ['system', 'moon', 'draga', 'moll', 'leave']))   # com els anomena el joc (vol/src/intro.ts)
 FPS = 24
 FOSA = 1.0          # segons de cada fosa encadenada
 

@@ -1039,7 +1039,7 @@ def vet(R):
 
 
 def pilot(R, casc=True):
-    """La pilot nova (la jugadora): vestit de vol crema amb el corall de la Gavina, i el casc amb la visera fosca
+    """La pilot nova (la jugadora): vestit de vol crema amb el corall de la Bessona, i el casc amb la visera fosca
     (no se li veu la cara: és qui juga)."""
     p = Persona('pilot', R, 1.7)
     CORALL = mat('corall_pilot', '#e06a4a', 0.5)
@@ -1135,6 +1135,7 @@ def renderitza(pla, f0, f1):
         print('PROVA ->', scene.render.filepath)
         return
     scene.render.filepath = os.path.join(d, '')
+    scene.render.use_overwrite = '--continua' not in sys.argv     # amb --continua, salta els fotogrames que ja hi són
     bpy.ops.render.render(animation=True)
     print('FET ->', d)
 
