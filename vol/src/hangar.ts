@@ -309,6 +309,8 @@ export class Hangar {
   private renderer: THREE.WebGLRenderer | null = null;
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(32, 1, 0.1, 500);
+  /** L'ombra de la nau a terra: de la mida de la nau (si no, la nau sembla que suri damunt del fons). */
+  private readonly shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false }));
   private readonly support = new THREE.Group();
   private model: THREE.Object3D | null = null;
   private modelKey = '';
@@ -364,7 +366,7 @@ export class Hangar {
     const rim = new THREE.DirectionalLight('#7ef0d0', 1.6);
     rim.position.set(6, 3, -8);
     this.scene.add(rim);
-    const shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false }));
+    const shadow = this.shadow;
     shadow.rotation.x = -Math.PI / 2;
     shadow.scale.set(1.05, 0.75, 1);
     shadow.position.y = 0.005;
@@ -815,6 +817,8 @@ export class Hangar {
       const c0 = bb.getCenter(new THREE.Vector3());
       m.position.x = -c0.x * k;
       m.position.z = -c0.z * k;
+      // (l'ombra, una mica més gran que la planta de la nau; el cercle té radi 1 i està girat: y local = z)
+      this.shadow.scale.set(Math.max(0.5, sz.x * k * 0.62), Math.max(0.4, sz.z * k * 0.62), 1);
       this.model = m;
       this.support.add(m);
       this.support.scale.setScalar(1);
@@ -1121,8 +1125,8 @@ function shadowTex(): THREE.Texture {
   c.width = c.height = 128;
   const g = c.getContext('2d')!;
   const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  r.addColorStop(0, 'rgba(0,0,0,0.75)');
-  r.addColorStop(0.55, 'rgba(0,0,0,0.35)');
+  r.addColorStop(0, 'rgba(0,0,0,0.9)');
+  r.addColorStop(0.6, 'rgba(0,0,0,0.6)');
   r.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = r;
   g.fillRect(0, 0, 128, 128);
