@@ -102,6 +102,15 @@
       "id": "dock",
       "during": [
         {
+          "when": {
+            "dock": "cantimplora",
+            "seconds": 0.1
+          },
+          "radio": [
+            "vet-p-inside"
+          ]
+        },
+        {
           "at": 25,
           "radio": [
             "vet-p-hint"
@@ -123,7 +132,6 @@
   "onEnd": [
     {
       "radio": [
-        "vet-p-inside",
         "iri-p-what-are",
         "vet-p-just-case"
       ]
