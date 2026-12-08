@@ -1,6 +1,6 @@
 {
   "title": "Rust Dock",
-  "summary": "Juana is waiting for you at Rust Station, in orbit round Ferrum. Enter the dock through the corridor of lights, slowly, and stop on pad 2. Then couple to the Canteen in flight.",
+  "summary": "Juana is waiting for you at Rust Station, in orbit round Ferrum. Enter the dock through the ring corridor, slowly, and stop on pad 2. Then couple to the Canteen in flight.",
   "objectives": {
     "passage": "Enter the dock through the ring corridor, under 25",
     "land": "Stop over pad 2 (under 6)",
