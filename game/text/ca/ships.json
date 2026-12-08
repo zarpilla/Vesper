@@ -15,10 +15,10 @@
     "name": "Juana"
   },
   "gull": {
-    "name": "Gavina",
+    "name": "Rajada",
     "role": "Polivalent",
-    "desc": "La Gavina de la Junta: ni la més ràpida ni la més forta, però ho fa tot bé. Té cable de remolc i dos canons (només per defensar-se).",
-    "withArticle": "la Gavina"
+    "desc": "La Rajada de la Junta: ni la més ràpida ni la més forta, però ho fa tot bé. Té cable de remolc i dos canons (només per defensar-se).",
+    "withArticle": "la Rajada"
   },
   "swift": {
     "name": "Falzia",

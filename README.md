@@ -25,7 +25,7 @@ fetes (amb quina nau i quan), les que hi ha a cada estació i les que encara no.
 
 Quan viatges lluny de les estacions (després de «Bombones»), la Kessel pot fer-te un **control**: tres guardes que et
 cacen. Te'n lliures si t'amagues prou estona o aterres. Si et destrueixen, et **capturen la nau** (amb els mòduls):
-la Junta et porta a l'estació més propera on tinguis una altra nau (o al Moll 7, amb una Gavina), i la recuperes
+la Junta et porta a l'estació més propera on tinguis una altra nau (o al Moll 7, amb una Rajada), i la recuperes
 quan acabis una missió o pagant 80 ₡ a l'hangar.
 
 La partida es guarda al navegador (`vesper.season`: missions, flota, inventari, diari; vegeu
@@ -36,14 +36,14 @@ La partida es guarda al navegador (`vesper.season`: missions, flota, inventari, 
 A Vesper no hi ha botiga: les naus de la flota de cada estació són **teves quan en tens la llicència**, i la
 llicència es guanya fent **les seves proves del simulador** amb aquella nau, amb plata o or (al simulador es pot
 pilotar qualsevol nau de l'estació, encara que no en tinguis la llicència). La
-Gavina, la Mula, la Falzia, la Llavor i el Corb marí les tens des del principi. Els **mòduls** es guanyen fent
+Rajada, la Mula, la Falzia, la Llavor i el Corb marí les tens des del principi. Els **mòduls** es guanyen fent
 missions (van a l'inventari i es posen a l'hangar, un per ranura). Les dades són a
 [game/fleet.json](game/fleet.json) (classes i mòduls) i [game/stations.json](game/stations.json) (on n'hi ha i les
 proves del simulador que calen per a la llicència, `license`); els comptes, a [flota.ts](vol/src/flota.ts).
 
 | Nau | On | Què és | Sap fer |
 |---|---|---|---|
-| Gavina | Moll 7 | Polivalent: la de sempre | Remolc, canons |
+| Rajada | Moll 7 | Polivalent: la de sempre | Remolc, canons |
 | Falzia | Far | Ràpida, poc escut | Canons |
 | Llavor | Far | Càpsula d'una plaça, molt àgil | Escletxes |
 | Mussol (5 h) | Far | Mat i fosca | Sigil: et veuen de més a prop; canons |
@@ -159,7 +159,7 @@ RENDER=1 npm run models -w vesper     # i també un render de cada un (models/<n
 
 | Model | Programa | Al joc |
 |---|---|---|
-| La Gavina | [gavina.py](models/blender/gavina.py) | La teva nau, i la de l'Iri i la Vet (amb el corall del seu color) |
+| La Rajada | [rajada.py](models/blender/rajada.py) | La teva nau, i la de l'Iri i la Vet (amb el corall del seu color) |
 | Xucladora | [xucladora.py](models/blender/xucladora.py) | La nau grossa de la Draga, amb l'embut. En Sis (missió 4) és una de petita i grisa |
 | Guarda | [guarda.py](models/blender/guarda.py) | El caça de la Draga |
 | Far | [far.py](models/blender/far.py) | El far de Ferrum, amb l'anell que gira i la plataforma d'aterrar (`pad`) |
@@ -213,7 +213,7 @@ comu.py. El joc no hi deixa passar les naus, i també tallen la vista i els tret
 En començar una partida nova surt una intro de cinema (uns 40 s), abans de l'hangar del Moll 7; es pot tornar a veure des
 del menú («Mira la intro») i es pot saltar (Esc, Espai, Enter). Estil realista i sobri, a la manera de Dune o Andor,
 sense guerra: el sistema de Vesper, la Draga xuclant l'aire d'una lluna, el moll 7 de Terra-2 a dins (pols, llum de
-sol per la porta), l'Iri i la Vet esperant, la pilot que arriba, i la Gavina que surt. Després, el títol.
+sol per la porta), l'Iri i la Vet esperant, la pilot que arriba, i la Rajada que surt. Després, el títol.
 
 - Els plans són a [intro/blender/](intro/blender/): [espai.py](intro/blender/espai.py) (`sistema`, `lluna`,
   `draga`) i [moll.py](intro/blender/moll.py) (`moll`, `pilot`, `surt`, i `hangar`, el fons de l'hangar del joc), amb les peces
@@ -274,7 +274,7 @@ Els llocs (`ferrum-beacon`, `cantimplora`, `ferrum-belt`, `lluna-tebia`, `statio
 d'anells (`ferrum-corridor`, `shipyard`, amb anells petits) i els grups de peces (`ferrum-belt`) els defineix el món,
 a [world.ts](vol/src/world.ts). Els noms propis (Cantimplora, Draga, Rovell, Ferrum, Moll 7, la Lluna Tèbia, la Gris,
 les persones) es queden en català als ids; la resta és en anglès. Els noms de dins dels models de Blender (`boca`,
-`cano`, `blanc_*`...) i els fitxers dels models (`models/gavina.glb`) no han canviat.
+`cano`, `blanc_*`...) i els fitxers dels models (`models/rajada.glb`) són en català.
 
 ## Textos i idiomes
 

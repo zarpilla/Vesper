@@ -61,7 +61,7 @@ export function specFor(kind: Kind, level: number): Spec {
       // La nau cisterna: lenta i pesada, sense armes. (A la missió 1 la pilota l'Iri, de guia.)
       return { maxSpeed: 78, boostSpeed: 110, accel: 30, turn: 0.85, roll: 0.9, shield: 300, hull: 400, regen: 10, fireInterval: 99, damage: 0, radius: 16, spread: 0 };
     case 'juana':
-      // La Juana vola amb una Gavina de la Junta, sense armes: ve a mesurar.
+      // La Juana vola amb una Rajada de la Junta, sense armes: ve a mesurar.
       return { maxSpeed: 92, boostSpeed: 170, accel: 70, turn: 1.6, roll: 2.2, shield: 200, hull: 120, regen: 18, fireInterval: 99, damage: 0, radius: 3.2, spread: 0 };
     case 'vet':
       return { maxSpeed: 100, boostSpeed: 180, accel: 70, turn: 1.6, roll: 2.2, shield: 160, hull: 100, regen: 18, fireInterval: 0.22, damage: 3, radius: 3.2, spread: 0.04 };
@@ -83,7 +83,7 @@ export interface Model {
   mouth?: THREE.Object3D;
 }
 
-/** Color de corall de la Gavina per a cada pilot. */
+/** Color de corall de la Rajada per a cada pilot. */
 const PILOT_COLOR: Partial<Record<Kind, string>> = { player: '#ff8e6e', iri: '#7ef0d0', vet: '#a99cff', juana: '#ffd166' };
 
 /** El model de Blender, amb una flama a cada marca `exit`. Null si no s'ha carregat. */

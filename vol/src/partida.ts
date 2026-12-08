@@ -172,7 +172,7 @@ export function loadSeason(): Season {
     /* comencem de nou */
   }
   const tp: Season = { next: 1, done: [], credits: 0, merit: 0, modules: [], fleet: [], active: '', accepted: null, station: null, log: [], ...raw };
-  // Les partides d'abans de la flota: la Gavina, amb tu.
+  // Les partides d'abans de la flota: la Rajada, amb tu.
   if (!tp.fleet.length) tp.fleet.push({ id: 'n1', cls: 'gull', at: null, modules: [] });
   if (!tp.fleet.some((n) => n.id === tp.active)) {
     const n = tp.fleet.find((x) => x.at === null) ?? tp.fleet[0]!;

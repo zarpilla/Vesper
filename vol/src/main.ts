@@ -1,6 +1,6 @@
 /**
  * Vesper · prototip de vol. La temporada «Respira»: missions llegides de JSON (game/missions/), i entre missió i
- * missió es viatja pel sistema (amb el mapa, el radar i el creuer). La Gavina no té armes: es fuig, s'amaga entre les
+ * missió es viatja pel sistema (amb el mapa, el radar i el creuer). La Rajada no té armes: es fuig, s'amaga entre les
  * roques, s'atraca (a plataformes, a la mànega de la Cantimplora) i es fa la feina (tapar xucladores, obrir vàlvules).
  * L'Iri i la Vet volen al teu costat; la Vet et recarrega l'escut.
  *
@@ -2272,7 +2272,7 @@ class Game {
 
   /**
    * T'han destruït en un control: la Kessel es queda la nau (torna quan acabis una missió, o pagant a l'hangar). La
-   * Junta et porta a l'estació més propera on tinguis una altra nau; si no en tens cap, al Moll 7, amb una Gavina.
+   * Junta et porta a l'estació més propera on tinguis una altra nau; si no en tens cap, al Moll 7, amb una Rajada.
    */
   private capture() {
     const p = this.player, lost = activeShip(season);
@@ -2825,7 +2825,7 @@ class Game {
     return this.mission && !this.mission.done ? this.mission.current?.doneWhen : undefined;
   }
 
-  /** La mànega: si la Gavina hi fica el morro (a poc a poc, i mirant-la), s'hi acobla. Torna l'avís del HUD. */
+  /** La mànega: si la Rajada hi fica el morro (a poc a poc, i mirant-la), s'hi acobla. Torna l'avís del HUD. */
   private updateHose(dt: number): string | null {
     const p = this.player;
     const ac = findCond(this.fq, 'dock');
@@ -3103,7 +3103,7 @@ class Game {
       const c = p.controls;
       $('cabina').style.transform = `translate(${(-c.yaw * 10).toFixed(1)}px, ${(c.pitch * 8).toFixed(1)}px) rotate(${(c.roll * 1.2).toFixed(2)}deg)`;
     } else if (p.alive && this.hoseShot()) {
-      // Acoblada a la mànega: un pla de costat (la Gavina, la cistella i la mànega cap a la Cantimplora), i torna enrere.
+      // Acoblada a la mànega: un pla de costat (la Rajada, la cistella i la mànega cap a la Cantimplora), i torna enrere.
       const k = Math.max(0.75, p.spec.radius / 3.2) ** 0.85;
       const q = p.obj.quaternion, f = p.forward();
       const target = p.pos.clone().addScaledVector(f, 8 * k);
