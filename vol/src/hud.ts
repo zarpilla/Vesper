@@ -126,20 +126,31 @@ export class Hud {
       this.markersEl.appendChild(d);
       this.pool.push(d);
     }
+    // Les etiquetes no es poden trepitjar: la de la destinació va primer, i les altres que la toquin baixen una línia.
+    const placed: { x: number; y: number; w: number }[] = [];
+    const order = list.map((_, i) => i).sort((a, b) => Number(list[b]!.cls === 'destination') - Number(list[a]!.cls === 'destination'));
     this.pool.forEach((d, i) => {
-      const m = list[i];
-      if (!m) {
-        d.style.display = 'none';
-        return;
-      }
+      if (!list[i]) d.style.display = 'none';
+    });
+    for (const i of order) {
+      const d = this.pool[i]!, m = list[i]!;
       const r = this.project(m.pos, cam, w, h);
       d.style.display = '';
       d.className = `mk ${m.cls}${r.at ? '' : ' edge'}`;
       d.style.transform = `translate(${r.x}px, ${r.y}px)`;
       const dist = Math.round(from.distanceTo(m.pos));
       // A la vora només hi ha lloc per a la fletxa; el nom, només el del far (perquè no s'hi trepitgin).
-      (d.lastChild as HTMLElement).textContent = r.at ? t('ui.world.hud.markerDistance', { label: m.label, dist }) : m.cls === 'beacon' ? m.label : '';
-    });
+      const text = r.at ? t('ui.world.hud.markerDistance', { label: m.label, dist }) : m.cls === 'beacon' ? m.label : '';
+      const span = d.lastChild as HTMLElement;
+      span.textContent = text;
+      let dy = 0;
+      if (text) {
+        const lw = text.length * 7 + 12;
+        while (placed.some((q) => r.x < q.x + q.w && q.x < r.x + lw && Math.abs(r.y + dy - q.y) < 16) && dy < 160) dy += 16;
+        placed.push({ x: r.x, y: r.y + dy, w: lw });
+      }
+      span.style.top = dy ? `${dy - 9}px` : '';
+    }
   }
 
   crosshair(p: THREE.Vector3, cam: THREE.Camera, w: number, h: number, locked: boolean) {
