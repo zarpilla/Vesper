@@ -1095,7 +1095,7 @@ export class World {
             n++;
           }
         } else if (j.type === 'cluster') {
-          // Més juntes, i grosses (s'hi pot amagar una Rajada): dins d'una esfera aixafada al voltant del lloc.
+          // Més juntes, i grosses (s'hi pot amagar una Bessona): dins d'una esfera aixafada al voltant del lloc.
           const c = this.places[j.place!]!;
           let seed = j.seed ?? 0;
           const r = j.seed ? () => ((seed = (seed * 48271) % 2147483647) / 2147483647) : rnd;

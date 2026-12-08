@@ -1,5 +1,5 @@
 /**
- * Els controls, de tres maneres que es poden barrejar (la Rajada no té armes: no es dispara):
+ * Els controls, de tres maneres que es poden barrejar (la Bessona no té armes: no es dispara):
  *  - ratolí i teclat: el ratolí apunta (com més lluny del centre, més gira), W/S gas, A/D rodolar, clic dret o Maj
  *    turbo, E interactua, C creuer, Tab mapa;
  *  - comandament: palanca esquerra apunta, palanca dreta (horitzontal) rodola, LT o RT turbo, LB/RB gas, A interactua,

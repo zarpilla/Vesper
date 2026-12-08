@@ -7,7 +7,7 @@ del Moll 7 és el pla `hangar` de moll.py; aquí, els altres dos (vegeu intro_co
            a fora. A la plataforma del fons, una Mula aparcada; la Juana espera al costat de la plataforma buida.
   far    — el far de Ferrum: una sala rodona i petita sota la llanterna, amb una sola plataforma, finestrals amb el
            cinturó a fora i el raig del far que hi passa. Plantes, cafè i la Mar, la farera.
-  vila   — Alè, a la superfície de la Lluna Tèbia (a l'aire lliure): la plataforma del port, les cúpules de
+  vila   — Alena, a la superfície de la Lluna Tèbia (a l'aire lliure): la plataforma del port, les cúpules de
            la vila amb finestres càlides, una Mula de la vila aparcada, la serralada al fons i la Berta, la cap del
            port. Amb núvols (cel lila i blanc, terra moll); `vila-seca`, la mateixa sense núvols (cel fosc amb
            estrelles, pols i la llum vermella de la torre de la Kessel a la serralada).

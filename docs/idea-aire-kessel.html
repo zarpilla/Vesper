@@ -218,7 +218,7 @@ footer{color:var(--muted);font-size:14px}
       </div>
       <div>
         <h3>La mateixa nau, dues situacions</h3>
-        <p class="note" style="margin-bottom:6px">La Rajada, la nau d'una jugadora de 40 hores, en vol lliure i dins una missió de nivell 3:</p>
+        <p class="note" style="margin-bottom:6px">La Bessona, la nau d'una jugadora de 40 hores, en vol lliure i dins una missió de nivell 3:</p>
         <div id="grow"></div>
         <p class="note">A la missió conserva els seus mòduls (la seva manera de jugar), però amb la potència del nivell 3. Els números són d'exemple.</p>
       </div>
@@ -394,14 +394,14 @@ footer{color:var(--muted);font-size:14px}
 
 
     <h3 style="margin-top:30px">D · La IA fa servir Blender: la nau, feta</h3>
-    <p style="max-width:70ch">Blender 5.2 a l'ordinador, sense obrir-lo: un programa en Python (<code>games/vesper/models/blender/rajada.py</code>) construeix la nau peça a peça, talla les ranures de panell, les reixetes i les preses d'aire, bisella totes les vores, cou les ombres dels racons i n'exporta un fitxer <code>.glb</code>. Tornar-la a fer, amb un canvi, són 15 segons.</p>
+    <p style="max-width:70ch">Blender 5.2 a l'ordinador, sense obrir-lo: un programa en Python (<code>games/vesper/models/blender/bessona.py</code>) construeix la nau peça a peça, talla les ranures de panell, les reixetes i les preses d'aire, bisella totes les vores, cou les ombres dels racons i n'exporta un fitxer <code>.glb</code>. Tornar-la a fer, amb un canvi, són 15 segons.</p>
     <div class="vs">
       <figure style="margin:0">
         <div class="fig mv" id="mvD"><div class="fallback">Carregant el model de Blender...</div></div>
         <figcaption><b>Al joc</b><br><span class="note">El <code>.glb</code> de Blender, amb la mateixa llum que A i B: és com es veuria volant. 46 peces, 3.618 triangles, 290 KB.</span></figcaption>
       </figure>
       <figure style="margin:0">
-        <div class="fig mv render"><img src="../models/rajada-render.jpg" alt="La Rajada renderitzada amb Blender: casc blanc amb puntes corall, cabina verda, ranures de panell, reixetes, canons i l'escut de la Junta a l'ala."></div>
+        <div class="fig mv render"><img src="../models/bessona-render.jpg" alt="La Bessona renderitzada amb Blender: casc blanc amb puntes corall, cabina verda, ranures de panell, reixetes, canons i l'escut de la Junta a l'ala."></div>
         <figcaption><b>Render de Blender</b><br><span class="note">La mateixa nau amb el renderitzador de Blender (Cycles). Serveix per a portades i la pàgina d'itch.io; al joc no es veu així.</span></figcaption>
       </figure>
     </div>
@@ -481,7 +481,7 @@ footer{color:var(--muted);font-size:14px}
           <li><strong>La Kessel surt aviat per ràdio:</strong> a la primera onada del far de Ferrum.</li>
           <li><strong>Nom: Vesper.</strong> En català és un eixam de vespes, i les vespes piquen.</li>
           <li><strong>El recurs continua sent l'aigua; l'aire és el que es perd.</strong> La Kessel té els drets de l'aire, com anunciava Aigua Verne, i amb ells els núvols. Darrere la Kessel hi ha els inversors i els magnats; d'aquí en poden sortir altres dolents.</li>
-          <li><strong>Models fets amb Blender</strong> (manera D), per Claude, en Python. La Rajada, la xucladora, la guarda i el far ja volen al prototip.</li>
+          <li><strong>Models fets amb Blender</strong> (manera D), per Claude, en Python. La Bessona, la xucladora, la guarda i el far ja volen al prototip.</li>
         </ul>
       </div>
       <div>
@@ -805,7 +805,7 @@ window.startModels=()=>{
           const dd=vD.size*(w<h?1.35:1.0);cam.position.set(Math.sin(vD.yaw)*Math.cos(vD.pitch)*dd,Math.sin(vD.pitch)*dd,Math.cos(vD.yaw)*Math.cos(vD.pitch)*dd);
           cam.near=dd/100;cam.far=dd*10;cam.lookAt(0,0,0);cam.updateProjectionMatrix();R.render(S,cam)};
         vD.draw=drawD;
-        new T.GLTFLoader().load('../models/rajada.glb',gl=>{
+        new T.GLTFLoader().load('../models/bessona.glb',gl=>{
           const m=gl.scene;
           m.traverse(o=>{if(!o.isMesh)return;const mats=Array.isArray(o.material)?o.material:[o.material];
             mats.forEach(mt=>{if(mt.userData.fixed)return;mt.userData.fixed=true;mt.color&&mt.color.convertLinearToSRGB();mt.emissive&&mt.emissive.convertLinearToSRGB();mt.flatShading=true;mt.needsUpdate=true});

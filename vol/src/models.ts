@@ -8,7 +8,7 @@ import cantimploraUrl from '../../models/cantimplora.glb?url';
 import dragaUrl from '../../models/draga.glb?url';
 import estacioUrl from '../../models/estacio.glb?url';
 import farUrl from '../../models/far.glb?url';
-import rajadaUrl from '../../models/rajada.glb?url';
+import bessonaUrl from '../../models/bessona.glb?url';
 import guardaUrl from '../../models/guarda.glb?url';
 import xucladoraUrl from '../../models/xucladora.glb?url';
 import falziaUrl from '../../models/falzia.glb?url';
@@ -23,7 +23,7 @@ import drassanaUrl from '../../models/drassana.glb?url';
 import torreUrl from '../../models/torre.glb?url';
 import corbUrl from '../../models/corb.glb?url';
 
-const URLS = { gull: rajadaUrl, siphon: xucladoraUrl, guard: guardaUrl, beacon: farUrl, cantimplora: cantimploraUrl, station: estacioUrl, draga: dragaUrl,
+const URLS = { gull: bessonaUrl, siphon: xucladoraUrl, guard: guardaUrl, beacon: farUrl, cantimplora: cantimploraUrl, station: estacioUrl, draga: dragaUrl,
   swift: falziaUrl, seed: llavorUrl, owl: mussolUrl, mule: mulaUrl, stork: cigonyaUrl, beetle: escarabatUrl, wasp: vespaUrl, tortoise: tortugaUrl, shipyard: drassanaUrl, tower: torreUrl, cormorant: corbUrl };
 export type ModelName = keyof typeof URLS;
 
@@ -74,7 +74,7 @@ export async function loadModels(): Promise<void> {
 
 /**
  * Una còpia del model, o null si no s'ha carregat. Les còpies comparteixen materials; `recolor` en canvia uns quants
- * només per a aquesta còpia (p. ex. el corall de la Rajada pel color de cada pilot).
+ * només per a aquesta còpia (p. ex. el corall de la Bessona pel color de cada pilot).
  */
 export function instance(name: ModelName, recolor: Record<string, THREE.ColorRepresentation> = {}): THREE.Object3D | null {
   const src = loaded.get(name);

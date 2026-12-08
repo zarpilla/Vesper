@@ -16,14 +16,14 @@
   "tebia-antenna": {
     "name": "L'antena dels aiguaders",
     "radio": {
-      "vet-ta-1": "Una antena de la Junta, a terra! Guiava els aiguaders de la plana fins a Alè, quan plovia.",
+      "vet-ta-1": "Una antena de la Junta, a terra! Guiava els aiguaders de la plana fins a Alena, quan plovia.",
       "iri-ta-2": "Ja hi sentim, {callsign}: el que quedi per la plana, t'ho marco al visor."
     }
   },
   "tebia-light": {
     "name": "El far de la Tèbia",
     "radio": {
-      "vet-tl-1": "Abans, aquest far guiava els aiguaders fins a Alè. Jo hi passava cada setmana.",
+      "vet-tl-1": "Abans, aquest far guiava els aiguaders fins a Alena. Jo hi passava cada setmana.",
       "iri-tl-2": "Ja tens el mapa de la Tèbia. Si hi ha alguna cosa entre aquestes pedres, ara la veuràs."
     }
   },

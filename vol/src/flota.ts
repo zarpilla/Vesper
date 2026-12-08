@@ -207,7 +207,7 @@ export const ABILITY_DESC: Record<Ability, string> = {
 
 /** El nom d'una classe (game/textos: `nau.<classe>`). */
 export const shipClassName = (cls: string) => t(`ships.${cls}.name`);
-/** Amb l'article: «la Rajada», «el Mussol», «l'Escarabat». */
+/** Amb l'article: «la Bessona», «el Mussol», «l'Escarabat». */
 export const shipName = (cls: string) => t(`ships.${cls}.withArticle`);
 /** «de la Vespa», «del Mussol», «de l'Escarabat». */
 export const ofShip = (cls: string) => {

@@ -1,4 +1,4 @@
-"""La Rajada, la nau de la jugadora (i, amb un altre color, la de l'Iri i la Vet). Vegeu comu.py.
+"""La Bessona, la nau de la jugadora (i, amb un altre color, la de l'Iri i la Vet). Vegeu comu.py.
 
 Un catamarà d'aigua (la proposta 6 de la tasca 945): dos bucs llargs, que són els dipòsits, units per un pont amb la
 cabina al mig. Cada buc porta el seu motor a popa; el remolc penja entre els dos bucs. No té ales: és una nau de
@@ -14,7 +14,7 @@ import bmesh  # noqa: E402
 
 from comu import (begin, bevel, box, carve, cutter, disc, finish, lathe, make, marker, paleta, sphere)  # noqa: E402
 
-begin('Rajada')
+begin('Bessona')
 P = paleta()
 WHITE, CORAL, DARK, STEEL, GLASS, FLAME, MINT = (P[k] for k in ('casc', 'coral', 'fosc', 'acer', 'vidre', 'flama', 'junta'))
 
@@ -103,7 +103,7 @@ logo = bpy.context.active_object
 logo.name = 'logo'
 logo.scale.z = 0.4
 logo.data.materials.append(MINT)
-logo.parent = bpy.data.objects['Rajada']
+logo.parent = bpy.data.objects['Bessona']
 disc('logo_centre', (0, -1.2, 0.51), 0.13, MINT, facing='+Z')
 
 # ─── El remolc: una travessa a popa, entre els bucs, i el ganxo ────────────────
@@ -128,4 +128,4 @@ for i in range(8):
 lathe('antena', [(0, 1.3), (0.04, 1.3), (0.04, 0), (0.1, 0), (0, 0)], STEEL, (0.4, -0.2, 1.62), 6, up=True)
 lathe('antena2', [(0, 0.7), (0.03, 0.7), (0.03, 0), (0.08, 0), (0, 0)], STEEL, (-0.4, 0.0, 1.62), 6, up=True)
 
-finish('rajada', cam_dir=(-1.0, 0.95, 0.55), lens=38)
+finish('bessona', cam_dir=(-1.0, 0.95, 0.55), lens=38)

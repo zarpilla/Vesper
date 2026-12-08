@@ -117,10 +117,10 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t);
 };
 
-// ─── La regió: Alè, el canó del riu i la serralada de la Kessel ──────
+// ─── La regió: Alena, el canó del riu i la serralada de la Kessel ──────
 
 // La vila (`village`: la plataforma, a l'altiplà), la torre de la Kessel (`tower`: punts de vida, uns 6 segons de
-// canons amb la Rajada; l'altura fins a la boca, d'on surt el raig, i el radi de les potes, per xocar-hi).
+// canons amb la Bessona; l'altura fins a la boca, d'on surt el raig, i el radi de les potes, per xocar-hi).
 
 /** El riu (el canó): la x del centre a cada z (una suma de sinus, `terrain.river.curve`: [amplada, període, fase]). */
 const riverX = (z: number) => S.terrain.river.curve.reduce((x, [a, p, f]) => x + a * Math.sin(z / p + f), 0);

@@ -1,6 +1,6 @@
 /**
  * La mànega de repostatge de la Cantimplora: penja de sota la popa i s'acaba en una cistella (un con obert amb un
- * anell de llum). Per acoblar-s'hi, la Rajada hi fica el morro: a poc a poc (la velocitat relativa, la de la
+ * anell de llum). Per acoblar-s'hi, la Bessona hi fica el morro: a poc a poc (la velocitat relativa, la de la
  * Cantimplora si vola) i mirant cap a la mànega. Quan hi és, queda enganxada fins que s'acaba la fase.
  *
  * La mànega es balanceja una mica (no és un atracament de plataforma: és un cable, i es mou).
@@ -133,7 +133,7 @@ export class Hose {
     }
   }
 
-  /** Allibera la Rajada (s'acaba la fase). */
+  /** Allibera la Bessona (s'acaba la fase). */
   release() {
     this.attached = null;
   }

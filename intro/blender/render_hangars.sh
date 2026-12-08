@@ -1,5 +1,5 @@
 #!/bin/bash
-# Els fons dels hangars del joc (game/hangars/*.jpg): el Moll 7 (moll.py, pla hangar), Rovell, el far i Alè,
+# Els fons dels hangars del joc (game/hangars/*.jpg): el Moll 7 (moll.py, pla hangar), Rovell, el far i Alena,
 # amb núvols i seca (hangars.py).
 # Uns minuts cada un, amb la GPU.
 cd "$(dirname "$0")"

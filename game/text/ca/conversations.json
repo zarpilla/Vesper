@@ -3,14 +3,14 @@
     "lines": [
       "Moll 7 de Terra-2. La Junta t'hi ha enviat amb una bossa, una llicència nova i una nau que ja ha volat més que tu.",
       "Tu deus ser la pilot nova. Sóc l'Iri. Benvinguda.",
-      "I jo la Vet. La Rajada de la plataforma és teva. No la ratllis el primer dia.",
+      "I jo la Vet. La Bessona de la plataforma és teva. No la ratllis el primer dia.",
       "Abans de res: com et dic per ràdio?"
     ],
     "options": [
       {
-        "text": "«Rajada», com la nau.",
+        "text": "«Bessona», com la nau.",
         "lines": [
-          "Rajada. Clàssic.",
+          "Bessona. Clàssic.",
           "A la Junta hi ha quatre Gavines. Ara cinc."
         ]
       },
