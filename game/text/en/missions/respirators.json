@@ -1,0 +1,22 @@
+{
+  "title": "Respirators",
+  "summary": "A miners' pod is adrift in the Ferrum belt and running out of air. Take the Stork, stabilise them (stay alongside while you pass them air) and tow the pod to Rust.",
+  "objectives": {
+    "find": "Find the pod: the red signal, in the Ferrum belt",
+    "air": "Stay alongside the pod while the Stork passes them air",
+    "tow": "Hook the pod to the cable (E) and take it to Rust Station"
+  },
+  "objects": {
+    "capsule": {
+      "name": "Pod 3",
+      "phrase": "the pod"
+    }
+  },
+  "radio": {
+    "control-r2-call": "Rust to {callsign}: distress signal in the belt. A miners' pod, no air. The Stork is ready.",
+    "miner-r-hello": "Are you the Guild? There are three of us in here and we're already down to half-breaths.",
+    "miner-r-breathe": "It's coming in! It's coming in. Anselm's talking rubbish again: good sign.",
+    "control-r2-received": "We've got you. Leave it outside, we'll pick it up.",
+    "miner-r-thanks": "When you come down to the mines, ask for Pod 3. Dinner's on us."
+  }
+}

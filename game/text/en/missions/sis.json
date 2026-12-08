@@ -1,0 +1,61 @@
+{
+  "title": "Six",
+  "summary": "A broken-down Dredge drone is calling for help on the radio. Find it among the rocks and decide what to do with it. Then the guards will come: too many for a pair of defence cannons, so you'll have to hide.",
+  "objectives": {
+    "find": "Find the distress signal, among the rocks of the belt",
+    "choose": "Decide what to do with it",
+    "tow": "The guards are coming for Six. Run with him on the cable and hide among the rocks until they lose you",
+    "carry": "Take Six to the Canteen",
+    "dismantle": "Stay next to Six while Vet takes him apart. Hurry: guards are coming",
+    "flee": "Guards! Run and hide among the rocks until they lose you",
+    "return": "Go back to the Canteen and couple to the hose"
+  },
+  "choices": {
+    "choose": {
+      "question": "What do you do with Six?",
+      "options": [
+        "Tow him to the Canteen (you'll be slower).",
+        "Take him apart right here: Vet wants the parts."
+      ]
+    }
+  },
+  "objects": {
+    "sis": {
+      "name": "Six",
+      "phrase": "Six"
+    }
+  },
+  "show": {
+    "sis": "Six"
+  },
+  "radio": {
+    "vet-s-signal": "{callsign}, I've got a strange signal. A voice out of a manual. It's coming from the belt.",
+    "sis-s-mayday": "MAYDAY. UNIT D-6 BROKEN DOWN. PLEASE RATE YOUR RESCUE EXPERIENCE.",
+    "vet-s-draga": "It's from the Dredge. But it's asking for help.",
+    "iri-s-go": "You go, {callsign}. Vet's with you. I'll keep watch from the bridge.",
+    "sis-s-mayday2": "MAYDAY. MY BATTERY IS AT 4%. MY OPTIMISM, AT 3%.",
+    "sis-s-hello": "HELLO. I AM SIX. I USED TO BE D-6. I HAVE BEEN DECOMMISSIONED.",
+    "vet-s-small": "He's small. And he's got a broken eye.",
+    "sis-s-down": "AN EXTRACTOR THAT ASKS QUESTIONS IS NOT PROFITABLE. SO SAYS MY REPORT.",
+    "sis-s-thanks": "THANK YOU. ADDING “THANK YOU” TO MY VOCABULARY.",
+    "vet-s-cable": "I've hooked the cable on. You're slower, but it's fine: he doesn't weigh much.",
+    "vet-s-dismantle": "...All right. Stay close. The brain first, carefully: I'm keeping that.",
+    "sis-s-costs": "UNDERSTOOD. COST SAVINGS.",
+    "kessel-s-property": "This unit is the property of Kessel Corp.",
+    "kessel-s-pay": "Return it. Or pay for it. Either option suits us.",
+    "sis-s-hold": "THIS HOLD HAS MANY BOXES. ONE OF THEM IS EMPTY.",
+    "vet-s-three": "Number 3. It was just in case.",
+    "iri-s-welcome": "Welcome to the Canteen, Six. Nobody has to be profitable here.",
+    "vet-s-brain": "Done. The brain's in box 3. Just in case.",
+    "sis-s-sleeps": "GOOD NIGHT. PLEASE RATE... MY...",
+    "vet-s-box": "I've put the brain away in the hold. It's got a little light on.",
+    "iri-s-question": "Vet. Why did you keep it?",
+    "vet-s-just-case": "Just in case.",
+    "iri-s-call": "{callsign}, head back to the Canteen. Vet's heard something very strange on the radio.",
+    "vet-s-flee": "Dredge guards! They're coming for Six, and for you. Too many for the cannons: run!",
+    "vet-s-rocks": "Get in among the rocks. If they can't see you, they lose you. One rock in the way is worth a hundred shots.",
+    "vet-s-lost": "We've lost them. Now, slowly, home.",
+    "vet-s-hurry": "Not you: I'm the one hurrying. You keep watch. They're coming.",
+    "vet-s-crane": "Got him. The hold crane's taking him. Careful, he's got a broken eye."
+  }
+}

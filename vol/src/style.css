@@ -408,4 +408,8 @@ body.mapopen #hud { visibility: hidden; }
 #qualitybtns { display: flex; gap: 6px; }
 .qbtn { padding: 5px 12px; border: 1px solid rgba(159, 216, 255, 0.35); border-radius: 6px; background: rgba(6, 4, 26, 0.5); color: #c8d8ec; font: 600 13px 'IBM Plex Sans', sans-serif; cursor: pointer; }
 .qbtn.on { border-color: #7ef0d0; color: #7ef0d0; background: rgba(126, 240, 208, 0.12); }
+/* L'idioma, al menú (vegeu setLang a text.ts). */
+#menu .langs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 4px; }
+#menu .langs > span { font: 700 14px var(--display); margin-right: 4px; }
+#langbtns { display: flex; gap: 6px; }
 #qualitynote { flex-basis: 100%; margin: 2px 0 0; font-size: 12.5px; }

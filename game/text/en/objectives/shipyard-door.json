@@ -1,0 +1,58 @@
+{
+  "title": "The Shipyard Door",
+  "meet": "Go to Rust to meet Juana",
+  "back": "Go back to Rust: Juana is waiting",
+  "needs": {
+    "valve": {
+      "title": "An old pressure valve",
+      "hint": "In the Ferrum belt, in a lost tank. The map shows the area; once there, use the scanner.",
+      "carry": "You have it on board. Take it to Juana, at Rust."
+    },
+    "bru": {
+      "title": "Find Bru in Alena",
+      "hint": "Go down to the Tepid Moon and land on the Alena pad.",
+      "job": "Bru wants water for Alena: do the “Water for Alena” job from Rust, then go back to him."
+    },
+    "code": {
+      "title": "The reef antenna's code",
+      "hint": "Grey Moon, on the reef. Stop near the antenna and listen to it for 30 seconds, without being seen."
+    }
+  },
+  "talks": {
+    "open": [
+      "You've come. I know: the Guild has voted on the shipyard and nobody told you how to get in.",
+      "Well, nobody knows. To get into the tunnel without being seen, we need three things.",
+      "A pressure valve, one of the old ones they used at the shipyard. There's one in a lost tank out in the belt.",
+      "Bru, who used to work there. He lives in Alena now. He knows how the gates open.",
+      "And the code Kessel uses to talk to the shipyard. The antenna on the Grey reef repeats it all day. Listen to it."
+    ],
+    "wait": [
+      "We're still missing something. It's in your notebook."
+    ],
+    "bring-valve": [
+      "That's the one! Look at the thread: it's a shipyard one, no doubt about it.",
+      "With this, the gates will think we're one of theirs."
+    ],
+    "done": [
+      "The valve, Bru and the code. We've got everything.",
+      "The shipyard is on the board. Whenever you're ready.",
+      "The shipyard door: done. The mission “The Shipyard” is now on the Rust board."
+    ],
+    "bru-ask": [
+      "Juana? Nobody from the Guild has come looking for me in years.",
+      "The shipyard gates, yes, I put them in. But here in Alena the wells are dry and my family is thirsty.",
+      "Bring us water and we'll talk. There's always someone at Rust wanting to bring some down."
+    ],
+    "bru-wait": [
+      "The water hasn't come yet. At Rust, the “Water for Alena” job."
+    ],
+    "bru-done": [
+      "The water's here. Thank you. Now I'll tell you about the shipyard.",
+      "The gates open with pressure. If the valve is one of the old ones, they think the ship is one of theirs.",
+      "Tell Juana I'm coming. I'll go up to Rust on the evening Mule."
+    ]
+  },
+  "radio": {
+    "iri-sd-remind": "{callsign}, Juana is still waiting for what she needs for the shipyard. It's in your notebook."
+  }
+}

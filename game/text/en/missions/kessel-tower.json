@@ -1,0 +1,21 @@
+{
+  "title": "The Tower on the Ridge",
+  "summary": "It doesn't rain on the Tepid Moon any more: Kessel has planted a tower there that sucks up the moon's air and sends it to the Dredge. Go down in a ship with cannons and bring it down. It's a machine: there's nobody inside. Through the dry river canyon you can get there unseen.",
+  "objectives": {
+    "descend": "Go down to the Tepid Moon: get close and enter the atmosphere",
+    "tower": "Bring down Kessel's tower, on the northern ridge (the red light): shoot its head",
+    "rain": "Go back to space: climb high"
+  },
+  "radio": {
+    "berta-kt-call": "Berta here, from Alena. When you head out, the tower is on the northern ridge: the red light. Bring it down, and let it rain again.",
+    "iri-kt-brief": "Kessel has planted a tower on the Tepid Moon. It sucks up the moon's air and sends it to the Dredge. That's why it doesn't rain there any more.",
+    "vet-kt-machine": "It's a machine: there's nobody inside. Today it's weapons free, but only against the tower.",
+    "berta-kt-dry": "Berta here, from Alena. Since the tower went up, not a drop has fallen. The river's all salt now.",
+    "berta-kt-canyon": "The tower is on the northern ridge: the red light. If you fly low through the dry river canyon, they won't see you coming.",
+    "vet-kt-head": "Aim for the head, where the ring of light is. The legs can take anything.",
+    "iri-kt-down": "It's down! No more sucking.",
+    "berta-kt-sky": "Look at the sky... Clouds. Thin ones, but clouds.",
+    "berta-kt-rain": "It's raining. Not much, but it's raining. Thank you, {callsign}. We'll tell the whole village.",
+    "iri-kt-space": "You're up. Go back to a station: the Guild will pay you for the job."
+  }
+}

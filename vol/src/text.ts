@@ -10,8 +10,9 @@
  * La ràdio també va per idioma: el text a la missió que la fa servir (`radio`) o, si és de més d'una, a radio.json, i l'àudio gravat, si n'hi ha, a
  * game/audio/<idioma>/radio/<id>.mp3, amb el mateix id. Qui parla és el principi de l'id («vet-s-signal»: la Vet).
  *
- * L'idioma: `?lang=` a l'adreça, o el que s'hagi triat abans (localStorage `vesper.lang`), o el del navegador si n'hi
- * ha textos; si no, el català. Si a un idioma li falta una clau, es fa servir la del català (i s'avisa a la consola).
+ * L'idioma: `?lang=` o `?language=` a l'adreça, o el que s'hagi triat al menú (localStorage `vesper.lang`), o el primer
+ * dels del navegador que tingui textos; si no n'hi ha cap, l'anglès (el català, si el navegador és en castellà). Si a un
+ * idioma li falta una clau, es fa servir la del català (i s'avisa a la consola).
  */
 import charactersJson from '../../game/characters.json';
 
@@ -23,22 +24,67 @@ export const DEFAULT_LANG = 'ca';
 /** Els idiomes que tenen textos. */
 export const LANGS = [...new Set(Object.keys(FILES).map((p) => p.split('/')[4]!))].sort();
 
+const LANG_KEY = 'vesper.lang';
+const URL_KEYS = ['lang', 'language'];
+
 function pickLang(): string {
-  const want = [
-    new URLSearchParams(location.search).get('lang'),
-    (() => {
-      try {
-        return localStorage.getItem('vesper.lang');
-      } catch {
-        return null;
-      }
-    })(),
-    navigator.language?.slice(0, 2),
-  ];
-  return want.find((l): l is string => !!l && LANGS.includes(l)) ?? DEFAULT_LANG;
+  const query = new URLSearchParams(location.search);
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem(LANG_KEY);
+  } catch {
+    /* sense localStorage */
+  }
+  const browser = (navigator.languages?.length ? navigator.languages : [navigator.language]).map((l) => l?.slice(0, 2).toLowerCase());
+  const want = [...URL_KEYS.map((k) => query.get(k)?.slice(0, 2).toLowerCase()), stored, ...browser];
+  const found = want.find((l): l is string => !!l && LANGS.includes(l));
+  if (found) return found;
+  // Ningú no ha triat i el navegador no és ni en català ni en anglès: qui el té en castellà segurament llegeix el
+  // català; la resta, l'anglès.
+  return browser[0] === 'es' || !LANGS.includes('en') ? DEFAULT_LANG : 'en';
 }
 
 export const LANG = pickLang();
+
+/** Una adreça (`?mission=sis`) que conserva l'idioma de l'adreça d'ara, si n'hi havia (`?mission=sis&lang=en`). */
+export function keepLang(search: string): string {
+  const now = new URLSearchParams(location.search);
+  const k = URL_KEYS.find((x) => now.has(x));
+  if (!k) return search;
+  const q = new URLSearchParams(search);
+  q.set('lang', now.get(k)!);
+  return `?${q}`;
+}
+
+/** El nom d'un idioma en aquell idioma («Català», «English»), per al selector del menú. */
+export const langName = (lang: string) => (FILES[`../../game/text/${lang}/ui/page.json`] as { langName?: string } | undefined)?.langName ?? lang;
+
+/**
+ * Canvia l'idioma: es guarda, es treu el de l'adreça (que manaria) i es torna a obrir la pàgina, perquè tots els
+ * textos ja pintats canviïn. La partida és al localStorage: no es perd.
+ */
+export function setLang(lang: string) {
+  if (lang === LANG || !LANGS.includes(lang)) return;
+  try {
+    localStorage.setItem(LANG_KEY, lang);
+  } catch {
+    /* sense localStorage: només l'adreça */
+  }
+  const url = new URL(location.href);
+  for (const k of URL_KEYS) url.searchParams.delete(k);
+  if (!localStorageWorks()) url.searchParams.set('lang', lang);
+  location.replace(url.toString());
+}
+
+function localStorageWorks() {
+  try {
+    localStorage.setItem('vesper.test', '1');
+    localStorage.removeItem('vesper.test');
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /** Aplana un JSON de textos: { a: { b: "x" }, c: ["y"] } → { "ns.a.b": "x", "ns.c.0": "y" }. */
 function flatten(prefix: string, v: unknown, out: Map<string, string>) {

@@ -24,7 +24,7 @@ import type { Season } from './partida';
 import { MAX_MARKS } from './partida';
 import { mapToWorld, worldToMap } from './mapa';
 import { shipModel } from './ships';
-import { character, t, missionKey } from './text';
+import { character, LANG, t, missionKey } from './text';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
 import { ALL_DROPS, ALL_RECORDINGS, CORNER_SPOTS, DROPS_PER_PATCH, dropsFound, dropsLeft, shown } from './descobertes';
@@ -155,7 +155,7 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   if (rec.length) row(t('ui.hangar.card.rows.gives'), rec.join(' · '));
   if (st.reason) row(t('ui.hangar.card.rows.needs'), st.reason);
   const d = [...tp.log].reverse().find((x) => x.id === m.id);
-  if (d) row(t('ui.hangar.card.rows.done'), t('ui.hangar.card.doneValue', { date: new Date(d.when).toLocaleDateString('ca'), ship: shipName(d.ship), time: `${Math.floor(d.time / 60)}:${String(Math.floor(d.time % 60)).padStart(2, '0')}` }));
+  if (d) row(t('ui.hangar.card.rows.done'), t('ui.hangar.card.doneValue', { date: new Date(d.when).toLocaleDateString(LANG), ship: shipName(d.ship), time: `${Math.floor(d.time / 60)}:${String(Math.floor(d.time % 60)).padStart(2, '0')}` }));
   c.append(dl);
   if (opts.actions?.length) {
     const a = el('div', 'hgactions');

@@ -1,0 +1,20 @@
+{
+  "title": "The Lost Tank",
+  "summary": "Out in the belt there's a Guild air tank that went missing years ago, and it's still full. In the Beetle (the tug), hook it and take it to Rust. Kessel says it's theirs.",
+  "objectives": {
+    "find": "Find the tank, in the Ferrum belt (the green light)",
+    "carry": "Hook it (E) and take it to Rust Station. If they shoot at you, defend yourself"
+  },
+  "objects": {
+    "tank": {
+      "name": "Tank 14",
+      "phrase": "the tank"
+    }
+  },
+  "radio": {
+    "control-d-call": "Rust to {callsign}: we've found tank 14, the one we lost. Full. The Beetle can bring it in.",
+    "kessel-d-ours": "This tank is in Kessel Corp. territory. Therefore it belongs to Kessel Corp.",
+    "vet-d-beetle": "You pull. The Beetle doesn't feel the weight. If they shoot, shoot back: you're the one carrying the air.",
+    "control-d-done": "Tank 14, home. That's a whole month of air for the lower ward."
+  }
+}

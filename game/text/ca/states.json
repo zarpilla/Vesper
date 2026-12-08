@@ -7,5 +7,10 @@
     "tape": "la cinta bona",
     "light": "el llum de mà",
     "screw": "el cargol que no és d'enlloc"
+  },
+  "callsign": {
+    "twin": "Bessona",
+    "spark": "Espurna",
+    "rust": "Rovell"
   }
 }

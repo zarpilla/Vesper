@@ -1,0 +1,23 @@
+{
+  "title": "The Pass",
+  "summary": "Kessel has put a patrol with searchlights on the Grey reef, the way to the Dredge. Take the Wasp at Dock 7: her sting cuts a guard's engines for a few seconds without destroying it. Come up behind them, unseen, and open the way to the lookout.",
+  "objectives": {
+    "patrol": "Cut the engines of the patrol's three guards with the sting (click or Space). From behind: if they see you, they call the others",
+    "lookout": "The pass is open: cross the reef to the lookout before they restart their engines",
+    "return": "Go back to the Canteen, at the edge of the reef, and couple to the hose. If a guard comes close, sting it"
+  },
+  "radio": {
+    "moll-pa-call": "Dock 7 to {callsign}: Kessel has put a patrol on the Grey reef. The Wasp is waiting for you here at the dock.",
+    "vet-pa-call": "With cannons, we're not getting through there. With the Wasp, we are. Go and get her at Dock 7.",
+    "vet-pa-hello": "Three guards with searchlights. They look ahead, never behind.",
+    "vet-pa-sting": "Get on a guard's tail and sting. The sting doesn't break anything: it cuts the engines for a few seconds.",
+    "iri-pa-plan": "If they see you, they call the others. From behind, and no rush.",
+    "iri-pa-one": "One adrift. Didn't even notice.",
+    "vet-pa-hint": "Hide behind a rock and let them pass. Then come up from behind.",
+    "vet-pa-open": "The pass is open! Head for the lookout before they restart.",
+    "iri-pa-draga": "There she is. The Dredge, drinking Grey dry.",
+    "kessel-pa-nap": "Reef patrol, report. Would someone explain why I have three guards taking a nap?",
+    "vet-pa-we-enter": "Now we know how to get there. Next time, we go in.",
+    "vet-pa-return": "They've found the sleeping guards, and more are coming. Back to the Canteen, and sting any that gets close."
+  }
+}

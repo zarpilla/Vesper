@@ -30,7 +30,7 @@ import type { Medal } from './partida';
 import { mmss } from './hangar';
 import { Atmosphere, TEST_SURFACE } from './atmosfera';
 import { So } from './so';
-import { applyStaticText, character, has, missionKey, radioLine, radioWho, t } from './text';
+import { applyStaticText, character, has, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
 import { EscortBrain, GuideBrain, HunterBrain, leadPoint, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel } from './ships';
 import type { BrainCtx, Kind, Ship } from './ships';
 import { World, glowSprite } from './world';
@@ -83,6 +83,9 @@ const save = (k: string, v: unknown) => {
 };
 const state: State = load<State>(STATE_KEY, {});
 const saveState = () => save(STATE_KEY, state);
+// Abans, l'indicatiu es guardava amb el text català; ara és una clau (el text és a states.json, per idiomes).
+const OLD_CALLSIGNS: Record<string, string> = { Bessona: 'twin', Espurna: 'spark', Rovell: 'rust' };
+if (typeof state.callsign === 'string' && OLD_CALLSIGNS[state.callsign]) state.callsign = OLD_CALLSIGNS[state.callsign]!;
 useState(state);
 
 /** La partida: les missions, la flota, l'inventari (vegeu partida.ts). */
@@ -1320,7 +1323,7 @@ class Game {
         b.textContent = missionName(x);
         b.setAttribute('aria-pressed', String(x === TEST));
         b.addEventListener('click', () => {
-          location.search = `?mission=${x.id}`;
+          location.search = keepLang(`?mission=${x.id}`);
         });
         return b;
       }),
@@ -1333,6 +1336,7 @@ class Game {
     $('controls').innerHTML = CONTROLS_HTML;
     $('controls2').innerHTML = CONTROLS_HTML;
     this.paintQuality();
+    this.paintLangs();
     $('go').addEventListener('click', () => this.start());
     // Tornar a mirar la intro, des del menú (i en acabar, al menú).
     $('introvoice').addEventListener('click', () => {
@@ -1341,7 +1345,7 @@ class Game {
     });
     $('restart').addEventListener('click', () => {
       if (TEST) {
-        location.search = '';
+        location.search = keepLang('');
         return;
       }
       if (!confirm(t('ui.game.menu.confirmRestart'))) return;
@@ -1355,7 +1359,7 @@ class Game {
       this.togglePause();
     });
     $('back').addEventListener('click', () => {
-      location.search = '';
+      location.search = keepLang('');
     });
     $('next').addEventListener('click', () => this.continueTrip());
     $('retry').addEventListener('click', () => {
@@ -1476,6 +1480,23 @@ class Game {
       this.so.pause(false);
       $('pause').classList.add('hidden');
       this.input.reset();
+    }
+  }
+
+  /** Els botons de l'idioma, al menú: cadascun amb el seu nom en el seu idioma. Si només n'hi ha un, no hi surt. */
+  private paintLangs() {
+    const box = $('langbtns');
+    box.parentElement!.classList.toggle('hidden', LANGS.length < 2);
+    box.replaceChildren();
+    for (const l of LANGS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.lang = l;
+      b.className = `qbtn${l === LANG ? ' on' : ''}`;
+      b.textContent = langName(l);
+      b.setAttribute('aria-pressed', String(l === LANG));
+      b.addEventListener('click', () => setLang(l));
+      box.append(b);
     }
   }
 

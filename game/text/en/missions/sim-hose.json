@@ -1,0 +1,10 @@
+{
+  "title": "The Hose",
+  "summary": "The Canteen is waiting with her refuelling hose out. Put your nose in and hold it there for three seconds.",
+  "objectives": {
+    "dock": "Couple to the Canteen's hose (three seconds)."
+  },
+  "radio": {
+    "vet-sim-hose": "The hose won't come to you. You go to it, slowly, and when you're there, hold still."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "moll7": {
+    "name": "Dock 7 · Terra-2",
+    "from": "at Dock 7",
+    "to": "to Dock 7"
+  },
+  "rovell": {
+    "name": "Rust Station",
+    "from": "at Rust Station",
+    "to": "to Rust Station"
+  },
+  "beacon": {
+    "name": "Ferrum Lighthouse",
+    "from": "at the Ferrum lighthouse",
+    "to": "to the Ferrum lighthouse"
+  },
+  "village": {
+    "name": "Alena",
+    "from": "at Alena",
+    "to": "to Alena"
+  }
+}

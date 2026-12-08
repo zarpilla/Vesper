@@ -1,0 +1,178 @@
+{
+  "tabs": {
+    "ships": "Ships",
+    "modules": "Modules",
+    "board": "Board",
+    "notebook": "Notebook",
+    "simulator": "Simulator",
+    "log": "Log",
+    "map": "Map"
+  },
+  "effect": {
+    "speed": "speed",
+    "turbo": "boost",
+    "acceleration": "acceleration",
+    "turn": "turning",
+    "roll": "roll",
+    "shield": "shield",
+    "hull": "hull",
+    "recharge": "shield recharge",
+    "stealth": "stealth",
+    "tow": "towing power",
+    "cannons": "cannon damage",
+    "scan": "scanner range",
+    "percent": "{sign}{pct}% {stat}",
+    "hold": "+{n} container",
+    "separator": " · "
+  },
+  "request": {
+    "or": " or ",
+    "and": " and ",
+    "any": "Any",
+    "with": "with {abilities}",
+    "small": "small",
+    "anyButBig": "Any except the Tortoise (it doesn't fit)",
+    "separator": ", "
+  },
+  "size": {
+    "small": "small",
+    "medium": "medium",
+    "large": "large"
+  },
+  "card": {
+    "job": "Job",
+    "thread": "Lead · {title}",
+    "story": "Story · {number}",
+    "state": {
+      "done": "Done",
+      "accepted": "Accepted",
+      "available": "Available",
+      "locked": "Not yet"
+    },
+    "rows": {
+      "where": "Where",
+      "ship": "Ship",
+      "with": "With",
+      "gives": "Pays",
+      "needs": "Needs",
+      "done": "Done"
+    },
+    "credits": "{n} ₡",
+    "merit": "merit +{n}",
+    "doneValue": "{date} · with {ship} · {time}",
+    "minutes": "◷ {min}–{max} min",
+    "minutesActs": "◷ {min}–{max} min · {acts} acts",
+    "halfway": "In progress · {act}",
+    "longNote": "Long: it saves at the end of each act. If you leave it (from the pause menu), it picks up where you left off."
+  },
+  "log": {
+    "missionsDone": "{done} of {total} missions done",
+    "merit": "Merit {n}",
+    "credits": "{n} ₡",
+    "oneShip": "{n} ship",
+    "manyShips": "{n} ships",
+    "season": "Season 1 · “Breathe”",
+    "jobs": "Jobs · {station}"
+  },
+  "accepted": "Accepted: {mission}. Take off whenever you're ready.",
+  "account": "{credits} ₡ · merit {merit}",
+  "rain": "Kessel Air · rain in 30 days · {price} ₡/l {arrow}",
+  "answerRadioFirst": "Answer the radio first",
+  "ship": {
+    "role": "{role} · {size}",
+    "piloting": " · the one you're flying",
+    "seized": "Kessel has it",
+    "where": " · {where}",
+    "fromStation": " · the station's",
+    "onlyFly": "Just flying (and fast)",
+    "emptySlot": "Empty slot",
+    "sub": "{role} · {sub}"
+  },
+  "ships": {
+    "notForMission": " · no good for “{mission}”",
+    "piloting": "The one you're flying",
+    "withYou": "with you{warning}",
+    "parkedHere": "Yours, parked here",
+    "parked": "parked{warning}",
+    "pilotIt": "Fly it",
+    "lent": "The station's fleet",
+    "free": "you have the licence{warning}",
+    "notYet": "Not yet",
+    "takeIt": "Take it",
+    "elsewhere": "Yours, elsewhere",
+    "recover": "Get it back ({n} ₡)",
+    "seized": "Kessel has it (it comes back on its own when you finish a mission)",
+    "trySim": "Try it in the simulator"
+  },
+  "modules": {
+    "heading": "On {ship} ({n} of {slots})",
+    "none": "No modules. You earn them by doing missions.",
+    "remove": "Remove",
+    "inventory": "Inventory",
+    "emptyInventory": "The inventory is empty.",
+    "noRoom": "No room",
+    "alreadyHas": "Already has one",
+    "fit": "Fit"
+  },
+  "board": {
+    "accepted": "The one you've accepted",
+    "drop": "Drop it",
+    "heading": "On the board {station}",
+    "nothing": "Nothing to do here right now. Check the log: there may be something at another station.",
+    "cannot": "You can't",
+    "reason": "{reason}.",
+    "reasonWhere": "{reason}: you'll find one if you go {stations}.",
+    "needLicense": "You don't have the licence for {ship} yet: {have} of {need} simulator trials with silver, in that ship.",
+    "orWhere": "Or go {stations}: there's one there that will do.",
+    "toSimulator": "To the simulator",
+    "and": " or ",
+    "acceptWith": "Accept it with {ship}",
+    "accept": "Accept it",
+    "alreadyAccepted": "You've already accepted one",
+    "notYet": "Not yet",
+    "done": "Done",
+    "continue": "Continue · {act}"
+  },
+  "sim": {
+    "intro": "Short trials to learn to fly, in any of the station's ships. If you get it wrong, it doesn't matter: they don't count towards the season and nobody can take your ship. Each ship has its own trials: do them in it, with silver or gold, and you'll get its licence. Gold, the first time, earns you merit.",
+    "tag": "Simulator · {number}",
+    "noMedal": "No medal",
+    "untried": "Not tried",
+    "medals": "Medals",
+    "medalTimes": "gold {gold} · silver {silver} · bronze {bronze}",
+    "best": "Your best",
+    "goldGives": "Gold earns",
+    "meritOwned": "merit +{n} (already yours)",
+    "merit": "merit +{n}",
+    "cannot": "You can't",
+    "again": "Try again",
+    "try": "Try it",
+    "changeShip": "{reason}. Pick another ship above.",
+    "none": "There's no simulator here: they're at the space stations.",
+    "withShip": "With:",
+    "licensed": "{ship}: you have the licence.",
+    "license": "To get its licence, do {sims} in {ship}, with silver or gold ({have} of {need}). Without a licence, you can only fly it here.",
+    "forLicense": "Licence",
+    "licenseDone": "done in {ship}",
+    "licenseTodo": "needs silver in {ship}"
+  },
+  "map": {
+    "title": "The system",
+    "legend": "Seen from above · each square, 2 km · ? signal · ○ nook · ▲ lighthouse (light it and the fog lifts) · 7, M or Back closes it",
+    "aria": "The system map: the planets, the stations and the work there, where you are, where the mission goes and where your ships are"
+  },
+  "marks": {
+    "heading": "Markers",
+    "hint": "Click the map to drop a marker (up to {max}); click it again to remove it. With “Go”, the radar and cruise take you there.",
+    "hintPad": "Aim with the left stick; A drops a marker (up to {max}) or removes the one there. The D-pad picks the row below: X goes there (or stops going), Y removes it. Rename it with the keyboard.",
+    "default": "Marker {n}",
+    "name": "Marker name",
+    "go": "Go",
+    "going": "Going · stop",
+    "remove": "Remove it"
+  },
+  "exitFly": "Go flying",
+  "people": {
+    "aria": "Who's in the hangar"
+  }
+}

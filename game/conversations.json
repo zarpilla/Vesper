@@ -84,7 +84,7 @@
       "options": [
         {
           "setState": {
-            "callsign": "Bessona"
+            "callsign": "twin"
           },
           "lines": [
             "iri",
@@ -94,7 +94,7 @@
         },
         {
           "setState": {
-            "callsign": "Espurna"
+            "callsign": "spark"
           },
           "lines": [
             "iri"
@@ -103,7 +103,7 @@
         },
         {
           "setState": {
-            "callsign": "Rovell"
+            "callsign": "rust"
           },
           "lines": [
             "vet",

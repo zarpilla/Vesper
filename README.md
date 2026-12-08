@@ -31,6 +31,12 @@ quan acabis una missió o pagant 80 ₡ a l'hangar.
 La partida es guarda al navegador (`vesper.season`: missions, flota, inventari, diari; vegeu
 [partida.ts](vol/src/partida.ts)). Amb `?mission=<id>` a l'adreça es prova una missió sola (els ids són en anglès: `sis`, `shipyard`, `maw`...).
 
+**Idiomes: català i anglès.** Els textos són a `game/text/<idioma>/` (cap text al codi: vegeu [text.ts](vol/src/text.ts)).
+L'idioma es tria al menú (es guarda a `vesper.lang`), o amb `?lang=en` / `?language=en` a l'adreça; si no, el del
+navegador, i si no és ni català ni anglès, l'anglès (el català, si el navegador és en castellà). Els noms anglesos
+(the Canteen, the Lighthouse Guild, Dock 7, Rust Station...) són al [glossari](docs/glossari-en.md);
+`npm run text:check -- en` (a `vol/`) comprova que no falti cap text.
+
 ## La flota
 
 A Vesper no hi ha botiga: les naus de la flota de cada estació són **teves quan en tens la llicència**, i la

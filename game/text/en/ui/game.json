@@ -1,0 +1,262 @@
+{
+  "you": "You",
+  "youInSeat": "you",
+  "defaultShip": "the ship",
+  "botShip": "{ship} ({name})",
+  "defaults": {
+    "callsign": "pilot"
+  },
+  "roles": {
+    "pilot": "Pilot",
+    "decoy": "Decoy",
+    "shield": "Shield",
+    "tow": "Tow",
+    "guide": "Guide",
+    "helper": "Helper",
+    "measure": "Measuring"
+  },
+  "controls": "\n  <div><h3>Mouse and keyboard</h3>The mouse aims: the further from the centre, the harder you turn.<br>\n  <kbd>W</kbd> <kbd>S</kbd> throttle · <kbd>A</kbd> <kbd>D</kbd> roll<br>\n  Right click or <kbd>Shift</kbd> boost · <kbd>E</kbd> use<br>Click or <kbd>Space</kbd> fires (only if you're fired on) or stings (the Wasp)<br><kbd>C</kbd> cruise · <kbd>Tab</kbd> map · <kbd>Esc</kbd> pause<br>\n  <kbd>M</kbd> mouse on/off · <kbd>Y</kbd> invert · <kbd>N</kbd> sound · <kbd>V</kbd> view</div>\n  <div><h3>Controller</h3>Left stick aims<br>Right stick rolls<br>\n  <kbd>LT</kbd> or <kbd>RT</kbd> boost · <kbd>LB</kbd> <kbd>RB</kbd> throttle<br><kbd>A</kbd> use · <kbd>X</kbd> fire · <kbd>Y</kbd> cruise · <kbd>Back</kbd> map · <kbd>R3</kbd> view</div>\n  <div><h3>Touch screen</h3>One finger on the left aims<br>Buttons on the right: turbo, use, cruise and map (and “Fire” when you're fired on)</div>",
+  "sound": {
+    "off": "Sound off (N)",
+    "on": "Sound on (N)"
+  },
+  "how": {
+    "keyboard": "Press E",
+    "gamepad": "Press A",
+    "touch": "Tap “Use”"
+  },
+  "keys": {
+    "act": {
+      "keyboard": "E",
+      "gamepad": "A",
+      "touch": "Tap “Use”"
+    },
+    "fire": {
+      "keyboard": "click or Space",
+      "gamepad": "X",
+      "touch": "Fire"
+    },
+    "cruise": {
+      "keyboard": "C",
+      "gamepad": "Y",
+      "touch": "Cruise"
+    },
+    "gas": {
+      "keyboard": "W",
+      "gamepad": "RB",
+      "touch": "Use"
+    }
+  },
+  "trip": {
+    "title": "Heading for: {mission}",
+    "objective": "Go to: {place}. Open the map with Tab; for long trips, cruise (C).",
+    "free": "Travelling"
+  },
+  "free": {
+    "story": "The story continues on the board {station}: land there (Tab for the map; C to cruise).",
+    "oneJob": "There's {n} mission on the station boards: land at one and take a look (Tab for the map).",
+    "manyJobs": "There are {n} missions on the station boards: land at one and take a look (Tab for the map).",
+    "allDone": "You've done every mission there is. Fly free: more are coming soon."
+  },
+  "return": {
+    "banner": "Job done: head back to a station",
+    "large": "Job done. Head back to a station and moor (brake nearby and press E) to get paid. Tab for the map",
+    "small": "Job done. Head back to a station and land on the pad to get paid. Tab for the map; C to cruise",
+    "base": "{station} · go back to get paid"
+  },
+  "menu": {
+    "testSub": "Prototype · testing mission {mission} (no travel)",
+    "fly": "Fly",
+    "backToSeason": "Back to the season",
+    "sub": "Prototype · Season 1, “Breathe”",
+    "start": "Start",
+    "continue": "Continue",
+    "now": "Now: {mission}",
+    "story": "The story: {mission}",
+    "seasonEnd": "End of the season (for now)",
+    "atBoard": " (On the board {station}.)",
+    "allDone": "You've done every story mission there is. The station boards have jobs, or you can fly free.",
+    "seat": "{role}: <b>{who}</b>",
+    "bot": "{name} (bot)",
+    "confirmRestart": "Restart the season? You'll lose what you've done (your callsign, your decisions, your credits).",
+    "notebook": "In the notebook: {title}"
+  },
+  "countdown": {
+    "mouse": "{n} · centre the mouse"
+  },
+  "prompt": {
+    "noFirstShot": "We never shoot first: only if they shoot at you",
+    "ringFast": "Too fast: the ring doesn't count (you need less than {vmax}). Brake with S and try again.",
+    "wrongShip": "{why} for this mission: change ships in a hangar",
+    "work": "{how} {action}",
+    "cap": "{how} to plug the siphon",
+    "measuring": "{action}… {pct}%",
+    "measureBack": "Go back to the point: the work stops if you move away",
+    "landZone": "{place}: {m} m · speed {v} (you need less than {vmax}{brake})",
+    "landZoneBrake": ": brake with S",
+    "seen": "They can see you: put some rocks in between",
+    "hidden": "Hidden: {s} of {total} s unseen",
+    "searchedNear": "A guard is searching nearby: get away, or don't let it find you behind the rocks",
+    "targetInRange": "{target} in range: fire ({key})",
+    "shotAt": "They're firing at you: now you can defend yourself ({key})",
+    "exitBeam": "The approach beam is pushing you out…",
+    "cruise": "Cruise · {key} to exit"
+  },
+  "approach": {
+    "banner": "Approach beam",
+    "status": "{place} · {m} m · speed {v} (max. {vmax}) · {what}",
+    "pulling": "the beam is pulling you in",
+    "blocked": "something's in the way",
+    "blockedDock": "the dock is in the way: go in through the mouth, from the front",
+    "face": "face the pad"
+  },
+  "mooring": {
+    "brake": "{station} · brake to moor (below 15)",
+    "moor": "{station} · {how} to moor and go to the hangar"
+  },
+  "landing": {
+    "landing": "Landing…",
+    "onPad": "On the pad",
+    "station": "{station} · {key} for the hangar · {gas} to take off",
+    "takeOff": "On the pad · {gas} to take off"
+  },
+  "storm": "Dust storm",
+  "control": {
+    "escaped": "You got away from the checkpoint",
+    "station": "The station has seen Kessel off",
+    "stopCruise": "Kessel checkpoint!",
+    "banner": "Kessel checkpoint",
+    "captured": "Kessel has impounded {ship}, your ship (with its modules). The Guild has brought you {station}{gull}. You'll get it back when you finish a mission, or by paying 80 ₡.",
+    "capturedGull": ", with a Twin"
+  },
+  "cruise": {
+    "notNow": "Not now",
+    "cable": "You can't cruise with the cable hooked on",
+    "beam": "Not inside the approach beam: land",
+    "hose": "Unhook from the hose first",
+    "guards": "Guards nearby: in cruise they'd spot you from miles off",
+    "obstacle": "No: {obstacle} ahead (turn towards empty space)",
+    "hit": "You've been hit: cruise stopped",
+    "stopObstacle": "Cruise stopped: {obstacle} ahead",
+    "arriving": "Arriving: {place}",
+    "stopGuards": "Cruise stopped: guards nearby",
+    "crashed": "Cruise stopped: you crashed"
+  },
+  "dest": {
+    "withMission": "{place} · {mission}",
+    "hose": "The Canteen's hose",
+    "ring": "Ring {n} of {total}",
+    "surface": "{planet} · enter the atmosphere",
+    "mark": "Marker · {name}"
+  },
+  "mark": {
+    "arrived": "You're at the marker: {name}",
+    "objective": "Go to the marker “{name}” (you can remove it on the hangar map)"
+  },
+  "hose": {
+    "docked": "Coupled: passing air… {pct}%",
+    "approach": "Hose: {m} m · speed {v}{relative} (you need less than {vmax}) · {align}",
+    "relative": " relative to the Canteen",
+    "aligned": "well lined up",
+    "align": "line up: nose towards the hose"
+  },
+  "tow": {
+    "attach": "{how} to hook {thing} to the cable",
+    "near": "Get closer to {thing} to hook it to the cable"
+  },
+  "capsule": {
+    "captured": "Escape pod. Kessel's guards are taking your ship away…",
+    "tomas": "Escape pod. Tomàs is coming to tow you.",
+    "junta": "Escape pod. The Guild is picking you up."
+  },
+  "alarm": "They've seen you!",
+  "markers": {
+    "piece": "Part",
+    "target": "{name} · {pct}%",
+    "capped": "Plugged",
+    "stunned": "Engines out"
+  },
+  "touch": {
+    "sting": "Sting",
+    "fire": "Fire"
+  },
+  "map": {
+    "trip": "Travelling: {mission}",
+    "free": "Vesper · travelling"
+  },
+  "end": {
+    "completed": "Mission complete",
+    "late": "Out of time: no reward",
+    "rows": {
+      "time": "Total time",
+      "limit": "Corridor time",
+      "reward": "Reward",
+      "rescues": "Rescued by Tomàs",
+      "capsules": "Escape pods",
+      "beaconLight": "Lighthouse light",
+      "capped": "Siphons plugged",
+      "brokenDown": "Guards disabled",
+      "seen": "Times you were seen",
+      "rings": "Rings",
+      "pieces": "Parts for Vet",
+      "credits": "Credits",
+      "merit": "Merit",
+      "module": "New module",
+      "ship": "Ship",
+      "season": "In the season",
+      "recovered": "Recovered"
+    },
+    "values": {
+      "percent": "{n}%",
+      "limitOk": "{time} (limit {limit})",
+      "limitLate": "{time} (limit {limit}: too slow)",
+      "noReward": "None: try again from the board",
+      "ofTotal": "{n} of {total}",
+      "credits": "{n} ₡",
+      "module": "{module} (in your inventory: fit it in the hangar)",
+      "season": "{credits} ₡ · merit {merit}",
+      "recovered": "{ship}, at Dock 7"
+    },
+    "toHangar": "To the hangar {station}",
+    "continueTrip": "Continue the journey",
+    "testNote": "It was a trial run: what you did doesn't count towards the season.",
+    "storyNote": "The story continues with “{mission}”, on the board {station}. {more}",
+    "moreAtBoard": "There's more work on the board.",
+    "flyToStation": "Fly to a station (Tab for the map).",
+    "allDone": "You've done every story mission there is, for now. The station boards have jobs.",
+    "notebookNote": "In the notebook, “{title}”: {step}."
+  },
+  "sim": {
+    "sub": "Simulator",
+    "medal": "Medal",
+    "noMedal": "None (yet)",
+    "best": "Your best",
+    "newBest": " (new!)",
+    "gold": "Gold. You're flying solo now.",
+    "forGold": "For gold: {time}.",
+    "forSilver": "For silver: {time}.",
+    "forBronze": "For bronze: {time}.",
+    "testNote": "{note} It was a trial run: it isn't saved.",
+    "backToHangar": "Back to the hangar",
+    "nextForLicense": "Next: {sim}",
+    "license": "Licence · {ship}",
+    "licenseNew": "it's yours!"
+  },
+  "view": {
+    "cockpit": "Cockpit view (V)",
+    "outside": "Outside view (V)"
+  },
+  "act": {
+    "title": "{mission} · Act {n} of {total}",
+    "saved": "Act {n} saved · Now: {next}"
+  },
+  "corner": {
+    "sub": "Nook",
+    "module": "Prize",
+    "first": "First time: {module}, in your inventory.",
+    "again": "You'd already done it. Come back any time to beat your time.",
+    "clean": "Clean! Under {time}.",
+    "forClean": "For a clean run: under {time}.",
+    "continue": "Keep flying"
+  }
+}

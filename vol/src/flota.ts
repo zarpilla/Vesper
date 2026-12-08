@@ -9,7 +9,7 @@
 import fleetJson from '../../game/fleet.json';
 import stationsJson from '../../game/stations.json';
 import type { ModelName } from './models';
-import { t } from './text';
+import { LANG, t } from './text';
 import type { Spec } from './ships';
 
 export type Size = 'small' | 'medium' | 'large';
@@ -212,6 +212,8 @@ export const shipName = (cls: string) => t(`ships.${cls}.withArticle`);
 /** «de la Vespa», «del Mussol», «de l'Escarabat». */
 export const ofShip = (cls: string) => {
   const n = shipName(cls);
+  // En català, «de» davant del nom (i «de el» fa «del»); els altres idiomes ja ho posen a la plantilla («for {ship}»).
+  if (LANG !== 'ca') return n;
   return n.startsWith('el ') ? `del ${n.slice(3)}` : `de ${n}`;
 };
 const Maj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

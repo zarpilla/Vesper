@@ -1,0 +1,38 @@
+{
+  "title": "Canisters",
+  "summary": "Juana wants to measure how much air the Tepid Moon has left. Escort her with Iri. The Dredge is there, and it's watching.",
+  "objectives": {
+    "go": "Escort Juana to the first measuring point, on the Tepid Moon",
+    "measure1": "Stay at the point while Juana measures the air",
+    "go2": "Go with Juana to the Dredge's beam",
+    "measure2": "Stay at the point while Juana measures the air",
+    "measure3": "The last point: right at the top of the moon",
+    "return": "Go back with Juana to the Ferrum lighthouse and land on the pad"
+  },
+  "radio": {
+    "juana-b-hello": "Good morning, {callsign}. I'm Juana, from the Lighthouse Guild. Today we measure air.",
+    "iri-b-juana": "Juana founded the Guild with Ramon. Four years ago we helped her make it rain.",
+    "juana-b-measure": "Three points on the Tepid Moon. I measure; you keep watch, and don't wander off.",
+    "juana-b-point1": "First point. Stay close while I measure.",
+    "iri-b-guards": "Dredge guards. They're watching us.",
+    "iri-b-no-shot": "Not one shot, {callsign}. Like the first day: we watch, and we remember.",
+    "kessel-b-free": "Good morning, Guild. Measuring is free. For now.",
+    "juana-b-datum1": "Air at 0.9 atmospheres. Six months ago it was 1.1. And not a single cloud.",
+    "iri-b-next": "The second point is next to the beam. Where they're sucking.",
+    "juana-b-beam": "Here we are. Don't go any closer to the beam: it swallows everything.",
+    "kessel-b-pleasure": "Dr Juana. What a pleasure. This moon has been ours since Tuesday.",
+    "juana-b-nobody": "Moons don't belong to anybody.",
+    "kessel-b-contract": "Now they do. There's a contract. Our investors have a framed copy.",
+    "iri-b-hands": "Easy, {callsign}. Hands on the stick, not the trigger.",
+    "juana-b-datum2": "Here, 0.4. They're draining the air by the beamful.",
+    "iri-b-beam": "They keep the water. The air, they throw away. Let's get out of here.",
+    "juana-b-up": "The last point, up top. The air there should be the cleanest.",
+    "juana-b-datum3": "0.6. There's still some left. For now.",
+    "juana-b-data": "I've got the data. With this, the Guild can prove Kessel is emptying the moons.",
+    "iri-b-and-after": "And then?",
+    "juana-b-listening": "Then we get them to listen. That's always the hard part.",
+    "kessel-b-thanks": "Thank you for the data, Guild. You've saved us a study.",
+    "iri-b-us-has-said": "...They thanked us. I don't like that one bit.",
+    "juana-b-call": "Juana here, from the Guild. I need an escort to the Tepid Moon. I'll wait for you on the way."
+  }
+}

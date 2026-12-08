@@ -1,0 +1,25 @@
+{
+  "title": "Water for Alena",
+  "summary": "It hasn't rained in Alena for weeks, and the wells are drying up. Fill the Mule's tanks at Rust, go down to the Tepid Moon and land on the Alena pad. Full of water, the Mule is heavy: on the surface she'll fall faster and struggle to climb.",
+  "objectives": {
+    "load": "Land on Rust pad 1: the water tanks are there",
+    "cargo": "Stay on the pad while they fill your tanks",
+    "descend": "Go down to the Tepid Moon: get close and enter the atmosphere",
+    "land": "Land on the Alena pad, the one with the green light. Loaded, the Mule falls faster",
+    "unload": "Stay on the pad while Alena unloads the water",
+    "climb": "Back to space: climb all the way up"
+  },
+  "radio": {
+    "control-vw-call": "Rust to {callsign}: Alena is asking for water. We've got full tanks on pad 1, and the Mule ready.",
+    "berta-vw-hello": "Berta here, Alena port. It hasn't rained here for weeks, and the wells aren't filling. Bring us the water, please.",
+    "control-vw-full": "Tanks full. The Mule's a bit heavier than she should be now: you'll feel it down there.",
+    "iri-vw-heavy": "With that weight, the Mule drops like a stone on the moon. Go in slowly, and trust the altimeter.",
+    "vet-vw-clouds": "There's dust in the air, and you can't see much from far off. Look for the pad's green light.",
+    "berta-vw-see": "We're waiting on the pad with the green light, in the middle of the village. Brake before you get there, and come down straight.",
+    "berta-vw-slow": "Easy does it. Near the ground, the thrusters hold you up: when you're over the pad, let yourself down slowly.",
+    "berta-vw-landed": "You're down. Welcome to Alena. Don't lift off yet: we're emptying the tanks.",
+    "berta-vw-thanks": "All empty. Water for three weeks, if we don't waste it. Thank you, {callsign}.",
+    "iri-vw-up": "You can go back up now. Without the water, the Mule will do what she's told.",
+    "iri-vw-space": "You're up. Go back to a station: they'll pay you there."
+  }
+}

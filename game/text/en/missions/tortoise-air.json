@@ -1,0 +1,15 @@
+{
+  "title": "The Tortoise",
+  "summary": "The Tepid Moon is running out of air, and the Guild is sending a full Tortoise. She's huge and slow: take her to measuring point 1, stay there while they unload, and go back to Rust. The Dredge is watching.",
+  "objectives": {
+    "go": "Take the Tortoise to measuring point 1 on the Tepid Moon",
+    "unload": "Stay at the point while they unload the air",
+    "return": "Go back to Rust Station"
+  },
+  "radio": {
+    "moll-t-call": "Dock 7 to {callsign}: we've got a Tortoise full of air for the Tepid Moon. She flies on patience.",
+    "juana-t-hello": "A Tortoise! I haven't seen a full one in years.",
+    "juana-t-done": "Air for the colony until winter. You don't know it, but today you've made a lot of people happy.",
+    "kessel-t-watch": "Kessel Corp. takes note of the unauthorised air."
+  }
+}

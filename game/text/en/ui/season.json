@@ -1,0 +1,61 @@
+{
+  "medal": {
+    "gold": "Gold",
+    "silver": "Silver",
+    "bronze": "Bronze"
+  },
+  "missionName": "{number} · {title}",
+  "job": "Job",
+  "inFlight": "in flight",
+  "and": "and",
+  "locked": {
+    "first": "First: {mission}",
+    "merit": "Needs merit {merit} (you have {have})",
+    "shipLicense": "No licence (simulator: {have} of {need} trials with silver)",
+    "closed": "Tanker licence: for now, the Guild won't give you one",
+    "objective": "First, in the notebook: {title}",
+    "thread": "First, in the notebook: solve the lead “{title}”"
+  },
+  "stats": {
+    "speed": "Speed",
+    "turbo": "Boost",
+    "handling": "Handling",
+    "shield": "Shield",
+    "hull": "Hull",
+    "hold": "Hold"
+  },
+  "whyNot": {
+    "unknownShip": "Unknown ship",
+    "needClass": "Needs {ships}",
+    "or": " or ",
+    "needAbility": "Needs a ship with {ability}",
+    "tooBigF": "{ship} is too big",
+    "tooBigM": "{ship} is too big"
+  },
+  "ability": {
+    "tow": "Tow cable",
+    "strong-tow": "Strong tow",
+    "cargo": "Big hold",
+    "heal": "Healing",
+    "stealth": "Stealth",
+    "sting": "Sting",
+    "gaps": "Gaps",
+    "hose": "Hose",
+    "cannons": "Cannons"
+  },
+  "abilityDesc": {
+    "tow": "Drags things on a cable (you go slower)",
+    "strong-tow": "Tows with almost no loss of speed",
+    "cargo": "Carries lots of containers",
+    "heal": "Recharges the shield of whoever flies nearby and stabilises pods",
+    "stealth": "Guards have to get closer to see you",
+    "sting": "A pulse that shuts down a guard's engines for a few seconds (it doesn't destroy it)",
+    "gaps": "So small it gets through where nothing else fits",
+    "hose": "Carries a hose: others can couple to it",
+    "cannons": "For self-defence (if you're fired on) and for weapons missions"
+  },
+  "act": "act {n} · {title}",
+  "cornerName": "Nook · {title}",
+  "threadName": "Lead · {title}",
+  "quoted": "“{title}”"
+}

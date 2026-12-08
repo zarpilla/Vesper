@@ -1,0 +1,10 @@
+{
+  "title": "Drones",
+  "summary": "Four practice drones, programmed like Kessel's guards. In the Wasp, the sting cuts their engines for a few seconds. They aren't destroyed: they're left adrift.",
+  "objectives": {
+    "drones": "Cut the engines of four drones with the sting (click or Space)"
+  },
+  "radio": {
+    "vet-sim-sting": "The sting works up close. Let them come, turn, and sting."
+  }
+}

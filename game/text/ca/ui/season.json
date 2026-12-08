@@ -56,5 +56,6 @@
   },
   "act": "acte {n} · {title}",
   "cornerName": "Racó · {title}",
-  "threadName": "Fil · {title}"
+  "threadName": "Fil · {title}",
+  "quoted": "«{title}»"
 }

@@ -1,0 +1,32 @@
+{
+  "title": "Ferrum Lighthouse",
+  "summary": "The Dredge wants to put out the Ferrum lighthouse with siphons. Get close to each siphon and plug its mouth (E). We never shoot first: but if the guards shoot at you, defend yourself. A guard that's hit doesn't explode, it breaks down and leaves. Vet covers you and Tomàs picks you up.",
+  "objectives": {
+    "arrive": "Fly to the Ferrum lighthouse, the green light",
+    "cap": "Plug the siphons: get close and press E. If the guards shoot at you, defend yourself (click or Space), or put rocks in between",
+    "light": "Get close to the lighthouse ring and relight it",
+    "land": "Land on the lighthouse pad"
+  },
+  "radio": {
+    "iri-hello": "{callsign}, Iri here, from the Canteen. That green light is the Ferrum lighthouse: we're heading there.",
+    "vet-vibration": "If you feel a vibration on the left, that's normal. If you feel it on the right, tell me.",
+    "iri-checkup": "Vet has checked your ship three times.",
+    "vet-four": "Four.",
+    "vet-loses-light": "The lighthouse is losing light. Something's draining its power.",
+    "iri-contacts": "Contacts from Helix. Dredge siphons. Keep them away from the lighthouse.",
+    "kessel-good-morning": "Good morning, pilots. This is Kessel Corp. This lighthouse is burning air that is the property of Kessel Corp.",
+    "kessel-audit": "It's nothing personal. It's an audit.",
+    "iri-audit": "Then we'll audit them with plugs.",
+    "vet-stinging": "And now guards, and they shoot. Put rocks in between, and I'll recharge your shield.",
+    "iri-vesper": "Vesper means a swarm of wasps. Wasps don't shoot: they sting where it hurts.",
+    "vet-half-gas": "The lighthouse is at half power! The siphons first: plug them!",
+    "iri-off": "It's gone out. Don't worry: Vet will start it up again and we'll have another go.",
+    "vet-screws": "Three screws and some patience. It's lighting up again.",
+    "vet-clean": "Clear. Get close to the lighthouse ring and relight it. Gently.",
+    "iri-light-green": "Green light at Ferrum. Good work, pilot.",
+    "kessel-cost": "Interesting. I'll note it down as an operating cost.",
+    "vet-noted": "...They've noted us down.",
+    "iri-f-call": "{callsign}, the Ferrum lighthouse is losing light! There are Dredge siphons. We're all going: come on!",
+    "vet-f-caps": "Cannons won't stop them, but we've got plugs. Get close to each siphon and press E: Guild foam, right in the mouth."
+  }
+}

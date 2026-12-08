@@ -286,7 +286,7 @@ export function hasLicense(tp: Season, cls: string): boolean {
 
 /** Les proves de la llicència d'una classe, pel seu nom: «Anells», «Entre roques» i «Drons». */
 export function licenseList(cls: string): string {
-  const noms = licenseSims(cls).map((id) => `«${t(missionKey(id, 'title'))}»`);
+  const noms = licenseSims(cls).map((id) => t('ui.season.quoted', { title: t(missionKey(id, 'title')) }));
   return noms.length < 2 ? (noms[0] ?? '') : `${noms.slice(0, -1).join(', ')} ${t('ui.season.and')} ${noms.at(-1)}`;
 }
 

@@ -1,0 +1,49 @@
+{
+  "obstacle": {
+    "rocks": "rocks",
+    "draga": "the Dredge",
+    "beacon": "the lighthouse",
+    "shipyard": "the shipyard",
+    "station": "the station"
+  },
+  "atmosphere": {
+    "prototypeClouds": "Prototype: the moon with clouds (V)",
+    "prototypeDry": "Prototype: the dry moon (V)",
+    "entry": "Atmospheric entry",
+    "enterPrompt": "{planet} · {how} to enter the atmosphere",
+    "entering": "Entering the atmosphere…",
+    "objective": "Tepid Moon · land on the Alena pad",
+    "crashed": "You crashed: back up you go",
+    "leaving": "Heading out to space…"
+  },
+  "surface": {
+    "village": "Alena",
+    "takingOff": "Taking off…",
+    "onPad": "On the Alena pad · W to take off · to get back to space, climb above the clouds",
+    "onGround": "On the ground · W to take off",
+    "outside": "No further: turn round, or climb to get back to space",
+    "hover": "Hover · altitude {alt} m · vertical {vs} m/s · up/down to climb and descend",
+    "hoverNearPad": " · touch down on the pad gently",
+    "landHint": "Altitude {alt} m · to land, brake (S) and come down slowly",
+    "tower": "Kessel tower",
+    "toSpace": "{m} m to space"
+  },
+  "map": {
+    "legend": "Seen from above · each square, 2 km · ? signal · ○ nook · ▲ lighthouse (light it and the fog lifts) · Tab closes the map",
+    "fog": "Fog",
+    "dry": "Dry · where the Dredge has been, it no longer rains",
+    "storm": "Dust storm",
+    "control": "Kessel checkpoint",
+    "stationMissions": {
+      "one": "{station} · {n} mission",
+      "other": "{station} · {n} missions"
+    },
+    "distance": "{dist} m",
+    "here": "{place} · you are here",
+    "ships": "Your ships here: {ships}",
+    "seized": "{ship} (Kessel has it)"
+  },
+  "hud": {
+    "markerDistance": "{label} · {dist} m"
+  }
+}

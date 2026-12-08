@@ -1,0 +1,14 @@
+{
+  "title": "Eyes on the Reef",
+  "summary": "The Guild wants to know how many guards the Dredge has. In the Owl (matte, dark, nearly invisible), get through the reef, watch the Dredge for fifteen seconds from the lookout, and come back unseen.",
+  "objectives": {
+    "lookout": "Cross the reef to the lookout, facing the Dredge. The patrols carry searchlights",
+    "watch": "Stay at the lookout while the Owl counts the guards",
+    "return": "Got it. Leave the reef without being seen (10 seconds hidden)"
+  },
+  "radio": {
+    "vet-u-call": "I've left the Owl at the lighthouse. No noise, no shine, they can't see you. Well, nearly.",
+    "vet-u-data": "Twenty-two guards, three patrols, and a kitchen. A kitchen! The luxury.",
+    "iri-u-done": "Good work, {callsign}. Now we know what's there."
+  }
+}

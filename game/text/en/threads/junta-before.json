@@ -1,0 +1,34 @@
+{
+  "title": "The Old Guild",
+  "proofs": {
+    "mute": {
+      "entry": "The Mute Lighthouse, in the Ferrum belt: lit.",
+      "hint": "In the Ferrum belt there's a dark lighthouse, on a spinning rock."
+    },
+    "reef": {
+      "entry": "The Reef Lighthouse, on the Grey Moon: lit.",
+      "hint": "They say the old Guild put a lighthouse on the Grey reef, right next to the Dredge."
+    },
+    "tebia": {
+      "entry": "The Tepid Lighthouse, among the moon's stones: lit.",
+      "hint": "Alena's water-carriers were guided by a lighthouse, among the stones of Tepid."
+    },
+    "helix": {
+      "entry": "The Helix Lighthouse, the oldest: lit.",
+      "hint": "The oldest lighthouse is at the gates of Helix, among the rocks that escape from the rings."
+    },
+    "ramon": {
+      "entry": "Ramon's log: the lighthouses were there so nobody got lost, and so nobody could say space was theirs.",
+      "hint": "Near the Helix Lighthouse there's an old Guild radio. It still talks."
+    }
+  },
+  "count": "{n} of {total} clues",
+  "done": "Solved: the Guild scanner, from the old Guild (fit it to your ship, in the hangar), and Iri's mum's seeds.",
+  "radio": {
+    "iri-jb-1": "All four lit. Ramon would be pleased, {callsign}. Well, he'd say three was enough, but he'd be pleased.",
+    "vet-jb-2": "And at the Helix radio there was this: the first lighthouse's scanner. I've left it in your inventory. It hears further than ours.",
+    "vet-jb-4": "And another thing. At the bottom of the box there was an envelope, in Mum's handwriting: “Maria's tomatoes. For sowing, not for keeping.”",
+    "iri-jb-3": "Mum took me to Helix the first year I was on the farm. I screwed the plaque on and she gave Ramon seeds, in case it rained there one day.",
+    "iri-jb-5": "I'm keeping it in the cockpit. I know, Mum: for sowing. When it rains on Tepid again."
+  }
+}

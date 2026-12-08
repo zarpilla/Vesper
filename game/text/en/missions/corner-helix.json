@@ -1,0 +1,7 @@
+{
+  "title": "The Whirl",
+  "summary": "A nook at the gates of Helix: nine rings around the rocks the gas sets spinning. You have 70 seconds from the first ring.",
+  "objectives": {
+    "rings": "Fly through all nine rings before time runs out."
+  }
+}

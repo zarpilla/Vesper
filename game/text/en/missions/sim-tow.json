@@ -1,0 +1,17 @@
+{
+  "title": "Tow",
+  "summary": "A practice tank, full of water, floating on the test range. Hook it with the cable and take it to the buoy. The stronger the tow, the less it weighs (the Beetle barely notices).",
+  "objectives": {
+    "find": "Get close to the tank (the green light)",
+    "carry": "Hook it (E) and take it to the buoy"
+  },
+  "objects": {
+    "tank": {
+      "name": "Practice tank",
+      "phrase": "the tank"
+    }
+  },
+  "radio": {
+    "vet-sim-tow": "A full tank weighs more than you. Don't yank it: let the cable go taut, then accelerate."
+  }
+}

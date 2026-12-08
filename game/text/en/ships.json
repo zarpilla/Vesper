@@ -1,0 +1,77 @@
+{
+  "siphon": {
+    "name": "Siphon"
+  },
+  "guard": {
+    "name": "Guard"
+  },
+  "cantimplora": {
+    "name": "Canteen",
+    "role": "Tanker",
+    "desc": "Iri and Vet's tanker: a hull as big as a tank, the refuelling hose and a hold that fits anything. Slow and heavy, no weapons. She doesn't land on pads: she moors outside.",
+    "withArticle": "the Canteen"
+  },
+  "juana": {
+    "name": "Juana"
+  },
+  "gull": {
+    "name": "Twin",
+    "role": "All-rounder",
+    "desc": "The Guild's Twin: not the fastest, not the toughest, but good at everything. Tow cable and two cannons (for self-defence only).",
+    "withArticle": "the Twin"
+  },
+  "swift": {
+    "name": "Swift",
+    "role": "Fast",
+    "desc": "Sickle wings and one big engine. Post, messages, races. Hardly any shield: don't get caught.",
+    "withArticle": "the Swift"
+  },
+  "seed": {
+    "name": "Seed",
+    "role": "Pod",
+    "desc": "One seat and nothing else. Tiny and very nimble: she gets through where nothing else fits. If you're hit, you're hit.",
+    "withArticle": "the Seed"
+  },
+  "owl": {
+    "name": "Owl",
+    "role": "Stealth",
+    "desc": "Matte and dark, no lights. Guards and patrols have to get much closer to see you.",
+    "withArticle": "the Owl"
+  },
+  "wasp": {
+    "name": "Wasp",
+    "role": "Sting",
+    "desc": "The one that stings. The sting shuts down a guard's engines for a few seconds without destroying it. You can always use it.",
+    "withArticle": "the Wasp"
+  },
+  "stork": {
+    "name": "Stork",
+    "role": "Medic",
+    "desc": "Carries stretchers and the mint-green cross: recharges the shield of whoever flies beside you and passes air to pods.",
+    "withArticle": "the Stork"
+  },
+  "mule": {
+    "name": "Mule",
+    "role": "Cargo",
+    "desc": "Six containers and four engines. Slow as a wardrobe, but nothing knocks her over.",
+    "withArticle": "the Mule"
+  },
+  "beetle": {
+    "name": "Beetle",
+    "role": "Tug",
+    "desc": "A square hull with four nacelles, fenders on the nose and the cable winch at the stern: she hauls big things and hardly slows down.",
+    "withArticle": "the Beetle"
+  },
+  "cormorant": {
+    "name": "Cormorant",
+    "role": "Trawler",
+    "desc": "Vet's trawler: an open deck for parts, a winch, the hose and four manoeuvring nacelles. Slow to turn, but she fits anything.",
+    "withArticle": "the Cormorant"
+  },
+  "tortoise": {
+    "name": "Tortoise",
+    "role": "Heavy",
+    "desc": "The Guild's big ship: a long beam with six tanks and a hose. Too big for the pads: she moors outside stations.",
+    "withArticle": "the Tortoise"
+  }
+}

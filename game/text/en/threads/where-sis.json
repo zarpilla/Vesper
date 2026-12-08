@@ -1,0 +1,32 @@
+{
+  "title": "Where Is Six",
+  "proofs": {
+    "night": {
+      "entry": "Six leaves the Canteen at night: he's looking for D-4, an extractor from his production line.",
+      "hint": "At night, Six's box is empty. In the belt, where you found him, there's a signal with his voice."
+    },
+    "relay": {
+      "entry": "A Dredge beacon still repeats the reports of D-6, Six: D-4 asked questions too.",
+      "hint": "The little light on box 3 blinks when you pass where you found Six, in the belt. Something is transmitting there."
+    },
+    "dump": {
+      "entry": "The Dredge dumps its decommissioned drones on the Grey reef.",
+      "hint": "The Dredge dumps the drones that ask questions on the Grey reef, close by. Look for a heap of scrap."
+    },
+    "d4": {
+      "entry": "D-4's black box: her good eye still works, and it's for Six.",
+      "hint": "Among the decommissioned drones there's one whose black box is still on."
+    }
+  },
+  "count": "{n} of {total} clues",
+  "done": "Solved: Six is on the Canteen, and you have the drone eye (fit it to your ship, in the hangar).",
+  "radio": {
+    "iri-ws-1": "Got it, {callsign}. D-4 was from Six's line, and she asked questions too.",
+    "vet-ws-t2": "I caught him coming back with D-4's eye in his pincers. I fitted it: now he can see out of both sides.",
+    "sis-ws-t3": "RESCUE RATING: FIVE STARS. D-4 WOULD GIVE SIX. SHE WAS GENEROUS.",
+    "vet-ws-d2": "I went to the reef to fetch D-4's body. Now the brain in box 3 has somewhere to live.",
+    "sis-ws-d3": "HELLO. I AM SIX. NOW I AM A LITTLE BIT D-4. I FEEL... NOT PROFITABLE. GOOD.",
+    "iri-ws-d4": "Welcome to the Canteen, Six. Nobody has to be profitable here.",
+    "vet-ws-5": "And I've fixed his old eye, the broken one. It's in the inventory: a drone eye sees the guards' searchlights before they see you."
+  }
+}

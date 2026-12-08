@@ -1,0 +1,13 @@
+{
+  "title": "Sting",
+  "summary": "The siphons are back at the Ferrum lighthouse, and this time with more guards. In the Wasp, the sting cuts a guard's engines for a few seconds (it doesn't destroy it). Plug the siphons and leave at least four guards without engines.",
+  "objectives": {
+    "defense": "Plug the siphons (E) and cut the engines of four guards with the sting (click or Space)"
+  },
+  "radio": {
+    "moll-fb-call": "Dock 7 to {callsign}: the Wasp is yours if you want her. The Ferrum lighthouse has visitors again.",
+    "vet-fb-sting": "The sting doesn't break anything: it switches off. Sting, and let them drift a while.",
+    "kessel-fb-sting": "Kessel Corp. condemns the use of insects against its fleet.",
+    "mar-fb-off": "The lighthouse has gone out. I'm lighting it again: here we go."
+  }
+}

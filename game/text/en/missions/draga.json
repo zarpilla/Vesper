@@ -1,0 +1,37 @@
+{
+  "title": "Eight Valves",
+  "summary": "The Dredge is at the Grey Moon, with eight tanks full of the Tepid Moon's air. Sneak in through the reef, open the valves without the patrols seeing you, get into the hangar for the master valve, and escape through the rocks to the Canteen.",
+  "objectives": {
+    "reef": "Cross the reef to the Dredge. The patrols carry searchlights: stay out of the beam",
+    "valves": "Open the eight tank valves (the yellow wheels). If they see you, hide",
+    "hangar": "Enter the port hangar and stop on the red pad (under 6)",
+    "master": "Open the master valve, at the back of the hangar",
+    "flee": "Run! Get out of the hangar and hide among the reef rocks until they lose you",
+    "dock": "The Canteen is waiting behind the reef: couple to the hose"
+  },
+  "radio": {
+    "juana-d-call": "{callsign}, the Dredge is at the Grey Moon. In front of it there's a reef of rocks: that's the way to get there unseen.",
+    "vet-d-call": "We'll wait for you with the Canteen behind the reef. Bring the spanner. Only joking: I've got it.",
+    "iri-d-hello": "This is it. The Dredge. Look at that mouth. It's drinking the Grey Moon.",
+    "vet-d-lanterns": "The patrols carry searchlights. Where the light doesn't reach, they can't see you. And the rocks, and the Dredge itself, block it too.",
+    "iri-d-plan": "We don't want to hurt anyone: just open some taps. Let the air go back where it was.",
+    "vet-d-rocks": "Go from rock to rock. Watch the radar: the yellow cone is where each patrol is looking.",
+    "vet-d-valves": "You're there. The tanks are on its back. Each one has a yellow wheel: get close and press E.",
+    "iri-d-one": "One! Look at that air coming out. It came from the Tepid Moon, and it's going back.",
+    "kessel-d-pressure": "Dredge bridge: there's a pressure loss in the tanks. Would someone look into it, please.",
+    "vet-d-rings": "They know. But they don't know where you are. Don't let them see you.",
+    "iri-d-hint": "The yellow wheels: four on each side of the tanks.",
+    "vet-d-master": "All eight! Now the master: it's inside the port hangar, at the back. Once it's open, they can't close it.",
+    "iri-d-hangar": "Go in slowly and stop on the red pad. The guards inside are asleep.",
+    "vet-d-inside": "Inside the Dredge. Nobody's ever done that. The master is the big wheel at the back.",
+    "kessel-d-alarm": "General alarm. There's an intruder in the hangar. All guards, now. Now.",
+    "vet-d-flee": "Done! Now get out of there and into the reef. Go!",
+    "iri-d-rocks": "Into the rocks, {callsign}! If they can't see you, they can't follow you.",
+    "kessel-d-investors": "Explain to me how I tell the investors. No, actually, don't.",
+    "vet-d-lost": "They've lost you. Head for the Canteen, behind the reef, and couple up.",
+    "juana-d-moon": "The Tepid Moon has got air back. A lot. My readings are dazzling me.",
+    "kessel-d-cost": "Interesting. I'll note it down as an operating cost. And I'll note you down too.",
+    "iri-d-end": "They've noted us down. Fine: now they'll know our names.",
+    "vet-d-just-case": "I've kept a yellow wheel. Just in case."
+  }
+}

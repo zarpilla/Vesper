@@ -1,0 +1,15 @@
+{
+  "title": "Urgent Post",
+  "summary": "A Guild parcel has to reach the lighthouse right away. Take the Swift, go to the start of the corridor and fly the whole of it in under 45 seconds (first ring to last). Then land at the lighthouse. Any slower and there's no pay.",
+  "objectives": {
+    "exit": "Go to the start of the Guild corridor (the first ring, far from the lighthouse)",
+    "corridor": "Fly through every ring in the corridor: 45 seconds from first to last",
+    "deliver": "Deliver the parcel: land on the lighthouse pad"
+  },
+  "radio": {
+    "mar-c-call": "{callsign}, the Swift is the fastest ship I've got. There's a parcel that can't wait.",
+    "mar-c-now": "Now! I'm counting from the first ring.",
+    "mar-c-late": "Too slow: I can't pay you for that. Finish anyway and bring the parcel to the lighthouse; if you want paying, try again from the board.",
+    "mar-c-done": "It's here. Don't ask me what's inside: I don't know either."
+  }
+}

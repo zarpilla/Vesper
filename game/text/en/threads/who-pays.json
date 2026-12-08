@@ -1,0 +1,28 @@
+{
+  "title": "Who Pays for the Dredge",
+  "proofs": {
+    "rights": {
+      "entry": "A Kessel beacon says the water in the clouds is theirs.",
+      "hint": "Kessel hangs beacons all over the belt. They say things."
+    },
+    "manifest": {
+      "entry": "A Kessel convoy took forty thousand “rain bonds” to a depot, the Foam, for some investors.",
+      "hint": "There's another Kessel beacon in the belt, to the west. It talks about convoys."
+    },
+    "wreck": {
+      "entry": "The Ingot, the investors' yacht, is in the belt, smashed against a rock.",
+      "hint": "They say there's a broken-down investors' ship in the belt, towards Rust."
+    },
+    "invoices": {
+      "entry": "The Ingot's black box: the investors pay for the Dredge, and keep the bonds at the Foam.",
+      "hint": "A wrecked yacht carries a black box. Look for it near the wreckage."
+    }
+  },
+  "count": "{n} of {total} clues",
+  "done": "Solved: the investors pay for the Dredge. There's a job for you on the Rust board.",
+  "radio": {
+    "iri-wp-1": "Got it, {callsign}. Kessel doesn't pay for the Dredge: the people who buy the rain before it falls do.",
+    "vet-wp-2": "And the papers are tucked away in the belt, in a depot they call the Foam. If the bonds disappear, there's nothing to collect.",
+    "iri-wp-3": "I've left you a job on the Rust board. Go when you can."
+  }
+}

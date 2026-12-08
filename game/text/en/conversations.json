@@ -1,0 +1,138 @@
+{
+  "arrival": {
+    "lines": [
+      "Dock 7, Terra-2. The Guild has sent you here with a bag, a new licence and a ship that's flown more than you have.",
+      "You must be the new pilot. I'm Iri. Welcome.",
+      "And I'm Vet. The Twin on the pad is yours. Don't scratch her on day one.",
+      "First things first: what do I call you on the radio?"
+    ],
+    "options": [
+      {
+        "text": "“Twin”, like the ship.",
+        "lines": [
+          "Twin. A classic.",
+          "The Guild has four Twins. Five now."
+        ]
+      },
+      {
+        "text": "“Spark”.",
+        "lines": [
+          "Spark. Not literally, please."
+        ]
+      },
+      {
+        "text": "“Rust”.",
+        "lines": [
+          "Rust! At last, someone with taste.",
+          "She says that because everything she touches rusts."
+        ]
+      }
+    ]
+  },
+  "arrival-box": {
+    "lines": [
+      "Before you go up: take one thing from my boxes. Just in case.",
+      "Just one. Choose well."
+    ],
+    "options": [
+      {
+        "text": "The good tape.",
+        "lines": [
+          "Good choice. Good tape will patch a hole in the hull. A small one."
+        ]
+      },
+      {
+        "text": "The torch.",
+        "lines": [
+          "In case something goes out. A lot of things have been going out lately."
+        ]
+      },
+      {
+        "text": "A screw that doesn't belong anywhere.",
+        "lines": [
+          "...",
+          "I know exactly what you mean."
+        ]
+      }
+    ]
+  },
+  "arrival-end": {
+    "lines": [
+      "Very good, {callsign}. Today's job is easy: we'll take you along the Guild corridor to the Ferrum lighthouse. Rings of light, no shooting.",
+      "We'll go out first in the Canteen. We'll wait for you up in orbit. When you're ready, take off."
+    ]
+  },
+  "patch": {
+    "lines": [
+      "You brought {ship} back covered in scratches. Sorted: good as new, and no charge.",
+      "Now, if you like, I'll put a patch on her. So she remembers."
+    ],
+    "options": [
+      {
+        "text": "Put a patch on.",
+        "lines": [
+          "Done. Every patch is a story."
+        ]
+      },
+      {
+        "text": "Leave her clean.",
+        "lines": [
+          "As you like. Clean ships make me a bit sad."
+        ]
+      }
+    ]
+  },
+  "captured": {
+    "lines": [
+      "Kessel has impounded your ship. With my modules in it.",
+      "We'll get it back. In the meantime, fly whatever there is. And don't get caught."
+    ]
+  },
+  "simulator": {
+    "lines": [
+      "Not bad, {callsign}. But you were all tense going through the rings.",
+      "Every station has a simulator, on the Simulator tab. Short trials: rings, berthing, aiming. If you get it wrong, no harm done.",
+      "And if you get gold, the Guild notes down a bit of merit for you. Don't tell anyone I said so."
+    ]
+  },
+  "beacon-first": {
+    "lines": [
+      "Welcome to the Ferrum lighthouse. I'm Mar, the lighthouse keeper. There isn't much room here, but there's coffee.",
+      "While the lighthouse is lit, the belt miners can find their way home. If it goes out, they can't."
+    ]
+  },
+  "rovell-first": {
+    "lines": [
+      "Pad assigned. Welcome to the station.",
+      "Look who's here! Now you've got a hangar at Rust, you won't be short of work. Have a look at the board."
+    ]
+  },
+  "module": {
+    "lines": [
+      "You've got a module in the inventory. Modules are no use in the box, you know.",
+      "Modules tab, and you put it in an empty slot. If you don't like it, take it out. Nothing breaks."
+    ]
+  },
+  "announcement": {
+    "lines": [
+      "Have you seen the new ad on Kessel's station? “RAIN FUTURES”. Now you can buy next year's rain.",
+      "Whose rain? It'll rain, if they don't keep it.",
+      "Juana says there hasn't been a single cloud on Tepid for weeks. And that some people are already buying. Just in case."
+    ]
+  },
+  "maw": {
+    "lines": [
+      "The Dredge's maw has stopped siphoning. The Grey Moon has its air back.",
+      "Let's celebrate. I've got a box for celebrations.",
+      "It's empty, isn't it?",
+      "Just in case."
+    ]
+  },
+  "license-wasp": {
+    "lines": [
+      "{callsign}, the reef job needs the Wasp, and the Guild won't lend her to you without a licence.",
+      "Three simulator trials in the Wasp, at silver: rings, rocks and drones. Simulator tab, choose the Wasp.",
+      "Don't get stuck on them. The reef patrol won't wait for us."
+    ]
+  }
+}

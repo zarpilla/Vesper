@@ -1,5 +1,6 @@
 {
   "title": "Vesper · prototip de vol",
+  "langName": "Català",
   "hud": {
     "beacon": "Far de Ferrum",
     "shield": "Escut",
@@ -25,7 +26,8 @@
     "intro": "Mira la intro",
     "restart": "Torna a començar la temporada",
     "test": "Prova una missió sola",
-    "missions": "Missions"
+    "missions": "Missions",
+    "language": "Idioma"
   },
   "intro": {
     "skip": "Salta la intro ›"

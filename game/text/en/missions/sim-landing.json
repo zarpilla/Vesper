@@ -1,0 +1,10 @@
+{
+  "title": "Berthing",
+  "summary": "Enter Dock 7 and land on pad 2, slowly. The beam helps you, but the last stretch is yours.",
+  "objectives": {
+    "landing": "Land on Dock 7 pad 2, under 6 m/s."
+  },
+  "radio": {
+    "moll-sim-landing": "Dock 7, berthing simulation. Pad 2. Slowly: nobody ever won anything by landing in a hurry."
+  }
+}

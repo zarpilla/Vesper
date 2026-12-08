@@ -1,0 +1,67 @@
+{
+  "title": "Vesper · flight prototype",
+  "langName": "English",
+  "hud": {
+    "beacon": "Ferrum Lighthouse",
+    "shield": "Shield",
+    "hull": "Hull",
+    "turbo": "Turbo",
+    "speedUnit": "m/s",
+    "radar": "Radar",
+    "clockTotal": "Total",
+    "clockLeg": "Corridor"
+  },
+  "touch": {
+    "boost": "Turbo",
+    "cruise": "Cruise",
+    "map": "Map",
+    "act": "Use",
+    "sting": "Sting",
+    "pause": "Pause"
+  },
+  "menu": {
+    "title": "Vesper",
+    "log": "Mission log",
+    "go": "Fly",
+    "intro": "Watch the intro",
+    "restart": "Restart the season",
+    "test": "Try a single mission",
+    "missions": "Missions",
+    "language": "Language"
+  },
+  "intro": {
+    "skip": "Skip the intro ›"
+  },
+  "choice": {
+    "sub": "Your call",
+    "note": "Choose with the mouse, the <kbd>1</kbd> <kbd>2</kbd> keys, or the stick and <kbd>A</kbd>."
+  },
+  "hangar": {
+    "sub": "Hangar",
+    "rain": "Kessel sells the rain that will never fall",
+    "exit": "Take off",
+    "ship": "The ship, up close (drag to turn it)",
+    "tabs": "Hangar"
+  },
+  "pause": {
+    "title": "Paused",
+    "continue": "Continue",
+    "exitSim": "Leave the simulator",
+    "leaveMission": "Stop here (resumes at {act})",
+    "quality": "Graphics",
+    "qualityLevel": {
+      "auto": "Auto",
+      "low": "Low",
+      "mid": "Medium",
+      "high": "High"
+    },
+    "qualityNow": "Now: {level} (depending on your computer).",
+    "qualityReload": "Antialiasing and textures change when you reopen the game."
+  },
+  "end": {
+    "sub": "Mission complete",
+    "next": "Continue the journey",
+    "retry": "Try again",
+    "back": "Back to the menu"
+  }
+}

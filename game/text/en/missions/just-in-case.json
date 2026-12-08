@@ -1,0 +1,26 @@
+{
+  "title": "Just in Case",
+  "summary": "Vet needs parts from the Ferrum belt. In the Cormorant, her trawler, find them among the rocks and go back to the Canteen and couple to her refuelling hose, slowly.",
+  "objectives": {
+    "pieces": "Collect the six parts in the belt, among the rocks",
+    "return": "Go back to the Canteen",
+    "dock": "Couple to the Canteen's hose: nose into the basket, straight and slow"
+  },
+  "radio": {
+    "vet-p-list": "{callsign}, Vet here. I need parts from the Ferrum belt. Six. Not one more. Hence the Cormorant: it's got a deck.",
+    "iri-p-bridge": "I'm staying on the bridge. Someone has to watch the coffee.",
+    "vet-p-rocks": "The parts glow yellow. The rocks don't glow, but they hit hard. Careful.",
+    "vet-p-one": "One! It's a valve. Or a cheese. I'll look later.",
+    "vet-p-three": "Halfway. This one rattles when you shake it. Good sign.",
+    "iri-p-three": "What do you want them for, Vet?",
+    "vet-p-five": "One more and we go back.",
+    "vet-p-all": "All six. Back to the Canteen: now comes the hard part.",
+    "iri-p-paint": "If you bump the basket, Vet will charge you in screws.",
+    "vet-p-inside": "Coupled! Good work, {callsign}. Sending you air now.",
+    "iri-p-what-are": "Well? What are they for, all these parts?",
+    "vet-p-just-case": "Just in case.",
+    "iri-p-call": "{callsign}, Iri here. When you can, come over to the Canteen: Vet has a list.",
+    "vet-p-hose": "Now I'll teach you to refuel. I've run the hose out of the stern: go over and put your nose in the basket. Straight, and slow.",
+    "iri-p-hint2": "Old pilot's trick: don't chase the basket. Let it come to you."
+  }
+}

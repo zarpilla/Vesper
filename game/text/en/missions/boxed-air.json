@@ -1,0 +1,17 @@
+{
+  "title": "Boxed Air",
+  "summary": "The Ferrum lighthouse has run out of reserve air. Load six containers onto the Mule at Rust pad 1 and take them to the lighthouse. Kessel patrols the route: the Mule is slow and has no cannons, so stay out of their light.",
+  "objectives": {
+    "load": "Land on Rust pad 1: they'll load the air there",
+    "cargo": "Stay on the pad while they load the containers",
+    "carry": "Take the air to the Ferrum lighthouse and land on the pad. The patrols carry searchlights: stay out of the beam",
+    "unload": "Stay on the pad while Mar unloads"
+  },
+  "radio": {
+    "control-ac-call": "Rust to {callsign}: we've got six containers of air for the lighthouse. The Mule is on pad 1.",
+    "control-ac-done": "Loaded. Six boxes. If you lose one, Mar will tell you.",
+    "mar-ac-waiting": "Mar here, at the lighthouse. I'm waiting for you. Careful on the way: there've been guards about lately.",
+    "vet-ac-mule": "The Mule turns like a wardrobe. Plan your turns early.",
+    "mar-ac-thanks": "Six. All six. Thank you, {callsign}. The lighthouse stays lit tonight."
+  }
+}

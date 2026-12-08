@@ -1,0 +1,16 @@
+{
+  "sis": {
+    "towed": "towed to the Canteen",
+    "dismantled": "taken apart (the brain is in box 3)"
+  },
+  "object": {
+    "tape": "the good tape",
+    "light": "the torch",
+    "screw": "the screw that doesn't belong anywhere"
+  },
+  "callsign": {
+    "twin": "Twin",
+    "spark": "Spark",
+    "rust": "Rust"
+  }
+}

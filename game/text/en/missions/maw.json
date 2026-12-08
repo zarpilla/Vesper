@@ -1,0 +1,36 @@
+{
+  "title": "The Maw",
+  "summary": "The Dredge is still siphoning the Grey Moon's air. It does it with the maw, deep in its mouth, and four pumps round the rim. Destroy the pumps, then the maw, so the Dredge never siphons anything again. The Canteen is waiting behind the reef.",
+  "objectives": {
+    "reef": "Cross the reef to the Dredge. The patrols carry searchlights",
+    "bombs": "Destroy the four pumps round the Dredge's mouth",
+    "maw": "Now the maw: fire into the back of the mouth",
+    "flee": "Run for the reef and hide until they lose you",
+    "dock": "The Canteen is waiting behind the reef: couple to the hose"
+  },
+  "targets": {
+    "bomb1": "Pump 1",
+    "bomb2": "Pump 2",
+    "bomb3": "Pump 3",
+    "bomb4": "Pump 4",
+    "maw": "The maw"
+  },
+  "radio": {
+    "juana-g-call": "The Dredge is still siphoning the Grey Moon. I know how to stop it for good now.",
+    "iri-g-hello": "The maw is at the back of the mouth. Four pumps round it keep it going.",
+    "vet-g-plan": "First get through the reef without being seen. At the Dredge, you can shoot.",
+    "vet-g-bombs": "The pumps are the red cylinders round the mouth. All four.",
+    "kessel-g-bomb": "That pump was new. Well: was.",
+    "iri-g-one": "One more and the maw runs out of power.",
+    "vet-g-maw": "Now, the maw. Get in front of the mouth, but not too close: it's still pulling.",
+    "kessel-g-no": "No. No, no. That isn't in any budget.",
+    "juana-g-beam": "The beam's gone out! The Grey Moon isn't losing air any more!",
+    "vet-g-flee": "Now run for the reef. They're all coming.",
+    "kessel-g-last": "All guards. All of them. Whatever's left.",
+    "vet-g-lost": "They can't see you now. The Canteen is behind the reef.",
+    "juana-g-end": "Without its maw, the Dredge is just a very big empty bottle.",
+    "kessel-g-end": "Kessel Corp. is withdrawing from this system. For now. We'll send you the bill.",
+    "iri-g-end": "Let her. We'll pay it in air.",
+    "vet-g-end": "Two moons breathing. And we didn't shoot anyone. Only things."
+  }
+}

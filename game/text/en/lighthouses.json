@@ -1,0 +1,37 @@
+{
+  "mute-light": {
+    "name": "The Mute Lighthouse",
+    "radio": {
+      "vet-ml-1": "The old Guild put this here. Let's see what else they were hiding.",
+      "iri-ml-2": "The belt map is clear now. There are signals on it we can't place: “?”. Go and have a look whenever you like."
+    }
+  },
+  "reef-light": {
+    "name": "The Reef Lighthouse",
+    "radio": {
+      "vet-rl-1": "A lighthouse in the wolf's mouth. The old Guild wasn't scared of anything.",
+      "iri-rl-2": "Now we can see the whole reef and the Dredge. And they can see us: don't hang about."
+    }
+  },
+  "tebia-antenna": {
+    "name": "The water-carriers' antenna",
+    "radio": {
+      "vet-ta-1": "A Guild antenna, on the ground! It guided the water-carriers across the plain to Alena, back when it rained.",
+      "iri-ta-2": "We can hear now, {callsign}: whatever's left out on the plain, I'll mark on your visor."
+    }
+  },
+  "tebia-light": {
+    "name": "The Tepid Lighthouse",
+    "radio": {
+      "vet-tl-1": "This lighthouse used to guide the water-carriers to Alena. I came through every week.",
+      "iri-tl-2": "You've got the Tepid map now. If there's anything among these rocks, you'll see it."
+    }
+  },
+  "helix-light": {
+    "name": "The Helix Lighthouse",
+    "radio": {
+      "vet-hl-1": "The oldest of them all. Look at it: it still has the Guild plaque, the first one.",
+      "iri-hl-2": "Ramon lit this one, years ago. I was little. Thanks, {callsign}."
+    }
+  }
+}

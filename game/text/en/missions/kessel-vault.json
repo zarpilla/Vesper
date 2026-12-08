@@ -1,0 +1,39 @@
+{
+  "title": "Where the Money Sleeps",
+  "summary": "The investors pay for the Dredge with rain bonds, and they keep them in the Foam, a Kessel depot in the belt. First, without being seen, find out how many boxes there are. Then take one away on your cable to the Ferrum lighthouse.",
+  "acts": {
+    "foam": "The Foam",
+    "box": "The box"
+  },
+  "objectives": {
+    "sneak": "Get close to the Foam, up to the lookout, without being seen. The patrols carry searchlights",
+    "count": "Stay at the lookout while Vet counts the boxes",
+    "grab": "Hook the bond box onto your cable",
+    "flee": "The guards have seen you. Run with the box and hide among the rocks until they lose you",
+    "carry": "Take the box to the Ferrum lighthouse"
+  },
+  "objects": {
+    "strongbox": {
+      "name": "The bond box",
+      "phrase": "the box"
+    },
+    "depot": {
+      "name": "The Foam"
+    }
+  },
+  "radio": {
+    "iri-kv-call": "{callsign}, the Foam is on the eastern side of the belt. I'll wait for you there.",
+    "iri-kv-hello": "There it is. Doesn't look like much, does it? Well, ten years of rain are in there.",
+    "vet-kv-quiet": "First we look. No hurry and no lights.",
+    "kessel-kv-rounds": "Foam rounds. Nothing to report. As always.",
+    "vet-kv-count": "One box. Just one. Ten years of rain, all in one box.",
+    "iri-kv-box": "Then we're taking it. Go back in when you're ready: onto the cable, and off to the lighthouse.",
+    "vet-kv-back": "Let's go. Hook it on and don't stop.",
+    "kessel-kv-alarm": "Alarm at the Foam! Someone's touching the investors' box!",
+    "vet-kv-heavy": "Heavy as a guilty conscience. Run, they're coming.",
+    "vet-kv-lost": "They've lost you. Now, slowly, to the lighthouse.",
+    "mar-kv-got": "Got it. There's room at the lighthouse for one box, and plenty of patience.",
+    "iri-kv-done": "No papers, nobody can cash in the rain. The investors will ring Kessel, and Kessel won't know what to say.",
+    "vet-kv-rain": "Maybe it won't rain tomorrow. But it doesn't belong to anybody now."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Rings",
+  "summary": "Twelve rings of light, slalom-style, on the test range. Go through them all, in order, as fast as you can.",
+  "objectives": {
+    "rings": "Go through the twelve rings, in order."
+  },
+  "radio": {
+    "iri-sim-rings": "Simulator, {callsign}. Twelve rings. Don't think about the clock: think about the next ring."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "The Shipyard",
+  "summary": "Next to the Dredge, Kessel has a shipyard: a long tunnel where they build and repair the guards. The Guild has decided enough is enough. This time the cannons can be used: go in through the tunnel, through the gates (narrow ones), destroy the four hangars and the compressor at the end, and get out.",
+  "objectives": {
+    "door": "Reach the mouth of the shipyard. The door guards are already firing: now you can fire back (click or Space)",
+    "tunnel": "Go through the gaps in the gates and destroy the four hangars (the red doors in the walls)",
+    "compressor": "Destroy the compressor, at the end of the tunnel",
+    "flee": "Run! Leave the shipyard and lose the guards (12 seconds unseen). The tunnel hides you too"
+  },
+  "acts": {
+    "hangars": "The hangars",
+    "compressor": "The compressor"
+  },
+  "targets": {
+    "hangar1": "Hangar 1",
+    "hangar2": "Hangar 2",
+    "hangar3": "Hangar 3",
+    "hangar4": "Hangar 4",
+    "compressor": "Compressor"
+  },
+  "radio": {
+    "juana-dr-call": "The Guild has met. They've voted. We need to talk about Kessel's shipyard.",
+    "vet-dr-call": "Come to the shipyard, next to the Dredge. And have the cannons ready. Yes, I said that.",
+    "iri-dr-hello": "That's the shipyard. That's where they make the guards that shoot at us.",
+    "vet-dr-cannons": "Today you're free to fire. No need to wait to be shot at. But not at people: at machines.",
+    "iri-dr-plan": "Inside there are four gates with a small hole. Go through the hole. Touch the wall and you'll get hurt.",
+    "kessel-dr-visit": "Unscheduled visit to shipyard 2. Door guards: attention.",
+    "vet-dr-inside": "You're in. The hangars have red doors, in the walls. Shoot them.",
+    "iri-dr-one": "One hangar down! The guards inside aren't coming out now.",
+    "vet-dr-narrow": "The gaps are lit. Brake first, aim, and through. No need to rush.",
+    "kessel-dr-hangars": "The hangars are insured. You aren't.",
+    "iri-dr-hint": "If you've missed one, turn round: the tunnel's wide enough.",
+    "vet-dr-compressor": "At the end is the compressor: the column with red rings. Without it, the shipyard does nothing.",
+    "kessel-dr-alarm": "Alarm at shipyard 2. All Dredge guards to the shipyard.",
+    "vet-dr-flee": "Very good! Now get out by the other mouth, or back into the tunnel. Don't let them see you.",
+    "iri-dr-tunnel": "You can't see a thing through the tunnel walls. Use them.",
+    "vet-dr-lost": "They've lost you. Come home, you've done plenty today.",
+    "juana-dr-end": "Without the shipyard, Kessel can't make new guards. The ones they have, they'll have to look after.",
+    "kessel-dr-cost": "Operating costs, part two. I'll put it in your name. In big letters.",
+    "iri-dr-end": "And nobody got hurt. Only the machines. That's more like it.",
+    "vet-dr-back": "Back to the shipyard. The hangars are gone: the compressor's still there, at the end of the tunnel."
+  }
+}

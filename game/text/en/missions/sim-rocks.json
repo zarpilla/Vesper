@@ -1,0 +1,10 @@
+{
+  "title": "Among Rocks",
+  "summary": "A path of rings through the middle of the Ferrum belt. The rocks don't move, but they don't get out of the way either.",
+  "objectives": {
+    "rocks": "Go through the belt's rings without touching the rocks."
+  },
+  "radio": {
+    "vet-sim-rocks": "Real rocks, pretend time. If you hit one, it's the Twin that cries, not me."
+  }
+}
