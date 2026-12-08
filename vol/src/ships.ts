@@ -403,6 +403,8 @@ export class Ship {
   drainTarget?: THREE.Vector3;
   /** Les naus de la Draga que només vigilen: no disparen, i no se'ls apunta ni dispara. */
   passive = false;
+  /** Aterrada en una plataforma: els motors al ralentí (la flama petita). */
+  idle = false;
   /** Un fre a la velocitat màxima (0..1): p. ex. quan remolca. */
   limit = 1;
   /** El creuer: per viatjar lluny, molt de pressa i girant poc. */
@@ -504,8 +506,9 @@ export class Ship {
     if (now - this.lastHit > 3 && this.shield < s.shield) this.shield = Math.min(s.shield, this.shield + s.regen * dt);
     this.fireCd -= dt;
     const glow = 1.2 + (this.speed / s.maxSpeed) * 1.6 + (this.boosting ? 1.8 : 0);
-    const base = this.kind === 'siphon' || this.kind === 'cantimplora' ? 4 : this.kind === 'guard' ? 1.4 : 1.5;
-    const off = this.stunned > now ? 0.15 : 1;
+    // (la de la jugadora, més petita: la càmera la té just al darrere, i el resplendor tapava el que tenia al davant)
+    const base = this.kind === 'siphon' || this.kind === 'cantimplora' ? 4 : this.kind === 'guard' ? 1.4 : this.kind === 'player' ? 1 : 1.5;
+    const off = this.stunned > now ? 0.15 : this.idle ? 0.3 : 1;
     for (const e of this.engines) e.scale.setScalar(base * glow * off * ((e.userData.k as number | undefined) ?? 1));
   }
 

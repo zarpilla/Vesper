@@ -1844,6 +1844,10 @@ class Game {
     this.hud.prompt(warning);
     $('prompt').classList.toggle('warn', red);
 
+    // Aterrada en un moll: els motors al ralentí, i els drons de càrrega hi van i vénen.
+    const lp = this.landed && this.landed.t > 1.5 && stationOfPad(this.landed.id) ? this.world.pads[this.landed.id] : undefined;
+    this.world.dockWork = lp ? { pad: lp.pos, up: lp.up } : null;
+    p.idle = !!this.landed && this.landed.t > 1;
     this.world.update(dt, now, this.camera);
     for (const lh of this.lighthouses) lh.update(dt, now);
     this.effects.update(dt);
@@ -3159,7 +3163,8 @@ class Game {
     } else if (p.alive) {
       // (les naus grosses, més de lluny)
       const k = Math.max(0.75, p.spec.radius / 3.2) ** 0.85;
-      const off = new THREE.Vector3(0, 3.6 * k, 15 * k + (p.boosting ? 3 : 0) + (p.cruising ? 5 : 0)).applyQuaternion(p.obj.quaternion).add(p.pos);
+      // (prou amunt perquè la nau quedi per sota de la mira i no tapi el que hi ha al davant)
+      const off = new THREE.Vector3(0, 4.8 * k, 15 * k + (p.boosting ? 3 : 0) + (p.cruising ? 5 : 0)).applyQuaternion(p.obj.quaternion).add(p.pos);
       cam.position.addScaledVector(p.vel, dt);
       cam.position.lerp(off, 1 - Math.exp(-dt * 8));
       cam.quaternion.slerp(p.obj.quaternion, 1 - Math.exp(-dt * 6));

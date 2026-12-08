@@ -849,6 +849,10 @@ export class World {
   private readonly spin: { mesh: THREE.InstancedMesh; i: number; pos: THREE.Vector3; q: THREE.Quaternion; sc: THREE.Vector3; dq: THREE.Quaternion }[] = [];
   private readonly rockMeshes: THREE.InstancedMesh[] = [];
   private readonly stationRings: THREE.Object3D[] = [];
+  /** Els drons de càrrega dels molls (el model de l'estació en té dos): van i vénen de la nau aterrada. */
+  private readonly drones: { g: THREE.Group; home: THREE.Vector3; box?: THREE.Object3D; k: number }[] = [];
+  /** La plataforma on hi ha una nau aterrada (la fa servir la feina dels drons); null si no n'hi ha cap. */
+  dockWork: { pad: THREE.Vector3; up: THREE.Vector3 } | null = null;
   /**
    * Les peces de models del món que es poden destruir (les missions amb `targets`): pel nom del lloc, la peça (es
    * destrueix amagant-la) i les caixes de xoc que s'hi treuen (`col_*` del sòlid).
@@ -1379,6 +1383,23 @@ export class World {
       this.pads[`${id}-pad${k}`] = pad(markers(est, `pad${k}`)[0], at(`pad${k}`));
     }
     this.places[`${id}-mouth`] = { pos: mouth, radius: 30 };
+    // Els drons de càrrega: cada un amb les seves peces (cos, llum, rotors, caixa) en un grup, per poder-lo moure.
+    const parts = new Map<number, THREE.Object3D[]>();
+    est.traverse((o) => {
+      const m = /^dron(\d)(_|\.|$)/.exec(o.name);
+      if (m && !/^dron\d/.test(o.parent?.name ?? '')) parts.set(+m[1]!, [...(parts.get(+m[1]!) ?? []), o]);
+    });
+    for (const [k, os] of parts) {
+      const body = os.find((o) => o.name === `dron${k}`) ?? os[0]!;
+      const g = new THREE.Group();
+      // (les peces tenen l'origen al de l'estació: el centre del dron és el de la seva caixa)
+      new THREE.Box3().setFromObject(body).getCenter(g.position);
+      g.quaternion.copy(est.quaternion);
+      s.add(g);
+      g.updateMatrixWorld(true);
+      for (const o of os) g.attach(o);
+      this.drones.push({ g, home: g.position.clone(), box: os.find((o) => o.name === `dron${k}_caixa`), k });
+    }
     // Les llums de dins del moll (les del model fan llum però no il·luminen).
     for (const k of [20, 62]) {
       const l = new THREE.PointLight('#e8f2ff', 650, 170, 1.6);
@@ -1420,6 +1441,23 @@ export class World {
     for (const r of Object.values(this.routes)) r.update(t);
     for (const p of Object.values(this.pieces)) if (p.group.visible) p.update(dt);
     for (const a of this.stationRings) a.rotation.y += dt * 0.05;
+    // Els drons: si hi ha una nau aterrada al seu moll, li treuen la càrrega (baixen buits, se'n tornen amb una caixa).
+    for (const d of this.drones) {
+      const w = this.dockWork && this.dockWork.pad.distanceTo(d.home) < 220 ? this.dockWork : null;
+      let goal = d.home, carrying = true;
+      if (w) {
+        const u = ((t + d.k * 5) % 10) / 10;
+        const side = new THREE.Vector3(1, 0, 0).projectOnPlane(w.up).normalize().multiplyScalar(d.k ? 2.5 : -2.5);
+        const over = w.pad.clone().add(side);
+        if (u < 0.28) goal = over.addScaledVector(w.up, 10 + d.k * 2);
+        else if (u < 0.55) goal = over.addScaledVector(w.up, 3.6);
+        else goal = d.home;
+        carrying = u >= 0.48;
+      }
+      d.g.position.lerp(goal, 1 - Math.exp(-dt * 2.2));
+      d.g.position.y += Math.sin(t * 2.3 + d.k * 2) * 0.01;
+      if (d.box) d.box.visible = carrying;
+    }
     for (const so of this.solids) if (so.id !== 'draga' && so.id !== 'beacon' && so.id !== 'shipyard') so.update();
     if (this.dragaMouth) (this.dragaMouth.material as THREE.MeshBasicMaterial).opacity = 0.12 + Math.sin(t * 3) * 0.04;
     for (const [o, w] of this.turning) o.rotation.y += dt * w;
