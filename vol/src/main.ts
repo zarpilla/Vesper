@@ -820,7 +820,10 @@ class Game {
     const p = this.player;
     if (place) {
       p.place(this.world.places[m.start.place]!.pos, this.world.places[m.start.facing]!.pos);
-      p.speed = 40;
+      // Si la primera fase té límit de velocitat (un passadís d'anells), ja s'hi comença per sota: el compte enrere no
+      // deixa frenar, i el primer anell no comptaria.
+      p.speed = Math.min(40, (m.phases[0]?.maxSpeed ?? Infinity) * 0.6);
+      if (m.phases[0]?.maxSpeed) this.input.throttle = Math.min(this.input.throttle, p.speed / p.spec.maxSpeed);
       // Es comença ja volant: uns segons recte i sense control (3, 2, 1), que no saps on tens el ratolí.
       this.countdownUntil = this.now + 3;
     } else this.countdownUntil = 0;
