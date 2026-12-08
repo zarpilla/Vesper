@@ -899,7 +899,21 @@ export class World {
     for (let i = 0; i < this.dustPos.length; i++) this.dustPos[i] = (rnd() - 0.5) * 300;
     const dg = new THREE.BufferGeometry();
     dg.setAttribute('position', new THREE.BufferAttribute(this.dustPos, 3));
-    this.dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: '#b3abcc', size: 0.5, transparent: true, opacity: 0.7 }));
+    // Rodons i, de prop, com a molt de 3 px: sense això, cada punt que passa a tocar de la càmera és un quadrat gris.
+    const dot = document.createElement('canvas');
+    dot.width = dot.height = 16;
+    const dc = dot.getContext('2d')!;
+    const grad = dc.createRadialGradient(8, 8, 0, 8, 8, 8);
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+    grad.addColorStop(0.5, 'rgba(255,255,255,0.6)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    dc.fillStyle = grad;
+    dc.fillRect(0, 0, 16, 16);
+    const dustMat = new THREE.PointsMaterial({ color: '#b3abcc', size: 0.5, transparent: true, opacity: 0.7, map: new THREE.CanvasTexture(dot), depthWrite: false });
+    dustMat.onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader.replace('#include <logdepthbuf_vertex>', 'gl_PointSize = min(gl_PointSize, 3.0);\n#include <logdepthbuf_vertex>');
+    };
+    this.dust = new THREE.Points(dg, dustMat);
     s.add(this.dust);
 
     // El sistema (game/world/system.json): els planetes, i les zones, cadascuna amb el seu fitxer. L'ordre importa: les
