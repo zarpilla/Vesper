@@ -1,11 +1,13 @@
 /**
  * La intro: un vídeo fet amb Blender (games/vesper/intro/blender/, `munta.py` → game/intro/intro.mp4) amb el text de
  * la narradora per sobre, com les intros d'Aigua Verne i Ni un ou. El text és a game/textos (`intro.*`) i diu en quin
- * pla surt (game/intro/intro.json: quan comença i acaba cada pla). El so és sintetitzat aquí (un pad greu i el vent
- * de Terra-2), sense fitxers. Al final, el títol. Es pot saltar (Esc, Espai, o el botó).
+ * pla surt (game/intro/intro.json: quan comença i acaba cada pla). La música (game/intro/intro.ogg, la fa
+ * intro/musica.py a mida dels plans) va amb el vídeo, i continua sota el títol del final. Es pot saltar (Esc, Espai,
+ * o el botó).
  */
 import introUrl from '../../game/intro/intro.mp4?url';
 import introJson from '../../game/intro/intro.json';
+import musicUrl from '../../game/intro/intro.ogg?url';
 import { t } from './text';
 
 interface Shot {
@@ -33,6 +35,7 @@ export class Intro {
   private readonly title = $('introtitle');
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
+  private music: HTMLAudioElement | null = null;
   private raf = 0;
   private retry = 0;
   private finished = false;
@@ -96,60 +99,30 @@ export class Intro {
       if (text) this.sub.textContent = text;
       this.sub.classList.toggle('on', !!text);
     }
-    // El vent puja al hangar, i baixa a l'espai.
-    const leave = plans.find((x) => x.id === 'moll');
-    if (this.ctx && this.vent && leave) {
-      const v = tt > leave.t0 - 0.5 ? 0.16 : 0.03;
-      this.vent.gain.setTargetAtTime(v, this.ctx.currentTime, 0.8);
+    // La música va amb el vídeo: si el vídeo s'atura, s'atura; si se'n separa, s'hi torna a posar.
+    const m = this.music;
+    if (m && !this.video.ended) {
+      if (this.video.paused) {
+        if (!m.paused) m.pause();
+      } else if (m.paused || Math.abs(m.currentTime - tt) > 0.3) {
+        m.currentTime = tt;
+        if (m.paused) void m.play().catch(() => {});
+      }
     }
     this.raf = requestAnimationFrame(this.tick);
   };
 
-  private vent: GainNode | null = null;
-
-  /** El so: dos acords greus que respiren, i un soroll filtrat (el vent i la pols). */
+  /** La música, per l'AudioContext (per poder-la apagar suau en saltar la intro). */
   private so() {
     try {
       const ctx = (this.ctx = new AudioContext());
       const master = (this.master = ctx.createGain());
-      master.gain.value = 0;
-      master.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 3);
+      master.gain.value = 0.8;
       master.connect(ctx.destination);
-      const lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.value = 520;
-      lp.Q.value = 0.7;
-      lp.connect(master);
-      const lfo = ctx.createOscillator();
-      lfo.frequency.value = 0.07;
-      const lfoG = ctx.createGain();
-      lfoG.gain.value = 260;
-      lfo.connect(lfoG).connect(lp.frequency);
-      lfo.start();
-      for (const [f, det] of [[55, -6], [55, 7], [82.4, 0], [110, 4], [164.8, -3]] as const) {
-        const o = ctx.createOscillator();
-        o.type = 'sawtooth';
-        o.frequency.value = f;
-        o.detune.value = det;
-        const g = ctx.createGain();
-        g.gain.value = f > 100 ? 0.035 : 0.06;
-        o.connect(g).connect(lp);
-        o.start();
-      }
-      const n = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-      const d = n.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      const src = ctx.createBufferSource();
-      src.buffer = n;
-      src.loop = true;
-      const bp = ctx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.value = 700;
-      bp.Q.value = 0.6;
-      const vg = (this.vent = ctx.createGain());
-      vg.gain.value = 0.03;
-      src.connect(bp).connect(vg).connect(master);
-      src.start();
+      if (ctx.state === 'suspended') void ctx.resume();
+      const m = (this.music = new Audio(musicUrl));
+      m.preload = 'auto';
+      ctx.createMediaElementSource(m).connect(master);
     } catch {
       /* sense so */
     }
@@ -160,19 +133,11 @@ export class Intro {
     if (this.finished) return;
     this.sub.classList.remove('on');
     this.title.classList.add('on');
-    if (this.ctx && this.master) {
-      // Un cop greu en sortir el títol.
-      const ctx = this.ctx;
-      const o = ctx.createOscillator();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(70, ctx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(32, ctx.currentTime + 2.5);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.6, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 3);
-      o.connect(g).connect(this.master);
-      o.start();
-      o.stop(ctx.currentTime + 3.2);
+    // La música ja hi porta el cop i l'acord del títol; si el vídeo no ha anat, que en soni el final.
+    const m = this.music;
+    if (m && (m.paused || m.currentTime < 30)) {
+      m.currentTime = (introJson as { duration: number }).duration;
+      void m.play().catch(() => {});
     }
     window.setTimeout(() => this.finish(), 4200);
   }
@@ -186,12 +151,17 @@ export class Intro {
     this.video.onerror = null;
     this.video.pause();
     this.el.classList.add('hidden');
+    const m = this.music;
     if (this.ctx && this.master) {
       const ctx = this.ctx;
       this.master.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
-      window.setTimeout(() => void ctx.close(), 1500);
-    }
+      window.setTimeout(() => {
+        m?.pause();
+        void ctx.close();
+      }, 1500);
+    } else m?.pause();
     this.ctx = null;
+    this.music = null;
     this.onEnd();
   }
 }
