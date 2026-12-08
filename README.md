@@ -98,6 +98,9 @@ l'escull, després de la drassana).
 
 > No és un joc de Benne. És Three.js + TypeScript + Vite, a `vol/`, amb les seves pròpies dependències. No surt als
 > tests de l'arrel ni a `publica.yml`.
+>
+> Es publica a <https://malaherbasoft.cat/vesper/> amb la seva pròpia CI (`.github/workflows/publica.yml`), a cada
+> push a `main` que toqui `vol/` o `game/`. Encara és «properament»: la web no hi enllaça i porta `noindex`.
 
 ## Com s'hi juga
 
