@@ -1928,7 +1928,9 @@ class Game {
     const mat = this.beam.material as THREE.MeshBasicMaterial;
     const rel = pl.pos.clone().sub(p.pos), d = rel.length(), dir = rel.divideScalar(Math.max(d, 1e-3));
     if (this.leavingFrom === at.land) {
-      if (d < 60) {
+      // Enlairant-se: el raig no l'agafa mentre se'n va. Només si hi torna (de cara, passats els primers 60 m) o si
+      // surt de l'abast del raig.
+      if (d < 60 || (d < Game.APPROACH && p.forward().dot(dir) < 0.6)) {
         this.approach = false;
         mat.opacity = 0.1;
         return null;
