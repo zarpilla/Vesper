@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vesper · Missions llargues i món lliure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#15112a;--bg2:#1d1838;--panel:#221c40;--ink:#ece8f6;--muted:#b3abcc;--line:#3a3264;--light:#7ef0d0;--draga:#e0564a;--lila:#a99cff;--or:#f2b36b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+.in{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px}
+em{color:var(--light);font-style:normal}
+.lead{font-size:19px;max-width:70ch}
+.note{color:var(--muted);font-size:15px}
+.kicker{font:600 13px/1 "IBM Plex Sans";letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px 8px}
+.card.rec{border-color:var(--light);box-shadow:0 0 0 1px var(--light) inset}
+.tag{display:inline-block;font:600 12px/1 "IBM Plex Sans";letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:4px;margin-bottom:10px;background:#2c2550;color:var(--muted)}
+.tag.si{background:#1f4a43;color:var(--light)}
+.tag.mig{background:#4a3a20;color:var(--or)}
+.tag.no{background:#4a2326;color:#ff8a7d}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Saira Condensed";font-size:17px;color:var(--muted);font-weight:500}
+td:first-child{font-weight:600}
+pre{background:#0f0c20;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:13.5px/1.5 "IBM Plex Mono",monospace;overflow:auto;margin:0 0 12px;color:#d9d3ee}
+pre b{color:var(--light);font-weight:400}
+.q{counter-increment:q;position:relative;padding-left:44px;margin-bottom:18px}
+.q::before{content:counter(q);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--light);color:var(--bg);font:700 18px/30px "Saira Condensed";text-align:center}
+
+/* fitxa de missió */
+.board{background:#0f0c20 url(../game/hangars/rovell.jpg) center/cover;border-radius:10px;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px;position:relative}
+.board::before{content:"";position:absolute;inset:0;border-radius:10px;background:rgba(13,10,28,.78)}
+.board>*{position:relative}
+.mc{background:#1a1534f0;border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.mc b{font-family:"Saira Condensed";font-size:19px;line-height:1.1}
+.mc .who{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.mc .len{font:600 12px "IBM Plex Sans";color:var(--muted);text-align:right;white-space:nowrap}
+.mc.llarga{border-color:var(--or);box-shadow:0 0 0 1px var(--or) inset}
+.mc.llarga .len{color:var(--or)}
+.acts{grid-column:1/-1;display:flex;gap:4px;margin-top:6px}
+.acts span{flex:1;font:600 11px/1.2 "IBM Plex Sans";color:var(--muted);border-top:3px solid #3a3264;padding-top:4px}
+.acts span.fet{border-color:var(--light);color:var(--ink)}
+.acts span.ara{border-color:var(--or);color:var(--or)}
+.warn{grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:4px}
+.warn i{font-style:normal;color:var(--or)}
+.hud{background:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff8,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fffa,transparent),radial-gradient(1px 1px at 40% 70%,#fff6,transparent),radial-gradient(ellipse at 75% 85%,#6b5f8f55,transparent 40%),radial-gradient(ellipse at 30% 110%,#b8734a88,transparent 45%),#07060f;aspect-ratio:16/8;border-radius:10px;border:1px solid var(--line);position:relative;overflow:hidden}
+.hud::before{content:"";position:absolute;inset:0;background:rgba(5,4,14,.55)}
+.hud>*{position:absolute;z-index:1}
+.hud .tl{left:3%;top:5%;font-family:"Saira Condensed";font-size:20px;line-height:1.1}
+.hud .tl small{display:block;font:12px "IBM Plex Sans";color:var(--muted)}
+.hud .strip{left:3%;top:24%;display:flex;gap:4px;width:42%}
+.hud .strip span{flex:1;height:5px;border-radius:2px;background:#3a3264}
+.hud .strip span.fet{background:var(--light)}
+.hud .strip span.ara{background:var(--or)}
+.hud .rad{left:3%;bottom:7%;max-width:60%;background:#1a1534e6;border-left:3px solid var(--lila);padding:8px 12px;border-radius:4px;font-size:14px}
+.hud .rad b{color:var(--lila)}
+.hud .save{right:3%;top:5%;font:600 12px "IBM Plex Sans";color:var(--light);letter-spacing:.06em;text-transform:uppercase}
+
+/* mapa */
+.map{background:#0b0918;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* sortida d'exemple */
+.walk{border-left:2px solid var(--line);padding-left:20px;margin-left:6px}
+.walk .st{position:relative;margin-bottom:14px}
+.walk .st::before{content:"";position:absolute;left:-27px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--light)}
+.walk .st b{font-family:"Saira Condensed";font-size:18px;color:var(--light);margin-right:8px}
+
+.quad{background:#120f24;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.quad .tabs{display:flex;gap:16px;font:600 13px "Saira Condensed";color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:12px;padding-bottom:6px;letter-spacing:.04em}
+.quad .tabs b{color:var(--ink);box-shadow:0 8px 0 -6px var(--light)}
+.obj{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:#1a1534}
+.obj.seg{border-color:var(--light)}
+.obj h4{margin:0 0 2px;font:700 18px/1.1 "Saira Condensed"}
+.obj .from{font-size:12px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.obj ul{list-style:none;padding:0;margin:6px 0 0;font-size:14px}
+.obj li{padding-left:24px;position:relative}
+.obj li::before{content:"";position:absolute;left:2px;top:5px;width:12px;height:12px;border:1.5px solid var(--muted);border-radius:3px}
+.obj li.ok{color:var(--muted);text-decoration:line-through}
+.obj li.ok::before{background:var(--light);border-color:var(--light)}
+.obj li small{color:var(--muted);display:block;text-decoration:none}
+.obj .pin{float:right;font:600 11px "IBM Plex Sans";color:var(--light);letter-spacing:.06em;text-transform:uppercase}
+.hudline{background:#07060f;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;margin-top:12px}
+.hudline small{display:block;color:var(--muted);font-size:12px}
+.hudline b{font-family:"Saira Condensed";font-size:18px}
+@media (max-width:820px){.cols,.cols3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<section class="band">
+  <div class="in">
+    <p class="note">Vesper · tasca 895 · proposta de treball · 7 de desembre de 2026 · revisada: història i món lliure, junts</p>
+    <h1>Missions llargues, i després un sol món</h1>
+    <p class="lead" style="margin-top:16px">Proposo dos passos. <em>Ara</em>, missions més llargues, fetes per actes, que avisen
+      abans que són llargues i que es desen en acabar cada acte. <em>A mig termini</em>, la història i el vol lliure passen a ser un sol mode.
+      Surts de l'estació, amb missió o sense, i el sistema de Ferrum ja és joc: hi ha coses a trobar, senyals a seguir i una història
+      dels inversors que s'investiga pel teu compte. I <em>sempre tens alguna cosa per fer</em>, apuntada al quadern:
+      «Ves a Rovell a trobar la Juana», i allà, tres coses per aconseguir. És la idea de Zelda: veus una cosa estranya a l'horitzó, hi vas, i allà hi ha alguna cosa.</p>
+    <p class="lead">Els dos passos van junts. Els tipus de missió nous de la tasca 895 (escorta, escàner, carrera, recollir,
+      avaria) serveixen per fer els actes de les missions llargues. Més endavant, aquests mateixos tipus també s'aprofiten per omplir el món.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <h2>Com és ara</h2>
+    <div class="cols">
+      <div>
+        <ul>
+          <li><b>20 missions, totes curtes.</b> Duren entre 35 s i 3 minuts. Només la drassana passa dels 5.</li>
+          <li><b>Una missió és una sola cosa:</b> anar a un punt, passar anells, remolcar, atracar, amagar-se, disparar a màquines.</li>
+          <li><b>El tauler no diu quant dura cada missió.</b> «Sis» (7 fases) i «Fibló» (1 fase) tenen la mateixa fitxa.</li>
+          <li><b>Si plegues a mitja missió, ho perds tot.</b> Amb missions de 3 minuts no passa res. Amb una de 20, faria mal.</li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li><b>El viatge ja hi és.</b> Tens el mapa (Tab), el creuer (C) i els controls de la Kessel, que et poden capturar la nau.</li>
+          <li><b>Ja hi ha un estat «De viatge» sense missió</b> (<code>startTrip(null)</code> a main.ts). Ara mateix només et diu a quina estació has d'anar.</li>
+          <li><b>El món és bonic però està buit.</b> El cinturó, l'escull de la Gris i la Lluna Tèbia només tenen coses quan una missió les hi posa.</li>
+          <li>El simulador i la superfície de la Lluna Tèbia ja demostren que podem fer reptes curts i llocs fets a mà.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 1 ============ -->
+<section class="band">
+  <div class="in">
+    <p class="kicker">Pas 1 · ara · tasca 895</p>
+    <h2>Missions llargues, fetes per actes</h2>
+    <p class="lead">Una missió llarga són dues o quatre missions curtes encadenades, amb un fil comú i una pausa entre elles.
+      Cada tram és un <em>acte</em>. En acabar un acte, la partida es desa. Pots tornar a l'hangar i continuar un altre dia.</p>
+
+    <h3 style="margin-top:26px">Tres mides, i sempre es diu quina és</h3>
+    <table>
+      <tr><th>Mida</th><th>Durada</th><th>Actes</th><th>Exemples d'ara</th></tr>
+      <tr><td>Curta</td><td>menys de 3 min</td><td>1</td><td>Fibló, Correu urgent, El dipòsit perdut</td></tr>
+      <tr><td>Mitjana</td><td>3–8 min</td><td>1</td><td>Sis, Vuit vàlvules, Bombones</td></tr>
+      <tr><td style="color:var(--or)">Llarga</td><td>10–25 min</td><td>2–4, es desa entre actes</td><td>La drassana, partida en dos actes (decidit). Les noves, a sota.</td></tr>
+    </table>
+    <p class="note" style="margin-top:8px">La durada no s'escriu a mà. La mesura el pilot automàtic de <code>proves/</code>, que ja juga totes les missions, i el número que surt es desa al JSON.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <h2>Com se sap que és llarga</h2>
+    <div class="cols">
+      <div>
+        <div class="q"><h3>Al tauler</h3><p>La fitxa duu un marc taronja, el rellotge amb els minuts i una tira amb els actes, en ratlles. Una missió curta no té tira. Així es veu d'un cop d'ull, sense haver de llegir res.</p></div>
+        <div class="q"><h3>En acceptar-la</h3><p>Surt un avís d'una línia: quants actes té, quanta estona dura, que es desa entre actes i quina nau convé portar. Si la nau triada no hi arriba, ho diu (p. ex. «la Falzia no pot remolcar»).</p></div>
+        <div class="q"><h3>Per ràdio</h3><p>L'Iri o la Vet ho comenten abans de sortir, a la seva manera: «Aquesta és llarga. Agafa la Mula, que la Falzia no hi arriba.»</p></div>
+        <div class="q"><h3>En vol</h3><p>Al costat del títol, «Acte 2 de 3» i la mateixa tira, petita. En tancar un acte, un cartell breu: <em>Acte desat</em>.</p></div>
+        <div class="q"><h3>A mitges</h3><p>Si tornes a l'hangar a mig fer, la fitxa queda marcada com a «A mitges · acte 2» i el botó posa <em>Continua</em> en lloc d'<em>Accepta</em>.</p></div>
+      </div>
+      <div>
+        <div class="board">
+          <div class="mc"><div><span class="who">Encàrrec · Rovell</span><br><b>El dipòsit perdut</b></div><div class="len">◷ 2 min</div></div>
+          <div class="mc llarga">
+            <div><span class="who">Encàrrec llarg · Rovell</span><br><b>La ruta seca</b></div><div class="len">◷ 15–20 min<br>3 actes</div>
+            <div class="acts"><span>I · Escorta</span><span>II · Avaria</span><span>III · Baixada</span></div>
+            <div class="warn"><i>Llarga.</i> Es desa en acabar cada acte. Millor una nau mitjana: la Bessona o la Cigonya.</div>
+          </div>
+          <div class="mc llarga">
+            <div><span class="who">Història · 11 · Far</span><br><b>Senyal feble</b></div><div class="len">A mitges<br>acte 2 de 3</div>
+            <div class="acts"><span class="fet">I · Escàner</span><span class="ara">II · Recollir</span><span>III · Fugida</span></div>
+          </div>
+          <div class="mc"><div><span class="who">Encàrrec · Rovell</span><br><b>Aire en caixes</b></div><div class="len">◷ 4 min</div></div>
+        </div>
+        <p class="note" style="margin-top:8px">Maqueta del tauler de Rovell. Les fitxes llargues porten el marc i la tira d'actes.</p>
+        <div class="hud" style="margin-top:16px">
+          <div class="tl"><small>Senyal feble · acte 2 de 3</small>Recull les caixes</div>
+          <div class="strip"><span class="fet"></span><span class="ara"></span><span></span></div>
+          <div class="save">✓ Acte 1 desat</div>
+          <div class="rad"><b>Vet:</b> La Draga ja ha engegat. Tot el que flota anirà cap a ella, i tu també si t'hi acostes massa.</div>
+        </div>
+        <p class="note" style="margin-top:8px">En vol: l'acte a dalt, a l'esquerra, i l'avís de desat a la dreta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Els tipus nous fan d'actes</h2>
+    <p class="lead">L'esmena de la 895 demana una o dues missions de cada un dels sis tipus. Proposo fer-les com a peces: cada tipus es pot jugar sol, com un encàrrec curt, o com un acte d'una missió llarga.</p>
+    <table>
+      <tr><th>Tipus</th><th>Què fas</th><th>Com fa d'acte</th><th>Què cal al codi</th></tr>
+      <tr><td>Escorta</td><td>Acompanyes una nau lenta (la Mula, la Cantimplora) i l'avises o distreus les guardes.</td><td>Sol ser el primer: el viatge ja és part de la feina.</td><td>Ja hi ha EscortBrain i GuideBrain; falta que la nau escortada pugui «tenir por» i aturar-se.</td></tr>
+      <tr><td>Cerca amb escàner</td><td>Una agulla i un so que puja i baixa, més calent o més fred, fins a trobar la càpsula.</td><td>Obre la missió: primer trobar on és.</td><td>Escàner nou (vegeu el pas 2: també és el verb principal del món lliure).</td></tr>
+      <tr><td>Carrera amb rival</td><td>Un correu de la Kessel va al mateix lloc. No el pots tocar, només arribar-hi abans.</td><td>Al mig: canvia el ritme.</td><td>Una ruta per al bot rival (GuideBrain sense esperar-te).</td></tr>
+      <tr><td>Recollir sota pressió</td><td>Caixes que suren, el remolc, i la Draga xuclant-ho tot cap a ella.</td><td>Al mig: la feina de debò.</td><td>Una força d'atracció cap a un punt, que afecti objectes i naus.</td></tr>
+      <tr><td>Avaria</td><td>Perds un mòdul (turbo, creuer, raig) i tornes a poc a poc.</td><td>Al final, o com a gir sorpresa a l'acte 2.</td><td>Treure un mòdul en calent (fase <code>onStart: { lose: "cruise" }</code>).</td></tr>
+      <tr><td>Fugida</td><td>Ja la tenim (drassana, Vuit vàlvules).</td><td>Al final.</td><td>Res.</td></tr>
+    </table>
+
+    <h3 style="margin-top:30px">Tres missions llargues d'exemple</h3>
+    <div class="cols3">
+      <div class="card">
+        <span class="tag mig">Encàrrec · Rovell · 15–20 min</span>
+        <h3>La ruta seca</h3>
+        <p><b>I · Escorta.</b> La Mula carrega aigua cap a Alena pel cinturó. Hi ha una patrulla de llanternes, i la Mula s'atura si la veu.</p>
+        <p><b>II · Avaria.</b> A mig camí, una roca et trenca el creuer. La resta del camí, a velocitat de pilot.</p>
+        <p><b>III · Baixada.</b> Entres a l'atmosfera, aterres a Alena i ajudes la Mula a descarregar (reaprofita «Aigua per a Alena»).</p>
+      </div>
+      <div class="card">
+        <span class="tag mig">Història · Far · 15 min</span>
+        <h3>Senyal feble</h3>
+        <p><b>I · Escàner.</b> Una balisa vella de la Confraria xiula al cinturó. La busques amb l'escàner entre les roques.</p>
+        <p><b>II · Recollir.</b> És un carregament perdut. Mentre el remolques, la Draga hi passa a prop i tot comença a lliscar cap a ella.</p>
+        <p><b>III · Fugida.</b> Amb el que hagis salvat, entre roques fins al far.</p>
+        <p class="note">Dins hi ha una gravació: obre el primer fil del quadern (pas 2).</p>
+      </div>
+      <div class="card">
+        <span class="tag mig">Encàrrec · Moll 7 · 12 min</span>
+        <h3>Dos correus</h3>
+        <p><b>I · Carrera.</b> Un paquet de la Confraria i un correu de la Kessel, tots dos cap a Rovell. Qui arriba primer s'endú la plataforma.</p>
+        <p><b>II · Atracar.</b> Si perds, has d'entrar pel moll de servei, que és estret i fosc.</p>
+        <p><b>III · Tornada.</b> Hi ha un control de la Kessel al camí: o el rodeges o passes de puntetes.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">Al JSON, poca cosa</h3>
+    <p>Les fases ja hi són. N'hi ha prou d'agrupar-les en actes i dir on es desa:</p>
+<pre>{
+  "id": "dry-route",
+  "type": "job",
+  "station": "rovell",
+  <b>"length": "long",            // short | medium | long; la durada la posa el pilot automàtic
+  "minutes": [15, 20],
+  "acts": [
+    { "id": "escort",  "from": "meet",    "save": true },
+    { "id": "damage",  "from": "rock",    "save": true },
+    { "id": "descent", "from": "descend" }
+  ],
+  "advice": { "maxSize": "medium" },</b>
+  "phases": [ … les de sempre … ]
+}</pre>
+    <p class="note">Desar entre actes vol dir guardar a <code>localStorage</code> quin és l'acte, quina nau portes i què duus remolcat. Si continues, comences a l'inici de l'acte, al lloc de <code>respawn</code> que ja tenim.</p>
+  </div>
+</section>
+
+<!-- ============ PART 2 ============ -->
+<section class="band alt">
+  <div class="in">
+    <p class="kicker">Pas 2 · a mig termini</p>
+    <h2>Un sol món: la història i el vol lliure, junts</h2>
+    <p class="lead">No hi ha un mode història i un mode lliure. Quan surts de l'hangar, sempre ets al mateix món, amb missió o
+      sense. Si no n'has acceptat cap, el botó diu <em>Surt a volar</em>. Hi ha el mapa amb zones tapades, l'escàner, la ràdio,
+      i el quadern amb els objectius. De Zelda (Breath of the Wild) n'agafem això: <em>el món fa les preguntes i tu les contestes volant</em>.</p>
+    <div class="cols3" style="margin-top:20px">
+      <div class="card"><h3>Una missió és una capa</h3><p>Comença quan arribes al punt de trobada, com ara. Posa l'objectiu, les patrulles i, si cal, el rellotge. Quan s'acaba, el món continua tal com era.</p></div>
+      <div class="card"><h3>Entre actes, lliure</h3><p>En una missió llarga, dins d'un acte estàs en missió. En acabar-lo, tornes a ser lliure: pots anar a buscar una gota abans de començar l'acte 2.</p></div>
+      <div class="card"><h3>La història et troba</h3><p>L'Iri et truca per ràdio («Vine al far, que hi ha feina»). Al tauler també hi surt, per si te l'has perduda.</p></div>
+    </div>
+    <p class="note">Al codi, el viatge sense missió (<code>startTrip(null)</code> a main.ts) ja existeix. Ara és el forat entre missions; passaria a ser l'estat normal del joc.</p>
+
+    <h3 style="margin-top:26px">Què agafem de Zelda, i com seria a Vesper</h3>
+    <table>
+      <tr><th>A Zelda</th><th>A Vesper</th><th>Per què encaixa</th></tr>
+      <tr><td>La missió principal, sempre a la vista («Ves a Kakariko i parla amb la Impa»)</td><td><b>Objectius.</b> Sempre n'hi ha un, com a mínim: «Ves a Rovell a trobar la Juana». Allà, una persona et demana tres coses, en l'ordre que vulguis.</td><td>Mai et perds. Vegeu la secció següent.</td></tr>
+      <tr><td>Torres que destapen el mapa</td><td><b>Fars apagats de la Confraria antiga.</b> N'hi ha un a cada zona. Per encendre'l cal atracar-hi (sovint, en un lloc difícil). Destapa el mapa de la zona i els senyals que hi ha.</td><td>El far de Ferrum ja és el cor del joc, i atracar és el que més agrada.</td></tr>
+      <tr><td>Santuaris</td><td><b>Racons.</b> Reptes de vol de 1–3 minuts amagats al món: un forat que travessa una roca, un túnel de mina, un asteroide que gira on cal aterrar. Premi: una peça de mòdul.</td><td>És el simulador posat dins el món. El codi dels reptes ja el tenim.</td></tr>
+      <tr><td>Llavors de Korok</td><td><b>Gotes.</b> Centenars de petits secrets per als que miren bé: un bidó d'aigua dins d'una esquerda, un globus sonda enganxat a una antena. La Vet te'ls canvia per pedaços.</td><td>L'aigua és el recurs, i els pedaços de la Vet ja estan decidits.</td></tr>
+      <tr><td>Records</td><td><b>Gravacions.</b> Caixes negres, ràdios velles i balises amb veus: la Confraria d'abans, Aigua Verne, els inversors.</td><td>Expliquen el món sense haver de fer cinemàtiques.</td></tr>
+      <tr><td>Física i química</td><td><b>La física de Vesper:</b> inèrcia, remolc, mànega, la força de la Draga, els núvols i el vent a la superfície.</td><td>Ja hi és. Al món lliure s'hi pot jugar sense que cap missió t'ho demani.</td></tr>
+      <tr><td>Pots anar al castell des del principi</td><td><b>Aquí no.</b> El món és obert, però una mica en ordre: alguns llocs s'han d'obrir. Si vas a la Draga al principi, et capturen. Per voltar-hi pel teu compte, hauràs de robar una nau de la Kessel, molt més endavant.</td><td>Decidit. Vegeu «Món obert, amb panys», a sota.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <span class="tag si">Decidit</span>
+    <h2>Sempre tens alguna cosa per fer</h2>
+    <p class="lead">Per no perdre't, al quadern sempre hi ha com a mínim un objectiu. Funciona en dos temps. Primer, una ordre senzilla:
+      <em>ves a un lloc a trobar algú</em>. Quan hi arribes, aquella persona et demana <em>tres coses</em>: un objecte, una persona,
+      una informació. Les pots fer en l'ordre que vulguis. Totes s'apunten al quadern i es van marcant.</p>
+
+    <div class="cols" style="margin-top:22px">
+      <div>
+        <h3>Exemple: «La porta de la drassana»</h3>
+        <p class="note">Abans de la missió de la drassana. Els noms nous (el Bru) són d'exemple.</p>
+        <div class="walk" style="margin-top:12px">
+          <div class="st"><b>1</b><em>Ves a Rovell a trobar la Juana.</em> El mapa marca Rovell. Hi aterres.</div>
+          <div class="st"><b>2</b>A l'hangar de Rovell, la Juana hi és, en silueta a contrallum: «Per entrar a la drassana sense que ens vegin, ens calen tres coses.»</div>
+          <div class="st"><b>3a</b><b style="color:var(--ink);font-size:16px">Un objecte.</b> Una vàlvula de pressió de les velles. N'hi ha una en un dipòsit perdut al cinturó: el mapa marca la zona, i allà, l'escàner.</div>
+          <div class="st"><b>3b</b><b style="color:var(--ink);font-size:16px">Una persona.</b> El Bru, un mecànic que treballava a la drassana i ara viu a Alena. Has de baixar a la superfície a parlar-hi. Abans de dir res, et demana un favor (un encàrrec curt).</div>
+          <div class="st"><b>3c</b><b style="color:var(--ink);font-size:16px">Una informació.</b> El codi de transmissió de l'antena de la Kessel a l'escull de la Gris. T'hi has d'acostar amb el Mussol i escoltar 30 segons sense que et vegin.</div>
+          <div class="st"><b>4</b>Amb les tres coses, s'obre «La drassana», la missió llarga de dos actes.</div>
+        </div>
+      </div>
+      <div>
+        <div class="quad">
+          <div class="tabs"><b>OBJECTIUS</b><span>FILS</span><span>GRAVACIONS</span><span>GOTES · 14</span></div>
+          <div class="obj seg">
+            <span class="pin">◉ seguit</span>
+            <span class="from">Història · la Juana, a Rovell</span>
+            <h4>La porta de la drassana · 1 de 3</h4>
+            <ul>
+              <li class="ok">Una vàlvula de pressió vella<small>Lliurada a la Juana</small></li>
+              <li>Troba el Bru a Alena<small>Lluna Tèbia · baixa a la superfície</small></li>
+              <li>El codi de l'antena de l'escull<small>Lluna Gris · millor amb el Mussol</small></li>
+            </ul>
+          </div>
+          <div class="obj">
+            <span class="from">Encàrrec · el far de Ferrum</span>
+            <h4>Senyal feble · acte 2 de 3</h4>
+            <ul><li>Recull les caixes abans que la Draga se les endugui</li></ul>
+          </div>
+          <div class="obj">
+            <span class="from">Fil · Qui paga la Draga</span>
+            <h4>2 de 4 proves</h4>
+            <ul><li>Diuen que hi ha una nau d'inversors avariada prop d'Hèlix</li></ul>
+          </div>
+          <div class="hudline"><small>Al HUD, a dalt a l'esquerra, només el que segueixes:</small><b>Troba el Bru a Alena</b> · La porta de la drassana · 1 de 3</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">Quatre menes d'objectiu</h3>
+    <table>
+      <tr><th>Mena</th><th>Què fas</th><th>Exemple</th></tr>
+      <tr><td>Ves a trobar</td><td>Arribar a un lloc i parlar amb algú. Hi és a l'hangar d'aquella estació, en silueta.</td><td>Ves a Rovell a trobar la Juana.</td></tr>
+      <tr><td>Troba</td><td>Un objecte en una zona. El mapa marca la zona; el punt exacte, l'escàner.</td><td>Una vàlvula vella, una caixa negra, una peça de la Vet.</td></tr>
+      <tr><td>Aconsegueix</td><td>Una informació: escoltar una antena, fotografiar un moll, seguir una nau fins on va.</td><td>El codi de transmissió d'una base de la Kessel.</td></tr>
+      <tr><td>Porta</td><td>Lliurar una cosa o una persona a algun lloc, sovint remolcada.</td><td>La vàlvula, a la Juana. El Bru, a Rovell.</td></tr>
+    </table>
+
+    <div class="cols3" style="margin-top:22px">
+      <div class="card"><h3>On s'apunta</h3><p>Al quadern, pestanya <em>Objectius</em>. N'hi pot haver uns quants alhora. En segueixes un: surt al HUD i marca la seva zona al mapa.</p></div>
+      <div class="card"><h3>Mai buit</h3><p>Si has acabat tot el que hi havia, el quadern proposa una cosa nova: un far per encendre, un fil a mitges, un encàrrec d'una estació on fa temps que no vas.</p></div>
+      <div class="card"><h3>Sense pesats</h3><p>Si fa estona que no avances, l'Iri o la Vet t'ho recorden una vegada, amb una línia («La Juana encara espera la vàlvula»), i prou.</p></div>
+    </div>
+
+    <h3 style="margin-top:26px">Al JSON</h3>
+<pre>// game/objectives/shipyard-door.json
+{
+  "id": "shipyard-door",
+  "giver": { "who": "juana", "at": "rovell" },      <b>// «Ves a Rovell a trobar la Juana»</b>
+  "needs": [
+    { "kind": "find",   "item": "old-valve",  "zone": "ferrum-belt", "bring": "rovell" },
+    { "kind": "meet",   "who": "bru",         "at": "village",       "job": "bru-favour" },
+    { "kind": "listen", "from": "reef-antenna", "seconds": 30,       "advice": { "ship": "owl" } }
+  ],
+  "unlocks": "shipyard"                              <b>// la missió llarga</b>
+}</pre>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <div class="cols">
+      <div>
+        <h2>El mapa, amb boira</h2>
+        <p>El mapa comença tapat. Només veus les estacions i el camí entre elles. Cada far que encens n'aclareix una zona i hi fa sortir senyals: els «?» que l'escàner ha captat però que encara no saps què són.</p>
+        <p>Decidit: l'objectiu que segueixes marca una <em>zona</em>, no un punt: allà dins, l'escàner. La resta del mapa no té cap «!». Hi ha llocs, i per saber què hi ha, hi has d'anar.</p>
+        <h3 style="margin-top:20px">Primer, una sola zona</h3>
+        <p>Decidit: primer només al <em>cinturó de Ferrum</em>, com vam fer amb la superfície a la Lluna Tèbia. És la zona que ja té més coses: roques, Rovell, el far, el corredor, el dipòsit i la càpsula. Amb un far, dos racons, deu gotes, tres gravacions i un fil, ja sabrem si funciona.</p>
+      </div>
+      <div class="map">
+        <svg viewBox="0 0 560 420" role="img" aria-label="Mapa del sistema amb boira: el cinturó de Ferrum destapat, la resta tapada">
+          <defs>
+            <radialGradient id="fog" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0b0918" stop-opacity="0"/><stop offset=".7" stop-color="#0b0918" stop-opacity="0"/><stop offset="1" stop-color="#0b0918" stop-opacity="1"/></radialGradient>
+            <mask id="clear"><rect width="560" height="420" fill="white"/><circle cx="270" cy="215" r="125" fill="url(#hole)"/></mask>
+            <radialGradient id="hole"><stop offset=".72" stop-color="black"/><stop offset="1" stop-color="white"/></radialGradient>
+            <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#3a3264"/></pattern>
+          </defs>
+          <rect width="560" height="420" fill="#0b0918"/>
+          <!-- rutes -->
+          <path d="M70 330 Q170 290 250 230 M285 205 Q360 150 455 120 M280 225 Q330 300 410 330" stroke="#3a3264" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+          <!-- cinturó -->
+          <ellipse cx="270" cy="215" rx="105" ry="62" fill="none" stroke="#6b5f8f" stroke-width="16" stroke-opacity=".35" stroke-dasharray="2 4"/>
+          <circle cx="270" cy="215" r="24" fill="#b8734a"/><text x="270" y="258" fill="#ece8f6" font-size="13" text-anchor="middle" font-family="Saira Condensed">Ferrum</text>
+          <!-- coses dins el cinturó -->
+          <rect x="196" y="168" width="10" height="10" fill="#a99cff"/><text x="190" y="162" fill="#b3abcc" font-size="11" text-anchor="end">Rovell</text>
+          <path d="M346 182 l6 -14 l6 14 z" fill="#7ef0d0"/><text x="362" y="176" fill="#7ef0d0" font-size="11">Far de Ferrum</text>
+          <path d="M210 268 l6 -14 l6 14 z" fill="#7ef0d0"/><text x="204" y="282" fill="#7ef0d0" font-size="11" text-anchor="end">Far del Pou · encès</text>
+          <g fill="#f2b36b" font-size="13" font-weight="700" font-family="IBM Plex Sans"><text x="168" y="214">?</text><text x="318" y="262">?</text><text x="356" y="230">?</text></g>
+          <g fill="none" stroke="#f2b36b" stroke-width="1.5"><circle cx="240" cy="178" r="5"/><circle cx="300" cy="160" r="5"/></g>
+          <g fill="#7ef0d0"><circle cx="186" cy="240" r="2.5"/><circle cx="335" cy="205" r="2.5"/><circle cx="258" cy="282" r="2.5"/><circle cx="226" cy="196" r="2.5"/></g>
+          <!-- boira -->
+          <rect width="560" height="420" fill="url(#dots)" mask="url(#clear)"/>
+          <rect width="560" height="420" fill="#0b0918" fill-opacity=".55" mask="url(#clear)"/>
+          <!-- planetes tapats -->
+          <circle cx="62" cy="340" r="20" fill="#3d6b8a"/><text x="62" y="378" fill="#ece8f6" font-size="13" text-anchor="middle" font-family="Saira Condensed">Terra-2 · Moll 7</text>
+          <circle cx="470" cy="112" r="15" fill="#6d6a78" fill-opacity=".7"/><text x="470" y="88" fill="#b3abcc" font-size="13" text-anchor="middle" font-family="Saira Condensed">Lluna Gris</text>
+          <path d="M440 135 l24 -6 l6 10 l-24 6 z" fill="#e0564a"/><text x="430" y="152" fill="#e0564a" font-size="11" text-anchor="end">la Draga</text>
+          <circle cx="420" cy="335" r="17" fill="#6c8f86" fill-opacity=".7"/><text x="420" y="370" fill="#b3abcc" font-size="13" text-anchor="middle" font-family="Saira Condensed">Lluna Tèbia</text>
+          <circle cx="110" cy="70" r="28" fill="#8a6fae" fill-opacity=".35"/><text x="110" y="116" fill="#b3abcc" font-size="13" text-anchor="middle" font-family="Saira Condensed">Hèlix</text>
+          <g fill="#f2b36b" fill-opacity=".45" font-size="13" font-weight="700"><text x="500" y="160">?</text><text x="380" y="300">?</text><text x="140" y="140">?</text></g>
+        </svg>
+        <div class="legend">
+          <span><i style="background:var(--light)"></i>far (encès / per encendre)</span>
+          <span><i style="background:var(--or)"></i>? senyal · ○ racó</span>
+          <span><i style="background:#7ef0d0;width:6px;height:6px"></i>gota trobada</span>
+          <span><i style="background:#3a3264"></i>boira</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <span class="tag si">Decidit</span>
+    <h2>Món obert, amb panys</h2>
+    <p class="lead">Pots anar gairebé on vulguis des del principi, però no a tot arreu. Alguns llocs s'obren quan avança la història o quan tens una nau concreta. Ningú no posa una paret: el món mateix et fa tornar enrere.</p>
+    <table>
+      <tr><th>Lloc</th><th>Què passa si hi vas d'hora</th><th>Com s'obre</th><th></th></tr>
+      <tr><td>La Draga</td><td>Els controls de la Kessel et capturen la nau, com ara, i et toca recuperar-la.</td><td>Les missions d'història t'hi porten amb el pla de la Confraria (Vuit vàlvules, la drassana, la gola). Per voltar-hi lliure, una <em>nau de la Kessel robada</em>, molt més endavant.</td><td><span class="tag si">decidit</span></td></tr>
+      <tr><td>Escull de la Gris</td><td>Patrulles amb llanternes: si et veuen, avís i després captura.</td><td>Amb el Mussol (mat, fosc) hi passes de puntetes. Després de «El pas», les patrulles hi són menys.</td><td><span class="tag mig">proposta</span></td></tr>
+      <tr><td>Hèlix</td><td>L'atmosfera densa et sacseja i t'empeny cap enfora.</td><td>Un mòdul (escut d'atmosfera), com a premi d'un fil o d'un racó.</td><td><span class="tag mig">proposta</span></td></tr>
+      <tr><td>Superfície de la Lluna Tèbia</td><td>Els núvols no et deixen trobar on aterrar.</td><td>Oberta després d'«Aigua per a Alena».</td><td><span class="tag mig">proposta</span></td></tr>
+      <tr><td>Alguns fars i racons</td><td>Hi arribes, però no hi pots fer la feina.</td><td>Amb una nau concreta: la Mula per remolcar, la Vespa per obrir una comporta, la Falzia per passar a temps. Fa tornar amb una altra nau.</td><td><span class="tag mig">proposta</span></td></tr>
+    </table>
+    <p class="note" style="margin-top:8px">El robatori de la nau de la Kessel pot ser una missió llarga d'història de la temporada 2: el moment en què la Draga, finalment, també es pot explorar.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <h2>L'escàner i el quadern: el mode investigació</h2>
+    <div class="cols">
+      <div>
+        <h3>L'escàner, el verb del joc</h3>
+        <p>Si disparar no és el centre del joc, alguna cosa ho ha de ser: <em>escoltar</em>. Prems una tecla (R?) i la nau passa a escoltar. Se sent un so que puja i baixa, a la pantalla surt una agulla cap a on sona més fort, i les coses properes brillen un moment a través de les roques.</p>
+        <ul>
+          <li>Cada senyal té la seva veu: una gota xiula, una gravació parla, un racó té un brunzit.</li>
+          <li>Amb mòduls millors, l'escàner arriba més lluny i diu més coses. Mai no ho fa tot sol.</li>
+          <li>És el mateix escàner del tipus de missió «Cerca». El fem una sola vegada.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>El quadern: objectius i fils</h3>
+        <p>Una pestanya nova a l'hangar (i també en vol, amb una tecla). Hi ha els objectius, a dalt. A sota, els fils: cada gravació, cosa vista o gota estranya hi deixa una entrada. Les entrades s'agrupen en <em>fils</em>. Quan un fil té prou proves, l'Iri o la Vet en treuen una conclusió per ràdio, i al tauler surt una missió que abans no hi era.</p>
+        <table>
+          <tr><th>Fil</th><th>On es troben les proves</th><th>Què obre</th></tr>
+          <tr><td>Qui paga la Draga</td><td>Balises de transport, una nau d'inversors avariada, factures en una caixa negra</td><td>Missió d'història: on dormen els diners de la Kessel</td></tr>
+          <tr><td>On és Sis</td><td>Ecos de dron al cinturó, segons què vas triar a «Sis»</td><td>Retrobar-lo (o el que en queda)</td></tr>
+          <tr><td>La Confraria d'abans</td><td>Fars antics, gravacions d'Aigua Verne</td><td>Un mòdul antic i una peça del passat de l'Iri</td></tr>
+        </table>
+        <p class="note">No hi ha trencaclosques de detectiu en què puguis triar malament. Les proves s'enganxen soles. El que compta és haver-les trobat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Una sortida de quinze minuts</h2>
+    <p class="lead">Per veure com es jugaria: un objectiu, i tot el que trobes pel camí.</p>
+    <div class="walk">
+      <div class="st"><b>0:00</b>Surts de Rovell amb la Cigonya. Al HUD: <em>Troba una vàlvula vella al cinturó · La porta de la drassana · 0 de 3</em>. El mapa marca una zona al sud-oest.</div>
+      <div class="st"><b>2:00</b>De camí, l'escàner capta un «?» fora del camí. T'hi desvies: és un far apagat, encaixat en una roca que gira lentament. Per atracar-hi has de seguir la rotació (mode precisió, amb inèrcia).</div>
+      <div class="st"><b>5:00</b>El far s'encén i destapa la zona: tres senyals nous i un racó. La Vet, per ràdio: «Això ho van posar els de la Confraria vella. Mira què més amagaven.»</div>
+      <div class="st"><b>6:30</b>Veus un reflex dins una esquerda. És una gota: hi entres amb el morro i surts de cul. El racó, el deixes per a un altre dia; al mapa hi queda marcat.</div>
+      <div class="st"><b>9:00</b>A la zona de l'objectiu, l'escàner et porta fins a un dipòsit vell. La vàlvula hi és. L'enganxes al remolc.</div>
+      <div class="st"><b>10:30</b>Trucada de l'Iri: «El Bru ha tornat a Alena. No vol parlar per ràdio: hi hauràs de baixar.» El quadern ho apunta.</div>
+      <div class="st"><b>12:00</b>Un control de la Kessel passa a prop: ets massa a prop de l'escull, i encara no hi pots anar. T'amagues darrere una roca. Si et capturen, et prenen la nau, com ara, però el que has trobat ja és al quadern.</div>
+      <div class="st"><b>15:00</b>Tornes a Rovell. Aterrar és desar. Lliures la vàlvula a la Juana: <em>1 de 3</em>. Queden el Bru i el codi, i al tauler hi ha un encàrrec nou que abans no hi era.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <h2>Les regles del món</h2>
+    <div class="cols3">
+      <div class="card">
+        <h3>Límits suaus</h3>
+        <ul>
+          <li><b>Combustible.</b> Es reposta a les estacions o a la mànega de la Cantimplora, que es mou pel sistema.</li>
+          <li><b>Danys.</b> Els repara la Vet amb pedaços.</li>
+          <li><b>Captura.</b> Igual que ara: la Kessel s'endú la nau.</li>
+          <li>No es mor, no cal anar acumulant i no hi ha botiga.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Mala Herba Soft</h3>
+        <ul>
+          <li><b>No disparem primer.</b> Fora de les missions amb armes, no n'hi ha de sortida. Si t'ataquen, et defenses, com ara.</li>
+          <li>La recompensa és per mirar i per volar bé, mai per abatre ningú.</li>
+          <li>Les màquines de la Kessel (antenes, torres) són les úniques coses que es poden rebentar, i són poques.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>El món es mou</h3>
+        <ul>
+          <li>La Draga avança al llarg de la temporada. Per on passa, ja no plou (ho lliga amb la pregunta oberta dels núvols).</li>
+          <li>Els controls de la Kessel canvien de lloc.</li>
+          <li>Al cinturó hi ha tempestes de pols que tapen l'escàner.</li>
+          <li>L'Iri i la Vet comenten el que veus. Et recorden l'objectiu una vegada si fa estona que no avances, i prou.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">Un món, i a sobre, missions</h3>
+    <table>
+      <tr><th>Què</th><th>Què és</th><th>On la trobes</th></tr>
+      <tr><td>Objectius</td><td>El que toca ara. Sempre n'hi ha un, com a mínim. Sovint, tres coses per a algú.</td><td>Al quadern, i el que segueixes, al HUD.</td></tr>
+      <tr><td>Història</td><td>El fil de la temporada. Les missions s'obren quan completes els objectius (la drassana, després de «La porta de la drassana»).</td><td>Et truquen. També surt al tauler.</td></tr>
+      <tr><td>Encàrrecs</td><td>Secundàries, curtes o llargues, propis de cada estació. Alguns els obre el quadern; d'altres, una persona com el Bru.</td><td>Al tauler de cada estació.</td></tr>
+      <tr><td>Descobertes</td><td>Fars, racons, gotes, gravacions, fils.</td><td>Volant, amb l'escàner, i el mapa.</td></tr>
+      <tr><td>Simulador</td><td>L'única cosa fora del món. Reptes amb medalles que ensenyen el que després et caldrà als racons.</td><td>Pestanya de l'hangar, com ara.</td></tr>
+    </table>
+    <p class="note" style="margin-top:8px">Pestanyes de l'hangar: Missions · Flota · <em>Quadern</em> (objectius i fils) · Simulador · Pedaços. A sota, el botó per sortir: <em>Enlaira't</em> si has acceptat una missió, <em>Surt a volar</em> si no.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <span class="tag mig">Proposta</span>
+    <h2>Tot en JSON, també el món</h2>
+    <p class="lead">Les missions, el simulador, les estacions i els hangars ja són fitxers JSON. El món, en canvi, encara és codi:
+      on és cada planeta, els llocs, les rutes i la superfície de la Lluna Tèbia. Perquè el joc pugui créixer molt, el món també
+      ha de passar a JSON. Així, un planeta nou vol dir afegir uns quants fitxers, sense tocar el TypeScript.</p>
+    <table>
+      <tr><th>Què</th><th>Ara</th><th>Proposta</th></tr>
+      <tr><td>Missions</td><td><span class="tag si">JSON</span> <code>game/missions/*.json</code> (20), amb text a <code>game/text/ca/missions/</code></td><td>Igual, amb <code>acts</code>, <code>length</code> i <code>minutes</code>.</td></tr>
+      <tr><td>Simulador</td><td><span class="tag si">JSON</span> <code>game/simulator/*.json</code></td><td>Igual. Els racons del món fan servir el mateix format.</td></tr>
+      <tr><td>Estacions i hangars</td><td><span class="tag si">JSON</span> <code>stations.json</code>: naus, plataformes, render de fons (i el de la vila seca)</td><td>S'hi afegeix <code>people</code>: qui hi ha en silueta, i quan.</td></tr>
+      <tr><td>Flota, converses, personatges</td><td><span class="tag si">JSON</span> <code>fleet.json</code>, <code>conversations.json</code>, <code>characters.json</code></td><td>Igual.</td></tr>
+      <tr><td>Planetes</td><td><span class="tag no">codi</span> <code>world.ts</code>: posició, radi, textura, atmosfera i anells, a mà</td><td><code>game/world/system.json</code>: un registre per planeta i per estació.</td></tr>
+      <tr><td>Llocs, rutes, peces</td><td><span class="tag no">codi</span> uns cent <code>places[...]</code> a <code>world.ts</code></td><td><code>game/world/&lt;zona&gt;.json</code>: llocs, rutes d'anells, camps de roques.</td></tr>
+      <tr><td>Descobertes i panys</td><td>no n'hi ha</td><td>Al mateix fitxer de zona: fars, racons, gotes, gravacions, panys.</td></tr>
+      <tr><td>Superfícies</td><td><span class="tag no">codi</span> <code>superficie.ts</code>: la vila, la torre i el terreny, en constants</td><td><code>game/surfaces/&lt;planeta&gt;.json</code>: llavor del terreny, vila, plataformes, torres, núvols.</td></tr>
+      <tr><td>Objectius i fils</td><td>no n'hi ha</td><td><code>game/objectives/*.json</code> i <code>game/threads/*.json</code>.</td></tr>
+    </table>
+<pre style="margin-top:16px">// game/world/system.json (tros)
+{
+  "planets": [
+    { "id": "ferrum", "radius": 2400, "pos": [-3200, -1900, -4200], "texture": "ferrum", "air": "#ffb38a", "turn": 0.003 },
+    { "id": "tebia",  "radius": 520,  "orbits": "ferrum", "texture": "lluna-tebia", <b>"surface": "tebia"</b> }
+  ],
+  "zones": [ <b>"ferrum-belt"</b>, "gris-reef", "tebia" ]
+}
+
+// game/world/ferrum-belt.json (tros)
+{
+  "places":  { "capsule": { "pos": [820, -60, 1900], "radius": 40 } },
+  "beacons": [ { "id": "pou", "pos": [-900, 120, 2300], "reveals": 900 } ],
+  "nooks":   [ { "id": "mine-tunnel", "sim": "sim-rocks", "reward": "beam-part" } ],
+  "drops":   [ { "id": "drop-07", "pos": [140, 30, 1650], "hidden": "crack" } ],
+  "locks":   [ { "zone": "gris-reef", "until": "stolen-kessel-ship", "else": "capture" } ]
+}</pre>
+    <div class="cols3">
+      <div class="card"><h3>Els models, a part</h3><p>Les naus, el far i la Draga continuen sent models de Blender (<code>.glb</code>). El JSON els fa servir pel nom i diu on van.</p></div>
+      <div class="card"><h3>Una prova que ho revisa</h3><p>Una prova repassa tots els JSON: cada lloc, nau, persona i missió que s'hi esmenta ha d'existir. Així, un error en un fitxer surt a la prova i no a mitja partida. El pilot automàtic, a més, juga les missions.</p></div>
+      <div class="card"><h3>A poc a poc</h3><p>Passar <code>world.ts</code> a JSON és refer molt codi. Proposo fer-ho zona per zona, començant pel cinturó de Ferrum, que és on comença el món lliure.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="in">
+    <h2>Per on començar</h2>
+    <p>Quatre passos. Cada un es pot jugar i es pot deixar quan vulguem.</p>
+    <div class="cols" style="counter-reset:q">
+      <div>
+        <div class="q"><h3>Missions llargues (tasca 895)</h3><p>Primer, la drassana partida en dos actes, per provar-ho tot sense escriure cap missió. Després, <code>length</code>, <code>minutes</code> i <code>acts</code> al JSON. La fitxa marcada, l'avís, la tira al HUD, desar entre actes i «Continua». Els tipus nous com a encàrrecs curts. «La ruta seca» i «Senyal feble» com a llargues. El pilot automàtic hi mesura les durades.</p></div>
+        <div class="q"><h3>Un sol món al cinturó de Ferrum</h3><p>El cinturó passa de <code>world.ts</code> a <code>game/world/ferrum-belt.json</code>. Sortir sense missió passa a ser l'estat normal. Objectius al quadern i al HUD (<code>game/objectives/*.json</code>), amb el primer encàrrec de tres coses: «La porta de la drassana». Punts d'interès en JSON (<code>game/world/ferrum.json</code>): deu gotes, dues gravacions i dos racons fets amb els reptes del simulador.</p></div>
+      </div>
+      <div>
+        <div class="q"><h3>Fars, boira i fils</h3><p>Un far a Ferrum, la boira al mapa (Tab) i un fil sencer («Qui paga la Draga») que obre una missió llarga.</p></div>
+        <div class="q"><h3>Les altres zones i el món que es mou</h3><p>Escull de la Gris, Lluna Tèbia (amb la superfície), Hèlix. La Draga que avança, els controls que canvien de lloc, les tempestes.</p></div>
+      </div>
+    </div>
+    <p class="note">Els passos 1 i 2 no depenen l'un de l'altre, però l'escàner és comú: el fem una vegada, al pas 1, per al tipus «Cerca».</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Decidit (7 de desembre)</h2>
+    <table>
+      <tr><th>Pregunta</th><th>Resposta</th></tr>
+      <tr><td>Història i món lliure</td><td><em>Un sol mode.</em> Sempre el mateix món; les missions són una capa a sobre. <em>Surt a volar</em> és el botó per sortir sense missió.</td></tr>
+      <tr><td>No perdre's</td><td>Sempre hi ha un objectiu: «Ves a un lloc a trobar algú», i allà, coses per aconseguir (un objecte, una persona, un codi). S'apunten al quadern.</td></tr>
+      <tr><td>Racons i gotes</td><td>Tots dos.</td></tr>
+      <tr><td>La història</td><td>Oberta, però una mica en ordre: alguns llocs s'han d'obrir. A la Draga, al principi, et capturen. Per anar-hi lliure, una nau de la Kessel robada, molt més endavant.</td></tr>
+      <tr><td>La drassana</td><td>Es parteix en dos actes. Serà la primera missió llarga.</td></tr>
+      <tr><td>Per on començar</td><td>Pel cinturó de Ferrum.</td></tr>
+      <tr><td>L'objectiu al mapa</td><td>Marca una zona. A dins, l'escàner.</td></tr>
+      <tr><td>Les persones</td><td>En silueta a l'hangar de la seva estació (la Juana a Rovell, el Bru a Alena), com l'Iri i la Vet.</td></tr>
+      
+    </table>
+    <h3 style="margin-top:26px">Queda obert</h3>
+    <ul>
+      <li>Quins panys, a part de la Draga (els marcats com a «proposta» a la taula de panys).</li>
+      <li>Quan es roba la nau de la Kessel: final de la temporada 1 o temporada 2.</li>
+      <li>Passar també el món a JSON (planetes, zones i superfícies), zona per zona: vegeu «Tot en JSON».</li>
+      <li>Quan es comença: ara no, que hi ha altres sessions treballant a Vesper.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
