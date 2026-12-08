@@ -1,4 +1,4 @@
-"""Peces per als models ràpids de les propostes de la nova Gavina (tasca 945). No són del joc: els .glb i els renders
+"""Peces per als models ràpids de les propostes de la nova Bessona (tasca 945). No són del joc: els .glb i els renders
 surten a la carpeta que diu OUT_PROP (per defecte, models/propostes/)."""
 import math
 import os
