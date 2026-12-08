@@ -16,6 +16,7 @@ import { Hud } from './hud';
 import type { Marker } from './hud';
 import { Input } from './input';
 import { Intro } from './intro';
+import { statsJuga, statsMissio } from './estadistiques';
 import { Hose } from './manega';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
 import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
@@ -1402,6 +1403,7 @@ class Game {
       this.atm.enter();
       return;
     }
+    if (!TEST) statsJuga(this.newGame);
     if (!TEST && this.newGame) season.accepted = MISSIONS[0]!.id;
     this.worldTargetsState();
     const m = TEST ?? this.acceptedMission;
@@ -3400,6 +3402,7 @@ class Game {
       // (si s'ha passat del límit, no cobra ni compta com a feta: l'encàrrec es queda al tauler per tornar-hi)
       if (!late && !season.done.includes(m.id)) {
         season.done.push(m.id);
+        statsMissio(m.id);
         season.credits += this.rewards.credits ?? 0;
         season.merit += this.rewards.merit ?? 0;
         if (this.rewards.module) season.modules.push(this.rewards.module);

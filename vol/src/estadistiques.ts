@@ -1,0 +1,72 @@
+/**
+ * Estadístiques anònimes per al panell de Mala Herba Soft: quantes partides es comencen o es continuen, quines missions
+ * es fan i quanta estona es juga. El panell només suma comptadors per dia; no hi ha cap identificador. La mateixa regla
+ * que les aventures (jocs-benne/adapters/benne/runtime/estadistiques.ts).
+ *
+ * Res no es desa al dispositiu, i no s'envia res si el navegador demana no ser seguit (Global Privacy Control o Do Not
+ * Track), des d'un robot o un navegador automatitzat, ni des de localhost (`npm run dev` o un build provat en local).
+ */
+
+/** Adreça completa: el joc pot ser a malaherbasoft.cat, a itch.io o a l'escriptori. */
+const ENDPOINT = 'https://malaherbasoft.cat/api/e';
+const JOC = 'vesper';
+/** Sense cap tecla, clic ni toc durant aquesta estona, el temps deixa de comptar. */
+const INACTIU_MS = 2 * 60_000;
+
+const navegador = navigator as Navigator & { globalPrivacyControl?: boolean };
+const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const robot = navegador.webdriver === true || /bot\b|crawl|spider|slurp|headless|lighthouse/i.test(navegador.userAgent);
+const desactivat = import.meta.env.DEV || local || robot || navegador.globalPrivacyControl === true || navegador.doNotTrack === '1';
+
+function envia(ev: 'nova' | 'continua' | 'missio' | 'temps', v: string | number = '') {
+  if (desactivat) return;
+  const cos = JSON.stringify({ joc: JOC, ev, v: String(v) });
+  // sendBeacon arriba encara que es tanqui la pestanya; si no hi és, fetch amb keepalive.
+  if (navegador.sendBeacon?.(ENDPOINT, new Blob([cos], { type: 'text/plain' }))) return;
+  fetch(ENDPOINT, { method: 'POST', body: cos, keepalive: true, mode: 'no-cors' }).catch(() => {});
+}
+
+// ─── Temps de joc: amb la pestanya visible i alguna acció recent; s'envia en amagar-la o tancar-la ────────────
+
+let actiu = false;
+let acumulat = 0;
+let desDe: number | null = null;
+let darreraAccio = 0;
+
+function talla(ara = Date.now()) {
+  if (desDe === null) return;
+  acumulat += Math.max(0, Math.min(ara, darreraAccio + INACTIU_MS) - desDe);
+  desDe = ara - darreraAccio < INACTIU_MS ? ara : null;
+}
+
+function buidaTemps() {
+  talla();
+  if (document.visibilityState !== 'visible') desDe = null;
+  const segons = Math.round(acumulat / 1000);
+  acumulat = 0;
+  if (segons >= 5) envia('temps', segons);
+}
+
+function accio() {
+  const ara = Date.now();
+  talla(ara);
+  darreraAccio = ara;
+  if (desDe === null && document.visibilityState === 'visible') desDe = ara;
+}
+
+/** Es comença a jugar: una partida nova o una de desada. Una vegada per pàgina. */
+export function statsJuga(nova: boolean) {
+  if (actiu || desactivat) return;
+  actiu = true;
+  envia(nova ? 'nova' : 'continua');
+  darreraAccio = Date.now();
+  desDe = document.visibilityState === 'visible' ? darreraAccio : null;
+  for (const tipus of ['pointerdown', 'keydown']) addEventListener(tipus, accio, { passive: true, capture: true });
+  document.addEventListener('visibilitychange', () => (document.visibilityState === 'hidden' ? buidaTemps() : accio()));
+  addEventListener('pagehide', buidaTemps);
+}
+
+/** Una missió feta (la primera vegada). */
+export function statsMissio(id: string) {
+  envia('missio', id);
+}
