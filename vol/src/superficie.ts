@@ -117,7 +117,7 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t);
 };
 
-// ─── La regió: la Vila Tèbia, el canó del riu i la serralada de la Kessel ──────
+// ─── La regió: Alè, el canó del riu i la serralada de la Kessel ──────
 
 // La vila (`village`: la plataforma, a l'altiplà), la torre de la Kessel (`tower`: punts de vida, uns 6 segons de
 // canons amb la Gavina; l'altura fins a la boca, d'on surt el raig, i el radi de les potes, per xocar-hi).

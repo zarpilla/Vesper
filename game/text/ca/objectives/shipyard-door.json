@@ -9,9 +9,9 @@
       "carry": "La portes a bord. Porta-la a la Juana, a Rovell."
     },
     "bru": {
-      "title": "Troba el Bru a la Vila Tèbia",
+      "title": "Troba el Bru a Alè",
       "hint": "Baixa a la Lluna Tèbia i aterra a la plataforma de la vila.",
-      "job": "El Bru vol aigua per a la Vila: fes l'encàrrec «Aigua per a la Vila», de Rovell, i torna-hi."
+      "job": "El Bru vol aigua per a Alè: fes l'encàrrec «Aigua per a Alè», de Rovell, i torna-hi."
     },
     "code": {
       "title": "El codi de l'antena de l'escull",
@@ -23,7 +23,7 @@
       "Has vingut. Ho sé: la Junta ha votat la drassana i ningú no t'ha dit com s'hi entra.",
       "Doncs ningú no ho sap. Per entrar al túnel sense que ens vegin ens calen tres coses.",
       "Una vàlvula de pressió de les velles, de les que feien servir a la drassana. N'hi ha una en un dipòsit perdut al cinturó.",
-      "El Bru, que hi treballava. Ara viu a la Vila Tèbia. Ell sap com s'obren les comportes.",
+      "El Bru, que hi treballava. Ara viu a Alè. Ell sap com s'obren les comportes.",
       "I el codi que fa servir la Kessel per parlar amb la drassana. L'antena de l'escull de la Gris el repeteix tot el dia. Escolta-la."
     ],
     "wait": [
@@ -40,11 +40,11 @@
     ],
     "bru-ask": [
       "La Juana? Fa anys que no em busca ningú de la Junta.",
-      "Les comportes de la drassana, sí, les vaig muntar jo. Però aquí a la Vila els pous estan secs i tinc la família assedegada.",
+      "Les comportes de la drassana, sí, les vaig muntar jo. Però aquí a Alè els pous estan secs i tinc la família assedegada.",
       "Porta'ns aigua i en parlem. A Rovell sempre hi ha algú que en vol baixar."
     ],
     "bru-wait": [
-      "Encara no ha arribat l'aigua. A Rovell, l'encàrrec «Aigua per a la Vila»."
+      "Encara no ha arribat l'aigua. A Rovell, l'encàrrec «Aigua per a Alè»."
     ],
     "bru-done": [
       "L'aigua ha arribat. Gràcies. Ara t'explico la drassana.",

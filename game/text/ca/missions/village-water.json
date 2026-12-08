@@ -1,23 +1,23 @@
 {
-  "title": "Aigua per a la Vila",
-  "summary": "A la Vila Tèbia fa setmanes que no plou, i els pous s'assequen. Omple els dipòsits de la Mula a Rovell, baixa a la Lluna Tèbia i aterra a la plataforma de la vila. Amb l'aigua, la Mula pesa: a la superfície caurà més de pressa i li costarà pujar.",
+  "title": "Aigua per a Alè",
+  "summary": "A Alè fa setmanes que no plou, i els pous s'assequen. Omple els dipòsits de la Mula a Rovell, baixa a la Lluna Tèbia i aterra a la plataforma de la vila. Amb l'aigua, la Mula pesa: a la superfície caurà més de pressa i li costarà pujar.",
   "objectives": {
     "load": "Aterra a la plataforma 1 de Rovell: hi tens els dipòsits d'aigua",
     "cargo": "Queda't a la plataforma mentre t'omplen els dipòsits",
     "descend": "Baixa a la Lluna Tèbia: acosta-t'hi i entra a l'atmosfera",
-    "land": "Aterra a la plataforma de la Vila Tèbia, la del llum verd. Amb la càrrega, la Mula cau més de pressa",
-    "unload": "Queda't a la plataforma mentre la Vila descarrega l'aigua",
+    "land": "Aterra a la plataforma d'Alè, la del llum verd. Amb la càrrega, la Mula cau més de pressa",
+    "unload": "Queda't a la plataforma mentre a Alè descarreguen l'aigua",
     "climb": "Torna a l'espai: puja fins a dalt de tot"
   },
   "radio": {
-    "control-vw-call": "Rovell a {callsign}: la Vila Tèbia demana aigua. Tenim els dipòsits plens a la plataforma 1, i la Mula a punt.",
-    "berta-vw-hello": "Aquí la Berta, del port de la Vila Tèbia. Aquí fa setmanes que no plou, i els pous ja no s'omplen. Porta'ns l'aigua, si us plau.",
+    "control-vw-call": "Rovell a {callsign}: Alè demana aigua. Tenim els dipòsits plens a la plataforma 1, i la Mula a punt.",
+    "berta-vw-hello": "Aquí la Berta, del port d'Alè. Aquí fa setmanes que no plou, i els pous ja no s'omplen. Porta'ns l'aigua, si us plau.",
     "control-vw-full": "Dipòsits plens. Ara la Mula pesa una mica més del compte: a baix ho notaràs.",
     "iri-vw-heavy": "Amb aquest pes, a la lluna la Mula cau com una pedra. Entra a poc a poc, i fia't de l'altímetre.",
     "vet-vw-clouds": "Hi ha pols a l'aire, i de lluny no s'hi veu gaire. Busca el llum verd de la plataforma.",
     "berta-vw-see": "T'esperem a la plataforma del llum verd, al mig de la vila. Frena abans d'arribar-hi, i baixa recte.",
     "berta-vw-slow": "Amb calma. A prop de terra, els propulsors t'aguanten: quan siguis a sobre de la plataforma, deixa't caure a poc a poc.",
-    "berta-vw-landed": "Ja hi ets. Benvinguda a la Vila Tèbia. No t'aixequis encara: buidem els dipòsits.",
+    "berta-vw-landed": "Ja hi ets. Benvinguda a Alè. No t'aixequis encara: buidem els dipòsits.",
     "berta-vw-thanks": "Tot buit. Aigua per a tres setmanes, si no la malbaratem. Gràcies, {callsign}.",
     "iri-vw-up": "Ja pots tornar a pujar. Sense l'aigua, la Mula t'obeirà més.",
     "iri-vw-space": "Ja ets a dalt. Torna a una estació, que t'hi paguen."

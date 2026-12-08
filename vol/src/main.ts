@@ -1093,7 +1093,7 @@ class Game {
         return { doneCount: bs.filter((b) => b.done).length, total: bs.length };
       },
       onSurface: (planet) => this.atm.inside && planet === this.atm.planet,
-      // (ara, a la superfície només hi ha la plataforma de la Vila Tèbia)
+      // (ara, a la superfície només hi ha la plataforma d'Alè)
       landedSurface: (place) => (place === 'village' && this.atm.inside ? (this.atm.sup?.onPad ?? 0) : 0),
       newPhase: (run) => {
         this.lastSeen = this.now;

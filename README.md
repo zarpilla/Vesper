@@ -187,10 +187,10 @@ comu.py. El joc no hi deixa passar les naus, i també tallen la vista i els tret
 - **El fons**: un render de cada estació per dins, 1920×1080, amb la plataforma buida a l'esquerra (`game/hangars/`;
   a [game/stations.json](game/stations.json), `background` i `pad`, on és a la imatge, perquè la nau en 3D s'hi
   posi al damunt). El del Moll 7 és el pla `hangar` de [intro/blender/moll.py](intro/blender/moll.py); els de Rovell
-  i el far, i els dos de la Vila Tèbia (`vila` i `vila-seca`), [intro/blender/hangars.py](intro/blender/hangars.py).
+  i el far, i els dos d'Alè (`vila` i `vila-seca`), [intro/blender/hangars.py](intro/blender/hangars.py).
   Tots: `intro/blender/render_hangars.sh` (uns minuts cada un). Les persones hi són petites i fora de la plataforma.
 - **Els llocs de la superfície**: una estació amb `surface` (el planeta) és un lloc on s'aterra a la superfície, com la
-  Vila Tèbia (`village`): no té plataformes a l'espai (`pads` buit), `place` és el planeta (per al mapa), i l'hangar
+  Alè (`village`): no té plataformes a l'espai (`pads` buit), `place` és el planeta (per al mapa), i l'hangar
   s'obre en aterrar a la plataforma de la vila. `backgroundDry` és el fons quan el planeta és sec. Les feines del seu
   tauler comencen en enlairar-te de la vila (`meet`, el planeta, per si hi tornes des de l'espai); en una de tornada, la
   plataforma de la vila també compta per cobrar. No hi ha simulador.

@@ -12,14 +12,14 @@
     "entry": "Entrada a l'atmosfera",
     "enterPrompt": "{planet} · {how} per entrar a l'atmosfera",
     "entering": "Entrant a l'atmosfera…",
-    "objective": "Lluna Tèbia · aterra a la plataforma de la Vila Tèbia",
+    "objective": "Lluna Tèbia · aterra a la plataforma d'Alè",
     "crashed": "T'has estavellat: tornes a dalt",
     "leaving": "Sortint a l'espai…"
   },
   "surface": {
-    "village": "Vila Tèbia",
+    "village": "Alè",
     "takingOff": "Enlairant…",
-    "onPad": "A la plataforma de la Vila Tèbia · W per enlairar-te · per tornar a l'espai, puja per sobre dels núvols",
+    "onPad": "A la plataforma d'Alè · W per enlairar-te · per tornar a l'espai, puja per sobre dels núvols",
     "onGround": "A terra · W per enlairar-te",
     "outside": "Més enllà no: gira, o puja per tornar a l'espai",
     "hover": "Suspensió · altura {alt} m · vertical {vs} m/s · amunt/avall per pujar i baixar",
