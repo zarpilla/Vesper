@@ -137,6 +137,23 @@ rotul('anunci3', 'PLUJA A FUTURS', (AX - 4.0, YB - 0.62, 10.9), 0.7, ANUNCI_TEXT
 OR = mat('or', '#f0c050', 0.3, 0.6, '#f0b040', 3)
 esfera('anunci_gota', (AX + 3.3, YB - 0.9, 11.9), 0.9, OR)
 cilindre('anunci_gota_punta', (AX + 3.3, YB - 0.9, 12.15), (AX + 3.3, YB - 0.9, 14.2), 0.86, OR, 24, r2=0.0)
+# I la Confraria hi ha dit la seva: «AIRE» tapat amb esprai negre i, a sobre, «LLADRES» en menta, a mà (cada lletra
+# una mica torta), amb regalims: s'hi llegeix «LLADRES KESSEL». La pintura brilla una mica: si no, de lluny no es veu.
+rnd = random.Random(7)     # el seu propi: que la resta de l'escena no canviï
+ESPRAI = mat('esprai', '#0c0c0e', 0.95)
+PINTADA = mat('pintada', '#8ff8dc', 0.9, 0, '#7ef0d0', 2.5)
+for k in range(6):          # la taca, feta de passades
+    caixa(f'esprai{k}', (AX - 1.3 + rnd.uniform(-0.3, 0.3), YB - 0.66 - 0.005 * k, 14.45 + rnd.uniform(-0.35, 0.35)),
+          (6.6 + rnd.uniform(-0.6, 0.4), 0.01, 0.75), ESPRAI, rot=(0, math.radians(rnd.uniform(-4, 4)), 0))
+x = AX - 4.35
+for k, lletra in enumerate('LLADRES'):
+    z = 14.45 + rnd.uniform(-0.12, 0.12)
+    r = rotul(f'pintada{k}', lletra, (x, YB - 0.72, z), 1.45 + rnd.uniform(-0.08, 0.12), PINTADA,
+              rot=(math.pi / 2, math.radians(rnd.uniform(-8, 8)), 0), align='LEFT', extrude=0.0)
+    r.data.offset = 0.035   # traç gruixut
+    if k in (1, 3, 5):      # regalims
+        caixa(f'regalim{k}', (x + 0.35, YB - 0.73, z - 1.1), (0.08, 0.01, 0.6 + rnd.uniform(0, 0.5)), PINTADA)
+    x += 0.95 if lletra != 'L' else 0.8
 
 # ─── Fora: Terra-2 ───────────────────────────────────────────────────────────
 caixa('desert', (0, YB + 3000, -1), (8000, 6000, 1.6), SORRA)
@@ -396,5 +413,24 @@ if PLA == 'hangar':
     scene.render.use_motion_blur = False
     bpy.ops.render.render(write_still=True)
     print('HANGAR ->', scene.render.filepath)
+elif '--on-es-veu' in sys.argv:
+    # Quins fotogrames veuen l'anunci (dins el quadre i sense res al davant): els únics que cal refer si es toca.
+    scene = C.scene
+    punts = [Vector((AX + dx, YB - 0.8, 13 + dz)) for dx in (-4.4, -2, 0, 2, 4.4) for dz in (-2.9, 0, 2.9)]
+    veu = []
+    for f in range(1, DUR + 1):
+        scene.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        o = cam.matrix_world.translation
+        for p in punts:
+            v = world_to_camera_view(scene, cam, p)
+            if not (0 <= v.x <= 1 and 0 <= v.y <= 1 and v.z > 0):
+                continue
+            d = p - o
+            tocat, loc, *_ = scene.ray_cast(dg, o, d.normalized(), distance=d.length - 1.0)
+            if not tocat:
+                veu.append(f)
+                break
+    print('ES VEU:', ' '.join(map(str, veu)))
 else:
     renderitza(PLA, 1, DUR)
