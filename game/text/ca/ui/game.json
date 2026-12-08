@@ -158,7 +158,13 @@
     "approach": "Mànega: {m} m · velocitat {v}{relative} (cal menys de {vmax}) · {align}",
     "relative": " respecte a la Cantimplora",
     "aligned": "ben encarada",
-    "align": "encara-la: el morro cap a la mànega"
+    "goBehind": "posa't darrere la cistella, als llums, i entra-hi de cara a la mànega",
+    "turn": {
+      "left": "gira el morro a l'esquerra",
+      "right": "gira el morro a la dreta",
+      "up": "aixeca el morro",
+      "down": "abaixa el morro"
+    }
   },
   "tow": {
     "attach": "{how} per enganxar {thing} al cable",

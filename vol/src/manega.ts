@@ -25,6 +25,10 @@ export class Hose {
   private readonly ringMat: THREE.MeshBasicMaterial;
   private readonly glow: THREE.Sprite;
   private readonly tubeMat: THREE.MeshStandardMaterial;
+  /** El camí d'entrada: llums enrere de la boca, al llarg de la mànega (on cal posar-se per entrar-hi recta). */
+  private readonly guideLights: THREE.Sprite[] = [];
+  /** Si s'han de veure les llums del camí d'entrada (quan la fase demana acoblar-s'hi). */
+  guide = false;
   private readonly curve = new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]);
   private readonly anchorL: THREE.Vector3;
   private readonly restL: THREE.Vector3;
@@ -73,6 +77,20 @@ export class Hose {
     this.glow.position.z = 4.2;
     this.basket.add(this.glow);
     this.group.add(this.basket);
+    for (let k = 0; k < 6; k++) {
+      const g = glowSprite('#7ef0d0', 3.4, 0.8);
+      g.visible = false;
+      this.guideLights.push(g);
+      this.group.add(g);
+    }
+  }
+
+  /**
+   * A la vista de cabina, la càmera no pot entrar dins la cistella (es veia l'interior del con tapant mitja pantalla):
+   * si l'ull hi és a tocar, la cistella s'amaga. `eye` null (vista de fora): sempre visible.
+   */
+  hideNear(eye: THREE.Vector3 | null) {
+    this.basket.visible = !eye || eye.distanceTo(this.basket.localToWorld(new THREE.Vector3(0, 0, 2.1))) > 5.5;
   }
 
   update(dt: number, t: number) {
@@ -116,6 +134,15 @@ export class Hose {
     }
     this.pos.needsUpdate = true;
     this.tube.geometry.computeVertexNormals();
+
+    // El camí d'entrada: llums que s'encenen cap a la boca, cada vegada més lluny enrere.
+    this.guideLights.forEach((g, k) => {
+      g.visible = this.guide && this.attached === null;
+      if (!g.visible) return;
+      g.position.copy(this.tip).addScaledVector(this.dir, -(9 + k * 7));
+      const ph = (((t * 1.6 - (5 - k) / 6) % 1) + 1) % 1;
+      g.material.opacity = 0.25 + 0.65 * Math.max(0, 1 - Math.abs(ph - 0.5) * 3);
+    });
 
     // La llum: menta quan espera, groga i batent quan passa l'aire.
     if (this.attached !== null) {

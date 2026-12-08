@@ -158,7 +158,13 @@
     "approach": "Hose: {m} m · speed {v}{relative} (you need less than {vmax}) · {align}",
     "relative": " relative to the Canteen",
     "aligned": "well lined up",
-    "align": "line up: nose towards the hose"
+    "goBehind": "get behind the basket, on the lights, and go in facing the hose",
+    "turn": {
+      "left": "turn the nose left",
+      "right": "turn the nose right",
+      "up": "pull the nose up",
+      "down": "push the nose down"
+    }
   },
   "tow": {
     "attach": "{how} to hook {thing} to the cable",

@@ -2859,6 +2859,7 @@ class Game {
     const ac = findCond(this.fq, 'dock');
     let warning: string | null = null;
     for (const [nameText, m] of this.hoses) {
+      m.guide = ac?.dock === nameText && p.alive;
       const nose = p.pos.clone().addScaledVector(p.forward(), 3.6);
       if (m.attached !== null) {
         // Enganxada: la nau segueix la mànega, amb el morro dins la cistella i mirant cap a la mànega (`dir`).
@@ -2894,11 +2895,23 @@ class Game {
           v: Math.round(rel),
           relative: m.ship.speed > 1 ? t('ui.game.hose.relative') : '',
           vmax,
-          align: t(align > 0.8 ? 'ui.game.hose.aligned' : 'ui.game.hose.align'),
+          align: align > 0.8 ? t('ui.game.hose.aligned') : this.hoseTurn(m, nose),
         });
       }
     }
     return warning;
+  }
+
+  /**
+   * Què ha de fer per encarar la cistella: si és a la banda de davant (o de costat), anar a darrere, als llums del camí
+   * d'entrada; si ja hi és, cap on girar el morro.
+   */
+  private hoseTurn(m: Hose, nose: THREE.Vector3): string {
+    const behind = nose.clone().sub(m.tip).dot(m.dir) < -1 || nose.distanceTo(m.tip) < 4;
+    if (!behind) return t('ui.game.hose.goBehind');
+    const l = m.dir.clone().applyQuaternion(this.player.obj.quaternion.clone().invert());
+    const key = Math.abs(l.x) > Math.abs(l.y) ? (l.x > 0 ? 'right' : 'left') : l.y > 0 ? 'up' : 'down';
+    return t(`ui.game.hose.turn.${key}`);
   }
 
   private get how() {
@@ -3156,6 +3169,7 @@ class Game {
       cam.position.lerp(new THREE.Vector3(c.x + Math.sin(a) * 34, c.y + 12, c.z + Math.cos(a) * 34), 1 - Math.exp(-dt * 2));
       cam.lookAt(c);
     }
+    for (const m of this.hoses.values()) m.hideNear(cockpit ? this.eye : null);
     if (this.shake > 0.01) {
       cam.position.add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(this.shake));
       this.shake *= Math.exp(-dt * 6);
