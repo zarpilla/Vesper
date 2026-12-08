@@ -297,7 +297,7 @@ if PLA == 'moll':
     # Vet, dretes, fent-la petar; la pilot nova entra caminant des del fons, a contrallum, amb el casc a la mà, i
     # s'atura a prop d'elles, que la miren i fan que sí amb el cap (sense grans salutacions). La narradora: «Terra-2.
     # Moll 7. Aquí la Confraria dels Fars arregla naus amb el que pot.» (1 s), «L'Iri i la Vet ja no porten aigua. Ara volen per la
-    # Confraria.» (7,3 s) i «Només els faltava una pilot.» (12 s). Són persones de debò (persones.py: Rocketbox).
+    # Confraria.» (7,3 s) i «La pilot nova acaba d'arribar. Ets tu.» (12 s). Són persones de debò (persones.py: Rocketbox).
     import persones as P
     for p in (pi_, pv, pp):
         p.arrel.location = (0, 500, 0)

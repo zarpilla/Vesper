@@ -23,7 +23,7 @@ const LINES: { shot: string; a: number; lasts: number; text: string }[] = [
   { shot: 'draga', a: 0.5, lasts: 4.6, text: 'intro.3' },
   { shot: 'moll', a: 1.0, lasts: 5.8, text: 'intro.4' },
   { shot: 'moll', a: 7.3, lasts: 4.2, text: 'intro.5' },
-  { shot: 'moll', a: 12.0, lasts: 3.6, text: 'intro.6' },
+  { shot: 'moll', a: 12.0, lasts: 4.0, text: 'intro.6' },
 ];
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
