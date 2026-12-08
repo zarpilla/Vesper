@@ -218,12 +218,30 @@ body.mapopen #hud { visibility: hidden; }
 #hgradio { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(12, 9, 34, 0.94); border: 1px solid var(--lila, #b9aeff); border-left: 4px solid var(--lila, #b9aeff); border-radius: 8px; padding: 26px 16px 12px; cursor: pointer; backdrop-filter: blur(3px); box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(185, 174, 255, 0.25); }
 #hgradio::before { content: "● Ràdio de l'estació"; position: absolute; left: 16px; top: 7px; font: 700 11px 'IBM Plex Sans', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lila, #b9aeff); animation: mes 2s infinite; }
 #hgradio.person::before { content: "● A l'hangar"; }
-#hgradio.call { animation: crida 0.5s 3; }
+#hgradio.call, #hgradio.speaking.call { animation: crida 0.5s 3; }
 @keyframes crida { 50% { border-color: var(--light); box-shadow: 0 0 0 3px var(--light); } }
 #hgrtext { margin: 0; font-size: 17px; line-height: 1.45; padding-right: 18px; }
 #hgrtext b { font-family: var(--display); font-size: 18px; }
 #hgrtext .narrator { font-style: italic; color: var(--ink); opacity: 0.85; }
-#hgradio.more::after { content: "▸"; position: absolute; right: 12px; bottom: 8px; color: var(--light); animation: mes 1s infinite; }
+#hgradio.more::after { content: "Clic per continuar ▸"; position: absolute; right: 12px; bottom: 6px; font: 600 12px 'IBM Plex Sans', sans-serif; letter-spacing: 0.04em; color: var(--light); animation: mes 1.4s infinite; }
+#hgradio.more { padding-bottom: 24px; }
+/* Qui parla: la vora i la lluïssor agafen el seu color, i l'ona es mou mentre «parla» (encara no hi ha veus). */
+#hgradio { border-left-color: var(--who, var(--lila, #b9aeff)); transition: border-left-color 0.2s; }
+#hgradio.speaking { animation: parla 0.9s ease-in-out infinite; }
+@keyframes parla { 50% { box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6), 0 0 26px color-mix(in srgb, var(--who, #b9aeff) 55%, transparent); } }
+#hgradio.line #hgrtext { animation: linia 0.35s ease-out; }
+@keyframes linia { from { opacity: 0.2; transform: translateY(4px); } }
+#hgrtext .unsaid { color: transparent; }
+#hgrwave { position: absolute; right: 14px; top: 6px; display: flex; align-items: center; gap: 3px; height: 18px; }
+#hgrwave i { width: 4px; height: 4px; border-radius: 2px; background: var(--who, var(--lila, #b9aeff)); opacity: 0.45; transition: height 0.2s, opacity 0.2s; }
+#hgradio.speaking #hgrwave i { opacity: 1; animation: ona 0.5s ease-in-out infinite alternate; }
+#hgradio.speaking #hgrwave i:nth-child(2) { animation-delay: -0.15s; animation-duration: 0.4s; }
+#hgradio.speaking #hgrwave i:nth-child(3) { animation-delay: -0.3s; animation-duration: 0.55s; }
+#hgradio.speaking #hgrwave i:nth-child(4) { animation-delay: -0.1s; animation-duration: 0.45s; }
+#hgradio.speaking #hgrwave i:nth-child(5) { animation-delay: -0.25s; animation-duration: 0.35s; }
+@keyframes ona { from { height: 4px; } to { height: 18px; } }
+#hgradio.person #hgrwave { display: none; }
+@media (prefers-reduced-motion: reduce) { #hgradio.speaking, #hgradio.line #hgrtext, #hgradio.speaking #hgrwave i { animation: none; } }
 #hgrops { display: flex; flex-wrap: wrap; gap: 6px; }
 #hgrops:not(:empty) { margin-top: 8px; }
 #hgrops .hgbtn { font: 600 15px 'IBM Plex Sans', sans-serif; text-align: left; }

@@ -127,16 +127,18 @@ export class Conversations {
   private pending: Line[] = [];
   private after: (() => void) | null = null;
   private choosing: string | null = null;
+  /** La línia que s'està escrivint (lletra a lletra, com si parlés: encara no hi ha veus). */
+  private typing: { shown: HTMLElement; rest: HTMLElement; text: string; at: number; timer: number } | null = null;
   /** Valors de més per als textos ({nau}). */
   vars: Record<string, string> = {};
 
   constructor(private readonly host: ConversationHost) {
-    $('hgradio').addEventListener('click', () => this.advance());
+    $('hgradio').addEventListener('click', () => this.tap());
     addEventListener('keydown', (e) => {
       if (!this.active || $('hangar').classList.contains('hidden')) return;
       if ((e.key === ' ' || e.key === 'Enter') && !this.choosing) {
         e.preventDefault();
-        this.advance();
+        this.tap();
       }
       const k = Number(e.key);
       if (this.choosing && k >= 1) {
@@ -168,7 +170,27 @@ export class Conversations {
     this.pending = [];
     this.after = null;
     this.choosing = null;
+    this.endTyping();
     $('hgradio').classList.add('hidden');
+  }
+
+  /** Clic o tecla: si encara parla, acaba la línia; si no, la següent. */
+  private tap() {
+    if (this.typing) this.endTyping();
+    else this.advance();
+  }
+
+  /** Acaba d'escriure la línia de cop (i ja es pot passar a la següent). */
+  private endTyping() {
+    const w = this.typing;
+    if (!w) return;
+    clearInterval(w.timer);
+    this.typing = null;
+    w.shown.textContent = w.text;
+    w.rest.textContent = '';
+    const r = $('hgradio');
+    r.classList.remove('speaking');
+    if (!this.choosing) r.classList.add('more');
   }
 
   private next() {
@@ -226,6 +248,7 @@ export class Conversations {
 
   /** La línia següent (clic a la franja, espai o retorn). */
   advance() {
+    this.endTyping();
     if (this.choosing || !this.currentConv) return;
     const l = this.pending.shift();
     if (!l) {
@@ -245,10 +268,37 @@ export class Conversations {
       p.append(b);
     }
     const s = document.createElement('span');
-    s.textContent = this.text(text);
     if (!who) s.className = 'narrator';
+    const full = this.text(text);
+    // La part encara no dita hi és, però transparent: la franja no canvia d'alçada mentre parla.
+    const shown = document.createElement('span');
+    const rest = document.createElement('span');
+    rest.className = 'unsaid';
+    s.append(shown, rest);
     p.append(s);
-    $('hgradio').classList.add('more');
+    const r = $('hgradio');
+    r.style.setProperty('--who', q?.color ?? '#b9aeff');
+    r.classList.remove('more', 'line');
+    void r.offsetWidth;
+    r.classList.add('line');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      shown.textContent = full;
+      r.classList.add('more');
+      return;
+    }
+    r.classList.add('speaking');
+    shown.textContent = '';
+    rest.textContent = full;
+    const w = { shown, rest, text: full, at: 0, timer: 0 };
+    // Pel rellotge, no pels tocs: si el joc va carregat, la línia no s'eternitza.
+    const t0 = performance.now();
+    w.timer = window.setInterval(() => {
+      w.at = Math.min(full.length, Math.floor(((performance.now() - t0) / 1000) * 55));
+      shown.textContent = full.slice(0, w.at);
+      rest.textContent = full.slice(w.at);
+      if (w.at >= full.length) this.endTyping();
+    }, 30);
+    this.typing = w;
   }
 
   private choice(nodeId: string) {
