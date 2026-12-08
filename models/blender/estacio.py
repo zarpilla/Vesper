@@ -1,4 +1,4 @@
-"""L'Estació Rovell: l'estació de la Junta a l'òrbita de Ferrum, on paren els miners. Vegeu comu.py.
+"""L'Estació Rovell: l'estació de la Confraria a l'òrbita de Ferrum, on paren els miners. Vegeu comu.py.
 
 Un pal llarg (dret: Z amunt), l'anell de la gent que gira, les ales de plaques al cim, els dipòsits de mineral a sota
 i, a la banda de davant (+Y, cap on mira la boca), el moll: una nau gran oberta per davant amb tres plataformes
@@ -32,7 +32,7 @@ lathe('pal', [(0, -150), (16, -150), (22, -140), (22, -96), (26, -94), (26, 96),
       CASC, segs=12, up=True)
 for i, z in enumerate((-120, -40, 10, 80, 130)):
     lathe(f'cercol{i}', [(27, z - 2), (27, z + 2)], FOSC, segs=12, up=True)
-# Una franja de la Junta (menta), i finestres petites al pal.
+# Una franja de la Confraria (menta), i finestres petites al pal.
 lathe('franja', [(26.4, 30), (26.4, 34)], JUNTA, segs=12, up=True)
 for k in range(12):
     a = 2 * math.pi * (k + 0.5) / 12

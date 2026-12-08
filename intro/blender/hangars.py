@@ -150,7 +150,7 @@ if PLA == 'rovell':
         for k, z in enumerate((3.8, 4.5, 12.5)):
             cilindre(f'tub{s}{k}', (x - s * (1.0 + 0.3 * k), Y0, z), (x - s * (1.0 + 0.3 * k), YB, z), 0.25 - 0.03 * k, ACER if k % 2 else BIGA, 12)
     rotul('rotul', 'ROVELL', (0, Y0 + 0.1, 17), 5.0, STENCIL, rot=(math.pi / 2, 0, math.pi), extrude=0.02)
-    rotul('rotul2', 'ESTACIÓ DE LA JUNTA · ÒRBITA DE FERRUM', (0, Y0 + 0.1, 13.4), 1.1, STENCIL, rot=(math.pi / 2, 0, math.pi), extrude=0.01)
+    rotul('rotul2', 'ESTACIÓ DE LA CONFRARIA · ÒRBITA DE FERRUM', (0, Y0 + 0.1, 13.4), 1.1, STENCIL, rot=(math.pi / 2, 0, math.pi), extrude=0.01)
     # Les llums de sodi penjades, i les balises vermelles de la boca.
     for x, y in ((-14, 14), (12, 22), (-10, 48), (14, 66), (-4, 80)):
         cilindre(f'cable{x}{y}', (x, y, HZ - 1), (x, y, 12), 0.03, BIGA, 6)

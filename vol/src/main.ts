@@ -227,7 +227,7 @@ class Game {
   private scene: Mission | null = null;
   private route: string | null = null;
   private pieces: string | null = null;
-  /** Les naus de la Junta que esperen (la Cantimplora): s'hi xoca, i porten la mànega. */
+  /** Les naus de la Confraria que esperen (la Cantimplora): s'hi xoca, i porten la mànega. */
   private readonly parked: { ship: Ship; name: string; orbit?: { centre: THREE.Vector3; radius: number; v: number; a: number } }[] = [];
   readonly hoses = new Map<string, Hose>();
   readonly objects = new Map<string, LiveObject>();
@@ -775,7 +775,7 @@ class Game {
     this.placeTargets(m);
   }
 
-  /** Les naus de la Junta que esperen: les que volen fan voltes. */
+  /** Les naus de la Confraria que esperen: les que volen fan voltes. */
   private updateParked(dt: number) {
     for (const p of this.parked) {
       const o = p.orbit;
@@ -911,7 +911,7 @@ class Game {
   private readonly listenT = new Map<string, number>();
   /** El que es troba volant (vegeu descobertes.ts): les gotes, les gravacions i les entrades dels racons. */
   private found: { drops: Map<string, Find>; recs: Map<string, Find>; corners: Map<string, CornerMark>; sights: Map<string, Find> } | null = null;
-  /** Els fars apagats de la Junta vella (vegeu fars.ts): la roca hi és sempre; la plataforma, a world.pads. */
+  /** Els fars apagats de la Confraria vella (vegeu fars.ts): la roca hi és sempre; la plataforma, a world.pads. */
   readonly lighthouses = LIGHTHOUSES.map((d) => new Lighthouse(d));
   private scanPing = 0;
   /** Fins quan dura el compte enrere de l'inici (la nau va recta i no es pot governar). */
@@ -2088,7 +2088,7 @@ class Game {
 
   /**
    * Les troballes de la superfície (`finds` de game/surfaces/<planeta>.json), sense missió: les gotes (passant-hi a
-   * tocar), les gravacions (E) i l'antena de la Junta, que s'encén aterrant al seu costat; encesa, el visor marca el que
+   * tocar), les gravacions (E) i l'antena de la Confraria, que s'encén aterrant al seu costat; encesa, el visor marca el que
    * encara no has trobat. Torna l'avís de sota (que mana), la pista (que s'hi afegeix) i les marques.
    */
   private surfaceFinds(sup: Surface, dt: number, active: boolean): { warning: string | null; hint: string | null; marks: { pos: THREE.Vector3; label: string; cls: string }[] } {
@@ -2272,7 +2272,7 @@ class Game {
 
   /**
    * T'han destruït en un control: la Kessel es queda la nau (torna quan acabis una missió, o pagant a l'hangar). La
-   * Junta et porta a l'estació més propera on tinguis una altra nau; si no en tens cap, al Moll 7, amb una Bessona.
+   * Confraria et porta a l'estació més propera on tinguis una altra nau; si no en tens cap, al Moll 7, amb una Bessona.
    */
   private capture() {
     const p = this.player, lost = activeShip(season);
@@ -2440,7 +2440,7 @@ class Game {
         }
         f?.update(dt, this.now);
         const z = this.world.places[n.zone ?? n.place!] ?? l;
-        // (amb l'escàner de la Junta, de més lluny; dins una tempesta, gens)
+        // (amb l'escàner de la Confraria, de més lluny; dins una tempesta, gens)
         const reach = Math.max(z.radius * 1.2, 200) * (1 + this.extras.scan);
         if (this.storm) {
           if (d < reach) scan = { text: t('ui.notebook.scanStorm'), k: 0, hot: false };
@@ -2799,7 +2799,7 @@ class Game {
     return best;
   }
 
-  /** Tapa la boca d'una xucladora (escuma de la Junta): ja no xucla, i se'n va. */
+  /** Tapa la boca d'una xucladora (escuma de la Confraria): ja no xucla, i se'n va. */
   private cap(s: Ship) {
     this.so.cap();
     s.capped = true;
@@ -3303,7 +3303,7 @@ class Game {
   }
 
   /**
-   * Per on ha passat la Draga (al mapa): creix amb cada missió de la història, fins que la Junta la para. Amb «Vuit
+   * Per on ha passat la Draga (al mapa): creix amb cada missió de la història, fins que la Confraria la para. Amb «Vuit
    * vàlvules» (`draga`) es fa petita, i amb «La gola» (`maw`) ja no hi és.
    */
   private dryFront(): { pos: THREE.Vector3; radius: number } | null {
@@ -3408,7 +3408,7 @@ class Game {
       if (season.accepted === m.id) season.accepted = null;
       if (!late && season.progress) delete season.progress[m.id];
       if (!isJob(m)) season.next = m.number + 1;
-      // Les naus que tenia la Kessel tornen (la Junta les ha recuperat): al Moll 7.
+      // Les naus que tenia la Kessel tornen (la Confraria les ha recuperat): al Moll 7.
       for (const n of season.fleet.filter((x) => x.at === 'draga')) {
         n.at = 'moll7';
         returnTrip = shipName(n.cls);

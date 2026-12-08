@@ -1,4 +1,4 @@
-"""La Tortuga: la nau gran de la Junta (proposta 3 de la tasca 945). Un mòdul de comandament al davant, una biga de gelosia
+"""La Tortuga: la nau gran de la Confraria (proposta 3 de la tasca 945). Un mòdul de comandament al davant, una biga de gelosia
 llarga amb sis dipòsits d'aigua esfèrics penjats i el bloc de motors al final. No cap a les plataformes: s'amarra a fora.
 Porta la mànega (la marca `manega`)."""
 import math

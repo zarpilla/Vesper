@@ -10,13 +10,13 @@
     "return": "Torna amb la Juana al far de Ferrum i aterra a la plataforma"
   },
   "radio": {
-    "juana-b-hello": "Bon dia, {callsign}. Sóc la Juana, de la Junta. Avui mesurem aire.",
-    "iri-b-juana": "La Juana va fundar la Junta amb en Ramon. Fa quatre anys, la vam ajudar a fer ploure.",
+    "juana-b-hello": "Bon dia, {callsign}. Sóc la Juana, de la Confraria dels Fars. Avui mesurem aire.",
+    "iri-b-juana": "La Juana va fundar la Confraria amb en Ramon. Fa quatre anys, la vam ajudar a fer ploure.",
     "juana-b-measure": "Tres punts a la Lluna Tèbia. Jo mesuro; tu vigila, i no t'allunyis.",
     "juana-b-point1": "Primer punt. Quedeu-vos a prop mentre mesuro.",
     "iri-b-guards": "Guardes de la Draga. Ens miren.",
     "iri-b-no-shot": "Ni un tret, {callsign}. Com el primer dia: mirem, i ens en recordem.",
-    "kessel-b-free": "Bon dia, Junta. Mesurar és gratuït. De moment.",
+    "kessel-b-free": "Bon dia, Confraria. Mesurar és gratuït. De moment.",
     "juana-b-datum1": "Aire a 0,9 atmosferes. Fa sis mesos n'hi havia 1,1. I ni un núvol.",
     "iri-b-next": "El segon punt és al costat del raig. Allà on xuclen.",
     "juana-b-beam": "Ja hi som. No us acosteu més al raig: s'ho empassa tot.",
@@ -28,11 +28,11 @@
     "iri-b-beam": "Se'n queden l'aigua. L'aire, el llencen. Sortim d'aquí.",
     "juana-b-up": "L'últim punt, a dalt. Allà l'aire hauria de ser el més net.",
     "juana-b-datum3": "0,6. Encara en queda. Per ara.",
-    "juana-b-data": "Ja tinc les dades. Amb això, la Junta pot demostrar que la Kessel buida les llunes.",
+    "juana-b-data": "Ja tinc les dades. Amb això, la Confraria pot demostrar que la Kessel buida les llunes.",
     "iri-b-and-after": "I després?",
     "juana-b-listening": "Després, que ens escoltin. Sempre és la part difícil.",
-    "kessel-b-thanks": "Gràcies per les dades, Junta. Ens estalvieu un estudi.",
+    "kessel-b-thanks": "Gràcies per les dades, Confraria. Ens estalvieu un estudi.",
     "iri-b-us-has-said": "...Ens ha donat les gràcies. Això no m'agrada gens.",
-    "juana-b-call": "Aquí la Juana, de la Junta. Necessito escorta per anar a la Lluna Tèbia. Us espero al camí."
+    "juana-b-call": "Aquí la Juana, de la Confraria. Necessito escorta per anar a la Lluna Tèbia. Us espero al camí."
   }
 }

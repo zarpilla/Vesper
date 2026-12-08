@@ -1,6 +1,6 @@
 Joc d'espai en 3D al sistema de **Vesper**, quatre anys després d'[Aigua Verne](../aigua-verne/README.md): Kessel S.A., amb
 els diners dels inversors del Magnat, ha comprat els drets de l'aire; la seva Draga xucla l'aire de les llunes i apaga
-els fars de la Junta. La jugadora és una pilot nova; l'Iri i la Vet volen
+els fars de la Confraria dels Fars. La jugadora és una pilot nova; l'Iri i la Vet volen
 amb ella. Sense combat entre jugadors. La proposta sencera: [docs/idea-aire-kessel.html](docs/idea-aire-kessel.html).
 
 Ara mateix és un **prototip** amb les deu missions de la temporada 1, «Respira», i vuit encàrrecs de les estacions.
@@ -11,7 +11,7 @@ i se'n va. La Vespa té un fibló que apaga els motors uns segons, i es pot fer 
 són **de disparar** (`armes`): els canons van lliures i hi ha coses de la Kessel per destruir (hangars, antenes, les
 bombes i la gola de la Draga). A les màquines, mai a les persones.
 
-**La temporada és un viatge, d'estació en estació.** Hi ha tres estacions de la Junta: el **Moll 7** (a l'òrbita de
+**La temporada és un viatge, d'estació en estació.** Hi ha tres estacions de la Confraria: el **Moll 7** (a l'òrbita de
 Terra-2, la base, on comença tot), l'**Estació Rovell** (Ferrum) i el **far de Ferrum**. Quan hi aterres (sense
 cap missió en marxa, el raig d'aproximació també t'hi porta), s'obre l'**hangar** ([hangar.ts](vol/src/hangar.ts)):
 la nau en 3D damunt de la plataforma (al fons, un render de l'estació per dins), les teves naus, les que et deixa
@@ -25,7 +25,7 @@ fetes (amb quina nau i quan), les que hi ha a cada estació i les que encara no.
 
 Quan viatges lluny de les estacions (després de «Bombones»), la Kessel pot fer-te un **control**: tres guardes que et
 cacen. Te'n lliures si t'amagues prou estona o aterres. Si et destrueixen, et **capturen la nau** (amb els mòduls):
-la Junta et porta a l'estació més propera on tinguis una altra nau (o al Moll 7, amb una Bessona), i la recuperes
+la Confraria et porta a l'estació més propera on tinguis una altra nau (o al Moll 7, amb una Bessona), i la recuperes
 quan acabis una missió o pagant 80 ₡ a l'hangar.
 
 La partida es guarda al navegador (`vesper.season`: missions, flota, inventari, diari; vegeu
@@ -67,7 +67,7 @@ l'escull, després de la drassana).
 
 - **1 · Quatre anys després** (`quatre-anys`): després de la intro, comença a l'hangar del Moll 7 de Terra-2, on, per
   la ràdio, tries l'indicatiu i la Vet et deixa una cosa «per si de cas». Després, seguir la Cantimplora pels anells
-  del corredor de la Junta. *Girar i accelerar.*
+  del corredor de la Confraria. *Girar i accelerar.*
 - **2 · Per si de cas** (`per-si-de-cas`): sis peces per a la Vet entre les roques del cinturó, i acoblar-se a la
   mànega de repostatge de la Cantimplora, a poc a poc. *Precisió i frenar.*
 - **3 · Bombones** (`bombones`): escortar la Juana mentre mesura l'aire de la Lluna Tèbia, amb l'Iri. Les guardes de la
@@ -164,8 +164,8 @@ RENDER=1 npm run models -w vesper     # i també un render de cada un (models/<n
 | Guarda | [guarda.py](models/blender/guarda.py) | El caça de la Draga |
 | Far | [far.py](models/blender/far.py) | El far de Ferrum, amb l'anell que gira i la plataforma d'aterrar (`pad`) |
 | La Cantimplora | [cantimplora.py](models/blender/cantimplora.py) | La nau de l'Iri i la Vet (les proporcions del model canònic d'Aigua Verne). A la missió 1, la guia; a les altres, la mànega de repostatge; i al hangar de Terra-2 |
-| Estació Rovell | [estacio.py](models/blender/estacio.py) | L'estació de la Junta a l'òrbita de Ferrum (i el Moll 7 de Terra-2: el mateix model, amb el rètol `nom_moll7`): el pal, l'anell que gira i el moll amb tres plataformes (`pad1..3`, `boca_moll`) |
-| La flota | [falzia.py](models/blender/falzia.py), [llavor.py](models/blender/llavor.py), [mussol.py](models/blender/mussol.py), [mula.py](models/blender/mula.py), [cigonya.py](models/blender/cigonya.py), [escarabat.py](models/blender/escarabat.py), [vespa.py](models/blender/vespa.py), [tortuga.py](models/blender/tortuga.py), [corb.py](models/blender/corb.py) | Les naus de la Junta que es poden pilotar (vegeu «La flota»). Fetes amb les peces de [naus.py](models/blender/naus.py), a partir de les propostes de [propostes/](models/blender/propostes/) |
+| Estació Rovell | [estacio.py](models/blender/estacio.py) | L'estació de la Confraria a l'òrbita de Ferrum (i el Moll 7 de Terra-2: el mateix model, amb el rètol `nom_moll7`): el pal, l'anell que gira i el moll amb tres plataformes (`pad1..3`, `boca_moll`) |
+| La flota | [falzia.py](models/blender/falzia.py), [llavor.py](models/blender/llavor.py), [mussol.py](models/blender/mussol.py), [mula.py](models/blender/mula.py), [cigonya.py](models/blender/cigonya.py), [escarabat.py](models/blender/escarabat.py), [vespa.py](models/blender/vespa.py), [tortuga.py](models/blender/tortuga.py), [corb.py](models/blender/corb.py) | Les naus de la Confraria que es poden pilotar (vegeu «La flota»). Fetes amb les peces de [naus.py](models/blender/naus.py), a partir de les propostes de [propostes/](models/blender/propostes/) |
 | La Draga | [draga.py](models/blender/draga.py) | La nau gegant de la Kessel: la boca (i la `gola`, que es destrueix a la missió 10), els vuit dipòsits amb les vàlvules (`valvula1..8`), l'hangar de babord (`hangar`, `pad_hangar`, `valvula_mestra`) |
 | La drassana | [drassana.py](models/blender/drassana.py) | On la Kessel fa les guardes (missió 9): un túnel tancat de 640 m amb quatre comportes estretes (`porta1..4`, l'obertura), quatre hangars a les parets i el compressor del fons (`blanc_hangar1..4`, `blanc_compressor`: es poden destruir), `entrada`, `sortida` i `llum*` |
 | La torre de la Kessel | [torre.py](models/blender/torre.py) | A la serralada de la Lluna Tèbia (a la superfície): xucla l'aire de la lluna cap a la Draga. El `cap` s'amaga quan cau (encàrrec «La torre de la serralada»), la marca `boca` és d'on surt el raig, i el material `torre_llum` s'apaga |

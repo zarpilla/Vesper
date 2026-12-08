@@ -407,7 +407,7 @@ def paleta():
         'far_llum': material('far_llum', '#9ff7e0', 0.4, 0, '#7ef0d0', 3),
         'far_bombetes': material('far_bombetes', '#7ef0d0', 0.4, 0, '#7ef0d0', 2),
         'placa': material('placa', '#2c4590', 0.25, 0.5),
-        # La flota de la Junta
+        # La flota de la Confraria
         'groc': material('groc', '#ffc94a', 0.45, 0.05),
         'mat': material('mat', '#2a2342', 0.95, 0.0),
         'mat2': material('mat2', '#3b3260', 0.9, 0.0),

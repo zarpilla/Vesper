@@ -1,8 +1,8 @@
 {
   "title": "Correu urgent",
-  "summary": "Un paquet de la Junta ha d'arribar al far de seguida. Agafa la Falzia, ves fins a l'inici del corredor i passa'l sencer en menys de 45 segons (del primer anell a l'últim). Després, aterra al far. Si hi tardes més, no hi ha paga.",
+  "summary": "Un paquet de la Confraria ha d'arribar al far de seguida. Agafa la Falzia, ves fins a l'inici del corredor i passa'l sencer en menys de 45 segons (del primer anell a l'últim). Després, aterra al far. Si hi tardes més, no hi ha paga.",
   "objectives": {
-    "exit": "Ves a l'inici del corredor de la Junta (el primer anell, lluny del far)",
+    "exit": "Ves a l'inici del corredor de la Confraria (el primer anell, lluny del far)",
     "corridor": "Passa tots els anells del corredor: 45 segons del primer a l'últim",
     "deliver": "Lliura el paquet: aterra a la plataforma del far"
   },

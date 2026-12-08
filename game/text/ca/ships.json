@@ -17,7 +17,7 @@
   "gull": {
     "name": "Bessona",
     "role": "Polivalent",
-    "desc": "La Bessona de la Junta: ni la més ràpida ni la més forta, però ho fa tot bé. Té cable de remolc i dos canons (només per defensar-se).",
+    "desc": "La Bessona de la Confraria: ni la més ràpida ni la més forta, però ho fa tot bé. Té cable de remolc i dos canons (només per defensar-se).",
     "withArticle": "la Bessona"
   },
   "swift": {
@@ -71,7 +71,7 @@
   "tortoise": {
     "name": "Tortuga",
     "role": "Gran",
-    "desc": "La nau grossa de la Junta: una biga llarga amb sis dipòsits i una mànega. No cap a les plataformes: s'amarra a fora de les estacions.",
+    "desc": "La nau grossa de la Confraria: una biga llarga amb sis dipòsits i una mànega. No cap a les plataformes: s'amarra a fora de les estacions.",
     "withArticle": "la Tortuga"
   }
 }

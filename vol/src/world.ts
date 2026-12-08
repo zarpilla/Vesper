@@ -679,7 +679,7 @@ export class Far {
 }
 
 /**
- * Una ruta d'anells de llum de la Junta (un corredor): s'han de passar en ordre. L'anell que toca brilla i té un arc
+ * Una ruta d'anells de llum de la Confraria (un corredor): s'han de passar en ordre. L'anell que toca brilla i té un arc
  * obert que hi gira al voltant (no batega: sense referències al costat, un anell que creix i es fa petit fa semblar que
  * acceleres i frenes); els passats s'apaguen.
  */
@@ -857,7 +857,7 @@ export class World {
   private dragaMouth: THREE.Mesh | null = null;
   /**
    * La pluja de les llunes (`rainState`): els núvols, i quanta força té l'aire de cada lluna (0-1). On la Draga ha
-   * xuclat no hi ha núvols i l'aire és prim; quan la Junta la para, tornen.
+   * xuclat no hi ha núvols i l'aire és prim; quan la Confraria la para, tornen.
    */
   private readonly cloudsOf: Record<string, THREE.Mesh> = {};
   /** L'aire de les llunes que la Draga es beu (`atmosphere.rain`), i els que bateguen (amb la força `airForce`). */
@@ -1337,7 +1337,7 @@ export class World {
   }
 
   /**
-   * Una estació de la Junta (el model de l'Estació Rovell): el moll amb tres plataformes i els llocs `<id>-pad1..3`,
+   * Una estació de la Confraria (el model de l'Estació Rovell): el moll amb tres plataformes i els llocs `<id>-pad1..3`,
    * `<id>-mouth`, `<id>-near`, `<id>-outside` i `<id>` (el centre). La boca del moll mira cap a `watch`.
    */
   private station(id: string, pos: THREE.Vector3, mira: THREE.Vector3, sign?: string): { mouth: THREE.Vector3; fwd: THREE.Vector3 } | null {

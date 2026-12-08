@@ -1,6 +1,6 @@
 """
 El Moll 7 de Terra-2, per dins (vegeu intro_comu.py): una nau industrial de 120 m amb la porta gran oberta al desert,
-on la Junta arregla naus amb el que pot. La llum de Terra-2 entra per la porta i es veu a la pols de l'aire.
+on la Confraria arregla naus amb el que pot. La llum de Terra-2 entra per la porta i es veu a la pols de l'aire.
 
 Plans:
   moll  — la càmera baixa de la passarel·la del fons: el hangar, la Cantimplora, la Gavina, l'Iri i la Vet, petites.
@@ -117,7 +117,7 @@ for x, y in ((-18, 6), (14, 2), (-14, 46), (16, 54), (0, 78)):
     esfera(f'bombeta{x}{y}', (x, y, 12.65), 0.22, llum_mat(f'bombeta{x}{y}', '#fff0c0', 30))
     llum(f'llum{x}{y}', (x, y, 12.3), 9000, '#ffd8a0', 0.6, 'SPOT', mira=(x, y, 0), spot=80)
 rotul('rotul_moll', 'MOLL 7', (0, Y0 + 0.1, 20), 6.5, STENCIL, rot=(math.pi / 2, 0, math.pi), extrude=0.02)
-rotul('rotul_terra2', 'TERRA-2 · JUNTA DE TRANSPORTS', (0, Y0 + 0.1, 15.5), 1.4, STENCIL, rot=(math.pi / 2, 0, math.pi), extrude=0.01)
+rotul('rotul_terra2', 'TERRA-2 · CONFRARIA DELS FARS', (0, Y0 + 0.1, 15.5), 1.4, STENCIL, rot=(math.pi / 2, 0, math.pi), extrude=0.01)
 # Les línies del terra: el carril de la porta, i la plataforma de la Gavina.
 for x in (-7, 7):
     caixa(f'linia{x}', (x, 50, 0.01), (0.3, 110, 0.02), GROC)
@@ -263,7 +263,7 @@ if PLA == 'moll':
         spark.data.keyframe_insert('energy', frame=f)
 elif PLA == 'pilot':
     # A peu de terra, d'esquena a la porta: l'Iri i la Vet parlen (la narradora: «L'Iri i la Vet ja no porten aigua.
-    # Ara volen per la Junta.», de 0,6 a 4,8 s) i la pilot nova entra caminant des del fons, a contrallum, amb el casc
+    # Ara volen per la Confraria.», de 0,6 a 4,8 s) i la pilot nova entra caminant des del fons, a contrallum, amb el casc
     # a la mà; s'atura darrere d'elles, que s'hi giren, mentre diu «Només els faltava una pilot.» (5 s). Són persones
     # de debò (persones.py: models i captures de moviment de Rocketbox), no els ninots de `Persona`.
     import persones as P

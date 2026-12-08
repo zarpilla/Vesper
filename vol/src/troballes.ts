@@ -71,7 +71,7 @@ function blackbox(): THREE.Group {
   return g;
 }
 
-/** Una ràdio vella de la Junta: una caixa amb l'antena doblegada i un plat. */
+/** Una ràdio vella de la Confraria: una caixa amb l'antena doblegada i un plat. */
 function radio(): THREE.Group {
   const g = new THREE.Group();
   g.add(new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.6, 1.2), metal('#56606a', 0.7)));
@@ -187,7 +187,7 @@ function drones(): THREE.Group {
   return g;
 }
 
-/** Una antena de la Junta vella, a terra: una torre de gelosia de 16 m amb un plat i el llum a dalt. */
+/** Una antena de la Confraria vella, a terra: una torre de gelosia de 16 m amb un plat i el llum a dalt. */
 function mast(): THREE.Group {
   const g = new THREE.Group();
   const iron = metal('#7a6e64', 0.6);

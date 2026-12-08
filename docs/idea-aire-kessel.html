@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap">
 <style>
 /* VOICE occasion, però és un document de treball: pòster espacial a dalt, text calmat a sota
-   IDEA la carta de navegació de la Cantimplora: el sistema de Vesper, els fars de la Junta encesos i la Draga de Kessel que s'hi menja l'aire
+   IDEA la carta de navegació de la Cantimplora: el sistema de Vesper, els fars de la Confraria encesos i la Draga de Kessel que s'hi menja l'aire
    PICTURE el mapa de Vesper a dalt; més avall, la mateixa escena en 2D i en 3D (aquesta, viva, amb Three.js)
-   COLOUR nit violeta #15112a, tinta clara, menta #7ef0d0 (la Junta, l'aire lliure), vermell Kessel #e0564a, lila de suport
+   COLOUR nit violeta #15112a, tinta clara, menta #7ef0d0 (la Confraria, l'aire lliure), vermell Kessel #e0564a, lila de suport
    TYPE Saira Condensed (lletra de casc de nau) + IBM Plex Sans; Plex Mono només per al JSON
    LAYOUT títol i premissa a dalt, mapa a tota amplada; seccions a dues columnes; al mòbil, una */
 :root{color-scheme:dark;--bg:#15112a;--bg2:#1d1838;--panel:#221c40;--ink:#ece8f6;--muted:#b3abcc;--line:#3a3264;--light:#7ef0d0;--draga:#e0564a;--lila:#a99cff}
@@ -102,7 +102,7 @@ footer{color:var(--muted);font-size:14px}
       <p class="sub">Continuació d'Aigua Verne · proposta de Mala Herba Soft · desembre de 2026, quarta versió</p>
     </div>
     <div>
-      <p class="pitch">Quatre anys després que plogués a Vesper, Kessel S.A. té els drets de l'aire, i a l'aire hi ha els núvols. La seva flota extractora, la Draga, xucla les atmosferes de les llunes, n'escorre l'aigua i llença la resta a l'espai. On no hi ha núvols no plou, i la pluja que no caurà es ven a futurs. La Kessel apaga els fars de la Junta perquè tothom passi pels seus corredors. L'Iri i la Vet tornen a volar, i aquesta vegada no van soles: hi vas tu, amb la teva nau.</p>
+      <p class="pitch">Quatre anys després que plogués a Vesper, Kessel S.A. té els drets de l'aire, i a l'aire hi ha els núvols. La seva flota extractora, la Draga, xucla les atmosferes de les llunes, n'escorre l'aigua i llença la resta a l'espai. On no hi ha núvols no plou, i la pluja que no caurà es ven a futurs. La Kessel apaga els fars de la Confraria perquè tothom passi pels seus corredors. L'Iri i la Vet tornen a volar, i aquesta vegada no van soles: hi vas tu, amb la teva nau.</p>
       <span class="panelprice">AIRE KESSEL · Pluja · futurs a 30 dies ▲</span>
     </div>
   </div>
@@ -110,9 +110,9 @@ footer{color:var(--muted);font-size:14px}
 
 <div class="band" style="padding-top:20px;padding-bottom:12px">
   <div class="in">
-    <div class="fig" id="map" role="img" aria-label="Mapa del sistema de Vesper: a l'esquerra, Terra-2, Aqua, Ferrum i Verdant amb els fars de la Junta encesos; a la dreta, Hèlix i les llunes, territori de la Draga de Kessel; una nau va de Ferrum a la Cruïlla."></div>
+    <div class="fig" id="map" role="img" aria-label="Mapa del sistema de Vesper: a l'esquerra, Terra-2, Aqua, Ferrum i Verdant amb els fars de la Confraria encesos; a la dreta, Hèlix i les llunes, territori de la Draga de Kessel; una nau va de Ferrum a la Cruïlla."></div>
     <div class="key">
-      <span style="--k:var(--light)">Far de la Junta encès</span>
+      <span style="--k:var(--light)">Far de la Confraria encès</span>
       <span style="--k:#5b5288">Far apagat, es pot recuperar</span>
       <span style="--k:var(--draga)">Territori de la Draga</span>
       <span style="--k:var(--lila)">Rutes segures</span>
@@ -130,14 +130,14 @@ footer{color:var(--muted);font-size:14px}
     <div class="cols">
       <div>
         <p class="lead">A Aigua Verne, el Magnat va caure i va ploure. La Kessel, amb la seva mascareta daurada, ja ho deia: <em>«L'aire és el futur. L'aigua ja és el passat.»</em> I al postcrèdits hi havia l'avís: <em>«Kessel S.A. · Aire Kessel. Perquè respirar no espera.»</em> Tothom va entendre que parlava de respirar.</p>
-        <p>Quatre anys després, la Junta de l'Aigua que van fundar en Ramon i la Juana ha crescut: ara és la <strong>Junta de Vesper</strong>, i manté els <strong>fars</strong>, les balises que donen energia, ràdio i rutes segures entre planetes. L'aigua torna a rajar, a 4 ₡.</p>
+        <p>Quatre anys després, la Junta de l'Aigua que van fundar en Ramon i la Juana ha crescut: ara és la <strong>Confraria dels Fars</strong>, i manté els <strong>fars</strong>, les balises que donen energia, ràdio i rutes segures entre planetes. L'aigua torna a rajar, a 4 ₡.</p>
         <p>Però els inversors que pagaven el Magnat no se'n van anar: van canviar de cavall. La llei de l'aigua de Vesper, escrita pels advocats del Magnat, diu que l'aigua és de qui té el terreny o el gel on és. L'aigua que encara no ha caigut no és de ningú: és aire. I els drets de l'aire, la Kessel els va comprar amb els diners d'aquests inversors, quan ningú no en volia. <em>Qui té l'aire, té la pluja.</em></p>
         <p>Quatre anys és poc, i Vesper encara viu de l'aigua: el mercat, els preus i els inversors són els mateixos d'Aigua Verne. La Kessel s'ha passat aquests anys comprant drets, pressionant i construint, a Hèlix, la Draga. Fa pocs mesos que treballa, i la Lluna Tèbia és la primera lluna que s'empassa. El joc comença just quan el negoci arrenca, i cada temporada el veu créixer.</p>
         <p>La <strong>Draga</strong> són centenars de naus extractores sense tripulació que xuclen l'atmosfera de les llunes i de Hèlix, el gegant de gas, i l'omplen en dipòsits. A la refineria n'escorren el vapor i el gel. L'aire sec que sobra, el llencen a l'espai: tornar-lo costa més del que val. On la Draga ha passat ja no plou, i les llunes es queden sense aire. La Kessel no ho nega. Simplement, no surt al pla de negoci.</p>
         <p>Aquesta aigua no es ven a l'aixeta: es ven als inversors, a futurs. Cada núvol que la Draga s'empassa fa pujar el preu de la pluja que ja no caurà. És l'especulació d'Aigua Verne, un pas més enllà: el Magnat jugava amb l'aigua que hi havia, la Kessel fabrica la que no hi haurà. I no es juga res: ho automatitza. Perquè ningú no porti aigua ni aire per altres camins, necessita que tothom passi pels seus corredors de peatge. Per això apaga els fars.</p>
         <p class="note">Per què no ven l'aire: cobrar per respirar ja s'ha vist (<i>Total Recall</i>, <i>Spaceballs</i>), i seria extorsió, no especulació. Aquí el recurs continua sent l'aigua. L'aire és el que es perd pel camí.</p>
         <p>La Kessel és la dolenta d'aquest arc, però no l'única possible. Al darrere hi ha els <strong>inversors</strong>: magnats que no piloten res ni apaguen res, només compren. Quan la Kessel caigui, d'allà en sortirà un altre.</p>
-        <p>Les regles de la casa continuen: els personatges no fan discursos, la crítica és a les coses (els panells de la pluja a futurs, el temps «patrocinat per Kessel S.A.», les bombones de la Junta amb data de caducitat), la dolenta és dolenta de debò i lúcida, i el final serà agredolç.</p>
+        <p>Les regles de la casa continuen: els personatges no fan discursos, la crítica és a les coses (els panells de la pluja a futurs, el temps «patrocinat per Kessel S.A.», les bombones de la Confraria amb data de caducitat), la dolenta és dolenta de debò i lúcida, i el final serà agredolç.</p>
       </div>
       <div>
         <div class="card" style="--k:var(--light);margin-bottom:12px">
@@ -164,10 +164,10 @@ footer{color:var(--muted);font-size:14px}
 
 <section class="band alt" id="tu">
   <div class="in">
-    <h2>Qui ets tu: una pilot nova de la Junta</h2>
+    <h2>Qui ets tu: una pilot nova de la Confraria dels Fars</h2>
     <div class="cols">
       <div>
-        <p>No jugues amb l'Iri ni amb la Vet: si fos així, al multijugador hi hauria cinquanta Iris. Ets una pilot nova, amb nom, cara i nau pròpia, que la Junta envia a la Cantimplora. L'Iri i la Vet són les teves companyes de vol i les que et donen la història.</p>
+        <p>No jugues amb l'Iri ni amb la Vet: si fos així, al multijugador hi hauria cinquanta Iris. Ets una pilot nova, amb nom, cara i nau pròpia, que la Confraria envia a la Cantimplora. L'Iri i la Vet són les teves companyes de vol i les que et donen la història.</p>
         <p>Entre missions voles lliure per Vesper: atraques a estacions, parles amb la gent, fas encàrrecs petits, millores la nau. Les missions són els capítols: tenen història, diàleg, personatges i un final.</p>
       </div>
       <div>
@@ -379,7 +379,7 @@ footer{color:var(--muted);font-size:14px}
     <div class="pick" role="group" aria-label="Què vols veure">
       <button type="button" data-m="nau" aria-pressed="true">La teva nau</button>
       <button type="button" data-m="xucladora" aria-pressed="false">Xucladora de la Draga</button>
-      <button type="button" data-m="far" aria-pressed="false">Far de la Junta</button>
+      <button type="button" data-m="far" aria-pressed="false">Far de la Confraria</button>
     </div>
     <div class="vs">
       <figure style="margin:0">
@@ -401,7 +401,7 @@ footer{color:var(--muted);font-size:14px}
         <figcaption><b>Al joc</b><br><span class="note">El <code>.glb</code> de Blender, amb la mateixa llum que A i B: és com es veuria volant. 46 peces, 3.618 triangles, 290 KB.</span></figcaption>
       </figure>
       <figure style="margin:0">
-        <div class="fig mv render"><img src="../models/bessona-render.jpg" alt="La Bessona renderitzada amb Blender: casc blanc amb puntes corall, cabina verda, ranures de panell, reixetes, canons i l'escut de la Junta a l'ala."></div>
+        <div class="fig mv render"><img src="../models/bessona-render.jpg" alt="La Bessona renderitzada amb Blender: casc blanc amb puntes corall, cabina verda, ranures de panell, reixetes, canons i l'escut de la Confraria a l'ala."></div>
         <figcaption><b>Render de Blender</b><br><span class="note">La mateixa nau amb el renderitzador de Blender (Cycles). Serveix per a portades i la pàgina d'itch.io; al joc no es veu així.</span></figcaption>
       </figure>
     </div>
@@ -514,14 +514,14 @@ const stats=[['Velocitat',92,55],['Escut',85,50],['Raig tractor',70,45],['Canons
 document.getElementById('grow').innerHTML=['Vol lliure','Missió de nivell 3'].map((t,k)=>`<p style="margin:8px 0 4px;font-weight:600">${t}</p><div class="grow">${stats.map(s=>`<div><span>${s[0]}</span><i style="width:${s[k+1]}%;${k?'background:var(--lila)':''}"></i><span>${s[k+1]}</span></div>`).join('')}</div>`).join('');
 
 const missions=[
-  ['1','Quatre anys després','La Junta t\'envia a la Cantimplora. Seguir l\'Iri entre anells de llum, de Terra-2 a Aqua. Primer panell: «AIRE KESSEL».','Tu + Iri','Vol, sense trets'],
+  ['1','Quatre anys després','La Confraria t\'envia a la Cantimplora. Seguir l\'Iri entre anells de llum, de Terra-2 a Aqua. Primer panell: «AIRE KESSEL».','Tu + Iri','Vol, sense trets'],
   ['2','Per si de cas','La Vet necessita peces del cinturó de Ferrum. Buscar-les entre roques i atracar a la Cantimplora amb el mode de precisió.','Tu + Vet','Recollida i atracada, sense trets'],
   ['3','Bombones','Una xucladora de la Draga buida l\'aire d\'una lluna. Escortar la Juana mentre ho mesura. La Draga encara no ataca.','Tu + Iri + Juana','Escorta, sense trets'],
   ['4','Sis','Un dron de la Draga avariat demana ajuda per ràdio, amb veu de manual. Remolcar-lo o desmuntar-lo.','Tu + Vet','Remolc, decisió'],
   ['5','El far de Ferrum','La Kessel apaga el far. Defensar-lo de dues onades i tornar-lo a encendre.','4 cadires','Defensa'],
-  ['6','La vaga de l\'aigua','A Ferrum fa un any que no plou, i els miners no poden pagar l\'aigua de la Kessel. Portar-los aigua i aire de la Junta passant pel peatge.','3 cadires','Transport, evasió'],
+  ['6','La vaga de l\'aigua','A Ferrum fa un any que no plou, i els miners no poden pagar l\'aigua de la Kessel. Portar-los aigua i aire de la Confraria passant pel peatge.','3 cadires','Transport, evasió'],
   ['7','El quadern d\'en Tomàs','En Tomàs s\'ha perdut a les tempestes de Hèlix. Seguir les seves notes (i els seus menús) per trobar-lo.','Tu + Sis','Rescat, exploració'],
-  ['8','Respira','Tots els fars de la Junta, a la vegada. La Draga ve de debò. Final de temporada.','6 cadires','Batalla gran']
+  ['8','Respira','Tots els fars de la Confraria, a la vegada. La Draga ve de debò. Final de temporada.','6 cadires','Batalla gran']
 ];
 document.getElementById('missionrows').innerHTML=missions.map(m=>`<tr><td class="n" data-l="#">${esc(m[0])}</td><td data-l="Missió"><b>${esc(m[1])}</b></td><td data-l="Què hi passa">${esc(m[2])}</td><td data-l="Cadires">${esc(m[3])}</td><td data-l="Es fa">${esc(m[4])}</td></tr>`).join('');
 

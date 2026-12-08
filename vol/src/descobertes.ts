@@ -56,7 +56,7 @@ export interface StormJ {
 
 /**
  * El que es troba a la superfície d'una lluna (`finds` de game/surfaces/<planeta>.json): gotes, gravacions i una antena
- * de la Junta, que s'encén aterrant-hi al costat (i llavors marca al visor el que encara no has trobat). Les posicions,
+ * de la Confraria, que s'encén aterrant-hi al costat (i llavors marca al visor el que encara no has trobat). Les posicions,
  * [x, z]: l'altura la dona el terreny. Compten amb les de l'espai (`ALL_DROPS`, `ALL_RECORDINGS`).
  */
 export interface SurfaceFindsJ {

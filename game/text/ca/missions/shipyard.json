@@ -1,6 +1,6 @@
 {
   "title": "La drassana",
-  "summary": "Al costat de la Draga, la Kessel té una drassana: un túnel llarg on fa i repara les guardes. La Junta ha decidit que n'hi ha prou. Aquest cop els canons es poden fer servir: entra pel túnel, passa per les comportes (estretes), destrueix els quatre hangars i el compressor del fons, i fuig.",
+  "summary": "Al costat de la Draga, la Kessel té una drassana: un túnel llarg on fa i repara les guardes. La Confraria ha decidit que n'hi ha prou. Aquest cop els canons es poden fer servir: entra pel túnel, passa per les comportes (estretes), destrueix els quatre hangars i el compressor del fons, i fuig.",
   "objectives": {
     "door": "Arriba a la boca de la drassana. Les guardes de la porta ja et disparen: ara pots disparar tu (clic o Espai)",
     "tunnel": "Passa per les obertures de les comportes i destrueix els quatre hangars (les portes vermelles de les parets)",
@@ -19,7 +19,7 @@
     "compressor": "Compressor"
   },
   "radio": {
-    "juana-dr-call": "La Junta s'ha reunit. Ho han votat. Hem de parlar de la drassana de la Kessel.",
+    "juana-dr-call": "La Confraria s'ha reunit. Ho han votat. Hem de parlar de la drassana de la Kessel.",
     "vet-dr-call": "Vine a la drassana, al costat de la Draga. I porta els canons a punt. Sí, ho he dit jo.",
     "iri-dr-hello": "Allò és la drassana. Hi fan les guardes que ens disparen.",
     "vet-dr-cannons": "Avui els canons van lliures. No cal esperar que et disparin. Però a les persones, no: a les màquines.",

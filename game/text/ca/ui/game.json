@@ -126,7 +126,7 @@
     "station": "L'estació ha fet fora la Kessel",
     "stopCruise": "Control de la Kessel!",
     "banner": "Control de la Kessel",
-    "captured": "La Kessel s'ha quedat {ship}, la teva nau (amb els mòduls). La Junta t'ha portat {station}{gull}. La recuperes quan acabis una missió, o pagant 80 ₡.",
+    "captured": "La Kessel s'ha quedat {ship}, la teva nau (amb els mòduls). La Confraria t'ha portat {station}{gull}. La recuperes quan acabis una missió, o pagant 80 ₡.",
     "capturedGull": ", amb una Bessona"
   },
   "cruise": {
@@ -167,7 +167,7 @@
   "capsule": {
     "captured": "Càpsula. Les guardes de la Kessel se t'enduen la nau…",
     "tomas": "Càpsula. En Tomàs et ve a remolcar.",
-    "junta": "Càpsula. La Junta et recull."
+    "junta": "Càpsula. La Confraria et recull."
   },
   "alarm": "T'han vist!",
   "markers": {

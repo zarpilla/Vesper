@@ -1,5 +1,5 @@
 {
-  "title": "La Junta d'abans",
+  "title": "La Confraria d'abans",
   "proofs": {
     "mute": {
       "entry": "El far mut, al cinturó de Ferrum: encès.",
@@ -7,7 +7,7 @@
     },
     "reef": {
       "entry": "El far de l'escull, a la Lluna Gris: encès.",
-      "hint": "Diuen que la Junta vella va posar un far a l'escull de la Gris, a tocar de la Draga."
+      "hint": "Diuen que la Confraria vella va posar un far a l'escull de la Gris, a tocar de la Draga."
     },
     "tebia": {
       "entry": "El far de la Tèbia, entre les pedres de la lluna: encès.",
@@ -19,11 +19,11 @@
     },
     "ramon": {
       "entry": "El diari d'en Ramon: els fars eren perquè ningú no es perdés, i perquè ningú no pogués dir que l'espai és seu.",
-      "hint": "Prop del far d'Hèlix hi ha una ràdio vella de la Junta. Encara parla."
+      "hint": "Prop del far d'Hèlix hi ha una ràdio vella de la Confraria. Encara parla."
     }
   },
   "count": "{n} de {total} proves",
-  "done": "Resolt: l'escàner de la Junta vella (posa'l a la nau, a l'hangar) i les llavors de la mare de l'Iri.",
+  "done": "Resolt: l'escàner de la Confraria vella (posa'l a la nau, a l'hangar) i les llavors de la mare de l'Iri.",
   "radio": {
     "iri-jb-1": "Tots quatre encesos. En Ramon estaria content, {callsign}. Bé, diria que n'hi ha prou amb tres, però estaria content.",
     "vet-jb-2": "I a la ràdio d'Hèlix hi havia això: l'escàner del primer far. Te l'he deixat a l'inventari. Hi sent més lluny que el nostre.",

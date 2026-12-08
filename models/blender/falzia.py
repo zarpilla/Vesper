@@ -1,4 +1,4 @@
-"""La Falzia: la nau ràpida de la Junta (correu, missatges, carreres). Ales de falç, un sol motor gros, poc escut. Vegeu comu.py."""
+"""La Falzia: la nau ràpida de la Confraria (correu, missatges, carreres). Ales de falç, un sol motor gros, poc escut. Vegeu comu.py."""
 import os
 import sys
 

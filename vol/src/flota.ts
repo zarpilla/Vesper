@@ -1,5 +1,5 @@
 /**
- * La flota de la Junta: les classes de nau (game/flota.json), els mòduls que s'hi posen i les estacions on n'hi ha
+ * La flota de la Confraria: les classes de nau (game/flota.json), els mòduls que s'hi posen i les estacions on n'hi ha
  * (game/estacions.json). Aquí només hi ha les dades i els comptes (què pot fer una nau amb uns mòduls, quines naus et
  * deixa una estació); l'hangar ho ensenya i el joc ho fa servir.
  *

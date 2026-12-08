@@ -1,5 +1,5 @@
 /**
- * Els fars apagats de la Junta vella (`lighthouses` de game/world/<zona>.json): una torre petita clavada en una roca que
+ * Els fars apagats de la Confraria vella (`lighthouses` de game/world/<zona>.json): una torre petita clavada en una roca que
  * gira a poc a poc, amb una plataforma d'atracar al costat. La plataforma gira amb la roca: per atracar-hi l'has de
  * seguir. Quan hi ets aterrada uns segons, el far s'encén i destapa al mapa la zona de `reveals` (vegeu main.ts).
  *

@@ -102,7 +102,7 @@ export interface MissionObject {
 }
 
 /**
- * Una nau de la Junta que espera (la Cantimplora): s'hi xoca, i porta la mànega de repostatge per acoblar-s'hi. Es
+ * Una nau de la Confraria que espera (la Cantimplora): s'hi xoca, i porta la mànega de repostatge per acoblar-s'hi. Es
  * diu pel nom de la nau (`acobla: "cantimplora"`).
  */
 export interface Parked {

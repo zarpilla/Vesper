@@ -1,4 +1,4 @@
-"""Un far de la Junta: un pal amb una llum dalt de tot i un anell que gira, on atraquen les naus. Vegeu comu.py.
+"""Un far de la Confraria: un pal amb una llum dalt de tot i un anell que gira, on atraquen les naus. Vegeu comu.py.
 
 Fa les mateixes mides que el far fet amb codi a vol/src/world.ts: pal de -50 a 50, llum a 56, anell de radi 30.
 
@@ -64,7 +64,7 @@ for k in range(24):
     sphere(f'bombeta{k}', (math.cos(a) * 30, math.sin(a) * 30, 2.6), 0.9, BOMBETES, parent=anell)
 lathe('boixa', [(5.2, -2.5), (5.6, -1.5), (5.6, 1.5), (5.2, 2.5)], DARK, segs=12, up=True, parent=anell)
 
-# ─── Plaques solars i l'escut de la Junta ──────────────────────────────────────
+# ─── Plaques solars i l'escut de la Confraria ──────────────────────────────────────
 for s in (-1, 1):
     box(f'brac{s}', (s * 7, 0, -30), (8, 1.4, 1.4), STEEL, 0.1)
     for j in range(3):

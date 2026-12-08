@@ -3,7 +3,7 @@
  * dels bots. Una persona i un bot piloten igual: omplen uns `Controls`. Per això un bot pot deixar la cadira a una
  * persona.
  *
- * A Vesper la Junta no dispara: l'Iri i la Vet volen al teu costat (la Vet et recarrega l'escut) i tu fuges, t'amagues
+ * A Vesper la Confraria no dispara: l'Iri i la Vet volen al teu costat (la Vet et recarrega l'escut) i tu fuges, t'amagues
  * i fas la feina. Les guardes de la Draga sí que disparen, però només si et veuen: les roques i les naus grosses
  * tapen, i si fa estona que no et veuen, et perden.
  */
@@ -61,7 +61,7 @@ export function specFor(kind: Kind, level: number): Spec {
       // La nau cisterna: lenta i pesada, sense armes. (A la missió 1 la pilota l'Iri, de guia.)
       return { maxSpeed: 78, boostSpeed: 110, accel: 30, turn: 0.85, roll: 0.9, shield: 300, hull: 400, regen: 10, fireInterval: 99, damage: 0, radius: 16, spread: 0 };
     case 'juana':
-      // La Juana vola amb una Bessona de la Junta, sense armes: ve a mesurar.
+      // La Juana vola amb una Bessona de la Confraria, sense armes: ve a mesurar.
       return { maxSpeed: 92, boostSpeed: 170, accel: 70, turn: 1.6, roll: 2.2, shield: 200, hull: 120, regen: 18, fireInterval: 99, damage: 0, radius: 3.2, spread: 0 };
     case 'vet':
       return { maxSpeed: 100, boostSpeed: 180, accel: 70, turn: 1.6, roll: 2.2, shield: 160, hull: 100, regen: 18, fireInterval: 0.22, damage: 3, radius: 3.2, spread: 0.04 };

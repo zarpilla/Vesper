@@ -14,7 +14,7 @@
   },
   "radio": {
     "control-r2-call": "Rovell a {callsign}: senyal d'auxili al cinturó. Una càpsula de miners, sense aire. La Cigonya és a punt.",
-    "miner-r-hello": "Sou de la Junta? Som tres aquí dins i ja respirem a mitges.",
+    "miner-r-hello": "Sou de la Confraria? Som tres aquí dins i ja respirem a mitges.",
     "miner-r-breathe": "Ja entra! Ja entra. L'Anselm torna a dir bestieses: bon senyal.",
     "control-r2-received": "Us tenim. Deixeu-la a fora, que ja la recollim.",
     "miner-r-thanks": "Quan baixis a les mines, pregunta per la Càpsula 3. Et convidem a sopar."

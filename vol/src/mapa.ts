@@ -368,7 +368,7 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
   };
   place(world.beacons['ferrum-beacon']!.ringPos, '#7ef0d0', t('places.ferrum-beacon'), 5);
   if (world.places['draga']) place(world.places['draga'].pos, '#ff6a5a', t('places.draga'), 5);
-  // Les estacions de la Junta (amb les missions que hi ha al tauler).
+  // Les estacions de la Confraria (amb les missions que hi ha al tauler).
   for (const e of stations) {
     const label = e.missions ? t(`ui.world.map.stationMissions.${e.missions === 1 ? 'one' : 'other'}`, { station: e.label, n: e.missions }) : e.label;
     place(e.pos, e.here ? '#ff8e6e' : '#ece8f6', e.here ? t('ui.world.map.here', { place: label }) : label, e.missions || e.here ? 5 : 4, e.here || e.missions ? 7 : 6);

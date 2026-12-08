@@ -96,7 +96,7 @@ box('cabina_sostre', (0, 0.6, 1.6), (1.1, 1.6, 0.14), DARK, 0.02)
 # On mira la pilot (la vista des de la cabina).
 marker('cabina', (0, 2.55, 1.15))
 
-# Escut de la Junta al sostre del pont.
+# Escut de la Confraria al sostre del pont.
 bpy = __import__('bpy')
 bpy.ops.mesh.primitive_torus_add(major_radius=0.36, minor_radius=0.06, major_segments=18, minor_segments=4, location=(0, -1.2, 0.5))
 logo = bpy.context.active_object

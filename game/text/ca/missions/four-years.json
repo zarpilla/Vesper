@@ -1,6 +1,6 @@
 {
   "title": "Quatre anys després",
-  "summary": "Comences al moll 7 de Terra-2, on t'esperen l'Iri, la Vet i una Bessona amb molts anys de vol, que ara és teva. Després, a l'òrbita, segueixes la Cantimplora pel corredor de la Junta.",
+  "summary": "Comences al moll 7 de Terra-2, on t'esperen l'Iri, la Vet i una Bessona amb molts anys de vol, que ara és teva. Després, a l'òrbita, segueixes la Cantimplora pel corredor de la Confraria.",
   "objectives": {
     "corridor": "Segueix la Cantimplora: passa pel mig dels anells del corredor",
     "beacon": "Aterra a la plataforma del far de Ferrum"
@@ -18,6 +18,6 @@
     "iri-q-beacon": "El far de Ferrum. Llum verda: tot en ordre.",
     "vet-q-for-now": "Per ara.",
     "vet-q-object": "I {object}, me l'apunto. Per si de cas.",
-    "iri-q-welcome": "Benvinguda a la Junta, {callsign}."
+    "iri-q-welcome": "Benvinguda a la Confraria dels Fars, {callsign}."
   }
 }
