@@ -1666,6 +1666,7 @@ class Game {
       // Les altres naus tampoc no travessen l'estació ni la Draga.
       if (s !== p) for (const so of this.world.solids) if (so.push(s.pos, s.spec.radius)) s.speed *= 0.9;
     }
+    this.separate();
     this.updateParked(dt);
     const approachWarning = this.landed ? this.updateLanding(dt, f.throttle, f.interact) : this.updateApproach(dt);
 
@@ -3150,6 +3151,51 @@ class Game {
       this.shake = 1;
       this.hud.hurt();
       if (!p.alive) this.die(p);
+    }
+  }
+
+  /** La mida de la nau (el radi de l'esfera que tanca el model; el radi de xoc és més petit), feta un cop. */
+  private size(s: Ship): number {
+    let r = s.obj.userData.size as number | undefined;
+    if (r === undefined) {
+      const q = s.obj.quaternion.clone(), at = s.obj.position.clone();
+      s.obj.quaternion.identity();
+      s.obj.position.set(0, 0, 0);
+      s.obj.updateMatrixWorld(true);
+      // (només el buc: ni la llanterna de les patrulles, ni les flames, ni res transparent)
+      const box = new THREE.Box3();
+      s.obj.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh || !o.visible) return;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        if (mats.some((x) => x.transparent)) return;
+        box.union(new THREE.Box3().setFromObject(m));
+      });
+      const sph = box.isEmpty() ? new THREE.Sphere(new THREE.Vector3(), 0) : box.getBoundingSphere(new THREE.Sphere());
+      s.obj.quaternion.copy(q);
+      s.obj.position.copy(at);
+      s.obj.updateMatrixWorld(true);
+      r = Math.max(s.spec.radius, sph.radius);
+      s.obj.userData.size = r;
+    }
+    return r;
+  }
+
+  /** Les guardes no es fiquen dins de les naus de la Confraria: si s'hi acosten massa, s'aparten. */
+  private separate() {
+    const ours = [this.player, ...[...this.bots.values()].map((b) => b.ship)].filter((s) => s.alive);
+    for (const g of this.ships) {
+      if (!g.alive || g.equip !== 'draga' || g.kind !== 'guard') continue;
+      for (const o of ours) {
+        const min = (this.size(g) + this.size(o)) * 0.75 + 4;
+        const d = g.pos.distanceTo(o.pos);
+        if (d >= min) continue;
+        const n = d > 1e-3 ? g.pos.clone().sub(o.pos).divideScalar(d) : new THREE.Vector3(0, 1, 0);
+        g.obj.position.addScaledVector(n, min - d);
+        const into = -g.vel.clone().sub(o.vel).dot(n);
+        if (into > 0) g.vel.addScaledVector(n, into);
+        g.obj.updateMatrixWorld();
+      }
     }
   }
 
