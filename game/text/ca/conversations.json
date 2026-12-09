@@ -147,7 +147,7 @@
   },
   "simulator": {
     "lines": [
-      "No ho has fet malament, {callsign}. Però als anells anaves tota tensa.",
+      "No ho has fet malament, {callsign}. Però a la mànega anaves tota tensa.",
       "Cada estació té un simulador, a la pestanya Simulador. Proves curtes: anells, atracar, apuntar. Si t'hi equivoques, no passa res.",
       "I si fas or, la Confraria t'apunta una mica de mèrit. No li diguis a ningú que ho he dit."
     ]
@@ -190,6 +190,12 @@
       "{callsign}, la feina de l'escull és per a la Vespa, i la Confraria no te la deixa sense llicència.",
       "Tres proves al simulador amb la Vespa, amb plata: anells, roques i drons. Pestanya Simulador, tria la Vespa.",
       "No t'hi encallis gaire. La patrulla de l'escull no ens esperarà."
+    ]
+  },
+  "tabs": {
+    "lines": [
+      "I ara que ja voles amb nosaltres: al Quadern hi ha les feines que et demana la gent, i al Diari, totes les missions, les fetes i les que vénen.",
+      "El Mapa també el tens aquí. En vol, amb el Tab."
     ]
   }
 }

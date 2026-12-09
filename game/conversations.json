@@ -59,6 +59,13 @@
       "node": "simulator"
     },
     {
+      "id": "tabs",
+      "when": {
+        "done": "just-in-case"
+      },
+      "node": "tabs"
+    },
+    {
       "id": "beacon-first",
       "at": "beacon",
       "node": "beacon-first"
@@ -336,6 +343,12 @@
       "lines": [
         "iri",
         "vet",
+        "iri"
+      ]
+    },
+    "tabs": {
+      "lines": [
+        "iri",
         "iri"
       ]
     }

@@ -194,6 +194,12 @@ comu.py. El joc no hi deixa passar les naus, i també tallen la vista i els tret
 
 ## L'hangar: el fons, la ràdio, el simulador i els pedaços
 
+L'hangar es va obrint a poc a poc: el primer (el del far, en acabar la missió 1) només té **Naus** i **Tauler**. Els
+**Mòduls** surten amb el primer mòdul; el **Simulador**, el **Quadern**, el **Diari** i el **Mapa**, després de «Per si de
+cas»; i el rètol de la pluja a futurs de la Kessel, després de «Bombones» (quan la Kessel l'anuncia). Cada cosa la
+presenta una conversa de la ràdio (`module-first`, `simulator`, `tabs`, `announcement`); vegeu `shown` a
+[hangar.ts](vol/src/hangar.ts).
+
 - **El fons**: un render de cada estació per dins, 1920×1080, amb la plataforma buida a l'esquerra (`game/hangars/`;
   a [game/stations.json](game/stations.json), `background` i `pad`, on és a la imatge, perquè la nau en 3D s'hi
   posi al damunt). El del Moll 7 és el pla `hangar` de [intro/blender/moll.py](intro/blender/moll.py); els de Rovell

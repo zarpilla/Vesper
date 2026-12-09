@@ -403,9 +403,37 @@ export class Hangar {
       if (!this.isOpen || this.converses?.active) return;
       if (e.code === 'Escape' && !this.converses?.blocking) this.host.leave();
       const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7'].indexOf(e.code);
-      if (i >= 0) this.goTab(TABS[i]![0]);
-      if (e.code === 'KeyM') this.goTab(this.tab === 'map' ? this.beforeMap : 'map');
+      const tabs = this.shownTabs();
+      if (i >= 0 && tabs[i]) this.goTab(tabs[i]);
+      if (e.code === 'KeyM' && this.shown('map')) this.goTab(this.tab === 'map' ? this.beforeMap : 'map');
     });
+  }
+
+  /**
+   * L'hangar es va obrint a poc a poc (el primer, el del far, només té la nau i el tauler): cada pestanya surt quan
+   * serveix, i una conversa de la ràdio la presenta (vegeu game/conversations.json: `module-first`, `simulator`, `tabs`).
+   * La que és oberta (p. ex. el simulador des de «Prova-la al simulador») sempre es veu.
+   */
+  private shown(k: Tab): boolean {
+    const tp = this.tp, after2 = tp.done.includes('just-in-case');
+    if (k === this.tab) return true;
+    switch (k) {
+      case 'modules':
+        return tp.modules.length > 0 || tp.fleet.some((n) => n.modules.length > 0);
+      case 'simulator':
+        return after2 || Object.keys(tp.simPassed ?? {}).length > 0;
+      case 'notebook':
+      case 'log':
+      case 'map':
+        return after2;
+      default:
+        return true;
+    }
+  }
+
+  /** Les pestanyes que es veuen, en ordre. */
+  private shownTabs(): Tab[] {
+    return TABS.map(([k]) => k).filter((k) => this.shown(k));
   }
 
   /** Canvia de pestanya. */
@@ -424,10 +452,11 @@ export class Hangar {
       if (!p) continue;
       const now = p.buttons.map((b) => b.pressed);
       const hit = (i: number) => now[i] && !this.padPrev[i];
-      const i = TABS.findIndex(([k]) => k === this.tab);
-      if (hit(4)) this.goTab(TABS[(i + TABS.length - 1) % TABS.length]![0]);
-      if (hit(5)) this.goTab(TABS[(i + 1) % TABS.length]![0]);
-      if (hit(8)) this.goTab(this.tab === 'map' ? this.beforeMap : 'map');
+      const tabs = this.shownTabs();
+      const i = tabs.indexOf(this.tab);
+      if (hit(4)) this.goTab(tabs[(i + tabs.length - 1) % tabs.length]!);
+      if (hit(5)) this.goTab(tabs[(i + 1) % tabs.length]!);
+      if (hit(8) && this.shown('map')) this.goTab(this.tab === 'map' ? this.beforeMap : 'map');
       if (hit(1) && this.tab === 'map') this.goTab(this.beforeMap);
       if (this.tab === 'map') this.padMarks(p, hit);
       this.padPrev = now;
@@ -539,7 +568,13 @@ export class Hangar {
     const rain = rainPrice(tp);
     $('hgrain').textContent = t('ui.hangar.rain', { price: rain.price.toFixed(2).replace('.', ','), arrow: rain.rising ? '▲' : '▼' });
     $('hgrain').classList.toggle('down', !rain.rising);
-    for (const b of $('hgtabs').children) (b as HTMLElement).setAttribute('aria-selected', String((b as HTMLElement).dataset.k === this.tab));
+    // (el rètol de la pluja a futurs, quan la Kessel l'anuncia: després de «Bombones»)
+    $('hgrain').classList.toggle('hidden', !tp.done.includes('canisters'));
+    for (const b of $('hgtabs').children) {
+      const k = (b as HTMLElement).dataset.k as Tab;
+      (b as HTMLElement).setAttribute('aria-selected', String(k === this.tab));
+      (b as HTMLElement).classList.toggle('hidden', !this.shown(k));
+    }
     const av = $('hgnotice');
     av.textContent = this.warning ?? '';
     av.classList.toggle('hidden', !this.warning);

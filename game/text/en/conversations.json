@@ -147,7 +147,7 @@
   },
   "simulator": {
     "lines": [
-      "Not bad, {callsign}. But you were all tense going through the rings.",
+      "Not bad, {callsign}. But you were all tense on the hose.",
       "Every station has a simulator, on the Simulator tab. Short trials: rings, berthing, aiming. If you get it wrong, no harm done.",
       "And if you get gold, the Guild notes down a bit of merit for you. Don't tell anyone I said so."
     ]
@@ -190,6 +190,12 @@
       "{callsign}, the reef job needs the Wasp, and the Guild won't lend her to you without a licence.",
       "Three simulator trials in the Wasp, at silver: rings, rocks and drones. Simulator tab, choose the Wasp.",
       "Don't get stuck on them. The reef patrol won't wait for us."
+    ]
+  },
+  "tabs": {
+    "lines": [
+      "And now that you're flying with us: the Notebook has the jobs people ask you to do, and the Log has every mission, done and coming.",
+      "The Map is here too. In flight, it's Tab."
     ]
   }
 }
