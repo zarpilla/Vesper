@@ -59,6 +59,8 @@ window.AP = (() => {
       cap(tgt);
       f.throttle = 0.7;
       f.fire = !st.fugir && dist < 1300 && tw.clone().sub(p.pos).normalize().dot(fwd) > 0.96;
+      // (el raig: es deixa anar el clic quan ja ha fixat la torre)
+      if (g.atm.ray.held && g.atm.ray.phase === 'lock') f.fire = false;
       return f;
     }
     const pad = sup.pad, dxz = Math.hypot(pad.x - p.pos.x, pad.z - p.pos.z), alt = p.pos.y - pad.y;
@@ -190,6 +192,8 @@ window.AP = (() => {
       if (g.canFire && g.cls.cannons) {
         const davant = (q, r) => { const v = q.clone().sub(p.pos); const dd = v.length(); return dd < 420 && v.normalize().dot(fwd) > Math.cos(Math.atan2(r, dd)); };
         if (g.targets.some((b) => !b.done && davant(b.pos, (b.def.radius || 14) * 0.9)) || enemics().some((s) => davant(s.pos, 10))) f.fire = true;
+        // (el raig: es deixa anar el clic quan ja ha fixat el blanc)
+        if (g.ray.held && g.ray.phase === 'lock') f.fire = false;
       }
       if (g.cls.abilities.includes('sting') && enemics().some((s) => s.kind === 'guard' && s.stunned <= g.now && s.pos.distanceTo(p.pos) < 300 && s.pos.clone().sub(p.pos).normalize().dot(fwd) > 0.97)) f.fire = true;
     } else {

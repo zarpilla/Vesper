@@ -17,6 +17,7 @@ import { t } from './text';
 import type { So } from './so';
 import { Effects, Weapons } from './combat';
 import { Surface } from './superficie';
+import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
 import type { World } from './world';
 import { glowSprite } from './world';
 
@@ -74,6 +75,9 @@ export class Atmosphere {
   /** Els trets i les explosions a la superfície (a la seva escena). */
   private weapons: Weapons | null = null;
   private fx: Effects | null = null;
+  /** El raig (a la superfície, contra la torre), i el que pot fixar ara. */
+  private readonly ray = new RayScanner();
+  private rayCands: RayCand[] = [];
   private t = 0;
   private targetOutside = 0;
   private readonly normal = new THREE.Vector3();
@@ -193,6 +197,7 @@ export class Atmosphere {
     this.sup ??= new Surface(MOON, clouds);
     if (this.sup.clouds !== clouds) this.sup.setWeather(clouds);
     if (this.h.towerFallen() && !this.sup.towerDown) this.sup.knockDown();
+    this.ray.reset();
     this.weapons ??= new Weapons(this.sup.scene);
     this.fx ??= new Effects(this.sup.scene);
     this.weapons.clear();
@@ -296,6 +301,7 @@ export class Atmosphere {
     if (finds) marks.push(...finds.marks);
     this.h.hud.markers(marks, cam, p.pos, w, hh);
     this.h.hud.crosshair(p.pos.clone().addScaledVector(p.forward(), 300), cam, w, hh, false);
+    this.ray.draw(this.h.hud, cam, this.rayCands, w, hh, this.h.armed());
     const m = this.h.input.mouse, rr = Math.min(w, hh) * 0.38;
     this.h.hud.mouseReticle(this.h.input.mouseSteer && m.active && this.h.input.device === 'keyboard' ? w / 2 + m.x * rr : null, hh / 2 + m.y * rr);
     this.h.so.continuous({ gas: p.controls.throttle, vel: p.speed, turbo: p.boosting, cruise: false, air: false, tension: 0, turn: Math.min(1, Math.abs(p.controls.pitch) + Math.abs(p.controls.yaw) + Math.abs(p.controls.roll) * 0.6) });
@@ -303,33 +309,24 @@ export class Atmosphere {
   }
 
   /**
-   * Els canons a la superfície (només a les missions amb armes): contra la torre, que és una màquina. Com als blancs de
-   * l'espai, una mica d'ajuda: si gairebé l'encares, el tret hi va dret.
+   * El raig a la superfície (només a les missions amb armes): contra la torre, que és una màquina. Com a l'espai, es
+   * manté el clic per fixar-la i es deixa anar per disparar; cada raig li treu vida.
    */
-  private shoot(dt: number, f: Frame, _now: number) {
-    const sup = this.sup!, p = this.h.player, weapons = this.weapons!, fx = this.fx!;
-    if (this.h.armed() && p.alive && f.fire && p.fireCd <= 0) {
-      const to = sup.towerCentre.clone().sub(p.pos);
-      const dist = to.length();
-      to.normalize();
-      const aim = !sup.towerDown && dist < 1400 && to.dot(p.forward()) > Math.cos(0.18) ? to : p.forward();
-      weapons.fire(p, aim);
-      this.h.so.shot(60, 0);
-      p.fireCd = p.spec.fireInterval;
-    }
-    const target = {
-      pos: sup.towerCentre,
-      radius: 28,
-      owner: p,
-      hit: (dmg: number, at: THREE.Vector3) => {
-        fx.spawn(at, '#9ff7e0', 4, 0.25, 2);
-        if (!sup.hitTower(dmg)) return;
+  private shoot(dt: number, f: Frame, now: number) {
+    const sup = this.sup!, p = this.h.player, fx = this.fx!;
+    const on = this.h.armed() && p.alive;
+    this.rayCands = on && !sup.towerDown && p.pos.distanceTo(sup.towerCentre) < 1400 ? [{ id: sup, pos: sup.towerCentre }] : [];
+    if (this.ray.update(on && f.fire, this.rayCands, this.h.camera, dt, now, this.h.so)) {
+      this.ray.shoot(sup.scene, sup.towerCentre, now);
+      this.h.so.freeze(60);
+      fx.spawn(sup.towerCentre, '#bfe8ff', 40, 0.5, 2);
+      if (sup.hitTower(p.spec.damage * RAY_MACHINE_DMG)) {
         fx.explosion(sup.towerCentre, 14);
         this.h.so.explosion(200);
         this.h.shakeIt(0.6);
-      },
-    };
-    weapons.update(dt, [], () => {}, (a, b) => b.y < sup.height(b.x, b.z) || a.y < sup.height(a.x, a.z), sup.towerDown ? [] : [target]);
+      }
+    }
+    this.ray.updateBeam(p.pos.clone().addScaledVector(p.forward(), 4), now, p.alive);
     fx.update(dt);
   }
 

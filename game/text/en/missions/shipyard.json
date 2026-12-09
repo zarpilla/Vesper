@@ -2,7 +2,7 @@
   "title": "The Shipyard",
   "summary": "Next to the Dredge, Kessel has a shipyard: a long tunnel where they build and repair the guards. The Guild has decided enough is enough. This time the ray runs at full power: go in through the tunnel, through the gates (narrow ones), destroy the four hangars and the compressor at the end, and get out.",
   "objectives": {
-    "door": "Reach the mouth of the shipyard. The door guards are already firing: now you can fire back (click or Space)",
+    "door": "Reach the mouth of the shipyard. The door guards are already firing: now you can use the ray (hold the click and let go)",
     "tunnel": "Go through the gaps in the gates and destroy the four hangars (the red doors in the walls)",
     "compressor": "Destroy the compressor, at the end of the tunnel",
     "flee": "Run! Leave the shipyard and lose the guards (12 seconds unseen). The tunnel hides you too"
