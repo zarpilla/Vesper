@@ -15,7 +15,7 @@ import type { Spec } from './ships';
 export type Size = 'small' | 'medium' | 'large';
 
 /** Què sap fer una nau: `tow` (cable), `strong-tow` (remolca sense frenar), `cargo` (bodega gran), `heal`, `stealth`, `sting`, `gaps`, `hose`. */
-export type Ability = 'tow' | 'strong-tow' | 'cargo' | 'heal' | 'stealth' | 'sting' | 'gaps' | 'hose' | 'cannons';
+export type Ability = 'tow' | 'strong-tow' | 'cargo' | 'heal' | 'stealth' | 'sting' | 'gaps' | 'hose' | 'cannons' | 'guns';
 
 export interface ShipClass {
   model: ModelName;
@@ -143,7 +143,8 @@ export function shipSpec(cls: string, modules: string[]): { spec: Spec; extras: 
       regen: x(c.recharge, 'recharge'),
       // El fibló de la Vespa: no fa mal, apaga els motors (vegeu el joc). Els canons, per defensar-se.
       fireInterval: sting ? 0.55 : c.cannons ? 0.14 : 99,
-      damage: sting ? 0 : c.cannons * (1 + sum('cannons')),
+      // (els canons de debò, els de l'Escarabat, fan el doble: avarien guardes i trenquen roques)
+      damage: sting ? 0 : c.cannons * (c.abilities.includes('guns') ? 2 : 1) * (1 + sum('cannons')),
       radius: c.radius,
       spread: 0,
     },
@@ -175,7 +176,8 @@ export function whyNot(cls: string, req: { classes?: string[]; needs?: Ability[]
   const c = CLASSES[cls];
   if (!c) return t('ui.season.whyNot.unknownShip');
   if (req.classes && !req.classes.includes(cls)) return t('ui.season.whyNot.needClass', { ships: req.classes.map(shipName).join(t('ui.season.whyNot.or')) });
-  for (const k of req.needs ?? []) if (!c.abilities.includes(k)) return t('ui.season.whyNot.needAbility', { ability: ABILITY[k].toLowerCase() });
+  // (els canons de debò també serveixen on es demana el raig: a les màquines hi fan el mateix)
+  for (const k of req.needs ?? []) if (!c.abilities.includes(k) && !(k === 'cannons' && c.abilities.includes('guns'))) return t('ui.season.whyNot.needAbility', { ability: ABILITY[k].toLowerCase() });
   const order: Size[] = ['small', 'medium', 'large'];
   if (req.maxSize && order.indexOf(c.size) > order.indexOf(req.maxSize)) return t(shipName(cls).startsWith('la') ? 'ui.season.whyNot.tooBigF' : 'ui.season.whyNot.tooBigM', { ship: Maj(shipName(cls)) });
   return null;
@@ -191,6 +193,7 @@ export const ABILITY: Record<Ability, string> = {
   gaps: t('ui.season.ability.gaps'),
   hose: t('ui.season.ability.hose'),
   cannons: t('ui.season.ability.cannons'),
+  guns: t('ui.season.ability.guns'),
 };
 
 export const ABILITY_DESC: Record<Ability, string> = {
@@ -203,6 +206,7 @@ export const ABILITY_DESC: Record<Ability, string> = {
   gaps: t('ui.season.abilityDesc.gaps'),
   hose: t('ui.season.abilityDesc.hose'),
   cannons: t('ui.season.abilityDesc.cannons'),
+  guns: t('ui.season.abilityDesc.guns'),
 };
 
 /** El nom d'una classe (game/textos: `nau.<classe>`). */

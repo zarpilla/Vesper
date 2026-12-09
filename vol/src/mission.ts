@@ -36,6 +36,8 @@ export type Cond =
   | { time: number }
   /** Les guardes que la jugadora ha deixat sense motors amb el fibló (la Vespa) durant la fase. */
   | { stunned: number }
+  /** No queda cap roca dins del lloc (les trenquen els canons de l'Escarabat). */
+  | { clearRocks: string }
   /** Els blancs destruïts (els de la missió que comencen per `destroyed`): tots, o `atLeast` tants. */
   | { destroyed: string; atLeast?: number }
   /** La jugadora és a la superfície d'aquest planeta (ha entrat a l'atmosfera: `tebia`). */
@@ -160,6 +162,8 @@ export interface Phase {
   failWhen?: Cond;
   /** On tornes de la càpsula durant aquesta fase (si no, el `respawn` de la missió). */
   respawn?: string;
+  /** En començar la fase, se'n van totes les guardes, també les patrulles i les que vigilen. */
+  retreatAll?: boolean;
   /**
    * Un temps límit que no fa tornar enrere: el cronòmetre de la fase (des del primer anell, si la fase en té; si no, des
    * que comença) es veu al HUD, i si passa de `seconds` la ràdio diu `radio` i la missió s'acaba sense recompensa (els
@@ -298,6 +302,8 @@ export interface MissionHost {
   docked(ship: string): number;
   /** Els segons que fa que cap guarda no veu la jugadora. */
   hidden(): number;
+  /** Quantes roques queden dins d'un lloc. */
+  rocksIn(place: string): number;
   /** Quantes guardes ha deixat sense motors la jugadora durant la fase. */
   stunned(): number;
   /** Quants blancs destruïts tenen un id que comença així, i quants n'hi ha. */
@@ -307,7 +313,7 @@ export interface MissionHost {
   /** Els segons que fa que la jugadora és aterrada a la plataforma d'aquest lloc de la superfície (0 si no ho és). */
   landedSurface(place: string): number;
   /** Comença una fase: les guardes de les fases d'abans se'n van (les que vigilen, no), i la vista torna a zero. */
-  newPhase(run: number): void;
+  newPhase(run: number, all?: boolean): void;
   /** S'ha acabat una fase (p. ex. si era una atracada, la nau es queda quieta a la plataforma). */
   phaseDone(f: Phase): void;
   /** Comença l'acte `act` (des del segon): la partida es desa aquí. */
@@ -406,7 +412,7 @@ export class MissionRunner {
     if (now > before) this.host.actReached(now);
     this.phaseTime = 0;
     this.run++;
-    this.host.newPhase(this.run);
+    this.host.newPhase(this.run, !!this.def.phases[i]?.retreatAll);
     this.wavesSpawned.clear();
     this.endless = { k: 0, next: this.def.phases[i]?.endless?.first ?? 0 };
     this.duringFired.clear();
@@ -469,6 +475,7 @@ export class MissionRunner {
     if ('towing' in c) return this.host.towing(c.towing);
     if ('time' in c) return this.phaseTime >= c.time;
     if ('stunned' in c) return this.host.stunned() >= c.stunned;
+    if ('clearRocks' in c) return this.host.rocksIn(c.clearRocks) === 0;
     if ('destroyed' in c) {
       const d = this.host.destroyed(c.destroyed);
       return d.doneCount >= (c.atLeast ?? d.total);

@@ -51,6 +51,8 @@ const $ = (id: string) => document.getElementById(id) as HTMLElement;
 // Els textos de l'HTML, a l'idioma de la partida (abans que res els faci servir).
 applyStaticText();
 
+/** Les roques que tapen un pas i que una missió obre: [missió, lloc]. Un cop feta, el pas queda obert. */
+const OPENED_ROCKS: [string, string][] = [['blocked-pass', 'rovell-plug']];
 const TEST = [...MISSIONS, ...SIMS, ...CORNERS].find((m) => m.id === new URLSearchParams(location.search).get('mission')) ?? null;
 /** A la prova d'una missió llarga, `?act=2` la comença a l'acte II (com si es reprengués). */
 const TEST_ACT = Math.max(0, Number(new URLSearchParams(location.search).get('act') ?? 1) - 1);
@@ -685,7 +687,18 @@ class Game {
 
   /** La nau porta el raig paralitzant (on abans hi havia canons). La Vespa té el fibló. */
   private get hasRay() {
-    return this.cls.cannons > 0 && !this.cls.abilities.includes('sting');
+    return this.cls.cannons > 0 && !this.cls.abilities.includes('sting') && !this.guns;
+  }
+
+  /** Canons de debò (l'Escarabat): trets que avarien les guardes i trenquen màquines i roques, en comptes del raig. */
+  private get guns() {
+    return this.cls.abilities.includes('guns');
+  }
+
+  /** Les roques que s'han obert del tot (els passos de les missions ja fetes no es tornen a tancar). */
+  private resetRocks() {
+    this.world.restoreRocks();
+    for (const [mission, place] of OPENED_ROCKS) if (season.done.includes(mission)) this.world.clearRocksIn(place);
   }
 
   /**
@@ -959,6 +972,7 @@ class Game {
     this.shooControl(this.stationNear(CONTROL_STATION_D * 2));
     this.prepareScene(m);
     this.removeBots();
+    this.resetRocks();
     this.missionDef = m;
     this.missionT0 = this.now;
     this.deaths = this.rescues = this.views = this.capped = this.brokenDown = 0;
@@ -1103,6 +1117,7 @@ class Game {
     this.mission = null;
     this.trip = m;
     this.removeBots();
+    this.resetRocks();
     for (const s of this.ships.filter((x) => x.equip === 'draga')) this.removeShip(s);
     this.weapons.clear();
     for (const [k, r] of Object.entries(this.world.routes)) {
@@ -1211,6 +1226,7 @@ class Game {
         const dir = new THREE.Vector3(Math.random() - 0.5, (Math.random() - 0.5) * 0.6, Math.random() - 0.5).normalize();
         this.spawn(type, '', tag, 'attack', this.player.pos.clone().addScaledVector(dir, distance));
       },
+      rocksIn: (place) => this.world.rocksIn(place),
       hunters: (tag) => this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === tag && s.brain instanceof HunterBrain && !s.brain.lost).length,
       // (les guardes no compten: no es poden abatre; quan s'acaba la fase, se'n van)
       enemiesAlive: (tag) => this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === tag && s.kind !== 'guard' && !s.capped).length,
@@ -1271,10 +1287,10 @@ class Game {
       onSurface: (planet) => this.atm.inside && planet === this.atm.planet,
       // (ara, a la superfície només hi ha la plataforma d'Alena)
       landedSurface: (place) => (place === 'village' && this.atm.inside ? (this.atm.sup?.onPad ?? 0) : 0),
-      newPhase: (run) => {
+      newPhase: (run, all) => {
         this.lastSeen = this.now;
         this.stunned = 0;
-        this.retire(run);
+        this.retire(run, all);
       },
       phaseDone: (f) => this.phaseDone(f),
       actReached: (k) => this.actReached(k),
@@ -1374,9 +1390,13 @@ class Game {
   }
 
   /** Comença una fase: les guardes de les fases d'abans se'n van (les patrulles i les que vigilen, no). */
-  private retire(run: number) {
+  /** Les guardes de les fases d'abans se'n van; amb `all`, també les patrulles i les que vigilen. */
+  private retire(run: number, all = false) {
     for (const s of this.ships) {
-      if (s.equip !== 'draga' || s.tag >= run || s.passive || this.patrols.has(s) || s.brain instanceof RetreatBrain) continue;
+      if (s.equip !== 'draga' || s.tag >= run || s.brain instanceof RetreatBrain) continue;
+      if (!all && (s.passive || this.patrols.has(s))) continue;
+      this.patrols.delete(s);
+      if (s.lantern) s.lantern.visible = false;
       s.brain = new RetreatBrain(s.pos.clone().sub(this.player.pos).setY(0).normalize(), this.now);
       s.draining = false;
       if (s.beam) s.beam.visible = false;
@@ -1913,7 +1933,23 @@ class Game {
         }
         if (!target.alive) this.die(target);
       },
-      (a, b) => !this.world.sees(a, b),
+      (a, b, bolt) => {
+        // Els canons de l'Escarabat trenquen les roques.
+        if (bolt.owner === p && bolt.dmg > 0 && this.guns) {
+          const r = this.world.rockOn(a, b);
+          if (r) {
+            this.effects.spawn(r.pos.clone().add(a.clone().sub(r.pos).setLength(r.r)), '#c9a27a', 5, 0.3, 2);
+            if (this.world.hitRock(r, bolt.dmg)) {
+              this.effects.explosion(r.pos, r.r * 1.6);
+              for (let i = 0; i < 4; i++)
+                this.effects.spawn(r.pos, '#8a7a6a', r.r * (1 + i * 0.3), 1.4, 2.2, new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(r.r * 2));
+              this.soA(r.pos, (d) => this.so.explosion(d));
+            }
+            return true;
+          }
+        }
+        return !this.world.sees(a, b);
+      },
       this.targets.filter((b) => !b.done).map((b) => ({ pos: b.pos, radius: b.def.radius ?? 14, owner: p, hit: (dmg: number, at: THREE.Vector3) => this.hitTarget(b, dmg, at) })),
     );
     this.updateTargets();
@@ -2078,6 +2114,10 @@ class Game {
     }
     const bt = !warning && this.missionDef?.weapons && this.cls.cannons && p.alive ? this.targetInRange(0.45) : null;
     if (bt) warning = t('ui.game.prompt.targetInRange', { target: bt.def.name, key: t(`ui.game.keys.fire.${this.input.device}`) });
+    if (this.canFire && this.guns && p.alive && !warning) {
+      const key = t(`ui.game.keys.fire.${this.input.device}`);
+      warning = this.missionDef?.weapons ? t('ui.game.prompt.gunsFree', { key }) : t('ui.game.prompt.gunsShotAt', { key });
+    }
     if (this.canFire && this.hasRay && p.alive) {
       const key = t(`ui.game.keys.fire.${this.input.device}`);
       // (mentre escaneja, mana l'escàner; si no, a les missions amb armes, el blanc que tens davant)
@@ -3087,6 +3127,13 @@ class Game {
     const sf = findCond(fq, 'surface') ?? findCond(fq, 'landSurface');
     const pl = sf && this.world.planets.find((x) => x.id === ('surface' in sf ? sf.surface : this.atm.planet));
     if (pl && !this.atm.inside) return { pos: pl.pos, label: t('ui.game.dest.surface', { planet: t(`planets.${pl.id}`) }) };
+    // Un tap de roques per trencar: la roca més propera que queda.
+    const cr = findCond(fq, 'clearRocks');
+    if (cr) {
+      const p = this.player.pos;
+      const rs = this.world.rocksListIn(cr.clearRocks).sort((a, b) => a.pos.distanceTo(p) - b.pos.distanceTo(p));
+      if (rs[0]) return { pos: rs[0].pos, label: t('ui.game.dest.plugRocks', { n: rs.length }) };
+    }
     const id = findCond(fq, 'land')?.land ?? findCond(fq, 'measure')?.measure ?? (findCond(fq, 'zone')?.who === 'player' ? findCond(fq, 'zone')?.zone : undefined);
     if (id && this.world.places[id] && !this.objects.has(id)) return { pos: this.world.places[id]!.pos, label: t(`places.${id}`) };
     if (id && this.objects.has(id)) return { pos: this.objects.get(id)!.obj.position, label: this.objects.get(id)!.name };
@@ -3693,6 +3740,13 @@ class Game {
       list.push({ pos: b.pos, label: t('ui.game.markers.target', { name: b.def.name, pct: Math.ceil((100 * b.hp) / b.def.hp) }), cls: 'target' });
       points.push({ pos: b.pos, color: '#ff9a5a', label: b.def.name });
     }
+    // (les roques d'un tap per trencar, com els blancs)
+    const plug = findCond(this.fq, 'clearRocks')?.clearRocks;
+    if (plug && this.completedAt === null)
+      for (const r of this.world.rocksListIn(plug)) {
+        list.push({ pos: r.pos, label: t('ui.game.markers.rock'), cls: 'target' });
+        points.push({ pos: r.pos, color: '#ff9a5a' });
+      }
     for (const { ship } of this.parked) points.push({ pos: ship.pos, color: '#e67a28', shape: 'ship', label: ship.name });
     const destination = this.completedAt === null ? this.currentDestination() : null;
     // (si el destí és un blanc, ja hi ha la seva marca: no se n'hi posa una altra al damunt)

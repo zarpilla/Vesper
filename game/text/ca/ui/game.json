@@ -111,6 +111,8 @@
     "rayScanning": "Escanejant… mantén el blanc a la pantalla",
     "rayLocked": "Fixat! Deixa anar per disparar el raig",
     "rayFree": "Raig a tota potència: mantén {key} per fixar un blanc",
+    "gunsFree": "Canons lliures: dispara amb {key}",
+    "gunsShotAt": "Et disparen: respon amb els canons ({key})",
     "exitBeam": "El raig d'aproximació et treu a fora…",
     "cruise": "Creuer · {key} per sortir-ne"
   },
@@ -156,6 +158,7 @@
     "crashed": "Creuer aturat: has xocat"
   },
   "dest": {
+    "plugRocks": "Tap del pas: queden {n} roques",
     "withMission": "{place} · {mission}",
     "hose": "La mànega de la Cantimplora",
     "ring": "Anell {n} de {total}",
@@ -191,6 +194,7 @@
   },
   "alarm": "T'han vist!",
   "markers": {
+    "rock": "Roca",
     "entrance": "La boca: entra per aquí",
     "piece": "Peça",
     "target": "{name} · {pct}%",

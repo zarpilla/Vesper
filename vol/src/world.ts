@@ -1290,6 +1290,70 @@ export class World {
     this.places['draga-front'] = { pos: mouth.clone().add(moonPos.clone().sub(mouth).normalize().multiplyScalar(220)), radius: 90 };
   }
 
+  /** El mal que han rebut les roques (dels canons de l'Escarabat), i les que s'han trencat (amagades, fora de `rocks`). */
+  private readonly rockDamage = new Map<Rock, number>();
+  private readonly brokenRocks: { rock: Rock; at: number; sc: THREE.Vector3 }[] = [];
+
+  /** La primera roca entre `a` i `b` (la més propera a `a`), o null. */
+  rockOn(a: THREE.Vector3, b: THREE.Vector3): Rock | null {
+    let best: Rock | null = null, bd = Infinity;
+    for (const r of this.rocks)
+      if (sphereSeg(a, b, r.pos, r.r)) {
+        const d = r.pos.distanceToSquared(a);
+        if (d < bd) [best, bd] = [r, d];
+      }
+    return best;
+  }
+
+  /** Un tret de canó a una roca: com més grossa, més n'aguanta. Torna true si s'ha trencat. */
+  hitRock(r: Rock, dmg: number): boolean {
+    const got = (this.rockDamage.get(r) ?? 0) + dmg;
+    if (got < 1.5 * r.r ** 1.5) {
+      this.rockDamage.set(r, got);
+      return false;
+    }
+    this.breakRock(r);
+    return true;
+  }
+
+  /** Treu una roca (no es veu i ja no xoca ni tapa). */
+  breakRock(r: Rock) {
+    const at = this.rocks.indexOf(r);
+    if (at < 0) return;
+    this.rocks.splice(at, 1);
+    this.rockDamage.delete(r);
+    const sp = this.spin.find((x) => x.pos === r.pos);
+    this.brokenRocks.push({ rock: r, at, sc: sp ? sp.sc.clone() : new THREE.Vector3(1, 1, 1) });
+    sp?.sc.setScalar(0);
+  }
+
+  /** Torna a posar les roques trencades (en començar una missió, tot com era). */
+  restoreRocks() {
+    for (const b of this.brokenRocks.reverse()) {
+      this.rocks.splice(Math.min(b.at, this.rocks.length), 0, b.rock);
+      this.spin.find((x) => x.pos === b.rock.pos)?.sc.copy(b.sc);
+    }
+    this.brokenRocks.length = 0;
+    this.rockDamage.clear();
+  }
+
+  /** Les roques que queden dins d'un lloc. */
+  rocksListIn(place: string): Rock[] {
+    const l = this.places[place];
+    return l ? this.rocks.filter((r) => r.pos.distanceTo(l.pos) < l.radius) : [];
+  }
+
+  /** Quantes roques queden dins d'un lloc. */
+  rocksIn(place: string): number {
+    return this.rocksListIn(place).length;
+  }
+
+  /** Trenca (sense efectes) les roques d'un lloc: un pas que ja s'ha obert. */
+  clearRocksIn(place: string) {
+    const l = this.places[place];
+    if (l) for (const r of this.rocks.filter((x) => x.pos.distanceTo(l.pos) < l.radius)) this.breakRock(r);
+  }
+
   /** Si des d'`a` es veu `b`: cap roca ni cap sòlid entremig. */
   sees(a: THREE.Vector3, b: THREE.Vector3): boolean {
     for (const r of this.rocks) if (sphereSeg(a, b, r.pos, r.r)) return false;

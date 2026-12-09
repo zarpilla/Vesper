@@ -55,7 +55,7 @@ proves del simulador que calen per a la llicència, `license`); els comptes, a [
 | Mussol (5 h) | Far | Mat i fosca | Sigil: et veuen de més a prop; canons |
 | Mula | Rovell | Càrrega: sis contenidors | Bodega gran |
 | Cigonya (2 h) | Rovell | Mèdica | Cura (l'escut de qui vola a prop), remolc |
-| Escarabat (3 h) | Rovell | Remolcador | Remolc fort (gairebé no frena), canons |
+| Escarabat (3 h) | Rovell | Remolcador i trencaroques | Remolc fort (gairebé no frena), canons de debò: avarien guardes i trenquen màquines i roques (no té raig) |
 | Corb marí | Far | L'arrossegador de la Vet: coberta, torn i mànega (la missió 2 es fa amb ell) | Remolc, canons |
 | Vespa (6 h) | Moll 7 | La que pica | Fibló: apaga motors, no destrueix |
 | Tortuga (8 h) | Moll 7 | La nau gran: no cap a les plataformes, s'amarra a fora (`E`) | Bodega enorme, mànega |
@@ -68,7 +68,7 @@ doble, la pintura mat, el torn del cable, la caixa de la bodega i dos canons mé
 
 **Encàrrecs** (una per nau nova): *Aire en caixes* (Mula, Rovell), *Respiradors* (Cigonya, Rovell), *El dipòsit
 perdut* (Escarabat, Rovell), *Correu urgent* (Falzia, far, contra rellotge), *Ulls a l'escull* (Mussol, far, sigil),
-*Fibló* (Vespa, Moll 7, després de «El pas»), *La Tortuga* (Moll 7) i *Antenes* (far, amb canons: tres antenes de la Kessel damunt de
+*Fibló* (Vespa, Moll 7, després de «El pas»), *La Tortuga* (Moll 7), *El pas tapat* (Escarabat, Rovell, després del dipòsit: balises i un tap de roques, a canonades) i *Antenes* (far, amb canons: tres antenes de la Kessel damunt de
 l'escull, després de la drassana).
 
 - **1 · Quatre anys després** (`quatre-anys`): després de la intro, comença a l'hangar del Moll 7 de Terra-2, on, per

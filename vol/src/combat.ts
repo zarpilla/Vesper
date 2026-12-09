@@ -61,7 +61,7 @@ export class Weapons {
     dt: number,
     ships: Ship[],
     onHit: (target: Ship, bolt: { owner: Ship | null; dmg: number }, at: THREE.Vector3) => void,
-    cap?: (a: THREE.Vector3, b: THREE.Vector3) => boolean,
+    cap?: (a: THREE.Vector3, b: THREE.Vector3, bolt: { owner: Ship | null; dmg: number }) => boolean,
     targets?: { pos: THREE.Vector3; radius: number; owner: Ship; hit: (dmg: number, at: THREE.Vector3) => void }[],
   ) {
     for (const b of this.bolts) {
@@ -86,7 +86,7 @@ export class Weapons {
         b.mesh.visible = false;
         continue;
       }
-      if (cap && cap(this.prev, b.mesh.position)) {
+      if (cap && cap(this.prev, b.mesh.position, b)) {
         b.life = 0;
         b.mesh.visible = false;
         continue;

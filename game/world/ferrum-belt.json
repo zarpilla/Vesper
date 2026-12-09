@@ -27,7 +27,12 @@
     "old-valve": {"pos": [-1058, 74, 509], "radius": 30},
     "old-valve-zone": {"pos": [-900, 60, 640], "radius": 480},
     "corner-needle": {"pos": [890.7, -79.2, 192.9], "radius": 40},
-    "corner-wheel": {"pos": [-664.3, -181.2, 938.7], "radius": 40}
+    "corner-wheel": {"pos": [-664.3, -181.2, 938.7], "radius": 40},
+    "rovell-plug": {"pos": [-1300, -120, -960], "radius": 90},
+    "rovell-plug-near": {"pos": [-1080, -90, -760], "radius": 60},
+    "pass-beacon1": {"pos": [-1180, -100, -1010], "radius": 30},
+    "pass-beacon2": {"pos": [-1390, -60, -860], "radius": 30},
+    "pass-beacon3": {"pos": [-1350, -230, -1060], "radius": 30}
   },
   "models": [
     {
@@ -88,6 +93,15 @@
       "avoid": [{"place": "vault", "r": 60}, {"place": "vault-depot", "r": 50}, {"place": "vault-lookout", "r": 45}, {"place": "vault-entry", "r": 80}],
       "big": {"chance": 0.35, "min": 20, "range": 18},
       "small": {"min": 6, "range": 10}
+    },
+    {
+      "type": "cluster",
+      "count": 12,
+      "place": "rovell-plug",
+      "flatten": 1,
+      "seed": 5113,
+      "big": {"chance": 0.25, "min": 16, "range": 8},
+      "small": {"min": 8, "range": 8}
     },
     {
       "type": "dust",

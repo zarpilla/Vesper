@@ -41,7 +41,8 @@
     "sting": "Fibló",
     "gaps": "Escletxes",
     "hose": "Mànega",
-    "cannons": "Raig paralitzant"
+    "cannons": "Raig paralitzant",
+    "guns": "Canons"
   },
   "abilityDesc": {
     "tow": "Arrossega coses amb un cable (vas més lenta)",
@@ -52,7 +53,8 @@
     "sting": "Un pols que apaga els motors d'una guarda uns segons (no la destrueix)",
     "gaps": "Tan petita que passa per on no hi cap res",
     "hose": "Porta una mànega: d'altres s'hi poden acoblar",
-    "cannons": "Congela uns segons les guardes que et disparen: mantén el clic per fixar-ne una i deixa'l anar. A les missions amb armes, va a tota potència contra les màquines"
+    "cannons": "Congela uns segons les guardes que et disparen: mantén el clic per fixar-ne una i deixa'l anar. A les missions amb armes, va a tota potència contra les màquines",
+    "guns": "Canons de debò: avarien les guardes que et disparen (no exploten: se'n van), i trenquen màquines i roques"
   },
   "act": "acte {n} · {title}",
   "cornerName": "Racó · {title}",

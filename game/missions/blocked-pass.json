@@ -1,0 +1,153 @@
+{
+  "id": "blocked-pass",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "tank"
+    ]
+  },
+  "meet": "station",
+  "call": [
+    "control-bp-call"
+  ],
+  "start": {
+    "place": "station-outside",
+    "facing": "rovell-plug",
+    "radio": [
+      "control-bp-hello"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "needs": [
+      "guns"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "weapons": true,
+  "targets": [
+    {
+      "id": "pass-beacon1",
+      "place": "pass-beacon1",
+      "hp": 60,
+      "radius": 14,
+      "model": "antenna"
+    },
+    {
+      "id": "pass-beacon2",
+      "place": "pass-beacon2",
+      "hp": 60,
+      "radius": 14,
+      "model": "antenna"
+    },
+    {
+      "id": "pass-beacon3",
+      "place": "pass-beacon3",
+      "hp": 60,
+      "radius": 14,
+      "model": "antenna"
+    }
+  ],
+  "respawn": "station-near",
+  "phases": [
+    {
+      "id": "beacons",
+      "waves": [
+        {
+          "at": 1,
+          "ships": {
+            "guard": 2
+          },
+          "from": "rovell-plug",
+          "attitude": "patrol"
+        },
+        {
+          "at": 45,
+          "ships": {
+            "guard": 2
+          },
+          "from": "sis-guards"
+        }
+      ],
+      "during": [
+        {
+          "when": {
+            "destroyed": "pass-beacon",
+            "atLeast": 1
+          },
+          "radio": [
+            "kessel-bp-beacon"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "destroyed": "pass-beacon"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "control-bp-beacons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plug",
+      "waves": [
+        {
+          "at": 50,
+          "ships": {
+            "guard": 1
+          },
+          "from": "sis-guards"
+        }
+      ],
+      "during": [
+        {
+          "at": 3,
+          "radio": [
+            "vet-bp-rocks"
+          ]
+        },
+        {
+          "at": 45,
+          "radio": [
+            "kessel-bp-again"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "clearRocks": "rovell-plug"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "control-bp-done"
+          ]
+        }
+      ],
+      "retreatAll": true
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "credits": 240,
+        "merit": 2
+      }
+    }
+  ],
+  "length": "short",
+  "minutes": [
+    4,
+    7
+  ]
+}

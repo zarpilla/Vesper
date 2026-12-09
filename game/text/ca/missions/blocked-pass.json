@@ -1,0 +1,22 @@
+{
+  "title": "El pas tapat",
+  "summary": "La Kessel ha volat un tros de roca i ha tapat el pas de Rovell, i hi ha posat tres balises que avisen les guardes. Amb l'Escarabat, que té canons de debò, destrueix les balises i obre el pas a canonades.",
+  "objectives": {
+    "beacons": "Destrueix les tres balises de la Kessel al voltant del pas tapat. Les guardes que vinguin, avaria-les",
+    "plug": "Obre el pas: trenca amb els canons les roques del tap (marcades en taronja, a tocar de les balises)"
+  },
+  "targets": {
+    "pass-beacon1": "Balisa 1",
+    "pass-beacon2": "Balisa 2",
+    "pass-beacon3": "Balisa 3"
+  },
+  "radio": {
+    "control-bp-call": "Rovell a {callsign}: ens han tapat el pas. Les naus de mineria fan tota la volta. Necessitem l'Escarabat.",
+    "control-bp-hello": "Primer les balises: mentre parpellegin, la Kessel sabrà qui s'hi acosta. Després, el tap.",
+    "kessel-bp-beacon": "Una balisa del pas de Rovell no respon. Guardes, aneu-hi.",
+    "control-bp-beacons": "Sense balises, la Kessel s'ha quedat cega i les guardes se'n van. Ara la roca: a canonades, que l'Escarabat en té per estona.",
+    "vet-bp-rocks": "Les grosses aguanten més. Dispara-hi seguit i no t'hi acostis gaire, que les esquerdes salten.",
+    "control-bp-done": "Pas obert! Les naus de mineria ja tornen a passar per dret. Gràcies, {callsign}.",
+    "kessel-bp-again": "Algú trenca roques al pas de Rovell. Que hi vagi una guarda a mirar-s'ho."
+  }
+}
