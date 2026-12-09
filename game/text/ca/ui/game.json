@@ -107,7 +107,7 @@
     "status": "{place} · {m} m · velocitat {v} (màx. {vmax}) · {what}",
     "pulling": "el raig t'estira",
     "blocked": "hi ha alguna cosa entremig",
-    "blockedDock": "el moll és entremig: s'hi entra per la boca, pel davant",
+    "blockedDock": "la paret és entremig: segueix la marca fins a la boca i entra-hi de cara",
     "face": "encara la plataforma"
   },
   "mooring": {
@@ -177,6 +177,7 @@
   },
   "alarm": "T'han vist!",
   "markers": {
+    "entrance": "La boca: entra per aquí",
     "piece": "Peça",
     "target": "{name} · {pct}%",
     "capped": "Tapada",

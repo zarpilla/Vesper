@@ -835,6 +835,11 @@ export class World {
   readonly solids: Solid[] = [];
   /** Les plataformes d'aterrar, pel nom del lloc (el mode d'aproximació les fa servir). */
   readonly pads: Record<string, Pad> = {};
+  /**
+   * Les boques per on s'entra a les plataformes de dins d'una estructura (els molls, l'hangar de la Draga), per
+   * l'identificador del sòlid: `mouth`, la boca mateixa, i `front`, un punt a fora, davant de la boca.
+   */
+  readonly entrances: Record<string, { mouth: THREE.Vector3; front: THREE.Vector3 }> = {};
   readonly planets: Planet[] = [];
   /** L'escull de roques davant de la Draga (per al mapa). */
   readonly reef = { pos: new THREE.Vector3(), r: 0 };
@@ -1238,6 +1243,8 @@ export class World {
     this.places['draga-pad'] = { pos: at('pad_hangar'), radius: 7 };
     this.pads['draga-pad'] = pad(markers(draga, 'pad_hangar')[0], at('pad_hangar'));
     this.places['draga-hangar'] = { pos: at('hangar'), radius: 40 };
+    // (la boca de l'hangar és al flanc de babord, entre la plataforma i el punt de fora, `hangar`)
+    this.entrances['draga'] = { mouth: at('pad_hangar').lerp(at('hangar'), 0.55), front: at('hangar') };
     const lightH = new THREE.PointLight('#ffb09a', 600, 140, 1.6);
     lightH.position.copy(at('pad_hangar')).add(new THREE.Vector3(0, 14, 0));
     s.add(lightH);
@@ -1412,6 +1419,7 @@ export class World {
     s.add(under);
     this.places[`${id}-near`] = { pos: mouth.clone().addScaledVector(fwd, 420), radius: 160 };
     this.places[`${id}-outside`] = { pos: mouth.clone().addScaledVector(fwd, 240), radius: 70 };
+    this.entrances[id] = { mouth: mouth.clone(), front: mouth.clone().addScaledVector(fwd, 60) };
     return { mouth, fwd };
   }
 

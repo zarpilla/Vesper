@@ -107,7 +107,7 @@
     "status": "{place} · {m} m · speed {v} (max. {vmax}) · {what}",
     "pulling": "the beam is pulling you in",
     "blocked": "something's in the way",
-    "blockedDock": "the dock is in the way: go in through the mouth, from the front",
+    "blockedDock": "the wall is in the way: follow the marker to the mouth and fly in head-on",
     "face": "face the pad"
   },
   "mooring": {
@@ -177,6 +177,7 @@
   },
   "alarm": "They've seen you!",
   "markers": {
+    "entrance": "The mouth: go in here",
     "piece": "Part",
     "target": "{name} · {pct}%",
     "capped": "Plugged",

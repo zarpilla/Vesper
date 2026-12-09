@@ -1902,6 +1902,8 @@ class Game {
   // ─── Aterrar: el raig d'aproximació i la plataforma ────────────────────────────
 
   static readonly APPROACH = 260;
+  /** Amb la plataforma darrere la paret del moll (o de l'hangar): on és la boca, per a la marca (vegeu `updateApproach`). */
+  private entranceMark: THREE.Vector3 | null = null;
 
   /**
    * El raig d'aproximació. Quan la fase demana aterrar en una plataforma i hi ets a menys de 260 m, el raig t'agafa: la
@@ -1916,6 +1918,7 @@ class Game {
     const pl = at ? this.world.pads[at.land] : undefined;
     this.beam.visible = !!pl && p.alive;
     this.approachHeading = Infinity;
+    this.entranceMark = null;
     if (!at || !pl || !p.alive) {
       this.approach = false;
       return null;
@@ -1968,8 +1971,15 @@ class Game {
       p.obj.position.addScaledVector(dir, Math.min(d, pull * dt));
     }
     // (si el que hi ha entremig és el moll mateix, que s'hi entra per la boca: per sota o pel costat no s'hi arriba)
-    const dock = !free && this.world.solids.some((so) => so.id === at.land.replace(/-pad\d$/, '') && so.blocks(p.pos, pl.pos));
-    const what = t(align > 0.6 || near ? (free ? 'ui.game.approach.pulling' : dock ? 'ui.game.approach.blockedDock' : 'ui.game.approach.blocked') : 'ui.game.approach.face');
+    const solidId = at.land.replace(/-pad\d*$/, '');
+    const dock = !free && this.world.solids.some((so) => so.id === solidId && so.blocks(p.pos, pl.pos));
+    // Llavors la marca va a la boca: primer a fora, davant (si encara no la veus de cara), i després a la boca mateixa.
+    const ent = dock ? this.world.entrances[solidId] : undefined;
+    if (ent) {
+      const seesMouth = this.world.sees(p.pos, ent.mouth) && p.pos.distanceTo(ent.front) < p.pos.distanceTo(ent.mouth) + 30;
+      this.entranceMark = seesMouth || p.pos.distanceTo(ent.front) < 25 ? ent.mouth : ent.front;
+    }
+    const what = t(ent ? 'ui.game.approach.blockedDock' : align > 0.6 || near ? (free ? 'ui.game.approach.pulling' : 'ui.game.approach.blocked') : 'ui.game.approach.face');
     // Sense missió: en tocar la plataforma a poc a poc, s'aterra (i s'obre l'hangar).
     if ((!this.mission || this.returning) && d < radius && p.speed < vmax) {
       this.landed = { id: at.land, t: 0, gas0: null };
@@ -3218,7 +3228,10 @@ class Game {
     for (const { ship } of this.parked) points.push({ pos: ship.pos, color: '#e67a28', shape: 'ship', label: ship.name });
     const destination = this.completedAt === null ? this.currentDestination() : null;
     // (si el destí és un blanc, ja hi ha la seva marca: no se n'hi posa una altra al damunt)
-    if (destination && !this.targets.some((b) => b.pos === destination.pos)) {
+    if (this.entranceMark && destination) {
+      list.push({ pos: this.entranceMark, label: t('ui.game.markers.entrance'), cls: 'destination' });
+      points.push({ pos: this.entranceMark, color: '#ffd166', shape: 'destination' });
+    } else if (destination && !this.targets.some((b) => b.pos === destination.pos)) {
       list.push({ pos: destination.pos, label: destination.label, cls: 'destination' });
       points.push({ pos: destination.pos, color: '#ffd166', shape: 'destination' });
     }
