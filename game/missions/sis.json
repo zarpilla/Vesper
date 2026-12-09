@@ -270,7 +270,6 @@
   "onEnd": [
     {
       "give": {
-        "credits": 150,
         "merit": 2,
         "module": "long-cable"
       }

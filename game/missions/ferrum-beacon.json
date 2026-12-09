@@ -163,7 +163,6 @@
     },
     {
       "give": {
-        "credits": 400,
         "merit": 3,
         "module": "reflector-shield"
       }

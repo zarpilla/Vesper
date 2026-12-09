@@ -57,7 +57,6 @@
       "needs": "Needs",
       "done": "Done"
     },
-    "credits": "{n} ₡",
     "merit": "merit +{n}",
     "doneValue": "{date} · with {ship} · {time}",
     "minutes": "◷ {min}–{max} min",
@@ -68,14 +67,13 @@
   "log": {
     "missionsDone": "{done} of {total} missions done",
     "merit": "Merit {n}",
-    "credits": "{n} ₡",
     "oneShip": "{n} ship",
     "manyShips": "{n} ships",
     "season": "Season 1 · “Breathe”",
     "jobs": "Jobs · {station}"
   },
   "accepted": "Accepted: {mission}. Take off whenever you're ready.",
-  "account": "{credits} ₡ · merit {merit}",
+  "account": "Merit {merit}",
   "rain": "Kessel Air · rain in 30 days · {price} ₡/l {arrow}",
   "answerRadioFirst": "Answer the radio first",
   "ship": {
@@ -100,7 +98,6 @@
     "notYet": "Not yet",
     "takeIt": "Take it",
     "elsewhere": "Yours, elsewhere",
-    "recover": "Get it back ({n} ₡)",
     "seized": "Kessel has it (it comes back on its own when you finish a mission)",
     "trySim": "Try it in the simulator"
   },

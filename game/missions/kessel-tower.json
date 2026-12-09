@@ -124,7 +124,6 @@
   "onEnd": [
     {
       "give": {
-        "credits": 250,
         "merit": 2
       }
     }

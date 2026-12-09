@@ -273,7 +273,7 @@ class Game {
   /** Quantes alarmes han sonat (per variar el que diu la Kessel). */
   private alarms = 0;
   completedAt: number | null = null;
-  rewards: { credits?: number; merit?: number; module?: string } = {};
+  rewards: { merit?: number; module?: string } = {};
   private capsule: { mesh: THREE.Group; until: number } | null = null;
   private shake = 0;
   private lastBump = 0;
@@ -4126,7 +4126,6 @@ class Game {
       const v = fill(`{${x.state}}`);
       if (v) rows.push([x.label ?? x.state, v]);
     }
-    if (this.rewards.credits) rows.push([t('ui.game.end.rows.credits'), t('ui.game.end.values.credits', { n: this.rewards.credits })]);
     if (this.rewards.merit) rows.push([t('ui.game.end.rows.merit'), `${this.rewards.merit}`]);
     if (this.rewards.module) rows.push([t('ui.game.end.rows.module'), t('ui.game.end.values.module', { module: t(`modules.${this.rewards.module}`) })]);
     rows.push([t('ui.game.end.rows.ship'), shipClassName(activeShip(season).cls)]);
@@ -4137,7 +4136,6 @@ class Game {
       if (!late && !season.done.includes(m.id)) {
         season.done.push(m.id);
         statsMissio(m.id);
-        season.credits += this.rewards.credits ?? 0;
         season.merit += this.rewards.merit ?? 0;
         if (this.rewards.module) season.modules.push(this.rewards.module);
       }
@@ -4152,7 +4150,7 @@ class Game {
       }
       season.pos = [this.player.pos.x, this.player.pos.y, this.player.pos.z];
       saveSeasonFlag();
-      rows.push([t('ui.game.end.rows.season'), t('ui.game.end.values.season', { credits: season.credits, merit: season.merit })]);
+      rows.push([t('ui.game.end.rows.season'), t('ui.game.end.values.season', { merit: season.merit })]);
       if (returnTrip) rows.push([t('ui.game.end.rows.recovered'), t('ui.game.end.values.recovered', { ship: returnTrip.charAt(0).toUpperCase() + returnTrip.slice(1) })]);
     }
     const fs = $('endstats');

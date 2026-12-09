@@ -77,12 +77,11 @@ export function moduleEffect(m: Module | undefined): string {
 }
 
 /** El que dona una missió en acabar (sumant les fases). */
-export function rewards(m: Mission): { credits: number; merit: number; modules: string[] } {
-  const r = { credits: 0, merit: 0, modules: [] as string[] };
+export function rewards(m: Mission): { merit: number; modules: string[] } {
+  const r = { merit: 0, modules: [] as string[] };
   const mira = (effs: Effect[] | undefined) => {
     for (const e of effs ?? []) {
       if (!('give' in e)) continue;
-      r.credits += e.give.credits ?? 0;
       r.merit += e.give.merit ?? 0;
       if (e.give.module) r.modules.push(e.give.module);
     }
@@ -151,7 +150,7 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   const bots = m.slots.filter((x) => x.bot).map((x) => character(x.bot!)?.name ?? x.bot!);
   if (bots.length && !opts.compact) row(t('ui.hangar.card.rows.with'), bots.join(', '));
   const r = rewards(m);
-  const rec = [r.credits ? t('ui.hangar.card.credits', { n: r.credits }) : '', r.merit ? t('ui.hangar.card.merit', { n: r.merit }) : '', ...r.modules.map((x) => t(`modules.${x}`))].filter(Boolean);
+  const rec = [r.merit ? t('ui.hangar.card.merit', { n: r.merit }) : '', ...r.modules.map((x) => t(`modules.${x}`))].filter(Boolean);
   if (rec.length) row(t('ui.hangar.card.rows.gives'), rec.join(' · '));
   if (st.reason) row(t('ui.hangar.card.rows.needs'), st.reason);
   const d = [...tp.log].reverse().find((x) => x.id === m.id);
@@ -174,7 +173,6 @@ export function renderLog(box: HTMLElement, tp: Season) {
   summary.append(
     el('span', '', t('ui.hangar.log.missionsDone', { done, total: MISSIONS.length })),
     el('span', '', t('ui.hangar.log.merit', { n: tp.merit })),
-    el('span', '', t('ui.hangar.log.credits', { n: tp.credits })),
     el('span', '', t(tp.fleet.length === 1 ? 'ui.hangar.log.oneShip' : 'ui.hangar.log.manyShips', { n: tp.fleet.length })),
   );
   box.append(summary);
@@ -564,7 +562,7 @@ export class Hangar {
 
   private render() {
     const tp = this.tp;
-    $('hgaccount').textContent = t('ui.hangar.account', { credits: tp.credits, merit: tp.merit });
+    $('hgaccount').textContent = t('ui.hangar.account', { merit: tp.merit });
     const rain = rainPrice(tp);
     $('hgrain').textContent = t('ui.hangar.rain', { price: rain.price.toFixed(2).replace('.', ','), arrow: rain.rising ? '▲' : '▼' });
     $('hgrain').classList.toggle('down', !rain.rising);
@@ -914,13 +912,7 @@ export class Hangar {
       box.append(el('h4', '', t('ui.hangar.ships.elsewhere')));
       for (const n of far) {
         const seized = n.at === 'draga';
-        const acc2 = seized ? [button(t('ui.hangar.ships.recover', { n: 80 }), () => {
-          tp.credits -= 80;
-          n.at = this.station;
-          tp.captured = null;
-          this.save();
-        }, 'hgbtn', tp.credits < 80)] : [];
-        box.append(this.shipCard(n, n.cls, seized ? t('ui.hangar.ships.seized') : stationName(n.at), acc2, seized ? 'seized' : 'away'));
+        box.append(this.shipCard(n, n.cls, seized ? t('ui.hangar.ships.seized') : stationName(n.at), [], seized ? 'seized' : 'away'));
       }
     }
   }

@@ -51,7 +51,7 @@ export type Cond =
 export type Effect =
   | { radio: string[] }
   | { beaconLight: string; set?: number; add?: number }
-  | { give: { credits?: number; merit?: number; module?: string } }
+  | { give: { merit?: number; module?: string } }
   /** Fixa valors a l'estat (com a les converses de l'hangar). */
   | { setState: State }
   /** Treu un objecte de la missió (p. ex. en Sis, un cop desmuntat). */
@@ -302,7 +302,7 @@ export interface MissionHost {
   hunters(tag: number): number;
   radio(ids: string[]): void;
   objective(textKey: string | null): void;
-  reward(r: { credits?: number; merit?: number; module?: string }): void;
+  reward(r: { merit?: number; module?: string }): void;
   completed(): void;
   rings(route: string): { passed: number; total: number };
   showRoute(route: string | null): void;

@@ -57,7 +57,6 @@
       "needs": "Cal",
       "done": "Feta"
     },
-    "credits": "{n} ₡",
     "merit": "mèrit +{n}",
     "doneValue": "{date} · amb {ship} · {time}",
     "minutes": "◷ {min}–{max} min",
@@ -68,14 +67,13 @@
   "log": {
     "missionsDone": "{done} de {total} missions fetes",
     "merit": "Mèrit {n}",
-    "credits": "{n} ₡",
     "oneShip": "{n} nau",
     "manyShips": "{n} naus",
     "season": "Temporada 1 · «Respira»",
     "jobs": "Encàrrecs · {station}"
   },
   "accepted": "Acceptada: {mission}. Quan vulguis, enlaira't.",
-  "account": "{credits} ₡ · mèrit {merit}",
+  "account": "Mèrit {merit}",
   "rain": "Aire Kessel · pluja a 30 dies · {price} ₡/l {arrow}",
   "answerRadioFirst": "Primer, respon la ràdio",
   "ship": {
@@ -100,7 +98,6 @@
     "notYet": "Encara no",
     "takeIt": "Agafa-la",
     "elsewhere": "Les teves, a altres llocs",
-    "recover": "Recupera-la ({n} ₡)",
     "seized": "la té la Kessel (torna sola quan acabis una missió)",
     "trySim": "Prova-la al simulador"
   },

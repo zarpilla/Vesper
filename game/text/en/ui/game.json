@@ -84,7 +84,7 @@
     "allDone": "You've done every story mission there is. The station boards have jobs, or you can fly free.",
     "seat": "{role}: <b>{who}</b>",
     "bot": "{name} (bot)",
-    "confirmRestart": "Restart the season? You'll lose what you've done (your callsign, your decisions, your credits).",
+    "confirmRestart": "Restart the season? You'll lose what you've done (your callsign, your decisions, your merit).",
     "notebook": "In the notebook: {title}"
   },
   "countdown": {
@@ -142,7 +142,7 @@
     "station": "The station has seen Kessel off",
     "stopCruise": "Kessel checkpoint!",
     "banner": "Kessel checkpoint",
-    "captured": "Kessel has impounded {ship}, your ship (with its modules). The Guild has brought you {station}{gull}. You'll get it back when you finish a mission, or by paying 80 ₡.",
+    "captured": "Kessel has impounded {ship}, your ship (with its modules). The Guild has brought you {station}{gull}. You'll get it back when you finish a mission.",
     "capturedGull": ", with a Twin"
   },
   "cruise": {
@@ -229,7 +229,6 @@
       "seen": "Times you were seen",
       "rings": "Rings",
       "pieces": "Parts for Vet",
-      "credits": "Credits",
       "merit": "Merit",
       "module": "New module",
       "ship": "Ship",
@@ -243,9 +242,8 @@
       "limitLate": "{time} (limit {limit}: too slow)",
       "noReward": "None: try again from the board",
       "ofTotal": "{n} of {total}",
-      "credits": "{n} ₡",
       "module": "{module} (in your inventory: fit it in the hangar)",
-      "season": "{credits} ₡ · merit {merit}",
+      "season": "merit {merit}",
       "recovered": "{ship}, at Dock 7"
     },
     "toHangar": "To the hangar {station}",

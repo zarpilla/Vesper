@@ -1,6 +1,6 @@
 /**
  * La partida (es guarda al navegador, `vesper.temporada`): les missions fetes i la que has acceptat, la flota (on és
- * cada nau i quins mòduls porta), els mòduls de l'inventari, el mèrit, els crèdits i el diari. I els comptes de les
+ * cada nau i quins mòduls porta), els mòduls de l'inventari, el mèrit i el diari. I els comptes de les
  * missions: quines surten al tauler de cada estació i per què n'hi ha que encara no.
  */
 import { CLASSES, STATIONS, licenseClosed, licenseSims, whyNot } from './flota';
@@ -99,7 +99,6 @@ export interface Season {
   done: string[];
   /** On era la nau, si no era en una estació. */
   pos?: [number, number, number];
-  credits: number;
   merit: number;
   /** Els mòduls de l'inventari (els que no porta cap nau). */
   modules: string[];
@@ -172,7 +171,9 @@ export function loadSeason(): Season {
   } catch {
     /* comencem de nou */
   }
-  const tp: Season = { next: 1, done: [], credits: 0, merit: 0, modules: [], fleet: [], active: '', accepted: null, station: null, log: [], ...raw };
+  const tp: Season = { next: 1, done: [], merit: 0, modules: [], fleet: [], active: '', accepted: null, station: null, log: [], ...raw };
+  // Les partides d'abans guardaven crèdits: ja no n'hi ha.
+  delete (tp as Partial<Season> & { credits?: number }).credits;
   // Les partides d'abans de la flota: la Bessona, amb tu.
   if (!tp.fleet.length) tp.fleet.push({ id: 'n1', cls: 'gull', at: null, modules: [] });
   if (!tp.fleet.some((n) => n.id === tp.active)) {

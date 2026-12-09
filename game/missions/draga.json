@@ -241,7 +241,6 @@
     },
     {
       "give": {
-        "credits": 300,
         "merit": 4,
         "module": "clean-turbo"
       }

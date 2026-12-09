@@ -53,5 +53,5 @@
       "onEnd": [{"hide": "strongbox"}, {"radio": ["mar-kv-got", "iri-kv-done", "vet-kv-rain"]}]
     }
   ],
-  "onEnd": [{"give": {"credits": 220, "merit": 3, "module": "long-cable"}}]
+  "onEnd": [{"give": {"merit": 3, "module": "long-cable"}}]
 }

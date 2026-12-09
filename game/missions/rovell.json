@@ -146,7 +146,6 @@
     },
     {
       "give": {
-        "credits": 120,
         "merit": 2,
         "module": "fast-shield"
       }

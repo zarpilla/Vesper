@@ -141,7 +141,6 @@
     },
     {
       "give": {
-        "credits": 250,
         "merit": 3,
         "module": "matte-paint"
       }

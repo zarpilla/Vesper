@@ -235,7 +235,6 @@
     },
     {
       "give": {
-        "credits": 350,
         "merit": 4,
         "module": "double-cannons"
       }

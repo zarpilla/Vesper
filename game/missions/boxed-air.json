@@ -93,7 +93,6 @@
   "onEnd": [
     {
       "give": {
-        "credits": 160,
         "merit": 1,
         "module": "extra-hold"
       }

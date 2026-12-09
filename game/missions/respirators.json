@@ -94,7 +94,6 @@
   "onEnd": [
     {
       "give": {
-        "credits": 120,
         "merit": 2,
         "module": "reflector-shield"
       }

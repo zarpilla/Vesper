@@ -103,7 +103,6 @@
   "onEnd": [
     {
       "give": {
-        "credits": 200,
         "merit": 2,
         "module": "clean-turbo"
       }

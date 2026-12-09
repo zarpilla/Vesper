@@ -84,7 +84,7 @@
     "allDone": "Has fet totes les missions de la història que hi ha. Als taulers de les estacions hi ha encàrrecs, o pots volar lliure.",
     "seat": "{role}: <b>{who}</b>",
     "bot": "{name} (bot)",
-    "confirmRestart": "Tornar a començar la temporada? Es perd el que has fet (l'indicatiu, les decisions, els crèdits).",
+    "confirmRestart": "Tornar a començar la temporada? Es perd el que has fet (l'indicatiu, les decisions, el mèrit).",
     "notebook": "Al quadern: {title}"
   },
   "countdown": {
@@ -142,7 +142,7 @@
     "station": "L'estació ha fet fora la Kessel",
     "stopCruise": "Control de la Kessel!",
     "banner": "Control de la Kessel",
-    "captured": "La Kessel s'ha quedat {ship}, la teva nau (amb els mòduls). La Confraria t'ha portat {station}{gull}. La recuperes quan acabis una missió, o pagant 80 ₡.",
+    "captured": "La Kessel s'ha quedat {ship}, la teva nau (amb els mòduls). La Confraria t'ha portat {station}{gull}. La recuperes quan acabis una missió.",
     "capturedGull": ", amb una Bessona"
   },
   "cruise": {
@@ -229,7 +229,6 @@
       "seen": "Cops que t'han vist",
       "rings": "Anells",
       "pieces": "Peces per a la Vet",
-      "credits": "Crèdits",
       "merit": "Mèrit",
       "module": "Mòdul nou",
       "ship": "Nau",
@@ -243,9 +242,8 @@
       "limitLate": "{time} (límit {limit}: massa lent)",
       "noReward": "Cap: torna-ho a provar des del tauler",
       "ofTotal": "{n} de {total}",
-      "credits": "{n} ₡",
       "module": "{module} (a l'inventari: es posa a l'hangar)",
-      "season": "{credits} ₡ · mèrit {merit}",
+      "season": "mèrit {merit}",
       "recovered": "{ship}, al Moll 7"
     },
     "toHangar": "A l'hangar {station}",

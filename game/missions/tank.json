@@ -89,7 +89,6 @@
   "onEnd": [
     {
       "give": {
-        "credits": 220,
         "merit": 2,
         "module": "double-hull"
       }

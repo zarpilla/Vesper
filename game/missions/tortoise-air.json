@@ -84,7 +84,6 @@
   "onEnd": [
     {
       "give": {
-        "credits": 300,
         "merit": 3,
         "module": "fast-shield"
       }

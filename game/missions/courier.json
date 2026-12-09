@@ -71,7 +71,6 @@
   "onEnd": [
     {
       "give": {
-        "credits": 100,
         "merit": 1,
         "module": "fine-fins"
       }

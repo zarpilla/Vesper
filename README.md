@@ -26,7 +26,7 @@ fetes (amb quina nau i quan), les que hi ha a cada estació i les que encara no.
 Quan viatges lluny de les estacions (després de «Bombones»), la Kessel pot fer-te un **control**: tres guardes que et
 cacen. Te'n lliures si t'amagues prou estona o aterres. Si et destrueixen, et **capturen la nau** (amb els mòduls):
 la Confraria et porta a l'estació més propera on tinguis una altra nau (o al Moll 7, amb una Bessona), i la recuperes
-quan acabis una missió o pagant 80 ₡ a l'hangar.
+quan acabis una missió.
 
 La partida es guarda al navegador (`vesper.season`: missions, flota, inventari, diari; vegeu
 [partida.ts](vol/src/partida.ts)). Amb `?mission=<id>` a l'adreça es prova una missió sola (els ids són en anglès: `sis`, `shipyard`, `maw`...).
@@ -280,7 +280,7 @@ anglès; la missió no porta cap text: els textos són a [game/text/ca/missions/
 | `waves[]` | `at` (segons des que comença la fase), `ships` (`{ "siphon": 3 }`), `from` (un lloc), `attitude` (`watch`: vigilen sense atacar; `patrol`: fan una ronda amb la llanterna i, si et veuen, donen l'alarma i et cacen) |
 | `during[]` | Ràdio a un moment (`at`) o quan es compleix una condició (`when`) |
 | `onFail` | `radio`, `effects` i `backTo` (la fase on es torna) |
-| `onEnd` | Efectes: `radio`, `beaconLight` (`set` o `add`), `give` (`credits`, `merit`, `module`), `setState` (a l'estat), `hide` (un objecte) |
+| `onEnd` | Efectes: `radio`, `beaconLight` (`set` o `add`), `give` (`merit`, `module`), `setState` (a l'estat), `hide` (un objecte) |
 
 Condicions, amb la forma de les del narrative-core: `zone` (+ `who`: `player` o `anyone`), `wavesDone`,
 `interaction`, `beaconLight` (+ `lessThan` / `atLeast`), `rings` (una ruta passada sencera, o `atLeast` tants anells),
