@@ -1,11 +1,9 @@
 {
-  "arrival": {
+  "callsign": {
     "lines": [
-      "Dock 7, Terra-2. The Guild has sent you here with a bag, a new licence and a ship that's flown more than you have.",
-      "You must be the new pilot. I'm Iri. Welcome.",
-      "And I'm Vet. The Twin on the pad is yours. Don't scratch her on day one.",
-      "First things first: what do I call you on the radio?"
+      "Nice flying. Now, before Vet adopts you: what do I call you on the radio?"
     ],
+    "suggest": "Swift, Compass, Bolt, Gull, Lantern, Pip, Owl, Comet, Gale, Ember, Kite, Sparrow",
     "options": [
       {
         "text": "“Twin”, like the ship.",
@@ -29,9 +27,15 @@
       }
     ]
   },
-  "arrival-box": {
+  "callsign-other": {
     "lines": [
-      "Before you go up: take one thing from my boxes. Just in case.",
+      "{callsign}. I like it. From now on, on the radio, you're {callsign}.",
+      "I'm writing it on the box. In marker."
+    ]
+  },
+  "gift": {
+    "lines": [
+      "Before today's job: take one thing from my boxes. Just in case.",
       "Just one. Choose well."
     ],
     "options": [
@@ -54,12 +58,6 @@
           "I know exactly what you mean."
         ]
       }
-    ]
-  },
-  "arrival-end": {
-    "lines": [
-      "Very good, {callsign}. Today's job is easy: we'll take you along the Guild corridor to the Ferrum lighthouse. Rings of light, no shooting.",
-      "We'll go out first in the Canteen. We'll wait for you up in orbit. When you're ready, take off."
     ]
   },
   "patch": {

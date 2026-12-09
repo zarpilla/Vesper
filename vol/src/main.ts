@@ -1622,8 +1622,9 @@ class Game {
     if (!TEST && this.newGame) season.accepted = MISSIONS[0]!.id;
     this.worldTargetsState();
     const m = TEST ?? this.acceptedMission;
-    // Una partida nova comença amb la intro (el vídeo), i després l'hangar del Moll 7 (amb la benvinguda a la ràdio).
-    if (!TEST && this.newGame) {
+    // Una partida nova comença amb la intro (el vídeo), que acaba amb la Bessona sortint del Moll 7: i es continua
+    // volant, a la primera missió. El primer hangar és el del far, en acabar-la (amb l'indicatiu i el regal de la Vet).
+    if (!TEST && this.newGame && m) {
       if (!this.introView) {
         this.introView = true;
         $('hud').classList.add('hidden');
@@ -1631,7 +1632,10 @@ class Game {
         this.intro.play(() => this.start());
         return;
       }
-      season.station = 'moll7';
+      this.state = 'game';
+      this.input.reset();
+      this.startTrip(m);
+      return this.fly(m, true);
     }
     if (TEST) return this.fly(TEST, true);
     const p = this.player;

@@ -6,6 +6,10 @@
     "return": "Torna a la Cantimplora",
     "dock": "Acobla't a la mànega de la Cantimplora: el morro dins la cistella, recta i a poc a poc"
   },
+  "show": {
+    "callsign": "El teu indicatiu",
+    "object": "Per si de cas"
+  },
   "radio": {
     "vet-p-list": "{callsign}, aquí la Vet. Necessito peces del cinturó de Ferrum. Sis. Ni una més. Per això el Corb marí: té coberta.",
     "iri-p-bridge": "Jo em quedo al pont. Algú ha de vigilar el cafè.",

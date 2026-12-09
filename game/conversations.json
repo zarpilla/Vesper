@@ -2,13 +2,20 @@
   "_": "Les converses de l'hangar: les diu la ràdio de l'estació quan passa alguna cosa (vegeu vol/src/converses.ts). Cada una surt un cop, si no és `repeat`. `when`: new (partida nova), done (una missió), captured, module (has guanyat el primer mòdul), patch (la Vet t'ha reparat la nau), license (una nau: una missió d'història d'aquesta estació no es pot fer perquè en falta la llicència). `at`: només en aquesta estació. `blocking`: no t'enlaires fins que s'acaba. Les opcions amb `does` demanen una cosa al joc (patch). `lines` diu qui parla a cada línia (null: el narrador); el text és a game/text/<idioma>/conversations.json, a la mateixa posició.",
   "conversations": [
     {
-      "id": "welcome",
-      "at": "moll7",
+      "id": "callsign",
       "when": {
-        "new": true
+        "done": "four-years"
       },
       "blocking": true,
-      "node": "arrival"
+      "node": "callsign"
+    },
+    {
+      "id": "gift",
+      "when": {
+        "done": "four-years"
+      },
+      "blocking": true,
+      "node": "gift"
     },
     {
       "id": "patch",
@@ -47,7 +54,7 @@
     {
       "id": "simulator",
       "when": {
-        "done": "four-years"
+        "done": "just-in-case"
       },
       "node": "simulator"
     },
@@ -92,13 +99,15 @@
     }
   ],
   "nodes": {
-    "arrival": {
+    "callsign": {
       "lines": [
-        null,
-        "iri",
-        "vet",
         "iri"
       ],
+      "input": {
+        "state": "callsign",
+        "other": "callsign-other",
+        "max": 14
+      },
       "options": [
         {
           "setState": {
@@ -108,7 +117,7 @@
             "iri",
             "vet"
           ],
-          "goTo": "arrival-box"
+          "end": true
         },
         {
           "setState": {
@@ -117,7 +126,7 @@
           "lines": [
             "iri"
           ],
-          "goTo": "arrival-box"
+          "end": true
         },
         {
           "setState": {
@@ -127,11 +136,17 @@
             "vet",
             "iri"
           ],
-          "goTo": "arrival-box"
+          "end": true
         }
       ]
     },
-    "arrival-box": {
+    "callsign-other": {
+      "lines": [
+        "iri",
+        "vet"
+      ]
+    },
+    "gift": {
       "lines": [
         "vet",
         "vet"
@@ -144,7 +159,7 @@
           "lines": [
             "vet"
           ],
-          "goTo": "arrival-end"
+          "end": true
         },
         {
           "setState": {
@@ -153,7 +168,7 @@
           "lines": [
             "vet"
           ],
-          "goTo": "arrival-end"
+          "end": true
         },
         {
           "setState": {
@@ -163,14 +178,8 @@
             "vet",
             "vet"
           ],
-          "goTo": "arrival-end"
+          "end": true
         }
-      ]
-    },
-    "arrival-end": {
-      "lines": [
-        "iri",
-        "iri"
       ]
     },
     "patch": {

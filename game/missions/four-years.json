@@ -9,6 +9,7 @@
     "facing": "ferrum-corridor",
     "radio": [
       "iri-q-leave",
+      "vet-q-hello",
       "vet-q-rings"
     ],
     "effects": [
@@ -83,14 +84,6 @@
       "give": {
         "merit": 1
       }
-    }
-  ],
-  "show": [
-    {
-      "state": "callsign"
-    },
-    {
-      "state": "object"
     }
   ]
 }

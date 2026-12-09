@@ -1,11 +1,9 @@
 {
-  "arrival": {
+  "callsign": {
     "lines": [
-      "Moll 7 de Terra-2. La Confraria t'hi ha enviat amb una bossa, una llicència nova i una nau que ja ha volat més que tu.",
-      "Tu deus ser la pilot nova. Sóc l'Iri. Benvinguda.",
-      "I jo la Vet. La Bessona de la plataforma és teva. No la ratllis el primer dia.",
-      "Abans de res: com et dic per ràdio?"
+      "Bon vol. Ara sí, abans que la Vet t'adopti: com et dic per ràdio?"
     ],
+    "suggest": "Falzia, Brúixola, Llamp, Gavina, Fanal, Pinyol, Mussol, Espiga, Garbí, Tramuntana, Cometa, Ventall",
     "options": [
       {
         "text": "«Bessona», com la nau.",
@@ -29,9 +27,15 @@
       }
     ]
   },
-  "arrival-box": {
+  "callsign-other": {
     "lines": [
-      "Abans que pugis: de les meves caixes, agafa'n una cosa. Per si de cas.",
+      "{callsign}. M'agrada. A partir d'ara, per ràdio, ets {callsign}.",
+      "Ho apunto a la caixa. Amb retolador."
+    ]
+  },
+  "gift": {
+    "lines": [
+      "Abans de la feina d'avui: de les meves caixes, agafa'n una cosa. Per si de cas.",
       "Una sola. Tria bé."
     ],
     "options": [
@@ -54,12 +58,6 @@
           "T'entenc perfectament."
         ]
       }
-    ]
-  },
-  "arrival-end": {
-    "lines": [
-      "Molt bé, {callsign}. La feina d'avui és fàcil: et portem pel corredor de la Confraria fins al far de Ferrum. Anells de llum, res de trets.",
-      "Nosaltres sortim primer amb la Cantimplora. T'esperem a dalt, a l'òrbita. Quan estiguis a punt, enlaira't."
     ]
   },
   "patch": {

@@ -175,5 +175,10 @@
   "exitFly": "Surt a volar",
   "people": {
     "aria": "Qui hi ha a l'hangar"
+  },
+  "radio": {
+    "inputLabel": "El teu indicatiu",
+    "another": "Un altre",
+    "ok": "D'acord"
   }
 }

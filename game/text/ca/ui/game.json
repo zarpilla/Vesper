@@ -4,7 +4,7 @@
   "defaultShip": "La nau",
   "botShip": "{ship} ({name})",
   "defaults": {
-    "callsign": "pilot"
+    "callsign": "nova"
   },
   "roles": {
     "pilot": "Pilot",

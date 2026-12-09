@@ -71,9 +71,10 @@ perdut* (Escarabat, Rovell), *Correu urgent* (Falzia, far, contra rellotge), *Ul
 *Fibló* (Vespa, Moll 7, després de «El pas»), *La Tortuga* (Moll 7), *El pas tapat* (Escarabat, Rovell, després del dipòsit: balises i un tap de roques, a canonades) i *Antenes* (far, amb canons: tres antenes de la Kessel damunt de
 l'escull, després de la drassana).
 
-- **1 · Quatre anys després** (`quatre-anys`): després de la intro, comença a l'hangar del Moll 7 de Terra-2, on, per
-  la ràdio, tries l'indicatiu i la Vet et deixa una cosa «per si de cas». Després, seguir la Cantimplora pels anells
-  del corredor de la Confraria. *Girar i accelerar.*
+- **1 · Quatre anys després** (`quatre-anys`): la intro acaba amb la Bessona sortint del Moll 7, i es continua
+  volant: seguir la Cantimplora pels anells del corredor de la Confraria fins al far de Ferrum, sense cap pregunta (per
+  ràdio et diuen «nova»). Al primer hangar, el del far, l'Iri et demana l'indicatiu (s'escriu; ja surt una proposta
+  a l'atzar) i la Vet et deixa una cosa «per si de cas». *Girar i accelerar.*
 - **2 · Per si de cas** (`per-si-de-cas`): sis peces per a la Vet entre les roques del cinturó, i acoblar-se a la
   mànega de repostatge de la Cantimplora, a poc a poc. *Precisió i frenar.*
 - **3 · Bombones** (`bombones`): escortar la Juana mentre mesura l'aire de la Lluna Tèbia, amb l'Iri. Les guardes de la
@@ -219,7 +220,7 @@ comu.py. El joc no hi deixa passar les naus, i també tallen la vista i els tret
 
 ## La intro
 
-En començar una partida nova surt una intro de cinema (uns 40 s), abans de l'hangar del Moll 7; es pot tornar a veure des
+En començar una partida nova surt una intro de cinema (uns 40 s), i després ja es vola (la missió 1); es pot tornar a veure des
 del menú («Mira la intro») i es pot saltar (Esc, Espai, Enter). Estil realista i sobri, a la manera de Dune o Andor,
 sense guerra: el sistema de Vesper, la Draga xuclant l'aire d'una lluna, el moll 7 de Terra-2 a dins (pols, llum de
 sol per la porta), l'Iri i la Vet esperant, la pilot que arriba, i la Bessona que surt. Després, el títol.

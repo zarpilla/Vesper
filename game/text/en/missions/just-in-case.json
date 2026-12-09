@@ -6,6 +6,10 @@
     "return": "Go back to the Canteen",
     "dock": "Couple to the Canteen's hose: nose into the basket, straight and slow"
   },
+  "show": {
+    "callsign": "Your callsign",
+    "object": "Just in case"
+  },
   "radio": {
     "vet-p-list": "{callsign}, Vet here. I need parts from the Ferrum belt. Six. Not one more. Hence the Cormorant: it's got a deck.",
     "iri-p-bridge": "I'm staying on the bridge. Someone has to watch the coffee.",

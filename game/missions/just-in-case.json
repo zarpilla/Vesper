@@ -145,5 +145,13 @@
   ],
   "call": [
     "iri-p-call"
+  ],
+  "show": [
+    {
+      "state": "callsign"
+    },
+    {
+      "state": "object"
+    }
   ]
 }

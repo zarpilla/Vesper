@@ -4,7 +4,7 @@
   "defaultShip": "the ship",
   "botShip": "{ship} ({name})",
   "defaults": {
-    "callsign": "pilot"
+    "callsign": "rookie"
   },
   "roles": {
     "pilot": "Pilot",

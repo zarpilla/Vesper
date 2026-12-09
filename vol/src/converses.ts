@@ -10,9 +10,12 @@
  *     `conversations.<node>.lines.<n>`), pot fixar valors a l'estat (`setState`), i acaba amb unes `options` (el text,
  *     a `conversations.<node>.options.<n>.text`), anant a un altre node (`goTo`) o tancant. Una opció pot demanar una
  *     cosa al joc (`does`), anar a un node (`goTo`), tancar (`end`), o, sense res, tornar a les opcions del mateix node.
+ *   - Un node amb `input` no ensenya les opcions: demana un text (l'indicatiu), ja omplert amb una proposta a l'atzar.
+ *     Si el text és el d'una opció (el seu `setState`, dit com a states.json), és com triar-la; si no, es guarda tal
+ *     qual i es va a `input.other`.
  */
 import dades from '../../game/conversations.json';
-import { character, t } from './text';
+import { character, has, t } from './text';
 
 export type Valor = string | boolean;
 export type State = Record<string, Valor>;
@@ -36,6 +39,8 @@ export interface Node {
   setState?: State;
   options?: ConvOption[];
   goTo?: string;
+  /** Demana un text per a aquesta clau de l'estat (vegeu a dalt). */
+  input?: { state: string; other: string; max?: number };
 }
 
 export interface When {
@@ -254,7 +259,8 @@ export class Conversations {
     }
     this.setState(n.setState);
     this.say(n.lines ?? [], () => {
-      if (n.options) this.choice(id);
+      if (n.input) this.ask(id);
+      else if (n.options) this.choice(id);
       else if (n.goTo) this.play(n.goTo);
       else this.finish();
     });
@@ -348,6 +354,100 @@ export class Conversations {
       });
       box.append(b);
     });
+  }
+
+  /** Les propostes per a un text: els valors de les opcions i la llista `conversations.<node>.suggest`. */
+  private suggestions(nodeId: string): string[] {
+    const n = NODES[nodeId]!, k = n.input!.state;
+    const own = (n.options ?? []).map((o) => o.setState?.[k]).filter((v): v is string => typeof v === 'string').map((v) => t(`states.${k}.${v}`));
+    const more = has(`conversations.${nodeId}.suggest`) ? t(`conversations.${nodeId}.suggest`).split(',').map((x) => x.trim()) : [];
+    return [...own, ...more].filter(Boolean);
+  }
+
+  /** Demana un text (vegeu `Node.input`): un camp ja omplert, un dau per canviar la proposta i «D'acord». */
+  private ask(nodeId: string) {
+    const n = NODES[nodeId]!;
+    this.choosing = nodeId;
+    $('hgradio').classList.remove('more');
+    const box = $('hgrops');
+    box.replaceChildren();
+    // (com a les opcions: el clic que passava la línia no ha de confirmar res)
+    box.classList.add('arriving');
+    clearTimeout(this.arrivingTimer);
+    this.arrivingTimer = window.setTimeout(() => box.classList.remove('arriving'), 600);
+    const pool = this.suggestions(nodeId);
+    let last = '';
+    const random = () => {
+      const opts = pool.filter((x) => x !== last);
+      last = opts[Math.floor(Math.random() * opts.length)] ?? last;
+      return last;
+    };
+    const field = document.createElement('input');
+    field.type = 'text';
+    field.className = 'hginput';
+    field.maxLength = n.input!.max ?? 14;
+    field.value = random();
+    field.setAttribute('aria-label', t('ui.hangar.radio.inputLabel'));
+    field.autocomplete = 'off';
+    field.spellcheck = false;
+    const dice = document.createElement('button');
+    dice.type = 'button';
+    dice.className = 'hgbtn hgdice';
+    dice.textContent = '🎲';
+    dice.title = t('ui.hangar.radio.another');
+    dice.setAttribute('aria-label', t('ui.hangar.radio.another'));
+    const ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'hgbtn';
+    ok.innerHTML = '<kbd>↵</kbd> ';
+    ok.append(document.createTextNode(t('ui.hangar.radio.ok')));
+    const send = () => {
+      const v = field.value.trim().replace(/\s+/g, ' ');
+      if (v) this.answer(nodeId, v);
+      else field.focus();
+    };
+    dice.addEventListener('click', (e) => {
+      e.stopPropagation();
+      field.value = random();
+      field.focus();
+      field.select();
+    });
+    ok.addEventListener('click', (e) => {
+      e.stopPropagation();
+      send();
+    });
+    field.addEventListener('click', (e) => e.stopPropagation());
+    // (mentre s'escriu, cap tecla no va al joc: ni l'espai passa la línia, ni la M apaga el ratolí)
+    field.addEventListener('keydown', (e) => {
+      e.stopPropagation();
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        send();
+      }
+    });
+    box.append(field, dice, ok);
+    // (en pantalles tàctils, el teclat no s'obre sol: només si hi toques)
+    if (!document.body.classList.contains('touch')) {
+      field.focus();
+      field.select();
+    }
+  }
+
+  /** La resposta a un `input`: com una opció, si és el text d'una; si no, el valor tal qual i `input.other`. */
+  answer(nodeId: string, value: string) {
+    const n = NODES[nodeId];
+    if (!n?.input || this.choosing !== nodeId) return;
+    const k = n.input.state;
+    const norm = (x: string) => x.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const i = (n.options ?? []).findIndex((o) => {
+      const v = o.setState?.[k];
+      return typeof v === 'string' && norm(t(`states.${k}.${v}`)) === norm(value);
+    });
+    if (i >= 0) return this.pick(nodeId, i);
+    this.choosing = null;
+    $('hgrops').replaceChildren();
+    this.setState({ [k]: value });
+    this.play(n.input.other);
   }
 
   /** Tria una opció (també ho fan les proves). */

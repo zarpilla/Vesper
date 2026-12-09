@@ -175,5 +175,10 @@
   "exitFly": "Go flying",
   "people": {
     "aria": "Who's in the hangar"
+  },
+  "radio": {
+    "inputLabel": "Your call sign",
+    "another": "Another one",
+    "ok": "OK"
   }
 }

@@ -1,16 +1,13 @@
 {
   "title": "Four Years Later",
-  "summary": "You start at Dock 7 on Terra-2, where Iri, Vet and a Twin with a lot of flying years behind her are waiting for you: she's yours now. Then, in orbit, you follow the Canteen along the Guild corridor.",
+  "summary": "You leave Dock 7 on Terra-2 in a Twin with a lot of flying years behind her: she's yours now. Iri and Vet are waiting in orbit: you follow the Canteen along the Guild corridor to the Ferrum lighthouse.",
   "objectives": {
     "corridor": "Follow the Canteen: fly through the middle of the corridor rings",
     "beacon": "Land on the Ferrum lighthouse pad"
   },
-  "show": {
-    "callsign": "Your callsign",
-    "object": "Just in case"
-  },
   "radio": {
-    "iri-q-leave": "{callsign}, Iri here, from the Canteen's bridge. Stay behind us, and fly through the middle of the rings.",
+    "iri-q-leave": "{callsign}, Iri here, from the Canteen's bridge. Welcome! Stay behind us, and fly through the middle of the rings.",
+    "vet-q-hello": "And I'm Vet. The Twin is yours: don't scratch her on day one.",
     "vet-q-rings": "If you get lost, look for the brightest ring. Or the big green ship: that's us.",
     "iri-q-good": "Very good! Now a bit more throttle. The corridor bends.",
     "vet-q-draga": "That red thing sucking at the Tepid Moon is the Dredge. Kessel's.",
