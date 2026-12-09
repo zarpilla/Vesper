@@ -749,6 +749,16 @@ class Game {
     }
   }
 
+  /**
+   * Una guarda que et busca i et té a prop: a menys de 300 m i sense res entremig, o a tocar (80 m). No et deixa dir que
+   * t'has amagat. Darrere una roca, en canvi, sí: és el que vol dir amagar-se.
+   */
+  private searchingNear(s: Ship) {
+    if (!s.alive || !(s.brain instanceof HunterBrain) || s.brain.lost) return false;
+    const d = s.pos.distanceTo(this.player.pos);
+    return d < 80 || (d < 300 && this.world.sees(s.pos, this.player.pos));
+  }
+
   /** Et poden disparar els canons: fa poc que una guarda t'ha disparat. */
   private get canFire() {
     return !!this.missionDef?.weapons || this.now - this.attacked < 10;
@@ -1886,8 +1896,8 @@ class Game {
       s.beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
     }
     this.updateFora();
-    // Una guarda que et busca molt a prop (encara que no et vegi) tampoc et deixa dir que t'has amagat.
-    for (const s of this.ships) if (s.brain instanceof HunterBrain && !s.brain.lost && s.pos.distanceTo(p.pos) < 300) this.lastSeen = Math.max(this.lastSeen, now - 0.5);
+    // Una guarda que et busca molt a prop (encara que ara no et vegi) tampoc et deixa dir que t'has amagat.
+    for (const s of this.ships) if (this.searchingNear(s)) this.lastSeen = Math.max(this.lastSeen, now - 0.5);
 
     if (p.alive) this.collide();
     const route = this.route ? this.world.routes[this.route] : undefined;
@@ -2021,7 +2031,7 @@ class Game {
       const seen = this.now - this.lastSeen;
       const hunting = this.ships.some((s) => s.equip === 'draga' && s.brain instanceof HunterBrain && !s.brain.lost);
       // (una guarda que et busca a prop, encara que no et vegi, no deixa comptar: cal allunyar-se'n)
-      const near = this.ships.some((s) => s.equip === 'draga' && s.alive && s.brain instanceof HunterBrain && !s.brain.lost && s.pos.distanceTo(p.pos) < 300);
+      const near = this.ships.some((s) => s.equip === 'draga' && this.searchingNear(s));
       if (this.now - this.viewAgo < 1) {
         warning = t('ui.game.prompt.seen');
         red = true;

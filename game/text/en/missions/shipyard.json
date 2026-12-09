@@ -5,7 +5,7 @@
     "door": "Get in through the mouth of the shipyard. You don't need to stop the door guards: freeze the ones in your way (hold the click and let go) and get inside",
     "tunnel": "Go through the gaps in the gates and destroy the four hangars (the red doors in the walls)",
     "compressor": "Destroy the compressor, at the end of the tunnel",
-    "flee": "Run! Leave the shipyard and lose the guards (12 seconds unseen). The tunnel hides you too"
+    "flee": "Run! Leave the shipyard, head for the rocks (a kilometre from the mouth) and hide there: 12 seconds unseen"
   },
   "acts": {
     "hangars": "The hangars",
@@ -33,8 +33,8 @@
     "iri-dr-hint": "If you've missed one, turn round: the tunnel's wide enough.",
     "vet-dr-compressor": "At the end is the compressor: the column with red rings. Without it, the shipyard does nothing.",
     "kessel-dr-alarm": "Alarm at shipyard 2. All Dredge guards to the shipyard.",
-    "vet-dr-flee": "Very good! Now get out by the other mouth, or back into the tunnel. Don't let them see you.",
-    "iri-dr-tunnel": "You can't see a thing through the tunnel walls. Use them.",
+    "vet-dr-flee": "Very good! Now boost out towards the rocks. Don't let them see you.",
+    "iri-dr-tunnel": "Put a big rock between you and the guards, and stay still. If they can't see you, they can't find you.",
     "vet-dr-lost": "They've lost you. Come home, you've done plenty today.",
     "juana-dr-end": "Without the shipyard, Kessel can't make new guards. The ones they have, they'll have to look after.",
     "kessel-dr-cost": "Operating costs, part two. I'll put it in your name. In big letters.",

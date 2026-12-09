@@ -5,7 +5,7 @@
     "door": "Entra per la boca de la drassana. No cal aturar les guardes de la porta: congela les que se't posin davant (mantén el clic i deixa'l anar) i fica't a dins",
     "tunnel": "Passa per les obertures de les comportes i destrueix els quatre hangars (les portes vermelles de les parets)",
     "compressor": "Destrueix el compressor, al fons del túnel",
-    "flee": "Fuig! Surt de la drassana i perd les guardes (12 segons sense que et vegin). El túnel també amaga"
+    "flee": "Fuig! Surt de la drassana, ves cap a les roques (a un quilòmetre de la boca) i amaga-t'hi: 12 segons sense que et vegin"
   },
   "acts": {
     "hangars": "Els hangars",
@@ -33,8 +33,8 @@
     "iri-dr-hint": "Si te n'has deixat un, gira: el túnel és prou ample per fer mitja volta.",
     "vet-dr-compressor": "Al fons hi ha el compressor: la columna amb anells vermells. Sense ell, la drassana no fa res.",
     "kessel-dr-alarm": "Alarma a la drassana 2. Totes les guardes de la Draga, cap allà.",
-    "vet-dr-flee": "Molt bé! Ara surt per l'altra boca, o torna al túnel. Que no et vegin.",
-    "iri-dr-tunnel": "Les parets del túnel no deixen veure res. Fes-les servir.",
+    "vet-dr-flee": "Molt bé! Ara surt amb turbo cap a les roques. Que no et vegin.",
+    "iri-dr-tunnel": "Posa una roca grossa entre tu i les guardes, i queda't quieta. Si no et veuen, no et troben.",
     "vet-dr-lost": "T'han perdut. Torna a casa, que avui has fet molt.",
     "juana-dr-end": "Sense drassana, la Kessel no pot fer guardes noves. Les que té, les haurà de cuidar.",
     "kessel-dr-cost": "Cost operatiu, segona part. Ho apuntaré al vostre nom. En lletra grossa.",
