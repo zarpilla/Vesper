@@ -195,7 +195,7 @@
     "target": "{name} · {pct}%",
     "capped": "Tapada",
     "stunned": "Sense motors",
-    "frozen": "Congelada"
+    "frozen": "Congelada · {s} s"
   },
   "touch": {
     "sting": "Fibló",

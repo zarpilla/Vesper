@@ -726,8 +726,8 @@ class Game {
       return;
     }
     const g = c.id as Ship;
-    // (com més força de raig, més estona: 2 → 5 s, 3 → 5,5 s; els mòduls hi sumen)
-    const until = now + 4 + p.spec.damage * 0.5;
+    // (com més força de raig, més estona: 2 → 9 s, 3 → 9,5 s; els mòduls hi sumen. El fibló de la Vespa, 10 s i sense fixar)
+    const until = now + 8 + p.spec.damage * 0.5;
     g.stunned = until;
     this.frozen.set(g, until);
     this.frozenCount++;
@@ -3662,7 +3662,7 @@ class Game {
       if (s.brain instanceof RetreatBrain) continue;
       const seeing = s.brain instanceof HunterBrain && s.brain.seeing;
       const patrol = s.brain instanceof PatrolBrain;
-      list.push({ pos: s.pos, label: s.capped ? t('ui.game.markers.capped') : this.frozen.has(s) ? t('ui.game.markers.frozen') : s.stunned > this.now ? t('ui.game.markers.stunned') : s.name, cls: `enemy${s.draining ? ' drain' : ''}${s.passive ? ' passive' : ''}${seeing ? ' veu' : ''}${patrol ? ' patrulla' : ''}` });
+      list.push({ pos: s.pos, label: s.capped ? t('ui.game.markers.capped') : this.frozen.has(s) ? t('ui.game.markers.frozen', { s: Math.ceil(s.stunned - this.now) }) : s.stunned > this.now ? t('ui.game.markers.stunned') : s.name, cls: `enemy${s.draining ? ' drain' : ''}${s.passive ? ' passive' : ''}${seeing ? ' veu' : ''}${patrol ? ' patrulla' : ''}` });
       points.push({
         pos: s.pos,
         color: s.passive ? '#e0a29a' : patrol ? '#ffe6a0' : '#ff6a5a',

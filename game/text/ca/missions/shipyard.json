@@ -2,7 +2,7 @@
   "title": "La drassana",
   "summary": "Al costat de la Draga, la Kessel té una drassana: un túnel llarg on fa i repara les guardes. La Confraria ha decidit que n'hi ha prou. Aquest cop el raig va a tota potència: entra pel túnel, passa per les comportes (estretes), destrueix els quatre hangars i el compressor del fons, i fuig.",
   "objectives": {
-    "door": "Arriba a la boca de la drassana. Les guardes de la porta ja et disparen: ara pots fer servir el raig (mantén el clic i deixa'l anar)",
+    "door": "Entra per la boca de la drassana. No cal aturar les guardes de la porta: congela les que se't posin davant (mantén el clic i deixa'l anar) i fica't a dins",
     "tunnel": "Passa per les obertures de les comportes i destrueix els quatre hangars (les portes vermelles de les parets)",
     "compressor": "Destrueix el compressor, al fons del túnel",
     "flee": "Fuig! Surt de la drassana i perd les guardes (12 segons sense que et vegin). El túnel també amaga"
@@ -25,6 +25,7 @@
     "vet-dr-cannons": "Avui el raig va lliure i a tota potència. No cal esperar que et disparin. Però a les persones, no: a les màquines.",
     "iri-dr-plan": "A dins hi ha quatre comportes amb un forat petit. Passa pel forat. Si toques la paret, et fas mal.",
     "kessel-dr-visit": "Visita no programada a la drassana 2. Guàrdies de porta: atenció.",
+    "vet-dr-door": "No et quedis a la porta barallant-te amb les guardes! Congela la que tinguis davant i entra: a dins no hi veuen.",
     "vet-dr-inside": "Ja hi ets. Els hangars tenen la porta vermella, a les parets. Dispara-hi.",
     "iri-dr-one": "Un hangar menys! Les guardes que hi havia a dins ja no surten.",
     "vet-dr-narrow": "Les obertures fan llum. Frena abans, apunta, i passa. No cal córrer.",

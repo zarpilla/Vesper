@@ -195,7 +195,7 @@
     "target": "{name} · {pct}%",
     "capped": "Plugged",
     "stunned": "Engines out",
-    "frozen": "Frozen"
+    "frozen": "Frozen · {s} s"
   },
   "touch": {
     "sting": "Sting",

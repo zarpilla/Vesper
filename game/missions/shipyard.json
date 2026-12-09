@@ -101,6 +101,13 @@
           "radio": [
             "kessel-dr-visit"
           ]
+        },
+        {
+          "at": 18,
+          "once": true,
+          "radio": [
+            "vet-dr-door"
+          ]
         }
       ],
       "doneWhen": {
