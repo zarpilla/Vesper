@@ -345,6 +345,8 @@ body.mapopen #hud { visibility: hidden; }
 .hgshipcard.seized { border-color: var(--draga); }
 .hgsummary { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 700 17px var(--display); color: var(--warm); margin: 10px 0 0; }
 #logmenu { margin: 4px 0 14px; }
+/* (els botons del menú, just després del resum: es veuen sense desplaçar; els controls, a sota) */
+#menubuttons { margin-bottom: 18px; }
 #logmenu summary { cursor: pointer; color: var(--light); font-weight: 600; }
 #log { max-height: 46vh; overflow-y: auto; padding-right: 6px; }
 #log .hglist { grid-template-columns: 1fr 1fr; }
