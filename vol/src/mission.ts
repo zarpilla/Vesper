@@ -119,6 +119,8 @@ export interface During {
   at?: number;
   when?: Cond;
   radio: string[];
+  /** Només el primer intent: si la fase torna a començar (`onFail.backTo`), aquesta ràdio ja no es repeteix. */
+  once?: boolean;
 }
 
 export interface Phase {
@@ -293,6 +295,10 @@ export class MissionRunner {
   private run = 0;
   private wavesSpawned = new Set<number>();
   private duringFired = new Set<number>();
+  /** Les ràdios `once` ja dites (`fase:índex`): no s'esborra en tornar a començar una fase. */
+  private readonly onceFired = new Set<string>();
+  /** Quantes vegades s'ha fallat una fase (i s'ha tornat enrere amb `onFail`). */
+  fails = 0;
   private interactions = new Set<string>();
   /** Els segons que la jugadora ha passat dins de cada lloc de `measure`, aquesta fase. */
   private readonly measures = new Map<string, number>();
@@ -460,9 +466,13 @@ export class MissionRunner {
       const ok = d.when ? this.test(d.when) : this.phaseTime >= (d.at ?? 0);
       if (!ok) return;
       this.duringFired.add(i);
+      const key = `${f.id}:${i}`;
+      if (d.once && this.onceFired.has(key)) return;
+      this.onceFired.add(key);
       this.host.radio(d.radio);
     });
     if (f.failWhen && this.test(f.failWhen) && f.onFail) {
+      this.fails++;
       this.host.clearEnemies();
       if (f.onFail.radio) this.host.radio(f.onFail.radio);
       this.apply(f.onFail.effects);

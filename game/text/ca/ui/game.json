@@ -216,6 +216,7 @@
     },
     "values": {
       "percent": "{n}%",
+      "cappedTries": "{n} en {tries} intents",
       "limitOk": "{time} (límit {limit})",
       "limitLate": "{time} (límit {limit}: massa lent)",
       "noReward": "Cap: torna-ho a provar des del tauler",

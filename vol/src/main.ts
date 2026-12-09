@@ -1710,7 +1710,8 @@ class Game {
       const atStation = s.alive && s.draining && !s.capped;
       s.beam.visible = atStation;
       if (!atStation) continue;
-      this.far.glowLight -= 1.1 * dt;
+      // (a cada intent fallat, una mica més a poc a poc: les naus lentes triguen a arribar a les de lluny)
+      this.far.glowLight -= 1.1 * 0.85 ** Math.min(this.mission?.fails ?? 0, 3) * dt;
       const mouth = s.mouth ? s.mouth.getWorldPosition(new THREE.Vector3()) : s.obj.localToWorld(new THREE.Vector3(0, 0, -11));
       const dir = this.far.lampPos.sub(mouth);
       s.beam.position.copy(mouth);
@@ -3487,7 +3488,8 @@ class Game {
     else if (this.deaths) rows.push([t('ui.game.end.rows.capsules'), `${this.deaths}`]);
     if (this.withSiphons(m)) {
       rows.push([t('ui.game.end.rows.beaconLight'), t('ui.game.end.values.percent', { n: Math.round(this.far.glowLight) })]);
-      rows.push([t('ui.game.end.rows.capped'), `${this.capped}`]);
+      const fails = this.mission?.fails ?? 0;
+      rows.push([t('ui.game.end.rows.capped'), fails ? t('ui.game.end.values.cappedTries', { n: this.capped, tries: fails + 1 }) : `${this.capped}`]);
     }
     if (this.brokenDown) rows.push([t('ui.game.end.rows.brokenDown'), `${this.brokenDown}`]);
     if (m.phases.some((f) => f.waves?.some((o) => o.attitude === 'patrol'))) rows.push([t('ui.game.end.rows.seen'), `${this.views}`]);

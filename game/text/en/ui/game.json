@@ -216,6 +216,7 @@
     },
     "values": {
       "percent": "{n}%",
+      "cappedTries": "{n} over {tries} attempts",
       "limitOk": "{time} (limit {limit})",
       "limitLate": "{time} (limit {limit}: too slow)",
       "noReward": "None: try again from the board",

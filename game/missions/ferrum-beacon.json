@@ -75,12 +75,14 @@
       "during": [
         {
           "at": 6,
+          "once": true,
           "radio": [
             "vet-f-caps"
           ]
         },
         {
           "at": 22,
+          "once": true,
           "radio": [
             "kessel-good-morning",
             "kessel-audit",
@@ -89,6 +91,7 @@
         },
         {
           "at": 53,
+          "once": true,
           "radio": [
             "vet-stinging",
             "iri-vesper"
