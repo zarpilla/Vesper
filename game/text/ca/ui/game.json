@@ -87,7 +87,8 @@
     "notebook": "Al quadern: {title}"
   },
   "countdown": {
-    "mouse": "{n} · centra el ratolí"
+    "mouse": "{n} · centra el ratolí",
+    "center": "Centra el ratolí per girar"
   },
   "prompt": {
     "noFirstShot": "No disparem primer: només si et disparen",

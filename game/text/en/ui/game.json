@@ -87,7 +87,8 @@
     "notebook": "In the notebook: {title}"
   },
   "countdown": {
-    "mouse": "{n} · centre the mouse"
+    "mouse": "{n} · centre the mouse",
+    "center": "Centre the mouse to steer"
   },
   "prompt": {
     "noFirstShot": "We never shoot first: only if they shoot at you",

@@ -27,7 +27,21 @@ export class Input {
   private readonly edges = new Set<string>();
   readonly mouse = { x: 0, y: 0, active: false, fire: false, boost: false };
   mouseSteer = true;
+  /**
+   * El ratolí encara no gira la nau: en començar a volar, el ratolí és on era l'últim botó clicat («Enlaira't», a dalt
+   * a la dreta), i la nau giraria sola. Gira quan el ratolí passa a prop del centre.
+   */
+  mouseHeld = false;
   invert = false;
+
+  holdMouse() {
+    this.mouseHeld = true;
+    this.releaseMouse();
+  }
+
+  private releaseMouse() {
+    if (this.mouseHeld && Math.hypot(this.mouse.x, this.mouse.y) < 0.15) this.mouseHeld = false;
+  }
   /** La vista des de la cabina (V, o clicar la palanca dreta); si no, la de fora. Es guarda a `vesper.view`. */
   cockpit = localStorage.getItem('vesper.view') === 'cockpit';
   /** Ha canviat la vista en aquest pas (per avisar-ne). */
@@ -72,6 +86,7 @@ export class Input {
         this.mouse.y = clamp((e.clientY - r.top - r.height / 2) / s);
         this.mouse.active = true;
         this.device = 'keyboard';
+        this.releaseMouse();
       } else if (e.pointerId === this.stick.id) {
         this.stick.x = clamp((e.clientX - this.stick.ox) / 60);
         this.stick.y = clamp((e.clientY - this.stick.oy) / 60);
@@ -159,7 +174,7 @@ export class Input {
     if (k.has('ArrowDown')) f.pitch -= 1;
     if (k.has('ShiftLeft') || k.has('ShiftRight') || this.mouse.boost) f.boost = true;
     if (k.has('Space') || this.mouse.fire) f.fire = true;
-    if (this.mouseSteer && this.mouse.active && this.device === 'keyboard') {
+    if (this.mouseSteer && this.mouse.active && !this.mouseHeld && this.device === 'keyboard') {
       f.yaw += dead(this.mouse.x, 0.06);
       f.pitch -= dead(this.mouse.y, 0.06);
     }

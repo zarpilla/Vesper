@@ -999,6 +999,7 @@ class Game {
       if (m.phases[0]?.maxSpeed) this.input.throttle = Math.min(this.input.throttle, p.speed / p.spec.maxSpeed);
       // Es comença ja volant: uns segons recte i sense control (3, 2, 1), que no saps on tens el ratolí.
       this.countdownUntil = this.now + 3;
+      this.input.holdMouse();
     } else this.countdownUntil = 0;
     p.cruising = false;
     const slots: Record<string, THREE.Vector3> = {
@@ -1096,6 +1097,7 @@ class Game {
   private scanPing = 0;
   /** Fins quan dura el compte enrere de l'inici (la nau va recta i no es pot governar). */
   private countdownUntil = 0;
+  private heldBanner = false;
   /**
    * La feina de la missió ja és feta però s'ha de tornar a una base: aterrar a la plataforma d'una estació (o, amb una nau
    * gran, amarrar-s'hi). Fins aleshores la missió no s'acaba (ni es cobra).
@@ -1802,6 +1804,15 @@ class Game {
     } else if (this.countdownUntil) {
       this.countdownUntil = 0;
       this.hud.banner(null);
+    }
+    // Després del compte enrere, mentre el ratolí no ha passat pel centre, la nau no hi gira: el rètol ho recorda.
+    const held = !account && this.input.mouseHeld && this.input.mouseSteer && this.input.device === 'keyboard';
+    if (held && !this.bannerFins && !this.heldBanner) {
+      this.hud.banner(t('ui.game.countdown.center'));
+      this.heldBanner = true;
+    } else if (!held && this.heldBanner) {
+      if (!this.bannerFins) this.hud.banner(null);
+      this.heldBanner = false;
     }
     this.updateCruise(f.cruise, f.throttle);
     this.hintResume();
