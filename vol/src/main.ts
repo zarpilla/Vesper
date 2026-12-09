@@ -1597,6 +1597,7 @@ class Game {
       this.hud.banner(null);
     }
     this.updateCruise(f.cruise, f.throttle);
+    this.hintResume();
     if (this.approach) {
       p.controls.boost = false;
       p.limit = Math.min(p.limit, this.approachHeading / p.spec.maxSpeed);
@@ -2398,8 +2399,26 @@ class Game {
     if (ob) return this.stopCruise(t('ui.game.cruise.stopObstacle', { obstacle: ob }));
     const destination = this.currentDestination();
     if (destination && p.pos.distanceTo(destination.pos) < Math.max(500, p.speed * 1.2)) return this.stopCruise(t('ui.game.cruise.arriving', { place: destination.label }));
-    if (this.ships.some((s) => s.equip === 'draga' && !s.passive && s.alive && s.pos.distanceTo(p.pos) < 700 && !(s.brain instanceof RetreatBrain)))
+    if (this.ships.some((s) => s.equip === 'draga' && !s.passive && s.alive && s.pos.distanceTo(p.pos) < 700 && !(s.brain instanceof RetreatBrain))) {
       this.stopCruise(t('ui.game.cruise.stopGuards'));
+      this.resumeHint = true;
+    }
+  }
+
+  /** Aturat per unes guardes: quan ja són lluny (i encara queda camí), avisa que pots tornar a posar el creuer. */
+  private resumeHint = false;
+  private hintResume() {
+    const p = this.player;
+    if (!this.resumeHint) return;
+    if (p.cruising || !p.alive || this.landed) {
+      this.resumeHint = false;
+      return;
+    }
+    if (this.noCruise()) return;
+    this.resumeHint = false;
+    const destination = this.currentDestination();
+    if (destination && p.pos.distanceTo(destination.pos) < 1500) return;
+    this.cruiseWarning = { text: t('ui.game.cruise.resume', { key: t(`ui.game.keys.cruise.${this.input.device}`) }), until: this.now + 4 };
   }
 
   /**

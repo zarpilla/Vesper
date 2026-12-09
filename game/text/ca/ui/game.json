@@ -140,6 +140,7 @@
     "stopObstacle": "Creuer aturat: {obstacle} al davant",
     "arriving": "Arribes: {place}",
     "stopGuards": "Creuer aturat: guardes a prop",
+    "resume": "Les guardes ja són enrere: pots tornar a posar el creuer ({key})",
     "crashed": "Creuer aturat: has xocat"
   },
   "dest": {

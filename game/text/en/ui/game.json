@@ -140,6 +140,7 @@
     "stopObstacle": "Cruise stopped: {obstacle} ahead",
     "arriving": "Arriving: {place}",
     "stopGuards": "Cruise stopped: guards nearby",
+    "resume": "The guards are behind you: you can cruise again ({key})",
     "crashed": "Cruise stopped: you crashed"
   },
   "dest": {
