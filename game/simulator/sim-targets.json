@@ -3,9 +3,9 @@
   "season": "simulator",
   "number": 5,
   "simulator": {
-    "gold": 35,
-    "silver": 50,
-    "bronze": 75,
+    "gold": 45,
+    "silver": 65,
+    "bronze": 95,
     "merit": 1
   },
   "start": {
@@ -33,7 +33,7 @@
       "id": "target1",
       "move": {"amp": [45, 0, 0], "period": 7},
       "place": "sim-target1",
-      "hp": 40,
+      "hp": 100,
       "radius": 14,
       "model": "antenna",
       "facing": "sim-targets"
@@ -42,7 +42,7 @@
       "id": "target2",
       "move": {"amp": [0, 40, 0], "period": 7, "phase": 0.3},
       "place": "sim-target2",
-      "hp": 40,
+      "hp": 100,
       "radius": 14,
       "model": "antenna",
       "facing": "sim-targets"
@@ -51,7 +51,7 @@
       "id": "target3",
       "move": {"amp": [60, 0, 60], "period": 9, "phase": 0.6},
       "place": "sim-target3",
-      "hp": 40,
+      "hp": 100,
       "radius": 14,
       "model": "antenna",
       "facing": "sim-targets"
@@ -60,7 +60,7 @@
       "id": "target4",
       "move": {"amp": [55, 35, 0], "period": 7, "phase": 0.15},
       "place": "sim-target4",
-      "hp": 40,
+      "hp": 100,
       "radius": 14,
       "model": "antenna",
       "facing": "sim-targets"
@@ -69,7 +69,7 @@
       "id": "target5",
       "move": {"amp": [80, 0, 0], "period": 5, "phase": 0.5},
       "place": "sim-target5",
-      "hp": 40,
+      "hp": 100,
       "radius": 14,
       "model": "antenna",
       "facing": "sim-targets"
@@ -78,7 +78,7 @@
       "id": "target6",
       "move": {"amp": [45, 40, 45], "period": 8, "phase": 0.8},
       "place": "sim-target6",
-      "hp": 40,
+      "hp": 100,
       "radius": 14,
       "model": "antenna",
       "facing": "sim-targets"
