@@ -5,6 +5,7 @@
  *
  * Res no es desa al dispositiu, i no s'envia res si el navegador demana no ser seguit (Global Privacy Control o Do Not
  * Track), des d'un robot o un navegador automatitzat, ni des de localhost (`npm run dev` o un build provat en local).
+ * Cada avís diu també d'on es juga (`o`): la web, itch.io o un altre lloc.
  */
 
 /** Adreça completa: el joc pot ser a malaherbasoft.cat, a itch.io o a l'escriptori. */
@@ -18,9 +19,16 @@ const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const robot = navegador.webdriver === true || /bot\b|crawl|spider|slurp|headless|lighthouse/i.test(navegador.userAgent);
 const desactivat = import.meta.env.DEV || local || robot || navegador.globalPrivacyControl === true || navegador.doNotTrack === '1';
 
+/** D'on es juga, per l'adreça de la pàgina (itch.io serveix els jocs des de html-classic.itch.zone). */
+const origen = /(^|\.)itch\.(zone|io)$/.test(location.hostname)
+  ? 'itch'
+  : /(^|\.)malaherbasoft\.cat$/.test(location.hostname)
+    ? 'web'
+    : 'altres';
+
 function envia(ev: 'nova' | 'continua' | 'missio' | 'temps', v: string | number = '') {
   if (desactivat) return;
-  const cos = JSON.stringify({ joc: JOC, ev, v: String(v) });
+  const cos = JSON.stringify({ joc: JOC, ev, v: String(v), o: origen });
   // sendBeacon arriba encara que es tanqui la pestanya; si no hi és, fetch amb keepalive.
   if (navegador.sendBeacon?.(ENDPOINT, new Blob([cos], { type: 'text/plain' }))) return;
   fetch(ENDPOINT, { method: 'POST', body: cos, keepalive: true, mode: 'no-cors' }).catch(() => {});
