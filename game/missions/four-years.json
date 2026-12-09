@@ -31,7 +31,8 @@
     {
       "role": "guide",
       "bot": "iri",
-      "ship": "cantimplora"
+      "ship": "cantimplora",
+      "lost": "iri-q-lost"
     }
   ],
   "phases": [

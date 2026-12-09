@@ -98,7 +98,7 @@ interface PiecesJ {
 interface ZoneJ {
   places?: Record<string, PlaceJ>;
   models?: ModelJ[];
-  routes?: { id: string; points: Vec3J[]; radius?: number; start?: { place: string; radius: number } }[];
+  routes?: { id: string; points: Vec3J[]; radius?: number; turn?: boolean; start?: { place: string; radius: number } }[];
   siphons?: { pos: Vec3J; target: string }[];
   /** El lloc de l'escull (per al mapa). */
   reef?: string;
@@ -696,6 +696,15 @@ export class Route {
   private readonly arcA: THREE.Mesh;
   private readonly arcB: THREE.Mesh;
   static readonly RADIUS = 22;
+  /**
+   * L'anell que toca s'encara cap a la nau (`viewer`) si hi arriba de biaix (al corredor de la missió 1: si t'has
+   * perdut, no l'has de trobar de cantell). Els anells es passen igual des de qualsevol banda (vegeu `check`).
+   */
+  turn = false;
+  viewer: THREE.Vector3 | null = null;
+  private readonly natural: THREE.Quaternion[] = [];
+  private readonly aim = new THREE.Object3D();
+  private readonly tmp = new THREE.Vector3();
 
   /** `radius`: la mida dels anells (els de la drassana, petits, per passar per les comportes). */
   constructor(readonly id: string, points: THREE.Vector3[], readonly radius = Route.RADIUS) {
@@ -708,6 +717,7 @@ export class Route {
       // Cada anell mira cap al següent (l'últim, cap a l'anterior).
       const next = points[i + 1] ?? p.clone().add(p.clone().sub(points[i - 1] ?? p));
       ring.lookAt(next);
+      this.natural.push(ring.quaternion.clone());
       this.group.add(ring);
       this.rings.push(ring);
       this.mats.push(mat);
@@ -752,6 +762,20 @@ export class Route {
         m.opacity = 0.85;
         m.color.set('#b8fff0');
       } else m.opacity = i === this.passed + 1 ? 0.45 : 0.22;
+    });
+    this.rings.forEach((ring, i) => {
+      let goal = this.natural[i]!;
+      if (this.turn && this.viewer && i === this.passed) {
+        const to = this.tmp.copy(this.viewer).sub(ring.position);
+        const d = to.length();
+        const axis = new THREE.Vector3(0, 0, 1).applyQuaternion(goal);
+        if (d > 40 && Math.abs(axis.dot(to.divideScalar(d))) < 0.7) {
+          this.aim.position.copy(ring.position);
+          this.aim.lookAt(this.viewer);
+          goal = this.aim.quaternion;
+        }
+      }
+      if (!ring.quaternion.equals(goal)) ring.quaternion.slerp(goal, 0.04);
     });
     const r = this.rings[this.passed];
     this.arcs.visible = !!r;
@@ -940,6 +964,7 @@ export class World {
       for (const mj of z.models ?? []) this.model(mj);
       for (const rj of z.routes ?? []) {
         const route = new Route(rj.id, rj.points.map(v3), rj.radius);
+        route.turn = !!rj.turn;
         s.add(route.group);
         this.routes[route.id] = route;
         if (rj.start) this.places[rj.start.place] = { pos: route.points[0]!.clone(), radius: rj.start.radius };

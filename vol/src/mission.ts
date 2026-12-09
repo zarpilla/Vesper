@@ -214,6 +214,8 @@ export interface Slot {
   ship?: string;
   /** `phase`: el bot va cap al lloc de la fase d'ara i s'hi espera (la Juana, a la missió 3). */
   follow?: 'phase';
+  /** La guia: el que diu per ràdio quan la jugadora s'ha perdut i la torna a anar a buscar. */
+  lost?: string;
 }
 
 export interface Mission {

@@ -803,6 +803,8 @@ export class SiphonBrain implements Brain {
  */
 export class GuideBrain implements Brain {
   private next = 0;
+  /** La jugadora s'ha perdut (és lluny): la guia torna a buscar-la, i fins que no la té a prop no continua. */
+  lost = false;
 
   constructor(private readonly route: Route) {}
 
@@ -813,9 +815,19 @@ export class GuideBrain implements Brain {
     const p = this.route.points;
     while (this.next < p.length && ship.pos.distanceTo(p[this.next]!) < 30) this.next++;
     const target = p[this.next] ?? ctx.far.ringPos.clone().add(new THREE.Vector3(40, 60, 120));
+    const gap = ship.pos.distanceTo(ctx.player.pos);
+    if (gap > 340) this.lost = true;
+    else if (gap < 150) this.lost = false;
+    if (this.lost) {
+      // Va cap a la jugadora (una mica pel costat de l'anell que toca), perquè la vegi i la torni a seguir.
+      const ring = p[this.route.passed] ?? target;
+      const meet = ring.clone().sub(ctx.player.pos).setLength(90).add(ctx.player.pos);
+      steer(ship, meet, 2.4);
+      c.throttle = THREE.MathUtils.clamp(ship.pos.distanceTo(meet) / 400, 0.15, 0.85);
+      return;
+    }
     steer(ship, target, 2.4);
     const ahead = this.next - this.route.passed;
-    const gap = ship.pos.distanceTo(ctx.player.pos);
     let throttle = 0.75;
     if (ahead >= 2 || gap > 260) throttle = 0.15;
     else if (gap < 70) throttle = 0.95;

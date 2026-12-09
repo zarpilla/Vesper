@@ -1098,6 +1098,8 @@ class Game {
   /** Fins quan dura el compte enrere de l'inici (la nau va recta i no es pot governar). */
   private countdownUntil = 0;
   private heldBanner = false;
+  /** Quan la guia ha dit per últim cop que vens perduda. */
+  private guideLostSaid = -Infinity;
   /**
    * La feina de la missió ja és feta però s'ha de tornar a una base: aterrar a la plataforma d'una estació (o, amb una nau
    * gran, amarrar-s'hi). Fins aleshores la missió no s'acaba (ni es cobra).
@@ -1264,6 +1266,7 @@ class Game {
         // (cada vegada que comença la fase, de nou: si s'ha de tornar a fer, es torna a fer sencera)
         r?.reset();
         if (r) r.vmax = this.mission?.current?.maxSpeed ?? Infinity;
+        if (r) r.viewer = this.player.pos;
       },
       pieces: (id) => {
         const g = this.world.pieces[id];
@@ -1859,6 +1862,12 @@ class Game {
       // Sense motors (el fibló): va a la deriva, i no veu ni dispara.
       if (s.stunned > now) Object.assign(s.controls, { pitch: 0, yaw: 0, roll: 0, throttle: 0, boost: false, fire: false });
       else s.brain.think(s, dt, ctx);
+      // La guia ha anat a buscar la jugadora, que s'havia perdut: ho diu per ràdio (no més d'un cop cada 25 s).
+      if (s.brain instanceof GuideBrain && s.brain.lost && now > this.guideLostSaid + 25) {
+        const say = this.missionDef?.slots.find((x) => x.role === 'guide')?.lost;
+        if (say) this.radio.say([say]);
+        this.guideLostSaid = now;
+      }
     }
     for (const s of this.ships) {
       if (!s.alive || this.parked.some((x) => x.ship === s)) continue;
