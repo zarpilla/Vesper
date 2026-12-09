@@ -3345,6 +3345,7 @@ class Game {
     if (len < 1) return;
     const dir = cam.clone().sub(ship).divideScalar(len);
     let near = len;
+    const close: THREE.Mesh[] = [];
     for (const so of this.world.solids) {
       if (!sphereSeg(ship, cam, so.centre, so.radius + 50)) continue;
       let meshes = this.camMeshes.get(so);
@@ -3363,6 +3364,8 @@ class Game {
       for (const m of meshes) {
         if (!m.visible) continue;
         this.camSphere.copy(m.geometry.boundingSphere!).applyMatrix4(m.matrixWorld);
+        if (!sphereSeg(ship, cam, this.camSphere.center, this.camSphere.radius + 3)) continue;
+        close.push(m);
         if (!sphereSeg(ship, cam, this.camSphere.center, this.camSphere.radius)) continue;
         for (const back of [false, true]) {
           if (back) this.camRay.set(cam, dir.clone().negate());
@@ -3374,7 +3377,32 @@ class Game {
       }
     }
     if (near < len) cam.copy(ship).addScaledVector(dir, Math.max(0.6, near - 1.2));
+    // I que cap paret no quedi enganxada a la càmera (el pla proper la talla: mitja pantalla negra o de color pla):
+    // se n'aparta, i si tot i així en té una a tocar, el pla proper s'acosta.
+    let min = Infinity;
+    if (close.length)
+      for (let pass = 0; pass < 2; pass++)
+        for (const d of Game.CAM_DIRS) {
+          this.camRay.set(cam, d);
+          this.camRay.far = Game.CAM_CLEAR;
+          const hit = this.camRay.intersectObjects(close, false)[0];
+          if (!hit) continue;
+          min = Math.min(min, hit.distance);
+          if (pass === 0) cam.addScaledVector(d, -(Game.CAM_CLEAR - hit.distance) * 0.5);
+        }
+    const want = min < 1 ? 0.08 : 0.5;
+    if (this.camera.near !== want) {
+      this.camera.near = want;
+      this.camera.updateProjectionMatrix();
+    }
   }
+
+  /** Les direccions on es mira si la càmera té una paret a tocar, i fins on (m). */
+  private static readonly CAM_DIRS = [
+    [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1],
+    [1, 1, 1], [1, 1, -1], [1, -1, 1], [1, -1, -1], [-1, 1, 1], [-1, 1, -1], [-1, -1, 1], [-1, -1, -1],
+  ].map(([x, y, z]) => new THREE.Vector3(x, y, z).normalize());
+  private static readonly CAM_CLEAR = 1.6;
 
   private updateHud() {
     this.checkMark();
