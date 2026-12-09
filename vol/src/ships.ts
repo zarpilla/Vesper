@@ -399,7 +399,13 @@ export interface BrainCtx {
   view(guard: Ship): void;
   /** Una guarda de patrulla ha vist la jugadora: dona l'alarma. */
   alarm(guard: Ship): void;
+  /** Com d'amagada és la jugadora entre roques (0: a camp obert; 1: al mig d'un grup de roques grosses). */
+  cover: number;
 }
+
+/** Al mig d'un grup de roques (`cover` 1), les guardes que cacen et veuen un 55% menys lluny, i les patrulles un 40%. */
+const COVER_HUNT = 0.55;
+const COVER_PATROL = 0.4;
 
 const FWD = new THREE.Vector3(0, 0, -1);
 
@@ -661,7 +667,8 @@ export class HunterBrain implements Brain {
       const toP = p.pos.clone().sub(ship.pos).normalize();
       const front = ship.forward().dot(toP) > 0.35;
       // (el sigil de la jugadora: la veuen de més a prop)
-      this.sees = p.alive && d < (recent ? 750 : 480) * (ship.spec.sight ?? 1) * (1 - p.stealth * 0.6) && (recent || front) && ctx.sees(ship.pos, p.pos);
+      // (i entre roques, també: el cobert)
+      this.sees = p.alive && d < (recent ? 750 : 480) * (ship.spec.sight ?? 1) * (1 - p.stealth * 0.6) * (1 - ctx.cover * COVER_HUNT) && (recent || front) && ctx.sees(ship.pos, p.pos);
       if (this.sees) {
         this.seenAt = ctx.now;
         this.last.copy(p.pos);
@@ -727,7 +734,7 @@ export class PatrolBrain implements Brain {
     this.look = 0.15;
     const to = p.pos.clone().sub(ship.pos);
     const d = to.length();
-    if (d < PatrolBrain.REACH * (ship.spec.sight ?? 1) * (1 - p.stealth * 0.6) && ship.forward().angleTo(to) < PatrolBrain.CON && ctx.sees(ship.pos, p.pos)) ctx.alarm(ship);
+    if (d < PatrolBrain.REACH * (ship.spec.sight ?? 1) * (1 - p.stealth * 0.6) * (1 - ctx.cover * COVER_PATROL) && ship.forward().angleTo(to) < PatrolBrain.CON && ctx.sees(ship.pos, p.pos)) ctx.alarm(ship);
   }
 }
 

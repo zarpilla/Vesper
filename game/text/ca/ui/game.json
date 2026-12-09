@@ -104,6 +104,7 @@
     "landZoneBrake": ": frena amb S",
     "seen": "Et veuen: posa roques entremig",
     "hidden": "Amagada: {s} de {total} s sense que et vegin",
+    "hiddenRocks": "Amagada entre roques (costa més de veure't): {s} de {total} s",
     "searchedNear": "Una guarda et busca a prop: allunya-te'n, o que no et trobi darrere les roques",
     "targetInRange": "{target} a l'abast: mantén {key} per fixar-lo",
     "shotAt": "Et disparen: mantén {key} per fixar una guarda amb el raig",

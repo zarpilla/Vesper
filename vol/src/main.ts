@@ -759,6 +759,24 @@ class Game {
     return d < 80 || (d < 300 && this.world.sees(s.pos, this.player.pos));
   }
 
+  private cover = { at: -99, k: 0 };
+
+  /**
+   * Com d'amagada és la jugadora entre roques (0–1): cada roca a menys de 120 m (de la seva superfície) hi suma, més com
+   * més grossa i més a prop; amb unes tres de grosses al voltant, és 1. Es recalcula quatre cops per segon.
+   */
+  private rockCover() {
+    if (Math.abs(this.now - this.cover.at) < 0.25) return this.cover.k;
+    const p = this.player.pos;
+    let sum = 0;
+    for (const r of this.world.rocks) {
+      const gap = r.pos.distanceTo(p) - r.r;
+      if (gap < 120) sum += Math.min(1, r.r / 30) * (1 - Math.max(0, gap) / 120);
+    }
+    this.cover = { at: this.now, k: Math.min(1, sum / 3) };
+    return this.cover.k;
+  }
+
   /** Et poden disparar els canons: fa poc que una guarda t'ha disparat. */
   private get canFire() {
     return !!this.missionDef?.weapons || this.now - this.attacked < 10;
@@ -1773,6 +1791,7 @@ class Game {
         this.lastSeen = this.viewAgo = this.now;
       },
       alarm: (g) => this.alarm(g),
+      cover: this.rockCover(),
     };
     for (const s of this.ships) {
       if (!s.alive || !s.brain) continue;
@@ -2036,7 +2055,8 @@ class Game {
         warning = t('ui.game.prompt.seen');
         red = true;
       } else if (near) warning = t('ui.game.prompt.searchedNear');
-      else if (hunting || seen < am.hidden) warning = t('ui.game.prompt.hidden', { s: Math.min(am.hidden, Math.floor(seen)), total: am.hidden });
+      else if (hunting || seen < am.hidden)
+        warning = t(this.rockCover() > 0.4 ? 'ui.game.prompt.hiddenRocks' : 'ui.game.prompt.hidden', { s: Math.min(am.hidden, Math.floor(seen)), total: am.hidden });
     }
     const bt = !warning && this.missionDef?.weapons && this.cls.cannons && p.alive ? this.targetInRange(0.45) : null;
     if (bt) warning = t('ui.game.prompt.targetInRange', { target: bt.def.name, key: t(`ui.game.keys.fire.${this.input.device}`) });

@@ -104,6 +104,7 @@
     "landZoneBrake": ": brake with S",
     "seen": "They can see you: put some rocks in between",
     "hidden": "Hidden: {s} of {total} s unseen",
+    "hiddenRocks": "Hidden among rocks (harder to spot): {s} of {total} s",
     "searchedNear": "A guard is searching nearby: get away, or don't let it find you behind the rocks",
     "targetInRange": "{target} in range: hold {key} to lock it",
     "shotAt": "They're firing at you: hold {key} to lock a guard with the ray",
