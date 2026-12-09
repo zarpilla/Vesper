@@ -185,6 +185,11 @@ interface PatrolGroup {
 const BOTS = ['iri', 'vet', 'juana'];
 /** Quants segons apaga els motors d'una guarda el fibló de la Vespa. */
 const STING_S = 10;
+/** A quina distància d'una xucladora se li pot tapar la boca. */
+const CAP_REACH = 34;
+/** Quants segons apaga els motors d'una guarda la picada de l'Iri, i cada quant en pot fer una. */
+const IRI_STING_S = 7;
+const IRI_STING_EVERY = 5;
 
 const ROLES: Record<string, string> = Object.fromEntries(['pilot', 'decoy', 'shield', 'tow', 'guide', 'helper', 'measure'].map((r) => [r, t(`ui.game.roles.${r}`)]));
 /** Les línies de quan es tapa una xucladora (es van alternant). */
@@ -298,6 +303,13 @@ class Game {
   /** L'alçada del raig de cada plataforma: s'atura al sostre (al moll de l'estació, a l'hangar de la Draga). */
   private readonly beamHigh = new Map<string, number>();
   private vetLine = 0;
+  /** La Vet ja ha dit que a les xucladores no s'hi dispara (un cop per missió). */
+  private siphonShotLine = false;
+  /** La Vet t'està recarregant l'escut (ara mateix): es veu a la tripulació. */
+  private vetCharging = false;
+  /** Quan pot tornar a picar l'Iri, i quan va dir l'última picada per ràdio. */
+  private iriStingAt = 0;
+  private iriLine = -999;
   private last = performance.now();
   private menuT = 0;
   private draw = true;
@@ -826,6 +838,9 @@ class Game {
     this.missionDef = m;
     this.missionT0 = this.now;
     this.deaths = this.rescues = this.views = this.capped = this.brokenDown = 0;
+    this.siphonShotLine = false;
+    this.iriStingAt = 0;
+    this.iriLine = -999;
     this.minHull = 1;
     this.completedAt = null;
     this.returning = false;
@@ -1423,7 +1438,7 @@ class Game {
   private buildCrew(m: Mission | null) {
     const cad = m?.slots ?? [{ role: 'pilot', bot: null }];
     $('crew').innerHTML = cad
-      .map((c) => `<div id="crew-${c.bot ?? 'tu'}"><span class="dot" style="--k:${c.bot ? character(c.bot)?.color : '#ffffff'}"></span><b>${ROLES[c.role] ?? c.role}</b><span>${c.bot ? character(c.bot)?.name : t('ui.game.you')}</span></div>`)
+      .map((c) => `<div id="crew-${c.bot ?? 'tu'}"><span class="dot" style="--k:${c.bot ? character(c.bot)?.color : '#ffffff'}"></span><b>${ROLES[c.role] ?? c.role}</b><span>${c.bot ? character(c.bot)?.name : t('ui.game.you')}</span>${c.role === 'shield' ? `<em>${t('ui.game.crewShield')}</em>` : ''}</div>`)
       .join('');
   }
 
@@ -1686,7 +1701,9 @@ class Game {
       s.fireCd = s.spec.fireInterval * (0.8 + Math.random() * 0.6);
     }
     // El fibló de la Vespa: un pols que apaga els motors (no fa mal), sempre. Els canons, només per defensar-se.
-    if (p.alive && f.fire && p.fireCd <= 0 && !p.cruising && !this.landed) {
+    // (amb una xucladora a tocar, el clic la tapa: no es dispara)
+    const capNear = p.alive && !this.landed ? this.siphonInReach() : null;
+    if (p.alive && f.fire && !capNear && p.fireCd <= 0 && !p.cruising && !this.landed) {
       const sting = this.cls.abilities.includes('sting');
       if (sting || (this.cls.cannons && this.canFire)) {
         // (als blancs fixos, una mica d'ajuda: si gairebé l'encares, el tret hi va dret)
@@ -1707,6 +1724,15 @@ class Game {
       (target, _bolt, at) => {
         // (les que no t'ataquen, les que vigilen o ja s'han avariat, no es toquen)
         if (_bolt.owner === p && target.passive) return;
+        // Les xucladores són de planxa gruixuda: els canons hi reboten (es tapen, no s'abaten).
+        if (_bolt.owner === p && _bolt.dmg > 0 && target.kind === 'siphon') {
+          this.effects.spawn(at, '#ffe9b0', 10, 0.3, 2.5);
+          if (!this.siphonShotLine) {
+            this.siphonShotLine = true;
+            this.radio.say(['vet-siphon-shot'], true);
+          }
+          return;
+        }
         if (_bolt.owner === p && _bolt.dmg > 0) {
           // Els canons: una guarda que en rep prou no explota, s'avaria i se'n va fumejant.
           target.hit(_bolt.dmg, now);
@@ -1790,6 +1816,7 @@ class Game {
       this.openChoice(pt.tr, pt.done);
     }
     this.vetSupport(dt);
+    this.iriSupport();
     this.updateBots();
     this.updateCapsule();
     if (this.mission && this.completedAt === null) this.mission.update(dt);
@@ -1842,8 +1869,12 @@ class Game {
     }
     const cap = this.siphonInReach();
     if (cap) {
-      warning = t('ui.game.prompt.cap', { how: this.how });
-      if (f.interact) this.cap(cap);
+      warning = t('ui.game.prompt.cap', { how: t(`ui.game.howCap.${this.input.device}`) });
+      if (f.interact || f.fire) this.cap(cap);
+    } else {
+      // (a prop però no prou: quants metres falten)
+      const near = this.siphonInReach(160);
+      if (near) warning = t('ui.game.prompt.capCloser', { m: Math.max(1, Math.round(near.pos.distanceTo(p.pos) - CAP_REACH)) });
     }
     const fq = this.fq;
     const ms = this.mission?.measure;
@@ -2893,10 +2924,10 @@ class Game {
 
   // ─── Les feines: tapar xucladores, la mànega, el remolc ────────────────────────
 
-  private siphonInReach(): Ship | null {
+  private siphonInReach(reach = CAP_REACH): Ship | null {
     const p = this.player;
     if (!p.alive) return null;
-    let best: Ship | null = null, bd = 34;
+    let best: Ship | null = null, bd = reach;
     for (const s of this.ships) {
       if (s.kind !== 'siphon' || !s.alive || s.capped || s.passive) continue;
       const d = s.pos.distanceTo(p.pos);
@@ -3130,14 +3161,55 @@ class Game {
     }
   }
 
+  /**
+   * L'Iri (quan fa d'ajudant) respon les guardes: si una t'acaba de disparar, hi va i la pica (li apaga els motors uns
+   * segons, no la destrueix). No disparem mai primer: només pica les que ja t'han disparat.
+   */
+  private iriSupport() {
+    const b = this.bots.get('iri'), p = this.player, now = this.now;
+    if (!b || b.role !== 'helper' || !(b.ship.brain instanceof EscortBrain)) return;
+    const brain = b.ship.brain;
+    const can = (g: Ship | null): g is Ship =>
+      !!g && g.alive && g.equip === 'draga' && g.kind === 'guard' && !g.passive && g.stunned <= now && g.brain instanceof HunterBrain && !g.brain.lost && g.pos.distanceTo(p.pos) < 500;
+    if (!b.ship.alive || !p.alive) {
+      brain.target = null;
+      return;
+    }
+    if (!can(brain.target)) brain.target = null;
+    if (!brain.target && now - this.attacked < 4 && now >= this.iriStingAt) {
+      let bd = Infinity;
+      for (const g of this.ships) {
+        if (!can(g)) continue;
+        const d = g.pos.distanceTo(p.pos);
+        if (d < bd) {
+          bd = d;
+          brain.target = g;
+        }
+      }
+    }
+    const g = brain.target;
+    if (!g || now < this.iriStingAt || b.ship.pos.distanceTo(g.pos) > 90) return;
+    g.stunned = now + IRI_STING_S;
+    this.iriStingAt = now + IRI_STING_EVERY;
+    brain.target = null;
+    this.effects.spawn(g.pos, '#ffd166', 26, 0.6, 1.6);
+    this.soA(g.pos, (d, pan) => this.so.shot(d, pan));
+    if (now - this.iriLine > 25) {
+      this.radio.say([this.iriLine < 0 ? 'iri-sting-1' : 'iri-sting-2']);
+      this.iriLine = now;
+    }
+  }
+
   /** La Vet fa d'escut: si és a prop, et recarrega l'escut. (I la Cigonya fa el mateix amb qui vola a prop seu.) */
   private vetSupport(dt: number) {
     if (this.cls.abilities.includes('heal') && this.player.alive)
       for (const b of this.bots.values())
         if (b.ship.alive && b.ship.pos.distanceTo(this.player.pos) < 160) b.ship.shield = Math.min(b.ship.spec.shield, b.ship.shield + 14 * dt);
     const vet = this.bots.get('vet')?.ship, p = this.player;
+    this.vetCharging = false;
     if (!vet || !vet.alive || !p.alive || p.shield >= p.spec.shield) return;
     if (vet.pos.distanceTo(p.pos) > 160) return;
+    this.vetCharging = true;
     p.shield = Math.min(p.spec.shield, p.shield + 9 * dt);
     if (this.now - this.vetLine > 70 && p.shield < p.spec.shield * 0.4) {
       this.vetLine = this.now;
@@ -3490,6 +3562,7 @@ class Game {
     this.hud.mouseReticle(this.input.mouseSteer && m.active && this.input.device === 'keyboard' && p.alive ? w / 2 + m.x * r : null, h / 2 + m.y * r);
     for (const [id, b] of this.bots) $(`crew-${id}`)?.classList.toggle('off', !b.ship.alive);
     $('crew-tu')?.classList.toggle('off', !p.alive);
+    $('crew-vet')?.classList.toggle('charging', this.vetCharging);
     if (!this.draw) return;
     if (!TEST) for (const m of season.marks ?? []) if (m.id !== season.markGo) points.push({ pos: new THREE.Vector3(m.x, p.pos.y, m.z), color: '#9fd8ff' });
     this.radar.draw(this.world, p, points, destination?.pos ?? null);

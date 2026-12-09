@@ -25,6 +25,11 @@
     "gamepad": "Prem A",
     "touch": "Toca «Activa»"
   },
+  "howCap": {
+    "keyboard": "Fes clic (o E)",
+    "gamepad": "Prem X (o A)",
+    "touch": "Toca «Activa»"
+  },
   "keys": {
     "act": {
       "keyboard": "E",
@@ -90,6 +95,7 @@
     "wrongShip": "{why} per a aquesta missió: canvia de nau en un hangar",
     "work": "{how} {action}",
     "cap": "{how} per tapar-li la boca a la xucladora",
+    "capCloser": "Més a prop per tapar-la: {m} m",
     "measuring": "{action}… {pct}%",
     "measureBack": "Torna al punt: la feina s'atura si te n'allunyes",
     "landZone": "{place}: {m} m · velocitat {v} (cal menys de {vmax}{brake})",
@@ -268,5 +274,6 @@
     "clean": "Net! Menys de {time}.",
     "forClean": "Per fer-lo net: menys de {time}.",
     "continue": "Continua volant"
-  }
+  },
+  "crewShield": "recarrega l'escut"
 }

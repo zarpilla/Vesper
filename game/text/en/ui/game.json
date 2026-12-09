@@ -25,6 +25,11 @@
     "gamepad": "Press A",
     "touch": "Tap “Use”"
   },
+  "howCap": {
+    "keyboard": "Click (or E)",
+    "gamepad": "Press X (or A)",
+    "touch": "Tap “Use”"
+  },
   "keys": {
     "act": {
       "keyboard": "E",
@@ -90,6 +95,7 @@
     "wrongShip": "{why} for this mission: change ships in a hangar",
     "work": "{how} {action}",
     "cap": "{how} to plug the siphon",
+    "capCloser": "Closer to plug it: {m} m",
     "measuring": "{action}… {pct}%",
     "measureBack": "Go back to the point: the work stops if you move away",
     "landZone": "{place}: {m} m · speed {v} (you need less than {vmax}{brake})",
@@ -268,5 +274,6 @@
     "clean": "Clean! Under {time}.",
     "forClean": "For a clean run: under {time}.",
     "continue": "Keep flying"
-  }
+  },
+  "crewShield": "recharging your shield"
 }

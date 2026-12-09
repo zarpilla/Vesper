@@ -588,11 +588,22 @@ export function leadPoint(from: THREE.Vector3, target: Ship, out = new THREE.Vec
 
 /** L'Iri i la Vet: volen en formació amb la jugadora (no disparen). */
 export class EscortBrain implements Brain {
+  /** Una guarda que ha disparat a la jugadora: hi va (l'Iri, a picar-la). Mentrestant, no fa d'escorta. */
+  target: Ship | null = null;
+
   constructor(private readonly slot: THREE.Vector3) {}
 
   think(ship: Ship, _dt: number, ctx: BrainCtx) {
     const c = ship.controls, p = ctx.player;
     c.fire = false;
+    if (this.target && p.alive) {
+      ship.cruising = false;
+      steer(ship, this.target.pos);
+      const d = ship.pos.distanceTo(this.target.pos);
+      c.throttle = d > 60 ? 1 : 0.6;
+      c.boost = d > 200;
+      return;
+    }
     ship.cruising = p.cruising && p.alive;
     if (!p.alive) {
       steer(ship, ctx.far.ringPos.clone().add(new THREE.Vector3(80, 40, 80)));
