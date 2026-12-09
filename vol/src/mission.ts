@@ -85,6 +85,12 @@ export interface Target {
   model?: string;
   /** Cap on mira l'objecte que posa el joc (un lloc): les bombes de la Draga, de cara a la boca. */
   facing?: string;
+  /**
+   * Un blanc que es mou al voltant del seu lloc (les dianes del simulador): `amp`, els metres en x, y i z; `period`, els
+   * segons d'una volta. x va amb el sinus, z amb el cosinus (x i z alhora: un cercle) i y una mica més de pressa (amb x:
+   * un vuit). `phase` (0–1) la desfasa de les altres.
+   */
+  move?: { amp: [number, number, number]; period: number; phase?: number };
 }
 
 /** Una decisió en ple vol: la pregunta i les opcions. La fase s'acaba quan se'n tria una. */

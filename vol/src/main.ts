@@ -304,7 +304,7 @@ class Game {
    * Els blancs de la missió (les coses de la Kessel que es poden destruir): els que posa el joc (`obj`), o peces d'un
    * model del món (`World.blancsModel`). `fum`: quan surt la pròxima fumerada (un cop destruït).
    */
-  private targets: { def: Target; pos: THREE.Vector3; hp: number; obj: THREE.Object3D | null; done: boolean; nextSmoke: number }[] = [];
+  private targets: { def: Target; pos: THREE.Vector3; base: THREE.Vector3; hp: number; obj: THREE.Object3D | null; done: boolean; nextSmoke: number }[] = [];
   private readonly beam: THREE.Mesh;
   /** L'alçada del raig de cada plataforma: s'atura al sostre (al moll de l'estació, a l'hangar de la Draga). */
   private readonly beamHigh = new Map<string, number>();
@@ -855,7 +855,7 @@ class Game {
         if (mira) obj.lookAt(mira.pos);
         this.world.scene.add(obj);
       } else this.placeWorldTarget(def.place, false);
-      this.targets.push({ def, pos: l.pos.clone(), hp: def.hp, obj, done: false, nextSmoke: 0 });
+      this.targets.push({ def, pos: l.pos.clone(), base: l.pos.clone(), hp: def.hp, obj, done: false, nextSmoke: 0 });
     }
   }
 
@@ -876,8 +876,16 @@ class Game {
     else this.placeWorldTarget(b.def.place, true);
   }
 
-  /** Els blancs destruïts fumegen (i fan alguna espurna). */
+  /** Els blancs que es mouen (vegeu `Target.move`), i els destruïts fumegen (i fan alguna espurna). */
   private updateTargets() {
+    for (const b of this.targets) {
+      const mv = b.def.move;
+      if (mv && !b.done) {
+        const a = (this.now / mv.period + (mv.phase ?? 0)) * Math.PI * 2;
+        b.pos.set(mv.amp[0] * Math.sin(a), mv.amp[1] * Math.sin(a * 1.5), mv.amp[2] * Math.cos(a)).add(b.base);
+        b.obj?.position.copy(b.pos);
+      }
+    }
     for (const b of this.targets) {
       if (!b.done || this.now < b.nextSmoke) continue;
       b.nextSmoke = this.now + 0.25 + Math.random() * 0.2;

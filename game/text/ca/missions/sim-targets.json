@@ -1,6 +1,6 @@
 {
   "title": "Dianes",
-  "summary": "Sis dianes velles de la Confraria, quietes, a diferents distàncies. Fixa-les amb el raig (mantén el clic) i deixa'l anar. Aquí sí: són de llauna.",
+  "summary": "Sis dianes velles de la Confraria, a diferents distàncies, que es mouen: unes de costat, d'altres amunt i avall, i alguna en cercle. Fixa-les amb el raig (mantén el clic) i deixa'l anar. Aquí sí: són de llauna.",
   "objectives": {
     "targets": "Destrueix les sis dianes."
   },
@@ -13,6 +13,6 @@
     "target6": "Diana 6"
   },
   "radio": {
-    "iri-sim-targets": "Sis dianes. No es mouen ni disparen. Aprofita-ho, que a fora no serà així."
+    "iri-sim-targets": "Sis dianes. Es mouen, però no disparen. Aprofita-ho, que a fora sí que ho faran."
   }
 }

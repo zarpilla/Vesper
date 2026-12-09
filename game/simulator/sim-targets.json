@@ -31,6 +31,7 @@
   "targets": [
     {
       "id": "target1",
+      "move": {"amp": [45, 0, 0], "period": 7},
       "place": "sim-target1",
       "hp": 40,
       "radius": 14,
@@ -39,6 +40,7 @@
     },
     {
       "id": "target2",
+      "move": {"amp": [0, 40, 0], "period": 7, "phase": 0.3},
       "place": "sim-target2",
       "hp": 40,
       "radius": 14,
@@ -47,6 +49,7 @@
     },
     {
       "id": "target3",
+      "move": {"amp": [60, 0, 60], "period": 9, "phase": 0.6},
       "place": "sim-target3",
       "hp": 40,
       "radius": 14,
@@ -55,6 +58,7 @@
     },
     {
       "id": "target4",
+      "move": {"amp": [55, 35, 0], "period": 7, "phase": 0.15},
       "place": "sim-target4",
       "hp": 40,
       "radius": 14,
@@ -63,6 +67,7 @@
     },
     {
       "id": "target5",
+      "move": {"amp": [80, 0, 0], "period": 5, "phase": 0.5},
       "place": "sim-target5",
       "hp": 40,
       "radius": 14,
@@ -71,6 +76,7 @@
     },
     {
       "id": "target6",
+      "move": {"amp": [45, 40, 45], "period": 8, "phase": 0.8},
       "place": "sim-target6",
       "hp": 40,
       "radius": 14,
