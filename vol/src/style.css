@@ -436,3 +436,19 @@ body.mapopen #hud { visibility: hidden; }
 /* Les opcions de la ràdio, just quan surten: no es poden clicar (vegeu converses.ts, `choice`). */
 #hgrops.arriving button { pointer-events: none; opacity: 0.6; }
 #hgrops button { transition: opacity 0.2s; }
+/* La presentació d'una missió (presentacio.ts): franges de cinema, i el títol a baix a l'esquerra. */
+#pres { position: fixed; inset: 0; z-index: 45; cursor: pointer; transition: opacity 0.3s ease; }
+#pres.hidden { display: none; }
+#pres.out { opacity: 0; }
+#pres::before, #pres::after { content: ''; position: absolute; left: 0; right: 0; height: 8vh; background: #000; }
+#pres::before { top: 0; }
+#pres::after { bottom: 0; }
+#presbox { position: absolute; left: clamp(20px, 4.5vw, 64px); bottom: calc(8vh + 26px); max-width: min(640px, 80vw); opacity: 0;
+  transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85), 0 0 2px #000; }
+#pres.on #presbox { opacity: 1; transform: none; }
+#presk { font: 600 clamp(12px, 1.2vw, 15px)/1 'IBM Plex Sans', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #7ef0d0; margin-bottom: 8px; }
+#prest { font: 700 clamp(30px, 4vw, 52px)/1.05 'Saira Condensed', 'Arial Narrow', sans-serif; color: #ece8f6; }
+#presl { font: 400 clamp(14px, 1.5vw, 19px)/1.35 'IBM Plex Sans', sans-serif; color: #c9c2de; margin-top: 8px; }
+#presl:empty { display: none; }
+#presskip { position: absolute; right: 18px; bottom: calc(4vh - 8px); font: 500 12px 'IBM Plex Sans', sans-serif; color: #8d86a6; letter-spacing: 0.04em; }
+body.presenting #hud, body.presenting #radio { visibility: hidden; }

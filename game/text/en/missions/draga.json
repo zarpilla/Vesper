@@ -1,6 +1,7 @@
 {
   "title": "Eight Valves",
   "summary": "The Dredge is at the Grey Moon, with eight tanks full of the Tepid Moon's air. Sneak in through the reef, open the valves without the patrols seeing you, get into the hangar for the master valve, and escape through the rocks to the Canteen.",
+  "tagline": "Eight tanks full of stolen air.",
   "objectives": {
     "reef": "Cross the reef to the Dredge. The patrols carry searchlights: stay out of the beam",
     "valves": "Open the eight tank valves (the yellow wheels). If they see you, hide",

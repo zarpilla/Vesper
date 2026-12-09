@@ -1,6 +1,7 @@
 {
   "title": "La torre de la serralada",
   "summary": "A la Lluna Tèbia ja no hi plou: la Kessel hi ha plantat una torre que xucla l'aire de la lluna i l'envia cap a la Draga. Baixa-hi amb una nau amb raig i fes-la caure. És una màquina: no hi ha ningú a dins. Pel canó del riu sec s'hi arriba sense que et vegin.",
+  "tagline": "A la Lluna Tèbia ja no hi plou.",
   "objectives": {
     "descend": "Baixa a la Lluna Tèbia: acosta-t'hi i entra a l'atmosfera",
     "tower": "Fes caure la torre de la Kessel, a la serralada del nord (el llum vermell): fixa-li el cap amb el raig (mantén el clic) i deixa'l anar",

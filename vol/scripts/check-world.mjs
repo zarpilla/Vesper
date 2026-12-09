@@ -77,6 +77,8 @@ for (const id of system.zones) {
     if (r.start) add(places, r.start.place, where);
   }
   for (const p of z.pieces ?? []) add(pieces, p.id, where);
+  // (la xucladora mare: el lloc `<planeta>-siphon`)
+  for (const s of z.siphons ?? []) add(places, `${s.target}-siphon`, where);
 }
 // Les referències dins del món (un cop se saben tots els llocs).
 const isPos = (v) => Array.isArray(v) && v.length === 3 && v.every((x) => typeof x === 'number');
@@ -138,8 +140,9 @@ const KINDS = { rings: routes, pieces, beaconLight: beacons, landSurface: surfac
 
 function checkMission(file, m) {
   const where = file;
-  // Els llocs que posa la missió mateixa: les naus aparcades (`near`), els objectes i els blancs.
-  const own = new Set([...(m.parked ?? []).map((a) => a.near).filter(Boolean), ...(m.objects ?? []).map((o) => o.id), ...(m.targets ?? []).map((o) => o.id), 'control']);
+  // Els llocs que posa la missió mateixa: les naus aparcades (`near`), els objectes i els blancs (i `player`, la nau, per
+  // a la presentació).
+  const own = new Set([...(m.parked ?? []).map((a) => a.near).filter(Boolean), ...(m.objects ?? []).map((o) => o.id), ...(m.targets ?? []).map((o) => o.id), 'control', 'player']);
   const parkedShips = new Set((m.parked ?? []).map((a) => a.ship));
   if (m.station && !stations[m.station]) fail(where, `l'estació no és a stations.json: ${m.station}`);
   // Els actes (missions llargues) comencen en una fase de la missió.

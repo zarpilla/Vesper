@@ -1,6 +1,7 @@
 {
   "title": "Vuit vàlvules",
   "summary": "La Draga és a la Lluna Gris, amb vuit dipòsits plens de l'aire de la Lluna Tèbia. Arriba-hi d'amagat per l'escull, obre les vàlvules sense que les patrulles et vegin, entra a l'hangar per la vàlvula mestra, i fuig entre les roques fins a la Cantimplora.",
+  "tagline": "Vuit dipòsits plens d'aire robat.",
   "objectives": {
     "reef": "Travessa l'escull fins a la Draga. Les patrulles porten llanterna: no t'hi posis davant",
     "valves": "Obre les vuit vàlvules dels dipòsits (les rodes grogues). Si et veuen, amaga't",

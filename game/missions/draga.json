@@ -9,6 +9,7 @@
     "juana-d-call",
     "vet-d-call"
   ],
+  "presentation": {"size": 650},
   "start": {
     "place": "reef-entrance",
     "facing": "draga",

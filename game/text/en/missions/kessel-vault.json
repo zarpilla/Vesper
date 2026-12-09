@@ -1,6 +1,7 @@
 {
   "title": "Where the Money Sleeps",
   "summary": "The investors pay for the Dredge with rain bonds, and they keep them in the Foam, a Kessel depot in the belt. First, without being seen, find out how many boxes there are. Then take one away on your cable to the Ferrum lighthouse.",
+  "tagline": "Where does Kessel keep the rain bonds?",
   "acts": {
     "foam": "The Foam",
     "box": "The box"

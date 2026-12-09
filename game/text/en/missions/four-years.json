@@ -1,6 +1,7 @@
 {
   "title": "Four Years Later",
   "summary": "You leave Dock 7 on Terra-2 in a Twin with a lot of flying years behind her: she's yours now. Iri and Vet are waiting in orbit: you follow the Canteen along the Guild corridor to the Ferrum lighthouse.",
+  "tagline": "An old Twin, yours now, and the corridor to the lighthouse.",
   "objectives": {
     "corridor": "Follow the Canteen: fly through the middle of the corridor rings",
     "beacon": "Land on the Ferrum lighthouse pad"

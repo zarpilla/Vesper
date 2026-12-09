@@ -1,6 +1,7 @@
 {
   "title": "Per si de cas",
   "summary": "La Vet necessita peces del cinturó de Ferrum. Amb el Corb marí, el seu arrossegador, busca-les entre les roques i torna a la Cantimplora: t'hi acobles a la mànega de repostatge, a poc a poc.",
+  "tagline": "Peces perdudes entre les roques del cinturó.",
   "objectives": {
     "pieces": "Recull les sis peces del cinturó, entre les roques",
     "return": "Torna a la Cantimplora",

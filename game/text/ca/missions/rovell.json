@@ -1,6 +1,7 @@
 {
   "title": "El moll de Rovell",
   "summary": "La Juana t'espera a l'Estació Rovell, a l'òrbita de Ferrum. Entra al moll pel passadís d'anells, a poc a poc, i atura't a la plataforma 2. Després, acobla't a la Cantimplora en ple vol.",
+  "tagline": "L'Estació Rovell, a l'òrbita de Ferrum.",
   "objectives": {
     "passage": "Entra al moll pel passadís d'anells, a menys de 25",
     "land": "Atura't damunt la plataforma 2 (a menys de 6)",

@@ -4,6 +4,7 @@
   "number": 1,
   "type": "story",
   "station": "moll7",
+  "presentation": {"place": "tebia-siphon", "size": 400},
   "start": {
     "place": "cantimplora",
     "facing": "ferrum-corridor",

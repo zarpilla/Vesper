@@ -1,6 +1,7 @@
 {
   "title": "Anells",
   "summary": "Dotze anells de llum, en eslàlom, al camp de proves. Passa'ls tots, en ordre, tan de pressa com puguis.",
+  "tagline": "Dotze anells, en eslàlom.",
   "objectives": {
     "rings": "Passa pels dotze anells, en ordre."
   },

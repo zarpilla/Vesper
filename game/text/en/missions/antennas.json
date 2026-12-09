@@ -1,6 +1,7 @@
 {
   "title": "Antennas",
   "summary": "Kessel has put five antennas on top of the reef to watch who comes and goes from the lighthouse. Mar wants the route dark again. In a ship with a ray, destroy all five antennas, get away unseen and go back to a station.",
+  "tagline": "Five antennas watch the reef. Mar wants it dark again.",
   "objectives": {
     "antennas": "Destroy Kessel's five antennas on top of the reef. There are patrols, and the one nearest the Dredge has guards",
     "return": "Done. Get away from the Dredge and hide (8 seconds unseen)"

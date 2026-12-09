@@ -293,5 +293,11 @@
     "forClean": "Per fer-lo net: menys de {time}.",
     "continue": "Continua volant"
   },
-  "crewShield": "recarrega l'escut"
+  "crewShield": "recarrega l'escut",
+  "presentation": {
+    "story": "Missió {n}",
+    "jobAt": "Encàrrec · {station}",
+    "sim": "Simulador",
+    "skip": "Clica o prem una tecla per saltar"
+  }
 }

@@ -1,6 +1,7 @@
 {
   "title": "Entre roques",
   "summary": "Un camí d'anells pel mig del cinturó de Ferrum. Les roques no es mouen, però tampoc s'aparten.",
+  "tagline": "Les roques no s'aparten.",
   "objectives": {
     "rocks": "Passa pels anells del cinturó sense tocar les roques."
   },

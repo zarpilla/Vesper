@@ -1,6 +1,7 @@
 {
   "title": "The Blocked Pass",
   "summary": "Kessel blasted a chunk of rock and plugged the Rust pass, and set three beacons to warn the guards. In the Beetle, which has real cannons, destroy the beacons and blast the pass open.",
+  "tagline": "Kessel has plugged Rust's pass with rock.",
   "objectives": {
     "beacons": "Destroy Kessel's three beacons around the blocked pass. Disable any guards that come",
     "plug": "Open the pass: break the plug's rocks with your cannons (marked in orange, right by the beacons)"

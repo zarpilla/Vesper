@@ -1,6 +1,7 @@
 {
   "title": "Drones",
   "summary": "Four practice drones, programmed like Kessel's guards. In the Wasp, the sting cuts their engines for a few seconds. They aren't destroyed: they're left adrift.",
+  "tagline": "Four drones and a sting.",
   "objectives": {
     "drones": "Cut the engines of four drones with the sting (click or Space)"
   },

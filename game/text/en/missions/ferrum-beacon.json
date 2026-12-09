@@ -1,6 +1,7 @@
 {
   "title": "Ferrum Lighthouse",
   "summary": "The Dredge wants to put out the Ferrum lighthouse with siphons. Get close to each siphon, aim at it and hold the click (or E) to plug its mouth: the ray won't stop them. We never shoot first, but if the guards shoot at you, defend yourself, and Iri stings them. A guard that's hit doesn't explode, it breaks down and leaves. Vet covers you and Tomàs picks you up.",
+  "tagline": "The Dredge wants the lighthouse dark.",
   "objectives": {
     "arrive": "Fly to the Ferrum lighthouse, the green light",
     "cap": "Plug the siphons: get close, aim and hold the click (or E). If the guards shoot at you, freeze them with the ray (hold the click and let go), or put rocks in between",

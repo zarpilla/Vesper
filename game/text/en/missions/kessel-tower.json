@@ -1,6 +1,7 @@
 {
   "title": "The Tower on the Ridge",
   "summary": "It doesn't rain on the Tepid Moon any more: Kessel has planted a tower there that sucks up the moon's air and sends it to the Dredge. Go down in a ship with a ray and bring it down. It's a machine: there's nobody inside. Through the dry river canyon you can get there unseen.",
+  "tagline": "It doesn't rain on the Tepid Moon any more.",
   "objectives": {
     "descend": "Go down to the Tepid Moon: get close and enter the atmosphere",
     "tower": "Bring down Kessel's tower, on the northern ridge (the red light): lock its head with the ray (hold the click) and let go",

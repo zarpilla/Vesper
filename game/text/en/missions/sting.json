@@ -1,6 +1,7 @@
 {
   "title": "Sting",
   "summary": "The siphons are back at the Ferrum lighthouse, and this time with more guards. In the Wasp, the sting cuts a guard's engines for a few seconds (it doesn't destroy it). Plug the siphons and leave at least four guards without engines.",
+  "tagline": "The siphons are back at the lighthouse.",
   "objectives": {
     "defense": "Plug the siphons (aim and hold the click or E) and cut the engines of four guards with the sting (click or Space)"
   },

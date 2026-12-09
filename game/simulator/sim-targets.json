@@ -8,6 +8,7 @@
     "bronze": 95,
     "merit": 1
   },
+  "presentation": {"place": "player"},
   "start": {
     "place": "sim-targets",
     "facing": "sim-targets-watch",

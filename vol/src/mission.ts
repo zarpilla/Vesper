@@ -252,6 +252,11 @@ export interface Mission {
   callReady?: string[];
   start: { place: string; facing: string; radio?: string[]; effects?: Effect[] };
   /**
+   * La presentació abans de començar (uns segons de càmera): on mira (per defecte, `start.facing`; `player`, la nau) i com n'és de gran el
+   * que s'hi veu, en metres (per defecte, segons el radi del lloc).
+   */
+  presentation?: { place?: string; size?: number };
+  /**
    * Les condicions de la nau: `level` per als bots i les guardes; `classes` (les naus que hi serveixen), `needs` (el que
    * ha de saber fer) i `maxSize` (fins a quina mida) per a la de la jugadora.
    */

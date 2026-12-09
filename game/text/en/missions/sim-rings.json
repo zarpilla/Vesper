@@ -1,6 +1,7 @@
 {
   "title": "Rings",
   "summary": "Twelve rings of light, slalom-style, on the test range. Go through them all, in order, as fast as you can.",
+  "tagline": "Twelve rings, slalom-style.",
   "objectives": {
     "rings": "Go through the twelve rings, in order."
   },

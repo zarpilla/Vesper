@@ -1,6 +1,7 @@
 {
   "title": "The Maw",
   "summary": "The Dredge is still siphoning the Grey Moon's air. It does it with the maw, deep in its mouth, and four pumps round the rim. Destroy the pumps, then the maw, so the Dredge never siphons anything again. The Canteen is waiting behind the reef.",
+  "tagline": "The Dredge is still siphoning. Make it the last time.",
   "objectives": {
     "reef": "Cross the reef to the Dredge. The patrols carry searchlights",
     "bombs": "Destroy the four pumps round the Dredge's mouth",

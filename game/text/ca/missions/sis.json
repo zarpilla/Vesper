@@ -1,6 +1,7 @@
 {
   "title": "Sis",
   "summary": "Un dron avariat de la Draga demana ajuda per ràdio. Busca'l entre les roques i decideix què en fas. Després vindran les guardes: són massa per a un raig de defensa, així que tocarà amagar-se.",
+  "tagline": "Un dron de la Draga demana ajuda.",
   "objectives": {
     "find": "Troba el senyal d'auxili, entre les roques del cinturó",
     "choose": "Decideix què en fas",

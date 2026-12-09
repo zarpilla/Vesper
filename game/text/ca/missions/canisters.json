@@ -1,6 +1,7 @@
 {
   "title": "Bombones",
   "summary": "La Juana vol mesurar quant aire li queda a la Lluna Tèbia. Escorta-la amb l'Iri. La Draga hi és, i mira.",
+  "tagline": "Quant aire li queda a la Lluna Tèbia?",
   "objectives": {
     "go": "Escorta la Juana fins al primer punt de mesura, a la Lluna Tèbia",
     "measure1": "Queda't al punt mentre la Juana mesura l'aire",

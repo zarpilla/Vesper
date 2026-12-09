@@ -580,6 +580,10 @@ export class Far {
   /** L'anell que gira, i l'eix sobre el qual gira (el model de Blender el té dret; el de codi, ajagut). */
   private readonly ring: THREE.Object3D;
   private readonly ringAxis: 'y' | 'z';
+  /** On és el llum de dalt (al món). */
+  lamp(v = new THREE.Vector3()) {
+    return this.glow.getWorldPosition(v);
+  }
   private readonly dead = new THREE.Color('#3a3264');
   private readonly alive = new THREE.Color('#7ef0d0');
   private readonly tmp = new THREE.Color();
@@ -1078,6 +1082,8 @@ export class World {
     const target = this.planets.find((p) => p.id === sj.target)!;
     const mare = new THREE.Group();
     mare.position.copy(v3(sj.pos));
+    // (un lloc, per poder-hi apuntar: p. ex. la presentació de la primera missió)
+    this.places[`${sj.target}-siphon`] = { pos: mare.position.clone(), radius: 160 };
     const toTarget = target.pos.clone().sub(mare.position).normalize();
     let mouth = mare.position.clone();
     const model = instance('siphon');

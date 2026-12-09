@@ -293,5 +293,11 @@
     "forClean": "For a clean run: under {time}.",
     "continue": "Keep flying"
   },
-  "crewShield": "recharging your shield"
+  "crewShield": "recharging your shield",
+  "presentation": {
+    "story": "Mission {n}",
+    "jobAt": "Job · {station}",
+    "sim": "Simulator",
+    "skip": "Click or press a key to skip"
+  }
 }

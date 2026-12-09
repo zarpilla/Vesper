@@ -1,6 +1,7 @@
 {
   "title": "Aigua per a Alena",
   "summary": "A Alena fa setmanes que no plou, i els pous s'assequen. Omple els dipòsits de la Mula a Rovell, baixa a la Lluna Tèbia i aterra a la plataforma de la vila. Amb l'aigua, la Mula pesa: a la superfície caurà més de pressa i li costarà pujar.",
+  "tagline": "A Alena fa setmanes que no plou.",
   "objectives": {
     "load": "Aterra a la plataforma 1 de Rovell: hi tens els dipòsits d'aigua",
     "cargo": "Queda't a la plataforma mentre t'omplen els dipòsits",

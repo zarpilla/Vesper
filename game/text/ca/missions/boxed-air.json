@@ -1,6 +1,7 @@
 {
   "title": "Aire en caixes",
   "summary": "El far de Ferrum s'ha quedat sense aire de reserva. Carrega sis contenidors a la Mula, a la plataforma 1 de Rovell, i porta'ls al far. La Kessel patrulla el camí: la Mula és lenta i no té raig, així que no t'hi posis davant.",
+  "tagline": "El far s'ha quedat sense aire de reserva.",
   "objectives": {
     "load": "Aterra a la plataforma 1 de Rovell: hi carreguen l'aire",
     "cargo": "Queda't a la plataforma mentre et carreguen els contenidors",

@@ -1,6 +1,7 @@
 {
   "title": "Water for Alena",
   "summary": "It hasn't rained in Alena for weeks, and the wells are drying up. Fill the Mule's tanks at Rust, go down to the Tepid Moon and land on the Alena pad. Full of water, the Mule is heavy: on the surface she'll fall faster and struggle to climb.",
+  "tagline": "It hasn't rained in Alena for weeks.",
   "objectives": {
     "load": "Land on Rust pad 1: the water tanks are there",
     "cargo": "Stay on the pad while they fill your tanks",

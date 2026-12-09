@@ -1,6 +1,7 @@
 {
   "title": "La Tortuga",
   "summary": "La Lluna Tèbia s'està quedant sense aire, i la Confraria hi porta una Tortuga plena. És enorme i lenta: porta-la fins al punt de mesura 1, queda't-hi mentre descarreguen, i torna a Rovell. La Draga mira.",
+  "tagline": "Enorme, lenta, i plena d'aire.",
   "objectives": {
     "go": "Porta la Tortuga fins al punt de mesura 1 de la Lluna Tèbia",
     "unload": "Queda't al punt mentre descarreguen l'aire",

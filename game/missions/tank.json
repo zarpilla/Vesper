@@ -8,6 +8,7 @@
   "call": [
     "control-d-call"
   ],
+  "presentation": {"place": "tank", "size": 30},
   "start": {
     "place": "station-outside",
     "facing": "station-mouth"

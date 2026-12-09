@@ -1,6 +1,7 @@
 {
   "title": "Dianes",
   "summary": "Sis dianes velles de la Confraria, a diferents distàncies, que es mouen: unes de costat, d'altres amunt i avall, i alguna en cercle. Fixa-les amb el raig (mantén el clic) i deixa'l anar. Aquí sí: són de llauna.",
+  "tagline": "Aquí sí: són de llauna.",
   "objectives": {
     "targets": "Destrueix les sis dianes."
   },

@@ -8,6 +8,7 @@
   "call": [
     "juana-g-call"
   ],
+  "presentation": {"size": 650},
   "start": {
     "place": "reef-entrance",
     "facing": "draga",

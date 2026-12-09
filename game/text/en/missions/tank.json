@@ -1,6 +1,7 @@
 {
   "title": "The Lost Tank",
   "summary": "Out in the belt there's a Guild air tank that went missing years ago, and it's still full. In the Beetle (the tug), hook it and take it to Rust. Kessel says it's theirs.",
+  "tagline": "A tank lost years ago, still full.",
   "objectives": {
     "find": "Find the tank, in the Ferrum belt (the green light)",
     "carry": "Hook it (E) and take it to Rust Station. If they shoot at you, defend yourself"

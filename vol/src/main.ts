@@ -16,6 +16,7 @@ import { Hud } from './hud';
 import type { Marker } from './hud';
 import { Input } from './input';
 import { Intro } from './intro';
+import { Presentation, type Shot } from './presentacio';
 import { statsJuga, statsMissio } from './estadistiques';
 import { Hose } from './manega';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
@@ -222,7 +223,7 @@ class Game {
   readonly player: Ship;
   readonly ships: Ship[] = [];
   readonly bots = new Map<string, Bot>();
-  state: 'menu' | 'intro' | 'game' | 'pause' | 'choice' | 'end' | 'hangar' = 'menu';
+  state: 'menu' | 'intro' | 'presentation' | 'game' | 'pause' | 'choice' | 'end' | 'hangar' = 'menu';
   readonly gameState = state;
   readonly season = season;
   /** La ràdio de l'estació, a l'hangar. */
@@ -606,6 +607,8 @@ class Game {
       saveSeasonFlag();
       return this.fly(m, true);
     }
+    // Una missió acceptada: abans d'enlairar-se, on és i què hi ha.
+    if (m && !this.atm.inside) return this.present(m, () => this.takeOff());
     this.takeOff();
   }
 
@@ -1626,6 +1629,88 @@ class Game {
   /** La intro ja s'ha vist en aquesta sessió (per no tornar-la a fer en tornar al menú i començar). */
   private introView = false;
   readonly intro = new Intro();
+  private pres: Presentation | null = null;
+  private presT = 0;
+  /** Les missions que ja s'han presentat (en aquesta sessió): tornar-la a provar no la torna a presentar. */
+  private readonly presented = new Set<string>();
+
+  /**
+   * Presenta la missió `m` (uns segons de càmera cap al lloc on va, amb el títol) i després fa `then`. Només el primer
+   * cop; els racons no (s'hi entra volant).
+   */
+  private present(m: Mission, then: () => void) {
+    const shot = this.presented.has(m.id) || m.corner || !this.draw ? null : this.presentationShot(m);
+    if (!shot) return then();
+    this.presented.add(m.id);
+    this.pres ??= new Presentation(this.camera, this.world.scene, $('pres'));
+    this.state = 'presentation';
+    this.presT = 0;
+    document.body.classList.add('presenting');
+    this.pres.play(shot, () => {
+      document.body.classList.remove('presenting');
+      this.state = 'game';
+      this.input.reset();
+      // (el compte enrere de l'inici comença ara: durant la presentació, el temps del joc no corre)
+      this.camera.position.copy(this.player.pos).addScaledVector(this.player.forward(), -80).add(new THREE.Vector3(0, 30, 0));
+      this.camera.lookAt(this.player.pos);
+      then();
+    });
+  }
+
+  /** On mira la presentació d'una missió, i què s'hi veu. */
+  private presentationShot(m: Mission): Shot | null {
+    const id = m.presentation?.place ?? m.start.facing;
+    // (`player`: la teva nau, on comences; per als reptes on no hi ha res més a veure fins que no comencen)
+    const place = id === 'player' ? { pos: this.player.pos, radius: 40 } : this.world.places[id];
+    if (!place) return null;
+    const target = place.pos.clone();
+    // (un far: el llum, no el peu)
+    const beacon = this.world.beacons[id];
+    if (beacon) beacon.lamp(target);
+    // (la nau: segons la seva mida, que la Tortuga és molt més grossa que la Falzia)
+    const shipR = id === 'player' ? new THREE.Box3().setFromObject(this.player.obj).getBoundingSphere(new THREE.Sphere()).radius : 0;
+    const size = m.presentation?.size ?? (shipR ? Math.max(18, shipR * 1.6) : Math.min(250, Math.max(60, place.radius * 0.6)));
+    const props: THREE.Object3D[] = [];
+    // El que hi trobaràs: la primera onada de la Draga (les xucladores, si n'hi ha, xuclant el far).
+    const wave = m.phases.flatMap((f) => f.waves ?? [])[0];
+    const right = new THREE.Vector3().crossVectors(target.clone().sub(this.camera.position).normalize(), new THREE.Vector3(0, 1, 0)).normalize();
+    let k = 0;
+    for (const [type, n] of Object.entries(wave?.ships ?? {})) {
+      const kind: Kind = type.startsWith('guard') ? 'guard' : 'siphon';
+      for (let i = 0; i < Math.min(3, n); i++, k++) {
+        const s = makeShip(t(`ships.${kind}.name`), kind, 'draga', m.ship.level, kind === 'guard' ? 'sentry' : undefined);
+        const a = k * 2.1 + 0.6;
+        const off = new THREE.Vector3(Math.cos(a), 0.35 + 0.25 * Math.sin(a * 1.7), Math.sin(a));
+        if (kind === 'siphon' && beacon && s.beam) {
+          const beam = s.beam;
+          const pos = target.clone().addScaledVector(off.normalize(), 46);
+          s.place(pos, target);
+          s.obj.updateMatrixWorld(true);
+          const mouth = s.mouth?.getWorldPosition(new THREE.Vector3()) ?? pos;
+          const d = target.clone().sub(mouth);
+          const len = Math.max(1, d.length() - 6);
+          const h = (beam.geometry as THREE.CylinderGeometry).parameters?.height ?? 1;
+          beam.visible = true;
+          beam.position.copy(mouth).addScaledVector(d.normalize(), len / 2);
+          beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+          beam.scale.set(1, len / h, 1);
+          props.push(s.obj, beam);
+        } else {
+          const pos = target.clone().addScaledVector(off.normalize(), size * 0.9).addScaledVector(right, size * 0.3);
+          s.place(pos, pos.clone().add(right.clone().multiplyScalar(-100)));
+          props.push(s.obj);
+        }
+      }
+    }
+    const station = m.station ? STATIONS[m.station] : undefined;
+    const kicker = m.simulator
+      ? t('ui.game.presentation.sim')
+      : isJob(m)
+        ? station ? t('ui.game.presentation.jobAt', { station: stationName(m.station!) }) : t('ui.season.job')
+        : t('ui.game.presentation.story', { n: m.number });
+    const line = has(missionKey(m.id, 'tagline')) ? t(missionKey(m.id, 'tagline')) : undefined;
+    return { target, size, kicker, title: t(missionKey(m.id, 'title')), line, props };
+  }
 
   start() {
     $('menu').classList.add('hidden');
@@ -1700,6 +1785,7 @@ class Game {
     $('hud').classList.remove('hidden');
     this.startMission(m, place);
     this.camera.position.copy(this.player.pos).add(new THREE.Vector3(0, 30, 80));
+    if (place) this.present(m, () => {});
   }
 
   togglePause() {
@@ -1791,6 +1877,15 @@ class Game {
       this.camera.lookAt(0, 20, 0);
       this.world.update(dt, this.menuT, this.camera);
       if (this.draw) this.renderer.render(this.world.scene, this.camera);
+      return;
+    }
+    if (this.state === 'presentation' && this.pres) {
+      this.so.continuous(null);
+      const f = this.input.read(0);
+      if (f.pause || f.fire) this.pres.skip();
+      this.presT += dt;
+      this.world.update(dt, this.now + this.presT, this.camera);
+      if (this.pres.step(dt) && this.draw) this.renderer.render(this.world.scene, this.camera);
       return;
     }
     if (this.state !== 'game') {

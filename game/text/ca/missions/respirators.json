@@ -1,6 +1,7 @@
 {
   "title": "Respiradors",
   "summary": "Una càpsula de miners va a la deriva al cinturó de Ferrum i se'ls acaba l'aire. Agafa la Cigonya, estabilitza-la (queda't al costat mentre els passes aire) i remolca-la fins a Rovell.",
+  "tagline": "Una càpsula a la deriva, i se'ls acaba l'aire.",
   "objectives": {
     "find": "Troba la càpsula: el senyal vermell, al cinturó de Ferrum",
     "air": "Queda't al costat de la càpsula mentre la Cigonya els passa aire",

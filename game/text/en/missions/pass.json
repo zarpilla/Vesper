@@ -1,6 +1,7 @@
 {
   "title": "The Pass",
   "summary": "Kessel has put a patrol with searchlights on the Grey reef, the way to the Dredge. Take the Wasp at Dock 7: her sting cuts a guard's engines for a few seconds without destroying it. Come up behind them, unseen, and open the way to the lookout.",
+  "tagline": "Searchlights on the reef. From behind, and quietly.",
   "objectives": {
     "patrol": "Cut the engines of the patrol's three guards with the sting (click or Space). From behind: if they see you, they call the others",
     "lookout": "The pass is open: cross the reef to the lookout before they restart their engines",

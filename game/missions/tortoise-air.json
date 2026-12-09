@@ -13,6 +13,7 @@
   "call": [
     "moll-t-call"
   ],
+  "presentation": {"place": "player"},
   "start": {
     "place": "moll7-near",
     "facing": "moll7"

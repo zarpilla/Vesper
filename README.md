@@ -244,6 +244,16 @@ sol per la porta), l'Iri i la Vet esperant, la pilot que arriba, i la Bessona qu
 - El text de la narradora és a `game/text/ca/intro.json` (`1`…`6`, `title`) i a quin pla va, a
   [vol/src/intro.ts](vol/src/intro.ts). El so (un pad greu i el vent del hangar) el fa el joc, sense fitxers.
 
+## La presentació de cada missió
+
+Abans de cada missió (i dels reptes del simulador), uns 5 segons de càmera ([presentacio.ts](vol/src/presentacio.ts)): un
+zoom molt ràpid des d'on ets fins al lloc de la missió, i després s'hi va acostant a poc a poc, amb franges de cinema, el
+títol i una frase (`tagline`, als textos de la missió). Hi surt la primera onada de la Draga (les xucladores, xuclant el
+far). Surt en acceptar-la a l'hangar (abans d'enlairar-se) o en començar-la directament (la primera, el simulador, `?mission=`);
+només el primer cop de la sessió, i es pot saltar (clic, una tecla). Els racons no en tenen. On mira: `presentation.place`
+de la missió (per defecte, `start.facing`; `player`, la teva nau) i `presentation.size`, la mida del que s'hi veu en
+metres.
+
 ## Una missió és un JSON
 
 [game/missions/ferrum-beacon.json](game/missions/ferrum-beacon.json). Tot el que és intern (camps, valors, ids) és en

@@ -8,6 +8,7 @@
   "call": [
     "control-r2-call"
   ],
+  "presentation": {"place": "capsule", "size": 12},
   "start": {
     "place": "station-outside",
     "facing": "station-mouth"

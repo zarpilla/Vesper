@@ -1,6 +1,7 @@
 {
   "title": "Supervivència",
   "summary": "Drons de pràctica que no s'acaben: cada cop en surten més, i més seguits. No es poden abatre; com més aguantis, millor. S'acaba quan et deixen fora de combat.",
+  "tagline": "Cada cop en surten més.",
   "objectives": {
     "survive": "Aguanta tant com puguis"
   },

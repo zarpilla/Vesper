@@ -9,6 +9,7 @@
     "merit": 1,
     "survival": true
   },
+  "presentation": {"place": "player"},
   "start": {
     "place": "sim-survive",
     "facing": "sim-survive-watch",

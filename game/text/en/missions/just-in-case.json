@@ -1,6 +1,7 @@
 {
   "title": "Just in Case",
   "summary": "Vet needs parts from the Ferrum belt. In the Cormorant, her trawler, find them among the rocks and go back to the Canteen and couple to her refuelling hose, slowly.",
+  "tagline": "Lost parts among the rocks of the belt.",
   "objectives": {
     "pieces": "Collect the six parts in the belt, among the rocks",
     "return": "Go back to the Canteen",

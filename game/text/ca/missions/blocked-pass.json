@@ -1,6 +1,7 @@
 {
   "title": "El pas tapat",
   "summary": "La Kessel ha volat un tros de roca i ha tapat el pas de Rovell, i hi ha posat tres balises que avisen les guardes. Amb l'Escarabat, que té canons de debò, destrueix les balises i obre el pas a canonades.",
+  "tagline": "La Kessel ha tapat el pas de Rovell amb roca.",
   "objectives": {
     "beacons": "Destrueix les tres balises de la Kessel al voltant del pas tapat. Les guardes que vinguin, avaria-les",
     "plug": "Obre el pas: trenca amb els canons les roques del tap (marcades en taronja, a tocar de les balises)"

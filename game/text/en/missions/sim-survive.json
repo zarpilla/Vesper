@@ -1,6 +1,7 @@
 {
   "title": "Survival",
   "summary": "Practice drones that never stop: more and more of them, faster and faster. They can't be shot down; the longer you last, the better. It ends when they knock you out.",
+  "tagline": "More and more of them.",
   "objectives": {
     "survive": "Last as long as you can"
   },

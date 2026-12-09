@@ -1,6 +1,7 @@
 {
   "title": "El far de Ferrum",
   "summary": "La Draga vol apagar el far de Ferrum amb xucladores. Acosta't a cada xucladora i apunta-la i mantén el clic (o E) per tapar-li la boca: el raig no les atura. No disparem mai primer: però si les guardes et disparen, defensa't, i l'Iri les pica. Una guarda tocada no explota, s'avaria i se'n va. La Vet et cobreix i en Tomàs et recull.",
+  "tagline": "La Draga vol apagar el far.",
   "objectives": {
     "arrive": "Vola fins al far de Ferrum, el llum verd",
     "cap": "Tapa les xucladores: acosta-t'hi, apunta-la i mantén el clic (o E). Si les guardes et disparen, congela-les amb el raig (mantén el clic i deixa'l anar), o posa roques entremig",

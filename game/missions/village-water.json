@@ -8,6 +8,7 @@
   "call": [
     "control-vw-call"
   ],
+  "presentation": {"place": "lluna-tebia", "size": 1500},
   "start": {
     "place": "station-outside",
     "facing": "station-mouth",

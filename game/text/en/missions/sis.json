@@ -1,6 +1,7 @@
 {
   "title": "Six",
   "summary": "A broken-down Dredge drone is calling for help on the radio. Find it among the rocks and decide what to do with it. Then the guards will come: too many for a defence ray, so you'll have to hide.",
+  "tagline": "A Dredge drone is calling for help.",
   "objectives": {
     "find": "Find the distress signal, among the rocks of the belt",
     "choose": "Decide what to do with it",

@@ -1,6 +1,7 @@
 {
   "title": "Canisters",
   "summary": "Juana wants to measure how much air the Tepid Moon has left. Escort her with Iri. The Dredge is there, and it's watching.",
+  "tagline": "How much air does the Tepid Moon have left?",
   "objectives": {
     "go": "Escort Juana to the first measuring point, on the Tepid Moon",
     "measure1": "Stay at the point while Juana measures the air",

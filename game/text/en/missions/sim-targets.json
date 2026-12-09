@@ -1,6 +1,7 @@
 {
   "title": "Targets",
   "summary": "Six old Guild targets at different distances, and they move: some side to side, some up and down, one in circles. Lock them with the ray (hold the click) and let go. Here it's fine: they're tin.",
+  "tagline": "These ones are tin.",
   "objectives": {
     "targets": "Destroy the six targets."
   },

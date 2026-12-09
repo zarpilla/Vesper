@@ -1,6 +1,7 @@
 {
   "title": "The Hose",
   "summary": "The Canteen is waiting with her refuelling hose out. Put your nose in and hold it there for three seconds.",
+  "tagline": "Nose in, and hold.",
   "objectives": {
     "dock": "Couple to the Canteen's hose (three seconds)."
   },

@@ -27,6 +27,7 @@
     "juana-dr-call",
     "vet-dr-call"
   ],
+  "presentation": {"size": 320},
   "start": {
     "place": "shipyard-near",
     "facing": "shipyard-entrance",

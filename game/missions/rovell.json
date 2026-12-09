@@ -10,6 +10,7 @@
     "juana-r-call",
     "iri-r-call"
   ],
+  "presentation": {"place": "station", "size": 260},
   "start": {
     "place": "station-near",
     "facing": "station-mouth",

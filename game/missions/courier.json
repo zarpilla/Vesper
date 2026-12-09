@@ -8,6 +8,7 @@
   "call": [
     "mar-c-call"
   ],
+  "presentation": {"place": "player"},
   "start": {
     "place": "ferrum-beacon-respawn",
     "facing": "cantimplora"

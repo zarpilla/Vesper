@@ -1,6 +1,7 @@
 {
   "title": "The Tortoise",
   "summary": "The Tepid Moon is running out of air, and the Guild is sending a full Tortoise. She's huge and slow: take her to measuring point 1, stay there while they unload, and go back to Rust. The Dredge is watching.",
+  "tagline": "Huge, slow, and full of air.",
   "objectives": {
     "go": "Take the Tortoise to measuring point 1 on the Tepid Moon",
     "unload": "Stay at the point while they unload the air",

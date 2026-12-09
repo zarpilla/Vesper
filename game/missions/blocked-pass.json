@@ -13,6 +13,7 @@
   "call": [
     "control-bp-call"
   ],
+  "presentation": {"size": 160},
   "start": {
     "place": "station-outside",
     "facing": "rovell-plug",
