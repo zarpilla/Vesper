@@ -67,7 +67,7 @@
           "at": 50,
           "ships": {
             "siphon": 2,
-            "guard": 3
+            "guard-sentry": 3
           },
           "from": "helix"
         }
