@@ -466,3 +466,6 @@ body.presenting #hud, body.presenting #radio { visibility: hidden; }
 #menu.fresh .langs { justify-content: center; }
 #menu.fresh #ctrlmenu { text-align: left; }
 #menu.fresh #ctrlmenu summary { text-align: center; }
+/* La fosa a negre entre la presentació i el vol: es fon en 0,45 s i s'aclareix en 0,8 s. */
+#presblack { position: fixed; inset: 0; z-index: 46; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
+#presblack.on { opacity: 1; transition-duration: 0.45s; }

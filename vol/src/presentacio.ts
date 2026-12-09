@@ -21,6 +21,8 @@ export interface Shot {
 const ZOOM = 0.7;
 const LENGTH = 5;
 const TITLE_AT = 1.1;
+/** La fosa a negre del final (i, després, el joc surt del negre). */
+const FADE = 0.45;
 
 const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 
@@ -124,8 +126,8 @@ export class Presentation {
     }
     cam.updateProjectionMatrix();
     if (t > TITLE_AT) this.el.classList.add('on');
-    const end = this.ending >= 0 ? this.ending + 0.3 : LENGTH;
-    if (t > end - 0.3) this.el.classList.add('out');
+    const end = this.ending >= 0 ? this.ending + FADE : LENGTH;
+    if (t > end - FADE) $('presblack').classList.add('on');
     if (t < end) return true;
     this.finish();
     return false;
@@ -142,6 +144,8 @@ export class Presentation {
     const d = this.done;
     this.done = null;
     d?.();
+    // (ja amb la càmera de vol: el negre s'aclareix, a poc a poc)
+    requestAnimationFrame(() => requestAnimationFrame(() => $('presblack').classList.remove('on')));
   }
 }
 

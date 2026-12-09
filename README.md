@@ -250,7 +250,7 @@ Abans de cada missió (i dels reptes del simulador), uns 5 segons de càmera ([p
 zoom molt ràpid des d'on ets fins al lloc de la missió, i després s'hi va acostant a poc a poc, amb franges de cinema, el
 títol i una frase (`tagline`, als textos de la missió). Hi surt la primera onada de la Draga (les xucladores, xuclant el
 far). Surt en acceptar-la a l'hangar (abans d'enlairar-se) o en començar-la directament (la primera, el simulador, `?mission=`);
-només el primer cop de la sessió, i es pot saltar (clic, una tecla). Els racons no en tenen. On mira: `presentation.place`
+només el primer cop de la sessió, i es pot saltar (clic, una tecla). Acaba amb una fosa a negre, i el vol en surt. Els racons no en tenen. On mira: `presentation.place`
 de la missió (per defecte, `start.facing`; `player`, la teva nau) i `presentation.size`, la mida del que s'hi veu en
 metres.
 
