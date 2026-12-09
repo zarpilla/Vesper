@@ -7,6 +7,9 @@
   "radio": {
     "vet-sim-survive": "Aquesta no s'acaba: van sortint drons fins que et tomben. Tu aguanta.",
     "vet-sim-survive-1": "Un minut. Ara en surten més.",
-    "vet-sim-survive-2": "Dos minuts! Això ja és volar de debò."
+    "vet-sim-survive-2": "Dos minuts! Això ja és volar de debò.",
+    "vet-sim-survive-chaser": "Ara també en surten de ràpids, dels que empaiten. Fan menys mal, però no et deixen respirar.",
+    "vet-sim-survive-leader": "Compte: caps de patrulla. Veuen de més lluny i aguanten més.",
+    "vet-sim-survive-ram": "Ariets! Lents i pesants, però els trets fan mal de debò. No te'ls posis davant."
   }
 }

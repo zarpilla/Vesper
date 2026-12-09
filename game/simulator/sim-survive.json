@@ -37,9 +37,33 @@
         "faster": 1.5,
         "grow": 2,
         "max": 10,
-        "distance": 700
+        "distance": 700,
+        "types": [
+          {
+            "at": 0,
+            "type": "guard-sentry"
+          },
+          {
+            "at": 45,
+            "type": "guard-chaser"
+          },
+          {
+            "at": 100,
+            "type": "guard-leader"
+          },
+          {
+            "at": 160,
+            "type": "guard-ram"
+          }
+        ]
       },
       "during": [
+        {
+          "at": 45,
+          "radio": [
+            "vet-sim-survive-chaser"
+          ]
+        },
         {
           "at": 60,
           "radio": [
@@ -47,9 +71,21 @@
           ]
         },
         {
+          "at": 100,
+          "radio": [
+            "vet-sim-survive-leader"
+          ]
+        },
+        {
           "at": 120,
           "radio": [
             "vet-sim-survive-2"
+          ]
+        },
+        {
+          "at": 160,
+          "radio": [
+            "vet-sim-survive-ram"
           ]
         }
       ]

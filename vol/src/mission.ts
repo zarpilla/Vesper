@@ -188,6 +188,11 @@ export interface Endless {
   grow: number;
   max: number;
   distance: number;
+  /**
+   * Els tipus que poden sortir (`guard-sentry`, `guard-chaser`...): cadascun, des dels `at` segons de la fase; cada nau
+   * és d'un dels que ja han sortit, a l'atzar. Sense `types`, guardes de les de sempre.
+   */
+  types?: { at: number; type: string }[];
 }
 
 /**
@@ -509,7 +514,8 @@ export class MissionRunner {
     const e = f.endless;
     if (e && this.phaseTime >= this.endless.next) {
       const n = Math.min(1 + Math.floor(this.endless.k / e.grow), e.max - this.host.hunters(this.run));
-      for (let k = 0; k < n; k++) this.host.spawnNear('guard', e.distance, this.run);
+      const open = (e.types ?? []).filter((x) => x.at <= this.phaseTime);
+      for (let k = 0; k < n; k++) this.host.spawnNear(open.length ? open[Math.floor(Math.random() * open.length)]!.type : 'guard', e.distance, this.run);
       this.endless.next += Math.max(e.min, e.every - this.endless.k * e.faster);
       this.endless.k++;
     }

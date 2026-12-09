@@ -7,6 +7,9 @@
   "radio": {
     "vet-sim-survive": "This one doesn't end: drones keep coming until they take you down. Just hold on.",
     "vet-sim-survive-1": "One minute. More of them now.",
-    "vet-sim-survive-2": "Two minutes! Now that's real flying."
+    "vet-sim-survive-2": "Two minutes! Now that's real flying.",
+    "vet-sim-survive-chaser": "Now there are fast ones too, the chasers. They hit softer, but they won't let you breathe.",
+    "vet-sim-survive-leader": "Careful: patrol leaders. They see further and take more hits.",
+    "vet-sim-survive-ram": "Rams! Slow and heavy, but their shots really hurt. Don't get in front of them."
   }
 }
