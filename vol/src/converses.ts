@@ -129,6 +129,7 @@ export class Conversations {
   private choosing: string | null = null;
   /** La línia que s'està escrivint (lletra a lletra, com si parlés: encara no hi ha veus). */
   private typing: { shown: HTMLElement; rest: HTMLElement; text: string; at: number; timer: number } | null = null;
+  private arrivingTimer = 0;
   /** Valors de més per als textos ({nau}). */
   vars: Record<string, string> = {};
 
@@ -307,6 +308,11 @@ export class Conversations {
     $('hgradio').classList.remove('more');
     const box = $('hgrops');
     box.replaceChildren();
+    // Les opcions surten on es clicava per continuar: durant un moment no es poden clicar, perquè el clic que anava a
+    // passar la línia no en triï una sense haver-la llegit (amb el teclat i el comandament, sí).
+    box.classList.add('arriving');
+    clearTimeout(this.arrivingTimer);
+    this.arrivingTimer = window.setTimeout(() => box.classList.remove('arriving'), 600);
     let k = 0;
     (n.options ?? []).forEach((o, i) => {
       if (o.onlyIf && (o.onlyIf.startsWith('!') ? this.host.state[o.onlyIf.slice(1)] : !this.host.state[o.onlyIf])) return;

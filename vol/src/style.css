@@ -413,3 +413,7 @@ body.mapopen #hud { visibility: hidden; }
 #menu .langs > span { font: 700 14px var(--display); margin-right: 4px; }
 #langbtns { display: flex; gap: 6px; }
 #qualitynote { flex-basis: 100%; margin: 2px 0 0; font-size: 12.5px; }
+
+/* Les opcions de la ràdio, just quan surten: no es poden clicar (vegeu converses.ts, `choice`). */
+#hgrops.arriving button { pointer-events: none; opacity: 0.6; }
+#hgrops button { transition: opacity 0.2s; }
