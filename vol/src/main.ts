@@ -31,8 +31,8 @@ import { mmss } from './hangar';
 import { Atmosphere, TEST_SURFACE } from './atmosfera';
 import { So } from './so';
 import { applyStaticText, character, has, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
-import { EscortBrain, GuideBrain, HunterBrain, leadPoint, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel } from './ships';
-import type { BrainCtx, Kind, Ship } from './ships';
+import { EscortBrain, GuideBrain, HunterBrain, leadPoint, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel, GUARD_CLASSES } from './ships';
+import type { BrainCtx, GuardClass, Kind, Ship } from './ships';
 import { World, glowSprite, sphereSeg, type Solid } from './world';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
@@ -602,10 +602,24 @@ class Game {
     this.landed = null;
     this.leavingFrom = a.id;
     if (!pl) return;
-    // Cap on surt: al moll d'una estació, per la boca (en aterrar, la nau mirava cap a dins); si no (el far), amunt.
+    // Si encara hi ha una feina a tocar de la plataforma (la vàlvula mestra, al fons de l'hangar de la Draga), la nau
+    // només s'aixeca: la guia de sortida se l'emportaria lluny del que ha de fer.
+    const work = (this.mission?.waitingInteractions ?? []).some((wi) => {
+      const z = this.world.places[wi];
+      return !!z && z.pos.distanceTo(pl.pos) < z.radius + 20;
+    });
+    if (work) {
+      p.obj.position.addScaledVector(pl.up, 2);
+      p.vel.copy(pl.up).multiplyScalar(4);
+      this.input.throttle = 0.1;
+      return;
+    }
+    // Cap on surt: al moll d'una estació, per la boca (en aterrar, la nau mirava cap a dins); dins d'una estructura amb
+    // boca (l'hangar de la Draga), per la boca, que amunt hi ha el sostre; si no (el far), amunt.
     const est = stationOfPad(a.id);
     const outside = est ? this.world.places[`${STATIONS[est]!.place}-outside`] : undefined;
-    const cap = outside ? outside.pos.clone() : pl.pos.clone().addScaledVector(pl.up, 70);
+    const mouth = this.world.entrances[a.id.replace(/-pad\d*$/, '')];
+    const cap = outside ? outside.pos.clone() : mouth ? mouth.front.clone() : pl.pos.clone().addScaledVector(pl.up, 70);
     const dir = cap.clone().sub(p.pos).normalize();
     // (de cara a la sortida; si surt amunt, el morro amunt i la coberta enrere)
     const up = Math.abs(dir.dot(pl.up)) > 0.9 ? p.forward().negate().projectOnPlane(dir).normalize() : pl.up;
@@ -1135,11 +1149,17 @@ class Game {
     };
   }
 
-  /** Fa sortir una nau de la Draga. */
+  /**
+   * Fa sortir una nau de la Draga. `guard` és una guarda qualsevol: el grup es barreja sol (vegeu `guardClass`);
+   * `guard-chaser`, `guard-leader`, `guard-ram` o `guard-sentry`, una de concreta.
+   */
   private spawn(type: string, from: string, tag: number, attitude: 'attack' | 'watch' | 'patrol') {
     const l = this.world.places[from]!;
-    const kind: Kind = type === 'guard' ? 'guard' : 'siphon';
-    const s = makeShip(t(`ships.${type}.name`), kind, 'draga', this.missionDef?.ship.level ?? 1);
+    const kind: Kind = type.startsWith('guard') ? 'guard' : 'siphon';
+    const asked = type.slice('guard-'.length) as GuardClass;
+    const gc = kind !== 'guard' ? undefined : GUARD_CLASSES.includes(asked) ? asked
+      : this.guardClass(from, this.ships.filter((x) => x.kind === 'guard' && x.equip === 'draga' && x.tag === tag).length);
+    const s = makeShip(t(`ships.${kind === 'guard' ? 'guard' : type}.name`), kind, 'draga', this.missionDef?.ship.level ?? 1, gc);
     const p = l.pos.clone().add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(Math.min(l.radius, 200) * 2));
     s.place(p, kind === 'siphon' ? this.far.ringPos : this.player.pos);
     s.speed = s.spec.maxSpeed * 0.7;
@@ -1158,6 +1178,15 @@ class Game {
     else s.brain = this.huntress(this.player.pos);
     this.addShip(s);
     this.effects.spawn(p, '#ff6a5a', 40, 0.8, 1.5);
+  }
+
+  /**
+   * Quina és la guarda `k` d'un grup (les que surten juntes): Sentinella, Escarabat, Martell (el cap de patrulla, si
+   * són tres o més), i després una altra Sentinella, o un Ariet a la Draga i a la drassana; i torna a començar.
+   */
+  private guardClass(from: string, k: number): GuardClass {
+    const heavy = /draga|shipyard/.test(from);
+    return (['sentry', 'chaser', 'leader', heavy ? 'ram' : 'sentry', 'chaser', 'sentry'] as const)[k % 6]!;
   }
 
   /** Una guarda que caça. Si era de patrulla i et perd, torna a la patrulla. */
@@ -1180,6 +1209,8 @@ class Game {
       geo.translate(0, -PatrolBrain.REACH / 2, 0);
       geo.rotateX(Math.PI / 2);
       const cone = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#ffe6a0', transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+      // (el Martell veu de més lluny: la llanterna, més llarga)
+      cone.scale.setScalar(s.spec.sight ?? 1);
       s.obj.add(cone);
       s.lantern = cone;
     }
