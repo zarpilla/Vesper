@@ -1,9 +1,9 @@
 {
   "title": "La gola",
-  "summary": "La Draga encara xucla l'aire de la Lluna Gris. Ho fa amb la gola, al fons de la boca, i quatre bombes al voltant de la vora. Destrueix les bombes, després la gola, i que la Draga no torni a xuclar res. La Cantimplora t'espera darrere l'escull.",
+  "summary": "La Draga ara és a tocar de la Lluna Tèbia, i se'n beu l'aire. Ho fa amb la gola, al fons de la boca, i quatre bombes al voltant de la vora. Destrueix les bombes, després la gola, i que la Draga no torni a xuclar res. La Cantimplora t'espera darrere l'escull de la Tèbia.",
   "tagline": "La Draga encara xucla. Que sigui l'última vegada.",
   "objectives": {
-    "reef": "Travessa l'escull fins a la Draga. Les patrulles porten llanterna",
+    "reef": "Travessa l'escull de la Tèbia fins a la Draga. Les patrulles porten llanterna",
     "bombs": "Destrueix les quatre bombes que hi ha al voltant de la boca de la Draga",
     "maw": "Ara la gola: fixa el fons de la boca amb el raig i dispara",
     "flee": "Fuig a l'escull i amaga't fins que et perdin",
@@ -17,7 +17,7 @@
     "maw": "La gola"
   },
   "radio": {
-    "juana-g-call": "La Draga encara xucla la Lluna Gris. Ja sé com aturar-la per sempre.",
+    "juana-g-call": "La Draga s'està bevent la Lluna Tèbia. Ja sé com aturar-la per sempre.",
     "iri-g-hello": "La gola és al fons de la boca. Quatre bombes al seu voltant la fan anar.",
     "vet-g-plan": "Primer passa l'escull sense que et vegin. A la Draga, ja podràs disparar.",
     "vet-g-bombs": "Les bombes són els cilindres vermells, al voltant de la boca. Totes quatre.",
@@ -25,7 +25,7 @@
     "iri-g-one": "Una més i la gola es queda sense força.",
     "vet-g-maw": "Ara, la gola. Posa't davant de la boca, però no gaire a prop: encara xucla.",
     "kessel-g-no": "No. No, no. Això no està en cap pressupost.",
-    "juana-g-beam": "El raig s'ha apagat! La Lluna Gris ja no perd aire!",
+    "juana-g-beam": "El raig s'ha apagat! La Lluna Tèbia ja no perd aire!",
     "vet-g-flee": "I ara corre cap a l'escull. Venen totes.",
     "kessel-g-last": "Totes les guardes. Totes. Les que queden.",
     "vet-g-lost": "Ja no et veuen. La Cantimplora és darrere l'escull.",

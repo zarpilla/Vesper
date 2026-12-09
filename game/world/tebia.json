@@ -14,7 +14,13 @@
     "corner-rubble": {"pos": [2620.3, 1036.1, -3900.5], "radius": 40},
     "siphon-crates": {"pos": [1040, 810, -1880], "radius": 200},
     "siphon-watch": {"pos": [1180, 860, -2080], "radius": 120},
-    "crates-start": {"pos": [820, 700, -1620], "radius": 60}
+    "crates-start": {"pos": [820, 700, -1620], "radius": 60},
+    "draga-tebia": {"pos": [2712.3, 662.3, -4378.4], "radius": 380},
+    "draga-tebia-guards": {"pos": [2712.3, 782.3, -4378.4], "radius": 360},
+    "shipyard-tebia": {"pos": [2022.7, 662.3, -4784.8], "radius": 400},
+    "tebia-reef": {"pos": [3169.2, 669.2, -5153.8], "radius": 450},
+    "tebia-reef-entrance": {"pos": [3453.5, 673.5, -5636.2], "radius": 150},
+    "tebia-cantimplora": {"pos": [3555.0, 675.0, -5808.5], "radius": 80}
   },
   "pieces": [{"id": "siphon-crates", "count": 7, "around": "siphon-crates", "spread": 170, "seed": 4711}],
   "siphons": [{"pos": [1300, 900, -2300], "target": "tebia"}],
@@ -27,6 +33,17 @@
       "seed": 7717,
       "big": {"chance": 0.2, "min": 18, "range": 16},
       "small": {"min": 4, "range": 10}
+    },
+    {
+      "_": "L'escull de la Tèbia: per on s'arriba d'amagat a la Draga quan se l'emporten cap aquí (vegeu stages, a gris.json).",
+      "type": "cluster",
+      "count": 150,
+      "place": "tebia-reef",
+      "flatten": 0.5,
+      "seed": 90917,
+      "avoid": [{"place": "tebia-cantimplora", "r": 120}, {"place": "draga-tebia", "r": 430}],
+      "big": {"chance": 0.3, "min": 24, "range": 26},
+      "small": {"min": 6, "range": 14}
     }
   ],
   "drops": [

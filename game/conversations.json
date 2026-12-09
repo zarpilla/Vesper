@@ -97,6 +97,13 @@
       "node": "maw"
     },
     {
+      "id": "draga-moved",
+      "when": {
+        "done": "draga"
+      },
+      "node": "draga-moved"
+    },
+    {
       "id": "keep-cormorant",
       "when": {
         "flew": "cormorant"
@@ -344,6 +351,13 @@
         "vet",
         "iri",
         "vet"
+      ]
+    },
+    "draga-moved": {
+      "lines": [
+        "iri",
+        "vet",
+        "iri"
       ]
     },
     "license-wasp": {

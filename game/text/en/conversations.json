@@ -179,10 +179,17 @@
   },
   "maw": {
     "lines": [
-      "The Dredge's maw has stopped siphoning. The Grey Moon has its air back.",
+      "The Dredge's maw has stopped siphoning. The Tepid Moon keeps its air, and the clouds are coming back to the Grey Moon.",
       "Let's celebrate. I've got a box for celebrations.",
       "It's empty, isn't it?",
       "Just in case."
+    ]
+  },
+  "draga-moved": {
+    "lines": [
+      "Have you seen the beam? The Dredge isn't at the Grey Moon any more: it's parked right by the Tepid Moon, and it's drinking it straight.",
+      "Well, we've got friends on the Tepid Moon. And rocks to hide in.",
+      "And at the Grey Moon, with the Dredge gone, there are a few clouds already. Thin ones, but clouds."
     ]
   },
   "license-wasp": {

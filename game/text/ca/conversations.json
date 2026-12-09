@@ -179,10 +179,17 @@
   },
   "maw": {
     "lines": [
-      "La gola de la Draga ja no xucla. La Lluna Gris torna a tenir el seu aire.",
+      "La gola de la Draga ja no xucla. La Tèbia es queda el seu aire, i a la Gris tornen els núvols.",
       "Celebrem-ho. Tinc una caixa per a les celebracions.",
       "Està buida, oi?",
       "Per si de cas."
+    ]
+  },
+  "draga-moved": {
+    "lines": [
+      "Has vist el raig? La Draga ja no és a la Gris: s'ha plantat a tocar de la Tèbia, i se la beu directament.",
+      "Doncs a la Tèbia hi tenim amics. I roques per amagar-nos.",
+      "I a la Gris, sense la Draga, ja s'hi veuen quatre núvols. Prims, però núvols."
     ]
   },
   "license-wasp": {

@@ -10,6 +10,7 @@
   "and": "and",
   "locked": {
     "first": "First: {mission}",
+    "gone": "Not any more: after “{mission}”, the Dredge is gone",
     "merit": "Needs merit {merit} (you have {have})",
     "shipLicense": "No licence (simulator: {have} of {need} trials with silver)",
     "closed": "Tanker licence: for now, the Guild won't give you one",

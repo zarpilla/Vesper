@@ -67,6 +67,17 @@ interface ModelJ {
   places?: Record<string, { along: number; up?: number; radius: number }>;
 }
 
+/**
+ * Una etapa de la temporada: quan s'ha fet la missió `after`, uns models se'n van a un altre lloc (`place`, mirant cap a
+ * `faces`) i uns llocs passen a ser on és un altre (`places`: el lloc → el lloc d'on agafa la posició i el radi). Val
+ * l'última etapa que toca (vegeu `World.setStage`).
+ */
+interface StageJ {
+  after: string;
+  models?: Record<string, { place: string; faces: string | (number | null)[] }>;
+  places?: Record<string, string>;
+}
+
 interface RocksJ {
   type: 'belt' | 'cluster' | 'clear' | 'dust';
   count?: number;
@@ -110,6 +121,7 @@ interface ZoneJ {
   reef?: string;
   rocks?: RocksJ[];
   pieces?: PiecesJ[];
+  stages?: StageJ[];
 }
 
 const SYSTEM = systemJson as unknown as { planets: PlanetJ[]; zones: string[] };
@@ -1070,6 +1082,12 @@ export class World {
   private airForce = 0.55;
   /** L'aire sec que la Draga llença a l'espai per darrere (ja n'ha escorregut l'aigua). */
   private dragaExhaust: THREE.Mesh | null = null;
+  /** Els models que canvien de lloc amb les etapes (la Draga i la drassana): el JSON i el grup on són. */
+  private readonly movable: Record<string, { mj: ModelJ; group: THREE.Group }> = {};
+  private readonly stages: StageJ[] = [];
+  /** Els llocs com són al JSON, per tornar-hi (els que canvien les etapes). */
+  private readonly basePlaces: Record<string, Place> = {};
+  private stage = -1;
 
   constructor() {
     const s = this.scene;
@@ -1148,6 +1166,8 @@ export class World {
       }
     }
     this.rocksFrom(zones);
+    for (const z of zones) this.stages.push(...(z.stages ?? []));
+    for (const st of this.stages) for (const id of Object.keys(st.places ?? {})) if (this.places[id]) this.basePlaces[id] = { ...this.places[id]! };
     for (const z of zones)
       for (const pj of z.pieces ?? []) {
         const pieces = new Pieces(pj.id, this.piecePoints(pj));
@@ -1238,8 +1258,48 @@ export class World {
       }
       for (const [id, pj] of Object.entries(mj.places ?? {}))
         this.places[id] = { pos: mouth.clone().addScaledVector(fwd, pj.along).add(new THREE.Vector3(0, pj.up ?? 0, 0)), radius: pj.radius };
-    } else if (mj.type === 'draga') this.draga(pos, this.facing(mj.faces!, pos));
-    else if (mj.type === 'shipyard') this.shipyard(pos, this.facing(mj.faces!, pos));
+    } else if (mj.type === 'draga' || mj.type === 'shipyard') this.placeMovable(mj, pos, mj.faces!);
+  }
+
+  /** La Draga o la drassana, en un grup propi (perquè les etapes la puguin treure i tornar a posar en un altre lloc). */
+  private placeMovable(mj: ModelJ, pos: THREE.Vector3, faces: string | (number | null)[]) {
+    const old = this.movable[mj.id];
+    if (old) {
+      this.scene.remove(old.group);
+      for (let k = this.solids.length - 1; k >= 0; k--) if (this.solids[k]!.id === mj.type) this.solids.splice(k, 1);
+    }
+    const g = new THREE.Group();
+    this.scene.add(g);
+    this.movable[mj.id] = { mj, group: g };
+    if (mj.type === 'draga') {
+      const moon = typeof faces === 'string' ? this.planets.find((p) => p.id === faces) : undefined;
+      this.draga(g, pos, this.facing(faces, pos), (moon?.r ?? 380) * 0.95);
+    } else this.shipyard(g, pos, this.facing(faces, pos));
+  }
+
+  /**
+   * L'etapa de la temporada segons les missions fetes (vegeu `StageJ`): si ha canviat, mou la Draga i la drassana (i els
+   * llocs que en depenen) on toca. Torna si s'ha mogut res.
+   */
+  setStage(done: string[]): boolean {
+    let k = -1;
+    this.stages.forEach((st, i) => {
+      if (done.includes(st.after)) k = i;
+    });
+    if (k === this.stage) return false;
+    this.stage = k;
+    const st = this.stages[k];
+    for (const [id, base] of Object.entries(this.basePlaces)) this.places[id] = { pos: base.pos.clone(), radius: base.radius };
+    for (const [id, from] of Object.entries(st?.places ?? {})) {
+      const f = this.places[from];
+      if (f) this.places[id] = { pos: f.pos.clone(), radius: f.radius };
+    }
+    for (const { mj } of Object.values(this.movable)) {
+      const to = st?.models?.[mj.id];
+      if (to) this.placeMovable(mj, this.places[to.place]!.pos.clone(), to.faces);
+      else this.placeMovable(mj, this.resolve(mj), mj.faces!);
+    }
+    return true;
   }
 
   /**
@@ -1459,8 +1519,7 @@ export class World {
    * La Draga, bevent-se la Lluna Gris (la boca cap a la lluna, i el raig de l'aire que xucla). Llocs: les vuit vàlvules,
    * la mestra, el hangar i la seva plataforma, la gola (`draga-maw`), les quatre bombes i `draga-front`.
    */
-  private draga(dragaPos: THREE.Vector3, moonPos: THREE.Vector3) {
-    const s = this.scene;
+  private draga(s: THREE.Object3D, dragaPos: THREE.Vector3, moonPos: THREE.Vector3, inset: number) {
     const draga = instance('draga');
     if (!draga) return;
     draga.position.copy(dragaPos);
@@ -1485,8 +1544,8 @@ export class World {
     const beam = new THREE.Mesh(rayGeo, new THREE.MeshBasicMaterial({ color: '#9fd8ff', transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
     const d = moonPos.clone().sub(mouth);
     const cap = d.clone().negate().normalize();
-    beam.position.copy(moonPos).addScaledVector(cap, 360);
-    beam.scale.set(1, d.length() - 360, 1);
+    beam.position.copy(moonPos).addScaledVector(cap, inset);
+    beam.scale.set(1, d.length() - inset, 1);
     beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), cap);
     s.add(beam);
     this.dragaMouth = beam;
@@ -1607,9 +1666,8 @@ export class World {
    * `-porta1..4` (les obertures), `-hangar1..4` i `-compressor` (els blancs), `-guardes` (on surten les guardes en
    * fugir). La ruta `shipyard` passa per les quatre comportes.
    */
-  private shipyard(pos: THREE.Vector3, faces: THREE.Vector3) {
+  private shipyard(s: THREE.Object3D, pos: THREE.Vector3, faces: THREE.Vector3) {
     const d = instance('shipyard');
-    const s = this.scene;
     if (!d) {
       this.places['shipyard'] = { pos, radius: 400 };
       return;
@@ -1739,17 +1797,19 @@ export class World {
 
   /**
    * Els núvols i l'aire de les llunes segons les missions fetes. La Lluna Tèbia: sense núvols i amb poc aire fins que
-   * s'obren les vàlvules de la Draga (`draga`), i encara més després de la Tortuga (`tortoise-air`). La Lluna Gris:
-   * res fins que s'apaga la gola (`maw`).
+   * s'obren les vàlvules de la Draga (`draga`), i encara més després de la Tortuga (`tortoise-air`); però mentre la Draga
+   * hi és (de `draga` a `maw`, vegeu `stages` a gris.json), els núvols s'aprimen. La Lluna Gris: res mentre la Draga hi
+   * és; quan se'n va, uns núvols prims; quan s'apaga la gola (`maw`), ja plou.
    */
   rainState(done: string[]) {
     const draga = done.includes('draga'), maw = done.includes('maw');
     // (a la Tèbia hi torna a ploure quan cau la torre de la Kessel, o quan la Draga s'atura)
-    const tebia = draga || done.includes('kessel-tower') ? (done.includes('tortoise-air') ? 0.9 : 0.7) : 0;
-    this.airForce = draga ? 1 : 0.55;
+    let tebia = draga || done.includes('kessel-tower') ? (done.includes('tortoise-air') ? 0.9 : 0.7) : 0;
+    if (draga && !maw) tebia *= 0.4;
+    this.airForce = maw ? 1 : draga ? 0.75 : 0.55;
     if (this.cloudsOf.tebia) this.setClouds(this.cloudsOf.tebia, tebia);
-    if (this.cloudsOf.gris) this.setClouds(this.cloudsOf.gris, maw ? 0.75 : 0);
-    if (this.rainAir.gris) this.rainAir.gris.visible = maw;
+    if (this.cloudsOf.gris) this.setClouds(this.cloudsOf.gris, maw ? 0.75 : draga ? 0.3 : 0);
+    if (this.rainAir.gris) this.rainAir.gris.visible = draga;
   }
 
   private setClouds(m: THREE.Mesh, opacity: number) {

@@ -4,13 +4,13 @@
   "number": 10,
   "type": "story",
   "station": "beacon",
-  "meet": "reef-entrance",
+  "meet": "tebia-reef-entrance",
   "call": [
     "juana-g-call"
   ],
   "presentation": {"size": 650},
   "start": {
-    "place": "reef-entrance",
+    "place": "tebia-reef-entrance",
     "facing": "draga",
     "radio": [
       "iri-g-hello",
@@ -74,8 +74,8 @@
   "parked": [
     {
       "ship": "cantimplora",
-      "place": "gris-cantimplora",
-      "facing": "gris-reef",
+      "place": "tebia-cantimplora",
+      "facing": "tebia-reef",
       "near": "cantimplora-near",
       "flight": {
         "speed": 12,
@@ -83,7 +83,7 @@
       }
     }
   ],
-  "respawn": "reef-entrance",
+  "respawn": "tebia-reef-entrance",
   "phases": [
     {
       "id": "reef",

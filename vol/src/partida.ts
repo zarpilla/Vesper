@@ -239,6 +239,11 @@ export function missionStatus(tp: Season, m: Mission): { state: MissionStatus; r
     const x = MISSIONS.find((y) => y.id === id);
     return { state: 'locked', reason: t('ui.season.locked.first', { mission: x ? missionName(x) : id }) };
   }
+  const gone = m.requires?.before?.find((id) => tp.done.includes(id));
+  if (gone) {
+    const x = MISSIONS.find((y) => y.id === gone);
+    return { state: 'locked', reason: t('ui.season.locked.gone', { mission: x ? missionName(x) : gone }) };
+  }
   const lock = LOCKS.get(m.id);
   if (lock && !tp.objectives?.[lock]?.done) return { state: 'locked', reason: t('ui.season.locked.objective', { title: t(`objectives.${lock}.title`) }) };
   const thread = THREAD_LOCKS.get(m.id);

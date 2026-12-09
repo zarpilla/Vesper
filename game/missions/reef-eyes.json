@@ -7,6 +7,9 @@
   "requires": {
     "missions": [
       "sis"
+    ],
+    "before": [
+      "draga"
     ]
   },
   "meet": "reef-entrance",

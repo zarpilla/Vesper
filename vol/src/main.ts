@@ -56,6 +56,16 @@ applyStaticText();
 const OPENED_ROCKS: [string, string][] = [['blocked-pass', 'rovell-plug']];
 const TEST = [...MISSIONS, ...SIMS, ...CORNERS].find((m) => m.id === new URLSearchParams(location.search).get('mission')) ?? null;
 /** A la prova d'una missió llarga, `?act=2` la comença a l'acte II (com si es reprengués). */
+/**
+ * Les missions fetes, per a on és la Draga (`World.setStage`). En una prova, les d'història d'abans de la que es prova (o,
+ * si és un encàrrec, fins a la que li cal): així «La gola» es prova on és de debò.
+ */
+function stageDone(): string[] {
+  if (!TEST) return season.done;
+  const story = (id: string) => MISSIONS.find((x) => x.id === id && !isJob(x));
+  const top = isJob(TEST) ? Math.max(0, ...(TEST.requires?.missions ?? []).map((id) => story(id)?.number ?? 0)) : TEST.number - 1;
+  return MISSIONS.filter((x) => !isJob(x) && x.number >= 1 && x.number <= top).map((x) => x.id);
+}
 const TEST_ACT = Math.max(0, Number(new URLSearchParams(location.search).get('act') ?? 1) - 1);
 
 /** Fins on et segueix un control de la Kessel: segons de persecució i metres des d'on t'han trobat. */
@@ -402,12 +412,13 @@ class Game {
         return !!game.missionDef;
       },
       // Si plou a la Tèbia: el que digui la missió; si no, com es veu des de l'espai (vegeu `rainState`): sec fins que
-      // cau la torre de la Kessel o s'atura la Draga. (null: el de l'adreça, per provar)
+      // cau la torre de la Kessel o s'atura la Draga (amb les vàlvules plou poc, i la Draga se'n va cap a la Tèbia i se la
+      // torna a beure fins a «La gola»). (null: el de l'adreça, per provar)
       weather: () => {
         const s = game.missionDef?.surface;
         if (s) return s.weather === 'wet';
         if (TEST_SURFACE) return null;
-        return season.done.includes('draga') || season.done.includes('kessel-tower') || state['kesselTower'] === 'down';
+        return season.done.includes('maw') || season.done.includes('kessel-tower') || state['kesselTower'] === 'down';
       },
       load: () => game.mission?.current?.load ?? 1,
       missionPrompt: () => game.surfacePrompt(),
@@ -865,6 +876,7 @@ class Game {
    * de la Draga), senceres si no. `less`: les d'aquesta missió es deixen com estan (la que es juga ara).
    */
   private worldTargetsState(less?: Mission) {
+    this.world.setStage(stageDone());
     this.world.rainState(TEST ? [] : season.done);
     for (const m of MISSIONS) {
       if (m === less) continue;
@@ -4207,13 +4219,14 @@ class Game {
 
   /**
    * Per on ha passat la Draga (al mapa): creix amb cada missió de la història, fins que la Confraria la para. Amb «Vuit
-   * vàlvules» (`draga`) es fa petita, i amb «La gola» (`maw`) ja no hi és.
+   * vàlvules» (`draga`) se'n va a la Lluna Tèbia (el lloc `draga` la segueix) i hi torna a començar, petita; amb «La
+   * gola» (`maw`) ja no hi és.
    */
   private dryFront(): { pos: THREE.Vector3; radius: number } | null {
     const d = this.world.places['draga'];
     if (!d || season.done.includes('maw')) return null;
     const story = season.done.filter((id) => MISSIONS.some((m) => m.id === id && !isJob(m))).length;
-    return { pos: d.pos, radius: (700 + story * 260) * (season.done.includes('draga') ? 0.5 : 1) };
+    return { pos: d.pos, radius: season.done.includes('draga') ? 600 + (story - 8) * 200 : 700 + story * 260 };
   }
 
   /** La fita que segueixes (vegeu `Season.markGo`): al pla, a l'alçada on vas (no en té). */

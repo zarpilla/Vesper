@@ -94,12 +94,14 @@ ruta de l'aigua* (far, llarga, per actes: trobar una cisterna, remolcar-la i esc
   tornar a la Cantimplora quan us descobreixen. *Presenta la Vespa i el fibló.*
 - **8 · Vuit vàlvules** (`draga`): entrar per l'escull, esquivant les llanternes de les patrulles, obrir les vuit
   vàlvules dels dipòsits de la Draga, aterrar a l'hangar de les guardes, obrir la mestra i fugir entre les roques.
-  *Sabotatge, sigil, fugida.*
+  *Sabotatge, sigil, fugida.* En acabar, la Kessel s'emporta la Draga i la drassana a tocar de la Lluna Tèbia, i se la
+  beu directament: la 9 i la 10 es fan allà (l'etapa `stages` de [gris.json](game/world/gris.json), vegeu
+  `World.setStage`), amb l'escull de la Tèbia per arribar-hi.
 - **9 · La drassana** (`drassana`, amb canons): la primera de disparar. Entrar al túnel de la drassana de la Kessel,
   passar per les obertures estretes de quatre comportes (anells petits), destruir els quatre hangars i el compressor,
   i fugir (el túnel amaga). *Precisió, punteria, fugida.*
 - **10 · La gola** (`gola`, amb canons): passar l'escull, destruir les quatre bombes de la boca de la Draga i la gola
-  (el raig que xucla la Lluna Gris s'apaga), fugir i acoblar-se a la Cantimplora. *El final de la temporada.*
+  (el raig que xucla la Lluna Tèbia s'apaga), fugir i acoblar-se a la Cantimplora. *El final de la temporada.*
 
 > No és un joc de Benne. És Three.js + TypeScript + Vite, a `vol/`, amb les seves pròpies dependències. No surt als
 > tests de l'arrel ni a `publica.yml`.

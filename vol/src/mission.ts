@@ -268,8 +268,9 @@ export interface Mission {
   /** La missió que obre un fil del quadern (game/threads/): surt al tauler quan el fil es resol. */
   thread?: string;
   /** Què cal per veure-la al tauler: haver fet unes missions, i un mèrit. A la història, sense `missions` cal l'anterior;
-   *  amb `missions`, només aquestes (i es pot fer abans que alguna de número més baix). */
-  requires?: { missions?: string[]; merit?: number };
+   *  amb `missions`, només aquestes (i es pot fer abans que alguna de número més baix). `before`: ja no hi surt quan
+   *  s'ha fet alguna d'aquestes (p. ex. si la Draga ja no és on deia la missió). */
+  requires?: { missions?: string[]; merit?: number; before?: string[] };
   title: string;
   /** Un text curt per al menú. */
   summary: string;

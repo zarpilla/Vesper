@@ -80,7 +80,7 @@
           "ships": {
             "guard": 3
           },
-          "from": "draga-guards",
+          "from": "reef-guards",
           "attitude": "patrol"
         },
         {
@@ -132,7 +132,7 @@
           },
           {
             "not": {
-              "zone": "draga-guards",
+              "zone": "reef-guards",
               "who": "player"
             }
           }

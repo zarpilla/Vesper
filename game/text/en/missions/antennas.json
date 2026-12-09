@@ -3,8 +3,8 @@
   "summary": "Kessel has put five antennas on top of the reef to watch who comes and goes from the lighthouse. Mar wants the route dark again. In a ship with a ray, destroy all five antennas, get away unseen and go back to a station.",
   "tagline": "Five antennas watch the reef. Mar wants it dark again.",
   "objectives": {
-    "antennas": "Destroy Kessel's five antennas on top of the reef. There are patrols, and the one nearest the Dredge has guards",
-    "return": "Done. Get away from the Dredge and hide (8 seconds unseen)"
+    "antennas": "Destroy Kessel's five antennas on top of the reef. There are patrols, and the one nearest where the Dredge used to be has guards",
+    "return": "Done. Get away from the guards and hide (8 seconds unseen)"
   },
   "targets": {
     "antenna1": "Antenna 1",
@@ -15,9 +15,9 @@
   },
   "radio": {
     "mar-an-call": "Kessel has put antennas on top of the reef. They can see us coming from an hour away.",
-    "mar-an-hello": "There are five. A mast, a dish and a red light. The last one's right next to the Dredge, and it has guards. Shut them up.",
+    "mar-an-hello": "There are five. A mast, a dish and a red light. The last one's where the Dredge used to be, and it still has guards. Shut them up.",
     "kessel-an-blind": "We've lost an eye. Patrols: watch closely.",
-    "kessel-an-two": "Three eyes down. Dredge guards: nobody goes near the fourth or the fifth.",
+    "kessel-an-two": "Three eyes down. Reef guards: nobody goes near the fourth or the fifth.",
     "mar-an-done": "They can't see us any more. The lighthouse route is dark again, as it should be."
   }
 }

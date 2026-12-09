@@ -6,6 +6,7 @@
     "reef-entrance": {"pos": [3288.345, 554.715, -6667.749], "radius": 150},
     "gris-cantimplora": {"pos": [3098.193, 598.417, -6491.179], "radius": 80},
     "draga-guards": {"pos": [4400, 770, -7700], "radius": 360},
+    "reef-guards": {"pos": [4400, 770, -7700], "radius": 360},
     "draga-lookout": {"pos": [3924.621, 689.253, -7258.577], "radius": 90},
     "kessel-antenna1": {"pos": [3662.727, 771.641, -6660.583], "radius": 40},
     "kessel-antenna2": {"pos": [3568.938, 828.596, -7392.277], "radius": 40},
@@ -54,5 +55,16 @@
   "routes": [
     {"id": "corner-reef", "radius": 12, "start": {"place": "corner-reef-start", "radius": 30}, "points": [[3571.6, 626.7, -6917.6], [3556.0, 698.4, -6915.3], [3561.8, 754.7, -6963.7], [3604.1, 754.7, -7038.7], [3581.3, 729.3, -7110.8], [3591.2, 637.8, -7130.5], [3573.9, 515.7, -6982.7], [3528.4, 551.6, -6909.8], [3464.6, 500.7, -6893.4], [3370.0, 495.5, -6879.6], [3304.7, 553.7, -6974.9]]}
   ],
-  "corners": [{"id": "corner-reef", "place": "corner-reef"}]
+  "corners": [{"id": "corner-reef", "place": "corner-reef"}],
+  "stages": [
+    {
+      "_": "Després de «Vuit vàlvules», la Kessel s'emporta la Draga (i la drassana) a tocar de la Lluna Tèbia: «La drassana» i «La gola» es fan allà.",
+      "after": "draga",
+      "models": {
+        "draga": {"place": "draga-tebia", "faces": "tebia"},
+        "shipyard": {"place": "shipyard-tebia", "faces": [0, null, 0]}
+      },
+      "places": {"draga": "draga-tebia", "draga-guards": "draga-tebia-guards"}
+    }
+  ]
 }

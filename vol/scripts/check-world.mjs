@@ -102,6 +102,14 @@ for (const id of system.zones) {
     for (const a of r.avoid ?? []) if (!places.has(a.place)) fail(where, `les roques (${r.type}) eviten un lloc que no hi és: ${a.place}`);
     if (r.place && !places.has(r.place)) fail(where, `les roques (${r.type}) són al voltant d'un lloc que no hi és: ${r.place}`);
     if (r.route && !routes.has(r.route)) fail(where, `les roques (${r.type}) obren una ruta que no hi és: ${r.route}`);
+  }  for (const st of z.stages ?? []) {
+    if (!fs.existsSync(path.join(GAME, 'missions', `${st.after}.json`))) fail(where, `l'etapa ve després d'una missió que no hi és: ${st.after}`);
+    for (const [id, to] of Object.entries(st.models ?? {})) {
+      if (!(z.models ?? []).some((m) => m.id === id && (m.type === 'draga' || m.type === 'shipyard'))) fail(where, `l'etapa mou un model que no és la Draga ni la drassana d'aquesta zona: ${id}`);
+      if (!places.has(to.place)) fail(where, `l'etapa porta «${id}» a un lloc que no hi és: ${to.place}`);
+      if (typeof to.faces === 'string' && !planets.has(to.faces)) fail(where, `l'etapa fa mirar «${id}» cap a un planeta que no hi és: ${to.faces}`);
+    }
+    for (const [id, from] of Object.entries(st.places ?? {})) if (!places.has(id) || !places.has(from)) fail(where, `l'etapa canvia un lloc que no hi és: ${id} → ${from}`);
   }
 }
 
