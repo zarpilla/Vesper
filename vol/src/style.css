@@ -85,7 +85,7 @@ canvas { display: block; width: 100%; height: 100%; }
 #radio b { display: block; font: 700 16px var(--display); letter-spacing: 0.03em; }
 
 /* (fons fosc i gairebé opac: s'ha de llegir damunt de qualsevol cosa, també del cel clar i els núvols de la superfície) */
-#prompt { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); background: rgba(12, 9, 34, 0.86); border: 1px solid var(--light); color: var(--light); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); padding: 8px 18px; border-radius: 6px; font: 700 19px var(--display); animation: promptpulse 1.4s infinite; white-space: nowrap; }
+#prompt { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); background: rgba(12, 9, 34, 0.86); border: 1px solid var(--light); color: var(--light); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); padding: 8px 18px; border-radius: 6px; font: 700 19px var(--display); animation: promptpulse 1.4s infinite; max-width: min(92vw, 980px); width: max-content; text-align: center; }
 @keyframes promptpulse { 50% { box-shadow: 0 0 0 3px rgba(126, 240, 208, 0.3), 0 4px 18px rgba(0, 0, 0, 0.35); } }
 @keyframes pulse { 50% { opacity: 0.6; } }
 #banner { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); font: 700 clamp(22px, 3.6vw, 34px) var(--display); text-align: center; text-shadow: 0 0 10px #000; width: min(90vw, 700px); }

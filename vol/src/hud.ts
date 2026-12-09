@@ -61,6 +61,7 @@ export class Hud {
       void this.obj.offsetWidth;
       this.obj.classList.add('flash');
     }
+    this.placePrompt();
   }
 
   radio(name: string | null, color = '', text = '') {
@@ -164,9 +165,23 @@ export class Hud {
     if (x !== null) this.reticle.style.transform = `translate(${x}px, ${y}px)`;
   }
 
+  private promptText: string | null = null;
+
   prompt(text: string | null) {
+    if (text === this.promptText) return;
+    this.promptText = text;
     this.promptEl.classList.toggle('hidden', !text);
     if (text) this.promptEl.textContent = text;
+    this.placePrompt();
+  }
+
+  /** Si el rètol del mig de dalt trepitja l'objectiu (un objectiu llarg, un rètol llarg), el rètol baixa per sota. */
+  private placePrompt() {
+    const p = this.promptEl;
+    p.style.top = '';
+    if (!this.promptText || this.obj.classList.contains('hidden')) return;
+    const a = p.getBoundingClientRect(), o = this.obj.getBoundingClientRect();
+    if (a.left < o.right + 8 && a.top < o.bottom + 8 && a.bottom > o.top) p.style.top = `${Math.round(o.bottom + 10)}px`;
   }
 
   banner(text: string | null) {
