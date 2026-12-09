@@ -44,13 +44,22 @@ export interface Spec {
   radius: number;
   /** Error de punteria dels bots, en radians. */
   spread: number;
+  /** Com de lluny veu una guarda (multiplica l'abast de la vista i de la llanterna); 1 si no hi és. */
+  sight?: number;
 }
 
 export type Kind = 'player' | 'iri' | 'vet' | 'juana' | 'siphon' | 'guard' | 'cantimplora';
 export type Team = 'junta' | 'draga';
+/**
+ * Les guardes de la Kessel (tasca 1023). La Sentinella és la normal; l'Escarabat, ràpid i fràgil, és el que t'encalça;
+ * el Martell, el cap de patrulla, veu de més lluny i aguanta més; i l'Ariet, pesant i lent, aguanta molt i té els
+ * canons forts: guarda la Draga i la drassana.
+ */
+export type GuardClass = 'sentry' | 'chaser' | 'leader' | 'ram';
+export const GUARD_CLASSES: readonly GuardClass[] = ['sentry', 'chaser', 'leader', 'ram'];
 
 /** Les condicions de la nau les posa la missió (`nau.nivell`): qui hi entra, hi entra igual. */
-export function specFor(kind: Kind, level: number): Spec {
+export function specFor(kind: Kind, level: number, guard: GuardClass = 'sentry'): Spec {
   const n = Math.max(1, level) - 1;
   switch (kind) {
     case 'player':
@@ -67,9 +76,15 @@ export function specFor(kind: Kind, level: number): Spec {
       return { maxSpeed: 100, boostSpeed: 180, accel: 70, turn: 1.6, roll: 2.2, shield: 160, hull: 100, regen: 18, fireInterval: 0.22, damage: 3, radius: 3.2, spread: 0.04 };
     case 'siphon':
       return { maxSpeed: 55, boostSpeed: 55, accel: 25, turn: 0.7, roll: 0.6, shield: 60, hull: 150, regen: 3, fireInterval: 99, damage: 0, radius: 12, spread: 0 };
-    case 'guard':
+    case 'guard': {
       // Una mica més lenta que la jugadora: amb el turbo te n'escapes (si no et deixes encalçar).
-      return { maxSpeed: 92, boostSpeed: 150, accel: 85, turn: 1.6, roll: 2.2, shield: 0, hull: 42, regen: 0, fireInterval: 0.4, damage: 4, radius: 3.4, spread: 0.045 };
+      const base: Spec = { maxSpeed: 92, boostSpeed: 150, accel: 85, turn: 1.6, roll: 2.2, shield: 0, hull: 42, regen: 0, fireInterval: 0.4, damage: 4, radius: 3.4, spread: 0.045 };
+      // (l'Escarabat t'atrapa si no fas servir el turbo, però amb el turbo encara te n'escapes)
+      if (guard === 'chaser') return { ...base, maxSpeed: 102, boostSpeed: 175, accel: 105, turn: 1.95, roll: 2.6, hull: 28, fireInterval: 0.3, damage: 3 };
+      if (guard === 'leader') return { ...base, maxSpeed: 88, hull: 70, radius: 4, sight: 1.35 };
+      if (guard === 'ram') return { ...base, maxSpeed: 70, boostSpeed: 105, accel: 50, turn: 1.05, roll: 1.2, hull: 130, fireInterval: 0.7, damage: 9, radius: 5, spread: 0.03 };
+      return base;
+    }
   }
 }
 
@@ -249,7 +264,15 @@ export function decorateModules(m: Model, modules: string[]) {
   }
 }
 
-function modelFor(kind: Kind): Model {
+/** El model de cada guarda: el nom, l'escala, i la mida de la flama. */
+const GUARD_MODEL: Record<GuardClass, [ModelName, number, number]> = {
+  sentry: ['guard', 1.25, 2.0],
+  chaser: ['guardChaser', 1, 2.4],
+  leader: ['guardLeader', 1.1, 2.4],
+  ram: ['guardRam', 1.4, 3.2],
+};
+
+function modelFor(kind: Kind, guard: GuardClass = 'sentry'): Model {
   if (kind === 'siphon') {
     const m = modelBlender('siphon', 1, '#ff6a4a', 6);
     if (!m) return siphonModel();
@@ -258,7 +281,10 @@ function modelFor(kind: Kind): Model {
   }
   // (la flama de la Cantimplora, petita i taronja: de popa, dues de grosses i blanques semblaven dos ulls)
   if (kind === 'cantimplora') return modelBlender('cantimplora', 1, '#ff8a4a', 4.2) ?? siphonModel();
-  if (kind === 'guard') return modelBlender('guard', 1, '#ff6a4a', 2.6) ?? guardModel();
+  if (kind === 'guard') {
+    const [name, scale, flame] = GUARD_MODEL[guard];
+    return modelBlender(name, scale, '#ff6a4a', flame) ?? guardModel();
+  }
   const fallback = ['#d9d3ee', PILOT_COLOR[kind] ?? '#ff9e7a'];
   return modelBlender('gull', 0.8, '#ffb27a', 2.4, { coral: PILOT_COLOR[kind]! }) ?? hunterModel(fallback[0]!, fallback[1]!);
 }
@@ -421,9 +447,9 @@ export class Ship {
   private yr = 0;
   private rr = 0;
 
-  constructor(readonly name: string, readonly kind: Kind, readonly equip: Team, level: number) {
-    this.spec = specFor(kind, level);
-    const model = modelFor(kind);
+  constructor(readonly name: string, readonly kind: Kind, readonly equip: Team, level: number, readonly guard: GuardClass = 'sentry') {
+    this.spec = specFor(kind, level, guard);
+    const model = modelFor(kind, guard);
     this.obj = model.group;
     this.engines = model.engines;
     this.beam = model.beam;
@@ -531,8 +557,8 @@ export class Ship {
 /** La velocitat del creuer. */
 export const CRUISE = 700;
 
-export function makeShip(name: string, kind: Kind, equip: Team, level: number): Ship {
-  return new Ship(name, kind, equip, level);
+export function makeShip(name: string, kind: Kind, equip: Team, level: number, guard?: GuardClass): Ship {
+  return new Ship(name, kind, equip, level, guard);
 }
 
 // ─── Pilotar cap a un punt ──────────────────────────────────────────────────
@@ -624,7 +650,7 @@ export class HunterBrain implements Brain {
       const toP = p.pos.clone().sub(ship.pos).normalize();
       const front = ship.forward().dot(toP) > 0.35;
       // (el sigil de la jugadora: la veuen de més a prop)
-      this.sees = p.alive && d < (recent ? 750 : 480) * (1 - p.stealth * 0.6) && (recent || front) && ctx.sees(ship.pos, p.pos);
+      this.sees = p.alive && d < (recent ? 750 : 480) * (ship.spec.sight ?? 1) * (1 - p.stealth * 0.6) && (recent || front) && ctx.sees(ship.pos, p.pos);
       if (this.sees) {
         this.seenAt = ctx.now;
         this.last.copy(p.pos);
@@ -690,7 +716,7 @@ export class PatrolBrain implements Brain {
     this.look = 0.15;
     const to = p.pos.clone().sub(ship.pos);
     const d = to.length();
-    if (d < PatrolBrain.REACH * (1 - p.stealth * 0.6) && ship.forward().angleTo(to) < PatrolBrain.CON && ctx.sees(ship.pos, p.pos)) ctx.alarm(ship);
+    if (d < PatrolBrain.REACH * (ship.spec.sight ?? 1) * (1 - p.stealth * 0.6) && ship.forward().angleTo(to) < PatrolBrain.CON && ctx.sees(ship.pos, p.pos)) ctx.alarm(ship);
   }
 }
 
