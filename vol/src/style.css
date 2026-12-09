@@ -452,3 +452,17 @@ body.mapopen #hud { visibility: hidden; }
 #presl:empty { display: none; }
 #presskip { position: absolute; right: 18px; bottom: calc(4vh - 8px); font: 500 12px 'IBM Plex Sans', sans-serif; color: #8d86a6; letter-spacing: 0.04em; }
 body.presenting #hud, body.presenting #radio { visibility: hidden; }
+/* La portada d'una partida nova: només el títol, «Comença», l'idioma i els controls plegats. */
+#ctrlmenu { margin: 0 0 14px; }
+#ctrlmenu summary { cursor: pointer; color: var(--light); font-weight: 600; padding: 4px 0; }
+#ctrlmenu[open] summary { margin-bottom: 8px; }
+#menu.fresh .card { width: min(460px, 100%); text-align: center; padding-top: clamp(28px, 6vw, 48px); }
+#menu.fresh h1 { font-size: clamp(64px, 12vw, 96px); }
+#menu.fresh .sub { margin-bottom: 30px; letter-spacing: 0.06em; }
+#menu.fresh #menutitle, #menu.fresh #menusummary, #menu.fresh #seats, #menu.fresh #logmenu, #menu.fresh #introvoice,
+#menu.fresh #restart, #menu.fresh #test { display: none; }
+#menu.fresh #menubuttons { justify-content: center; margin-bottom: 26px; }
+#menu.fresh .go { font-size: 26px; padding: 12px 56px; }
+#menu.fresh .langs { justify-content: center; }
+#menu.fresh #ctrlmenu { text-align: left; }
+#menu.fresh #ctrlmenu summary { text-align: center; }

@@ -22,6 +22,7 @@
   "menu": {
     "title": "Vesper",
     "log": "Diari de missions",
+    "controls": "Controls",
     "go": "Vola",
     "intro": "Mira la intro",
     "restart": "Torna a començar la temporada",

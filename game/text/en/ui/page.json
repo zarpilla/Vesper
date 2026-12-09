@@ -22,6 +22,7 @@
   "menu": {
     "title": "Vesper",
     "log": "Mission log",
+    "controls": "Controls",
     "go": "Fly",
     "intro": "Watch the intro",
     "restart": "Restart the season",
