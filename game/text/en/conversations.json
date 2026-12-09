@@ -89,7 +89,7 @@
     ],
     "options": [
       {
-        "text": "Go on, the patch.",
+        "text": "Go on, patch her up.",
         "lines": [
           "I'll make this one star-shaped. Well, almost."
         ]
@@ -124,7 +124,7 @@
   },
   "patch-clean": {
     "lines": [
-      "{ship} is whole again, and no patch, like last time. I know you like them clean."
+      "{ship} is whole again, with no patch, like last time. I know you like them clean."
     ],
     "options": [
       {

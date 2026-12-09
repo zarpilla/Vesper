@@ -15,7 +15,7 @@
     "helper": "Helper",
     "measure": "Measuring"
   },
-  "controls": "\n  <div><h3>Mouse and keyboard</h3>The mouse aims: the further from the centre, the harder you turn.<br>\n  <kbd>W</kbd> <kbd>S</kbd> throttle · <kbd>A</kbd> <kbd>D</kbd> roll<br>\n  Right click or <kbd>Shift</kbd> boost · <kbd>E</kbd> use<br>Hold click or <kbd>Space</kbd>: the ray locks a guard, and letting go freezes it (only if you're fired on); the Wasp stings<br><kbd>C</kbd> cruise · <kbd>Tab</kbd> map · <kbd>Esc</kbd> pause<br>\n  <kbd>M</kbd> mouse on/off · <kbd>Y</kbd> invert · <kbd>N</kbd> sound · <kbd>V</kbd> view</div>\n  <div><h3>Controller</h3>Left stick aims<br>Right stick rolls<br>\n  <kbd>LT</kbd> or <kbd>RT</kbd> boost · <kbd>LB</kbd> <kbd>RB</kbd> throttle<br><kbd>A</kbd> use · <kbd>X</kbd> fire · <kbd>Y</kbd> cruise · <kbd>Back</kbd> map · <kbd>R3</kbd> view</div>\n  <div><h3>Touch screen</h3>One finger on the left aims<br>Buttons on the right: turbo, use, cruise and map (and “Fire” when you're fired on)</div>",
+  "controls": "\n  <div><h3>Mouse and keyboard</h3>The mouse aims: the further from the centre, the harder you turn.<br>\n  <kbd>W</kbd> <kbd>S</kbd> throttle · <kbd>A</kbd> <kbd>D</kbd> roll<br>\n  Right click or <kbd>Shift</kbd> boost · <kbd>E</kbd> use<br>Hold click or <kbd>Space</kbd>: the ray locks a guard, and letting go freezes it (only if you're fired on); the Wasp stings<br><kbd>C</kbd> cruise · <kbd>Tab</kbd> map · <kbd>Esc</kbd> pause<br>\n  <kbd>M</kbd> mouse on/off · <kbd>Y</kbd> invert · <kbd>N</kbd> sound · <kbd>V</kbd> view</div>\n  <div><h3>Controller</h3>Left stick aims<br>Right stick rolls<br>\n  <kbd>LT</kbd> or <kbd>RT</kbd> boost · <kbd>LB</kbd> <kbd>RB</kbd> throttle<br><kbd>A</kbd> use · <kbd>X</kbd> fire · <kbd>Y</kbd> cruise · <kbd>Back</kbd> map · <kbd>R3</kbd> view</div>\n  <div><h3>Touch screen</h3>One finger on the left aims<br>Buttons on the right: turbo, use, cruise and map (and “Ray” when you're fired on or on weapons missions; in the Beetle, “Fire”; in the Wasp, “Sting”, always)</div>",
   "sound": {
     "off": "Sound off (N)",
     "on": "Sound on (N)"
@@ -236,7 +236,7 @@
     },
     "values": {
       "percent": "{n}%",
-      "cappedTries": "{n} over {tries} attempts",
+      "cappedTries": "{n} in {tries} attempts",
       "limitOk": "{time} (limit {limit})",
       "limitLate": "{time} (limit {limit}: too slow)",
       "noReward": "None: try again from the board",

@@ -1,6 +1,6 @@
 {
   "title": "Boxed Air",
-  "summary": "The Ferrum lighthouse has run out of reserve air. Load six containers onto the Mule at Rust pad 1 and take them to the lighthouse. Kessel patrols the route: the Mule is slow and has no ray, so stay out of their light.",
+  "summary": "The Ferrum lighthouse has run out of reserve air. Load six containers onto the Mule at Rust pad 1 and take them to the lighthouse. Kessel patrols the route: the Mule is slow and has no ray, so stay out of their way.",
   "objectives": {
     "load": "Land on Rust pad 1: they'll load the air there",
     "cargo": "Stay on the pad while they load the containers",

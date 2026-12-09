@@ -111,6 +111,12 @@ Painted signs on 3D models stay as they are: never quote a painted word as if it
 | la flota / l'inventari / mòdul / ranura | **the fleet / the inventory / module / slot** |
 | escut / buc / turbo / creuer / radar | **shield / hull / boost (the "Turbo" HUD label stays "Turbo") / cruise / radar** |
 | fibló | **sting** |
+| raig paralitzant / el raig | **freeze ray / the ray** (replaced the old cannons; never "cannons" except the Beetle's) |
+| fixar (un blanc) / congelar / deixar anar | **lock (a target) / freeze / let go** |
+| el raig va lliure (a tota potència) | **the ray runs free (at full power)** / "weapons free" |
+| canons de debò (l'Escarabat) / avariar | **real cannons (the Beetle) / disable** |
+| balisa | **beacon** |
+| el pas (tapat) de Rovell / el tap | **the Rust pass / the plug** |
 | remolc / cable de remolc / torn | **tow / tow cable / winch** |
 | mànega (de repostatge) | **(refuelling) hose** |
 | acoblar-se | **dock** (with the Canteen's hose: "couple to the hose") |
@@ -128,14 +134,14 @@ Painted signs on 3D models stay as they are: never quote a painted word as if it
 
 Modules: Escut reflector **Reflector shield** · Motor afinat **Tuned engine** · Turbo net **Clean boost** · Aletes fines
 **Fine fins** · Escut ràpid **Quick shield** · Buc doble **Double hull** · Pintura mat **Matte paint** · Cable fort
-**Strong cable** · Bodega de més **Extra hold** · Canons dobles **Double cannons** · Escàner de la Confraria **Guild
+**Strong cable** · Bodega de més **Extra hold** · Raig doble **Double ray** · Escàner de la Confraria **Guild
 scanner** · Ull de dron **Drone eye**.
 
 Mission titles: Quatre anys després **Four Years Later** · Per si de cas **Just in Case** · Bombones **Canisters** · Sis
 **Six** · Rovell **Rust** · El far de Ferrum **Ferrum Lighthouse** · El pas **The Pass** · Vuit vàlvules **Eight Valves** ·
 La drassana **The Shipyard** · La gola **The Maw** · Aire en caixes **Boxed Air** · Respiradors **Respirators** · El
 dipòsit perdut **The Lost Tank** · Correu urgent **Urgent Post** · Ulls a l'escull **Eyes on the Reef** · Fibló
-**Sting** · La Tortuga **The Tortoise** · Antenes **Antennas**. Any other title: translate plainly, keep it short.
+**Sting** · El pas tapat **The Blocked Pass** · La Tortuga **The Tortoise** · Antenes **Antennas**. Any other title: translate plainly, keep it short.
 
 Controls: keys stay as they are (`E`, `Tab`, `C`, `V`...). "Prem E per ..." → "Press E to ...". Gamepad "palanca" →
 "stick"; "comandament" → "controller"; "clic" → "click".
