@@ -48,6 +48,8 @@
     "continue": "Continua",
     "exitSim": "Surt del simulador",
     "leaveMission": "Deixa-ho aquí (es reprèn a l'{act})",
+    "restartMission": "Torna a començar la missió",
+    "toMenu": "Torna al menú",
     "quality": "Gràfics",
     "qualityLevel": {
       "auto": "Auto",

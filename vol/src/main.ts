@@ -1596,6 +1596,20 @@ class Game {
     });
     $('exitsim').addEventListener('click', () => this.leaveSimulator());
     $('leavemission').addEventListener('click', () => this.leaveMission());
+    // A la pausa: tornar a començar la missió d'ara (des del seu lloc d'inici), o tornar al menú.
+    $('restartmission').addEventListener('click', () => {
+      const m = this.missionDef;
+      if (!m || this.state !== 'pause') return;
+      this.so.pause(false);
+      $('pause').classList.add('hidden');
+      this.radio.clear();
+      this.state = 'game';
+      this.input.reset();
+      this.fly(m, true);
+    });
+    $('tomenu').addEventListener('click', () => {
+      location.search = keepLang(TEST ? location.search : '');
+    });
   }
 
   private buildCrew(m: Mission | null) {
@@ -1694,6 +1708,7 @@ class Game {
       this.so.pause(true);
       $('pause').classList.remove('hidden');
       $('exitsim').classList.toggle('hidden', !this.sim);
+      $('restartmission').classList.toggle('hidden', !this.missionDef || !this.mission || this.completedAt !== null);
       const m = this.missionDef;
       const leave = $('leavemission');
       leave.classList.toggle('hidden', !m?.acts || !!this.sim || !!TEST || this.completedAt !== null);

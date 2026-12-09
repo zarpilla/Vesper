@@ -48,6 +48,8 @@
     "continue": "Continue",
     "exitSim": "Leave the simulator",
     "leaveMission": "Stop here (resumes at {act})",
+    "restartMission": "Restart the mission",
+    "toMenu": "Back to the menu",
     "quality": "Graphics",
     "qualityLevel": {
       "auto": "Auto",
