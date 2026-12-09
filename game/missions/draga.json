@@ -9,7 +9,9 @@
     "juana-d-call",
     "vet-d-call"
   ],
-  "presentation": {"size": 650},
+  "presentation": {
+    "size": 650
+  },
   "start": {
     "place": "reef-entrance",
     "facing": "draga",
@@ -17,6 +19,13 @@
       "iri-d-hello",
       "vet-d-lanterns",
       "iri-d-plan"
+    ],
+    "effects": [
+      {
+        "setState": {
+          "tapeUsed": false
+        }
+      }
     ]
   },
   "ship": {
@@ -57,9 +66,59 @@
       ],
       "during": [
         {
+          "at": 8,
+          "radio": [
+            "vet-d-freq",
+            "p3-d-shift",
+            "p5-d-shift",
+            "p3-d-odd"
+          ],
+          "once": true
+        },
+        {
           "at": 25,
           "radio": [
             "vet-d-rocks"
+          ]
+        },
+        {
+          "at": 45,
+          "radio": [
+            "p5-d-food",
+            "p3-d-food"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "state": "object",
+                "is": "tape"
+              },
+              {
+                "not": {
+                  "state": "tapeUsed"
+                }
+              },
+              {
+                "hull": 0.35
+              }
+            ]
+          },
+          "radio": [
+            "vet-d-tape",
+            "vet-d-tape-2"
+          ],
+          "effects": [
+            {
+              "setState": {
+                "tapeUsed": true
+              }
+            },
+            {
+              "repair": 0.45
+            }
           ]
         }
       ],
@@ -90,6 +149,14 @@
         },
         {
           "when": {
+            "interactions": 2
+          },
+          "radio": [
+            "p5-d-air"
+          ]
+        },
+        {
+          "when": {
             "interactions": 4
           },
           "radio": [
@@ -108,6 +175,47 @@
           "at": 90,
           "radio": [
             "iri-d-hint"
+          ]
+        },
+        {
+          "when": {
+            "interactions": 7
+          },
+          "radio": [
+            "p3-d-hours",
+            "p5-d-hours"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "state": "object",
+                "is": "tape"
+              },
+              {
+                "not": {
+                  "state": "tapeUsed"
+                }
+              },
+              {
+                "hull": 0.35
+              }
+            ]
+          },
+          "radio": [
+            "vet-d-tape",
+            "vet-d-tape-2"
+          ],
+          "effects": [
+            {
+              "setState": {
+                "tapeUsed": true
+              }
+            },
+            {
+              "repair": 0.45
+            }
           ]
         }
       ],
@@ -160,6 +268,22 @@
             "vet-d-inside"
           ]
         }
+      ],
+      "during": [
+        {
+          "when": {
+            "state": "object",
+            "is": "light"
+          },
+          "radio": [
+            "vet-d-light"
+          ],
+          "effects": [
+            {
+              "headlamp": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -186,10 +310,38 @@
           "ships": {
             "guard": 4
           },
-          "from": "draga-hangar"
+          "from": "draga-hangar",
+          "when": {
+            "not": {
+              "state": "object",
+              "is": "screw"
+            }
+          }
+        },
+        {
+          "at": 11,
+          "ships": {
+            "guard": 4
+          },
+          "from": "draga-hangar",
+          "when": {
+            "state": "object",
+            "is": "screw"
+          }
         }
       ],
       "during": [
+        {
+          "at": 1,
+          "when": {
+            "state": "object",
+            "is": "screw"
+          },
+          "radio": [
+            "iri-d-door",
+            "vet-d-screw"
+          ]
+        },
         {
           "at": 6,
           "radio": [
@@ -200,6 +352,38 @@
           "at": 20,
           "radio": [
             "kessel-d-investors"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "state": "object",
+                "is": "tape"
+              },
+              {
+                "not": {
+                  "state": "tapeUsed"
+                }
+              },
+              {
+                "hull": 0.35
+              }
+            ]
+          },
+          "radio": [
+            "vet-d-tape",
+            "vet-d-tape-2"
+          ],
+          "effects": [
+            {
+              "setState": {
+                "tapeUsed": true
+              }
+            },
+            {
+              "repair": 0.45
+            }
           ]
         }
       ],
@@ -221,6 +405,38 @@
           "at": 35,
           "radio": [
             "vet-r-hint"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "state": "object",
+                "is": "tape"
+              },
+              {
+                "not": {
+                  "state": "tapeUsed"
+                }
+              },
+              {
+                "hull": 0.35
+              }
+            ]
+          },
+          "radio": [
+            "vet-d-tape",
+            "vet-d-tape-2"
+          ],
+          "effects": [
+            {
+              "setState": {
+                "tapeUsed": true
+              }
+            },
+            {
+              "repair": 0.45
+            }
           ]
         }
       ],
@@ -245,5 +461,20 @@
         "module": "clean-turbo"
       }
     }
-  ]
+  ],
+  "blindEye": {
+    "when": {
+      "state": "sis",
+      "is": "towed"
+    },
+    "phases": [
+      "reef",
+      "valves"
+    ],
+    "radio": [
+      "p5-d-blind",
+      "p5-d-blind-2"
+    ],
+    "seconds": 10
+  }
 }

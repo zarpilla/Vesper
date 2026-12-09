@@ -44,6 +44,8 @@ export type Cond =
   | { surface: string }
   /** La jugadora és aterrada a la plataforma d'aquest lloc de la superfície (`village`), fa almenys `seconds`. */
   | { landSurface: string; seconds?: number }
+  /** El buc de la jugadora és per sota d'aquesta fracció (0–1). */
+  | { hull: number }
   | { all: Cond[] }
   | { any: Cond[] }
   | { not: Cond };
@@ -55,7 +57,11 @@ export type Effect =
   /** Fixa valors a l'estat (com a les converses de l'hangar). */
   | { setState: State }
   /** Treu un objecte de la missió (p. ex. en Sis, un cop desmuntat). */
-  | { hide: string };
+  | { hide: string }
+  /** Repara el buc de la jugadora (una fracció del buc sencer: la cinta de la Vet). */
+  | { repair: number }
+  /** Encén o apaga el llum de la nau de la jugadora (el llum de mà de la Vet). */
+  | { headlamp: boolean };
 
 export interface Wave {
   /** Segons des que comença la fase. */
@@ -69,6 +75,8 @@ export interface Wave {
    * prop, però no disparen. `patrol`: fan voltes al voltant del lloc amb la llanterna, i si la veuen donen l'alarma.
    */
   attitude?: 'attack' | 'watch' | 'patrol';
+  /** Només surt si, a l'hora de sortir, es compleix això (si no, no surt). */
+  when?: Cond;
 }
 
 /**
@@ -128,7 +136,9 @@ export interface Parked {
 export interface During {
   at?: number;
   when?: Cond;
-  radio: string[];
+  radio?: string[];
+  /** El que passa a més de la ràdio (reparar el buc, encendre el llum...). */
+  effects?: Effect[];
   /** Només el primer intent: si la fase torna a començar (`onFail.backTo`), aquesta ràdio ja no es repeteix. */
   once?: boolean;
 }
@@ -285,6 +295,11 @@ export interface Mission {
   minutes?: [number, number];
   /** Les missions llargues, per actes (vegeu `Act`). */
   acts?: Act[];
+  /**
+   * Una patrulla que et veu i fa veure que no (`radio`), un sol cop per missió, si es compleix `when` (una decisió d'una
+   * missió d'abans) i la fase és una de `phases`: durant `seconds` aquella patrulla no dona l'alarma.
+   */
+  blindEye?: { when: Cond; phases: string[]; radio: string[]; seconds: number };
   /** Files de més a la pantalla final: un valor de l'estat (el nom de la fila, `label`, el posa el lector). */
   show?: { state: string; label?: string }[];
 }
@@ -333,6 +348,10 @@ export interface MissionHost {
   state(key: string): string | boolean | undefined;
   setState(e: State): void;
   hide(object: string): void;
+  /** El buc de la jugadora, de 0 a 1. */
+  hull(): number;
+  repair(fraction: number): void;
+  headlamp(on: boolean): void;
   tow(object: string | null): void;
   towing(object: string): boolean;
   /** Ensenya la decisió; crida `tria(i)` quan s'ha triat. */
@@ -455,7 +474,14 @@ export class MissionRunner {
       } else if ('give' in e) this.host.reward(e.give);
       else if ('setState' in e) this.host.setState(e.setState);
       else if ('hide' in e) this.host.hide(e.hide);
+      else if ('repair' in e) this.host.repair(e.repair);
+      else if ('headlamp' in e) this.host.headlamp(e.headlamp);
     }
+  }
+
+  /** Si es compleix una condició ara (per al joc: `blindEye`). */
+  check(c: Cond): boolean {
+    return this.test(c);
   }
 
   private test(c: Cond): boolean {
@@ -497,6 +523,7 @@ export class MissionRunner {
       const s = this.host.landedSurface(c.landSurface);
       return s > 0 && s >= (c.seconds ?? 0);
     }
+    if ('hull' in c) return this.host.hull() < c.hull;
     if ('state' in c) {
       const v = this.host.state(c.state);
       return c.is === undefined ? !!v : v === c.is;
@@ -516,6 +543,7 @@ export class MissionRunner {
     f.waves?.forEach((o, i) => {
       if (this.wavesSpawned.has(i) || this.phaseTime < o.at) return;
       this.wavesSpawned.add(i);
+      if (o.when && !this.test(o.when)) return;
       for (const [type, n] of Object.entries(o.ships)) for (let k = 0; k < n; k++) this.host.spawn(type, o.from, this.run, o.attitude ?? 'attack');
     });
     const e = f.endless;
@@ -534,7 +562,8 @@ export class MissionRunner {
       const key = `${f.id}:${i}`;
       if (d.once && this.onceFired.has(key)) return;
       this.onceFired.add(key);
-      this.host.radio(d.radio);
+      if (d.radio) this.host.radio(d.radio);
+      this.apply(d.effects);
     });
     if (f.failWhen && this.test(f.failWhen) && f.onFail) {
       this.fails++;

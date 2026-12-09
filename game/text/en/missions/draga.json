@@ -34,6 +34,22 @@
     "juana-d-moon": "The Tepid Moon has got air back. A lot. My readings are dazzling me.",
     "kessel-d-cost": "Interesting. I'll note it down as an operating cost. And I'll note you down too.",
     "iri-d-end": "They've noted us down. Fine: now they'll know our names.",
-    "vet-d-just-case": "I've kept a yellow wheel. Just in case."
+    "vet-d-just-case": "I've kept a yellow wheel. Just in case.",
+    "vet-d-freq": "I've patched you into the patrol frequency. They talk a lot, and they say where they're looking. Listen.",
+    "p3-d-shift": "Patrol 3 to Patrol 5. Night shift again. That's four in a row.",
+    "p5-d-shift": "Same here. They say night hours get paid once the Dredge turns a profit.",
+    "p3-d-odd": "You take the odd-numbered tanks, I'll watch the reef. Like always.",
+    "p5-d-food": "Tried today's stew? There's something in it that moves.",
+    "p3-d-food": "It doesn't move. It shakes. That's the Dredge, it vibrates when it siphons.",
+    "p5-d-air": "Hear that? Air getting out. I'm from the Tepid Moon, you know? ...I didn't say anything.",
+    "p3-d-hours": "The bridge says watch the tanks. I'm watching the tanks. Lovely tanks.",
+    "p5-d-hours": "Watch them from a distance. Night hours don't get paid.",
+    "p5-d-blind": "Patrol 5. ...I didn't see a thing. Nothing at all.",
+    "p5-d-blind-2": "That drone you towed, Six: I built him. Open that valve properly.",
+    "vet-d-tape": "Your hull's leaking! The good tape, {callsign}: it's under the seat.",
+    "vet-d-tape-2": "Patched. I told you: a small hole. That one was, just about.",
+    "vet-d-light": "No light in here. Switch on the torch I gave you: I said lots of things were going dark.",
+    "iri-d-door": "Wait... the guards' door won't open! Something's jammed in the track.",
+    "vet-d-screw": "It's your screw, the one from nowhere: it rolled into the track. Turns out it was from here. Go, you've got a few seconds."
   }
 }

@@ -1,5 +1,5 @@
 {
-  "_": "Les converses de l'hangar: les diu la ràdio de l'estació quan passa alguna cosa (vegeu vol/src/converses.ts). Cada una surt un cop, si no és `repeat`. `when`: new (partida nova), done (una missió), captured, module (has guanyat el primer mòdul), patch (la Vet t'ha reparat la nau), license (una nau: una missió d'història d'aquesta estació no es pot fer perquè en falta la llicència). `at`: només en aquesta estació. `blocking`: no t'enlaires fins que s'acaba. Les opcions amb `does` demanen una cosa al joc (patch). `lines` diu qui parla a cada línia (null: el narrador); el text és a game/text/<idioma>/conversations.json, a la mateixa posició.",
+  "_": "Les converses de l'hangar: les diu la ràdio de l'estació quan passa alguna cosa (vegeu vol/src/converses.ts). Cada una surt un cop, si no és `repeat`. `when`: new (partida nova), done (una missió), captured, module (has guanyat el primer mòdul), patch (la Vet t'ha reparat la nau), license (una nau: una missió d'història d'aquesta estació no es pot fer perquè en falta la llicència), flew (una classe de nau: l'última missió s'ha fet amb aquesta nau, i no era una missió que la demanés). `at`: només en aquesta estació. `blocking`: no t'enlaires fins que s'acaba. Les opcions amb `does` demanen una cosa al joc (patch). `lines` diu qui parla a cada línia (null: el narrador); el text és a game/text/<idioma>/conversations.json, a la mateixa posició.",
   "conversations": [
     {
       "id": "callsign",
@@ -95,6 +95,13 @@
         "done": "maw"
       },
       "node": "maw"
+    },
+    {
+      "id": "keep-cormorant",
+      "when": {
+        "flew": "cormorant"
+      },
+      "node": "keep-cormorant"
     },
     {
       "id": "license-wasp",
@@ -350,6 +357,14 @@
       "lines": [
         "iri",
         "iri"
+      ]
+    },
+    "keep-cormorant": {
+      "lines": [
+        "vet",
+        "iri",
+        "vet",
+        "vet"
       ]
     }
   }

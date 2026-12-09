@@ -197,5 +197,13 @@
       "I ara que ja voles amb nosaltres: al Quadern hi ha les feines que et demana la gent, i al Diari, totes les missions, les fetes i les que vénen.",
       "El Mapa també el tens aquí. En vol, amb el Tab."
     ]
+  },
+  "keep-cormorant": {
+    "lines": [
+      "Mira qui torna amb el meu Corb marí. Amb tu a dins i tot.",
+      "Vet, tu fa dies que voles amb la Bessona del volant tort.",
+      "El volant tort té caràcter. I el Corb, amb tu, vola més que amb mi.",
+      "Queda-te'l, {callsign}. Però si li toques el torn, ho sabré."
+    ]
   }
 }

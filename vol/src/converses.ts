@@ -51,6 +51,8 @@ export interface When {
   patch?: boolean;
   /** Una missió d'història d'aquesta estació no es pot fer perquè falta la llicència d'aquesta nau. */
   license?: string;
+  /** L'última missió s'ha fet amb aquesta classe de nau, i no era una missió que la demanés (te la vas quedar). */
+  flew?: string;
 }
 
 export interface Conversation {
@@ -96,6 +98,8 @@ export interface Situation {
   patch: boolean;
   /** Les naus de les quals falta la llicència per a una missió d'història d'aquí (`licenseBlocks`). */
   license: string[];
+  /** La classe de nau de l'última missió, si la missió no la demanava (vegeu `When.flew`). */
+  flew: string | null;
   /** Les que ja han sortit. */
   views: string[];
 }
@@ -111,6 +115,7 @@ export function due(s: Situation): Conversation[] {
     if (q.module && !s.module) return false;
     if (q.patch && !s.patch) return false;
     if (q.license && !s.license.includes(q.license)) return false;
+    if (q.flew && s.flew !== q.flew) return false;
     return true;
   });
 }

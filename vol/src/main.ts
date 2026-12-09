@@ -96,6 +96,14 @@ useState(state);
 const season = loadSeason();
 const saveSeasonFlag = () => saveSeason(season);
 
+/** La nau de l'última missió, si aquella missió no la demanava (la que et vas quedar: vegeu `When.flew`). */
+function lastFlew(): string | null {
+  const e = season.log.at(-1);
+  if (!e) return null;
+  const m = MISSIONS.find((x) => x.id === e.id);
+  return m?.ship.classes?.includes(e.ship) ? null : e.ship;
+}
+
 const DEFAULTS: Record<string, string> = { callsign: t('ui.game.defaults.callsign') };
 /** Posa els valors de l'estat als textos ({indicatiu}). Null si en falta algun (la línia no es diu). */
 function fill(s: string): string | null {
@@ -267,6 +275,13 @@ class Game {
   capped = 0;
   /** L'últim cop que una guarda ha vist la jugadora (o que ha començat la fase: per comptar quanta estona fa que s'amaga). */
   private lastSeen = -999;
+  /** El llum de la nau (el llum de mà de la Vet, a l'hangar de la Draga): segueix la jugadora i mira endavant. */
+  private lamp: THREE.SpotLight | null = null;
+  /** El feix del llum (un con transparent, perquè es vegi d'on surt la llum). */
+  private lampBeam: THREE.Mesh | null = null;
+  /** La patrulla que fa veure que no t'ha vist (`Mission.blindEye`): si ja ha passat, i fins quan no mira cada una. */
+  private blindUsed = false;
+  private readonly blind = new Map<Ship, number>();
   /** L'últim cop que una guarda l'ha vista de debò. */
   private viewAgo = -999;
   private lastAlarm = -999;
@@ -532,6 +547,7 @@ class Game {
         module: season.modules.length > 0,
         patch: !!n,
         license: licenseBlocks(season, station),
+        flew: lastFlew(),
         views: season.converses ?? [],
       }),
     );
@@ -1040,6 +1056,9 @@ class Game {
       if (b.obj) b.obj.visible = false;
       else this.placeWorldTarget(b.def.place, true);
     }
+    this.headlamp(false);
+    this.blindUsed = false;
+    this.blind.clear();
     this.mission = new MissionRunner(m, this.host());
     this.missionTitle();
     this.state = 'game';
@@ -1047,6 +1066,19 @@ class Game {
     if (!place || act) this.hud.banner(act ? `${missionName(m)} · ${actName(m, act)}` : missionName(m));
     this.bannerFins = this.now + 3.5;
     this.mission.start(act);
+  }
+
+  /** Encén o apaga el llum de la nau (`headlamp`, a les missions). */
+  private headlamp(on: boolean) {
+    if (on && !this.lamp) {
+      this.lamp = new THREE.SpotLight('#ffe9b8', 900, 260, 0.4, 0.5, 1.1);
+      const geo = new THREE.ConeGeometry(Math.tan(0.3) * 70, 70, 24, 1, true).translate(0, -35, 0).rotateX(-Math.PI / 2);
+      const mat = new THREE.MeshBasicMaterial({ color: '#ffe2a0', transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+      this.lampBeam = new THREE.Mesh(geo, mat);
+      this.world.scene.add(this.lamp, this.lamp.target, this.lampBeam);
+    }
+    if (this.lamp) this.lamp.visible = on;
+    if (this.lampBeam) this.lampBeam.visible = on;
   }
 
   /** El títol de dalt: la missió, i a les llargues, l'acte («Acte II de II»). */
@@ -1178,6 +1210,7 @@ class Game {
   /** La missió s'acaba de debò (es cobra i surt el resum). */
   private finishMission() {
     this.returning = false;
+    this.headlamp(false);
     this.completedAt = this.now;
     this.so.end();
   }
@@ -1316,6 +1349,14 @@ class Game {
         delete this.world.places[id];
         if (this.tow?.id === id) this.tow = null;
       },
+      hull: () => (this.player.alive ? this.player.hull / this.player.spec.hull : 0),
+      repair: (f) => {
+        const p = this.player;
+        if (!p.alive) return;
+        p.hull = Math.min(p.spec.hull, p.hull + f * p.spec.hull);
+        this.effects.spawn(p.pos, '#9be8c8', 24, 0.5, 1);
+      },
+      headlamp: (on) => this.headlamp(on),
       tow: (id) => {
         const o = id ? this.objects.get(id) : undefined;
         this.tow = id && o ? { id, attached: this.tow?.id === id ? this.tow.attached : o.obj.position.distanceTo(this.player.pos) < 90 } : null;
@@ -2336,6 +2377,14 @@ class Game {
   /** Una patrulla ha vist la jugadora: es posa a caçar, i la ràdio ho diu. */
   private alarm(g: Ship) {
     if (!this.patrols.has(g) || g.brain instanceof HunterBrain) return;
+    if ((this.blind.get(g) ?? 0) > this.now) return;
+    const b = this.missionDef?.blindEye;
+    if (b && !this.blindUsed && b.phases.includes(this.mission?.current?.id ?? '') && this.mission?.check(b.when)) {
+      this.blindUsed = true;
+      this.blind.set(g, this.now + b.seconds);
+      this.radio.say(b.radio, true);
+      return;
+    }
     g.brain = this.huntress(this.player.pos);
     if (g.lantern) (g.lantern.material as THREE.MeshBasicMaterial).color.set('#ff6a5a');
     this.lastSeen = this.viewAgo = this.now;
@@ -3878,6 +3927,12 @@ class Game {
   private updateHud() {
     this.checkMark();
     const p = this.player, w = innerWidth, h = innerHeight;
+    if (this.lamp?.visible) {
+      this.lamp.position.copy(p.pos).addScaledVector(p.forward(), 3);
+      this.lamp.target.position.copy(p.pos).addScaledVector(p.forward(), 60);
+      this.lampBeam?.position.copy(this.lamp.position);
+      this.lampBeam?.lookAt(this.lamp.target.position);
+    }
     this.hud.bars(p.shield / p.spec.shield, p.hull / p.spec.hull, p.boostEnergy, p.speed, p.controls.throttle);
     if (this.missionDef) this.minHull = Math.min(this.minHull, p.alive ? p.hull / p.spec.hull : 0);
     this.hud.far(this.far.glowLight);
