@@ -423,6 +423,8 @@ export class Ship {
   hull: number;
   alive = true;
   boostEnergy = 1;
+  /** El turbo s'ha buidat amb el botó premut: no torna fins que es deixa anar (si no, va a sotracs). */
+  private boostSpent = false;
   boosting = false;
   lastHit = -99;
   fireCd = 0;
@@ -515,7 +517,9 @@ export class Ship {
     this.obj.rotateZ(-this.rr * dt);
 
     let target = c.throttle * s.maxSpeed * this.limit;
-    this.boosting = c.boost && this.boostEnergy > 0.02 && !this.cruising;
+    if (!c.boost) this.boostSpent = false;
+    else if (this.boostEnergy <= 0.02) this.boostSpent = true;
+    this.boosting = c.boost && !this.boostSpent && !this.cruising;
     if (this.cruising) {
       target = CRUISE;
       this.boostEnergy = Math.min(1, this.boostEnergy + dt * 0.14);
