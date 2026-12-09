@@ -1069,18 +1069,41 @@ export class World {
     else if (mj.type === 'shipyard') this.shipyard(pos, this.facing(mj.faces!, pos));
   }
 
-  /** Una xucladora mare: es beu l'aire d'un planeta amb un raig (la de la Lluna Tèbia). */
+  /**
+   * Una xucladora mare: es beu l'aire d'un planeta amb un raig (la de la Lluna Tèbia). És el model de les xucladores
+   * (la mare de les que es beuen la llum del far), molt més gran, amb l'embut (la marca `boca`) cap al planeta. Sense
+   * el model, les formes simples d'abans.
+   */
   private siphon(sj: { pos: Vec3J; target: string }) {
     const target = this.planets.find((p) => p.id === sj.target)!;
     const mare = new THREE.Group();
-    const mareBody = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), flat('#5a1a24', '#3a0a10', 0.6));
-    mareBody.scale.set(60, 40, 130);
-    mare.add(mareBody);
-    const mareMouth = new THREE.Mesh(new THREE.TorusGeometry(34, 8, 6, 16), flat('#e0564a', '#e0564a', 0.7));
-    mareMouth.position.z = 120;
-    mare.add(mareMouth);
     mare.position.copy(v3(sj.pos));
-    mare.lookAt(target.pos);
+    const toTarget = target.pos.clone().sub(mare.position).normalize();
+    let mouth = mare.position.clone();
+    const model = instance('siphon');
+    if (model) {
+      // (la mida: com la d'abans, uns 260 m de llarg; el centre del model, al lloc)
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3());
+      const k = 260 / Math.max(size.x, size.y, size.z);
+      model.scale.setScalar(k);
+      model.position.copy(centre).multiplyScalar(-k);
+      mare.add(model);
+      model.updateMatrixWorld(true);
+      const boca = markers(model, 'boca')[0];
+      const local = boca ? boca.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(0, 0, 1);
+      mare.quaternion.setFromUnitVectors(local.clone().normalize(), toTarget);
+      mare.updateMatrixWorld(true);
+      if (boca) mouth = boca.getWorldPosition(new THREE.Vector3());
+    } else {
+      const mareBody = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), flat('#5a1a24', '#3a0a10', 0.6));
+      mareBody.scale.set(60, 40, 130);
+      mare.add(mareBody);
+      const mareMouth = new THREE.Mesh(new THREE.TorusGeometry(34, 8, 6, 16), flat('#e0564a', '#e0564a', 0.7));
+      mareMouth.position.z = 120;
+      mare.add(mareMouth);
+      mare.lookAt(target.pos);
+    }
     this.scene.add(mare);
     const beamGeo = new THREE.CylinderGeometry(20, 90, 1, 10, 1, true);
     beamGeo.translate(0, 0.5, 0);
@@ -1088,8 +1111,8 @@ export class World {
       beamGeo,
       new THREE.MeshBasicMaterial({ color: '#ff8a7d', transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
     );
-    const dir = target.pos.clone().sub(mare.position);
-    beam.position.copy(mare.position);
+    const dir = target.pos.clone().sub(mouth);
+    beam.position.copy(mouth);
     beam.scale.set(1, dir.length() - target.r - 40, 1);
     beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
     this.scene.add(beam);
