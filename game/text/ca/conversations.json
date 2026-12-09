@@ -82,6 +82,65 @@
       }
     ]
   },
+  "patch-2": {
+    "lines": [
+      "Ai, {ship}. Què li has fet, una cursa entre roques? Ja la tens arreglada, i de franc.",
+      "Encara hi ha lloc per a un pedaç, si el vols."
+    ],
+    "options": [
+      {
+        "text": "Endavant, el pedaç.",
+        "lines": [
+          "Aquest el faré en forma d'estrella. Bé, gairebé."
+        ]
+      },
+      {
+        "text": "No, gràcies.",
+        "lines": [
+          "D'acord. Neta i avorrida, com a la fàbrica."
+        ]
+      }
+    ]
+  },
+  "patch-3": {
+    "lines": [
+      "Tornes a portar {ship} feta un colador. Tranquil·la: ja està tapada, i no et cobro res.",
+      "El pedaç de sempre? En tinc un de color menta que t'escauria."
+    ],
+    "options": [
+      {
+        "text": "El de color menta.",
+        "lines": [
+          "Posat. Ara sembla que vagi de festa."
+        ]
+      },
+      {
+        "text": "Avui no.",
+        "lines": [
+          "Me'l guardo. Els pedaços no caduquen."
+        ]
+      }
+    ]
+  },
+  "patch-clean": {
+    "lines": [
+      "{ship} torna a estar sencera, i sense pedaç, com l'altra vegada. Ja sé que t'agraden netes."
+    ],
+    "options": [
+      {
+        "text": "Aquesta vegada sí: posa-hi un pedaç.",
+        "lines": [
+          "Ja era hora! Fet."
+        ]
+      },
+      {
+        "text": "Neta, gràcies.",
+        "lines": [
+          "Neta. Brilla tant que fa mal als ulls."
+        ]
+      }
+    ]
+  },
   "captured": {
     "lines": [
       "La Kessel s'ha quedat la teva nau. Amb els meus mòduls a dins.",

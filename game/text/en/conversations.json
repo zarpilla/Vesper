@@ -82,6 +82,65 @@
       }
     ]
   },
+  "patch-2": {
+    "lines": [
+      "Oh, {ship}. What did you do, race her through the rocks? She's fixed, and free of charge.",
+      "There's still room for a patch, if you want one."
+    ],
+    "options": [
+      {
+        "text": "Go on, the patch.",
+        "lines": [
+          "I'll make this one star-shaped. Well, almost."
+        ]
+      },
+      {
+        "text": "No, thanks.",
+        "lines": [
+          "Fine. Clean and boring, straight from the factory."
+        ]
+      }
+    ]
+  },
+  "patch-3": {
+    "lines": [
+      "You've brought {ship} back like a sieve again. Don't worry: she's all sealed up, no charge.",
+      "The usual patch? I've got a mint-green one that would suit you."
+    ],
+    "options": [
+      {
+        "text": "The mint-green one.",
+        "lines": [
+          "On it goes. Now she looks like she's off to a party."
+        ]
+      },
+      {
+        "text": "Not today.",
+        "lines": [
+          "I'll keep it. Patches don't go off."
+        ]
+      }
+    ]
+  },
+  "patch-clean": {
+    "lines": [
+      "{ship} is whole again, and no patch, like last time. I know you like them clean."
+    ],
+    "options": [
+      {
+        "text": "This time, yes: put a patch on.",
+        "lines": [
+          "About time! Done."
+        ]
+      },
+      {
+        "text": "Clean, thanks.",
+        "lines": [
+          "Clean. So shiny it hurts my eyes."
+        ]
+      }
+    ]
+  },
   "captured": {
     "lines": [
       "Kessel has impounded your ship. With my modules in it.",

@@ -16,7 +16,25 @@
         "patch": true
       },
       "repeat": true,
-      "node": "patch"
+      "node": "patch",
+      "variants": [
+        {
+          "node": "patch",
+          "onlyIf": "!patchClean"
+        },
+        {
+          "node": "patch-2",
+          "onlyIf": "!patchClean"
+        },
+        {
+          "node": "patch-3",
+          "onlyIf": "!patchClean"
+        },
+        {
+          "node": "patch-clean",
+          "onlyIf": "patchClean"
+        }
+      ]
     },
     {
       "id": "captured",
@@ -166,7 +184,90 @@
           "lines": [
             "vet"
           ],
-          "end": true
+          "end": true,
+          "setState": {
+            "patchClean": false
+          }
+        },
+        {
+          "lines": [
+            "vet"
+          ],
+          "end": true,
+          "setState": {
+            "patchClean": true
+          }
+        }
+      ]
+    },
+    "patch-2": {
+      "lines": [
+        "vet",
+        "vet"
+      ],
+      "options": [
+        {
+          "does": "patch",
+          "lines": [
+            "vet"
+          ],
+          "end": true,
+          "setState": {
+            "patchClean": false
+          }
+        },
+        {
+          "lines": [
+            "vet"
+          ],
+          "end": true,
+          "setState": {
+            "patchClean": true
+          }
+        }
+      ]
+    },
+    "patch-3": {
+      "lines": [
+        "vet",
+        "vet"
+      ],
+      "options": [
+        {
+          "does": "patch",
+          "lines": [
+            "vet"
+          ],
+          "end": true,
+          "setState": {
+            "patchClean": false
+          }
+        },
+        {
+          "lines": [
+            "vet"
+          ],
+          "end": true,
+          "setState": {
+            "patchClean": true
+          }
+        }
+      ]
+    },
+    "patch-clean": {
+      "lines": [
+        "vet"
+      ],
+      "options": [
+        {
+          "does": "patch",
+          "lines": [
+            "vet"
+          ],
+          "end": true,
+          "setState": {
+            "patchClean": false
+          }
         },
         {
           "lines": [

@@ -57,6 +57,11 @@ export interface Conversation {
   blocking?: boolean;
   repeat?: boolean;
   node: string;
+  /**
+   * Altres maneres de dir-la (per a les `repeat`): cada vegada, la següent de les que valen (`onlyIf`, com a les
+   * opcions); el comptador és a l'estat (`conv.<id>`). Sense cap que valgui, `node`.
+   */
+  variants?: { node: string; onlyIf?: string }[];
 }
 
 type DataOption = Omit<ConvOption, 'text' | 'lines'> & { lines?: (string | null)[] };
@@ -205,7 +210,23 @@ export class Conversations {
     $('hgradio').classList.remove('hidden');
     // (les persones de l'hangar, en persona: no és la ràdio)
     $('hgradio').classList.toggle('person', c.id.startsWith('obj:'));
-    this.play(c.node);
+    this.play(this.startNode(c));
+  }
+
+  private holds(onlyIf: string | undefined): boolean {
+    if (!onlyIf) return true;
+    return onlyIf.startsWith('!') ? !this.host.state[onlyIf.slice(1)] : !!this.host.state[onlyIf];
+  }
+
+  /** El node amb què comença una conversa: el de sempre, o la variant que toca (vegeu `Conversation.variants`). */
+  private startNode(c: Conversation): string {
+    const ok = c.variants?.filter((v) => this.holds(v.onlyIf)) ?? [];
+    if (!ok.length) return c.node;
+    const key = `conv.${c.id}`;
+    const n = Number(this.host.state[key] ?? 0) || 0;
+    this.host.state[key] = String(n + 1);
+    this.host.save();
+    return ok[n % ok.length]!.node;
   }
 
   private finish() {
@@ -315,7 +336,7 @@ export class Conversations {
     this.arrivingTimer = window.setTimeout(() => box.classList.remove('arriving'), 600);
     let k = 0;
     (n.options ?? []).forEach((o, i) => {
-      if (o.onlyIf && (o.onlyIf.startsWith('!') ? this.host.state[o.onlyIf.slice(1)] : !this.host.state[o.onlyIf])) return;
+      if (!this.holds(o.onlyIf)) return;
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'hgbtn';
