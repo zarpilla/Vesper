@@ -1602,6 +1602,12 @@ class Game {
       p.limit = Math.min(p.limit, this.approachHeading / p.spec.maxSpeed);
     }
     if (this.landed) Object.assign(p.controls, { pitch: 0, yaw: 0, roll: 0, throttle: 0, boost: false });
+    // (una decisió que espera que la ràdio acabi: la nau frena, perquè no s'allunyi del que s'ha de decidir)
+    if (this.pendingChoice) {
+      if (p.cruising) this.stopCruise(null);
+      p.controls.boost = false;
+      p.limit = Math.min(p.limit, 3 / p.spec.maxSpeed);
+    }
     this.exitGuide(dt);
     if (this.atm.space(dt, f.interact && !this.landed)) f.interact = f.fire = f.cruise = false;
     this.noLanding();

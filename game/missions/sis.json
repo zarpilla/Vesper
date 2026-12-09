@@ -85,7 +85,7 @@
               "sis-s-thanks",
               "vet-s-cable"
             ],
-            "goTo": "tow"
+            "goTo": "hook"
           },
           {
             "setState": {
@@ -98,6 +98,13 @@
             "goTo": "dismantle"
           }
         ]
+      }
+    },
+    {
+      "id": "hook",
+      "tow": "sis",
+      "doneWhen": {
+        "towing": "sis"
       }
     },
     {
