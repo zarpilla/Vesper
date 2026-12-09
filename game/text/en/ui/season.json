@@ -41,7 +41,7 @@
     "sting": "Sting",
     "gaps": "Gaps",
     "hose": "Hose",
-    "cannons": "Cannons"
+    "cannons": "Freeze ray"
   },
   "abilityDesc": {
     "tow": "Drags things on a cable (you go slower)",
@@ -52,7 +52,7 @@
     "sting": "A pulse that shuts down a guard's engines for a few seconds (it doesn't destroy it)",
     "gaps": "So small it gets through where nothing else fits",
     "hose": "Carries a hose: others can couple to it",
-    "cannons": "For self-defence (if you're fired on) and for weapons missions"
+    "cannons": "Freezes guards that fire on you for a few seconds: hold the click to lock one, then let go. On weapons missions, it runs at full power against machines"
   },
   "act": "act {n} · {title}",
   "cornerName": "Nook · {title}",

@@ -17,7 +17,7 @@
   "gull": {
     "name": "Bessona",
     "role": "Polivalent",
-    "desc": "La Bessona de la Confraria: ni la més ràpida ni la més forta, però ho fa tot bé. Té cable de remolc i dos canons (només per defensar-se).",
+    "desc": "La Bessona de la Confraria: ni la més ràpida ni la més forta, però ho fa tot bé. Té cable de remolc i un raig paralitzant (només per defensar-se).",
     "withArticle": "la Bessona"
   },
   "swift": {

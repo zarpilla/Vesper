@@ -401,6 +401,27 @@ export class So {
     this.to(f, f, 0.07, 'sine', 0.05 + k * 0.05);
   }
 
+  /** El raig paralitzant: les línies de l'escàner escombren (un tic suau, `k` 0–1 diu quina línia). */
+  sweep(k: number) {
+    if (this.enough('sweep', 0.12)) return;
+    const f = 900 + k * 500;
+    this.to(f, f, 0.04, 'sine', 0.025);
+  }
+
+  /** El raig paralitzant ha fixat una guarda: dos pips aguts. */
+  lock() {
+    this.to(1760, 1760, 0.06, 'square', 0.04);
+    this.to(2350, 2350, 0.1, 'square', 0.04, 0.07);
+  }
+
+  /** El raig paralitzant: un xiulet que baixa i gela, a `dist` metres. */
+  freeze(dist: number) {
+    const k = Math.max(0.2, 1 - dist / 900);
+    this.to(3200, 600, 0.45, 'sine', 0.14 * k);
+    this.to(2400, 400, 0.45, 'triangle', 0.06 * k, 0.02);
+    this.burst(6000, 1500, 0.5, 'highpass', 0.08 * k);
+  }
+
   /** Un botó, el mapa. */
   click() {
     this.to(1200, 900, 0.05, 'triangle', 0.06);

@@ -19,7 +19,7 @@
     "recharge": "shield recharge",
     "stealth": "stealth",
     "tow": "towing power",
-    "cannons": "cannon damage",
+    "cannons": "ray power",
     "scan": "scanner range",
     "percent": "{sign}{pct}% {stat}",
     "hold": "+{n} container",

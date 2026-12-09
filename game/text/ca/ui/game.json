@@ -15,7 +15,7 @@
     "helper": "Ajuda",
     "measure": "Mesura"
   },
-  "controls": "\n  <div><h3>Ratolí i teclat</h3>El ratolí apunta: com més lluny del centre, més gira.<br>\n  <kbd>W</kbd> <kbd>S</kbd> gas · <kbd>A</kbd> <kbd>D</kbd> rodolar<br>\n  Clic dret o <kbd>Maj</kbd> turbo · <kbd>E</kbd> activa<br>Clic o <kbd>Espai</kbd> dispara (només si et disparen) o pica (la Vespa)<br><kbd>C</kbd> creuer · <kbd>Tab</kbd> mapa · <kbd>Esc</kbd> pausa<br>\n  <kbd>M</kbd> ratolí sí/no · <kbd>Y</kbd> inverteix · <kbd>N</kbd> so · <kbd>V</kbd> vista</div>\n  <div><h3>Comandament</h3>Palanca esquerra apunta<br>Palanca dreta rodola<br>\n  <kbd>LT</kbd> o <kbd>RT</kbd> turbo · <kbd>LB</kbd> <kbd>RB</kbd> gas<br><kbd>A</kbd> activa · <kbd>X</kbd> dispara · <kbd>Y</kbd> creuer · <kbd>Back</kbd> mapa · <kbd>R3</kbd> vista</div>\n  <div><h3>Pantalla tàctil</h3>Un dit a l'esquerra apunta<br>Botons a la dreta: turbo, activa, creuer i mapa (i «Dispara» quan et disparen)</div>",
+  "controls": "\n  <div><h3>Ratolí i teclat</h3>El ratolí apunta: com més lluny del centre, més gira.<br>\n  <kbd>W</kbd> <kbd>S</kbd> gas · <kbd>A</kbd> <kbd>D</kbd> rodolar<br>\n  Clic dret o <kbd>Maj</kbd> turbo · <kbd>E</kbd> activa<br>Mantén clic o <kbd>Espai</kbd>: el raig fixa una guarda, i en deixar-lo anar la congela (només si et disparen); la Vespa pica<br><kbd>C</kbd> creuer · <kbd>Tab</kbd> mapa · <kbd>Esc</kbd> pausa<br>\n  <kbd>M</kbd> ratolí sí/no · <kbd>Y</kbd> inverteix · <kbd>N</kbd> so · <kbd>V</kbd> vista</div>\n  <div><h3>Comandament</h3>Palanca esquerra apunta<br>Palanca dreta rodola<br>\n  <kbd>LT</kbd> o <kbd>RT</kbd> turbo · <kbd>LB</kbd> <kbd>RB</kbd> gas<br><kbd>A</kbd> activa · <kbd>X</kbd> dispara · <kbd>Y</kbd> creuer · <kbd>Back</kbd> mapa · <kbd>R3</kbd> vista</div>\n  <div><h3>Pantalla tàctil</h3>Un dit a l'esquerra apunta<br>Botons a la dreta: turbo, activa, creuer i mapa (i «Dispara» quan et disparen)</div>",
   "sound": {
     "off": "So apagat (N)",
     "on": "So encès (N)"
@@ -26,9 +26,9 @@
     "touch": "Toca «Activa»"
   },
   "howCap": {
-    "keyboard": "Fes clic (o E)",
-    "gamepad": "Prem X (o A)",
-    "touch": "Toca «Activa»"
+    "keyboard": "el clic (o E)",
+    "gamepad": "X (o A)",
+    "touch": "«Activa»"
   },
   "keys": {
     "act": {
@@ -94,7 +94,9 @@
     "ringFast": "Massa de pressa: l'anell no compta (cal menys de {vmax}). Frena amb S i torna-hi.",
     "wrongShip": "{why} per a aquesta missió: canvia de nau en un hangar",
     "work": "{how} {action}",
-    "cap": "{how} per tapar-li la boca a la xucladora",
+    "cap": "Mantén {how} per tapar-li la boca a la xucladora",
+    "capping": "Tapant-la… {pct}%",
+    "capAim": "Apunta a la xucladora per tapar-la",
     "capCloser": "Més a prop per tapar-la: {m} m",
     "measuring": "{action}… {pct}%",
     "measureBack": "Torna al punt: la feina s'atura si te n'allunyes",
@@ -104,7 +106,9 @@
     "hidden": "Amagada: {s} de {total} s sense que et vegin",
     "searchedNear": "Una guarda et busca a prop: allunya-te'n, o que no et trobi darrere les roques",
     "targetInRange": "{target} a tret: dispara ({key})",
-    "shotAt": "Et disparen: ara et pots defensar ({key})",
+    "shotAt": "Et disparen: mantén {key} per fixar una guarda amb el raig",
+    "rayScanning": "Escanejant… mantén la guarda a la pantalla",
+    "rayLocked": "Fixada! Deixa anar per congelar-la",
     "exitBeam": "El raig d'aproximació et treu a fora…",
     "cruise": "Creuer · {key} per sortir-ne"
   },
@@ -189,11 +193,13 @@
     "piece": "Peça",
     "target": "{name} · {pct}%",
     "capped": "Tapada",
-    "stunned": "Sense motors"
+    "stunned": "Sense motors",
+    "frozen": "Congelada"
   },
   "touch": {
     "sting": "Fibló",
-    "fire": "Dispara"
+    "fire": "Dispara",
+    "ray": "Raig"
   },
   "map": {
     "trip": "De viatge: {mission}",
@@ -211,6 +217,7 @@
       "beaconLight": "Llum del far",
       "capped": "Xucladores tapades",
       "brokenDown": "Guardes avariades",
+      "frozen": "Guardes congelades",
       "seen": "Cops que t'han vist",
       "rings": "Anells",
       "pieces": "Peces per a la Vet",

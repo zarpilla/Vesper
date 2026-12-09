@@ -12,6 +12,8 @@ export type Device = 'keyboard' | 'gamepad' | 'touch';
 
 export interface Frame extends Controls {
   interact: boolean;
+  /** La tecla d'activar, mantinguda (E, F, A del comandament, «Activa»): per a les feines que duren, com tapar. */
+  act: boolean;
   pause: boolean;
   cruise: boolean;
   map: boolean;
@@ -144,7 +146,8 @@ export class Input {
 
   read(dt: number): Frame {
     const k = this.keys;
-    const f: Frame = { pitch: 0, yaw: 0, roll: 0, throttle: this.throttle, boost: false, fire: false, interact: false, pause: false, cruise: false, map: false };
+    const f: Frame = { pitch: 0, yaw: 0, roll: 0, throttle: this.throttle, boost: false, fire: false, interact: false, act: false, pause: false, cruise: false, map: false };
+    f.act = k.has('KeyE') || k.has('KeyF') || this.touchBtn.interact;
 
     if (k.has('KeyW')) this.throttle = clamp(this.throttle + dt * 0.8, 0, 1);
     if (k.has('KeyS')) this.throttle = clamp(this.throttle - dt * 0.8, 0, 1);
@@ -176,6 +179,7 @@ export class Input {
       f.roll += rx;
       if (bv(7) > 0.3 || bv(6) > 0.3) f.boost = true;
       if (bt(2)) f.fire = true;
+      if (bt(0)) f.act = true;
       if (bt(5)) this.throttle = clamp(this.throttle + dt * 0.8, 0, 1);
       if (bt(4)) this.throttle = clamp(this.throttle - dt * 0.8, 0, 1);
       f.throttle = this.throttle;

@@ -8,9 +8,9 @@
   },
   "radio": {
     "moll-pa-call": "Dock 7 to {callsign}: Kessel has put a patrol on the Grey reef. The Wasp is waiting for you here at the dock.",
-    "vet-pa-call": "With cannons, we're not getting through there. With the Wasp, we are. Go and get her at Dock 7.",
+    "vet-pa-call": "With the ray, we're not getting through there. With the Wasp, we are. Go and get her at Dock 7.",
     "moll-pa-call-ready": "Dock 7 to {callsign}: Kessel has put a patrol on the Grey reef. You're already in the Wasp: head straight for the reef entrance.",
-    "vet-pa-call-ready": "With cannons, we're not getting through there. With the Wasp, we are. And you've already got her: off you go.",
+    "vet-pa-call-ready": "With the ray, we're not getting through there. With the Wasp, we are. And you've already got her: off you go.",
     "vet-pa-hello": "Three guards with searchlights. They look ahead, never behind.",
     "vet-pa-sting": "Get on a guard's tail and sting. The sting doesn't break anything: it cuts the engines for a few seconds.",
     "iri-pa-plan": "If they see you, they call the others. From behind, and no rush.",

@@ -3,7 +3,7 @@ window.AP = (() => {
   const V = g.player.pos.constructor;
   const clamp = (v, a = -1, b = 1) => Math.max(a, Math.min(b, v));
   const st = { log: [], fase: null, t0: 0, minHull: 999, morts: 0, ajudes: [], creuer: false, eTog: false, encallat: 0, lastPos: null, amagatall: null };
-  const frame = () => ({ pitch: 0, yaw: 0, roll: 0, throttle: 0.6, boost: false, fire: false, interact: false, pause: false, cruise: false, map: false });
+  const frame = () => ({ pitch: 0, yaw: 0, roll: 0, throttle: 0.6, boost: false, fire: false, interact: false, act: false, pause: false, cruise: false, map: false });
 
   function enemics() {
     return g.ships.filter((s) => s.alive && s.equip === 'draga' && !s.passive);
@@ -88,7 +88,7 @@ window.AP = (() => {
       superficie(f, p, sup, fq);
       const prompt = document.getElementById('prompt');
       const ptxt = prompt.classList.contains('hidden') ? '' : prompt.textContent || '';
-      if (/Prem E|\bE\b per|amb E|\(E\)/.test(ptxt)) { st.eTog = !st.eTog; f.interact = st.eTog; }
+      if (/Prem E|Press E|\bE\b per|amb E|\(E\)/.test(ptxt)) { st.eTog = !st.eTog; f.interact = st.eTog; }
       return f;
     }
     const am = fq && JSON.stringify(fq).includes('"hidden"');
@@ -162,6 +162,9 @@ window.AP = (() => {
       // un blanc: s'hi acosta fins a tret i s'hi queda davant (no s'hi estampa)
       const esBlanc = g.targets.some((b) => !b.done && b.pos.equals(tgt));
       if (esBlanc) thr = clamp((dist - 70) / 200, 0, 0.6);
+      // una xucladora: s'hi acosta a poc a poc i s'hi queda davant, apuntant-la, mentre la tapa
+      const esXucladora = g.ships.some((s) => s.kind === 'siphon' && !s.capped && s.pos.equals(tgt));
+      if (esXucladora) thr = clamp((dist - 18) / 150, 0, 0.6);
       f.throttle = thr;
       // la mànega (que es mou): entrar per darrere, encarada com la mànega, a la velocitat de la nau i una mica més
       const mg = lent && JSON.stringify(fq).includes('"dock"') && [...g.hoses.values()].sort((a, b) => a.tip.distanceTo(p.pos) - b.tip.distanceTo(p.pos))[0];
@@ -196,7 +199,9 @@ window.AP = (() => {
     // si en Fibló: anar a caçar guardes quan la fase ho demana
     const prompt = document.getElementById('prompt');
     const ptxt = prompt.classList.contains('hidden') ? '' : prompt.textContent || '';
-    if (/Prem E|\bE\b per|amb E|\(E\)/.test(ptxt)) { st.eTog = !st.eTog; f.interact = st.eTog; }
+    if (/Prem E|Press E|\bE\b per|amb E|\(E\)/.test(ptxt)) { st.eTog = !st.eTog; f.interact = st.eTog; }
+    // (tapar una xucladora: apuntar-la i mantenir E uns segons)
+    if (g.siphonInReach()) f.act = true;
     if (g.landed) {
       const lluny = tgt && tgt.distanceTo(p.pos) > 60;
       f.throttle = lluny ? 1 : 0;

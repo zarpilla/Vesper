@@ -160,6 +160,28 @@ export class Hud {
     this.cross.classList.toggle('lock', locked);
   }
 
+  private readonly scanEl = $('scan');
+
+  /**
+   * L'escàner del raig paralitzant: la línia vertical (`x`, en píxels) i l'horitzontal (`y`), i el requadre de la guarda
+   * (`box`); `phase` 'x' (busca), 'y' (ja l'ha trobat per l'eix X) o 'lock' (fixada). Sense res, s'amaga.
+   */
+  scan(s: { phase: 'x' | 'y' | 'lock'; x: number; y: number; box: { x: number; y: number } | null } | null) {
+    this.scanEl.classList.toggle('hidden', !s);
+    if (!s) return;
+    this.scanEl.classList.toggle('y', s.phase === 'y');
+    this.scanEl.classList.toggle('lock', s.phase === 'lock');
+    const [sx, sy, b] = this.scanEl.children as unknown as HTMLElement[];
+    sx!.style.transform = `translateX(${s.x}px)`;
+    sy!.style.transform = `translateY(${s.y}px)`;
+    sy!.style.display = s.phase === 'x' ? 'none' : '';
+    if (s.box) {
+      b!.style.setProperty('--bx', `${s.box.x}px`);
+      b!.style.setProperty('--by', `${s.box.y}px`);
+      b!.style.transform = `translate(${s.box.x}px, ${s.box.y}px)`;
+    }
+  }
+
   mouseReticle(x: number | null, y = 0) {
     this.reticle.style.display = x === null ? 'none' : '';
     if (x !== null) this.reticle.style.transform = `translate(${x}px, ${y}px)`;

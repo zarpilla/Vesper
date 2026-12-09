@@ -1,6 +1,6 @@
 {
   "title": "Six",
-  "summary": "A broken-down Dredge drone is calling for help on the radio. Find it among the rocks and decide what to do with it. Then the guards will come: too many for a pair of defence cannons, so you'll have to hide.",
+  "summary": "A broken-down Dredge drone is calling for help on the radio. Find it among the rocks and decide what to do with it. Then the guards will come: too many for a defence ray, so you'll have to hide.",
   "objectives": {
     "find": "Find the distress signal, among the rocks of the belt",
     "choose": "Decide what to do with it",
@@ -53,7 +53,7 @@
     "iri-s-question": "Vet. Why did you keep it?",
     "vet-s-just-case": "Just in case.",
     "iri-s-call": "{callsign}, head back to the Canteen. Vet's heard something very strange on the radio.",
-    "vet-s-flee": "Dredge guards! They're coming for Six, and for you. Too many for the cannons: run!",
+    "vet-s-flee": "Dredge guards! They're coming for Six, and for you. Too many for the ray: run!",
     "vet-s-rocks": "Get in among the rocks. If they can't see you, they lose you. One rock in the way is worth a hundred shots.",
     "vet-s-lost": "We've lost them. Now, slowly, home.",
     "vet-s-hurry": "Not you: I'm the one hurrying. You keep watch. They're coming.",

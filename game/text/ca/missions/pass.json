@@ -8,9 +8,9 @@
   },
   "radio": {
     "moll-pa-call": "Moll 7 a {callsign}: la Kessel ha posat una patrulla a l'escull de la Gris. La Vespa t'espera aquí, al moll.",
-    "vet-pa-call": "Amb canons, per allà no hi passem. Amb la Vespa, sí. Ves-la a buscar al Moll 7.",
+    "vet-pa-call": "Amb el raig, per allà no hi passem. Amb la Vespa, sí. Ves-la a buscar al Moll 7.",
     "moll-pa-call-ready": "Moll 7 a {callsign}: la Kessel ha posat una patrulla a l'escull de la Gris. Ja vas amb la Vespa: ves directa a l'entrada de l'escull.",
-    "vet-pa-call-ready": "Amb canons, per allà no hi passem. Amb la Vespa, sí. I ja la portes: endavant.",
+    "vet-pa-call-ready": "Amb el raig, per allà no hi passem. Amb la Vespa, sí. I ja la portes: endavant.",
     "vet-pa-hello": "Tres guardes amb llanterna. Miren endavant, mai enrere.",
     "vet-pa-sting": "Posa't a la cua d'una i pica. El fibló no rebenta res: li apaga els motors uns segons.",
     "iri-pa-plan": "Si et veuen, criden les altres. Per l'esquena, i sense presses.",

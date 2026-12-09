@@ -15,7 +15,7 @@
     "helper": "Helper",
     "measure": "Measuring"
   },
-  "controls": "\n  <div><h3>Mouse and keyboard</h3>The mouse aims: the further from the centre, the harder you turn.<br>\n  <kbd>W</kbd> <kbd>S</kbd> throttle · <kbd>A</kbd> <kbd>D</kbd> roll<br>\n  Right click or <kbd>Shift</kbd> boost · <kbd>E</kbd> use<br>Click or <kbd>Space</kbd> fires (only if you're fired on) or stings (the Wasp)<br><kbd>C</kbd> cruise · <kbd>Tab</kbd> map · <kbd>Esc</kbd> pause<br>\n  <kbd>M</kbd> mouse on/off · <kbd>Y</kbd> invert · <kbd>N</kbd> sound · <kbd>V</kbd> view</div>\n  <div><h3>Controller</h3>Left stick aims<br>Right stick rolls<br>\n  <kbd>LT</kbd> or <kbd>RT</kbd> boost · <kbd>LB</kbd> <kbd>RB</kbd> throttle<br><kbd>A</kbd> use · <kbd>X</kbd> fire · <kbd>Y</kbd> cruise · <kbd>Back</kbd> map · <kbd>R3</kbd> view</div>\n  <div><h3>Touch screen</h3>One finger on the left aims<br>Buttons on the right: turbo, use, cruise and map (and “Fire” when you're fired on)</div>",
+  "controls": "\n  <div><h3>Mouse and keyboard</h3>The mouse aims: the further from the centre, the harder you turn.<br>\n  <kbd>W</kbd> <kbd>S</kbd> throttle · <kbd>A</kbd> <kbd>D</kbd> roll<br>\n  Right click or <kbd>Shift</kbd> boost · <kbd>E</kbd> use<br>Hold click or <kbd>Space</kbd>: the ray locks a guard, and letting go freezes it (only if you're fired on); the Wasp stings<br><kbd>C</kbd> cruise · <kbd>Tab</kbd> map · <kbd>Esc</kbd> pause<br>\n  <kbd>M</kbd> mouse on/off · <kbd>Y</kbd> invert · <kbd>N</kbd> sound · <kbd>V</kbd> view</div>\n  <div><h3>Controller</h3>Left stick aims<br>Right stick rolls<br>\n  <kbd>LT</kbd> or <kbd>RT</kbd> boost · <kbd>LB</kbd> <kbd>RB</kbd> throttle<br><kbd>A</kbd> use · <kbd>X</kbd> fire · <kbd>Y</kbd> cruise · <kbd>Back</kbd> map · <kbd>R3</kbd> view</div>\n  <div><h3>Touch screen</h3>One finger on the left aims<br>Buttons on the right: turbo, use, cruise and map (and “Fire” when you're fired on)</div>",
   "sound": {
     "off": "Sound off (N)",
     "on": "Sound on (N)"
@@ -26,9 +26,9 @@
     "touch": "Tap “Use”"
   },
   "howCap": {
-    "keyboard": "Click (or E)",
-    "gamepad": "Press X (or A)",
-    "touch": "Tap “Use”"
+    "keyboard": "click (or E)",
+    "gamepad": "X (or A)",
+    "touch": "“Use”"
   },
   "keys": {
     "act": {
@@ -94,7 +94,9 @@
     "ringFast": "Too fast: the ring doesn't count (you need less than {vmax}). Brake with S and try again.",
     "wrongShip": "{why} for this mission: change ships in a hangar",
     "work": "{how} {action}",
-    "cap": "{how} to plug the siphon",
+    "cap": "Hold {how} to plug the siphon",
+    "capping": "Plugging… {pct}%",
+    "capAim": "Aim at the siphon to plug it",
     "capCloser": "Closer to plug it: {m} m",
     "measuring": "{action}… {pct}%",
     "measureBack": "Go back to the point: the work stops if you move away",
@@ -104,7 +106,9 @@
     "hidden": "Hidden: {s} of {total} s unseen",
     "searchedNear": "A guard is searching nearby: get away, or don't let it find you behind the rocks",
     "targetInRange": "{target} in range: fire ({key})",
-    "shotAt": "They're firing at you: now you can defend yourself ({key})",
+    "shotAt": "They're firing at you: hold {key} to lock a guard with the ray",
+    "rayScanning": "Scanning… keep the guard on screen",
+    "rayLocked": "Locked! Let go to freeze it",
     "exitBeam": "The approach beam is pushing you out…",
     "cruise": "Cruise · {key} to exit"
   },
@@ -189,11 +193,13 @@
     "piece": "Part",
     "target": "{name} · {pct}%",
     "capped": "Plugged",
-    "stunned": "Engines out"
+    "stunned": "Engines out",
+    "frozen": "Frozen"
   },
   "touch": {
     "sting": "Sting",
-    "fire": "Fire"
+    "fire": "Fire",
+    "ray": "Ray"
   },
   "map": {
     "trip": "Travelling: {mission}",
@@ -211,6 +217,7 @@
       "beaconLight": "Lighthouse light",
       "capped": "Siphons plugged",
       "brokenDown": "Guards disabled",
+      "frozen": "Guards frozen",
       "seen": "Times you were seen",
       "rings": "Rings",
       "pieces": "Parts for Vet",

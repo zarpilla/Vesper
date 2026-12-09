@@ -1,6 +1,6 @@
 {
   "title": "Sis",
-  "summary": "Un dron avariat de la Draga demana ajuda per ràdio. Busca'l entre les roques i decideix què en fas. Després vindran les guardes: són massa per a uns canons de defensa, així que tocarà amagar-se.",
+  "summary": "Un dron avariat de la Draga demana ajuda per ràdio. Busca'l entre les roques i decideix què en fas. Després vindran les guardes: són massa per a un raig de defensa, així que tocarà amagar-se.",
   "objectives": {
     "find": "Troba el senyal d'auxili, entre les roques del cinturó",
     "choose": "Decideix què en fas",
@@ -53,7 +53,7 @@
     "iri-s-question": "Vet. Per què te l'has quedat?",
     "vet-s-just-case": "Per si de cas.",
     "iri-s-call": "{callsign}, torna cap a la Cantimplora. La Vet ha sentit una cosa molt estranya per la ràdio.",
-    "vet-s-flee": "Guardes de la Draga! Venen per en Sis, i per tu. Són massa per als canons: fuig!",
+    "vet-s-flee": "Guardes de la Draga! Venen per en Sis, i per tu. Són massa per al raig: fuig!",
     "vet-s-rocks": "Fica't entre les roques. Si no et veuen, et perden. Una roca entremig val més que cent trets.",
     "vet-s-lost": "Ens han perdut. Ara, a poc a poc, cap a casa.",
     "vet-s-hurry": "Afanya't no: m'afanyo jo. Tu vigila. Ja venen.",

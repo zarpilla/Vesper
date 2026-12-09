@@ -1,6 +1,6 @@
 {
   "title": "The Shipyard",
-  "summary": "Next to the Dredge, Kessel has a shipyard: a long tunnel where they build and repair the guards. The Guild has decided enough is enough. This time the cannons can be used: go in through the tunnel, through the gates (narrow ones), destroy the four hangars and the compressor at the end, and get out.",
+  "summary": "Next to the Dredge, Kessel has a shipyard: a long tunnel where they build and repair the guards. The Guild has decided enough is enough. This time the ray runs at full power: go in through the tunnel, through the gates (narrow ones), destroy the four hangars and the compressor at the end, and get out.",
   "objectives": {
     "door": "Reach the mouth of the shipyard. The door guards are already firing: now you can fire back (click or Space)",
     "tunnel": "Go through the gaps in the gates and destroy the four hangars (the red doors in the walls)",
@@ -20,9 +20,9 @@
   },
   "radio": {
     "juana-dr-call": "The Guild has met. They've voted. We need to talk about Kessel's shipyard.",
-    "vet-dr-call": "Come to the shipyard, next to the Dredge. And have the cannons ready. Yes, I said that.",
+    "vet-dr-call": "Come to the shipyard, next to the Dredge. And have the ray ready. Yes, I said that.",
     "iri-dr-hello": "That's the shipyard. That's where they make the guards that shoot at us.",
-    "vet-dr-cannons": "Today you're free to fire. No need to wait to be shot at. But not at people: at machines.",
+    "vet-dr-cannons": "Today the ray runs free, at full power. No need to wait to be shot at. But not at people: at machines.",
     "iri-dr-plan": "Inside there are four gates with a small hole. Go through the hole. Touch the wall and you'll get hurt.",
     "kessel-dr-visit": "Unscheduled visit to shipyard 2. Door guards: attention.",
     "vet-dr-inside": "You're in. The hangars have red doors, in the walls. Shoot them.",

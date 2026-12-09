@@ -1,9 +1,9 @@
 {
   "title": "El far de Ferrum",
-  "summary": "La Draga vol apagar el far de Ferrum amb xucladores. Acosta't a cada xucladora i tapa-li la boca (clic o E): a trets no cauen. No disparem mai primer: però si les guardes et disparen, defensa't, i l'Iri les pica. Una guarda tocada no explota, s'avaria i se'n va. La Vet et cobreix i en Tomàs et recull.",
+  "summary": "La Draga vol apagar el far de Ferrum amb xucladores. Acosta't a cada xucladora i apunta-la i mantén el clic (o E) per tapar-li la boca: el raig no les atura. No disparem mai primer: però si les guardes et disparen, defensa't, i l'Iri les pica. Una guarda tocada no explota, s'avaria i se'n va. La Vet et cobreix i en Tomàs et recull.",
   "objectives": {
     "arrive": "Vola fins al far de Ferrum, el llum verd",
-    "cap": "Tapa les xucladores: acosta-t'hi i fes clic (o E). Si les guardes et disparen, defensa't (clic o Espai), o posa roques entremig",
+    "cap": "Tapa les xucladores: acosta-t'hi, apunta-la i mantén el clic (o E). Si les guardes et disparen, congela-les amb el raig (mantén el clic i deixa'l anar), o posa roques entremig",
     "light": "Acosta't a l'anell del far i reencén-lo",
     "land": "Aterra a la plataforma del far"
   },
@@ -27,6 +27,6 @@
     "kessel-cost": "Interessant. Ho apuntaré com a cost operatiu.",
     "vet-noted": "...Ens ha apuntat.",
     "iri-f-call": "{callsign}, el far de Ferrum perd llum! Hi ha xucladores de la Draga. Hi anem tots: vine!",
-    "vet-f-caps": "Amb els canons no les aturarem, però tenim taps. Acosta't a cada xucladora i fes clic: escuma de la Confraria, a la boca."
+    "vet-f-caps": "Amb el raig no les aturarem, però tenim taps. Acosta't a cada xucladora, apunta-la i mantén el clic: escuma de la Confraria, a la boca."
   }
 }

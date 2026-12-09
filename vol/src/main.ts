@@ -187,9 +187,16 @@ const BOTS = ['iri', 'vet', 'juana'];
 const STING_S = 10;
 /** A quina distància d'una xucladora se li pot tapar la boca. */
 const CAP_REACH = 34;
+/** Quants segons cal apuntar una xucladora (amb el clic o E premut) per tapar-la, i com de dreta (el cosinus de l'angle). */
+const CAP_AIM_S = 2;
+const CAP_AIM_DOT = 0.9;
 /** Quants segons apaga els motors d'una guarda la picada de l'Iri, i cada quant en pot fer una. */
 const IRI_STING_S = 7;
 const IRI_STING_EVERY = 5;
+/** El raig paralitzant: quants segons tarda cada línia de l'escàner a creuar la pantalla, fins on fixa, i cada quant es pot tornar a disparar. */
+const RAY_SWEEP_S = 0.8;
+const RAY_RANGE = 700;
+const RAY_EVERY = 1.2;
 
 const ROLES: Record<string, string> = Object.fromEntries(['pilot', 'decoy', 'shield', 'tow', 'guide', 'helper', 'measure'].map((r) => [r, t(`ui.game.roles.${r}`)]));
 /** Les línies de quan es tapa una xucladora (es van alternant). */
@@ -305,6 +312,22 @@ class Game {
   private vetLine = 0;
   /** La Vet ja ha dit que a les xucladores no s'hi dispara (un cop per missió). */
   private siphonShotLine = false;
+  /** La xucladora que estàs tapant, i quant hi falta (0–1). */
+  private capping: { ship: Ship; k: number } | null = null;
+  /** Les guardes que has congelat amb el raig (a la missió). */
+  frozenCount = 0;
+  /** El temps del pas d'ara (per a les coses que es fan fora del bucle principal). */
+  private dtFrame = 1 / 60;
+  /**
+   * El raig paralitzant (el que abans eren els canons, quan no és una missió amb armes): mentre mantens el clic, una
+   * línia escombra la pantalla per l'eix X i, quan troba una guarda, una altra per l'eix Y; quan totes dues hi són, la
+   * guarda queda fixada, i en deixar anar el clic el raig la congela uns segons (no la destrueix).
+   */
+  private ray = { held: false, phase: 'x' as 'x' | 'y' | 'lock', sx: -1, sy: 1, target: null as Ship | null, ready: 0 };
+  /** El raig, quan es dispara (es veu una estona). */
+  private rayBeam: { mesh: THREE.Mesh; until: number; target: Ship } | null = null;
+  /** Les guardes congelades pel raig: fins quan (per al gebre). */
+  private frozen = new Map<Ship, number>();
   /** La Vet t'està recarregant l'escut (ara mateix): es veu a la tripulació. */
   private vetCharging = false;
   /** Quan pot tornar a picar l'Iri, i quan va dir l'última picada per ràdio. */
@@ -661,6 +684,130 @@ class Game {
     p.controls.fire = false;
   }
 
+  /** La nau porta el raig paralitzant (i no és una missió amb armes, on es dispara contra màquines). La Vespa té el fibló. */
+  private get hasRay() {
+    return this.cls.cannons > 0 && !this.missionDef?.weapons && !this.cls.abilities.includes('sting');
+  }
+
+  /** On es veu una guarda a la pantalla (−1..1), si és davant i dins. */
+  private onScreen(s: Ship) {
+    const v = s.pos.clone().project(this.camera);
+    return v.z < 1 && Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1 ? v : null;
+  }
+
+  /** Una guarda que el raig pot fixar: activa, amb motors, a l'abast i a la vista (sense roques entremig). */
+  private rayCan(s: Ship | null): s is Ship {
+    return !!s && s.alive && s.equip === 'draga' && s.kind === 'guard' && !s.passive && s.stunned <= this.now
+      && s.pos.distanceTo(this.player.pos) < RAY_RANGE && this.world.sees(this.player.pos, s.pos);
+  }
+
+  /** L'escàner del raig: `hold`, el clic premut; `on`, si ara el raig es pot fer servir. En deixar anar, dispara. */
+  private updateRay(hold: boolean, on: boolean) {
+    const r = this.ray, dt = this.dtFrame, now = this.now;
+    if (!hold) {
+      if (r.held && on && r.phase === 'lock' && this.rayCan(r.target)) this.fireRay(r.target);
+      r.held = false;
+      r.target = null;
+      return;
+    }
+    if (!r.held) {
+      if (now < r.ready) return;
+      Object.assign(r, { held: true, phase: 'x', sx: -1, sy: 1, target: null });
+    }
+    const step = (2 / RAY_SWEEP_S) * dt;
+    // La guarda trobada s'ha perdut (fora de la pantalla, darrere una roca, congelada): torna a començar.
+    const tv = r.target && this.rayCan(r.target) ? this.onScreen(r.target) : null;
+    if (r.phase !== 'x' && !tv) Object.assign(r, { phase: 'x', sx: -1, sy: 1, target: null });
+    if (r.phase === 'x') {
+      const prev = r.sx;
+      r.sx += step;
+      let best: Ship | null = null, by = Infinity;
+      for (const s of this.ships) {
+        if (!this.rayCan(s)) continue;
+        const v = this.onScreen(s);
+        if (v && v.x >= prev && v.x <= r.sx && Math.abs(v.y) < by) {
+          by = Math.abs(v.y);
+          best = s;
+        }
+      }
+      if (best) {
+        Object.assign(r, { phase: 'y', target: best, sy: 1 });
+        this.so.sweep(1);
+      } else if (r.sx > 1) {
+        r.sx = -1;
+        this.so.sweep(0);
+      }
+    } else if (r.phase === 'y' && tv) {
+      r.sx = tv.x;
+      const prev = r.sy;
+      r.sy -= step;
+      if (tv.y <= prev && tv.y >= r.sy) {
+        r.phase = 'lock';
+        r.sy = tv.y;
+        this.so.lock();
+      } else if (r.sy < -1) r.sy = 1;
+    } else if (r.phase === 'lock' && tv) {
+      r.sx = tv.x;
+      r.sy = tv.y;
+    }
+  }
+
+  /** El raig: va dret a la guarda fixada (no falla) i la congela uns segons. */
+  private fireRay(g: Ship) {
+    const p = this.player, now = this.now;
+    // (com més força de raig, més estona: 2 → 5 s, 3 → 5,5 s; els mòduls hi sumen)
+    const until = now + 4 + p.spec.damage * 0.5;
+    g.stunned = until;
+    this.frozen.set(g, until);
+    this.ray.ready = now + RAY_EVERY;
+    this.frozenCount++;
+    this.effects.spawn(g.pos, '#dff3ff', 40, 0.9, 1.8);
+    this.effects.spawn(g.pos, '#9fd8ff', 20, 1.4, 3);
+    this.soA(g.pos, (d) => this.so.freeze(d));
+    if (!this.rayBeam) {
+      const geo = new THREE.CylinderGeometry(0.35, 0.35, 1, 6, 1, true);
+      geo.translate(0, 0.5, 0);
+      const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#bfe8ff', transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+      this.world.scene.add(mesh);
+      this.rayBeam = { mesh, until: 0, target: g };
+    }
+    this.rayBeam.until = now + 0.35;
+    this.rayBeam.target = g;
+  }
+
+  /** El raig que es veu (s'esvaeix) i el gebre de les guardes congelades. */
+  private updateRayFx() {
+    const now = this.now, b = this.rayBeam;
+    if (b) {
+      const left = b.until - now;
+      b.mesh.visible = left > 0 && this.player.alive;
+      if (b.mesh.visible) {
+        const from = this.player.pos.clone().addScaledVector(this.player.forward(), 4);
+        const dir = b.target.pos.clone().sub(from);
+        b.mesh.position.copy(from);
+        b.mesh.scale.set(1 + (0.35 - left) * 4, dir.length(), 1 + (0.35 - left) * 4);
+        b.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+        (b.mesh.material as THREE.MeshBasicMaterial).opacity = Math.max(0, left / 0.35) * 0.9;
+      }
+    }
+    for (const [g, until] of this.frozen) {
+      if (until <= now || !g.alive || g.stunned <= now) {
+        this.frozen.delete(g);
+        continue;
+      }
+      if (Math.random() < this.dtFrame * 6) this.effects.spawn(g.pos.clone().add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(8)), '#dff3ff', 4, 0.8, 1.2);
+    }
+  }
+
+  /** L'escàner del raig, a la pantalla. */
+  private drawRay(w: number, h: number) {
+    const r = this.ray;
+    if (!r.held || !this.hasRay) return this.hud.scan(null);
+    const tv = r.target ? this.onScreen(r.target) : null;
+    const px = (x: number) => ((x + 1) / 2) * w, py = (y: number) => ((1 - y) / 2) * h;
+    this.hud.scan({ phase: r.phase, x: px(r.sx), y: py(r.sy), box: tv ? { x: px(tv.x), y: py(tv.y) } : null });
+  }
+
   /** Et poden disparar els canons: fa poc que una guarda t'ha disparat. */
   private get canFire() {
     return !!this.missionDef?.weapons || this.now - this.attacked < 10;
@@ -839,6 +986,10 @@ class Game {
     this.missionT0 = this.now;
     this.deaths = this.rescues = this.views = this.capped = this.brokenDown = 0;
     this.siphonShotLine = false;
+    this.capping = null;
+    this.frozenCount = 0;
+    this.frozen.clear();
+    this.ray.held = false;
     this.iriStingAt = 0;
     this.iriLine = -999;
     this.minHull = 1;
@@ -1593,6 +1744,7 @@ class Game {
   /** Un pas del joc (també el criden les proves, amb `__vesper.step`; `draw` false hi va més de pressa). */
   step(dt: number, draw = true) {
     this.draw = draw;
+    this.dtFrame = dt;
     if (this.state === 'menu') {
       this.menuT += dt;
       const a = this.menuT * 0.06;
@@ -1703,7 +1855,14 @@ class Game {
     // El fibló de la Vespa: un pols que apaga els motors (no fa mal), sempre. Els canons, només per defensar-se.
     // (amb una xucladora a tocar, el clic la tapa: no es dispara)
     const capNear = p.alive && !this.landed ? this.siphonInReach() : null;
-    if (p.alive && f.fire && !capNear && p.fireCd <= 0 && !p.cruising && !this.landed) {
+    // (el raig paralitzant: es manté el clic per fixar, es deixa anar per disparar)
+    const rayOn = this.hasRay && this.canFire && p.alive && !capNear && !p.cruising && !this.landed;
+    this.updateRay(rayOn && f.fire, rayOn);
+    if (this.hasRay && f.fire && !this.canFire && !capNear && p.alive && !this.landed && now > this.shotWarning) {
+      this.cruiseWarning = { text: t('ui.game.prompt.noFirstShot'), until: now + 2 };
+      this.shotWarning = now + 2.5;
+    }
+    if (p.alive && f.fire && !capNear && !this.hasRay && p.fireCd <= 0 && !p.cruising && !this.landed) {
       const sting = this.cls.abilities.includes('sting');
       if (sting || (this.cls.cannons && this.canFire)) {
         // (als blancs fixos, una mica d'ajuda: si gairebé l'encares, el tret hi va dret)
@@ -1817,6 +1976,7 @@ class Game {
     }
     this.vetSupport(dt);
     this.iriSupport();
+    this.updateRayFx();
     this.updateBots();
     this.updateCapsule();
     if (this.mission && this.completedAt === null) this.mission.update(dt);
@@ -1869,9 +2029,27 @@ class Game {
     }
     const cap = this.siphonInReach();
     if (cap) {
-      warning = t('ui.game.prompt.cap', { how: t(`ui.game.howCap.${this.input.device}`) });
-      if (f.interact || f.fire) this.cap(cap);
+      // Tapar no és instantani: cal apuntar-la i aguantar el clic (o E) uns segons, mentre l'escuma surt.
+      const how = t(`ui.game.howCap.${this.input.device}`);
+      const mouth = cap.mouth ? cap.mouth.getWorldPosition(new THREE.Vector3()) : cap.pos;
+      const aimed = mouth.clone().sub(p.pos).normalize().dot(p.forward()) > CAP_AIM_DOT || cap.pos.clone().sub(p.pos).normalize().dot(p.forward()) > CAP_AIM_DOT;
+      if (this.capping?.ship !== cap) this.capping = { ship: cap, k: 0 };
+      const c = this.capping;
+      if (aimed && (f.fire || f.act)) {
+        c.k += dt / CAP_AIM_S;
+        if (Math.random() < dt * 20) this.effects.spawn(p.pos.clone().addScaledVector(p.forward(), 6).lerp(mouth, Math.random()), '#ece8f6', 5, 0.6, 1.2);
+        if (Math.floor(c.k * 8) !== Math.floor((c.k - dt / CAP_AIM_S) * 8)) this.so.scan(Math.min(1, c.k));
+        warning = t('ui.game.prompt.capping', { pct: Math.min(99, Math.round(c.k * 100)) });
+        if (c.k >= 1) {
+          this.cap(cap);
+          this.capping = null;
+        }
+      } else {
+        c.k = Math.max(0, c.k - dt / CAP_AIM_S);
+        warning = aimed ? t('ui.game.prompt.cap', { how }) : t('ui.game.prompt.capAim');
+      }
     } else {
+      this.capping = null;
       // (a prop però no prou: quants metres falten)
       const near = this.siphonInReach(160);
       if (near) warning = t('ui.game.prompt.capCloser', { m: Math.max(1, Math.round(near.pos.distanceTo(p.pos) - CAP_REACH)) });
@@ -1911,8 +2089,11 @@ class Game {
     }
     const bt = !warning && this.missionDef?.weapons && this.cls.cannons && p.alive ? this.targetInRange(0.45) : null;
     if (bt) warning = t('ui.game.prompt.targetInRange', { target: bt.def.name, key: t(`ui.game.keys.fire.${this.input.device}`) });
-    if (!warning && this.canFire && !this.missionDef?.weapons && this.cls.cannons && p.alive)
-      warning = t('ui.game.prompt.shotAt', { key: t(`ui.game.keys.fire.${this.input.device}`) });
+    if (!warning && this.canFire && this.hasRay && p.alive) {
+      const key = t(`ui.game.keys.fire.${this.input.device}`);
+      warning = this.ray.held && this.ray.phase === 'lock' ? t('ui.game.prompt.rayLocked', { key })
+        : this.ray.held ? t('ui.game.prompt.rayScanning') : t('ui.game.prompt.shotAt', { key });
+    }
     if (this.exit) warning = t('ui.game.prompt.exitBeam');
     if (this.atm.warning) warning = this.atm.warning;
     if (this.cruiseWarning && now < this.cruiseWarning.until) warning = this.cruiseWarning.text;
@@ -3539,7 +3720,7 @@ class Game {
       if (s.brain instanceof RetreatBrain) continue;
       const seeing = s.brain instanceof HunterBrain && s.brain.seeing;
       const patrol = s.brain instanceof PatrolBrain;
-      list.push({ pos: s.pos, label: s.capped ? t('ui.game.markers.capped') : s.stunned > this.now ? t('ui.game.markers.stunned') : s.name, cls: `enemy${s.draining ? ' drain' : ''}${s.passive ? ' passive' : ''}${seeing ? ' veu' : ''}${patrol ? ' patrulla' : ''}` });
+      list.push({ pos: s.pos, label: s.capped ? t('ui.game.markers.capped') : this.frozen.has(s) ? t('ui.game.markers.frozen') : s.stunned > this.now ? t('ui.game.markers.stunned') : s.name, cls: `enemy${s.draining ? ' drain' : ''}${s.passive ? ' passive' : ''}${seeing ? ' veu' : ''}${patrol ? ' patrulla' : ''}` });
       points.push({
         pos: s.pos,
         color: s.passive ? '#e0a29a' : patrol ? '#ffe6a0' : '#ff6a5a',
@@ -3550,12 +3731,13 @@ class Game {
     }
     this.hud.markers(list, this.camera, p.pos, w, h);
     if (p.alive) this.hud.crosshair(p.pos.clone().addScaledVector(p.forward(), 300), this.camera, w, h, this.canFire && this.cls.cannons > 0);
+    this.drawRay(w, h);
     // El botó tàctil: el fibló (sempre), o els canons (quan et disparen).
     const fb = this.cls.abilities.includes('sting'), tb = $('tsting');
     const show = fb || (this.cls.cannons > 0 && this.canFire);
     if (tb.classList.contains('hidden') === show) {
       tb.classList.toggle('hidden', !show);
-      tb.textContent = fb ? t('ui.game.touch.sting') : t('ui.game.touch.fire');
+      tb.textContent = fb ? t('ui.game.touch.sting') : this.hasRay ? t('ui.game.touch.ray') : t('ui.game.touch.fire');
     }
     const m = this.input.mouse;
     const r = Math.min(w, h) * 0.38;
@@ -3731,6 +3913,7 @@ class Game {
       rows.push([t('ui.game.end.rows.capped'), fails ? t('ui.game.end.values.cappedTries', { n: this.capped, tries: fails + 1 }) : `${this.capped}`]);
     }
     if (this.brokenDown) rows.push([t('ui.game.end.rows.brokenDown'), `${this.brokenDown}`]);
+    if (this.frozenCount) rows.push([t('ui.game.end.rows.frozen'), `${this.frozenCount}`]);
     if (m.phases.some((f) => f.waves?.some((o) => o.attitude === 'patrol'))) rows.push([t('ui.game.end.rows.seen'), `${this.views}`]);
     const route = m.phases.find((f) => f.rings)?.rings;
     if (route) rows.push([t('ui.game.end.rows.rings'), t('ui.game.end.values.ofTotal', { n: this.world.routes[route]?.passed ?? 0, total: this.world.routes[route]?.total ?? 0 })]);

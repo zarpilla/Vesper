@@ -1,9 +1,9 @@
 {
   "title": "Ferrum Lighthouse",
-  "summary": "The Dredge wants to put out the Ferrum lighthouse with siphons. Get close to each siphon and plug its mouth (click or E): cannons won't bring them down. We never shoot first: but if the guards shoot at you, defend yourself, and Iri stings them. A guard that's hit doesn't explode, it breaks down and leaves. Vet covers you and Tomàs picks you up.",
+  "summary": "The Dredge wants to put out the Ferrum lighthouse with siphons. Get close to each siphon and aim at it and hold the click (or E) to plug its mouth: the ray won't stop them. We never shoot first: but if the guards shoot at you, defend yourself, and Iri stings them. A guard that's hit doesn't explode, it breaks down and leaves. Vet covers you and Tomàs picks you up.",
   "objectives": {
     "arrive": "Fly to the Ferrum lighthouse, the green light",
-    "cap": "Plug the siphons: get close and click (or E). If the guards shoot at you, defend yourself (click or Space), or put rocks in between",
+    "cap": "Plug the siphons: get close, aim and hold the click (or E). If the guards shoot at you, freeze them with the ray (hold the click and let go), or put rocks in between",
     "light": "Get close to the lighthouse ring and relight it",
     "land": "Land on the lighthouse pad"
   },
@@ -27,6 +27,6 @@
     "kessel-cost": "Interesting. I'll note it down as an operating cost.",
     "vet-noted": "...They've noted us down.",
     "iri-f-call": "{callsign}, the Ferrum lighthouse is losing light! There are Dredge siphons. We're all going: come on!",
-    "vet-f-caps": "Cannons won't stop them, but we've got plugs. Get close to each siphon and click: Guild foam, right in the mouth."
+    "vet-f-caps": "The ray won't stop them, but we've got plugs. Get close to each siphon, aim and hold the click: Guild foam, right in the mouth."
   }
 }

@@ -1,6 +1,6 @@
 {
   "title": "La torre de la serralada",
-  "summary": "A la Lluna Tèbia ja no hi plou: la Kessel hi ha plantat una torre que xucla l'aire de la lluna i l'envia cap a la Draga. Baixa-hi amb una nau amb canons i fes-la caure. És una màquina: no hi ha ningú a dins. Pel canó del riu sec s'hi arriba sense que et vegin.",
+  "summary": "A la Lluna Tèbia ja no hi plou: la Kessel hi ha plantat una torre que xucla l'aire de la lluna i l'envia cap a la Draga. Baixa-hi amb una nau amb raig i fes-la caure. És una màquina: no hi ha ningú a dins. Pel canó del riu sec s'hi arriba sense que et vegin.",
   "objectives": {
     "descend": "Baixa a la Lluna Tèbia: acosta-t'hi i entra a l'atmosfera",
     "tower": "Fes caure la torre de la Kessel, a la serralada del nord (el llum vermell): dispara al cap",
@@ -9,7 +9,7 @@
   "radio": {
     "berta-kt-call": "Aquí la Berta, d'Alena. Quan surtis, la torre és a la serralada del nord: el llum vermell. Fes-la caure, i que torni a ploure.",
     "iri-kt-brief": "A la Lluna Tèbia, la Kessel hi ha plantat una torre. Xucla l'aire de la lluna i l'envia cap a la Draga. Per això ja no hi plou.",
-    "vet-kt-machine": "És una màquina: no hi ha ningú a dins. Avui els canons van lliures, però només contra la torre.",
+    "vet-kt-machine": "És una màquina: no hi ha ningú a dins. Avui el raig va lliure i a tota potència, però només contra la torre.",
     "berta-kt-dry": "Aquí la Berta, d'Alena. Des que hi ha la torre, no ha caigut ni una gota. El riu ja és sal.",
     "berta-kt-canyon": "La torre és a la serralada del nord: el llum vermell. Si vas baix pel canó del riu sec, no et veuran venir.",
     "vet-kt-head": "Apunta al cap, on hi ha l'anell de llum. Les potes aguanten qualsevol cosa.",
