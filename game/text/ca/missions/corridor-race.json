@@ -1,0 +1,20 @@
+{
+  "title": "Qui arriba primer",
+  "summary": "La Kessel vol registrar el corredor de la Confraria com a seu: diu que és de qui el travessa primer avui. Un dels seus correus ja espera a l'entrada. Passa tots els anells abans que ell arribi al far.",
+  "tagline": "El corredor és de qui hi passa primer (diu la Kessel).",
+  "objectives": {
+    "line": "Ves a l'entrada del corredor, al costat de la Cantimplora",
+    "race": "Passa tots els anells del corredor abans que el correu de la Kessel arribi al final"
+  },
+  "radio": {
+    "mar-cr-call": "{callsign}, la Kessel diu que el corredor és seu si un dels seus el travessa primer. És mentida, però és una mentida amb paperassa.",
+    "mar-cr-hello": "El correu de la Kessel espera a l'entrada. Quan hi arribis, sortireu alhora.",
+    "kessel-cr-claim": "Kessel S.A. informa: el corredor de Ferrum serà de qui el recorri primer. És un procediment estàndard. L'acabem d'inventar.",
+    "kessel-cr-go": "Comença el recorregut oficial. Bona sort. No en necessitem.",
+    "mar-cr-push": "No frenis als anells: passa'ls pel mig, i el turbo a les rectes.",
+    "kessel-cr-won": "Recorregut completat per Kessel S.A. El corredor és... un moment, el notari diu que cal repetir-ho. Torneu a l'entrada.",
+    "mar-cr-again": "Ha guanyat, però no compta: el notari és de la Confraria. Torna a l'entrada i prova-ho un altre cop.",
+    "mar-cr-done": "Primer! El corredor és de qui el fa servir, que és el que sempre ha estat.",
+    "kessel-cr-lost": "Prenem nota. El corredor no ens interessava, de fet."
+  }
+}

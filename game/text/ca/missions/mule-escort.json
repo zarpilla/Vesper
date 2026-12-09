@@ -1,0 +1,21 @@
+{
+  "title": "La Mula de la Bru",
+  "summary": "La Bru porta aigua de Rovell al far amb la Mula, i el camí passa per una patrulla de la Kessel. La Mula no s'amaga: si la veuen, la tornen. Vola-li al davant i, si cal, fes-te veure tu, perquè et persegueixin a tu.",
+  "tagline": "Una Mula carregada d'aigua i una patrulla al mig.",
+  "objectives": {
+    "escort": "Acompanya la Mula fins al far. Que cap patrulla la vegi: si cal, fes-te veure tu i porta-te-les lluny"
+  },
+  "radio": {
+    "bru-me-call": "{callsign}, aquí la Bru. Porto aigua al far amb la Mula, i em diuen que hi ha llanternes pel camí. M'acompanyes?",
+    "bru-me-hello": "La Mula va plena i va a poc a poc. No sé girar de pressa, i amagar-me encara menys.",
+    "control-me-patrol": "Rovell a {callsign}: dues patrulles de la Kessel fan voltes a mig camí. Porten llanterna.",
+    "vet-me-distract": "Si una llanterna es gira cap a la Mula, posa't tu davant. Que et persegueixin a tu: tu corres més.",
+    "bru-me-slow": "Ja hi vaig, ja hi vaig. La Mula té dues velocitats: a poc a poc i parada.",
+    "p3-me-chat": "Patrulla 3. Res a la vista. Com cada dia. Com cada nit.",
+    "p5-me-chat": "Si passa una Mula, què fem? ...Era broma. Fem el que diu el pont.",
+    "bru-me-seen": "M'han vist! Torno enrere, que amb la llanterna a sobre no passo.",
+    "vet-me-again": "Una altra vegada. Aquest cop, vés per davant i distreu-les abans que hi arribi.",
+    "bru-me-done": "Al far! L'aigua és a lloc, i la Mula sencera. Et dec una cosa. No sé què, però te la dec.",
+    "vet-me-done": "Has fet de llanterna tu. Bona feina."
+  }
+}

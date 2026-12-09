@@ -1,0 +1,129 @@
+{
+  "id": "limp-home",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "rovell"
+    ]
+  },
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "meet": "station-outside",
+  "call": [
+    "control-lh-call"
+  ],
+  "presentation": {
+    "place": "limp-drop",
+    "size": 300
+  },
+  "start": {
+    "place": "station-outside",
+    "facing": "limp-drop",
+    "radio": [
+      "control-lh-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "limp-drop",
+  "phases": [
+    {
+      "id": "deliver",
+      "doneWhen": {
+        "zone": "limp-drop",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-lh-thanks",
+            "vet-lh-bang",
+            "vet-lh-what"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limp",
+      "breakdown": {
+        "maxSpeed": 40
+      },
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "limp-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 4,
+          "radio": [
+            "vet-lh-slow"
+          ],
+          "once": true
+        },
+        {
+          "at": 45,
+          "radio": [
+            "control-lh-wait"
+          ],
+          "once": true
+        },
+        {
+          "at": 90,
+          "radio": [
+            "vet-lh-song"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "any": [
+          {
+            "land": "station-pad1"
+          },
+          {
+            "land": "station-pad2"
+          },
+          {
+            "land": "station-pad3"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "vet-lh-fixed"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 2,
+        "module": "double-hull"
+      }
+    }
+  ]
+}

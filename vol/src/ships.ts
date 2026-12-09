@@ -596,6 +596,38 @@ export function leadPoint(from: THREE.Vector3, target: Ship, out = new THREE.Vec
   return out.copy(target.pos).addScaledVector(target.vel, t);
 }
 
+/**
+ * Una nau que fa una ruta sola (`Phase.movers`): la Mula que escortes, el rival d'una carrera. Va de punt en punt amb el
+ * gas que se li diu, i al final s'atura (`arrived`).
+ */
+export class MoverBrain implements Brain {
+  private next = 0;
+  arrived = false;
+
+  constructor(private readonly points: THREE.Vector3[], private readonly throttle: number) {}
+
+  /** Per on va (0–1). */
+  get progress() {
+    return this.points.length ? this.next / this.points.length : 1;
+  }
+
+  think(ship: Ship) {
+    const c = ship.controls;
+    c.fire = false;
+    c.boost = false;
+    while (this.next < this.points.length && ship.pos.distanceTo(this.points[this.next]!) < 26) this.next++;
+    const target = this.points[this.next];
+    if (!target) {
+      this.arrived = true;
+      c.throttle = 0;
+      c.pitch = c.yaw = c.roll = 0;
+      return;
+    }
+    steer(ship, target, 2.2);
+    c.throttle = this.throttle;
+  }
+}
+
 /** L'Iri i la Vet: volen en formació amb la jugadora (no disparen). */
 export class EscortBrain implements Brain {
   /** Una guarda que ha disparat a la jugadora: hi va (l'Iri, a picar-la). Mentrestant, no fa d'escorta. */

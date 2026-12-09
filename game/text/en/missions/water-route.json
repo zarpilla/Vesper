@@ -1,0 +1,35 @@
+{
+  "title": "The Water Route",
+  "summary": "Somewhere in the belt there's an old Guild cistern, full of water, that nobody has found in years. Find it with the scanner, tow it to where Bru is waiting, and escort the Mule to Rust Station past the patrols.",
+  "tagline": "Find it, haul it, see it home.",
+  "acts": {
+    "find": "The cistern",
+    "tow": "The tow",
+    "escort": "The Mule"
+  },
+  "objectives": {
+    "search": "Find the cistern with the scanner, in the Ferrum belt",
+    "tow": "Hook it (E) and bring it to Bru, near the Lighthouse",
+    "escort": "Escort Bru's Mule to Rust Station. Don't let a patrol see her"
+  },
+  "objects": {
+    "cistern": {
+      "name": "Old cistern",
+      "phrase": "the cistern"
+    }
+  },
+  "radio": {
+    "mar-wr-call": "{callsign}, I found something in the Lighthouse's old papers: a water cistern lost in the belt. Full.",
+    "mar-wr-hello": "It has no beacon: you'll only find it with the scanner. Bru will wait with the Mule to take it to Rust.",
+    "vet-wr-plan": "Three things: find it, haul it, and escort Bru. You can stop between them if you like.",
+    "mar-wr-hint": "The papers say “east, between two sister rocks”. No idea which ones are sisters.",
+    "vet-wr-found": "Here it is! Sounds full. Hook it, Bru's waiting near the Lighthouse.",
+    "vet-wr-back-tow": "Where were we? Right: the cistern, in tow, to Bru.",
+    "bru-wr-load": "Got it on the Mule. Heavy as a promise.",
+    "bru-wr-go": "Now to Rust. You know how it goes: me slow, you the lantern.",
+    "vet-wr-distract": "Same patrols as last time. Go ahead, and let them see you, not her.",
+    "vet-wr-back-escort": "Here we go again: Bru's heading for Rust. You up front.",
+    "bru-wr-done": "Rust! Water for the whole lower district, and an old cistern back in use.",
+    "vet-wr-done": "That was long. I liked it."
+  }
+}

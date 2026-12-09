@@ -1,0 +1,121 @@
+{
+  "id": "siphon-crates",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "canisters"
+    ]
+  },
+  "length": "short",
+  "minutes": [
+    2,
+    4
+  ],
+  "meet": "crates-start",
+  "call": [
+    "juana-sc-call"
+  ],
+  "presentation": {
+    "place": "siphon-crates",
+    "size": 500
+  },
+  "start": {
+    "place": "crates-start",
+    "facing": "tebia-siphon",
+    "radio": [
+      "juana-sc-hello",
+      "vet-sc-pull"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "crates-start",
+  "phases": [
+    {
+      "id": "grab",
+      "pieces": "siphon-crates",
+      "drift": {
+        "toward": "tebia-siphon",
+        "speed": 4
+      },
+      "waves": [
+        {
+          "at": 10,
+          "ships": {
+            "guard": 2
+          },
+          "from": "siphon-watch",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "kessel-sc-ours"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "pieces": "siphon-crates",
+            "atLeast": 3
+          },
+          "radio": [
+            "juana-sc-half"
+          ]
+        },
+        {
+          "when": {
+            "lost": "siphon-crates",
+            "atLeast": 1
+          },
+          "radio": [
+            "vet-sc-one"
+          ]
+        }
+      ],
+      "failWhen": {
+        "lost": "siphon-crates",
+        "atLeast": 3
+      },
+      "onFail": {
+        "radio": [
+          "juana-sc-lost"
+        ],
+        "backTo": "grab"
+      },
+      "doneWhen": {
+        "pieces": "siphon-crates",
+        "atLeast": 5
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "juana-sc-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 2,
+        "module": "extra-hold"
+      }
+    }
+  ]
+}

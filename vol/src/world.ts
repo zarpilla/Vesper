@@ -89,10 +89,15 @@ interface RocksJ {
 interface PiecesJ {
   id: string;
   count: number;
-  ring: number;
-  angle: number;
-  rockMin: number;
-  rockMax: number;
+  /** Arran de roques del cinturó (al voltant del far): a `ring` del centre, començant per `angle`. */
+  ring?: number;
+  angle?: number;
+  rockMin?: number;
+  rockMax?: number;
+  /** O bé escampades a l'atzar (sempre igual: `seed`) a menys de `spread` d'un lloc (les caixes que suren). */
+  around?: string;
+  spread?: number;
+  seed?: number;
 }
 
 /** Una zona del món: game/world/<zona>.json. */
@@ -919,7 +924,7 @@ export class Route {
  */
 export class Pieces {
   readonly group = new THREE.Group();
-  private readonly items: { pos: THREE.Vector3; obj: THREE.Object3D; taken: boolean }[] = [];
+  private readonly items: { pos: THREE.Vector3; home: THREE.Vector3; obj: THREE.Object3D; taken: boolean; lost: boolean }[] = [];
   static readonly RADIUS = 11;
 
   constructor(readonly id: string, points: THREE.Vector3[]) {
@@ -939,7 +944,7 @@ export class Pieces {
       g.position.copy(p);
       g.rotation.set(rnd() * 6, rnd() * 6, 0);
       this.group.add(g);
-      this.items.push({ pos: p, obj: g, taken: false });
+      this.items.push({ pos: p.clone(), home: p.clone(), obj: g, taken: false, lost: false });
     });
     this.group.visible = false;
   }
@@ -953,13 +958,50 @@ export class Pieces {
   }
 
   get remaining(): THREE.Vector3[] {
-    return this.items.filter((x) => !x.taken).map((x) => x.pos);
+    return this.items.filter((x) => !x.taken && !x.lost).map((x) => x.pos);
+  }
+
+  /** Les que se n'ha endut el corrent (`drift`). */
+  get lost() {
+    return this.items.filter((x) => x.lost).length;
+  }
+
+  /** Totes al seu lloc, sense agafar (per tornar a començar una fase de corrent). */
+  reset() {
+    for (const it of this.items) {
+      it.taken = it.lost = false;
+      it.pos.copy(it.home);
+      it.obj.position.copy(it.home);
+      it.obj.visible = true;
+    }
+  }
+
+  /**
+   * El corrent: les peces van cap a `to` (cada vegada més de pressa a mesura que s'hi acosten), i les que hi arriben
+   * es perden. Torna quantes se n'han perdut ara.
+   */
+  drift(dt: number, to: THREE.Vector3, speed: number): number {
+    let n = 0;
+    for (const it of this.items) {
+      if (it.taken || it.lost) continue;
+      const d = it.pos.distanceTo(to);
+      if (d < 30) {
+        it.lost = true;
+        it.obj.visible = false;
+        n++;
+        continue;
+      }
+      const k = speed * (1 + Math.max(0, 600 - d) / 300);
+      it.pos.addScaledVector(to.clone().sub(it.pos).normalize(), Math.min(d, k * dt));
+      it.obj.position.copy(it.pos);
+    }
+    return n;
   }
 
   /** Torna on era la peça si se n'ha agafat una. */
   check(pos: THREE.Vector3): THREE.Vector3 | null {
     for (const it of this.items) {
-      if (it.taken || pos.distanceTo(it.pos) > Pieces.RADIUS) continue;
+      if (it.taken || it.lost || pos.distanceTo(it.pos) > Pieces.RADIUS) continue;
       it.taken = true;
       it.obj.visible = false;
       return it.pos;
@@ -1385,13 +1427,20 @@ export class World {
   /** On van les peces per recollir: al costat de roques mitjanes, repartides en un anell al voltant del far. */
   private piecePoints(pj: PiecesJ): THREE.Vector3[] {
     const points: THREE.Vector3[] = [];
+    const c = pj.around ? this.places[pj.around] : undefined;
+    if (c) {
+      let x = pj.seed ?? 1;
+      const r = () => ((x = (x * 16807) % 2147483647) / 2147483647) * 2 - 1;
+      for (let k = 0; k < pj.count; k++) points.push(c.pos.clone().add(new THREE.Vector3(r(), r() * 0.5, r()).multiplyScalar(pj.spread ?? 150)));
+      return points;
+    }
     for (let k = 0; k < pj.count; k++) {
-      const ang = (k / pj.count) * Math.PI * 2 + pj.angle;
+      const ang = (k / pj.count) * Math.PI * 2 + (pj.angle ?? 0);
       const want = new THREE.Vector3(Math.cos(ang), 0, Math.sin(ang));
       let best: Rock | null = null, bd = Infinity;
       for (const r of this.rocks) {
-        if (r.r < pj.rockMin || r.r > pj.rockMax) continue;
-        const d = r.pos.clone().setY(0).normalize().distanceTo(want) * 1000 + Math.abs(r.pos.length() - pj.ring);
+        if (r.r < (pj.rockMin ?? 0) || r.r > (pj.rockMax ?? Infinity)) continue;
+        const d = r.pos.clone().setY(0).normalize().distanceTo(want) * 1000 + Math.abs(r.pos.length() - (pj.ring ?? 800));
         if (d < bd) {
           bd = d;
           best = r;

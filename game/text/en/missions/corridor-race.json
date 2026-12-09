@@ -1,0 +1,20 @@
+{
+  "title": "First Through",
+  "summary": "Kessel wants to register the Guild's corridor as theirs: they say it belongs to whoever flies it first today. One of their couriers is already waiting at the entrance. Pass every ring before he reaches the Lighthouse.",
+  "tagline": "The corridor belongs to whoever gets through first (says Kessel).",
+  "objectives": {
+    "line": "Go to the corridor entrance, next to the Canteen",
+    "race": "Pass every ring in the corridor before the Kessel courier reaches the end"
+  },
+  "radio": {
+    "mar-cr-call": "{callsign}, Kessel says the corridor is theirs if one of them flies it first. It's a lie, but it's a lie with paperwork.",
+    "mar-cr-hello": "The Kessel courier is waiting at the entrance. When you get there, you both start.",
+    "kessel-cr-claim": "Kessel S.A. announces: the Ferrum corridor will belong to whoever flies it first. Standard procedure. We just made it up.",
+    "kessel-cr-go": "The official run begins. Good luck. We don't need any.",
+    "mar-cr-push": "Don't brake at the rings: go through the middle, and boost on the straights.",
+    "kessel-cr-won": "Run completed by Kessel S.A. The corridor is... one moment, the notary says it has to be repeated. Back to the entrance.",
+    "mar-cr-again": "He won, but it doesn't count: the notary's Guild. Back to the entrance and try again.",
+    "mar-cr-done": "First! The corridor belongs to whoever uses it, which is what it always was.",
+    "kessel-cr-lost": "Noted. We weren't interested in the corridor, actually."
+  }
+}

@@ -22,7 +22,7 @@ import { Hose } from './manega';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
 import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
 import { MissionRunner, findCond } from './mission';
-import type { Target, Phase, MissionHost, Mission, Choice } from './mission';
+import type { Target, Phase, MissionHost, Mission, Mover, Choice } from './mission';
 import { loadModels } from './models';
 import { MISSIONS, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN } from './partida';
 import { Conversations, due } from './converses';
@@ -33,7 +33,7 @@ import { Atmosphere, TEST_SURFACE } from './atmosfera';
 import { So } from './so';
 import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
 import { applyStaticText, character, has, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
-import { EscortBrain, GuideBrain, HunterBrain, leadPoint, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel, GUARD_CLASSES } from './ships';
+import { EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel, GUARD_CLASSES } from './ships';
 import type { BrainCtx, GuardClass, Kind, Ship } from './ships';
 import { World, glowSprite, sphereSeg, type Solid } from './world';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
@@ -282,6 +282,12 @@ class Game {
   /** La patrulla que fa veure que no t'ha vist (`Mission.blindEye`): si ja ha passat, i fins quan no mira cada una. */
   private blindUsed = false;
   private readonly blind = new Map<Ship, number>();
+  /** Les naus que fan una ruta soles (`Phase.movers`), i les que alguna patrulla ha vist. */
+  private readonly movers = new Map<string, { ship: Ship; brain: MoverBrain; team: string }>();
+  private readonly moversSpotted = new Set<string>();
+  private moverLook = 0;
+  /** L'escàner (`Phase.scan`): el senyal d'abans, per dir si puja o baixa. */
+  private scanLast = { v: 0, at: 0, trend: 0 };
   /** L'últim cop que una guarda l'ha vista de debò. */
   private viewAgo = -999;
   private lastAlarm = -999;
@@ -1059,6 +1065,7 @@ class Game {
     this.headlamp(false);
     this.blindUsed = false;
     this.blind.clear();
+    this.setMovers([]);
     this.mission = new MissionRunner(m, this.host());
     this.missionTitle();
     this.state = 'game';
@@ -1066,6 +1073,71 @@ class Game {
     if (!place || act) this.hud.banner(act ? `${missionName(m)} · ${actName(m, act)}` : missionName(m));
     this.bannerFins = this.now + 3.5;
     this.mission.start(act);
+  }
+
+  /** Les naus que fan una ruta soles en aquesta fase: se'n van les d'abans, i surten les noves a l'inici de la ruta. */
+  private setMovers(ms: Mover[]) {
+    for (const m of this.movers.values()) this.removeShip(m.ship);
+    this.movers.clear();
+    this.moversSpotted.clear();
+    for (const m of ms) {
+      const route = this.world.routes[m.route];
+      if (!route) continue;
+      const pts = route.points;
+      const name = m.pilot ? (character(m.pilot)?.name ?? m.pilot) : t(`ships.${m.ship.startsWith('guard') ? 'guard' : m.ship}.name`);
+      let s: Ship;
+      if (m.ship.startsWith('guard')) s = makeShip(name, 'guard', m.team, 1, m.ship.slice('guard-'.length) as GuardClass);
+      else {
+        const c = CLASSES[m.ship]!;
+        s = makeShip(name, 'juana', m.team, 1);
+        s.equipModules(shipModel(c.model, c.scale, c.flame, [], []), shipSpec(m.ship, []).spec);
+      }
+      const brain = new MoverBrain(pts, m.throttle);
+      s.brain = brain;
+      s.place(pts[0]!.clone().addScaledVector(pts[0]!.clone().sub(pts[1] ?? pts[0]!).normalize(), 40), pts[0]!);
+      s.speed = s.spec.maxSpeed * m.throttle;
+      this.addShip(s);
+      this.movers.set(m.id, { ship: s, brain, team: m.team });
+    }
+  }
+
+  /**
+   * Les patrulles també veuen les naus de la Confraria que fan una ruta (la Mula que escortes): si en veuen una, la
+   * ràdio ho diu i la fase ho sap (`spotted`). Una patrulla que caça la jugadora no mira res més (així es distreu).
+   */
+  private lookAtMovers(dt: number) {
+    if (!this.movers.size || (this.moverLook -= dt) > 0) return;
+    this.moverLook = 0.2;
+    for (const [id, m] of this.movers) {
+      if (m.team !== 'junta' || this.moversSpotted.has(id) || !m.ship.alive) continue;
+      for (const g of this.patrols.keys()) {
+        if (!g.alive || !(g.brain instanceof PatrolBrain) || g.stunned > this.now) continue;
+        const to = m.ship.pos.clone().sub(g.pos);
+        if (to.length() < PatrolBrain.REACH * (g.spec.sight ?? 1) && g.forward().angleTo(to) < PatrolBrain.CON && this.world.sees(g.pos, m.ship.pos)) {
+          this.moversSpotted.add(id);
+          if (g.lantern) (g.lantern.material as THREE.MeshBasicMaterial).color.set('#ff6a5a');
+          this.so.alarm();
+          break;
+        }
+      }
+    }
+  }
+
+  /** El que diu l'escàner (`Phase.scan`): el senyal, en barres, i si puja o baixa. */
+  private scanWarning(): string | null {
+    const id = this.mission && !this.mission.done ? this.mission.current?.scan : undefined;
+    const l = id ? this.world.places[id] : undefined;
+    if (!l) return null;
+    const d = this.player.pos.distanceTo(l.pos);
+    const v = THREE.MathUtils.clamp(1 - d / 1600, 0, 1);
+    if (this.now - this.scanLast.at > 0.8) {
+      this.scanLast.trend = v > this.scanLast.v + 0.004 ? 1 : v < this.scanLast.v - 0.004 ? -1 : 0;
+      this.scanLast = { v, at: this.now, trend: this.scanLast.trend };
+    }
+    const n = Math.round(v * 8);
+    const bars = '▮'.repeat(n) + '▯'.repeat(8 - n);
+    const trend = d < l.radius ? 'here' : this.scanLast.trend > 0 ? 'warmer' : this.scanLast.trend < 0 ? 'colder' : 'still';
+    return t('ui.game.scan.signal', { bars, trend: t(`ui.game.scan.${trend}`) });
   }
 
   /** Encén o apaga el llum de la nau (`headlamp`, a les missions). */
@@ -1210,6 +1282,7 @@ class Game {
   /** La missió s'acaba de debò (es cobra i surt el resum). */
   private finishMission() {
     this.returning = false;
+    this.setMovers([]);
     this.headlamp(false);
     this.completedAt = this.now;
     this.so.end();
@@ -1309,6 +1382,8 @@ class Game {
         return { taken: g?.taken ?? 0, total: g?.total ?? 0 };
       },
       showPieces: (id) => {
+        // (una fase de corrent torna a començar amb totes les peces al seu lloc)
+        if (id && this.mission?.current?.drift) this.world.pieces[id]?.reset();
         for (const [k, g] of Object.entries(this.world.pieces)) g.group.visible = k === id;
         this.pieces = id;
       },
@@ -1357,6 +1432,10 @@ class Game {
         this.effects.spawn(p.pos, '#9be8c8', 24, 0.5, 1);
       },
       headlamp: (on) => this.headlamp(on),
+      arrived: (id) => !!this.movers.get(id)?.brain.arrived,
+      spotted: (id) => this.moversSpotted.has(id),
+      piecesLost: (id) => this.world.pieces[id]?.lost ?? 0,
+      movers: (ms) => this.setMovers(ms),
       tow: (id) => {
         const o = id ? this.objects.get(id) : undefined;
         this.tow = id && o ? { id, attached: this.tow?.id === id ? this.tow.attached : o.obj.position.distanceTo(this.player.pos) < 90 } : null;
@@ -2014,6 +2093,14 @@ class Game {
       p.controls.boost = false;
       p.limit = Math.min(p.limit, 3 / p.spec.maxSpeed);
     }
+    // L'avaria: sense turbo ni creuer, i a poc a poc (i fa fum).
+    const bd = this.mission && !this.mission.done ? this.mission.current?.breakdown : undefined;
+    if (bd) {
+      if (p.cruising) this.stopCruise(null);
+      p.controls.boost = false;
+      p.limit = Math.min(p.limit, bd.maxSpeed / p.spec.maxSpeed);
+      if (Math.random() < dt * 6) this.effects.spawn(p.pos.clone().addScaledVector(p.forward(), -4), '#7a7488', 4, 1.2, 2.2);
+    }
     this.exitGuide(dt);
     if (this.atm.space(dt, f.interact && !this.landed)) f.interact = f.fire = f.cruise = false;
     this.noLanding();
@@ -2048,6 +2135,12 @@ class Game {
       if (s !== p) for (const so of this.world.solids) if (so.push(s.pos, s.spec.radius)) s.speed *= 0.9;
     }
     this.separate();
+    this.lookAtMovers(dt);
+    // El corrent de la Draga s'endú les peces de la fase.
+    const drift = this.mission && !this.mission.done ? this.mission.current?.drift : undefined;
+    const dg = drift && this.pieces ? this.world.pieces[this.pieces] : undefined;
+    const dto = drift ? this.world.places[drift.toward] : undefined;
+    if (drift && dg && dto && dg.drift(dt, dto.pos, drift.speed) > 0) this.so.alarm();
     this.updateParked(dt);
     const approachWarning = this.landed ? this.updateLanding(dt, f.throttle, f.interact) : this.updateApproach(dt);
 
@@ -2233,7 +2326,7 @@ class Game {
     }
 
     // Les feines (prémer E), i els avisos del que s'està fent.
-    let warning: string | null = routeWarning ?? hoseWarning ?? this.towWarning ?? objectiveWarning;
+    let warning: string | null = routeWarning ?? hoseWarning ?? this.towWarning ?? this.scanWarning() ?? objectiveWarning;
     let red = false;
     let work: string | null = null;
     for (const wi of this.mission?.waitingInteractions ?? []) {
@@ -3316,6 +3409,8 @@ class Game {
       const pos = (pad && this.world.pads[pad]?.pos) ?? (e && this.world.places[e.place]?.pos);
       return pos ? { pos, label: t('ui.game.dest.withMission', { place: stationName(h.station), mission: t(missionKey(h.id, 'title')) }) } : null;
     }
+    // (amb l'escàner no hi ha marca: el que es busca, només ho diu el senyal)
+    if (this.mission?.current?.scan && !this.mission.done) return null;
     const fq = this.fq;
     const ac = findCond(fq, 'dock');
     if (ac) {
@@ -3949,8 +4044,11 @@ class Game {
         list.push({ pos: q, label: t('ui.game.markers.piece'), cls: 'piece' });
         points.push({ pos: q, color: '#ffd166', shape: 'piece' });
       }
+    // (el que busca l'escàner no es marca fins que no és a tocar: el troba el senyal)
+    const scan = this.mission && !this.mission.done ? this.mission.current?.scan : undefined;
+    const scanAt = scan ? this.world.places[scan]?.pos : undefined;
     for (const [id, o] of this.objects)
-      if (!(this.tow?.id === id && this.tow.attached)) {
+      if (!(this.tow?.id === id && this.tow.attached) && !(scanAt && o.obj.position.distanceTo(scanAt) < 60 && o.obj.position.distanceTo(p.pos) > 90)) {
         list.push({ pos: o.obj.position, label: o.name, cls: 'object' });
         points.push({ pos: o.obj.position, color: '#ffd166' });
       }

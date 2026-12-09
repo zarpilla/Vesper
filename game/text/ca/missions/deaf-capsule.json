@@ -1,0 +1,25 @@
+{
+  "title": "La càpsula sorda",
+  "summary": "Una càpsula de miners s'ha quedat sense ràdio al cinturó de Ferrum. No respon i no té llum: només l'escàner la troba. Segueix el senyal (més calent, més fred), enganxa-la i porta-la al far.",
+  "tagline": "Una càpsula que no diu res.",
+  "objectives": {
+    "search": "Busca la càpsula amb l'escàner: com més ple, més a prop",
+    "tow": "Enganxa-la (E) i porta-la al far de Ferrum"
+  },
+  "objects": {
+    "capsule": {
+      "name": "Càpsula 7",
+      "phrase": "la càpsula"
+    }
+  },
+  "radio": {
+    "mar-dc-call": "{callsign}, la Càpsula 7 no contesta. Va sortir al cinturó fa sis hores. Necessito algú que la busqui a cegues.",
+    "mar-dc-hello": "No té ràdio ni llum. Però el motor encara és calent, i això l'escàner ho veu.",
+    "vet-dc-scanner": "Mira l'escàner de baix: les barres s'omplen quan t'hi acostes. Més calent, més fred. Com quan érem petites.",
+    "vet-dc-warmer": "No vagis recte: prova una direcció, mira si puja, i si baixa, gira.",
+    "mar-dc-hint": "Les càpsules es queden enganxades a les roques grosses del costat de ponent. Prova cap allà.",
+    "vet-dc-found": "És aquí! Està tota glaçada, però hi ha algú que pica al vidre. Enganxa-la.",
+    "mar-dc-alive": "Pica? Pica! Porta-me-la, que tinc sopa.",
+    "mar-dc-done": "Càpsula 7, a casa. La ràdio, la hi arreglaré jo. La sopa, també."
+  }
+}

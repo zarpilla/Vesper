@@ -46,6 +46,12 @@ export type Cond =
   | { landSurface: string; seconds?: number }
   /** El buc de la jugadora és per sota d'aquesta fracció (0–1). */
   | { hull: number }
+  /** Una nau de la fase (`Phase.movers`) ha arribat al final de la seva ruta. */
+  | { arrived: string }
+  /** Una patrulla ha vist una nau de la fase (la Mula que escortes). */
+  | { spotted: string }
+  /** Les peces d'un grup que se n'han endut (`Phase.drift`): almenys `atLeast`. */
+  | { lost: string; atLeast: number }
   | { all: Cond[] }
   | { any: Cond[] }
   | { not: Cond };
@@ -62,6 +68,20 @@ export type Effect =
   | { repair: number }
   /** Encén o apaga el llum de la nau de la jugadora (el llum de mà de la Vet). */
   | { headlamp: boolean };
+
+/** Una nau que fa una ruta sola durant la fase (vegeu `MoverBrain`). */
+export interface Mover {
+  id: string;
+  /** Una classe de nau de la flota (`mule`), o una guarda (`guard-chaser`). */
+  ship: string;
+  team: 'junta' | 'draga';
+  /** La ruta del món que segueix (els seus anells no cal que es vegin). */
+  route: string;
+  /** El gas (0–1). */
+  throttle: number;
+  /** Qui la pilota (el nom de la ràdio i del HUD: un personatge). */
+  pilot?: string;
+}
 
 export interface Wave {
   /** Segons des que comença la fase. */
@@ -149,6 +169,14 @@ export interface Phase {
   objective: string;
   /** La ruta d'anells que es veu durant la fase. */
   rings?: string;
+  /** Naus que fan una ruta soles durant la fase (es tornen a posar a l'inici si la fase torna a començar). */
+  movers?: Mover[];
+  /** L'escàner busca aquest lloc: el HUD diu com n'és de fort el senyal (i si puja o baixa). */
+  scan?: string;
+  /** Les peces de la fase se'n van cap a un lloc (la Draga les estira); les que hi arriben, es perden. */
+  drift?: { toward: string; speed: number };
+  /** La nau està avariada: sense turbo ni creuer, i com a molt a `maxSpeed`. */
+  breakdown?: { maxSpeed: number };
   /** El pes de la càrrega durant la fase (1, sense): a la superfície, la nau cau més de pressa i costa més pujar. */
   load?: number;
   /** Les peces que es veuen (i es poden recollir) durant la fase. */
@@ -348,6 +376,11 @@ export interface MissionHost {
   state(key: string): string | boolean | undefined;
   setState(e: State): void;
   hide(object: string): void;
+  arrived(mover: string): boolean;
+  spotted(mover: string): boolean;
+  piecesLost(group: string): number;
+  /** Comencen les naus de la fase (i se'n van les d'abans). */
+  movers(ms: Mover[]): void;
   /** El buc de la jugadora, de 0 a 1. */
   hull(): number;
   repair(fraction: number): void;
@@ -456,6 +489,7 @@ export class MissionRunner {
     this.host.showRoute(f?.rings ?? null);
     this.host.showPieces(f?.pieces ?? null);
     this.host.tow(f?.tow ?? null);
+    this.host.movers(f?.movers ?? []);
     if (f?.choice) {
       const run = this.run;
       this.host.choice(f.choice, (k) => {
@@ -524,6 +558,9 @@ export class MissionRunner {
       return s > 0 && s >= (c.seconds ?? 0);
     }
     if ('hull' in c) return this.host.hull() < c.hull;
+    if ('arrived' in c) return this.host.arrived(c.arrived);
+    if ('spotted' in c) return this.host.spotted(c.spotted);
+    if ('lost' in c) return this.host.piecesLost(c.lost) >= c.atLeast;
     if ('state' in c) {
       const v = this.host.state(c.state);
       return c.is === undefined ? !!v : v === c.is;

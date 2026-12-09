@@ -298,5 +298,12 @@
     "jobAt": "Job · {station}",
     "sim": "Simulator",
     "skip": "Click or press a key to skip"
+  },
+  "scan": {
+    "signal": "Scanner {bars} · {trend}",
+    "warmer": "warmer",
+    "colder": "colder",
+    "still": "steady",
+    "here": "it's here!"
   }
 }

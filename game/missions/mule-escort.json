@@ -1,0 +1,123 @@
+{
+  "id": "mule-escort",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "rovell"
+    ]
+  },
+  "length": "short",
+  "minutes": [
+    2,
+    4
+  ],
+  "meet": "mule-start",
+  "call": [
+    "bru-me-call"
+  ],
+  "presentation": {
+    "place": "mule-guards",
+    "size": 500
+  },
+  "start": {
+    "place": "mule-start",
+    "facing": "mule-guards",
+    "radio": [
+      "bru-me-hello",
+      "control-me-patrol"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "mule-start",
+  "phases": [
+    {
+      "id": "escort",
+      "movers": [
+        {
+          "id": "mule",
+          "ship": "mule",
+          "team": "junta",
+          "route": "mule-run",
+          "throttle": 0.4,
+          "pilot": "bru"
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "mule-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 5,
+          "radio": [
+            "vet-me-distract"
+          ],
+          "once": true
+        },
+        {
+          "at": 28,
+          "radio": [
+            "bru-me-slow"
+          ],
+          "once": true
+        },
+        {
+          "at": 45,
+          "radio": [
+            "p3-me-chat",
+            "p5-me-chat"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "spotted": "mule"
+      },
+      "onFail": {
+        "radio": [
+          "bru-me-seen",
+          "vet-me-again"
+        ],
+        "backTo": "escort"
+      },
+      "doneWhen": {
+        "arrived": "mule"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "bru-me-done",
+            "vet-me-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 2,
+        "module": "drone-eye"
+      }
+    }
+  ]
+}

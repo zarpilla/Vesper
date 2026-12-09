@@ -11,8 +11,12 @@
     "ctl-tebia-2": {"from": "tebia", "offset": [1400, 150, 1300], "radius": 240},
     "ctl-tebia-3": {"pos": [900, 250, -1500], "radius": 240},
     "tebia-rubble": {"from": "tebia", "offset": [800, 250, -700], "radius": 280},
-    "corner-rubble": {"pos": [2620.3, 1036.1, -3900.5], "radius": 40}
+    "corner-rubble": {"pos": [2620.3, 1036.1, -3900.5], "radius": 40},
+    "siphon-crates": {"pos": [1040, 810, -1880], "radius": 200},
+    "siphon-watch": {"pos": [1180, 860, -2080], "radius": 120},
+    "crates-start": {"pos": [820, 700, -1620], "radius": 60}
   },
+  "pieces": [{"id": "siphon-crates", "count": 7, "around": "siphon-crates", "spread": 170, "seed": 4711}],
   "siphons": [{"pos": [1300, 900, -2300], "target": "tebia"}],
   "rocks": [
     {

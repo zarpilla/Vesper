@@ -1,0 +1,18 @@
+{
+  "title": "Before It Drinks Them",
+  "summary": "A Guild ship has lost seven crates of spares near the mother siphon of the Tepid Moon, and the siphon pulls everything into its funnel. Grab at least five before it swallows three.",
+  "tagline": "Seven crates and a funnel that pulls.",
+  "objectives": {
+    "grab": "Pick up the crates (fly through them) before the siphon takes them. You need five; if it swallows three, it's all lost"
+  },
+  "radio": {
+    "juana-sc-call": "{callsign}, Juana here. Some crates got away from me near the big siphon, and it's drinking them.",
+    "juana-sc-hello": "There are seven. I need them, especially the yellow ones. Well, they're all yellow.",
+    "vet-sc-pull": "The closer they get to the funnel, the faster they go. Start with the ones nearest to it.",
+    "kessel-sc-ours": "Anything that enters the funnel is property of Kessel S.A. Crates included. Thank you for your donation.",
+    "juana-sc-half": "Three! Come on, you've nearly got it.",
+    "vet-sc-one": "It swallowed one. Go for the front ones, the others are still slow.",
+    "juana-sc-lost": "Too many crates in the funnel. Go again: there are still some floating around.",
+    "juana-sc-done": "Five crates! Kessel can use the rest as ashtrays."
+  }
+}

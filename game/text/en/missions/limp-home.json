@@ -1,0 +1,20 @@
+{
+  "title": "Limping Home",
+  "summary": "Take a spare part to the mute lighthouse, across the belt. Easy. But on the way back the ship makes a noise it shouldn't: with no boost and no cruise, you have to crawl back to Rust Station past a patrol.",
+  "tagline": "Going is easy. Coming back, less so.",
+  "objectives": {
+    "deliver": "Take the spare part to the mute lighthouse (across the belt)",
+    "limp": "The ship's broken: crawl back to Rust Station (no boost, no cruise) and land on any pad. There's a patrol on the way"
+  },
+  "radio": {
+    "control-lh-call": "Rust to {callsign}: the mute lighthouse needs a spare part. A short job, honestly.",
+    "control-lh-hello": "The mute lighthouse is south of the belt. Drop the crate near it and come back.",
+    "mar-lh-thanks": "Got it! That lighthouse hasn't said a word in years; maybe now it will.",
+    "vet-lh-bang": "{callsign}, what was that noise? I don't like that noise.",
+    "vet-lh-what": "Your boost is dead, and so is the cruise. Head back to Rust slowly. Really slowly.",
+    "vet-lh-slow": "There's a patrol near the route to Rust. At this speed you won't outrun it: don't let it see you. Watch the lanterns on the radar.",
+    "control-lh-wait": "Rust to {callsign}: we have you on radar. We'll keep a pad open, and Vet's got her tools out.",
+    "vet-lh-song": "I could sing you a song. Make it feel shorter. ...Fine, no.",
+    "vet-lh-fixed": "You're home. Leave the ship with me for an hour. Well, a night."
+  }
+}

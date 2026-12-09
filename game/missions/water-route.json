@@ -1,0 +1,204 @@
+{
+  "id": "water-route",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "deaf-capsule",
+      "mule-escort"
+    ]
+  },
+  "length": "long",
+  "minutes": [
+    7,
+    12
+  ],
+  "acts": [
+    {
+      "id": "find",
+      "from": "search"
+    },
+    {
+      "id": "tow",
+      "from": "tow",
+      "radio": [
+        "vet-wr-back-tow"
+      ]
+    },
+    {
+      "id": "escort",
+      "from": "escort",
+      "radio": [
+        "vet-wr-back-escort"
+      ]
+    }
+  ],
+  "meet": "ferrum-beacon",
+  "call": [
+    "mar-wr-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "ferrum-beacon-respawn",
+    "facing": "ferrum-belt",
+    "radio": [
+      "mar-wr-hello",
+      "vet-wr-plan"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "tow"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "cistern",
+      "model": "tank",
+      "place": "old-cistern"
+    }
+  ],
+  "respawn": "ferrum-beacon-respawn",
+  "phases": [
+    {
+      "id": "search",
+      "scan": "old-cistern",
+      "during": [
+        {
+          "at": 60,
+          "radio": [
+            "mar-wr-hint"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "old-cistern",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-wr-found"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tow",
+      "tow": "cistern",
+      "respawn": "old-cistern",
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "mule-end",
+            "who": "player"
+          },
+          {
+            "towing": "cistern"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "hide": "cistern"
+        },
+        {
+          "radio": [
+            "bru-wr-load",
+            "bru-wr-go"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escort",
+      "movers": [
+        {
+          "id": "mule",
+          "ship": "mule",
+          "team": "junta",
+          "route": "mule-back",
+          "throttle": 0.4,
+          "pilot": "bru"
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "mule-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 5,
+          "radio": [
+            "vet-wr-distract"
+          ],
+          "once": true
+        },
+        {
+          "at": 28,
+          "radio": [
+            "bru-me-slow"
+          ],
+          "once": true
+        },
+        {
+          "at": 45,
+          "radio": [
+            "p3-me-chat",
+            "p5-me-chat"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "spotted": "mule"
+      },
+      "onFail": {
+        "radio": [
+          "bru-me-seen",
+          "vet-me-again"
+        ],
+        "backTo": "escort"
+      },
+      "doneWhen": {
+        "arrived": "mule"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "bru-wr-done",
+            "vet-wr-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 4,
+        "module": "long-cable"
+      }
+    }
+  ]
+}

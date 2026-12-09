@@ -1,0 +1,121 @@
+{
+  "id": "deaf-capsule",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "just-in-case"
+    ]
+  },
+  "length": "short",
+  "minutes": [
+    3,
+    5
+  ],
+  "meet": "ferrum-beacon",
+  "call": [
+    "mar-dc-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "ferrum-beacon-respawn",
+    "facing": "ferrum-belt",
+    "radio": [
+      "mar-dc-hello",
+      "vet-dc-scanner"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "tow"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "capsule",
+      "model": "capsule",
+      "place": "deaf-capsule"
+    }
+  ],
+  "respawn": "ferrum-beacon-respawn",
+  "phases": [
+    {
+      "id": "search",
+      "scan": "deaf-capsule",
+      "during": [
+        {
+          "at": 25,
+          "radio": [
+            "vet-dc-warmer"
+          ],
+          "once": true
+        },
+        {
+          "at": 80,
+          "radio": [
+            "mar-dc-hint"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "deaf-capsule",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-dc-found",
+            "mar-dc-alive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tow",
+      "tow": "capsule",
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "ferrum-beacon",
+            "who": "player"
+          },
+          {
+            "towing": "capsule"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "hide": "capsule"
+        },
+        {
+          "radio": [
+            "mar-dc-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 2,
+        "module": "junta-scanner"
+      }
+    }
+  ]
+}

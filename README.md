@@ -69,7 +69,11 @@ doble, la pintura mat, el torn del cable, la caixa de la bodega i dos canons mé
 **Encàrrecs** (una per nau nova): *Aire en caixes* (Mula, Rovell), *Respiradors* (Cigonya, Rovell), *El dipòsit
 perdut* (Escarabat, Rovell), *Correu urgent* (Falzia, far, contra rellotge), *Ulls a l'escull* (Mussol, far, sigil),
 *Fibló* (Vespa, Moll 7, després de «El pas»), *La Tortuga* (Moll 7), *El pas tapat* (Escarabat, Rovell, després del dipòsit: balises i un tap de roques, a canonades) i *Antenes* (far, amb canons: tres antenes de la Kessel damunt de
-l'escull, després de la drassana).
+l'escull, després de la drassana). I sis de tipus diferents: *La Mula de la Bru* (Rovell, escorta: les patrulles no
+l'han de veure, i te les has d'endur tu), *La càpsula sorda* (far, l'escàner: més calent, més fred), *Qui arriba
+primer* (far, una carrera pel corredor contra un correu de la Kessel), *Abans que se les begui* (far, caixes que la
+xucladora mare estira cap a l'embut), *Tornar coixa* (Rovell, la nau s'avaria a mig camí: sense turbo ni creuer) i *La
+ruta de l'aigua* (far, llarga, per actes: trobar una cisterna, remolcar-la i escortar la Mula).
 
 - **1 · Quatre anys després** (`quatre-anys`): la intro acaba amb la Bessona sortint del Moll 7, i es continua
   volant: seguir la Cantimplora pels anells del corredor de la Confraria fins al far de Ferrum, sense cap pregunta (per

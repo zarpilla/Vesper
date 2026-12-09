@@ -1,0 +1,113 @@
+{
+  "id": "corridor-race",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "rovell"
+    ]
+  },
+  "length": "short",
+  "minutes": [
+    2,
+    3
+  ],
+  "meet": "cantimplora-exit",
+  "call": [
+    "mar-cr-call"
+  ],
+  "presentation": {
+    "place": "ferrum-corridor",
+    "size": 400
+  },
+  "start": {
+    "place": "cantimplora-exit",
+    "facing": "ferrum-corridor",
+    "radio": [
+      "mar-cr-hello",
+      "kessel-cr-claim"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "cantimplora-exit",
+  "phases": [
+    {
+      "id": "line",
+      "doneWhen": {
+        "zone": "ferrum-corridor",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "kessel-cr-go"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "race",
+      "rings": "ferrum-corridor",
+      "movers": [
+        {
+          "id": "rival",
+          "ship": "guard-chaser",
+          "team": "draga",
+          "route": "ferrum-corridor",
+          "throttle": 0.66,
+          "pilot": "kessel"
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "mar-cr-push"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "arrived": "rival"
+      },
+      "onFail": {
+        "radio": [
+          "kessel-cr-won",
+          "mar-cr-again"
+        ],
+        "backTo": "line"
+      },
+      "doneWhen": {
+        "rings": "ferrum-corridor"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "mar-cr-done",
+            "kessel-cr-lost"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 2,
+        "module": "tuned-engine"
+      }
+    }
+  ]
+}

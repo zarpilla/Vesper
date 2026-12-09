@@ -1,0 +1,21 @@
+{
+  "title": "Bru's Mule",
+  "summary": "Bru is hauling water from Rust Station to the Lighthouse in the Mule, and the route goes past a Kessel patrol. The Mule can't hide: if they see her, she turns back. Fly ahead and, if you have to, let them see you instead, so they chase you.",
+  "tagline": "A Mule full of water and a patrol in the way.",
+  "objectives": {
+    "escort": "Escort the Mule to the Lighthouse. Don't let a patrol see her: if you must, show yourself and lead them away"
+  },
+  "radio": {
+    "bru-me-call": "{callsign}, Bru here. I'm taking water to the Lighthouse in the Mule, and they say there are lanterns on the way. Coming with me?",
+    "bru-me-hello": "The Mule's full and slow. I can't turn fast, and I can hide even less.",
+    "control-me-patrol": "Rust to {callsign}: two Kessel patrols are circling halfway along. They carry lanterns.",
+    "vet-me-distract": "If a lantern swings towards the Mule, get in front of it. Let them chase you: you're faster.",
+    "bru-me-slow": "Coming, coming. The Mule has two speeds: slow and stopped.",
+    "p3-me-chat": "Patrol 3. Nothing in sight. Like every day. Like every night.",
+    "p5-me-chat": "If a Mule comes by, what do we do? ...Joking. We do what the bridge says.",
+    "bru-me-seen": "They've seen me! I'm turning back, I won't get through with a lantern on me.",
+    "vet-me-again": "Again. This time go ahead and draw them off before she gets there.",
+    "bru-me-done": "Lighthouse! The water's here, and the Mule's in one piece. I owe you something. Don't know what, but I owe you.",
+    "vet-me-done": "You were the lantern this time. Nice work."
+  }
+}

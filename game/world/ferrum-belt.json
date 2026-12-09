@@ -1,6 +1,13 @@
 {
   "_": "El cinturó de Ferrum: el far, el corredor de la Confraria, l'Estació Rovell, la Cantimplora i les roques. I el que s'hi troba volant (vegeu vol/src/descobertes.ts): `corners` (els racons: un repte, game/corners/<id>.json, que comença al lloc), `drops` (les gotes: es recullen passant-hi a tocar) i `recordings` (les gravacions: E, i la ràdio les diu; el text a game/text/<idioma>/recordings/<id>.json), `sights` (coses que només cal veure de prop: compten com a prova d'un fil, game/threads/) `lighthouses` (els fars apagats de la Confraria vella: s'hi atraca i s'encenen, i destapen al mapa la zona de `reveals`), `controls` (els controls de la Kessel: patrullen un dels `posts`, i canvien de lloc a cada missió feta) i `storms` (tempestes de pols: cada `every` segons en dura `lasts`; hi tapen la vista i l'escàner).",
   "places": {
+    "mule-start": {"pos": [-1700, -175, -1270], "radius": 90},
+    "mule-guards": {"pos": [-880, -80, -660], "radius": 160},
+    "mule-end": {"pos": [-110, 0, -80], "radius": 90},
+    "deaf-capsule": {"pos": [-960, -40, 262], "radius": 45},
+    "old-cistern": {"pos": [884, 66, 640], "radius": 45},
+    "limp-drop": {"pos": [628, -40, -980], "radius": 60},
+    "limp-guards": {"pos": [-850, 40, -900], "radius": 150},
     "ferrum-beacon": {"pos": [0, 0, 0], "radius": 220},
     "ferrum-approach": {"pos": [60, 40, 1300], "radius": 50},
     "ferrum-beacon-respawn": {"pos": [30, 20, 260], "radius": 50},
@@ -54,6 +61,8 @@
     }
   ],
   "routes": [
+    {"id": "mule-run", "points": [[-1660, -170, -1240], [-1380, -140, -1030], [-1100, -110, -820], [-880, -80, -660], [-640, -55, -480], [-420, -30, -310], [-230, -10, -170], [-110, 0, -80]]},
+    {"id": "mule-back", "points": [[-110, 0, -80], [-230, -10, -170], [-420, -30, -310], [-640, -55, -480], [-880, -80, -660], [-1100, -110, -820], [-1380, -140, -1030], [-1660, -170, -1240]]},
     {
       "id": "ferrum-corridor",
       "turn": true,
@@ -81,7 +90,7 @@
       "width": 900,
       "height": 260,
       "lane": 180,
-      "avoid": [{"place": "sis-signal", "r": 70}],
+      "avoid": [{"place": "sis-signal", "r": 70}, {"place": "deaf-capsule", "r": 45}, {"place": "old-cistern", "r": 45}],
       "big": {"chance": 0.1, "min": 22, "range": 20},
       "small": {"min": 4, "range": 12}
     },

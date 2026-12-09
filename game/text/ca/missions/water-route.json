@@ -1,0 +1,35 @@
+{
+  "title": "La ruta de l'aigua",
+  "summary": "Al cinturó hi ha una cisterna vella de la Confraria, plena d'aigua, que fa anys que no troba ningú. Busca-la amb l'escàner, porta-la fins on t'espera la Bru, i acompanya la Mula fins a Rovell passant per les patrulles.",
+  "tagline": "Trobar-la, portar-la i acompanyar-la.",
+  "acts": {
+    "find": "La cisterna",
+    "tow": "El remolc",
+    "escort": "La Mula"
+  },
+  "objectives": {
+    "search": "Busca la cisterna amb l'escàner, al cinturó de Ferrum",
+    "tow": "Enganxa-la (E) i porta-la on t'espera la Bru, a prop del far",
+    "escort": "Acompanya la Mula de la Bru fins a Rovell. Que cap patrulla la vegi"
+  },
+  "objects": {
+    "cistern": {
+      "name": "Cisterna vella",
+      "phrase": "la cisterna"
+    }
+  },
+  "radio": {
+    "mar-wr-call": "{callsign}, he trobat una cosa als papers vells del far: una cisterna d'aigua que es va perdre al cinturó. Plena.",
+    "mar-wr-hello": "No té balisa: només la trobaràs amb l'escàner. La Bru t'esperarà amb la Mula per endur-se-la a Rovell.",
+    "vet-wr-plan": "Tres coses: trobar-la, portar-la i acompanyar la Bru. Si vols, pots parar entre l'una i l'altra.",
+    "mar-wr-hint": "Als papers diu «a llevant, entre dues roques germanes». No sé quines són germanes.",
+    "vet-wr-found": "Aquí és! Sona plena. Enganxa-la, que la Bru t'espera a prop del far.",
+    "vet-wr-back-tow": "On érem? Ah, sí: la cisterna, a remolc, fins a la Bru.",
+    "bru-wr-load": "Ja la tinc a la Mula. Pesa com una promesa.",
+    "bru-wr-go": "Ara a Rovell. Ja saps com va: jo a poc a poc, i tu, de llanterna.",
+    "vet-wr-distract": "Les mateixes patrulles de l'altra vegada. Vés per davant, i que et vegin a tu, no a ella.",
+    "vet-wr-back-escort": "Tornem-hi: la Bru surt cap a Rovell. Tu, al davant.",
+    "bru-wr-done": "Rovell! Aigua per a tot el barri de baix, i una cisterna vella que torna a servir.",
+    "vet-wr-done": "Això ha estat llarg. M'ha agradat."
+  }
+}

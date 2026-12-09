@@ -298,5 +298,12 @@
     "jobAt": "Encàrrec · {station}",
     "sim": "Simulador",
     "skip": "Clica o prem una tecla per saltar"
+  },
+  "scan": {
+    "signal": "Escàner {bars} · {trend}",
+    "warmer": "més calent",
+    "colder": "més fred",
+    "still": "igual",
+    "here": "és aquí!"
   }
 }

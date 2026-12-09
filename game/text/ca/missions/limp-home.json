@@ -1,0 +1,20 @@
+{
+  "title": "Tornar coixa",
+  "summary": "Porta un recanvi al far mut, a l'altra banda del cinturó. Fàcil. Però a la tornada la nau fa un soroll que no hauria de fer: sense turbo ni creuer, i a poc a poc, has de tornar a Rovell passant per on hi ha una patrulla.",
+  "tagline": "Anar és fàcil. Tornar, no tant.",
+  "objectives": {
+    "deliver": "Porta el recanvi al far mut (a l'altra banda del cinturó)",
+    "limp": "La nau s'ha avariat: torna a Rovell a poc a poc (sense turbo ni creuer) i aterra a qualsevol plataforma. Hi ha una patrulla pel camí"
+  },
+  "radio": {
+    "control-lh-call": "Rovell a {callsign}: el far mut necessita un recanvi. És un encàrrec curt, de veritat.",
+    "control-lh-hello": "El far mut és cap al sud del cinturó. Deixa-li la caixa a prop i torna.",
+    "mar-lh-thanks": "Rebut! Aquest far fa anys que no diu res; ara potser dirà alguna cosa.",
+    "vet-lh-bang": "{callsign}, què ha estat aquest soroll? No m'agrada aquest soroll.",
+    "vet-lh-what": "El turbo és mort, i el creuer també. Torna cap a Rovell a poc a poc. A poc a poc de veritat.",
+    "vet-lh-slow": "Hi ha una patrulla a prop del camí de Rovell. Amb aquesta velocitat no la deixaràs enrere: que no et vegi. Vigila les llanternes al radar.",
+    "control-lh-wait": "Rovell a {callsign}: et tenim al radar. Et deixem la plataforma oberta, i la Vet ja té les eines.",
+    "vet-lh-song": "Si vols, et canto una cançó. Així no se't fa tan llarg. ...D'acord, no.",
+    "vet-lh-fixed": "Ja ets a casa. Deixa'm la nau una hora. Bé, una nit."
+  }
+}
