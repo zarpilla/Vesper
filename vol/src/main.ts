@@ -3142,6 +3142,19 @@ class Game {
     }
   }
 
+  /** Fregar una paret: es treu la velocitat que hi entra, i sona (de tant en tant) un frec. */
+  private lastScrape = 0;
+  private scrape(n: THREE.Vector3, into: number) {
+    const p = this.player;
+    p.vel.addScaledVector(n, into);
+    p.speed *= 0.995;
+    if (p.cruising) this.stopCruise(t('ui.game.cruise.crashed'));
+    if (this.now - this.lastScrape > 0.5) {
+      this.lastScrape = this.now;
+      this.so.crash(false);
+    }
+  }
+
   private collide() {
     const p = this.player;
     const coupled = [...this.hoses.values()].some((m) => m.attached !== null);
@@ -3166,10 +3179,16 @@ class Game {
       this.bump(n, true, 12);
     }
     // L'estació i la Draga: a poc a poc (a dins del moll) no fa mal.
+    // De cara, xoc (frena i, de pressa, fa mal); de biaix, la nau llisca per la paret: només perd la part de la
+    // velocitat que hi anava a dins (si no, fregant una paret quedava enganxada, frenant a cada fotograma).
     for (const so of this.world.solids) {
       const sp = p.speed;
       const n = so.push(p.pos, p.spec.radius);
-      if (n) this.bump(n, sp > 30, Math.min(30, 6 + sp * 0.12));
+      if (!n) continue;
+      const into = -p.vel.dot(n);
+      if (into <= 0) continue;
+      if (into > 25 || into > p.vel.length() * 0.5) this.bump(n, sp > 30, Math.min(30, 6 + sp * 0.12));
+      else this.scrape(n, into);
     }
     for (const pl of this.world.planets) {
       if (this.atm.state === 'entering' && pl.id === 'tebia') continue;
