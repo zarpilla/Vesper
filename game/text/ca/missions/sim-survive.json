@@ -1,0 +1,12 @@
+{
+  "title": "Supervivència",
+  "summary": "Drons de pràctica que no s'acaben: cada cop en surten més, i més seguits. No es poden abatre; com més aguantis, millor. S'acaba quan et deixen fora de combat.",
+  "objectives": {
+    "survive": "Aguanta tant com puguis"
+  },
+  "radio": {
+    "vet-sim-survive": "Aquesta no s'acaba: van sortint drons fins que et tomben. Tu aguanta.",
+    "vet-sim-survive-1": "Un minut. Ara en surten més.",
+    "vet-sim-survive-2": "Dos minuts! Això ja és volar de debò."
+  }
+}

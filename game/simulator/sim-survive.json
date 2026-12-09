@@ -1,0 +1,59 @@
+{
+  "id": "sim-survive",
+  "season": "simulator",
+  "number": 8,
+  "simulator": {
+    "gold": 180,
+    "silver": 120,
+    "bronze": 60,
+    "merit": 1,
+    "survival": true
+  },
+  "start": {
+    "place": "sim-survive",
+    "facing": "sim-survive-watch",
+    "radio": [
+      "vet-sim-survive"
+    ]
+  },
+  "ship": {
+    "level": 1
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "weapons": true,
+  "respawn": "sim-survive",
+  "phases": [
+    {
+      "id": "survive",
+      "endless": {
+        "first": 3,
+        "every": 20,
+        "min": 8,
+        "faster": 1.5,
+        "grow": 2,
+        "max": 10,
+        "distance": 700
+      },
+      "during": [
+        {
+          "at": 60,
+          "radio": [
+            "vet-sim-survive-1"
+          ]
+        },
+        {
+          "at": 120,
+          "radio": [
+            "vet-sim-survive-2"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

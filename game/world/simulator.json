@@ -17,7 +17,9 @@
     "sim-tow-goal": {"pos": [-1280, 1660, -1300], "radius": 90},
     "sim-sting": {"pos": [0, 2400, -400], "radius": 50},
     "sim-sting-watch": {"pos": [0, 2400, -900], "radius": 50},
-    "sim-sting-drones": {"pos": [0, 2400, -1500], "radius": 120}
+    "sim-sting-drones": {"pos": [0, 2400, -1500], "radius": 120},
+    "sim-survive": {"pos": [1800, 2300, 1400], "radius": 50},
+    "sim-survive-watch": {"pos": [1800, 2300, 900], "radius": 50}
   },
   "routes": [
     {

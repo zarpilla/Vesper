@@ -1,0 +1,12 @@
+{
+  "title": "Survival",
+  "summary": "Practice drones that never stop: more and more of them, faster and faster. They can't be shot down; the longer you last, the better. It ends when they knock you out.",
+  "objectives": {
+    "survive": "Last as long as you can"
+  },
+  "radio": {
+    "vet-sim-survive": "This one doesn't end: drones keep coming until they take you down. Just hold on.",
+    "vet-sim-survive-1": "One minute. More of them now.",
+    "vet-sim-survive-2": "Two minutes! Now that's real flying."
+  }
+}

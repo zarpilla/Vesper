@@ -140,6 +140,7 @@
     "untried": "Per provar",
     "medals": "Medalles",
     "medalTimes": "or {gold} · plata {silver} · bronze {bronze}",
+    "medalSurvive": "aguanta {bronze} bronze · {silver} plata · {gold} or",
     "best": "El teu millor",
     "goldGives": "L'or dona",
     "meritOwned": "mèrit +{n} (ja el tens)",

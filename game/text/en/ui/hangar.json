@@ -140,6 +140,7 @@
     "untried": "Not tried",
     "medals": "Medals",
     "medalTimes": "gold {gold} · silver {silver} · bronze {bronze}",
+    "medalSurvive": "last {bronze} bronze · {silver} silver · {gold} gold",
     "best": "Your best",
     "goldGives": "Gold earns",
     "meritOwned": "merit +{n} (already yours)",

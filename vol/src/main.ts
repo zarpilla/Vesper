@@ -1202,6 +1202,16 @@ class Game {
         if (f) f.glowLight = THREE.MathUtils.clamp(v, 0, 100);
       },
       spawn: (type, from, tag, attitude) => this.spawn(type, from, tag, attitude),
+      spawnNear: (type, distance, tag) => {
+        // (les que ja l'han perduda se'n van: deixen lloc a les noves)
+        for (const s of this.ships.filter((x) => x.equip === 'draga' && x.brain instanceof HunterBrain && x.brain.lost)) {
+          this.effects.spawn(s.pos, '#ff6a5a', 20, 0.6, 1);
+          this.removeShip(s);
+        }
+        const dir = new THREE.Vector3(Math.random() - 0.5, (Math.random() - 0.5) * 0.6, Math.random() - 0.5).normalize();
+        this.spawn(type, '', tag, 'attack', this.player.pos.clone().addScaledVector(dir, distance));
+      },
+      hunters: (tag) => this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === tag && s.brain instanceof HunterBrain && !s.brain.lost).length,
       // (les guardes no compten: no es poden abatre; quan s'acaba la fase, se'n van)
       enemiesAlive: (tag) => this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === tag && s.kind !== 'guard' && !s.capped).length,
       clearEnemies: () => {
@@ -1298,8 +1308,8 @@ class Game {
    * Fa sortir una nau de la Draga. `guard` és una guarda qualsevol: el grup es barreja sol (vegeu `guardClass`);
    * `guard-chaser`, `guard-leader`, `guard-ram` o `guard-sentry`, una de concreta.
    */
-  private spawn(type: string, from: string, tag: number, attitude: 'attack' | 'watch' | 'patrol') {
-    const l = this.world.places[from]!;
+  private spawn(type: string, from: string, tag: number, attitude: 'attack' | 'watch' | 'patrol', at?: THREE.Vector3) {
+    const l = at ? { pos: at, radius: 30 } : this.world.places[from]!;
     const kind: Kind = type.startsWith('guard') ? 'guard' : 'siphon';
     const asked = type.slice('guard-'.length) as GuardClass;
     const gc = kind !== 'guard' ? undefined : GUARD_CLASSES.includes(asked) ? asked
@@ -3244,6 +3254,15 @@ class Game {
     }
     if (s === this.player) {
       this.deaths++;
+      // La supervivència del simulador s'acaba aquí: el temps aguantat és el resultat.
+      if (this.missionDef?.simulator?.survival && this.mission && this.completedAt === null) {
+        this.shake = 1.5;
+        s.cruising = false;
+        this.mission.done = true;
+        this.hud.objective(null);
+        this.finishMission();
+        return;
+      }
       this.shake = 1.5;
       s.cruising = false;
       const g = new THREE.Group();
@@ -3650,7 +3669,7 @@ class Game {
     if (this.missionDef) this.minHull = Math.min(this.minHull, p.alive ? p.hull / p.spec.hull : 0);
     this.hud.far(this.far.glowLight);
     // Els cronòmetres (només a les missions amb un límit de temps): el total i el del tram amb límit.
-    const timed = this.missionDef?.phases.some((f) => f.limit);
+    const timed = this.missionDef?.phases.some((f) => f.limit) || this.missionDef?.simulator?.survival;
     const total = (this.completedAt ?? this.now) - this.missionT0;
     this.hud.clock(timed && this.mission ? total : null, this.mission?.clock ?? null);
     const list: Marker[] = [];
@@ -3970,30 +3989,32 @@ class Game {
     $('hud').classList.add('hidden');
     $('endtitle').textContent = t(missionKey(m.id, 'title'));
     $('end').querySelector('.sub')!.textContent = t('ui.game.sim.sub');
-    const time = this.now - this.missionT0;
-    const med = medal(m, time);
     const s = m.simulator!;
+    const time = (s.survival ? (this.completedAt ?? this.now) : this.now) - this.missionT0;
+    const med = medal(m, time);
     const sc = this.sim?.cls;
     const licensed = this.passSim(m.id, med);
     const before = season.simulator?.[m.id];
     const rows: [string, string][] = [[t('ui.game.end.rows.time'), mmss(time)], [t('ui.game.sim.medal'), med ? MEDAL_NAME[med] : t('ui.game.sim.noMedal')]];
-    if (this.deaths) rows.push([t('ui.game.end.rows.capsules'), `${this.deaths}`]);
+    if (s.survival) rows[0] = [t('ui.game.sim.survived'), mmss(time)];
+    else if (this.deaths) rows.push([t('ui.game.end.rows.capsules'), `${this.deaths}`]);
+    const k = s.survival ? 'Survive' : '';
     let note =
       med === 'gold'
         ? t('ui.game.sim.gold')
         : med
-          ? t(med === 'silver' ? 'ui.game.sim.forGold' : 'ui.game.sim.forSilver', { time: mmss(med === 'silver' ? s.gold : s.silver) })
-          : t('ui.game.sim.forBronze', { time: mmss(s.bronze) });
+          ? t(med === 'silver' ? `ui.game.sim.forGold${k}` : `ui.game.sim.forSilver${k}`, { time: mmss(med === 'silver' ? s.gold : s.silver) })
+          : t(`ui.game.sim.forBronze${k}`, { time: mmss(s.bronze) });
     if (!TEST) {
       const order = ['bronze', 'silver', 'gold'];
-      const best = !before || time < before.time;
+      const best = !before || (s.survival ? time > before.time : time < before.time);
       const bestMedal = order.indexOf(med ?? '') > order.indexOf(before?.medal ?? '') ? med : (before?.medal ?? null);
       (season.simulator ??= {})[m.id] = { time: best ? time : before!.time, medal: bestMedal };
       if (med === 'gold' && before?.medal !== 'gold' && s.merit) {
         season.merit += s.merit;
         rows.push([t('ui.game.end.rows.merit'), `+${s.merit}`]);
       }
-      if (before) rows.push([t('ui.game.sim.best'), `${mmss(Math.min(time, before.time))}${best ? t('ui.game.sim.newBest') : ''}`]);
+      if (before) rows.push([t('ui.game.sim.best'), `${mmss(best ? time : before.time)}${best ? t('ui.game.sim.newBest') : ''}`]);
       if (sc) {
         const need = licenseSims(sc);
         if (need.includes(m.id) && (licensed || !hasLicense(season, sc)))

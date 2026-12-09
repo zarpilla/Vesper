@@ -1024,7 +1024,7 @@ export class Hangar {
       cap.append(el('span', `medalla ${done?.medal ?? 'cap'}`, done?.medal ? MEDAL_NAME[done.medal] : done ? t('ui.hangar.sim.noMedal') : t('ui.hangar.sim.untried')));
       c.append(cap, el('h3', '', t(missionKey(m.id, 'title'))), el('p', '', t(missionKey(m.id, 'summary'))));
       const dl = el('dl');
-      dl.append(el('dt', '', t('ui.hangar.sim.medals')), el('dd', '', t('ui.hangar.sim.medalTimes', { gold: mmss(s.gold), silver: mmss(s.silver), bronze: mmss(s.bronze) })));
+      dl.append(el('dt', '', t('ui.hangar.sim.medals')), el('dd', '', t(s.survival ? 'ui.hangar.sim.medalSurvive' : 'ui.hangar.sim.medalTimes', { gold: mmss(s.gold), silver: mmss(s.silver), bronze: mmss(s.bronze) })));
       if (done) dl.append(el('dt', '', t('ui.hangar.sim.best')), el('dd', '', mmss(done.time)));
       if (needs.includes(m.id) && !hasLicense(tp, cls))
         dl.append(el('dt', '', t('ui.hangar.sim.forLicense')), el('dd', '', t(fetes.includes(m.id) ? 'ui.hangar.sim.licenseDone' : 'ui.hangar.sim.licenseTodo', { ship: shipName(cls) })));

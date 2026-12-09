@@ -53,6 +53,7 @@ export const CORNERS = Object.values(import.meta.glob('../../game/corners/*.json
 export function medal(m: Mission, time: number): Medal | null {
   const s = m.simulator;
   if (!s) return null;
+  if (s.survival) return time >= s.gold ? 'gold' : time >= s.silver ? 'silver' : time >= s.bronze ? 'bronze' : null;
   return time <= s.gold ? 'gold' : time <= s.silver ? 'silver' : time <= s.bronze ? 'bronze' : null;
 }
 

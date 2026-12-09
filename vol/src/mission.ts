@@ -154,6 +154,8 @@ export interface Phase {
   next?: string;
   end?: boolean;
   waves?: Wave[];
+  /** Onades que no s'acaben (el mode supervivència del simulador): vegeu `Endless`. */
+  endless?: Endless;
   during?: During[];
   failWhen?: Cond;
   /** On tornes de la càpsula durant aquesta fase (si no, el `respawn` de la missió). */
@@ -166,6 +168,22 @@ export interface Phase {
   limit?: { seconds: number; radio?: string[] };
   onFail?: { radio?: string[]; effects?: Effect[]; backTo: string };
   onEnd?: Effect[];
+}
+
+/**
+ * Onades de guardes que no s'acaben: la primera als `first` segons, i després cada `every` segons, que es van escurçant
+ * `faster` segons per onada fins a `min`. Cada onada en porta una més cada `grow` onades (comença amb una). Surten a
+ * `distance` metres de la jugadora, en una direcció qualsevol, i ja saben on és. Mai n'hi ha més de `max` alhora; les que
+ * la perden se'n van (i deixen lloc a les noves).
+ */
+export interface Endless {
+  first: number;
+  every: number;
+  min: number;
+  faster: number;
+  grow: number;
+  max: number;
+  distance: number;
 }
 
 /**
@@ -208,9 +226,9 @@ export interface Mission {
   summary: string;
   /**
    * Un repte del simulador (game/simulador/): els temps de les medalles, en segons. No compta a la temporada; l'or, el
-   * primer cop, dona `merit`.
+   * primer cop, dona `merit`. Amb `survival`, el temps és el que s'aguanta (més és millor), i s'acaba quan et destrueixen.
    */
-  simulator?: { gold: number; silver: number; bronze: number; merit?: number };
+  simulator?: { gold: number; silver: number; bronze: number; merit?: number; survival?: boolean };
   /** Un racó del món (game/corners/): el mòdul que dona el primer cop, i el temps per fer-ho «net». */
   corner?: { module?: string; gold: number };
   /**
@@ -262,6 +280,10 @@ export interface MissionHost {
   spawn(type: string, from: string, tag: number, attitude: 'attack' | 'watch' | 'patrol'): void;
   enemiesAlive(tag: number): number;
   clearEnemies(): void;
+  /** Una guarda que caça, a `distance` metres de la jugadora (les onades sense fi). */
+  spawnNear(type: string, distance: number, tag: number): void;
+  /** Quantes guardes d'aquest intent cacen encara (les que l'han perduda, se'n van). */
+  hunters(tag: number): number;
   radio(ids: string[]): void;
   objective(textKey: string | null): void;
   reward(r: { credits?: number; merit?: number; module?: string }): void;
@@ -306,6 +328,8 @@ export class MissionRunner {
   /** Cada vegada que comença (o torna a començar) una fase, un número nou: les naus d'aquell intent. */
   private run = 0;
   private wavesSpawned = new Set<number>();
+  /** Les onades sense fi: quantes n'han sortit, i quan surt la següent (segons de la fase). */
+  private endless = { k: 0, next: 0 };
   private duringFired = new Set<number>();
   /** Les ràdios `once` ja dites (`fase:índex`): no s'esborra en tornar a començar una fase. */
   private readonly onceFired = new Set<string>();
@@ -384,6 +408,7 @@ export class MissionRunner {
     this.run++;
     this.host.newPhase(this.run);
     this.wavesSpawned.clear();
+    this.endless = { k: 0, next: this.def.phases[i]?.endless?.first ?? 0 };
     this.duringFired.clear();
     this.interactions.clear();
     this.measures.clear();
@@ -474,6 +499,13 @@ export class MissionRunner {
       this.wavesSpawned.add(i);
       for (const [type, n] of Object.entries(o.ships)) for (let k = 0; k < n; k++) this.host.spawn(type, o.from, this.run, o.attitude ?? 'attack');
     });
+    const e = f.endless;
+    if (e && this.phaseTime >= this.endless.next) {
+      const n = Math.min(1 + Math.floor(this.endless.k / e.grow), e.max - this.host.hunters(this.run));
+      for (let k = 0; k < n; k++) this.host.spawnNear('guard', e.distance, this.run);
+      this.endless.next += Math.max(e.min, e.every - this.endless.k * e.faster);
+      this.endless.k++;
+    }
     f.during?.forEach((d, i) => {
       if (this.duringFired.has(i)) return;
       const ok = d.when ? this.test(d.when) : this.phaseTime >= (d.at ?? 0);
