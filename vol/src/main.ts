@@ -33,7 +33,7 @@ import { So } from './so';
 import { applyStaticText, character, has, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
 import { EscortBrain, GuideBrain, HunterBrain, leadPoint, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel } from './ships';
 import type { BrainCtx, Kind, Ship } from './ships';
-import { World, glowSprite } from './world';
+import { World, glowSprite, sphereSeg, type Solid } from './world';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
 import { CornerMark, Find } from './troballes';
@@ -3178,6 +3178,8 @@ class Game {
       cam.position.addScaledVector(p.vel, dt);
       cam.position.lerp(off, 1 - Math.exp(-dt * 8));
       cam.quaternion.slerp(p.obj.quaternion, 1 - Math.exp(-dt * 6));
+      // (dins d'un moll, la Draga o la drassana: si hi ha una paret entre la nau i la càmera, la càmera s'hi acosta)
+      this.keepCameraOut(p.pos, cam.position);
     } else if (this.capsule) {
       const a = this.now * 0.35;
       const c = this.capsule.mesh.position;
@@ -3192,6 +3194,50 @@ class Game {
     const fov = 68 + (p.boosting ? 12 : 0) + (p.cruising ? 18 : Math.min(1, p.speed / p.spec.maxSpeed) * 4);
     cam.fov += (fov - cam.fov) * (1 - Math.exp(-dt * 4));
     cam.updateProjectionMatrix();
+  }
+
+  private readonly camRay = new THREE.Raycaster();
+  private readonly camMeshes = new Map<Solid, THREE.Mesh[]>();
+  private readonly camSphere = new THREE.Sphere();
+
+  /**
+   * Si hi ha geometria (les malles dels sòlids: molls, la Draga, la drassana) entre la nau i la càmera, acosta la
+   * càmera a la nau, per davant del primer tall. Es mira en tots dos sentits: les cares només es veuen d'un costat.
+   */
+  private keepCameraOut(ship: THREE.Vector3, cam: THREE.Vector3) {
+    const len = ship.distanceTo(cam);
+    if (len < 1) return;
+    const dir = cam.clone().sub(ship).divideScalar(len);
+    let near = len;
+    for (const so of this.world.solids) {
+      if (!sphereSeg(ship, cam, so.centre, so.radius + 50)) continue;
+      let meshes = this.camMeshes.get(so);
+      if (!meshes) {
+        meshes = [];
+        so.obj.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (!m.isMesh || !m.geometry) return;
+          const mats = Array.isArray(m.material) ? m.material : [m.material];
+          if (mats.every((x) => x.transparent && x.opacity < 0.6 || x.depthWrite === false)) return;
+          if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+          meshes!.push(m);
+        });
+        this.camMeshes.set(so, meshes);
+      }
+      for (const m of meshes) {
+        if (!m.visible) continue;
+        this.camSphere.copy(m.geometry.boundingSphere!).applyMatrix4(m.matrixWorld);
+        if (!sphereSeg(ship, cam, this.camSphere.center, this.camSphere.radius)) continue;
+        for (const back of [false, true]) {
+          if (back) this.camRay.set(cam, dir.clone().negate());
+          else this.camRay.set(ship, dir);
+          this.camRay.far = len;
+          const hit = this.camRay.intersectObject(m, false)[0];
+          if (hit) near = Math.min(near, back ? len - hit.distance : hit.distance);
+        }
+      }
+    }
+    if (near < len) cam.copy(ship).addScaledVector(dir, Math.max(0.6, near - 1.2));
   }
 
   private updateHud() {
