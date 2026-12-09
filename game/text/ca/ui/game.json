@@ -146,6 +146,7 @@
     "withMission": "{place} · {mission}",
     "hose": "La mànega de la Cantimplora",
     "ring": "Anell {n} de {total}",
+    "pieceTaken": "Peça {n} de {total}",
     "surface": "{planet} · entra a l'atmosfera",
     "mark": "Fita · {name}"
   },

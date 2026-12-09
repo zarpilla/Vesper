@@ -146,6 +146,7 @@
     "withMission": "{place} · {mission}",
     "hose": "The Canteen's hose",
     "ring": "Ring {n} of {total}",
+    "pieceTaken": "Part {n} of {total}",
     "surface": "{planet} · enter the atmosphere",
     "mark": "Marker · {name}"
   },

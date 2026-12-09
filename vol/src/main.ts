@@ -1736,6 +1736,9 @@ class Game {
     if (taken) {
       this.effects.spawn(taken, '#ffd166', 30, 0.5, 1.2);
       this.so.piece();
+      // (quantes en portes: les peces són lluny les unes de les altres)
+      this.hud.banner(t('ui.game.dest.pieceTaken', { n: pieces!.taken, total: pieces!.total }));
+      this.bannerFins = this.now + 2.5;
     }
     this.updateTow(dt, f.interact);
     const hoseWarning = this.updateHose(dt);
