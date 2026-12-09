@@ -12,6 +12,7 @@
  */
 import * as THREE from 'three';
 import { quality } from './quality';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { instance, markers, materialsNamed, planetTex } from './models';
 import { t } from './text';
 import systemJson from '../../game/world/system.json';
@@ -687,14 +688,48 @@ export class Far {
  * obert que hi gira al voltant (no batega: sense referències al costat, un anell que creix i es fa petit fa semblar que
  * acceleres i frenes); els passats s'apaguen.
  */
+/** Els materials compartits de les portes dels passadissos (vegeu `Route`). */
+let gateMats: { frame: THREE.MeshStandardMaterial; pod: THREE.MeshStandardMaterial; band: THREE.MeshStandardMaterial } | null = null;
+const numberTex = new Map<number, THREE.CanvasTexture>();
+
+/** El número d'una porta, pintat en una placa (crema sobre fosc, com els rètols del moll). */
+function gateNumber(n: number): THREE.CanvasTexture {
+  let tex = numberTex.get(n);
+  if (tex) return tex;
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#1c1828';
+  g.fillRect(0, 0, 128, 128);
+  g.strokeStyle = '#7ef0d0';
+  g.lineWidth = 8;
+  g.strokeRect(8, 8, 112, 112);
+  g.fillStyle = '#e8f6ff';
+  g.font = 'bold 84px sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(String(n), 64, 70);
+  tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  numberTex.set(n, tex);
+  return tex;
+}
+
+/**
+ * Un passadís de la Confraria: portes de debò posades a l'espai (un marc d'acer de vuit cares, quatre balises amb llum,
+ * vuit llums de menta a la cara i el número a dalt). A la porta que toca, els llums s'encenen en seqüència i els arcs
+ * giren; les que ja has passat s'apaguen. Les de dins d'un moll (`inside`) no tenen marc: la boca del moll fa de porta.
+ */
 export class Route {
   readonly group = new THREE.Group();
   readonly points: THREE.Vector3[];
   passed = 0;
   /** La velocitat màxima per passar un anell (a les aproximacions d'atracada); si es passa més de pressa, no compta. */
   vmax = Infinity;
-  private readonly rings: THREE.Mesh[] = [];
-  private readonly mats: THREE.MeshBasicMaterial[] = [];
+  private readonly rings: THREE.Group[] = [];
+  /** Per porta: la franja de dins, els llums de la cara (en ordre) i els de les balises. */
+  private readonly lights: { lip: THREE.MeshBasicMaterial; studs: THREE.InstancedMesh | null; caps: THREE.MeshBasicMaterial }[] = [];
+  private readonly col = new THREE.Color();
   /** Els arcs que giren: un de gran i un de petit, en sentits contraris, a l'anell que toca. */
   private readonly arcs = new THREE.Group();
   private readonly arcA: THREE.Mesh;
@@ -709,26 +744,85 @@ export class Route {
   private readonly natural: THREE.Quaternion[] = [];
   private readonly aim = new THREE.Object3D();
   private readonly tmp = new THREE.Vector3();
+  private static readonly MINT = new THREE.Color('#7ef0d0');
+  private static readonly OFF = new THREE.Color('#2a3a40');
 
-  /** `radius`: la mida dels anells (els de la drassana, petits, per passar per les comportes). */
-  constructor(readonly id: string, points: THREE.Vector3[], readonly radius = Route.RADIUS) {
+  /**
+   * `radius`: la mida dels anells (els de la drassana, petits, per passar per les comportes). `inside`: les portes que són
+   * dins d'un moll (sense marc).
+   */
+  constructor(readonly id: string, points: THREE.Vector3[], readonly radius = Route.RADIUS, inside: boolean[] = []) {
     this.points = points;
-    const geo = new THREE.TorusGeometry(radius, radius < 12 ? 0.7 : 1.3, 8, 40);
+    gateMats ??= {
+      frame: new THREE.MeshStandardMaterial({ color: '#5d5878', roughness: 0.55, metalness: 0.3, flatShading: true }),
+      pod: new THREE.MeshStandardMaterial({ color: '#d9d3ee', roughness: 0.45, metalness: 0.1, flatShading: true }),
+      band: new THREE.MeshStandardMaterial({ color: '#f6ce46', roughness: 0.5, flatShading: true }),
+    };
+    const M = gateMats;
+    const small = radius < 12;
+    const th = small ? 0.55 : Math.max(0.9, radius * 0.06);
+    // El marc: un octàgon (les cares planes a dalt i a baix), de secció quadrada.
+    const frameGeo = new THREE.TorusGeometry(radius + th, th, 4, 8).rotateZ(Math.PI / 8);
+    const lipGeo = new THREE.TorusGeometry(radius, th * 0.28, 4, 8).rotateZ(Math.PI / 8);
+    const podR = th * 1.5, podL = th * 5;
+    const podGeo = new THREE.CylinderGeometry(podR, podR * 0.8, podL, 8).rotateX(Math.PI / 2);
+    const bandGeo = new THREE.CylinderGeometry(podR * 1.04, podR * 1.04, podL * 0.22, 8).rotateX(Math.PI / 2);
+    const capGeo = new THREE.SphereGeometry(podR * 0.55, 8, 6);
+    const studGeo = new THREE.BoxGeometry(th * 0.9, th * 0.9, th * 0.5);
+    const plateGeo = new THREE.PlaneGeometry(th * 4.2, th * 4.2);
     points.forEach((p, i) => {
-      const mat = new THREE.MeshBasicMaterial({ color: '#7ef0d0', transparent: true, opacity: 0.5 });
-      const ring = new THREE.Mesh(geo, mat);
+      const ring = new THREE.Group();
       ring.position.copy(p);
+      const lip = new THREE.MeshBasicMaterial({ color: '#7ef0d0', transparent: true, opacity: 0.5 });
+      ring.add(new THREE.Mesh(lipGeo, lip));
+      let studs: THREE.InstancedMesh | null = null;
+      const caps = new THREE.MeshBasicMaterial({ color: '#ff5a4a' });
+      if (!inside[i]) {
+        // (cada porta són poques malles: les peces d'un mateix material, juntes; els llums, instàncies)
+        const at = (g: THREE.BufferGeometry, x: number, y: number, z = 0) => g.clone().translate(x, y, z);
+        const mast = new THREE.BoxGeometry(th * 0.7, th * 2.4, th * 0.7).translate(0, radius + th * 2.3, 0);
+        ring.add(new THREE.Mesh(mergeGeometries([frameGeo, mast]), M.frame));
+        // Vuit llums a cada cara, un a cada vèrtex de l'octàgon (la seqüència va en el sentit de les agulles).
+        studs = new THREE.InstancedMesh(studGeo, new THREE.MeshBasicMaterial(), 16);
+        const mtx = new THREE.Matrix4();
+        for (let k = 0; k < 8; k++) {
+          const a = Math.PI / 2 - (k * Math.PI) / 4 + Math.PI / 8;
+          [-th, th].forEach((z, j) => {
+            studs!.setMatrixAt(k * 2 + j, mtx.makeTranslation(Math.cos(a) * (radius + th), Math.sin(a) * (radius + th), z));
+            studs!.setColorAt(k * 2 + j, Route.MINT);
+          });
+        }
+        ring.add(studs);
+        // Quatre balises a les diagonals, amb una franja groga i un llum a la punta.
+        const pods: THREE.BufferGeometry[] = [], bands: THREE.BufferGeometry[] = [], tips: THREE.BufferGeometry[] = [];
+        for (let k = 0; k < 4; k++) {
+          const a = Math.PI / 4 + (k * Math.PI) / 2;
+          const x = Math.cos(a) * (radius + th * 2.2), y = Math.sin(a) * (radius + th * 2.2);
+          pods.push(at(podGeo, x, y));
+          bands.push(at(bandGeo, x, y));
+          tips.push(at(capGeo, x * 1.04, y * 1.04));
+        }
+        ring.add(new THREE.Mesh(mergeGeometries(pods), M.pod), new THREE.Mesh(mergeGeometries(bands), M.band), new THREE.Mesh(mergeGeometries(tips), caps));
+        // El número, a dalt, a les dues cares.
+        const plates = [-1, 1].map((z) => {
+          const g = plateGeo.clone();
+          if (z < 0) g.rotateY(Math.PI);
+          return g.translate(0, radius + th * 4.4, z * (th + 0.05));
+        });
+        ring.add(new THREE.Mesh(mergeGeometries(plates), new THREE.MeshBasicMaterial({ map: gateNumber(i + 1) })));
+      }
       // Cada anell mira cap al següent (l'últim, cap a l'anterior).
       const next = points[i + 1] ?? p.clone().add(p.clone().sub(points[i - 1] ?? p));
       ring.lookAt(next);
       this.natural.push(ring.quaternion.clone());
       this.group.add(ring);
       this.rings.push(ring);
-      this.mats.push(mat);
+      this.lights.push({ lip, studs, caps });
     });
-    const arcMat = new THREE.MeshBasicMaterial({ color: '#b8fff0', transparent: true, opacity: 0.85 });
-    this.arcA = new THREE.Mesh(new THREE.TorusGeometry(radius + (radius < 12 ? 1.8 : 3.2), 0.7, 6, 32, Math.PI * 0.9), arcMat);
-    this.arcB = new THREE.Mesh(new THREE.TorusGeometry(radius + (radius < 12 ? 1.8 : 3.2), 0.7, 6, 32, Math.PI * 0.9), arcMat);
+    const arcMat = new THREE.MeshBasicMaterial({ color: '#b8fff0', transparent: true, opacity: 0.6 });
+    const arcR = radius + (small ? 2.4 : th * 3.6);
+    this.arcA = new THREE.Mesh(new THREE.TorusGeometry(arcR, small ? 0.35 : 0.5, 4, 32, Math.PI * 0.9), arcMat);
+    this.arcB = new THREE.Mesh(new THREE.TorusGeometry(arcR, small ? 0.35 : 0.5, 4, 32, Math.PI * 0.9), arcMat);
     this.arcB.rotation.z = Math.PI;
     const arcs2 = new THREE.Group();
     arcs2.add(this.arcA, this.arcB);
@@ -759,13 +853,41 @@ export class Route {
     this.passed = 0;
   }
 
+  /** Pinta els llums d'una porta (el color del llum `k`, de 0 a 7; cada un és a les dues cares). */
+  private studs(m: THREE.InstancedMesh | null, color: (k: number) => THREE.Color) {
+    if (!m) return;
+    for (let k = 0; k < 8; k++) {
+      const c = color(k);
+      m.setColorAt(k * 2, c);
+      m.setColorAt(k * 2 + 1, c);
+    }
+    m.instanceColor!.needsUpdate = true;
+  }
+
   update(t: number) {
-    this.mats.forEach((m, i) => {
-      if (i < this.passed) m.opacity = 0.08;
-      else if (i === this.passed) {
-        m.opacity = 0.85;
-        m.color.set('#b8fff0');
-      } else m.opacity = i === this.passed + 1 ? 0.45 : 0.22;
+    if (!this.group.visible) return;
+    const blink = Math.sin(t * 5) > 0;
+    this.lights.forEach((l, i) => {
+      if (i < this.passed) {
+        l.lip.opacity = 0.06;
+        this.studs(l.studs, () => Route.OFF);
+        l.caps.color.set('#3a2024');
+      } else if (i === this.passed) {
+        l.lip.opacity = 0.75;
+        l.lip.color.set('#b8fff0');
+        // La seqüència: un llum que corre al voltant de la porta, amb una cua que s'apaga.
+        const head = (t * 9) % 8;
+        this.studs(l.studs, (k) => {
+          const d = (head - k + 8) % 8;
+          return this.col.copy(Route.OFF).lerp(Route.MINT, Math.max(0.25, 1 - d / 3)).multiplyScalar(d < 1 ? 1.6 : 1);
+        });
+        l.caps.color.set(blink ? '#ff6a5a' : '#5a2024');
+      } else {
+        const near = i === this.passed + 1;
+        l.lip.opacity = near ? 0.32 : 0.14;
+        this.studs(l.studs, () => this.col.copy(Route.OFF).lerp(Route.MINT, near ? 0.6 : 0.3));
+        l.caps.color.set(near ? '#c04a40' : '#6a2a28');
+      }
     });
     this.rings.forEach((ring, i) => {
       let goal = this.natural[i]!;
@@ -882,6 +1004,9 @@ export class World {
   private readonly spin: { mesh: THREE.InstancedMesh; i: number; pos: THREE.Vector3; q: THREE.Quaternion; sc: THREE.Vector3; dq: THREE.Quaternion }[] = [];
   private readonly rockMeshes: THREE.InstancedMesh[] = [];
   private readonly stationRings: THREE.Object3D[] = [];
+  /** Les boies de guia de cada estació (`guia_seq_*`, de la més propera a la boca a la més llunyana), i el camp de la boca. */
+  private readonly guideLights: THREE.MeshStandardMaterial[][][] = [];
+  private readonly fields: THREE.MeshBasicMaterial[] = [];
   /** Els drons de càrrega dels molls (el model de l'estació en té dos): van i vénen de la nau aterrada. */
   private readonly drones: { g: THREE.Group; home: THREE.Vector3; box?: THREE.Object3D; k: number }[] = [];
   /** La plataforma on hi ha una nau aterrada (la fa servir la feina dels drons); null si no n'hi ha cap. */
@@ -1063,7 +1188,9 @@ export class World {
       if (!st) return;
       const { mouth, fwd } = st;
       if (mj.approach) {
-        const route = new Route(mj.approach.route, mj.approach.along.map((k) => mouth.clone().addScaledVector(fwd, k).add(new THREE.Vector3(0, k < 0 ? -6 : 0, 0))));
+        // (més petits que la boca del moll, que fa 38 d'alt per dins; el de dins, sense marc: la boca fa de porta)
+        const along = mj.approach.along;
+        const route = new Route(mj.approach.route, along.map((k) => mouth.clone().addScaledVector(fwd, k).add(new THREE.Vector3(0, k < 0 ? -2 : 0, 0))), 15, along.map((k) => k < 0));
         this.scene.add(route.group);
         this.routes[route.id] = route;
       }
@@ -1509,6 +1636,25 @@ export class World {
       this.pads[`${id}-pad${k}`] = pad(markers(est, `pad${k}`)[0], at(`pad${k}`));
     }
     this.places[`${id}-mouth`] = { pos: mouth, radius: 30 };
+    // Les boies de guia: cada una té els seus materials (cal que siguin de la còpia, perquè cada estació va a part).
+    const seq: THREE.MeshStandardMaterial[][] = [];
+    est.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      const m = mesh.material as THREE.MeshStandardMaterial | undefined;
+      const k = m?.name ? /^guia_seq_[be](\d)$/.exec(m.name) : null;
+      if (!k || !m) return;
+      const own = m.clone();
+      mesh.material = own;
+      (seq[+k[1]!] ??= []).push(own);
+    });
+    if (seq.length) this.guideLights.push(seq);
+    // El camp d'aire de la boca: una tela de menta, molt fluixa, que tremola una mica (es travessa volant).
+    const fieldMat = new THREE.MeshBasicMaterial({ color: '#7ef0d0', transparent: true, opacity: 0.05, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const field = new THREE.Mesh(new THREE.PlaneGeometry(106, 42), fieldMat);
+    field.position.copy(mouth).addScaledVector(fwd, -1.5);
+    field.quaternion.copy(est.quaternion);
+    s.add(field);
+    this.fields.push(fieldMat);
     // Els drons de càrrega: cada un amb les seves peces (cos, llum, rotors, caixa) en un grup, per poder-lo moure.
     const parts = new Map<number, THREE.Object3D[]>();
     est.traverse((o) => {
@@ -1568,6 +1714,15 @@ export class World {
     for (const r of Object.values(this.routes)) r.update(t);
     for (const p of Object.values(this.pieces)) if (p.group.visible) p.update(dt);
     for (const a of this.stationRings) a.rotation.y += dt * 0.05;
+    // Les boies de guia s'encenen en seqüència cap a la boca (la més llunyana primer), i el camp tremola.
+    for (const seq of this.guideLights) {
+      const head = (t * 2.2) % (seq.length + 2);
+      seq.forEach((ms, k) => {
+        const on = Math.max(0, 1 - Math.abs(head - (seq.length - 1 - k)));
+        for (const m of ms) m.emissiveIntensity = 0.35 + on * 2.2;
+      });
+    }
+    for (const f of this.fields) f.opacity = 0.045 + Math.sin(t * 3.1) * 0.012 + Math.sin(t * 7.7) * 0.006;
     // Els drons: si hi ha una nau aterrada al seu moll, li treuen la càrrega (baixen buits, se'n tornen amb una caixa).
     for (const d of this.drones) {
       const w = this.dockWork && this.dockWork.pad.distanceTo(d.home) < 220 ? this.dockWork : null;

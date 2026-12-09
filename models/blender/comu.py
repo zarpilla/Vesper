@@ -286,6 +286,26 @@ def text(name, s, size, mat, loc, rot, depth=0.05, parent='root'):
     return _to_mesh(name, o, mat, parent)
 
 
+def join(prefixes):
+    """Ajunta en una sola peça les peces petites que comencen per algun d'aquests prefixos i tenen el mateix material i
+    el mateix pare (menys peces al joc: menys crides de dibuix). Els modificadors s'apliquen abans."""
+    groups = {}
+    for o in list(bpy.context.scene.objects):
+        if o.type != 'MESH' or o in CUTTERS or not any(o.name.startswith(p) for p in prefixes):
+            continue
+        key = (o.parent.name if o.parent else '', tuple(m.name for m in o.data.materials))
+        groups.setdefault(key, []).append(o)
+    for objs in groups.values():
+        if len(objs) < 2:
+            continue
+        for o in objs:
+            for m in list(o.modifiers):
+                with bpy.context.temp_override(object=o, active_object=o):
+                    bpy.ops.object.modifier_apply(modifier=m.name)
+        with bpy.context.temp_override(active_object=objs[0], selected_editable_objects=objs, selected_objects=objs):
+            bpy.ops.object.join()
+
+
 def finish(name, ao_distance=1.2, cam_dir=(-1.0, 1.0, 0.55), lens=50, cam_target=(0, 0, 0)):
     """Aplica els modificadors, cou l'oclusió ambiental als colors dels vèrtexs i exporta el .glb (i el render)."""
     scene = bpy.context.scene

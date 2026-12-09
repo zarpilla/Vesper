@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from comu import begin, bevel, box, xoc, disc, finish, group, lathe, marker, material, paleta, sphere, text, tube  # noqa: E402
+from comu import begin, bevel, box, xoc, disc, finish, group, join, lathe, marker, material, paleta, sphere, text, tube  # noqa: E402
 
 begin('Estacio')
 P = paleta()
@@ -96,7 +96,12 @@ xoc('moll_fons', (cx, Y0 + G / 2, cz), (X1 - X0, G, Z1 - Z0))
 box('moll_dins_e', (X1 - G - 0.3, cy, cz), (0.5, Y1 - Y0 - 6, Z1 - Z0 - 2 * G), NEGRE, 0)
 box('moll_dins_b', (X0 + G + 0.3, cy, cz), (0.5, Y1 - Y0 - 6, Z1 - Z0 - 2 * G), NEGRE, 0)
 for k in range(5):
-    box(f'moll_llum{k}', (cx, Y0 + 14 + k * 20, Z1 - G - 0.4), (70, 2.4, 0.6), SOSTRE, 0)
+    # Una carcassa fosca amb la placa de llum una mica enfonsada, i les dues abraçadores que la pengen del sostre.
+    yl = Y0 + 14 + k * 20
+    box(f'moll_llum_carcassa{k}', (cx, yl, Z1 - G - 0.9), (72, 4.2, 1.4), NEGRE, 0.15)
+    box(f'moll_llum{k}', (cx, yl, Z1 - G - 1.65), (70, 2.4, 0.2), SOSTRE, 0)
+    for x in (-30, 0, 30):
+        box(f'moll_llum_abraç{k}{x}', (cx + x, yl, Z1 - G - 0.9), (1.2, 4.6, 1.8), GRIS, 0.1)
 # El marc de la boca, amb ratlles de perill.
 for k in range(22):
     t = k / 22
@@ -107,6 +112,24 @@ for k in range(22):
 for s, m in ((-1, BAB), (1, EST)):
     for k in range(6):
         sphere(f'llum_boca{s}{k}', (s * (X1 - 1), Y1 + 0.8, Z0 + 4 + k * 8), 1.2, m, 1)
+# El marc de la boca: un bastidor gruixut que sobresurt, amb les portes del moll plegades a dalt (obertes: el moll
+# té camp d'aire) i els pistons que les mouen.
+MB = 3.2
+for s in (-1, 1):
+    box(f'marc_boca{s}', (s * (X1 + MB / 2 - 1), Y1 + 2.4, cz), (MB, 6, Z1 - Z0 + 2 * MB), GRIS, 0.3)
+box('marc_boca_d', (cx, Y1 + 2.4, Z1 + MB / 2 - 1), (X1 - X0 + 2 * MB, 6, MB), GRIS, 0.3)
+box('marc_boca_t', (cx, Y1 + 2.4, Z0 - MB / 2 + 1), (X1 - X0 + 2 * MB, 6, MB), GRIS, 0.3)
+for k in range(7):
+    # Les fulles de la porta, plegades com una persiana dins la caixa de dalt.
+    box(f'porta_fulla{k}', (cx, Y1 - 3 - k * 1.5, Z1 + 2.6 + (k % 2) * 0.5), (X1 - X0 - 6, 1.2, 4.2), (FOSC, GRIS)[k % 2], 0.1)
+box('porta_caixa', (cx, Y1 - 6, Z1 + 5.4), (X1 - X0 + 2, 14, 2.2), CASC, 0.3)
+for s in (-1, 1):
+    tube(f'piston{s}', [(s * (X1 - 6), Y1 + 3.4, Z1 + 4.4), (s * (X1 - 6), Y1 + 3.4, Z1 - 3.6)], 0.9, ACER)
+    box(f'piston_cos{s}', (s * (X1 - 6), Y1 + 3.4, Z1 + 6.2), (2.6, 2.6, 4), FOSC, 0.15)
+# Els emissors del camp d'aire, a les dues bandes de la boca (el joc hi posa el camp, que es veu una mica).
+for s in (-1, 1):
+    for k in range(5):
+        box(f'emissor{s}{k}', (s * (X1 - 2.4), Y1 - 0.4, Z0 + 7 + k * 8), (1.2, 1.4, 3.4), JUNTA, 0)
 # Les tres plataformes, amb el número a terra i un anell de llum menta.
 for i, x in enumerate((32, 0, -32)):
     y, z = 64, Z0 + G
@@ -118,11 +141,20 @@ for i, x in enumerate((32, 0, -32)):
 for k, (x, y) in enumerate(((-46, 34), (-44, 44), (46, 30), (45, 100), (-46, 104))):
     box(f'caixa_moll{k}', (x, y, Z0 + G + 3), (6, 6, 6), (AVIS, ROVELL, GRIS)[k % 3], 0.3)
 # Fora, els pals de guia de l'aproximació (vermells a babord, verds a estribord, mirant cap a dins).
+# Són boies que suren soles (amb uns propulsors per quedar-se al lloc), i els llums s'encenen en seqüència cap a la
+# boca: el material de cada una es diu `guia_seq_<banda><k>` (k = 0, la més propera), i el joc el fa parpellejar.
 for k in range(5):
     y = Y1 + 30 + k * 34
-    for s, m in ((-1, BAB), (1, EST)):
-        tube(f'guia{s}{k}', [(s * 48, Y1, cz + 30 - k * 0.5), (s * 48, y, cz + 2)], 0.5, ACER)
-        sphere(f'guia_llum{s}{k}', (s * 48, y, cz + 2), 2, m, 1)
+    for s, base in ((-1, '#ff4a4a'), (1, '#4aff9a')):
+        side = 'b' if s < 0 else 'e'
+        llum = material(f'guia_seq_{side}{k}', base, 0.4, 0, base, 3)
+        x, z = s * 48, cz + 2
+        lathe(f'guia{s}{k}', [(0, -3.2), (1.4, -3.2), (1.9, -2.4), (1.9, 1.6), (1.2, 2.4), (0, 2.4)], GRIS, (x, y, z), 8, up=True)
+        lathe(f'guia_franja{s}{k}', [(1.95, -0.6), (1.95, 0.6)], AVIS, (x, y, z), 8, up=True)
+        lathe(f'guia_lent{s}{k}', [(0, 0), (1.1, 0), (1.1, 1.2), (0.7, 2), (0, 2.1)], llum, (x, y, z + 2.3), 8, up=True)
+        for a in (0, 2 * math.pi / 3, 4 * math.pi / 3):
+            box(f'guia_propulsor{s}{k}{a:.1f}', (x + math.cos(a) * 2.2, y + math.sin(a) * 2.2, z - 2.6), (0.8, 0.8, 1.4), FOSC, 0.05)
+        disc(f'guia_fletxa{s}{k}', (x - s * 1.95, y, z - 0.6), 0.9, llum, facing='-Y', segs=3)
 marker('boca_moll', (0, Y1, cz))
 
 # ─── El moll per dins: que s'entengui que és un moll de càrrega (res al camí de la boca a les plataformes) ─────
@@ -144,7 +176,21 @@ box('fons_panell', (0, YI + 2.6, cz), (36, 1.2, ZC - ZF), NEGRE, 0.2)
 YF = YI + 3.2
 box('control_marc', (0, YF + 0.6, ZC - 7), (44, 1.2, 7.4), NEGRE, 0.3)
 box('control_rotul_fons', (0, YF + 0.7, ZC - 12.2), (14, 1, 3.4), NEGRE, 0.2)
-box('control_vidre', (0, YF + 1.3, ZC - 7), (42, 0.3, 5.6), FINESTRA, 0)
+# La cabina del control sobresurt de la paret: a dins, la llum càlida del fons, les consoles i tres persones (sense
+# vidre que les tapi: els muntants del davant fan de finestra).
+CY, CZ = YF + 4, ZC - 7
+box('control_cabina_terra', (0, CY, CZ - 3.2), (42, 7, 0.8), NEGRE, 0.1)
+box('control_cabina_sostre', (0, CY, CZ + 3.2), (42, 7, 0.8), NEGRE, 0.1)
+box('control_fons_llum', (0, YF + 1.3, CZ), (42, 0.3, 5.6), FINESTRA, 0)
+for x in range(-20, 21, 7):
+    box(f'control_muntant{x}', (x, CY + 3.4, CZ), (0.5, 0.5, 6.4), GRIS, 0)
+box('control_barana', (0, CY + 3.4, CZ - 1.3), (42, 0.4, 0.4), GRIS, 0)
+for k, x in enumerate((-12, -2, 9)):
+    # Una persona: el cos, el cap i una console davant amb la pantalla encesa.
+    box(f'control_persona{k}', (x, CY - 0.6, CZ - 1.6), (1.1, 0.7, 2.2), FOSC, 0.1, rot=(0, 0, (k - 1) * 0.3))
+    sphere(f'control_cap{k}', (x, CY - 0.6, CZ - 0.05), 0.48, NEGRE, 1)
+    box(f'control_console{k}', (x, CY + 1.6, CZ - 2.3), (3.2, 1.2, 1.2), GRIS, 0.1)
+    box(f'control_pantalla{k}', (x, CY + 1.2, CZ - 1.6), (2.6, 0.2, 1.1), JUNTA, 0)
 text('control_rotul', 'CONTROL', 2.2, SOSTRE, (0, YF + 1.4, ZC - 12.2), (math.pi / 2, 0, math.pi), depth=0.1)
 for i, x in enumerate((32, 0, -32)):
     # (lluminós sobre negre: la llum del moll toca de ple la paret del fons, i un número crema s'hi perdia)
@@ -189,6 +235,14 @@ for k, (x, y, w, d, h, m) in enumerate(((-45, 72, 6, 12, 5, ROVELL), (-45, 72, 6
 for k in range(6):
     x, y = 46 - (k % 2) * 2.4, 56 + (k // 2) * 2.4
     lathe(f'bido{k}', [(0, 3), (1.0, 3), (1.1, 2.8), (1.1, 0.2), (1.0, 0), (0, 0)], (JUNTA, ROVELL, ACER)[k % 3], (x, y, ZF), 10, up=True)
+# Etiquetes de càrrega: franges i lletres (de la Confraria, i d'aigua per a les estacions de la Lluna Tèbia).
+for k, (x, y, w, d, h, lab) in enumerate(((-45, 72, 6, 12, 5, 'AIGUA'), (45, 80, 6, 12, 5, 'PECES'), (45, 112, 6, 8, 5, 'FRÀGIL'))):
+    z = ZF + h / 2
+    sx = 1 if x < 0 else -1
+    box(f'etiqueta_fons{k}', (x + sx * (w / 2 + 0.05), y, z), (0.1, d * 0.7, 1.8), CREMA, 0)
+    text(f'etiqueta{k}', lab, 1.1, NEGRE, (x + sx * (w / 2 + 0.12), y, z), (math.pi / 2, 0, sx * math.pi / 2), depth=0.02)
+    for dy in (-d / 2 + 0.6, d / 2 - 0.6):
+        box(f'contenidor_cantell{k}{dy}', (x, y + dy, z), (w + 0.1, 0.5, h + 0.1), FOSC, 0)
 box('carreto', (-22, 40, ZF + 1), (4, 6, 1.4), AVIS, 0.15)
 box('carreto_carrega', (-22, 40, ZF + 2.6), (3.4, 4, 1.8), GRIS, 0.15)
 # El nom de l'estació, damunt la boca.
@@ -203,5 +257,10 @@ box('coll_moll', (0, 10, -71), (30, 22, 30), GRIS, 0.6)
 box('anunci', (0, 27, -10), (44, 2, 18), KESSEL, 0.2)
 text('anunci_t1', 'AIRE KESSEL', 5, CREMA, (0, 28.3, -6), (math.pi / 2, 0, math.pi), depth=0.2)
 text('anunci_t2', 'PLUJA A FUTURS', 3.6, CREMA, (0, 28.3, -14), (math.pi / 2, 0, math.pi), depth=0.2)
+
+# Les peces petites que van juntes, d'una sola peça (per material).
+join(['guia', 'moll_llum', 'emissor', 'porta_fulla', 'piston', 'control_', 'contenidor_cantell', 'etiqueta', 'fin_pal',
+      'fin_anell', 'perill_', 'llum_boca', 'socol', 'costella', 'tira', 'pad1_llum', 'pad2_llum', 'pad3_llum', 'pad1_guia',
+      'pad2_guia', 'pad3_guia', 'retol_pad', 'canonada', 'bido', 'braç', 'grua_', 'marc_boca'])
 
 finish('estacio', ao_distance=18.0, cam_dir=(1.0, 1.4, 0.5), lens=35)

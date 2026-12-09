@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 
 /** Materials que no es gasten: llums, flames, vidres, pantalles. */
-const SKIP = /flama|llum|vidre|finestra|^ull$|bombetes|kessel_anunci|aire_robat|tira_llum/;
+const SKIP = /flama|llum|guia_seq|vidre|finestra|^ull$|bombetes|kessel_anunci|aire_robat|tira_llum/;
 /** Materials de metall nu (no tenen pintura per descolorir ni per saltar). */
 const METAL = /^(acer|fosc|junta|ferro|rovell.*|negre_moll|formigo|terra_moll|placa)$/;
 /** Models que no volen: no tenen ratlles de vol ni sutge de motor. */

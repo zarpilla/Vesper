@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
 
-from comu import begin, bevel, box, disc, finish, group, lathe, marker, material, paleta, sphere, tube, xoc  # noqa: E402
+from comu import begin, bevel, box, disc, finish, group, lathe, marker, material, paleta, sphere, text, tube, xoc  # noqa: E402
 
 root = begin('Far')
 P = paleta()
@@ -94,6 +94,25 @@ for k, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
 for k in range(11):
     t = k / 11
     box(f'pad_perill{k}', (-11 + 22 * (t + 0.5 / 11), PY - 10.6, PZ + 0.02), (22 / 11 - 0.1, 0.8, 0.12), AVIS if k % 2 else DARK, 0)
+# Més detall a la plataforma: plaques del terra, anelles d'amarrar, pals amb llum a les cantonades, la lletra del far
+# pintada, i una gelosia per sota que l'aguanta.
+for k in range(4):
+    a = math.pi / 4 + k * math.pi / 2
+    box(f'pad_placa{k}', (math.cos(a) * 5.6, PY + math.sin(a) * 5.6, PZ + 0.04), (6.6, 6.6, 0.1), STEEL, 0.02,
+        rot=(0, 0, a))
+for k in range(8):
+    a = k * math.pi / 4
+    lathe(f'pad_amarra{k}', [(0.5, 0), (0.7, 0.2), (0.5, 0.4)], STEEL, (math.cos(a) * 9.4, PY + math.sin(a) * 9.4, PZ + 0.02), 8, up=True)
+for k, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
+    lathe(f'pad_pal{k}', [(0, 0), (0.25, 0), (0.25, 2.6), (0, 2.6)], STEEL, (sx * 10.2, PY + sy * 10.2, PZ - 0.1), 6, up=True)
+for x in (-10.6, 10.6):
+    for k in range(5):
+        box(f'pad_barana_pal{x}{k}', (x, PY - 8 + k * 4, PZ + 0.8), (0.2, 0.2, 1.6), STEEL, 0)
+    box(f'pad_barana{x}', (x, PY, PZ + 1.6), (0.25, 16.4, 0.25), AVIS, 0)
+text('pad_lletra', 'F', 5, CASC, (0, PY - 4.8, PZ + 0.1), (0, 0, math.pi), depth=0.05)
+for sx in (-1, 1):
+    tube(f'pad_gelosia{sx}', [(sx * 9, PY - 9, PZ - 1.4), (sx * 2, PY, PZ - 5), (sx * 9, PY + 9, PZ - 1.4)], 0.35, STEEL)
+    tube(f'pad_gelosia_t{sx}', [(-9, PY + sx * 9, PZ - 1.4), (0, PY + sx * 2, PZ - 5), (9, PY + sx * 9, PZ - 1.4)], 0.35, STEEL)
 marker('pad', (0, PY, PZ + 3))
 xoc('pal', (0, 0, -2), (9, 9, 96))
 xoc('base', (0, 0, -58), (14, 14, 22))
