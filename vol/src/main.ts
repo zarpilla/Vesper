@@ -1624,18 +1624,26 @@ class Game {
     const m = TEST ?? this.acceptedMission;
     // Una partida nova comença amb la intro (el vídeo), que acaba amb la Bessona sortint del Moll 7: i es continua
     // volant, a la primera missió. El primer hangar és el del far, en acabar-la (amb l'indicatiu i el regal de la Vet).
-    if (!TEST && this.newGame && m) {
-      if (!this.introView) {
+    // (si la primera missió es va quedar a mitges, p. ex. en recarregar la pàgina, es torna a començar: anar a buscar la
+    // Cantimplora, lluny, no s'entén)
+    const first = !TEST && m === MISSIONS[0] && !season.done.length && !season.station;
+    if (first && m) {
+      if (this.newGame && !this.introView) {
         this.introView = true;
         $('hud').classList.add('hidden');
         this.state = 'intro';
         this.intro.play(() => this.start());
         return;
       }
+      this.introView = true;
       this.state = 'game';
       this.input.reset();
       this.startTrip(m);
-      return this.fly(m, true);
+      this.fly(m, true);
+      // (ja s'ha volat: si es recarrega, ja no és una partida nova, i la intro no torna a sortir)
+      season.pos = [this.player.pos.x, this.player.pos.y, this.player.pos.z];
+      saveSeasonFlag();
+      return;
     }
     if (TEST) return this.fly(TEST, true);
     const p = this.player;
@@ -2250,7 +2258,10 @@ class Game {
       }
       this.leavingFrom = null;
     }
-    if (d > Game.APPROACH) {
+    // Sense missió que demani aterrar, el raig de la plataforma de l'estació (per anar a l'hangar) només t'agafa si
+    // l'encares: passar a prop d'una estació no t'ha de frenar ni omplir la pantalla d'indicacions.
+    const wanted = this.approach || !!findCond(this.fq, 'land') || d < 40 || p.forward().dot(dir) > 0.5;
+    if (d > Game.APPROACH || !wanted) {
       this.approach = false;
       mat.opacity = 0.1;
       return null;
