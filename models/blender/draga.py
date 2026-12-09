@@ -117,11 +117,41 @@ for k in range(5):
 for k in range(5):
     y = HY0 + 14 + k * 12
     box(f'h_ratlla{k}', (cx + 8, y, HZ0 + G + 0.1), (14, 0.8, 0.2), AVIS, 0)
-# La vàlvula mestra: una roda grossa al fons, damunt d'un tub que puja cap als dipòsits.
-tube('mestra_tub', [(HX1 - G, -6, HZ0 + 10), (HX1 - G - 2, -6, HZ1 - 6), (HX1 + 20, -6, TOP)], 3, ACER)
-lathe('mestra_roda', [(7, -1), (8.4, -1), (8.4, 1), (7, 1)], VALV, (HX1 - G - 3, -6, HZ0 + 14), 16, rot=(0, 0, math.pi / 2))
+# La vàlvula mestra: una roda grossa al fons, damunt d'un col·lector on arriben els tubs dels dipòsits (de dalt).
+MX, MY, MZ = HX1 - G - 3, -6, HZ0 + 14
+box('mestra_col', (HX1 - G - 1.5, MY, MZ), (3, 26, 12), ACER, 0.4)
+for k, dy in enumerate((-10, -3.5, 3.5, 10)):
+    tube(f'mestra_tub{k}', [(HX1 - G - 1.5, MY + dy, MZ + 6), (HX1 - G - 2.2, MY + dy, HZ1 - 5), (HX1 + 20, MY + dy * 1.6, TOP)], 1.9, ACER)
+    # Un manòmetre per tub: la cara clara i l'agulla vermella.
+    lathe(f'mano{k}', [(0, 0), (1.7, 0), (1.7, 0.5), (0, 0.5)], CREMA, (HX1 - G - 2.4, MY + dy, MZ + 10.5), 14,
+          rot=(0, 0, math.pi / 2))
+    box(f'mano_ag{k}', (HX1 - G - 2.95, MY + dy, MZ + 10.8), (0.15, 0.25, 1.4), VERMELL, 0, rot=(0.5 - k * 0.3, 0, 0))
+lathe('mestra_roda', [(9, -1.4), (11, -1.4), (11, 1.4), (9, 1.4)], VALV, (MX, MY, MZ), 20, rot=(0, 0, math.pi / 2))
+lathe('mestra_boixa', [(0, -2.2), (2.6, -2.2), (2.6, 2.2), (0, 2.2)], VALV, (MX, MY, MZ), 12, rot=(0, 0, math.pi / 2))
 for q in range(4):
-    box(f'mestra_radi{q}', (HX1 - G - 3, -6, HZ0 + 14), (1, 15, 1), VALV, 0, rot=(q * math.pi / 4, 0, 0))
+    box(f'mestra_radi{q}', (MX, MY, MZ), (1.4, 20, 1.4), VALV, 0, rot=(q * math.pi / 4, 0, 0))
+# Ratlles d'avís al voltant, i un focus al damunt: és el que es veu en entrar.
+for k in range(7):
+    box(f'mestra_avis{k}', (HX1 - G - 0.2, MY - 14 + k * 4.6, HZ0 + 1.6), (0.4, 2.3, 3), AVIS if k % 2 == 0 else FOSC, 0)
+box('mestra_focus', (HX1 - G - 6, MY, HZ1 - G - 0.4), (8, 8, 0.6), LLUM_H, 0)
+# El rètol de la casa, al fons.
+text('h_kessel', 'KESSEL S.A.', 4.2, CREMA, (HX1 - G - 0.3, 28, HZ1 - 12), (math.pi / 2, 0, -math.pi / 2), depth=0.3)
+box('h_kessel_fons', (HX1 - G - 0.1, 28, HZ1 - 12), (0.3, 30, 7), VERMELL, 0.1)
+# Tres guardes aparcades i apagades, a la banda de proa (lluny de la plataforma i de la mestra).
+for k, gy in enumerate((20, 33, 46)):
+    gx, gz = HX1 - 20, HZ0 + G + 3
+    box(f'h_guarda{k}', (gx, gy - 1, gz), (13, 3.4, 2.6), DRAGA2, 0.4)
+    box(f'h_guarda_ales{k}', (gx + 2, gy - 1, gz - 0.4), (6, 9.5, 0.5), FOSC, 0.2)
+    sphere(f'h_guarda_ull{k}', (gx - 6.8, gy - 1, gz + 0.3), 0.7, FOSC, 1)
+    box(f'h_guarda_calc{k}', (gx, gy - 1, gz - 2), (5, 1.2, 1.6), ACER, 0.1)
+    xoc(f'h_guarda{k}', (gx, gy - 1, gz), (14, 10, 4))
+# La cabina del capatàs, a dalt a la paret de proa: llum encès i una treballadora que mira.
+CY = HY1 - G - 3
+box('h_cabina', (HX1 - 14, CY, HZ1 - 9), (14, 5, 7), DRAGA2, 0.4)
+box('h_cabina_vidre', (HX1 - 14, CY - 2.6, HZ1 - 8.5), (12, 0.2, 4), FINESTRA, 0)
+lathe('h_treballadora', [(0, 0), (0.55, 0), (0.6, 1.6), (0.35, 1.9), (0, 1.9)], FOSC, (HX1 - 13, CY - 1.6, HZ1 - 11.4), 8, up=True)
+sphere('h_treballadora_cap', (HX1 - 13, CY - 1.6, HZ1 - 9.2), 0.38, FOSC, 1)
+xoc('h_cabina', (HX1 - 14, CY, HZ1 - 9), (14, 5, 7))
 marker('valvula_mestra', (HX1 - 14, -6, HZ0 + 12))
 disc('pad_hangar_base', (HX1 - 18, -30, HZ0 + G + 0.15), 8, FOSC, facing='+Z', segs=20)
 lathe('pad_hangar_anell', [(7.2, 0.25), (8.2, 0.25), (8.2, 0.1), (7.2, 0.1)], VERMELL, (HX1 - 18, -30, HZ0 + G), 20, up=True)
