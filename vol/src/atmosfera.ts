@@ -53,7 +53,7 @@ export interface AtmosphereHost {
   readonly how: string;
   follow(dt: number): void;
   shakeIt(k: number): void;
-  stopCruise(): void;
+  stopCruise(reason?: string): void;
   radio(now: number): void;
   /** En tornar a l'espai: l'objectiu de sempre. */
   restore(): void;
@@ -138,8 +138,18 @@ export class Atmosphere {
     }
     if (this.state === 'outside') {
       const d = p.pos.distanceTo(pl.pos);
-      if (!p.alive || !this.h.free || d > pl.r * 1.3) return false;
-      if (active || d < pl.r * 1.08) {
+      if (!p.alive || d > pl.r * 1.3) return false;
+      // El creuer no t'hi porta: s'atura abans de l'atmosfera si hi vas de cara (la ruta cap a una missió pot passar
+      // per la lluna). I no s'hi entra mai sense voler: només amb «Activa». A tocar de l'atmosfera, la nau hi rellisca.
+      const inward = pl.pos.clone().sub(p.pos).normalize();
+      if (p.cruising && p.forward().dot(inward) > 0.2) this.h.stopCruise(t('ui.world.atmosphere.cruiseStop', { planet: t(`planets.${MOON}`) }));
+      if (d < pl.r * 1.08) {
+        p.pos.copy(pl.pos).addScaledVector(inward, -pl.r * 1.08);
+        const vn = p.vel.dot(inward);
+        if (vn > 0) p.vel.addScaledVector(inward, -vn);
+      }
+      if (!this.h.free) return false;
+      if (active) {
         this.state = 'entering';
         this.t = 0;
         this.h.stopCruise();

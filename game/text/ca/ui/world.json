@@ -11,6 +11,7 @@
     "prototypeDry": "Prototip: la lluna seca (V)",
     "entry": "Entrada a l'atmosfera",
     "enterPrompt": "{planet} · {how} per entrar a l'atmosfera",
+    "cruiseStop": "Creuer aturat: la {planet} és al davant",
     "entering": "Entrant a l'atmosfera…",
     "objective": "Lluna Tèbia · aterra a la plataforma d'Alena",
     "crashed": "T'has estavellat: tornes a dalt",

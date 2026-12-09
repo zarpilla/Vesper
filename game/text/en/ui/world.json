@@ -11,6 +11,7 @@
     "prototypeDry": "Prototype: the dry moon (V)",
     "entry": "Atmospheric entry",
     "enterPrompt": "{planet} · {how} to enter the atmosphere",
+    "cruiseStop": "Cruise stopped: the {planet} is dead ahead",
     "entering": "Entering the atmosphere…",
     "objective": "Tepid Moon · land on the Alena pad",
     "crashed": "You crashed: back up you go",

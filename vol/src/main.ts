@@ -358,7 +358,7 @@ class Game {
       },
       follow: (dt) => this.updateCamera(dt),
       shakeIt: (k) => (this.shake = Math.min(1.2, Math.max(this.shake, k))),
-      stopCruise: () => this.stopCruise(null),
+      stopCruise: (reason) => this.stopCruise(reason ?? null),
       radio: (now) => this.radio.update(now),
       restore: () => this.restoreObjective(),
       landedPad: (seconds, active) => this.surfacePad(seconds, active),
