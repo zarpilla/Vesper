@@ -69,7 +69,8 @@
       "onEnd": [
         {
           "radio": [
-            "vet-d-valves"
+            "vet-d-valves",
+            "iri-d-tanks"
           ]
         }
       ]

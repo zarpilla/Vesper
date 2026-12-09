@@ -256,6 +256,8 @@ class Game {
   /** L'últim cop que una guarda l'ha vista de debò. */
   private viewAgo = -999;
   private lastAlarm = -999;
+  /** Quantes alarmes han sonat (per variar el que diu la Kessel). */
+  private alarms = 0;
   completedAt: number | null = null;
   rewards: { credits?: number; merit?: number; module?: string } = {};
   private capsule: { mesh: THREE.Group; until: number } | null = null;
@@ -1935,7 +1937,11 @@ class Game {
     this.views++;
     if (this.now - this.lastAlarm > 12) {
       this.lastAlarm = this.now;
-      this.radio.say(['kessel-alarm', 'vet-alarm'], true);
+      // (la Kessel no repeteix la mateixa frase a cada reintent; i a la Draga, la Vet diu on amagar-se: sota el buc)
+      const kessel = ['kessel-alarm', 'kessel-alarm-2', 'kessel-alarm-3'][this.alarms++ % 3]!;
+      const draga = this.world.places['draga'];
+      const atDraga = !!draga && this.player.pos.distanceTo(draga.pos) < draga.radius;
+      this.radio.say([kessel, atDraga ? 'vet-alarm-draga' : 'vet-alarm'], true);
       this.so.alarm();
       this.hud.banner(t('ui.game.alarm'));
       this.bannerFins = this.now + 1.6;
