@@ -3082,17 +3082,28 @@ class Game {
       return;
     }
     const m = this.missionDef;
-    const r = this.world.places[m?.respawn ?? 'ferrum-beacon-respawn']!;
+    // Una fase pot tenir el seu lloc de tornada (la fugida de «Vuit vàlvules»: a la boca de l'hangar, amb les guardes
+    // encara a sobre: si no, morir seria la manera més ràpida de fugir).
+    const phaseRespawn = this.mission?.current?.respawn;
+    const r = this.world.places[phaseRespawn ?? m?.respawn ?? 'ferrum-beacon-respawn']!;
     this.player.revive();
-    this.player.place(r.pos, m?.respawn ? this.world.places[m.start.facing]!.pos : this.far.ringPos.clone().add(new THREE.Vector3(0, 0, -400)));
+    // (si el lloc és davant d'una boca, mirant enfora)
+    const ent = phaseRespawn ? Object.values(this.world.entrances).find((e) => e.front.distanceTo(r.pos) < 1) : undefined;
+    const look = ent
+      ? r.pos.clone().multiplyScalar(2).sub(ent.mouth)
+      : m?.respawn ? this.world.places[m.start.facing]!.pos : this.far.ringPos.clone().add(new THREE.Vector3(0, 0, -400));
+    this.player.place(r.pos, look);
     this.player.speed = 30;
     this.rescues++;
-    this.lastSeen = this.now - 999;
+    // Si la fase demana amagar-se, el temps amagada compta des d'ara, i les guardes no se'n van.
+    const hiding = !!findCond(this.fq, 'hidden');
+    this.lastSeen = hiding ? this.now : this.now - 999;
     // Les guardes que la caçaven la perden. (si la fase demana guardes sense motors, no se'n van: sense guardes, la
     // fase no s'acabaria mai)
     const needGuards = !!findCond(this.fq, 'stunned') && this.stunned < (findCond(this.fq, 'stunned')?.stunned ?? 0);
     for (const s of this.ships) {
       if (!(s.brain instanceof HunterBrain)) continue;
+      if (hiding && phaseRespawn) continue;
       if (needGuards && s.equip === 'draga' && s.kind === 'guard') continue;
       const pt = this.patrols.get(s);
       if (pt) this.placePatrol(s, pt);

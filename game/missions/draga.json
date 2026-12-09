@@ -177,6 +177,7 @@
     },
     {
       "id": "flee",
+      "respawn": "draga-hangar",
       "waves": [
         {
           "at": 2,

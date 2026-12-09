@@ -148,6 +148,8 @@ export interface Phase {
   waves?: Wave[];
   during?: During[];
   failWhen?: Cond;
+  /** On tornes de la càpsula durant aquesta fase (si no, el `respawn` de la missió). */
+  respawn?: string;
   /**
    * Un temps límit que no fa tornar enrere: el cronòmetre de la fase (des del primer anell, si la fase en té; si no, des
    * que comença) es veu al HUD, i si passa de `seconds` la ràdio diu `radio` i la missió s'acaba sense recompensa (els
