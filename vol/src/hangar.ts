@@ -1096,22 +1096,54 @@ export class Hangar {
       const v = new THREE.Vector3();
       if (!this.crowdSide && this.figures.length) {
         this.camera.updateMatrixWorld();
-        const inside = (side: number) => SPOTS.filter(([x, z]) => {
-          v.set(x * side, 0.3, z).project(this.camera);
-          return v.x > -0.9 && v.x < 0.9 && v.y > -0.9 && v.y < 0.9;
-        }).length;
+        // (dins: el cap i els peus, amb marge perquè el nom hi càpiga sencer)
+        const mx = 1 - 90 / w, my = 1 - 40 / h;
+        // (quant en surt: 0 si hi cap sencera)
+        const out = (x: number, z: number) => [0.05, 0.75].reduce((sum, y) => {
+          v.set(x, y, z).project(this.camera);
+          return sum + Math.max(0, Math.abs(v.x) - mx) + Math.max(0, Math.abs(v.y) - my);
+        }, 0);
+        const fitsIn = (x: number, z: number) => out(x, z) === 0;
+        const inside = (side: number) => SPOTS.filter(([x, z]) => fitsIn(x * side, z)).length;
+        // (prou separades perquè els noms, a sobre del cap, no es trepitgin)
+        const head = (x: number, z: number) => {
+          v.set(x, 0.75, z).project(this.camera);
+          return [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h];
+        };
+        const apart = (a: number, b: number, x: number, z: number) => {
+          const [p1, q1] = head(a, b), [p2, q2] = head(x, z);
+          return Math.abs(p1 - p2) > 80 || Math.abs(q1 - q2) > 34;
+        };
         this.crowdSide = inside(1) >= inside(-1) ? 1 : -1;
+        // Cadascuna al seu lloc; si no s'hi veu sencera, a l'altre costat, i si tampoc, més a prop de la nau.
+        const taken: [number, number][] = [];
         this.figures.forEach((f, i) => {
-          const [x, z] = SPOTS[i]!;
-          f.fig.group.position.set(x * this.crowdSide, 0, z);
-          f.fig.group.rotation.y = Math.atan2(-x * this.crowdSide, -z) * 0.5 + 0.35 * this.crowdSide;
+          const [x0, z0] = SPOTS[i]!;
+          let at: [number, number] | null = null, best: [number, number] = [x0 * this.crowdSide, z0], worst = Infinity;
+          search: for (const k of [1, 0.85, 0.7, 0.6, 0.5])
+            for (const side of [this.crowdSide, -this.crowdSide]) {
+              const x = x0 * side * k, z = z0 * k;
+              if (!taken.every(([a, b]) => apart(a, b, x, z))) continue;
+              const o = out(x, z);
+              if (o === 0) {
+                at = [x, z];
+                break search;
+              }
+              if (o < worst) [worst, best] = [o, [x, z]];
+            }
+          at ??= best;
+          taken.push(at);
+          f.fig.group.position.set(at[0], 0, at[1]);
+          f.fig.group.rotation.y = Math.atan2(-at[0], -at[1]) * 0.5 + 0.35 * Math.sign(at[0] || 1) * -1;
         });
       }
       for (const f of this.figures) {
         f.fig.update(now / 1000);
         v.set(0, f.fig.top * HUMAN + 0.04, 0).add(f.fig.group.position).project(this.camera);
-        f.label.style.left = `${((v.x + 1) / 2) * w}px`;
-        f.label.style.top = `${((1 - v.y) / 2) * h}px`;
+        // (el nom, sempre dins de la vista, encara que ella no hi càpiga sencera)
+        const lw = f.label.offsetWidth / 2 + 4;
+        f.label.style.left = `${THREE.MathUtils.clamp(((v.x + 1) / 2) * w, lw, Math.max(lw, w - lw))}px`;
+        f.label.style.top = `${THREE.MathUtils.clamp(((1 - v.y) / 2) * h, 30, Math.max(30, h - 6))}px`;
       }
       this.renderer.render(this.scene, this.camera);
     }
