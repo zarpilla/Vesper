@@ -80,7 +80,7 @@
       "during": [
         {
           "when": {
-            "interaction": "draga-valve1"
+            "interactions": 1
           },
           "radio": [
             "iri-d-one"
@@ -88,7 +88,7 @@
         },
         {
           "when": {
-            "interaction": "draga-valve4"
+            "interactions": 4
           },
           "radio": [
             "kessel-d-pressure"
@@ -96,7 +96,7 @@
         },
         {
           "when": {
-            "interaction": "draga-valve6"
+            "interactions": 6
           },
           "radio": [
             "vet-d-rings"

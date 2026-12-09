@@ -3,7 +3,7 @@
  * fer-la avançar; el que passa al món (fer aparèixer naus, la ràdio, la llum dels fars) ho fa el joc (`MissionHost`).
  *
  * Les condicions tenen la mateixa forma que les del narrative-core (una clau principal diu de quin tipus són, i
- * `all`/`any`/`not` les combinen), amb les de l'espai: `zone`, `wavesDone`, `interaction`, `beaconLight`, `rings`,
+ * `all`/`any`/`not` les combinen), amb les de l'espai: `zone`, `wavesDone`, `interaction`, `interactions`, `beaconLight`, `rings`,
  * `pieces`, `measure`, `land`, `dock`, `hidden`, `towing` i `state`.
  */
 import type { Ability, Size } from './flota';
@@ -13,6 +13,8 @@ export type Cond =
   | { zone: string; who?: 'player' | 'anyone' }
   | { wavesDone: true }
   | { interaction: string }
+  /** Quantes feines (E) s'han fet en aquesta fase, siguin quines siguin (per a la ràdio: «la primera», «la quarta»). */
+  | { interactions: number }
   | { beaconLight: string; lessThan?: number; atLeast?: number }
   /** Els anells passats d'una ruta: tots, o `atLeast` tants. */
   | { rings: string; atLeast?: number }
@@ -413,6 +415,7 @@ export class MissionRunner {
     if ('not' in c) return !this.test(c.not);
     if ('zone' in c) return this.host.inZone(c.zone, c.who ?? 'anyone');
     if ('interaction' in c) return this.interactions.has(c.interaction);
+    if ('interactions' in c) return this.interactions.size >= c.interactions;
     if ('beaconLight' in c) {
       const v = this.host.beaconLight(c.beaconLight);
       return (c.lessThan === undefined || v < c.lessThan) && (c.atLeast === undefined || v >= c.atLeast);
