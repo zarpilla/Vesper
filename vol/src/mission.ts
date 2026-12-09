@@ -209,6 +209,8 @@ export interface Mission {
    */
   meet?: string;
   call?: string[];
+  /** La crida si ja hi vas amb una nau que hi serveix (sense «ves a buscar la nau»). */
+  callReady?: string[];
   start: { place: string; facing: string; radio?: string[]; effects?: Effect[] };
   /**
    * Les condicions de la nau: `level` per als bots i les guardes; `classes` (les naus que hi serveixen), `needs` (el que

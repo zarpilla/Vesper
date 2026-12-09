@@ -967,7 +967,7 @@ class Game {
       $('mtitle').textContent = t('ui.game.trip.title', { mission: act ? `${missionName(m)} · ${actName(m, act)}` : missionName(m) });
       this.hud.objective(this.markObjective() ?? t('ui.game.trip.objective', { place: t(`places.${this.meet(m)}`) }));
       // (una missió llarga que es reprèn no torna a trucar: en arribar, la ràdio diu la de l'acte)
-      if (m.call && !act) this.radio.say(m.call);
+      if (m.call && !act) this.radio.say(m.callReady && !whyNot(activeShip(season).cls, m.ship) ? m.callReady : m.call);
     } else {
       this.clearScene();
       $('mtitle').textContent = t('ui.game.trip.free');

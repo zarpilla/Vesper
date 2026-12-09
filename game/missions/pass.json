@@ -9,6 +9,10 @@
     "moll-pa-call",
     "vet-pa-call"
   ],
+  "callReady": [
+    "moll-pa-call-ready",
+    "vet-pa-call-ready"
+  ],
   "start": {
     "place": "reef-entrance",
     "facing": "gris-reef",
