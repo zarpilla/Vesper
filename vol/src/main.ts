@@ -1636,17 +1636,26 @@ class Game {
   readonly intro = new Intro();
   private pres: Presentation | null = null;
   private presT = 0;
-  /** Les missions que ja s'han presentat (en aquesta sessió): tornar-la a provar no la torna a presentar. */
+  /** Les missions que ja s'han presentat en aquesta sessió (a la temporada, també `season.presented`). */
   private readonly presented = new Set<string>();
+
+  private wasPresented(m: Mission) {
+    return this.presented.has(m.id) || (!TEST && !!season.presented?.includes(m.id));
+  }
 
   /**
    * Presenta la missió `m` (uns segons de càmera cap al lloc on va, amb el títol) i després fa `then`. Només el primer
    * cop; els racons no (s'hi entra volant).
    */
   private present(m: Mission, then: () => void) {
-    const shot = this.presented.has(m.id) || m.corner || !this.draw ? null : this.presentationShot(m);
-    if (!shot) return then();
+    if (this.wasPresented(m) || m.corner || !this.draw) return then();
+    const shot = this.presentationShot(m);
     this.presented.add(m.id);
+    if (!shot) return then();
+    if (!TEST) {
+      (season.presented ??= []).push(m.id);
+      saveSeasonFlag();
+    }
     this.pres ??= new Presentation(this.camera, this.world.scene, $('pres'));
     this.state = 'presentation';
     this.presT = 0;
@@ -1899,6 +1908,13 @@ class Game {
       if (this.state === 'choice') this.stepChoice();
       if (this.draw) this.renderer.render(this.atm.scene ?? this.world.scene, this.camera);
       return;
+    }
+    // Un viatge cap a una missió que encara no s'ha presentat (en continuar des del menú, o després d'una altra missió):
+    // abans de volar-hi, la presentació.
+    const tm = this.trip;
+    if (tm && !this.mission && !this.atm.inside && !this.hangar.isOpen && !this.wasPresented(tm)) {
+      this.present(tm, () => {});
+      if (this.state !== 'game') return;
     }
     const f = this.input.read(dt);
     if (f.pause) {

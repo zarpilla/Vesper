@@ -249,8 +249,9 @@ sol per la porta), l'Iri i la Vet esperant, la pilot que arriba, i la Bessona qu
 Abans de cada missió (i dels reptes del simulador), uns 5 segons de càmera ([presentacio.ts](vol/src/presentacio.ts)): un
 zoom molt ràpid des d'on ets fins al lloc de la missió, i després s'hi va acostant a poc a poc, amb franges de cinema, el
 títol i una frase (`tagline`, als textos de la missió). Hi surt la primera onada de la Draga (les xucladores, xuclant el
-far). Surt en acceptar-la a l'hangar (abans d'enlairar-se) o en començar-la directament (la primera, el simulador, `?mission=`);
-només el primer cop de la sessió, i es pot saltar (clic, una tecla). Acaba amb una fosa a negre, i el vol en surt. Els racons no en tenen. On mira: `presentation.place`
+far). Surt en començar el viatge cap a la missió, vinguis d'on vinguis (en sortir de l'hangar on l'has acceptada, en continuar
+des del menú...), o en començar-la directament (la primera, el simulador, `?mission=`); un sol cop per missió (la partida
+recorda les que ja s'han presentat, a `presented`), i es pot saltar (clic, una tecla). Acaba amb una fosa a negre, i el vol en surt. Els racons no en tenen. On mira: `presentation.place`
 de la missió (per defecte, `start.facing`; `player`, la teva nau) i `presentation.size`, la mida del que s'hi veu en
 metres.
 

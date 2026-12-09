@@ -107,6 +107,8 @@ export interface Season {
   active: string;
   /** La missió que has acceptat (hi vas), o null. */
   accepted: string | null;
+  /** Les missions que ja s'han presentat (la presentació de cada una, uns segons de càmera, surt un sol cop). */
+  presented?: string[];
   /** L'estació on t'has quedat aterrada (en tornar, hi apareixes, a l'hangar). */
   station: string | null;
   log: LogEntry[];
