@@ -14,6 +14,7 @@ import guardaEscarabatUrl from '../../models/guarda_escarabat.glb?url';
 import guardaMartellUrl from '../../models/guarda_martell.glb?url';
 import guardaArietUrl from '../../models/guarda_ariet.glb?url';
 import xucladoraUrl from '../../models/xucladora.glb?url';
+import xucladoraMareUrl from '../../models/xucladora_mare.glb?url';
 import falziaUrl from '../../models/falzia.glb?url';
 import llavorUrl from '../../models/llavor.glb?url';
 import mussolUrl from '../../models/mussol.glb?url';
@@ -26,7 +27,7 @@ import drassanaUrl from '../../models/drassana.glb?url';
 import torreUrl from '../../models/torre.glb?url';
 import corbUrl from '../../models/corb.glb?url';
 
-const URLS = { gull: bessonaUrl, siphon: xucladoraUrl, guard: guardaUrl, guardChaser: guardaEscarabatUrl, guardLeader: guardaMartellUrl, guardRam: guardaArietUrl,
+const URLS = { gull: bessonaUrl, siphon: xucladoraUrl, siphonMother: xucladoraMareUrl, guard: guardaUrl, guardChaser: guardaEscarabatUrl, guardLeader: guardaMartellUrl, guardRam: guardaArietUrl,
   beacon: farUrl, cantimplora: cantimploraUrl, station: estacioUrl, draga: dragaUrl,
   swift: falziaUrl, seed: llavorUrl, owl: mussolUrl, mule: mulaUrl, stork: cigonyaUrl, beetle: escarabatUrl, wasp: vespaUrl, tortoise: tortugaUrl, shipyard: drassanaUrl, tower: torreUrl, cormorant: corbUrl };
 export type ModelName = keyof typeof URLS;

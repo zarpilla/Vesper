@@ -1086,9 +1086,10 @@ export class World {
     this.places[`${sj.target}-siphon`] = { pos: mare.position.clone(), radius: 160 };
     const toTarget = target.pos.clone().sub(mare.position).normalize();
     let mouth = mare.position.clone();
-    const model = instance('siphon');
+    // (la mare té model propi; si no carrega, la petita feta gran)
+    const model = instance('siphonMother') ?? instance('siphon');
     if (model) {
-      // (la mida: com la d'abans, uns 260 m de llarg; el centre del model, al lloc)
+      // (la mida: uns 260 m de llarg; el centre del model, al lloc)
       const box = new THREE.Box3().setFromObject(model);
       const size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3());
       const k = 260 / Math.max(size.x, size.y, size.z);
