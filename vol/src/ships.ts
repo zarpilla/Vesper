@@ -645,6 +645,10 @@ export class HunterBrain implements Brain {
   private sees = false;
   /** Quan s'ha rendit (ja no la busca). */
   lost = false;
+  /** Segons que porta a prop de la jugadora sense poder-la apuntar (girant en cercle, l'una darrere l'altra). */
+  private noShot = 0;
+  /** Fins quan s'allunya per tornar d'esquena: trenca el cercle (i, mentrestant, la jugadora la pot perseguir). */
+  private extendUntil = -99;
 
   constructor(private readonly onLost?: (ship: Ship) => void, seen?: THREE.Vector3, now = 0) {
     if (seen) {
@@ -683,8 +687,20 @@ export class HunterBrain implements Brain {
     const since = ctx.now - this.seenAt;
     if (since < 2.5 && p.alive) {
       const d = p.pos.distanceTo(ship.pos);
+      // Si fa estona que giren en cercle sense poder-se apuntar, s'allunya recte uns segons i torna de cara.
+      if (ctx.now < this.extendUntil) {
+        steer(ship, ship.pos.clone().addScaledVector(ship.forward(), 400).addScaledVector(ship.pos.clone().sub(p.pos).normalize(), 150), 1.5);
+        c.throttle = 1;
+        c.boost = ship.boostEnergy > 0.2;
+        return;
+      }
       leadPoint(ship.pos, p, this.aim);
       const ang = steer(ship, this.aim);
+      this.noShot = d < 400 && ang > 0.3 ? this.noShot + dt : 0;
+      if (this.noShot > 4) {
+        this.noShot = 0;
+        this.extendUntil = ctx.now + 2.5 + Math.random() * 1.5;
+      }
       // (de molt a prop no s'hi enganxa: es queda a tret, i una jugadora ràpida se'n pot escapar)
       c.throttle = d > 220 ? 1 : d > 90 ? 0.6 : 0.2;
       c.boost = d > 500 && ship.boostEnergy > 0.5;
