@@ -9,9 +9,9 @@
       "carry": "La portes a bord. Porta-la a la Juana, a Rovell."
     },
     "bru": {
-      "title": "Troba el Bru a Alena",
+      "title": "Troba la Bru a Alena",
       "hint": "Baixa a la Lluna Tèbia i aterra a la plataforma de la vila.",
-      "job": "El Bru vol aigua per a Alena: fes l'encàrrec «Aigua per a Alena», de Rovell, i torna-hi."
+      "job": "La Bru vol aigua per a Alena: fes l'encàrrec «Aigua per a Alena», de Rovell, i torna-hi."
     },
     "code": {
       "title": "El codi de l'antena de l'escull",
@@ -23,7 +23,7 @@
       "Has vingut. Ho sé: la Confraria ha votat la drassana i ningú no t'ha dit com s'hi entra.",
       "Doncs ningú no ho sap. Per entrar al túnel sense que ens vegin ens calen tres coses.",
       "Una vàlvula de pressió de les velles, de les que feien servir a la drassana. N'hi ha una en un dipòsit perdut al cinturó.",
-      "El Bru, que hi treballava. Ara viu a Alena. Ell sap com s'obren les comportes.",
+      "La Bru, que hi treballava. Ara viu a Alena. Ella sap com s'obren les comportes.",
       "I el codi que fa servir la Kessel per parlar amb la drassana. L'antena de l'escull de la Gris el repeteix tot el dia. Escolta-la."
     ],
     "wait": [
@@ -34,7 +34,7 @@
       "Amb això, les comportes es pensaran que som de casa."
     ],
     "done": [
-      "La vàlvula, el Bru i el codi. Ja ho tenim tot.",
+      "La vàlvula, la Bru i el codi. Ja ho tenim tot.",
       "La drassana és al tauler. Quan vulguis.",
       "La porta de la drassana: fet. La missió «La drassana» ja surt al tauler de Rovell."
     ],

@@ -11,7 +11,7 @@
     "bru": {
       "title": "Find Bru in Alena",
       "hint": "Go down to the Tepid Moon and land on the Alena pad.",
-      "job": "Bru wants water for Alena: do the “Water for Alena” job from Rust, then go back to him."
+      "job": "Bru wants water for Alena: do the “Water for Alena” job from Rust, then go back to her."
     },
     "code": {
       "title": "The reef antenna's code",
@@ -23,7 +23,7 @@
       "You've come. I know: the Guild has voted on the shipyard and nobody told you how to get in.",
       "Well, nobody knows. To get into the tunnel without being seen, we need three things.",
       "A pressure valve, one of the old ones they used at the shipyard. There's one in a lost tank out in the belt.",
-      "Bru, who used to work there. He lives in Alena now. He knows how the gates open.",
+      "Bru, who used to work there. She lives in Alena now. She knows how the gates open.",
       "And the code Kessel uses to talk to the shipyard. The antenna on the Grey reef repeats it all day. Listen to it."
     ],
     "wait": [
