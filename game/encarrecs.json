@@ -1,0 +1,33 @@
+{
+  "_": "Els encàrrecs generats (tasca 1087): vegeu vol/src/encarrecs.ts. Els textos, a game/text/<idioma>/encarrecs.json.",
+  "_perStation": "Quants n'hi ha d'oberts a cada estació (sempre més d'un); un és el gratis: el client t'omple el dipòsit.",
+  "perStation": 3,
+  "_kinds": "Les menes i quant surt cada una.",
+  "kinds": { "porta": 3, "aigua": 2, "mesura": 2 },
+  "_risky": "La part dels encàrrecs que porten una patrulla a la ruta (2 guardes, en un lloc de radi 130, vegeu la 1085).",
+  "risky": 0.5,
+  "_carry": "Les tones d'aigua dels encàrrecs d'aigua, i quina part te'n quedes (de la que hi arriba).",
+  "carry": [8, 10, 12],
+  "share": 0.3,
+  "_lost": "Quanta aigua es perd si arribes amb el buc a zero (a parts: amb el buc sencer, no se'n perd gens).",
+  "lost": 0.6,
+  "measureSeconds": 10,
+  "_stations": "Qui parla (un personatge), on comences i els llocs on es pot anar a mesurar (amb nom a places.json).",
+  "stations": {
+    "moll7": {
+      "who": "moll",
+      "start": "moll7-near",
+      "measure": ["moon-measure-1", "moon-measure-2", "moon-measure-3"]
+    },
+    "rovell": {
+      "who": "control",
+      "start": "station-outside",
+      "measure": ["old-cistern", "deaf-capsule", "gris-reef"]
+    },
+    "beacon": {
+      "who": "mar",
+      "start": "ferrum-beacon-respawn",
+      "measure": ["old-cistern", "deaf-capsule", "gris-reef"]
+    }
+  }
+}

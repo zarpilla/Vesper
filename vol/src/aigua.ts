@@ -130,6 +130,11 @@ export function fill(tp: Season, ship: { id: string; cls: string }, station: str
   setTank(tp, ship, tankOf(tp, ship) + q.add);
 }
 
+/** Un encàrrec que paga el client (encarrecs.ts): el dipòsit ple, de franc. */
+export function fillFree(tp: Season, ship: { id: string; cls: string }) {
+  setTank(tp, ship, tankSize(ship.cls));
+}
+
 /** El que és de franc a casa (en arribar-hi): el dipòsit fins a `homeFree`. */
 export function homeTopUp(tp: Season, ship: { id: string; cls: string }, station: string) {
   if (station !== ECONOMY.home) return;
@@ -142,12 +147,14 @@ export function homeTopUp(tp: Season, ship: { id: string; cls: string }, station
  * ruta, el risc i la feina neta; i per l'escassetat de l'estació on es cobra. La història, a partir de les que gasten,
  * una mica. El simulador i els racons, res.
  */
-export function payOf(tp: Season, m: Mission, opts: { seen: number; km?: number; risky?: boolean }): number {
+export function payOf(tp: Season, m: Mission, opts: { seen: number; km?: number; risky?: boolean; bonus?: number }): number {
   if (m.simulator || m.corner) return 0;
   if (m.type === 'story') return m.number > ECONOMY.storyFreeUntil ? ECONOMY.storyPay : 0;
   const j = ECONOMY.jobs;
   let v = m.water ?? (opts.km !== undefined ? j.base + opts.km * j.perKm + (opts.risky ? j.risk : 0) : j.handmade);
   if (opts.risky && opts.seen === 0) v += j.clean;
+  // (la part de l'aigua que has portat, als encàrrecs d'aigua)
+  v += opts.bonus ?? 0;
   return round(v * byStation(j.pay, m.station, tp.done));
 }
 

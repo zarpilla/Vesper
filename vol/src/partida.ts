@@ -8,6 +8,7 @@ import type { OwnShip } from './flota';
 import type { Mission } from './mission';
 import type { ObjectiveState } from './objectius';
 import type { Water } from './aigua';
+import type { JobSpec } from './encarrecs';
 import { has, missionKey, t } from './text';
 
 /** Les missions (game/missions/*.json): primer les de la història, per ordre; després els encàrrecs. */
@@ -15,7 +16,7 @@ import { has, missionKey, t } from './text';
  * Les missions no porten text: aquí s'hi posen les claus (i els noms, ja traduïts) per convenció, a partir de l'id de
  * la missió, de cada fase, objecte i blanc (game/text/<idioma>/missions/<id>.json).
  */
-function withText(m: Mission): Mission {
+export function withText(m: Mission): Mission {
   for (const f of m.phases) {
     f.objective = missionKey(m.id, 'objectives', f.id);
     // (el text de la feina, si la missió en porta un de propi; si no, el genèric de l'acció)
@@ -165,6 +166,9 @@ export interface Season {
   reminded?: string[];
   /** L'aigua: la reserva de la flota i el dipòsit de cada nau (vegeu aigua.ts). Les partides d'abans no en tenen. */
   water?: Water;
+  /** Els encàrrecs generats que hi ha als taulers (vegeu encarrecs.ts), i el número del següent. */
+  jobs?: JobSpec[];
+  jobSeq?: number;
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */

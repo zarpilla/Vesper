@@ -25,7 +25,8 @@ import { MAX_MARKS } from './partida';
 import { mapToWorld, setMapHover, worldToMap } from './mapa';
 import { shipModel } from './ships';
 import { character, LANG, t, missionKey } from './text';
-import { fill, fillQuote, payOf, priceAt, tankOf, tankSize, tones, waterOf } from './aigua';
+import { fill, fillQuote, fillFree, payOf, priceAt, tankOf, tankSize, tones, waterOf } from './aigua';
+import { JOBS } from './encarrecs';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
 import { ALL_DROPS, ALL_RECORDINGS, CORNER_SPOTS, DROPS_PER_PATCH, dropsFound, dropsLeft, shown } from './descobertes';
@@ -132,7 +133,7 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   const half = st.state !== 'done' ? actOf(tp, m) : 0;
   const c = el('article', `hgmission ${st.state}${long ? ' long' : ''}`);
   const cap = el('div', 'hgmcap');
-  cap.append(el('span', `tag ${isJob(m) ? 'job' : 'story'}`, m.thread ? t('ui.hangar.card.thread', { title: t(`threads.${m.thread}.title`) }) : isJob(m) ? t('ui.hangar.card.job') : t('ui.hangar.card.story', { number: m.number })));
+  cap.append(el('span', `tag ${isJob(m) ? 'job' : 'story'}`, m.thread ? t('ui.hangar.card.thread', { title: t(`threads.${m.thread}.title`) }) : m.generated ? t('encarrecs.tag') : isJob(m) ? t('ui.hangar.card.job') : t('ui.hangar.card.story', { number: m.number })));
   // Quant dura (les llargues, en taronja, amb els actes); i si és a mitges, on es reprèn.
   if (m.minutes && st.state !== 'done')
     cap.append(el('span', `len${long ? ' long' : ''}`, half ? t('ui.hangar.card.halfway', { act: actName(m, half) }) : t(m.acts ? 'ui.hangar.card.minutesActs' : 'ui.hangar.card.minutes', { min: m.minutes[0], max: m.minutes[1], acts: m.acts?.length ?? 0 })));
@@ -156,7 +157,7 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   const r = rewards(m);
   // (l'aigua que paga, si no t'hi veuen: vegeu aigua.ts; un encàrrec ja fet no torna a pagar)
   const risky = m.phases.some((f) => f.waves?.some((o) => o.attitude === 'patrol'));
-  const water = st.state === 'done' ? 0 : payOf(tp, m, { seen: 1, km: m.km, risky });
+  const water = st.state === 'done' ? 0 : payOf(tp, m, { seen: 1, km: m.km, risky, bonus: (m.carry ?? 0) * JOBS.share });
   const rec = [water ? t('ui.hangar.water.pays', { water: tones(water, LANG) }) : '', r.merit ? t('ui.hangar.card.merit', { n: r.merit }) : '', ...r.modules.map((x) => t(`modules.${st.state === 'done' ? x : newModule(tp, x)}`))].filter(Boolean);
   if (rec.length) row(t('ui.hangar.card.rows.gives'), rec.join(' · '));
   if (st.reason) row(t(st.state === 'lost' ? 'ui.hangar.card.rows.lost' : 'ui.hangar.card.rows.needs'), st.reason);
@@ -177,11 +178,13 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
 /** El diari: totes les missions, la història i els encàrrecs de cada estació. També el fa servir el menú. */
 export function renderLog(box: HTMLElement, tp: Season) {
   box.replaceChildren();
-  const hist = MISSIONS.filter((m) => !isJob(m));
-  const done = MISSIONS.filter((m) => tp.done.includes(m.id)).length;
+  // (els encàrrecs generats no hi van: n'hi ha sempre de nous; vegeu encarrecs.ts)
+  const all = MISSIONS.filter((m) => !m.generated);
+  const hist = all.filter((m) => !isJob(m));
+  const done = all.filter((m) => tp.done.includes(m.id)).length;
   const summary = el('div', 'hgsummary');
   summary.append(
-    el('span', '', t('ui.hangar.log.missionsDone', { done, total: MISSIONS.length })),
+    el('span', '', t('ui.hangar.log.missionsDone', { done, total: all.length })),
     el('span', '', t('ui.hangar.log.merit', { n: tp.merit })),
     el('span', '', t(tp.fleet.length === 1 ? 'ui.hangar.log.oneShip' : 'ui.hangar.log.manyShips', { n: tp.fleet.length })),
   );
@@ -194,7 +197,7 @@ export function renderLog(box: HTMLElement, tp: Season) {
     box.append(g);
   };
   section(t('ui.hangar.log.season'), hist);
-  for (const id of Object.keys(STATIONS)) section(t('ui.hangar.log.jobs', { station: stationName(id) }), MISSIONS.filter((m) => isJob(m) && m.station === id));
+  for (const id of Object.keys(STATIONS)) section(t('ui.hangar.log.jobs', { station: stationName(id) }), all.filter((m) => isJob(m) && m.station === id));
 }
 
 
@@ -578,8 +581,11 @@ export class Hangar {
     if (r.ship) this.pilot(r.ship);
     else this.request(r.cls);
     this.tp.accepted = m.id;
+    // (un encàrrec del tauler que paga el client: t'omple el dipòsit)
+    if (m.prepaid) fillFree(this.tp, activeShip(this.tp));
     // (l'estació t'hauria deixat (i donat) una nau seva, però ja en tens una d'aquesta classe: en acabar, una altra)
-    const gift = !!r.ship && (STATIONS[this.station]?.ships ?? []).some((x) => !x.closed && !whyNot(x.ship, m.ship));
+    // (els encàrrecs generats, no: n'hi ha sempre de nous, i seria una nau per encàrrec)
+    const gift = !m.generated && !!r.ship && (STATIONS[this.station]?.ships ?? []).some((x) => !x.closed && !whyNot(x.ship, m.ship));
     this.tp.shipGift = gift ? m.id : null;
     this.host.accept(m, !r.ship);
     this.warning = from ? t('ui.hangar.acceptedBrought', { mission: missionName(m), ship: shipName(r.cls), from: fromStation(from) }) : t('ui.hangar.accepted', { mission: missionName(m) });

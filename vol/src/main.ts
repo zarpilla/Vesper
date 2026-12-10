@@ -19,6 +19,7 @@ import { Intro, FINAL } from './intro';
 import { Presentation, type Shot } from './presentacio';
 import { statsFase, statsJuga, statsMissio } from './estadistiques';
 import { burn, burns, earn, empty, ECONOMY, homeTopUp, payOf, tankOf, tankSize, tones, waterOf } from './aigua';
+import { delivered, JOBS, loseJob, syncJobs } from './encarrecs';
 import { Hose } from './manega';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
 import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
@@ -110,6 +111,8 @@ useState(state);
 
 /** La partida: les missions, la flota, l'inventari (vegeu partida.ts). */
 const season = loadSeason();
+/** A les estadístiques, els encàrrecs generats van junts per mena (`g-porta`...): cada un té un id diferent. */
+const statsId = (m: Mission) => (m.generated ? `g-${m.generated}` : m.id);
 const saveSeasonFlag = () => saveSeason(season);
 
 /** La nau de l'última missió, si aquella missió no la demanava (la que et vas quedar: vegeu `When.flew`). */
@@ -516,6 +519,8 @@ class Game {
     this.beam.visible = false;
     this.world.scene.add(this.beam);
 
+    // Els encàrrecs generats (encarrecs.ts): abans dels menús, que hi poden trobar l'acceptat.
+    syncJobs(season, this.world.places);
     this.buildMenus();
     this.radio.onLine = () => this.so.radio();
     // El so només pot començar després d'un gest; N l'apaga i l'encén.
@@ -568,6 +573,7 @@ class Game {
     $('hud').classList.add('hidden');
     season.station = station;
     homeTopUp(season, activeShip(season), station);
+    syncJobs(season, this.world.places);
     // (a la superfície, la posició no és de l'espai: es queda la d'abans)
     if (!STATIONS[station]?.surface) season.pos = [this.player.pos.x, this.player.pos.y, this.player.pos.z];
     this.padHangar = true;
@@ -1454,7 +1460,7 @@ class Game {
       // (ara, a la superfície només hi ha la plataforma d'Alena)
       landedSurface: (place) => (place === 'village' && this.atm.inside ? (this.atm.sup?.onPad ?? 0) : 0),
       newPhase: (run, all) => {
-        if (this.mission && !TEST) statsFase(this.mission.def.id, this.mission.phase);
+        if (this.mission && !TEST) statsFase(statsId(this.mission.def), this.mission.phase);
         this.lastSeen = this.now;
         this.stunned = 0;
         this.retire(run, all);
@@ -3153,6 +3159,7 @@ class Game {
     this.radio.clear();
     // (la història no es perd: es queda acceptada, per tornar-hi)
     const job = !!season.accepted && this.acceptedMission?.type !== 'story';
+    if (job && this.acceptedMission?.generated) loseJob(season, season.accepted!);
     if (job) season.accepted = null;
     this.startTrip(this.acceptedMission);
     this.landAt(STATIONS[near]!.pads[0]!);
@@ -4531,7 +4538,10 @@ class Game {
     if (this.rewards.module) rows.push([t('ui.game.end.rows.module'), t('ui.game.end.values.module', { module: t(`modules.${this.rewards.module}`) })]);
     // L'aigua que paga (vegeu aigua.ts): els encàrrecs, sobretot; la història, una mica.
     const risky = m.phases.some((f) => f.waves?.some((o) => o.attitude === 'patrol'));
-    const water = !TEST && !late && !season.done.includes(m.id) ? payOf(season, m, { seen: this.views, risky, km: m.km }) : 0;
+    // (els d'aigua, a més, una part de la que hi arriba: amb el buc tocat, se n'ha vessat)
+    const arrived = m.generated === 'aigua' ? delivered(m.carry ?? 0, this.minHull) : 0;
+    if (arrived) rows.push([t('encarrecs.delivered'), t('encarrecs.deliveredValue', { n: tones(arrived, LANG), total: tones(m.carry ?? 0, LANG) })]);
+    const water = !TEST && !late && !season.done.includes(m.id) ? payOf(season, m, { seen: this.views, risky, km: m.km, bonus: arrived * JOBS.share }) : 0;
     if (water) rows.push([t('ui.game.water.paid'), `+${tones(water, LANG)}`]);
     rows.push([t('ui.game.end.rows.ship'), shipClassName(activeShip(season).cls)]);
     let returnTrip: string | null = null;
@@ -4540,7 +4550,7 @@ class Game {
       // (si s'ha passat del límit, no cobra ni compta com a feta: l'encàrrec es queda al tauler per tornar-hi)
       if (!late && !season.done.includes(m.id)) {
         season.done.push(m.id);
-        statsMissio(m.id);
+        statsMissio(statsId(m));
         season.merit += this.rewards.merit ?? 0;
         if (this.rewards.module) season.modules.push(this.rewards.module);
         if (gift) newShip(season, gift, giftAt);

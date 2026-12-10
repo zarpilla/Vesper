@@ -1,0 +1,98 @@
+{
+  "_": "Plantilles dels encàrrecs generats (vol/src/encarrecs.ts). Valors: {to} i {back} («a l'Estació Rovell»), {place} (el nom del lloc, enmig de la frase: «la Càpsula 7»), {aPlace} i {dePlace} («al punt de mesura 1», «del punt de mesura 1»), {carry} (les tones), {share} (el tant per cent). {callsign} es posa en dir-ho. El títol i el resum van per parelles (el mateix número de cada llista).",
+  "porta": {
+    "title": [
+      "Un paquet {to}",
+      "Correu {to}",
+      "Recanvis {to}",
+      "Una caixa segellada {to}"
+    ],
+    "summary": [
+      "Hi ha un paquet que ha d'arribar {to}. Aterra a la plataforma i el lliures.",
+      "Correu per a la gent {to}: cartes, papers i alguna foto. Aterra a la plataforma i el lliures.",
+      "Uns recanvis que esperen {to}. Res de pressa, però sense perdre'ls.",
+      "Una caixa segellada {to}: no preguntis què hi ha a dins, i aterra a la plataforma."
+    ],
+    "tagline": [
+      "Un paquet, i una plataforma on deixar-lo."
+    ],
+    "objectives": {
+      "go": "Porta el paquet {to}: aterra a la plataforma"
+    },
+    "call": [
+      "{callsign}, tinc un paquet per portar {to}. Es paga en aigua.",
+      "Feina curta, {callsign}: una caixa {to}. Qui la porti, cobra."
+    ],
+    "done": [
+      "Rebut. L'aigua ja és a la teva reserva, {callsign}.",
+      "Paquet sencer. Gràcies: l'aigua, a la reserva."
+    ]
+  },
+  "aigua": {
+    "title": [
+      "{carry} d'aigua {to}",
+      "Aigua {to}",
+      "Una càrrega d'aigua {to}"
+    ],
+    "summary": [
+      "Carrega {carry} d'aigua aquí i porta-la {to}. Et quedes el {share} % del que hi arribi: si et toquen pel camí, se'n perd.",
+      "En falta {to}. T'omplen els dipòsits de càrrega ({carry}) abans de sortir: el {share} % del que hi arribi és teu."
+    ],
+    "tagline": [
+      "Aigua per portar, i una part per a tu."
+    ],
+    "objectives": {
+      "go": "Porta l'aigua {to}: aterra a la plataforma",
+      "pour": "Descarreguen l'aigua"
+    },
+    "call": [
+      "{callsign}, hi ha {carry} d'aigua per portar {to}. Et quedes una part del que arribi.",
+      "Necessitem una nau de càrrega, {callsign}: aigua {to}."
+    ],
+    "done": [
+      "L'aigua és aquí. La teva part ja és a la reserva, {callsign}.",
+      "Descarregada. Gràcies: la teva part, a la reserva."
+    ]
+  },
+  "mesura": {
+    "title": [
+      "Mesures {aPlace}",
+      "Una lectura {aPlace}",
+      "Com està {place}?"
+    ],
+    "summary": [
+      "Ves {aPlace}, queda't a prop mentre es pren la mesura, i torna {back}.",
+      "Una lectura de l'aire {aPlace}: hi vas, t'hi esperes una estona i tornes {back}."
+    ],
+    "tagline": [
+      "Anar, mesurar i tornar."
+    ],
+    "objectives": {
+      "go": "Ves {aPlace}",
+      "gauge": "Queda't {aPlace} mentre es pren la mesura",
+      "back": "Torna {back}: aterra a la plataforma"
+    },
+    "call": [
+      "{callsign}, necessito una lectura {dePlace}. Anar i tornar.",
+      "Una feina tranquil·la, {callsign}: mesures {aPlace}."
+    ],
+    "done": [
+      "Mesures rebudes. L'aigua, a la reserva.",
+      "Bona lectura, {callsign}. Ja cobres."
+    ]
+  },
+  "prepaid": "T'omplen el dipòsit abans de sortir.",
+  "patrol": "Compte: la Kessel patrulla el camí.",
+  "actions": {
+    "pour": "Descarreguen l'aigua",
+    "gauge": "Prens la mesura de l'aire"
+  },
+  "delivered": "Aigua lliurada",
+  "deliveredValue": "{n} de {total}",
+  "tag": "Encàrrec del dia",
+  "places": {
+    "moon-measure-1": "el punt de mesura 1",
+    "moon-measure-2": "el punt de mesura 2",
+    "moon-measure-3": "el punt de mesura 3"
+  }
+}

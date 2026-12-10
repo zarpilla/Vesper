@@ -1,0 +1,98 @@
+{
+  "_": "Templates for generated jobs (vol/src/encarrecs.ts). Values: {to} and {back} (\"to Rovell Station\"), {place} (the place's name, mid-sentence: \"the old cistern\"), {carry} (tonnes), {share} (per cent). {callsign} is filled in when said. Titles and summaries go in pairs (the same index in each list).",
+  "porta": {
+    "title": [
+      "A parcel {to}",
+      "Mail {to}",
+      "Spare parts {to}",
+      "A sealed crate {to}"
+    ],
+    "summary": [
+      "There's a parcel that has to get {to}. Land on the pad and hand it over.",
+      "Mail for the people {to}: letters, papers and the odd photo. Land on the pad and hand it over.",
+      "Spare parts that are needed {to}. No rush, but don't lose them.",
+      "A sealed crate {to}: don't ask what's inside, just land on the pad."
+    ],
+    "tagline": [
+      "A parcel, and a pad to leave it on."
+    ],
+    "objectives": {
+      "go": "Take the parcel {to}: land on the pad"
+    },
+    "call": [
+      "{callsign}, I've got a parcel to take {to}. It pays in water.",
+      "Short job, {callsign}: a crate {to}. Whoever takes it gets paid."
+    ],
+    "done": [
+      "Received. The water's in your reserve, {callsign}.",
+      "Parcel in one piece. Thanks: the water's in your reserve."
+    ]
+  },
+  "aigua": {
+    "title": [
+      "{carry} of water {to}",
+      "Water {to}",
+      "A load of water {to}"
+    ],
+    "summary": [
+      "Load {carry} of water here and take it {to}. You keep {share}% of what arrives: if you get hit on the way, some is lost.",
+      "They're short of water over there. The cargo tanks are filled ({carry}) before you leave: {share}% of what gets {to} is yours."
+    ],
+    "tagline": [
+      "Water to carry, and a share for you."
+    ],
+    "objectives": {
+      "go": "Take the water {to}: land on the pad",
+      "pour": "They're unloading the water"
+    },
+    "call": [
+      "{callsign}, there's {carry} of water to take {to}. You keep a share of what arrives.",
+      "We need a cargo ship, {callsign}: water {to}."
+    ],
+    "done": [
+      "The water's here. Your share's in the reserve, {callsign}.",
+      "Unloaded. Thanks: your share's in the reserve."
+    ]
+  },
+  "mesura": {
+    "title": [
+      "Readings at {place}",
+      "A reading at {place}",
+      "How's {place} doing?"
+    ],
+    "summary": [
+      "Go to {place}, stay close while the reading is taken, and come back {back}.",
+      "An air reading at {place}: go, wait a while and come back {back}."
+    ],
+    "tagline": [
+      "Go, measure and come back."
+    ],
+    "objectives": {
+      "go": "Go to {place}",
+      "gauge": "Stay at {place} while the reading is taken",
+      "back": "Come back {back}: land on the pad"
+    },
+    "call": [
+      "{callsign}, I need a reading from {place}. There and back.",
+      "A quiet job, {callsign}: readings at {place}."
+    ],
+    "done": [
+      "Readings received. The water's in your reserve.",
+      "Good reading, {callsign}. You're paid."
+    ]
+  },
+  "prepaid": "They fill your tank before you leave.",
+  "patrol": "Careful: the Kessel patrols the route.",
+  "actions": {
+    "pour": "They're unloading the water",
+    "gauge": "You take the air reading"
+  },
+  "delivered": "Water delivered",
+  "deliveredValue": "{n} of {total}",
+  "tag": "Today's job",
+  "places": {
+    "moon-measure-1": "measuring point 1",
+    "moon-measure-2": "measuring point 2",
+    "moon-measure-3": "measuring point 3"
+  }
+}

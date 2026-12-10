@@ -15,12 +15,12 @@
   },
   "_burn": "Tones per quilòmetre volat. Amb càrrega (la fase té «load»), es multiplica per la càrrega.",
   "burn": {
-    "default": 0.3,
-    "swift": 0.22,
-    "seed": 0.22,
-    "wasp": 0.22,
-    "mule": 0.36,
-    "tortoise": 0.45
+    "default": 0.15,
+    "swift": 0.11,
+    "seed": 0.11,
+    "wasp": 0.11,
+    "mule": 0.18,
+    "tortoise": 0.22
   },
   "_reserveEngine": "Sense aigua al dipòsit: el motor de reserva, a aquesta velocitat (m/s), sense turbo ni creuer.",
   "reserveEngine": 45,
@@ -47,8 +47,8 @@
   "jobs": {
     "_handmade": "Els encàrrecs escrits a mà (sense ruta generada) paguen això, si no porten «water».",
     "handmade": 5,
-    "base": 3,
-    "perKm": 0.8,
+    "base": 2,
+    "perKm": 0.25,
     "risk": 2,
     "clean": 1.5,
     "pay": {
