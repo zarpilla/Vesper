@@ -149,9 +149,22 @@ export const radioWho = (id: string) => id.split('-')[0]!;
  * (`recordings.<id>.radio.<línia>`), a un fil (`threads.`), a un far (`lighthouses.`) o a radio.json.
  */
 const RADIO = new Map<string, string>();
+const RADIO_KEY = /^(?:(?:missions|recordings|threads|lighthouses|objectives)\.[^.]+\.)?radio\.(.+)$/;
 for (const k of [...FALLBACK.keys(), ...TABLE.keys()]) {
-  const m = /^(?:(?:missions|recordings|threads|lighthouses|objectives)\.[^.]+\.)?radio\.(.+)$/.exec(k);
+  const m = RADIO_KEY.exec(k);
   if (m) RADIO.set(m[1]!, k);
+}
+
+/**
+ * Textos fets mentre es juga, a l'idioma d'ara: els dels encàrrecs generats (vegeu encarrecs.ts) i els que porten un
+ * valor que no se sap fins aleshores. Les claus de ràdio (`…radio.<línia>`) també es poden dir per ràdio.
+ */
+export function addTexts(entries: Record<string, string>) {
+  for (const [k, v] of Object.entries(entries)) {
+    TABLE.set(k, v);
+    const m = RADIO_KEY.exec(k);
+    if (m) RADIO.set(m[1]!, k);
+  }
 }
 
 /**

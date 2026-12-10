@@ -25,6 +25,7 @@ import { MAX_MARKS } from './partida';
 import { mapToWorld, setMapHover, worldToMap } from './mapa';
 import { shipModel } from './ships';
 import { character, LANG, t, missionKey } from './text';
+import { fill, fillQuote, payOf, priceAt, tankOf, tankSize, tones, waterOf } from './aigua';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
 import { ALL_DROPS, ALL_RECORDINGS, CORNER_SPOTS, DROPS_PER_PATCH, dropsFound, dropsLeft, shown } from './descobertes';
@@ -153,7 +154,10 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   const bots = m.slots.filter((x) => x.bot).map((x) => character(x.bot!)?.name ?? x.bot!);
   if (bots.length && !opts.compact) row(t('ui.hangar.card.rows.with'), bots.join(', '));
   const r = rewards(m);
-  const rec = [r.merit ? t('ui.hangar.card.merit', { n: r.merit }) : '', ...r.modules.map((x) => t(`modules.${st.state === 'done' ? x : newModule(tp, x)}`))].filter(Boolean);
+  // (l'aigua que paga, si no t'hi veuen: vegeu aigua.ts; un encàrrec ja fet no torna a pagar)
+  const risky = m.phases.some((f) => f.waves?.some((o) => o.attitude === 'patrol'));
+  const water = st.state === 'done' ? 0 : payOf(tp, m, { seen: 1, km: m.km, risky });
+  const rec = [water ? t('ui.hangar.water.pays', { water: tones(water, LANG) }) : '', r.merit ? t('ui.hangar.card.merit', { n: r.merit }) : '', ...r.modules.map((x) => t(`modules.${st.state === 'done' ? x : newModule(tp, x)}`))].filter(Boolean);
   if (rec.length) row(t('ui.hangar.card.rows.gives'), rec.join(' · '));
   if (st.reason) row(t(st.state === 'lost' ? 'ui.hangar.card.rows.lost' : 'ui.hangar.card.rows.needs'), st.reason);
   // (un encàrrec que es perdrà quan facis una missió de la història: que se sàpiga abans)
@@ -584,9 +588,30 @@ export class Hangar {
 
   // ─── Pintar ──────────────────────────────────────────────────────────────────
 
+  /** El mèrit, l'aigua (el dipòsit de la nau i la reserva) i, si hi cap més aigua, el botó per omplir el dipòsit. */
+  private renderAccount() {
+    const tp = this.tp, n = activeShip(tp), box = $('hgaccount');
+    const merit = el('div', 'merit', t('ui.hangar.account', { merit: tp.merit }));
+    const water = el('div', 'water', `${t('ui.hangar.water.tank', { tank: tones(tankOf(tp, n), LANG), size: tones(tankSize(n.cls), LANG) })} · ${t('ui.hangar.water.reserve', { reserve: tones(waterOf(tp).reserve, LANG) })}`);
+    water.title = t('ui.hangar.water.price', { price: priceAt(tp, this.station).toLocaleString(LANG) });
+    box.replaceChildren(merit, water);
+    const q = fillQuote(tp, n, this.station);
+    if (tankOf(tp, n) >= tankSize(n.cls) - 0.05) box.append(el('div', 'note', t('ui.hangar.water.full')));
+    else if (q.add <= 0) box.append(el('div', 'note', t('ui.hangar.water.cantPay')));
+    else {
+      const b = el('button', 'link fill', q.free ? t('ui.hangar.water.fillFree', { add: tones(q.add, LANG), free: tones(q.free, LANG) }) : t('ui.hangar.water.fill', { add: tones(q.add, LANG), cost: tones(q.cost, LANG) })) as HTMLButtonElement;
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        fill(tp, n, this.station);
+        this.save();
+      });
+      box.append(b);
+    }
+  }
+
   private render() {
     const tp = this.tp;
-    $('hgaccount').textContent = t('ui.hangar.account', { merit: tp.merit });
+    this.renderAccount();
     for (const b of $('hgtabs').children) {
       const k = (b as HTMLElement).dataset.k as Tab;
       (b as HTMLElement).setAttribute('aria-selected', String(k === this.tab));

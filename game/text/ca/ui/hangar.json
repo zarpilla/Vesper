@@ -192,5 +192,15 @@
     "head": "Ràdio de l'estació",
     "person": "A l'hangar",
     "more": "Clic per continuar ▸"
+  },
+  "water": {
+    "tank": "Dipòsit {tank} de {size}",
+    "reserve": "Reserva {reserve}",
+    "fill": "Omple el dipòsit: {add} per {cost}",
+    "fillFree": "Omple el dipòsit: {add}, {free} de franc a casa",
+    "full": "Dipòsit ple",
+    "cantPay": "No hi ha prou reserva per omplir el dipòsit",
+    "price": "Aquí, una tona al dipòsit costa {price} de la reserva.",
+    "pays": "{water} d'aigua"
   }
 }

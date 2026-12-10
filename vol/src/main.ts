@@ -18,6 +18,7 @@ import { Input } from './input';
 import { Intro, FINAL } from './intro';
 import { Presentation, type Shot } from './presentacio';
 import { statsFase, statsJuga, statsMissio } from './estadistiques';
+import { burn, burns, earn, empty, ECONOMY, homeTopUp, payOf, tankOf, tankSize, tones, waterOf } from './aigua';
 import { Hose } from './manega';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
 import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
@@ -32,7 +33,7 @@ import { mmss } from './hangar';
 import { Atmosphere, TEST_SURFACE } from './atmosfera';
 import { So } from './so';
 import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
-import { applyStaticText, character, has, setStoryOver, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
+import { addTexts, applyStaticText, character, has, setStoryOver, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
 import { EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel, GUARD_CLASSES } from './ships';
 import type { BrainCtx, GuardClass, Kind, Ship } from './ships';
 import { World, glowSprite, spaceEnvironment, sphereSeg, type Solid } from './world';
@@ -566,6 +567,7 @@ class Game {
     this.so.continuous(null);
     $('hud').classList.add('hidden');
     season.station = station;
+    homeTopUp(season, activeShip(season), station);
     // (a la superfície, la posició no és de l'espai: es queda la d'abans)
     if (!STATIONS[station]?.surface) season.pos = [this.player.pos.x, this.player.pos.y, this.player.pos.z];
     this.padHangar = true;
@@ -1778,6 +1780,7 @@ class Game {
     });
     $('exitsim').addEventListener('click', () => this.leaveSimulator());
     $('leavemission').addEventListener('click', () => this.leaveMission());
+    $('rescue').addEventListener('click', () => this.rescue());
     // A la pausa: tornar a començar la missió d'ara (des del seu lloc d'inici), o tornar al menú.
     $('restartmission').addEventListener('click', () => {
       const m = this.missionDef;
@@ -1983,6 +1986,7 @@ class Game {
       $('pause').classList.remove('hidden');
       $('exitsim').classList.toggle('hidden', !this.sim);
       $('restartmission').classList.toggle('hidden', !this.missionDef || !this.mission || this.completedAt !== null);
+      $('rescue-box').classList.toggle('hidden', !this.waterOn() || !empty(season, activeShip(season)) || this.atm.inside);
       const m = this.missionDef;
       const leave = $('leavemission');
       leave.classList.toggle('hidden', !m?.acts || !!this.sim || !!TEST || this.completedAt !== null);
@@ -2157,6 +2161,7 @@ class Game {
       p.limit = Math.min(p.limit, bd.maxSpeed / p.spec.maxSpeed);
       if (Math.random() < dt * 6) this.effects.spawn(p.pos.clone().addScaledVector(p.forward(), -4), '#7a7488', 4, 1.2, 2.2);
     }
+    this.waterStep(dt);
     this.exitGuide(dt);
     if (this.atm.space(dt, f.interact && !this.landed)) f.interact = f.fire = f.cruise = false;
     this.noLanding();
@@ -3035,6 +3040,7 @@ class Game {
     const p = this.player;
     if (!p.alive) return t('ui.game.cruise.notNow');
     if (this.tow?.attached) return t('ui.game.cruise.cable');
+    if (this.waterOn() && empty(season, activeShip(season))) return t('ui.game.water.noCruise');
     if (this.approach || this.landed) return t('ui.game.cruise.beam');
     if ([...this.hoses.values()].some((m) => m.attached !== null)) return t('ui.game.cruise.hose');
     if (this.ships.some((s) => s.equip === 'draga' && !s.passive && s.alive && s.pos.distanceTo(p.pos) < 900 && !(s.brain instanceof RetreatBrain)))
@@ -3080,6 +3086,77 @@ class Game {
       this.stopCruise(t('ui.game.cruise.stopGuards'));
       this.resumeHint = true;
     }
+  }
+
+  /** Si ara volar gasta aigua (vegeu aigua.ts): no a les proves, al simulador, als racons ni a les primeres missions. */
+  private waterOn(): boolean {
+    return !TEST && burns(season, this.missionDef, !!this.sim) && this.state !== 'hangar';
+  }
+
+  private waterSaved = 0;
+  /**
+   * L'aigua, a cada pas: volar la gasta (més amb càrrega), la barra del HUD, els avisos de ràdio quan baixa, i sense
+   * aigua el motor de reserva: lent, sense turbo ni creuer, però arriba a tot arreu.
+   */
+  private waterStep(dt: number) {
+    const p = this.player, n = activeShip(season);
+    if (!this.waterOn()) return this.hud.waterBar(null);
+    if (p.alive && !this.landed && p.speed > 0.5) {
+      const k = burn(season, n, p.speed * dt, this.mission?.current?.load ?? 1);
+      if (k !== null) {
+        if (k === ECONOMY.warn.length - 1) {
+          const near = this.nearestStation();
+          if (near) {
+            const km = (p.pos.distanceTo(this.world.places[STATIONS[near]!.place]!.pos) / 1000).toFixed(1);
+            addTexts({ 'radio.iri-water-5': t('ui.game.water.warnLast', { station: stationName(near), km }) });
+            this.radio.say(['iri-water-5']);
+          }
+        } else this.radio.say([['iri-water-25', 'vet-water-10'][k] ?? 'vet-water-10']);
+      }
+      if (empty(season, n) && !this.wasEmpty) {
+        this.radio.say(['vet-water-0']);
+        this.cruiseWarning = { text: t('ui.game.water.empty'), until: this.now + 6 };
+      }
+      if (this.now - this.waterSaved > 2) {
+        this.waterSaved = this.now;
+        saveSeasonFlag();
+      }
+    }
+    this.wasEmpty = empty(season, n);
+    if (this.wasEmpty) {
+      if (p.cruising) this.stopCruise(t('ui.game.water.noCruise'));
+      p.controls.boost = false;
+      p.limit = Math.min(p.limit, ECONOMY.reserveEngine / p.spec.maxSpeed);
+    }
+    this.hud.waterBar(tankOf(season, n) / tankSize(n.cls));
+  }
+  private wasEmpty = false;
+
+  /** L'estació amb plataformes més propera (a l'espai), o null. */
+  private nearestStation(): string | null {
+    let best: string | null = null, d = Infinity;
+    for (const [id, st] of Object.entries(STATIONS)) {
+      const pl = this.world.places[st.place];
+      if (st.surface || !st.pads.length || !pl) continue;
+      const x = pl.pos.distanceTo(this.player.pos);
+      if (x < d) (d = x), (best = id);
+    }
+    return best;
+  }
+
+  /** Sense aigua, des de la pausa: la Cantimplora et porta a l'estació més propera, de franc. L'encàrrec es perd. */
+  private rescue() {
+    const near = this.nearestStation();
+    if (this.state !== 'pause' || !near || this.sim || this.atm.inside) return;
+    this.so.pause(false);
+    $('pause').classList.add('hidden');
+    this.radio.clear();
+    // (la història no es perd: es queda acceptada, per tornar-hi)
+    const job = !!season.accepted && this.acceptedMission?.type !== 'story';
+    if (job) season.accepted = null;
+    this.startTrip(this.acceptedMission);
+    this.landAt(STATIONS[near]!.pads[0]!);
+    this.openHangar(near, t(job ? 'ui.game.water.rescued' : 'ui.game.water.rescuedFree', { station: toStation(near) }));
   }
 
   /**
@@ -4452,6 +4529,10 @@ class Game {
     const gift = !TEST && !late && !season.done.includes(m.id) && season.shipGift === m.id ? giftClass(season, giftAt) : null;
     if (gift) rows.push([t('ui.game.end.rows.newShip'), t('ui.game.end.values.newShip', { ship: shipClassName(gift), to: toStation(giftAt) })]);
     if (this.rewards.module) rows.push([t('ui.game.end.rows.module'), t('ui.game.end.values.module', { module: t(`modules.${this.rewards.module}`) })]);
+    // L'aigua que paga (vegeu aigua.ts): els encàrrecs, sobretot; la història, una mica.
+    const risky = m.phases.some((f) => f.waves?.some((o) => o.attitude === 'patrol'));
+    const water = !TEST && !late && !season.done.includes(m.id) ? payOf(season, m, { seen: this.views, risky, km: m.km }) : 0;
+    if (water) rows.push([t('ui.game.water.paid'), `+${tones(water, LANG)}`]);
     rows.push([t('ui.game.end.rows.ship'), shipClassName(activeShip(season).cls)]);
     let returnTrip: string | null = null;
     if (!TEST) {
@@ -4464,6 +4545,7 @@ class Game {
         if (this.rewards.module) season.modules.push(this.rewards.module);
         if (gift) newShip(season, gift, giftAt);
         season.shipGift = null;
+        earn(season, water);
       }
       if (!late) season.log.push({ id: m.id, station: this.landedStation(), ship: activeShip(season).cls, time, when: Date.now() });
       if (season.accepted === m.id) season.accepted = null;
@@ -4477,6 +4559,7 @@ class Game {
       season.pos = [this.player.pos.x, this.player.pos.y, this.player.pos.z];
       saveSeasonFlag();
       rows.push([t('ui.game.end.rows.season'), t('ui.game.end.values.season', { merit: season.merit })]);
+      if (water) rows.push([t('ui.game.water.reserve'), tones(waterOf(season).reserve, LANG)]);
       if (returnTrip) rows.push([t('ui.game.end.rows.recovered'), t('ui.game.end.values.recovered', { ship: returnTrip.charAt(0).toUpperCase() + returnTrip.slice(1) })]);
     }
     const fs = $('endstats');

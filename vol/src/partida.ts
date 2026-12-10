@@ -7,6 +7,7 @@ import { CLASSES, STATIONS, licenseClosed, licenseSims, whyNot } from './flota';
 import type { OwnShip } from './flota';
 import type { Mission } from './mission';
 import type { ObjectiveState } from './objectius';
+import type { Water } from './aigua';
 import { has, missionKey, t } from './text';
 
 /** Les missions (game/missions/*.json): primer les de la història, per ordre; després els encàrrecs. */
@@ -162,6 +163,8 @@ export interface Season {
   threads?: string[];
   /** Els recordatoris de la ràdio que ja s'han dit (un per objectiu i pas: vegeu `updateRemind`). */
   reminded?: string[];
+  /** L'aigua: la reserva de la flota i el dipòsit de cada nau (vegeu aigua.ts). Les partides d'abans no en tenen. */
+  water?: Water;
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */

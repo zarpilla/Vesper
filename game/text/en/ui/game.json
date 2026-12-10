@@ -320,5 +320,17 @@
     "colder": "colder",
     "still": "steady",
     "here": "it's here!"
+  },
+  "water": {
+    "hud": "Water",
+    "empty": "Out of water: the reserve engine is running, slow and with no boost or cruise. From the pause menu you can ask the Cantimplora to come and get you.",
+    "noCruise": "No cruise with an empty tank",
+    "paid": "Water earned",
+    "reserve": "In the reserve",
+    "rescue": "Ask the Cantimplora to come and get me",
+    "rescueWhy": "Out of water: the Cantimplora takes you to the nearest station, free. You lose the job you were doing (and its cargo).",
+    "rescued": "The Cantimplora brought you {station}. You owe nothing; the job you were doing is lost.",
+    "warnLast": "Nearly dry, {callsign}! The nearest station is {station}, {km} km away.",
+    "rescuedFree": "The Cantimplora brought you {station}. You owe nothing."
   }
 }

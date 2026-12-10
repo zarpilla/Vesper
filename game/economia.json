@@ -1,0 +1,61 @@
+{
+  "_": "L'aigua és la moneda i el combustible (tasca 1088). Tot en tones. Vegeu vol/src/aigua.ts.",
+  "tank": {
+    "gull": 10,
+    "swift": 6,
+    "seed": 6,
+    "owl": 8,
+    "wasp": 6,
+    "stork": 10,
+    "mule": 16,
+    "beetle": 10,
+    "cormorant": 14,
+    "tortoise": 30,
+    "cantimplora": 60
+  },
+  "_burn": "Tones per quilòmetre volat. Amb càrrega (la fase té «load»), es multiplica per la càrrega.",
+  "burn": {
+    "default": 0.3,
+    "swift": 0.22,
+    "seed": 0.22,
+    "wasp": 0.22,
+    "mule": 0.36,
+    "tortoise": 0.45
+  },
+  "_reserveEngine": "Sense aigua al dipòsit: el motor de reserva, a aquesta velocitat (m/s), sense turbo ni creuer.",
+  "reserveEngine": 45,
+  "_home": "A l'estació de casa, el dipòsit s'omple de franc fins a aquesta part.",
+  "home": "moll7",
+  "homeFree": 0.4,
+  "_warn": "Avisos per ràdio quan el dipòsit baixa d'aquestes parts.",
+  "warn": [0.25, 0.1, 0.05],
+  "startReserve": 20,
+  "_oldSaveReserve": "Les partides d'abans de l'aigua comencen amb aquesta reserva.",
+  "oldSaveReserve": 30,
+  "_storyFreeUntil": "Les missions de la història fins a aquest número (la primera sessió) no gasten aigua.",
+  "storyFreeUntil": 3,
+  "_storyPay": "El que dona cada missió de la història a partir de storyFreeUntil+1 (una mica menys del que costa).",
+  "storyPay": 3,
+  "_price": "Quantes tones de la reserva costa una tona al dipòsit, a cada estació. «after»: el preu quan ja s'ha fet aquella missió.",
+  "price": {
+    "moll7": 1,
+    "rovell": 1.2,
+    "beacon": 1.3,
+    "village": { "value": 2, "after": { "kessel-tower": 1.4 } }
+  },
+  "_jobs": "El que paga un encàrrec: base + per km de la ruta + si hi ha patrulles + si no t'han vist, i per l'escassetat de l'estació on es cobra (pay).",
+  "jobs": {
+    "_handmade": "Els encàrrecs escrits a mà (sense ruta generada) paguen això, si no porten «water».",
+    "handmade": 5,
+    "base": 3,
+    "perKm": 0.8,
+    "risk": 2,
+    "clean": 1.5,
+    "pay": {
+      "moll7": 1,
+      "rovell": 1.15,
+      "beacon": 1.2,
+      "village": { "value": 1.6, "after": { "kessel-tower": 1.3 } }
+    }
+  }
+}

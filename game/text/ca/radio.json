@@ -31,5 +31,8 @@
   "vet-helix-late": "Massa lent, pilot. El remolí no espera: torna a la porta i prova-ho un altre cop.",
   "vet-siphon-shot": "A trets no, pilot! Les xucladores són de planxa gruixuda. Acosta-t'hi i tapa-la.",
   "iri-sting-1": "Aquesta guarda, per a mi! Una picada i sense motors.",
-  "iri-sting-2": "Picada! Uns segons sense motors: aprofita."
+  "iri-sting-2": "Picada! Uns segons sense motors: aprofita.",
+  "iri-water-25": "Vas a un quart de dipòsit, {callsign}. Pensa on el tornaràs a omplir.",
+  "vet-water-10": "Queda un deu per cent d'aigua. Jo no m'allunyaria gaire més.",
+  "vet-water-0": "Dipòsit sec. Va el motor de reserva: a poc a poc, però t'hi porta."
 }

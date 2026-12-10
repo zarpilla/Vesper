@@ -26,6 +26,8 @@ export class Hud {
   private readonly shield = $('b-shield');
   private readonly hull = $('b-hull');
   private readonly boost = $('b-turbo');
+  private readonly water = $('b-water');
+  private readonly waterRow = $('r-water');
   private readonly speed = $('speed');
   private readonly gas = $('gas');
   private readonly cross = $('crosshair');
@@ -86,6 +88,14 @@ export class Hud {
     this.boost.style.width = `${boost * 100}%`;
     this.speed.textContent = `${Math.round(speed)}`;
     this.gas.style.height = `${gas * 100}%`;
+  }
+
+  /** L'aigua del dipòsit (0–1), o null si aquí no es gasta (el simulador, les primeres missions): no es veu. */
+  waterBar(part: number | null) {
+    this.waterRow.classList.toggle('hidden', part === null);
+    if (part === null) return;
+    this.water.style.width = `${part * 100}%`;
+    this.water.classList.toggle('low', part <= 0.1);
   }
 
   /** L'escàner: el text i com d'a prop (0–1); null l'amaga. `hot`: ja hi ets (o ja s'escolta). */

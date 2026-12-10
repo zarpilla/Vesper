@@ -327,6 +327,10 @@ export interface Mission {
    * Quant dura: `short` (menys de 3 minuts), `medium` (3–8) o `long` (més, i per actes). `minutes`, el que sol durar,
    * per a la fitxa del tauler.
    */
+  /** Un encàrrec generat (encarrecs.ts): la ruta, en km, per al que paga. */
+  km?: number;
+  /** Un encàrrec: el que paga, en tones d'aigua (si no hi és, el de game/economia.json; vegeu aigua.ts). */
+  water?: number;
   length?: 'short' | 'medium' | 'long';
   minutes?: [number, number];
   /** Les missions llargues, per actes (vegeu `Act`). */

@@ -31,5 +31,8 @@
   "vet-helix-late": "Too slow, pilot. The whirlpool doesn't wait: go back to the gate and try again.",
   "vet-siphon-shot": "Shooting won't do it, pilot! Siphons are thick plating. Get close and plug it.",
   "iri-sting-1": "That guard's mine! One sting and no engines.",
-  "iri-sting-2": "Stung! A few seconds without engines: make the most of it."
+  "iri-sting-2": "Stung! A few seconds without engines: make the most of it.",
+  "iri-water-25": "You're down to a quarter of a tank, {callsign}. Think about where you'll fill it up.",
+  "vet-water-10": "Ten per cent of water left. I wouldn't go much further.",
+  "vet-water-0": "Tank's dry. The reserve engine's on: slowly, but it'll get you there."
 }

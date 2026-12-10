@@ -320,5 +320,17 @@
     "colder": "més fred",
     "still": "igual",
     "here": "és aquí!"
+  },
+  "water": {
+    "hud": "Aigua",
+    "empty": "Sense aigua: va el motor de reserva, lent i sense turbo ni creuer. A la pausa pots demanar que et vingui a buscar la Cantimplora.",
+    "noCruise": "Sense aigua al dipòsit no hi ha creuer",
+    "paid": "Aigua cobrada",
+    "reserve": "A la reserva",
+    "rescue": "Que em vingui a buscar la Cantimplora",
+    "rescueWhy": "Sense aigua: la Cantimplora et porta a l'estació més propera, de franc. Perds l'encàrrec que feies (i la càrrega).",
+    "rescued": "La Cantimplora t'ha portat {station}. No deus res; l'encàrrec que feies s'ha perdut.",
+    "warnLast": "Gairebé seca, {callsign}! L'estació més propera és {station}, a {km} km.",
+    "rescuedFree": "La Cantimplora t'ha portat {station}. No deus res."
   }
 }

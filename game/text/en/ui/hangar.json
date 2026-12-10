@@ -192,5 +192,15 @@
     "head": "Station radio",
     "person": "In the hangar",
     "more": "Click to continue ▸"
+  },
+  "water": {
+    "tank": "Tank {tank} of {size}",
+    "reserve": "Reserve {reserve}",
+    "fill": "Fill the tank: {add} for {cost}",
+    "fillFree": "Fill the tank: {add}, {free} free at home",
+    "full": "Tank full",
+    "cantPay": "Not enough in the reserve to fill the tank",
+    "price": "Here, a tonne in the tank costs {price} from the reserve.",
+    "pays": "{water} of water"
   }
 }
