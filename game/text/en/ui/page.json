@@ -41,7 +41,6 @@
   },
   "hangar": {
     "sub": "Hangar",
-    "rain": "Kessel sells the rain that will never fall",
     "exit": "Take off",
     "ship": "The ship, up close (drag to turn it)",
     "tabs": "Hangar"

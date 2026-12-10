@@ -228,9 +228,6 @@ body.mapopen #hud { visibility: hidden; }
 .hghead .sub { color: var(--muted); margin: 0; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
 .hghead h1 { font: 700 clamp(30px, 5vw, 46px)/1 var(--display); margin: 0; }
 #hgaccount { font: 700 20px var(--display); color: var(--warm); white-space: nowrap; }
-#hgrain { font: 13px 'IBM Plex Mono', ui-monospace, monospace; color: #ff8a7d; border: 1px solid #e0564a; background: rgba(21, 17, 42, 0.7); padding: 4px 10px; border-radius: 4px; white-space: nowrap; }
-#hgrain.down { color: var(--light); border-color: rgba(126, 240, 208, 0.6); }
-@media (max-width: 700px) { #hgrain { display: none; } }
 #hgnotice { margin: 0; padding: 8px 12px; border-radius: 8px; background: rgba(126, 240, 208, 0.12); border: 1px solid rgba(126, 240, 208, 0.45); color: var(--light); }
 .hgbody { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(280px, 5fr) 6fr; gap: 16px; }
 .hgship { display: flex; flex-direction: column; min-height: 0; gap: 10px; }

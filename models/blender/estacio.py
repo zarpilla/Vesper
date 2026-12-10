@@ -24,7 +24,6 @@ TERRA = material('terra_moll', '#3a3550', 0.85, 0.1)
 AVIS = material('avis_moll', '#f6ce46', 0.5)
 NEGRE = material('negre_moll', '#1c1828', 0.7)
 SOSTRE = material('llum_moll', '#e8f6ff', 0.4, 0, '#dff2ff', 4)
-KESSEL = material('kessel_anunci', '#7a2833', 0.5, 0, '#a02018', 0.6)
 CREMA = P['crema']
 
 # ─── El pal ─────────────────────────────────────────────────────────────────────
@@ -252,11 +251,6 @@ text('nom_moll7', 'MOLL 7', 14, JUNTA, (0, Y1 + 0.5, Z1 + 10), (math.pi / 2, 0, 
 box('retol_fons', (0, Y1 - 1, Z1 + 10), (96, 2, 20), FOSC, 0.3)
 # Un tub que lliga el moll amb el pal.
 box('coll_moll', (0, 10, -71), (30, 22, 30), GRIS, 0.6)
-
-# ─── L'anunci d'Aire Kessel, al pal (fins i tot aquí): la pluja, a futurs ───────────────────────────
-box('anunci', (0, 27, -10), (44, 2, 18), KESSEL, 0.2)
-text('anunci_t1', 'AIRE KESSEL', 5, CREMA, (0, 28.3, -6), (math.pi / 2, 0, math.pi), depth=0.2)
-text('anunci_t2', 'PLUJA A FUTURS', 3.6, CREMA, (0, 28.3, -14), (math.pi / 2, 0, math.pi), depth=0.2)
 
 # Les peces petites que van juntes, d'una sola peça (per material).
 join(['guia', 'moll_llum', 'emissor', 'porta_fulla', 'piston', 'control_', 'contenidor_cantell', 'etiqueta', 'fin_pal',

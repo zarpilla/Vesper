@@ -198,19 +198,6 @@ export function loadSeason(): Season {
   return tp;
 }
 
-/**
- * La pluja a futurs de la Kessel (el rètol de l'hangar): la Kessel no ven l'aire, ven la pluja que ja no caurà. Puja
- * a cada missió (la Draga treballa) i baixa quan la Confraria la para: «Vuit vàlvules» (`draga`) i «La gola» (`maw`).
- */
-export function rainPrice(tp: Season): { price: number; rising: boolean } {
-  const done = tp.done.filter((id) => MISSIONS.some((m) => m.id === id && !isJob(m)));
-  let price = 0.42 + done.length * 0.05;
-  if (tp.done.includes('draga')) price *= 0.7;
-  if (tp.done.includes('maw')) price *= 0.6;
-  const last = done[done.length - 1];
-  return { price, rising: last !== 'draga' && last !== 'maw' };
-}
-
 export function saveSeason(tp: Season) {
   try {
     localStorage.setItem(SEASON_KEY, JSON.stringify(tp));

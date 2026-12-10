@@ -19,7 +19,7 @@ import type { Conversations } from './converses';
 import { ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, ofShip, newModule } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
-import { MISSIONS, missionText, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
+import { MISSIONS, missionText, MEDAL_NAME, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
 import type { Season } from './partida';
 import { MAX_MARKS } from './partida';
 import { mapToWorld, setMapHover, worldToMap } from './mapa';
@@ -587,11 +587,6 @@ export class Hangar {
   private render() {
     const tp = this.tp;
     $('hgaccount').textContent = t('ui.hangar.account', { merit: tp.merit });
-    const rain = rainPrice(tp);
-    $('hgrain').textContent = t('ui.hangar.rain', { price: rain.price.toFixed(2).replace('.', ','), arrow: rain.rising ? '▲' : '▼' });
-    $('hgrain').classList.toggle('down', !rain.rising);
-    // (el rètol de la pluja a futurs, quan la Kessel l'anuncia: després de «Bombones»)
-    $('hgrain').classList.toggle('hidden', !tp.done.includes('canisters'));
     for (const b of $('hgtabs').children) {
       const k = (b as HTMLElement).dataset.k as Tab;
       (b as HTMLElement).setAttribute('aria-selected', String(k === this.tab));
