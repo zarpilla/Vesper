@@ -3883,7 +3883,11 @@ class Game {
       if (d >= min) continue;
       const n = p.pos.clone().sub(r.pos).normalize();
       p.pos.copy(r.pos).addScaledVector(n, min);
-      this.bump(n, true, 12);
+      // Com amb l'estació: de cara i de pressa, xoc i mal; a poc a poc o de biaix, llisca (i recolzada, en pots sortir).
+      const sp = p.speed, into = -p.vel.dot(n);
+      if (into <= 0) continue;
+      if (into > 25 || into > p.vel.length() * 0.5) this.bump(n, sp > 30, 12);
+      else this.scrape(n, into);
     }
     // L'estació i la Draga: a poc a poc (a dins del moll) no fa mal.
     // De cara, xoc (frena i, de pressa, fa mal); de biaix, la nau llisca per la paret: només perd la part de la
