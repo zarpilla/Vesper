@@ -25,7 +25,7 @@ import { MAX_MARKS } from './partida';
 import { mapToWorld, setMapHover, worldToMap } from './mapa';
 import { shipModel } from './ships';
 import { character, LANG, t, missionKey } from './text';
-import { fill, fillQuote, fillFree, payOf, priceAt, tankOf, tankSize, tones, waterOf } from './aigua';
+import { buyUpgrade, capacity, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
 import { JOBS } from './encarrecs';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
@@ -598,11 +598,11 @@ export class Hangar {
   private renderAccount() {
     const tp = this.tp, n = activeShip(tp), box = $('hgaccount');
     const merit = el('div', 'merit', t('ui.hangar.account', { merit: tp.merit }));
-    const water = el('div', 'water', `${t('ui.hangar.water.tank', { tank: tones(tankOf(tp, n), LANG), size: tones(tankSize(n.cls), LANG) })} · ${t('ui.hangar.water.reserve', { reserve: tones(waterOf(tp).reserve, LANG) })}`);
+    const water = el('div', 'water', `${t('ui.hangar.water.tank', { tank: tones(tankOf(tp, n), LANG), size: tones(capacity(tp, n), LANG) })} · ${t('ui.hangar.water.reserve', { reserve: tones(waterOf(tp).reserve, LANG) })}`);
     water.title = t('ui.hangar.water.price', { price: priceAt(tp, this.station).toLocaleString(LANG) });
     box.replaceChildren(merit, water);
     const q = fillQuote(tp, n, this.station);
-    if (tankOf(tp, n) >= tankSize(n.cls) - 0.05) box.append(el('div', 'note', t('ui.hangar.water.full')));
+    if (tankOf(tp, n) >= capacity(tp, n) - 0.05) box.append(el('div', 'note', t('ui.hangar.water.full')));
     else if (q.add <= 0) box.append(el('div', 'note', t('ui.hangar.water.cantPay')));
     else {
       const b = el('button', 'link fill', q.free ? t('ui.hangar.water.fillFree', { add: tones(q.add, LANG), free: tones(q.free, LANG) }) : t('ui.hangar.water.fill', { add: tones(q.add, LANG), cost: tones(q.cost, LANG) })) as HTMLButtonElement;
@@ -940,6 +940,7 @@ export class Hangar {
     const abilityWarning = (cls: string) => (acc && whyNot(cls, acc.ship) ? t('ui.hangar.ships.notForMission', { mission: t(missionKey(acc.id, 'title')) }) : '');
     box.append(el('h4', '', t('ui.hangar.ships.piloting')));
     box.append(this.shipCard(act, act.cls, t('ui.hangar.ships.withYou', { warning: abilityWarning(act.cls) }), []));
+    this.paintUpgrades(box, act);
     const here = tp.fleet.filter((n) => n.at === this.station);
     if (here.length) {
       box.append(el('h4', '', t('ui.hangar.ships.parkedHere')));
@@ -965,6 +966,40 @@ export class Hangar {
         const seized = n.at === 'draga';
         box.append(this.shipCard(n, n.cls, seized ? t('ui.hangar.ships.seized') : stationName(n.at), [], seized ? 'seized' : 'away'));
       }
+    }
+  }
+
+  /**
+   * Les millores de la nau que pilotes (aigua.ts): es paguen amb aigua de la reserva, i el mèrit és la porta. Sense
+   * prou mèrit o prou reserva, el botó no es pot prémer i diu què falta (mai no es deu res).
+   */
+  private paintUpgrades(box: HTMLElement, ship: OwnShip) {
+    const tp = this.tp;
+    box.append(el('h4', '', t('ui.hangar.upgrades.heading')));
+    for (const u of UPGRADES) {
+      const n = nextUpgrade(tp, ship, u);
+      const c = el('article', `hgmission ${n ? 'available' : 'done'}`);
+      const cap = el('div', 'hgmcap');
+      cap.append(el('span', 'tag job', t('ui.hangar.upgrades.level', { n: upgradeLevel(tp, ship, u), max: n?.max ?? upgradeLevel(tp, ship, u) })));
+      c.append(cap, el('h3', '', t(`ui.hangar.upgrades.${u}.name`)), el('p', '', t(`ui.hangar.upgrades.${u}.what`)));
+      if (n) {
+        const short = tp.merit < n.merit ? t('ui.hangar.upgrades.needMerit', { n: n.merit }) : waterOf(tp).reserve < n.cost ? t('ui.hangar.upgrades.cantPay') : '';
+        const b = button(
+          t('ui.hangar.upgrades.buy', { step: Math.round(n.step * 100), cost: tones(n.cost, LANG) }),
+          () => {
+            if (!buyUpgrade(tp, ship, u)) return;
+            this.save();
+            this.render();
+          },
+          'hgbtn go2',
+          !!short,
+        );
+        const a = el('div', 'hgactions');
+        a.append(b);
+        c.append(a);
+        if (short) c.append(el('p', 'note', short));
+      } else c.append(el('p', 'note', t('ui.hangar.upgrades.maxed')));
+      box.append(c);
     }
   }
 

@@ -186,6 +186,7 @@ function build(s: JobSpec, places: Record<string, Place>): Mission {
     generated: s.kind,
     km: Math.round(km * 10) / 10,
     carry: s.carry,
+    payAt: s.to,
     prepaid: s.prepaid || undefined,
   };
   return withText(m);

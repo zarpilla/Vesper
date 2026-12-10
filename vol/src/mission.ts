@@ -333,6 +333,8 @@ export interface Mission {
   km?: number;
   /** Un encàrrec d'aigua generat: les tones que portes (en cobres una part del que hi arriba). */
   carry?: number;
+  /** On es cobra (si no, a `station`): als encàrrecs generats de portar, l'estació on arribes; cada una paga diferent. */
+  payAt?: string;
   /** Un encàrrec gratis: el client t'omple el dipòsit en acceptar-lo (n'hi ha sempre un a cada estació). */
   prepaid?: boolean;
   /** Un encàrrec: el que paga, en tones d'aigua (si no hi és, el de game/economia.json; vegeu aigua.ts). */

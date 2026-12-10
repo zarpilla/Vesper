@@ -18,7 +18,7 @@ import { Input } from './input';
 import { Intro, FINAL } from './intro';
 import { Presentation, type Shot } from './presentacio';
 import { statsFase, statsJuga, statsMissio } from './estadistiques';
-import { burn, burns, earn, empty, ECONOMY, homeTopUp, payOf, tankOf, tankSize, tones, waterOf } from './aigua';
+import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, payOf, tankOf, tones, waterOf } from './aigua';
 import { delivered, JOBS, loseJob, syncJobs } from './encarrecs';
 import { Hose } from './manega';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
@@ -3107,7 +3107,8 @@ class Game {
   private waterStep(dt: number) {
     const p = this.player, n = activeShip(season);
     if (!this.waterOn()) return this.hud.waterBar(null);
-    if (p.alive && !this.landed && p.speed > 0.5) {
+    // (dins l'atmosfera no gasta: hi ets a tocar d'Alena, i des d'allà no et pot venir a buscar la Cantimplora)
+    if (p.alive && !this.landed && p.speed > 0.5 && !this.atm.inside) {
       const k = burn(season, n, p.speed * dt, this.mission?.current?.load ?? 1);
       if (k !== null) {
         if (k === ECONOMY.warn.length - 1) {
@@ -3129,12 +3130,12 @@ class Game {
       }
     }
     this.wasEmpty = empty(season, n);
-    if (this.wasEmpty) {
+    if (this.wasEmpty && !this.atm.inside) {
       if (p.cruising) this.stopCruise(t('ui.game.water.noCruise'));
       p.controls.boost = false;
       p.limit = Math.min(p.limit, ECONOMY.reserveEngine / p.spec.maxSpeed);
     }
-    this.hud.waterBar(tankOf(season, n) / tankSize(n.cls));
+    this.hud.waterBar(tankOf(season, n) / capacity(season, n));
   }
   private wasEmpty = false;
 

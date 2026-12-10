@@ -202,5 +202,21 @@
     "cantPay": "Not enough in the reserve to fill the tank",
     "price": "Here, a tonne in the tank costs {price} from the reserve.",
     "pays": "{water} of water"
+  },
+  "upgrades": {
+    "heading": "Ship upgrades (paid with reserve water)",
+    "level": "Level {n} of {max}",
+    "tank": {
+      "name": "A bigger tank",
+      "what": "It holds more water: you get further without refilling."
+    },
+    "engine": {
+      "name": "An engine that burns less",
+      "what": "Every kilometre uses less water."
+    },
+    "buy": "Upgrade it (+{step}%): {cost}",
+    "needMerit": "Needs merit {n}: earned in the story and the simulator.",
+    "cantPay": "Not enough reserve: the jobs on the board pay water.",
+    "maxed": "Already at the top."
   }
 }

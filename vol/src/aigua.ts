@@ -4,7 +4,8 @@
  * - **El dipòsit** de cada nau teva (`season.water.tanks`, per id; si no hi és, ple) es buida volant: tones per
  *   quilòmetre, segons la classe i la càrrega. Buit, el motor de reserva: lent, sense turbo ni creuer, però arriba.
  * - **La reserva** de la flota (`season.water.reserve`) és per pagar: omplir el dipòsit a una estació (al seu preu) i
- *   comprar. Els encàrrecs la fan créixer; la història, una mica (i les primeres missions no gasten res).
+ *   comprar millores de les naus (`Upgrade`). Els encàrrecs la fan créixer; la història, una mica (i les primeres
+ *   missions no gasten res).
  * - **Mai no es deu res, i ningú no s'encalla:** a l'estació de casa el dipòsit s'omple de franc fins a una part, el
  *   motor de reserva porta a qualsevol lloc, i si demanes que et vingui a buscar la Cantimplora, no costa aigua: només
  *   l'encàrrec que feies.
@@ -29,7 +30,12 @@ interface Economy {
   storyPay: number;
   price: ByStation;
   jobs: { handmade: number; base: number; perKm: number; risk: number; clean: number; pay: ByStation };
+  upgrades: Record<Upgrade, { steps: number[]; cost: number[]; merit: number[] }>;
 }
+
+/** Les millores d'una nau, que es paguen amb aigua de la reserva (el mèrit és la porta): més dipòsit, menys consum. */
+export type Upgrade = 'tank' | 'engine';
+export const UPGRADES: Upgrade[] = ['tank', 'engine'];
 
 export const ECONOMY = economia as unknown as Economy;
 
@@ -39,6 +45,8 @@ export interface Water {
   tanks: Record<string, number>;
   /** L'últim avís de dipòsit baix que s'ha dit (l'índex a `warn`), perquè no es repeteixi; -1: cap. */
   warned?: number;
+  /** Les millores de cada nau teva, per id: el nivell de cada una (vegeu `Upgrade`). */
+  upgrades?: Record<string, Partial<Record<Upgrade, number>>>;
 }
 
 /** L'aigua de la partida; les partides d'abans de l'aigua en reben una reserva raonable (més si ja havien jugat). */
@@ -49,16 +57,46 @@ export function waterOf(tp: Season): Water {
 
 const round = (x: number) => Math.round(x * 10) / 10;
 
-/** Quantes tones hi caben, al dipòsit d'una classe. */
+/** Quantes tones hi caben, al dipòsit d'una classe (sense millores). */
 export const tankSize = (cls: string) => ECONOMY.tank[cls] ?? 10;
+
+/** El nivell d'una millora d'una nau teva (0, sense). */
+export const upgradeLevel = (tp: Season, ship: { id: string }, u: Upgrade) => waterOf(tp).upgrades?.[ship.id]?.[u] ?? 0;
+
+/** El que dona una millora al nivell que té la nau (0, res): +25 % de dipòsit, −15 % de consum... */
+const upgradeStep = (tp: Season, ship: { id: string }, u: Upgrade) => {
+  const l = upgradeLevel(tp, ship, u);
+  return l ? (ECONOMY.upgrades[u].steps[l - 1] ?? 0) : 0;
+};
+
+/** Quantes tones hi caben, al dipòsit d'una nau teva (amb la millora del dipòsit). */
+export const capacity = (tp: Season, ship: { id: string; cls: string }) => round(tankSize(ship.cls) * (1 + upgradeStep(tp, ship, 'tank')));
+
+/** La millora següent d'una nau: què dona, què costa i quin mèrit cal; null, si ja és al màxim. */
+export function nextUpgrade(tp: Season, ship: { id: string }, u: Upgrade): { level: number; max: number; step: number; cost: number; merit: number } | null {
+  const d = ECONOMY.upgrades[u], l = upgradeLevel(tp, ship, u);
+  if (l >= d.steps.length) return null;
+  return { level: l + 1, max: d.steps.length, step: d.steps[l]!, cost: d.cost[l]!, merit: d.merit[l]! };
+}
+
+/** Compra la millora següent, si hi ha prou mèrit i prou reserva (mai no es deu res). Torna si s'ha comprat. */
+export function buyUpgrade(tp: Season, ship: { id: string }, u: Upgrade): boolean {
+  const n = nextUpgrade(tp, ship, u);
+  const w = waterOf(tp);
+  if (!n || tp.merit < n.merit || w.reserve < n.cost) return false;
+  w.reserve = round(w.reserve - n.cost);
+  ((w.upgrades ??= {})[ship.id] ??= {})[u] = n.level;
+  return true;
+}
 
 /** El que hi ha al dipòsit d'una nau teva. */
 export function tankOf(tp: Season, ship: { id: string; cls: string }): number {
-  return Math.min(tankSize(ship.cls), waterOf(tp).tanks[ship.id] ?? tankSize(ship.cls));
+  const size = capacity(tp, ship);
+  return Math.min(size, waterOf(tp).tanks[ship.id] ?? size);
 }
 
 function setTank(tp: Season, ship: { id: string; cls: string }, v: number) {
-  waterOf(tp).tanks[ship.id] = Math.max(0, Math.min(tankSize(ship.cls), v));
+  waterOf(tp).tanks[ship.id] = Math.max(0, Math.min(capacity(tp, ship), v));
 }
 
 /** Un valor per estació (amb el canvi d'«after» si ja s'ha fet aquella missió). */
@@ -90,10 +128,10 @@ export function burns(tp: Season, m: Mission | null, sim: boolean): boolean {
  */
 export function burn(tp: Season, ship: { id: string; cls: string }, meters: number, load = 1): number | null {
   const w = waterOf(tp);
-  const rate = ECONOMY.burn[ship.cls] ?? ECONOMY.burn.default ?? 0.3;
+  const rate = (ECONOMY.burn[ship.cls] ?? ECONOMY.burn.default ?? 0.15) * (1 - upgradeStep(tp, ship, 'engine'));
   const left = tankOf(tp, ship) - (meters / 1000) * rate * load;
   setTank(tp, ship, left);
-  const part = Math.max(0, left) / tankSize(ship.cls);
+  const part = Math.max(0, left) / capacity(tp, ship);
   let k = -1;
   ECONOMY.warn.forEach((x, i) => {
     if (part <= x) k = i;
@@ -115,7 +153,7 @@ export const empty = (tp: Season, ship: { id: string; cls: string }) => tankOf(t
  * fins a `homeFree` no costa res.
  */
 export function fillQuote(tp: Season, ship: { id: string; cls: string }, station: string): { add: number; cost: number; free: number } {
-  const size = tankSize(ship.cls), now = tankOf(tp, ship);
+  const size = capacity(tp, ship), now = tankOf(tp, ship);
   const free = station === ECONOMY.home ? Math.max(0, size * ECONOMY.homeFree - now) : 0;
   const price = priceAt(tp, station);
   const paid = Math.min(size - now - free, waterOf(tp).reserve / price);
@@ -132,14 +170,17 @@ export function fill(tp: Season, ship: { id: string; cls: string }, station: str
 
 /** Un encàrrec que paga el client (encarrecs.ts): el dipòsit ple, de franc. */
 export function fillFree(tp: Season, ship: { id: string; cls: string }) {
-  setTank(tp, ship, tankSize(ship.cls));
+  setTank(tp, ship, capacity(tp, ship));
 }
 
-/** El que és de franc a casa (en arribar-hi): el dipòsit fins a `homeFree`. */
+/**
+ * El que és de franc en arribar a una estació: a casa, el dipòsit fins a `homeFree`, sempre; a les altres, també, si la
+ * reserva no arriba per pagar-ho. Així ningú no es queda mai en terra (i no es deu res).
+ */
 export function homeTopUp(tp: Season, ship: { id: string; cls: string }, station: string) {
-  if (station !== ECONOMY.home) return;
-  const size = tankSize(ship.cls);
-  if (tankOf(tp, ship) < size * ECONOMY.homeFree) setTank(tp, ship, size * ECONOMY.homeFree);
+  const want = capacity(tp, ship) * ECONOMY.homeFree, now = tankOf(tp, ship);
+  if (now >= want) return;
+  if (station === ECONOMY.home || waterOf(tp).reserve < (want - now) * priceAt(tp, station)) setTank(tp, ship, want);
 }
 
 /**
@@ -155,7 +196,7 @@ export function payOf(tp: Season, m: Mission, opts: { seen: number; km?: number;
   if (opts.risky && opts.seen === 0) v += j.clean;
   // (la part de l'aigua que has portat, als encàrrecs d'aigua)
   v += opts.bonus ?? 0;
-  return round(v * byStation(j.pay, m.station, tp.done));
+  return round(v * byStation(j.pay, m.payAt ?? m.station, tp.done));
 }
 
 /** Cobrar: va a la reserva. */

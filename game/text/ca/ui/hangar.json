@@ -202,5 +202,21 @@
     "cantPay": "No hi ha prou reserva per omplir el dipòsit",
     "price": "Aquí, una tona al dipòsit costa {price} de la reserva.",
     "pays": "{water} d'aigua"
+  },
+  "upgrades": {
+    "heading": "Millores de la nau (amb aigua de la reserva)",
+    "level": "Nivell {n} de {max}",
+    "tank": {
+      "name": "Un dipòsit més gran",
+      "what": "Hi cap més aigua: arribes més lluny sense omplir."
+    },
+    "engine": {
+      "name": "Un motor que crema menys",
+      "what": "Cada quilòmetre gasta menys aigua."
+    },
+    "buy": "Millora-la (+{step} %): {cost}",
+    "needMerit": "Cal mèrit {n}: es guanya a la història i al simulador.",
+    "cantPay": "No hi ha prou reserva: els encàrrecs del tauler paguen aigua.",
+    "maxed": "Ja és al màxim."
   }
 }
