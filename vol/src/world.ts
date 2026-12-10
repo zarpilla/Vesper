@@ -754,7 +754,7 @@ function scatterAtmosphere(r: number, color: string, thickness: number, force: n
   return m;
 }
 
-const SUN_DIR = new THREE.Vector3(-1, 0.45, 0.7).normalize();
+export const SUN_DIR = new THREE.Vector3(-1, 0.45, 0.7).normalize();
 
 /**
  * El mapa d'entorn de l'espai (el que reflecteixen el metall i la pintura): el fons fosc, la claror lila de la nebulosa

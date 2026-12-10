@@ -426,18 +426,6 @@ body.mapopen #hud { visibility: hidden; }
 .hgsimships { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; }
 .hgsimships > span { color: var(--muted); margin-right: 2px; }
 
-/* La vista des de la cabina (V) */
-#cabina { position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); pointer-events: none; transition: transform 0.25s ease-out; }
-#cabina .vidre { fill: rgba(42, 159, 134, 0.05); }
-#cabina .marc { fill: #1d1833; stroke: #2e2850; stroke-width: 3; }
-#cabina .vora { fill: none; stroke: #3b3260; stroke-width: 4; }
-#cabina .corall { fill: none; stroke: #ff8e6e; stroke-width: 5; }
-#cabina .pantalla { fill: #10333a; stroke: #2a9f86; stroke-width: 2; }
-#cabina .grafic { fill: none; stroke: #7ef0d0; stroke-width: 3; opacity: 0.85; }
-#cabina .boto { fill: #3b3260; }
-#cabina .boto.b2 { fill: #ffb27a; opacity: 0.8; }
-#cabina .llum { fill: #ff4a4a; }
-#cabina .llum.verda { fill: #4aff9a; }
 .hgempty { color: var(--muted); margin: 6px 2px; }
 .hgneeds .hgbtn.small { justify-self: start; padding: 3px 12px; font-size: 13px; margin-top: 2px; }
 

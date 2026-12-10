@@ -37,7 +37,8 @@ import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
 import { addTexts, applyStaticText, character, has, setStoryOver, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
 import { EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel, GUARD_CLASSES } from './ships';
 import type { BrainCtx, GuardClass, Kind, Ship } from './ships';
-import { World, glowSprite, spaceEnvironment, sphereSeg, type Solid } from './world';
+import { World, glowSprite, spaceEnvironment, sphereSeg, SUN_DIR, type Solid } from './world';
+import { Cockpit } from './cabina';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
 import { CornerMark, Find } from './troballes';
@@ -2512,7 +2513,10 @@ class Game {
     this.updateSo();
     this.updateCamera(dt);
     this.updateHud();
-    if (this.draw) this.renderer.render(this.world.scene, this.camera);
+    if (this.draw) {
+      this.renderer.render(this.world.scene, this.camera);
+      if (this.cabinOn && this.cabin) this.cabin.render(this.renderer, this.camera);
+    }
 
     if (this.mission && this.completedAt !== null && now > this.completedAt + 2 && !this.radio.busy) this.end();
   }
@@ -4099,6 +4103,9 @@ class Game {
   /** La nau amagada perquè la vista és des de la cabina (per tornar-la a ensenyar). */
   private hiddenByCockpit = false;
   private readonly eye = new THREE.Vector3();
+  /** La cabina en 3D de la vista de dins (cabina.ts): es fa la primera vegada que es fa servir. */
+  private cabin: Cockpit | null = null;
+  private cabinOn = false;
 
   /** Els primers segons d'acoblament a una mànega: la càmera fa el pla de costat (vegeu `updateCamera`). */
   private hoseShot(): boolean {
@@ -4109,14 +4116,14 @@ class Game {
   private updateCamera(dt: number) {
     const cam = this.camera, p = this.player;
     // La vista des de la cabina (V): la càmera als ulls de la pilot (la marca `cabina` del model, o el davant de la
-    // nau), la nau amagada, i el marc dels vidres i la consola per sobre (#cabina).
+    // nau), la nau amagada, i la cabina de la seva classe per sobre (cabina.ts).
     const cockpit = this.input.cockpit && p.alive;
+    this.cabinOn = cockpit;
     if (this.input.viewChanged) {
       this.input.viewChanged = false;
       this.hud.banner(t(this.input.cockpit ? 'ui.game.view.cockpit' : 'ui.game.view.outside'));
       this.bannerFins = this.now + 1.4;
     }
-    $('cabina').classList.toggle('hidden', !cockpit);
     this.so.cabin(cockpit);
     if (cockpit !== this.hiddenByCockpit) {
       p.obj.visible = !cockpit;
@@ -4126,11 +4133,12 @@ class Game {
       const m = p.obj.getObjectByName('cabina');
       if (m) m.getWorldPosition(this.eye);
       else this.eye.copy(p.pos).addScaledVector(p.forward(), p.spec.radius * 0.5).add(new THREE.Vector3(0, p.spec.radius * 0.3, 0).applyQuaternion(p.obj.quaternion));
-      cam.position.copy(this.eye);
-      cam.quaternion.slerp(p.obj.quaternion, 1 - Math.exp(-dt * 20));
-      // (el marc es mou una mica quan gires, com si el cap es quedés enrere)
-      const c = p.controls;
-      $('cabina').style.transform = `translate(${(-c.yaw * 10).toFixed(1)}px, ${(c.pitch * 8).toFixed(1)}px) rotate(${(c.roll * 1.2).toFixed(2)}deg)`;
+      // (el cap es queda una mica enrere quan acceleres i gires: la cabina es mou davant dels ulls)
+      this.cabin ??= new Cockpit(SUN_DIR, this.world.scene.environment, () => quality.level !== 'low');
+      this.cabin.setShip(this.sim?.cls ?? activeShip(season).cls);
+      this.cabin.follow(dt, p.vel, p.obj.quaternion, p.boosting);
+      cam.position.copy(this.eye).add(this.cabin.headWorld);
+      cam.quaternion.slerp(p.obj.quaternion, 1 - Math.exp(-dt * 14));
     } else if (p.alive && this.hoseShot()) {
       // Acoblada a la mànega: un pla de costat (la Bessona, la cistella i la mànega cap a la Cantimplora), i torna enrere.
       const k = Math.max(0.75, p.spec.radius / 3.2) ** 0.85;
@@ -4162,8 +4170,17 @@ class Game {
     }
     for (const m of this.hoses.values()) m.hideNear(cockpit ? this.eye : null);
     if (this.shake > 0.01) {
-      cam.position.add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(this.shake));
+      // (des de la cabina, la sacsejada és més petita: si no, el cap sortiria fora de la nau)
+      cam.position.add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(this.shake * (cockpit ? 0.04 : 1)));
       this.shake *= Math.exp(-dt * 6);
+    }
+    if (cockpit && this.cabin) {
+      const act = activeShip(season), c = p.controls;
+      this.cabin.place(cam.position, p.obj.quaternion, {
+        speed: p.speed, maxSpeed: p.spec.maxSpeed, boostSpeed: p.spec.boostSpeed, throttle: this.input.throttle, boosting: p.boosting, cruising: p.cruising,
+        shield: p.shield / p.spec.shield, hull: p.hull / p.spec.hull, water: this.waterOn() ? tankOf(season, act) / capacity(season, act) : null,
+        pitch: c.pitch, yaw: c.yaw, roll: c.roll,
+      }, dt);
     }
     const fov = 68 + (p.boosting ? 12 : 0) + (p.cruising ? 18 : Math.min(1, p.speed / p.spec.maxSpeed) * 4);
     cam.fov += (fov - cam.fov) * (1 - Math.exp(-dt * 4));
