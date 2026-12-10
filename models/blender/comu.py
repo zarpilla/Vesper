@@ -321,6 +321,11 @@ def finish(name, ao_distance=1.2, cam_dir=(-1.0, 1.0, 0.55), lens=50, cam_target
     for c in CUTTERS:
         bpy.data.objects.remove(c)
     CUTTERS.clear()
+    # Ombrejat suau, amb les arestes de més de 30° vives: els cilindres i els bucs es veuen rodons, i els cantons i
+    # els bisells continuen tallats (el glTF en treu les normals; el joc ja no força l'ombrejat pla).
+    for o in meshes:
+        o.data.shade_smooth()
+        o.data.set_sharp_from_angle(angle=math.radians(30))
 
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'CPU'

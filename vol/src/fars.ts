@@ -8,6 +8,8 @@
 import * as THREE from 'three';
 import type { Pad } from './world';
 import { glowSprite, rockGeometry, rockMaterial } from './world';
+import { modelMesh } from './models';
+import { quality } from './quality';
 
 export interface LighthouseJ {
   id: string;
@@ -65,8 +67,10 @@ export class Lighthouse {
     const size = def.rock;
 
     // La roca (una de grossa, amb més detall).
-    const geo = rockGeometry(21, 3, '#3a3448', '#8c84a8', '#8a5238');
-    const rock = new THREE.Mesh(geo, rockMaterial());
+    // La de Blender (models/roques.glb) si s'ha carregat; si no, la d'aquí.
+    const baked = quality.level === 'low' ? null : modelMesh('rocks', 'roca5_gran');
+    const geo = baked?.geometry ?? rockGeometry(21, 3, '#3a3448', '#8c84a8', '#8a5238');
+    const rock = new THREE.Mesh(geo, baked ? rockMaterial((baked.material as THREE.MeshStandardMaterial).clone()) : rockMaterial());
     rock.scale.setScalar(size);
     this.body.add(rock);
 

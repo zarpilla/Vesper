@@ -35,7 +35,7 @@ import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
 import { applyStaticText, character, has, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
 import { EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel, GUARD_CLASSES } from './ships';
 import type { BrainCtx, GuardClass, Kind, Ship } from './ships';
-import { World, glowSprite, sphereSeg, type Solid } from './world';
+import { World, glowSprite, spaceEnvironment, sphereSeg, type Solid } from './world';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
 import { CornerMark, Find } from './troballes';
@@ -377,6 +377,8 @@ class Game {
     // La qualitat gràfica (quality.ts): l'antialiàsing és el de quan s'obre el joc; la resolució canvia en marxa.
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.startSpec.antialias, powerPreference: 'high-performance' });
     quality.firstGuess(this.renderer);
+    this.world.scene.environment = spaceEnvironment(this.renderer);
+    this.world.scene.environmentIntensity = 0.6;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality.spec.pixelRatio));
     quality.onChange = () => {
       this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality.spec.pixelRatio));

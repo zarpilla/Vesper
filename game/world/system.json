@@ -9,7 +9,7 @@
       "texture": "ferrum",
       "relief": 4,
       "fallback": {"rocky": {"detail": 5, "amp": 0.035, "dark": "#7a3b2e", "light": "#b5653f", "seed": 1}},
-      "atmosphere": {"color": "#ffb38a", "thickness": 1.04, "force": 1.1},
+      "atmosphere": {"color": "#ffb38a", "thickness": 1.04, "force": 1.1, "scatter": true},
       "turn": 0.003,
       "mapColor": "#b5653f"
     },
@@ -21,7 +21,7 @@
       "texture": "lluna-tebia",
       "relief": 3,
       "fallback": {"rocky": {"detail": 3, "amp": 0.08, "dark": "#5b5288", "light": "#8a82b4", "seed": 7}},
-      "atmosphere": {"color": "#9fd8ff", "thickness": 1.12, "force": 1.1, "power": 2.4, "rain": true, "pulse": true},
+      "atmosphere": {"color": "#9fd8ff", "thickness": 1.2, "force": 1.6, "power": 2.4, "rain": true, "pulse": true, "scatter": true},
       "clouds": {"seed": 3.7, "turn": 0.012},
       "mapColor": "#8a82b4"
     },
@@ -33,7 +33,7 @@
       "texture": "helix",
       "relief": 0,
       "fallback": {"gas": true},
-      "atmosphere": {"color": "#ff9a7a", "thickness": 1.035, "force": 0.9},
+      "atmosphere": {"color": "#ff9a7a", "thickness": 1.035, "force": 0.9, "scatter": true},
       "rings": {"inner": 4400, "outer": 7000, "tilt": 1.150796},
       "turn": 0.004,
       "mapColor": "#d9705a"
@@ -45,7 +45,7 @@
       "texture": "lluna-gris",
       "relief": 2,
       "fallback": {"rocky": {"detail": 2, "amp": 0.08, "dark": "#4a4850", "light": "#8a8690", "seed": 5}},
-      "atmosphere": {"color": "#9fd8ff", "thickness": 1.1, "force": 0.8, "power": 2.6, "rain": true, "hidden": true},
+      "atmosphere": {"color": "#9fd8ff", "thickness": 1.1, "force": 0.8, "power": 2.6, "rain": true, "hidden": true, "scatter": true},
       "clouds": {"seed": 11.3, "threshold": 0.4, "turn": 0.015},
       "mapColor": "#7a7680"
     },
@@ -57,7 +57,7 @@
       "texture": "terra2",
       "relief": 1,
       "fallback": {"rocky": {"detail": 3, "amp": 0.03, "dark": "#b5854e", "light": "#e0bc80", "seed": 3}},
-      "atmosphere": {"color": "#ffd9a0", "thickness": 1.05, "force": 1.1},
+      "atmosphere": {"color": "#ffd9a0", "thickness": 1.05, "force": 1.1, "scatter": true},
       "mapColor": "#d2a466"
     }
   ],

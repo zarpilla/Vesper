@@ -13,7 +13,7 @@
 import * as THREE from 'three';
 import { quality } from './quality';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { instance, markers, materialsNamed, planetTex } from './models';
+import { instance, markers, materialsNamed, modelMesh, planetTex } from './models';
 import { t } from './text';
 import systemJson from '../../game/world/system.json';
 
@@ -33,7 +33,8 @@ interface PlanetJ {
   /** Si no hi ha textura: una esfera low-poly (`rocky`) o de bandes de gas (`gas`). */
   fallback: { gas?: boolean; rocky?: { detail: number; amp: number; dark: string; light: string; seed: number } };
   /** `rain`: l'aire que la Draga es beu i torna quan plou (vegeu `rainState`); `pulse`, que batega; `hidden`, que no es veu al principi. */
-  atmosphere?: { color: string; thickness: number; force: number; power?: number; rain?: boolean; pulse?: boolean; hidden?: boolean };
+  /** `scatter`: l'atmosfera que escampa la llum (scatterAtmosphere); si no, el halo de sempre. */
+  atmosphere?: { color: string; thickness: number; force: number; power?: number; rain?: boolean; pulse?: boolean; hidden?: boolean; scatter?: boolean };
   clouds?: { seed: number; threshold?: number; turn: number };
   rings?: { inner: number; outer: number; tilt: number };
   turn?: number;
@@ -469,8 +470,7 @@ export function rockGeometry(seed: number, detail: number, dark: string, light: 
  * El material de les roques: llum plana per cares, i una vora de llum fina a la silueta (el reflex del cel lila), perquè
  * es retallin contra l'espai fosc. Només són unes operacions de més per píxel.
  */
-export function rockMaterial(): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0.05 });
+export function rockMaterial(m = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0.05 })): THREE.MeshStandardMaterial {
   m.onBeforeCompile = (sh) => {
     sh.fragmentShader = sh.fragmentShader.replace(
       '#include <emissivemap_fragment>',
@@ -511,7 +511,25 @@ function planet(r: number, nameText: string, relief: number, fallback: () => THR
       )}`;
     };
   }
+  darkNight(mat);
   return new THREE.Mesh(new THREE.SphereGeometry(r, 128, 64), mat);
+}
+
+/**
+ * La cara de nit d'un planeta és gairebé negra: la llum ambient de l'espai (l'hemisferi i el mapa d'entorn, pensats per
+ * a les naus) hi arriba molt reduïda. Així es veu el terminador, i a contrallum una falç.
+ */
+function darkNight(mat: THREE.MeshStandardMaterial) {
+  const prev = mat.onBeforeCompile;
+  mat.onBeforeCompile = (sh, r) => {
+    prev?.call(mat, sh, r);
+    sh.fragmentShader = sh.fragmentShader.replace(
+      '#include <lights_fragment_end>',
+      `#include <lights_fragment_end>
+	reflectedLight.indirectDiffuse *= 0.2;
+	reflectedLight.indirectSpecular *= 0.2;`,
+    );
+  };
 }
 
 /** L'atmosfera: un halo a la vora del planeta, més fort a la banda del sol. */
@@ -563,29 +581,210 @@ function clouds(r: number, seedShip: number, threshold = 0.47): THREE.Mesh {
   return m;
 }
 
-/** Els anells d'Hèlix: bandes amb transparència (una textura radial). */
-function helixRings(r0: number, r1: number): THREE.Mesh {
+/**
+ * El perfil dels anells d'Hèlix (de dins a fora): el color i, a l'alfa, la densitat. Molts anells prims de densitat
+ * diferent, l'anell de dins (C) més fluix i fosc, una divisió ampla (la de 0,62..0,66) i dues de primes, i la vora de
+ * fora tallada en sec. També la fa servir el planeta, per a l'ombra dels anells.
+ */
+function ringProfile(): THREE.Texture {
+  const N = 2048;
   const c = document.createElement('canvas');
-  c.width = 1024;
-  c.height = 4;
+  c.width = N;
+  c.height = 1;
   const g = c.getContext('2d')!;
-  for (let x = 0; x < 1024; x++) {
-    const t = x / 1024;
-    const a = (0.25 + 0.75 * fbm3(t * 40, 0.5, 0.5, 4)) * Math.min(1, t * 8, (1 - t) * 6) * (t > 0.62 && t < 0.66 ? 0.1 : 1);
-    const k = 0.5 + 0.5 * noise3(t * 90, 2, 2);
-    g.fillStyle = `rgba(${Math.round(210 + 40 * k)},${Math.round(130 + 60 * k)},${Math.round(110 + 50 * k)},${Math.min(1, a * 1.1)})`;
-    g.fillRect(x, 0, 1, 4);
+  const img = g.createImageData(N, 1);
+  for (let x = 0; x < N; x++) {
+    const t = x / N;
+    let a = 0.35 + 0.45 * fbm3(t * 30, 0.5, 0.5, 4) + 0.25 * (noise3(t * 260, 1.5, 0.5) - 0.5) + 0.15 * (noise3(t * 900, 3.5, 0.5) - 0.5);
+    if (t < 0.18) a *= 0.25 + 0.5 * (t / 0.18); // l'anell C: fluix
+    if (t > 0.62 && t < 0.66) a *= 0.06; // la divisió gran
+    if (t > 0.86 && t < 0.868) a *= 0.1; // dues de primes
+    if (t > 0.935 && t < 0.94) a *= 0.15;
+    a *= Math.min(1, t * 12) * (t < 0.985 ? 1 : 0.15) * (t < 0.995 ? 1 : 0);
+    a = THREE.MathUtils.clamp(a, 0, 0.97);
+    const k = 0.5 + 0.5 * noise3(t * 70, 2, 2);
+    const dark = t < 0.18 ? 0.7 : 1;
+    const i = x * 4;
+    img.data[i] = Math.round((214 + 38 * k) * dark);
+    img.data[i + 1] = Math.round((146 + 44 * k) * dark);
+    img.data[i + 2] = Math.round((116 + 34 * k) * dark);
+    img.data[i + 3] = Math.round(a * 255);
   }
+  g.putImageData(img, 0, 0);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const geo = new THREE.RingGeometry(r0, r1, 160, 1);
+  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+  return tex;
+}
+
+/**
+ * Els anells d'Hèlix, amb llum: per la cara del sol es veuen de color; per l'altra, només hi passa la llum per on són
+ * prims (i els densos es veuen foscos); mirant cap al sol, la pols brilla (dispersió cap endavant). I l'ombra del
+ * planeta els talla.
+ */
+function helixRings(r0: number, r1: number, planetR: number, profile: THREE.Texture): THREE.Mesh {
+  const geo = new THREE.RingGeometry(r0, r1, 256, 1);
   const p = geo.attributes.position as THREE.BufferAttribute, uv = geo.attributes.uv as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) uv.setXY(i, (Math.hypot(p.getX(i), p.getY(i)) - r0) / (r1 - r0), 0.5);
-  // (sense llum: els anells deixen passar la del sol, i es veuen igual per les dues cares)
-  return new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false, color: '#c8a8a0' }));
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uProfile: { value: profile }, uSun: { value: SUN_DIR }, uR: { value: planetR } },
+    vertexShader: `varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying vec3 vC;
+      void main() { vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz;
+        vN = normalize(mat3(modelMatrix) * vec3(0.0, 0.0, 1.0)); vC = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+        gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform sampler2D uProfile; uniform vec3 uSun; uniform float uR; varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying vec3 vC;
+      void main() {
+        vec4 pr = texture2D(uProfile, vUv);
+        float a = pr.a;
+        if (a < 0.003) discard;
+        vec3 V = normalize(vW - cameraPosition);
+        float sunSide = dot(vN, uSun), camSide = dot(vN, -V);
+        bool lit = sunSide * camSide > 0.0;
+        // La cara del sol: la llum que torna (un pèl més fosca com més rasant arriba el sol).
+        float front = 0.55 + 0.45 * sqrt(abs(sunSide));
+        // L'altra cara: la que travessa (on són prims) i la que la pols escampa endavant.
+        float fwd = pow(max(dot(V, uSun), 0.0), 6.0);
+        float back = (1.0 - a) * a * 2.2 + fwd * a * 1.6;
+        vec3 col = pr.rgb * (lit ? front : back);
+        // L'ombra del planeta: si la recta cap al sol el travessa.
+        vec3 toC = vC - vW;
+        float t = dot(toC, uSun);
+        float dd = length(toC - uSun * t);
+        float sh = t > 0.0 ? smoothstep(uR * 0.985, uR * 1.015, dd) : 1.0;
+        gl_FragColor = vec4(col * (0.08 + 0.92 * sh) * 1.15, a);
+        #include <colorspace_fragment>
+      }`,
+    transparent: true,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  return new THREE.Mesh(geo, mat);
+}
+
+/**
+ * L'ombra dels anells sobre el planeta: on la recta cap al sol travessa els anells, la llum del sol baixa segons la
+ * densitat (el perfil). Es fa a l'espai de la càmera; el centre i l'eix dels anells es posen a cada dibuix.
+ */
+function ringShadow(mat: THREE.MeshStandardMaterial, mesh: THREE.Mesh, ring: THREE.Mesh, r0: number, r1: number, profile: THREE.Texture) {
+  const uni = { uRingC: { value: new THREE.Vector3() }, uRingN: { value: new THREE.Vector3() }, uRingR: { value: new THREE.Vector2(r0, r1) }, uProfile: { value: profile }, uRingSun: { value: new THREE.Vector3() } };
+  const prev = mat.onBeforeCompile;
+  mat.onBeforeCompile = (sh, r) => {
+    prev?.call(mat, sh, r);
+    Object.assign(sh.uniforms, uni);
+    sh.fragmentShader = `uniform vec3 uRingC; uniform vec3 uRingN; uniform vec2 uRingR; uniform sampler2D uProfile; uniform vec3 uRingSun;
+${sh.fragmentShader.replace(
+      '#include <lights_fragment_end>',
+      `#include <lights_fragment_end>
+	{
+		vec3 rp = -vViewPosition;
+		float dn = dot(uRingSun, uRingN);
+		float tt = abs(dn) > 1e-4 ? dot(uRingC - rp, uRingN) / dn : -1.0;
+		float rs = 1.0;
+		if (tt > 0.0) {
+			float rr = length(rp + uRingSun * tt - uRingC);
+			float u = (rr - uRingR.x) / (uRingR.y - uRingR.x);
+			if (u > 0.0 && u < 1.0) rs = 1.0 - 0.85 * texture2D(uProfile, vec2(u, 0.5)).a;
+		}
+		reflectedLight.directDiffuse *= rs;
+		reflectedLight.directSpecular *= rs;
+	}`,
+    )}`;
+  };
+  const m4 = new THREE.Matrix4();
+  mesh.onBeforeRender = (_r, _s, camera) => {
+    m4.multiplyMatrices(camera.matrixWorldInverse, ring.matrixWorld);
+    uni.uRingC.value.setFromMatrixPosition(m4);
+    uni.uRingN.value.set(0, 0, 1).transformDirection(m4);
+    uni.uRingSun.value.copy(SUN_DIR).transformDirection(camera.matrixWorldInverse);
+  };
+  mat.needsUpdate = true;
+}
+
+/**
+ * L'atmosfera que escampa la llum (`atmosphere.scatter`): una closca una mica més gran que el planeta. Per a cada
+ * píxel es calcula quanta atmosfera travessa la mirada (un tros fi davant del disc, molt a la vora) i com d'il·luminada
+ * és: de dia, del color de l'atmosfera; a la ratlla del dia i la nit, més vermella; de nit, res. Mirant cap al sol, la
+ * vora brilla més (dispersió cap endavant). Mateixos uniforms de força i color que `atmosphere`.
+ */
+function scatterAtmosphere(r: number, color: string, thickness: number, force: number): THREE.Mesh {
+  const ra = r * thickness;
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(color) }, uSunset: { value: new THREE.Color('#ff7a4a') }, uSun: { value: SUN_DIR }, uForca: { value: force }, uR: { value: r }, uRa: { value: ra } },
+    vertexShader: `varying vec3 vW; varying vec3 vC;
+      void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vC = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+        gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform vec3 uColor; uniform vec3 uSunset; uniform vec3 uSun; uniform float uForca; uniform float uR; uniform float uRa; varying vec3 vW; varying vec3 vC;
+      void main() {
+        vec3 d = normalize(vW - cameraPosition);
+        vec3 oc = vC - cameraPosition;
+        float tc = dot(oc, d);
+        float h = length(oc - d * tc);
+        if (h > uRa) discard;
+        float H = (uRa - uR) * 0.5;
+        float inShell = sqrt(max(uRa * uRa - h * h, 0.0));
+        float depth; vec3 s;
+        if (h < uR) {
+          // davant del disc: de la closca a la superfície
+          float hit = tc - sqrt(uR * uR - h * h);
+          depth = (hit - (tc - inShell)) / (uRa - uR) * 0.07;
+          s = cameraPosition + d * hit;
+        } else {
+          // la vora: tota la corda, amb la densitat a l'altura més baixa
+          depth = 2.0 * inShell / (uRa - uR) * exp(-(h - uR) / H) * 0.16;
+          s = cameraPosition + d * tc;
+        }
+        vec3 up = normalize(s - vC);
+        float mu = dot(up, uSun);
+        float day = smoothstep(-0.22, 0.25, mu);
+        vec3 col = mix(uColor, uSunset, 0.55 * (1.0 - smoothstep(-0.1, 0.3, mu)));
+        float ph = 1.0 + 2.5 * pow(max(dot(d, uSun), 0.0), 8.0);
+        float I = 1.0 - exp(-depth);
+        gl_FragColor = vec4(col * I * day * ph * uForca, 1.0);
+      }`,
+    blending: THREE.AdditiveBlending,
+    transparent: true,
+    depthWrite: false,
+  });
+  const m = new THREE.Mesh(new THREE.SphereGeometry(ra, 128, 64), mat);
+  const c = new THREE.Vector3();
+  m.onBeforeRender = (_r, _s, camera) => {
+    m.getWorldPosition(c);
+    mat.side = camera.position.distanceTo(c) < ra ? THREE.BackSide : THREE.FrontSide;
+  };
+  return m;
 }
 
 const SUN_DIR = new THREE.Vector3(-1, 0.45, 0.7).normalize();
+
+/**
+ * El mapa d'entorn de l'espai (el que reflecteixen el metall i la pintura): el fons fosc, la claror lila de la nebulosa
+ * cap amunt, un terra més fosc, i el sol. Es fa un cop, amb un shader en una esfera, i se'n treu el PMREM.
+ */
+export function spaceEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
+  const sc = new THREE.Scene();
+  const mat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: { uSun: { value: SUN_DIR } },
+    vertexShader: 'varying vec3 vD; void main() { vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `
+      varying vec3 vD; uniform vec3 uSun;
+      void main() {
+        vec3 d = normalize(vD);
+        vec3 c = mix(vec3(0.012, 0.008, 0.03), vec3(0.10, 0.08, 0.22), smoothstep(-0.3, 0.9, d.y));
+        c += vec3(0.16, 0.10, 0.30) * pow(max(0.0, dot(d, normalize(vec3(0.5, 0.3, -0.8)))), 3.0);
+        float s = max(0.0, dot(d, uSun));
+        c += vec3(1.0, 0.85, 0.7) * (pow(s, 600.0) * 60.0 + pow(s, 12.0) * 0.5);
+        gl_FragColor = vec4(c, 1.0);
+      }`,
+  });
+  sc.add(new THREE.Mesh(new THREE.SphereGeometry(10, 48, 24), mat));
+  const pm = new THREE.PMREMGenerator(renderer);
+  const tex = pm.fromScene(sc, 0, 0.1, 100).texture;
+  pm.dispose();
+  mat.dispose();
+  return tex;
+}
 
 /** El far: un pal amb el llum a dalt i un anell gran per on s'hi entra a reencendre'l. */
 export class Far {
@@ -1092,7 +1291,8 @@ export class World {
   constructor() {
     const s = this.scene;
     s.background = new THREE.Color('#07051a');
-    s.add(new THREE.HemisphereLight('#6b5fa8', '#1a1030', 1.1));
+    // (la resta de la claror la fa el mapa d'entorn, spaceEnvironment)
+    s.add(new THREE.HemisphereLight('#6b5fa8', '#1a1030', 0.7));
     const sunDir = SUN_DIR;
     const sun = new THREE.DirectionalLight('#ffe6cc', 3.2);
     sun.position.copy(sunDir).multiplyScalar(100);
@@ -1207,7 +1407,7 @@ export class World {
     g.add(mesh);
     const aj = pj.atmosphere;
     if (aj) {
-      const air = atmosphere(pj.radius, aj.color, aj.thickness, aj.force, aj.power);
+      const air = aj.scatter ? scatterAtmosphere(pj.radius, aj.color, aj.thickness, aj.force) : atmosphere(pj.radius, aj.color, aj.thickness, aj.force, aj.power);
       if (aj.hidden) air.visible = false;
       g.add(air);
       if (aj.rain) this.rainAir[pj.id] = air;
@@ -1220,9 +1420,11 @@ export class World {
       this.turning.push([c, pj.clouds.turn]);
     }
     if (pj.rings) {
-      const ring = helixRings(pj.rings.inner, pj.rings.outer);
+      const profile = ringProfile();
+      const ring = helixRings(pj.rings.inner, pj.rings.outer, pj.radius, profile);
       ring.rotation.x = pj.rings.tilt;
       g.add(ring);
+      if (mesh.material instanceof THREE.MeshStandardMaterial) ringShadow(mesh.material, mesh, ring, pj.rings.inner, pj.rings.outer, profile);
     }
     if (pj.turn) this.turning.push([pj.rings ? g : mesh, pj.turn]);
     this.scene.add(g);
@@ -1372,9 +1574,16 @@ export class World {
       ['#3a3036', '#7a6a6a', '#c07a4a'],
     ];
     // Cada forma en dos detalls: les roques grosses (una de cada deu, més o menys) en tenen més.
-    const geos = type.map(([a, b, c], k) => rockGeometry(k + 1, 2, a, b, c));
-    const bigGeos = type.map(([a, b, c], k) => rockGeometry(k + 1, 3, a, b, c));
     const rockMat = rockMaterial();
+    // Les de Blender (models/roques.glb: relleu, color i oclusió cuits en textures), si s'han carregat; si no, les
+    // d'aquí, de colors per cara.
+    // (Amb la qualitat baixa, les d'aquí: no ocupen memòria de textures i tenen menys triangles.)
+    const baked = type.map((_, k) => [modelMesh('rocks', `roca${k + 1}`), modelMesh('rocks', `roca${k + 1}_gran`)] as const);
+    const dustMesh = modelMesh('rocks', 'roca3_pols');
+    const useBaked = quality.level !== 'low' && !!dustMesh && baked.every(([a, b]) => a && b);
+    const bakedMats = useBaked ? baked.flatMap(([a, b]) => [a!, b!].map((x) => rockMaterial((x.material as THREE.MeshStandardMaterial).clone()))) : [];
+    const geos = useBaked ? baked.map(([a]) => a!.geometry) : type.map(([a, b, c], k) => rockGeometry(k + 1, 2, a, b, c));
+    const bigGeos = useBaked ? baked.map(([, b]) => b!.geometry) : type.map(([a, b, c], k) => rockGeometry(k + 1, 3, a, b, c));
     const which: number[] = [];
     const placed: { p: THREE.Vector3; size: number; sc: THREE.Vector3; q: THREE.Quaternion }[] = [];
     const r0 = this.rocks.length;
@@ -1449,7 +1658,7 @@ export class World {
       const k = kk % geos.length, big = kk >= geos.length;
       const idx = placed.map((_, i) => i).filter((i) => which[i] === k && (placed[i]!.size > 20) === big);
       if (!idx.length) return;
-      const mesh = new THREE.InstancedMesh(geo, rockMat, idx.length);
+      const mesh = new THREE.InstancedMesh(geo, useBaked ? bakedMats[k * 2 + (big ? 1 : 0)]! : rockMat, idx.length);
       idx.forEach((i, j) => {
         const r = placed[i]!;
         const axis = new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize();
@@ -1466,7 +1675,9 @@ export class World {
     for (const z of zones)
       for (const j of z.rocks ?? []) {
         if (j.type !== 'dust') continue;
-        const farAway = new THREE.InstancedMesh(rockGeometry(9, 1, '#2e2a40', '#6d6487', '#7a4a3a'), rockMat, j.count!);
+        const farAway = useBaked
+          ? new THREE.InstancedMesh(dustMesh!.geometry, bakedMats[4]!, j.count!)
+          : new THREE.InstancedMesh(rockGeometry(9, 1, '#2e2a40', '#6d6487', '#7a4a3a'), rockMat, j.count!);
         const mm = new THREE.Matrix4();
         let k = 0;
         while (k < j.count!) {

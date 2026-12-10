@@ -26,10 +26,11 @@ import tortugaUrl from '../../models/tortuga.glb?url';
 import drassanaUrl from '../../models/drassana.glb?url';
 import torreUrl from '../../models/torre.glb?url';
 import corbUrl from '../../models/corb.glb?url';
+import roquesUrl from '../../models/roques.glb?url';
 
 const URLS = { gull: bessonaUrl, siphon: xucladoraUrl, siphonMother: xucladoraMareUrl, guard: guardaUrl, guardChaser: guardaEscarabatUrl, guardLeader: guardaMartellUrl, guardRam: guardaArietUrl,
   beacon: farUrl, cantimplora: cantimploraUrl, station: estacioUrl, draga: dragaUrl,
-  swift: falziaUrl, seed: llavorUrl, owl: mussolUrl, mule: mulaUrl, stork: cigonyaUrl, beetle: escarabatUrl, wasp: vespaUrl, tortoise: tortugaUrl, shipyard: drassanaUrl, tower: torreUrl, cormorant: corbUrl };
+  swift: falziaUrl, seed: llavorUrl, owl: mussolUrl, mule: mulaUrl, stork: cigonyaUrl, beetle: escarabatUrl, wasp: vespaUrl, tortoise: tortugaUrl, shipyard: drassanaUrl, tower: torreUrl, cormorant: corbUrl, rocks: roquesUrl };
 export type ModelName = keyof typeof URLS;
 
 const loaded = new Map<ModelName, THREE.Object3D>();
@@ -64,11 +65,9 @@ export async function loadModels(): Promise<void> {
         gltf.scene.traverse((o) => {
           const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
           if (!m || !('metalness' in m)) return;
-          // Sense mapa d'entorn, el metall de debò surt negre.
-          m.metalness = Math.min(m.metalness, 0.3);
-          m.flatShading = true;
         });
-        weather(name, gltf.scene);
+        // Les roques no es gasten com les naus (ja porten el desgast cuit a la textura).
+        if (name !== 'rocks') weather(name, gltf.scene);
         loaded.set(name, gltf.scene);
       } catch (err) {
         console.warn(`No s'ha pogut carregar el model ${name}`, err);
@@ -151,4 +150,13 @@ export function materialsNamed(obj: THREE.Object3D, name: string): THREE.MeshSta
     if (m && m.name === name) out.add(m);
   });
   return [...out];
+}
+
+/** Una malla del model pel nom de l'objecte de Blender (p. ex. «roca3_gran» de roques.glb), o null. */
+export function modelMesh(name: ModelName, object: string): THREE.Mesh | null {
+  let out: THREE.Mesh | null = null;
+  loaded.get(name)?.traverse((o) => {
+    if (!out && (o as THREE.Mesh).isMesh && (o.name === object || o.parent?.name === object)) out = o as THREE.Mesh;
+  });
+  return out;
 }
