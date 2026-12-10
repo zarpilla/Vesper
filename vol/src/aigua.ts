@@ -168,7 +168,7 @@ export function fill(tp: Season, ship: { id: string; cls: string }, station: str
   setTank(tp, ship, tankOf(tp, ship) + q.add);
 }
 
-/** Un encàrrec que paga el client (encarrecs.ts): el dipòsit ple, de franc. */
+/** Un encàrrec que paga el client (encarrecs.ts), o una missió de la història: el dipòsit ple, de franc. */
 export function fillFree(tp: Season, ship: { id: string; cls: string }) {
   setTank(tp, ship, capacity(tp, ship));
 }

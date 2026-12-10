@@ -581,8 +581,9 @@ export class Hangar {
     if (r.ship) this.pilot(r.ship);
     else this.request(r.cls);
     this.tp.accepted = m.id;
-    // (un encàrrec del tauler que paga el client: t'omple el dipòsit)
-    if (m.prepaid) fillFree(this.tp, activeShip(this.tp));
+    // (un encàrrec del tauler que paga el client, o la història: t'omplen el dipòsit; la història no es pot quedar
+    // mai a mitges per falta d'aigua, tasca 1095)
+    if (m.prepaid || m.type === 'story') fillFree(this.tp, activeShip(this.tp));
     // (l'estació t'hauria deixat (i donat) una nau seva, però ja en tens una d'aquesta classe: en acabar, una altra)
     // (els encàrrecs generats, no: n'hi ha sempre de nous, i seria una nau per encàrrec)
     const gift = !m.generated && !!r.ship && (STATIONS[this.station]?.ships ?? []).some((x) => !x.closed && !whyNot(x.ship, m.ship));
