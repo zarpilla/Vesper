@@ -251,16 +251,17 @@ sol per la porta), l'Iri i la Vet esperant, la pilot que arriba, i la Bessona qu
 
 ### El final de la temporada
 
-En acabar «La gola», en continuar, surt el vídeo del final de la temporada 1 (uns 35 s, i el títol), fet de la mateixa
-manera, i després ets a l'hangar del Moll 7, amb l'epíleg de la ràdio. Un sol cop (`finalSeen` a la partida); després,
-des del menú («Mira el final de la temporada»). Sis plans: la Draga apagada a tocar de la Tèbia, la xucladora mare quieta
-i les cries que hi tornen, els núvols de la Lluna Gris ([final.py](intro/blender/final.py): `apagada`, `mare`,
-`pluja`), i al Moll 7 ([moll.py](intro/blender/moll.py)): el rètol del preu de l'aire que baixa (`preu`), la
-Cantimplora i la Bessona que entren i la gent que ho celebra (`arriba`), i la Vet amb la caixa de les celebracions,
-buida (`caixa`). La gent del moll són persones de Rocketbox (`obrer1`, `dona`... a
-[persones/prepara.py](intro/blender/persones/prepara.py)), amb les animacions d'animar, aplaudir i saludar.
+En acabar «La gola», en continuar, surt el vídeo del final de la temporada 1 (uns 23 s, i el títol), fet de la mateixa
+manera, i després ets a l'hangar del Moll 7, amb l'epíleg de la ràdio (la caixa de la Vet). Un sol cop (`finalSeen` a la
+partida); després, des del menú («Mira el final de la temporada»). Tres plans: la xucladora mare quieta, a
+tocar de la Tèbia, i les cries que hi tornen, i els núvols de la Lluna Gris ([final.py](intro/blender/final.py): `mare`,
+`pluja`), i al Moll 7 ([moll.py](intro/blender/moll.py)): la Cantimplora i la Bessona que
+entren, amb dues pilots del moll que les miren de lluny (`arriba`; `pilot2` i `pilot3` de Rocketbox, a
+[persones/prepara.py](intro/blender/persones/prepara.py)).
 
-- Tot: `intro/blender/render_final.sh` (una hora i mitja, més o menys, amb una RTX 3060) i
+Per mirar el moviment abans del render bo, `--esborrany` (a final.py i moll.py) fa 1 fotograma de cada 3, a mitja mida i
+amb poques mostres, a `sortida/esborrany/<pla>/`; `munta.py --final --esborrany` el munta amb els altres plans.
+
   `python3 intro/blender/munta.py --final` → `game/final/final.mp4` i `final.json`.
 - La música: `python3 intro/musica_final.py` → `game/final/final.ogg` (els instruments i el tema de la intro).
 - El text de la narradora: `game/text/<idioma>/final.json`; a quin pla va, `FINAL` a [vol/src/intro.ts](vol/src/intro.ts).

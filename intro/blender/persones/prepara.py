@@ -27,13 +27,10 @@ MODELS = {
     'iri': ('Adults/Female_Adult_07', 'f007', ('body', 'head', 'opacity')),
     'vet': ('Professions/Construction_Female_01', 'f101', ('body', 'head')),
     'pilot': ('Professions/Pilot_Female_02', 'f169', ('body', 'head')),
-    # La gent del Moll 7 (el final de temporada): la roba de Rocketbox, tal com és.
-    'obrer1': ('Professions/Construction_Male_01', 'm111', ('body', 'head', 'opacity')),
-    'obrer2': ('Professions/Construction_Male_04', 'm103', ('body', 'head')),
-    'home': ('Adults/Male_Adult_03', 'm004', ('body', 'head', 'opacity')),
-    'dona': ('Adults/Female_Adult_02', 'f002', ('body', 'head', 'opacity')),
-    'dona2': ('Adults/Female_Adult_05', 'f005', ('body', 'head', 'opacity')),
-    'pilot2': ('Professions/Pilot_Male_01', 'm150', ('body', 'head')),
+    # Les pilots del Moll 7 que miren arribar les naus (el final de temporada), amb la roba de Rocketbox tal com és i
+    # sense gorra (els pilots homes de Rocketbox la porten enganxada al cap; la de Pilot_Female_01 és a part i es treu).
+    'pilot2': ('Professions/Pilot_Female_01', 'f168', ('body', 'head')),
+    'pilot3': ('Professions/Pilot_Female_02', 'f169', ('body', 'head')),
 }
 # Les animacions (sense desplaçament: «static»; amb el desplaçament del cos per terra: «xy»)
 ANIMS = {
@@ -42,10 +39,7 @@ ANIMS = {
                'f_hold_bag_idle_01', 'f_gestic_talk_relaxed_01', 'f_wave_01', 'f_wave_02', 'f_idle_breathe_01',
                'f_gestic_listen_relaxed_01', 'f_hold_bag_listen', 'f_gestic_talk_neutral_02',
                'f_idle_neutral_02', 'f_idle_neutral_04',
-               # (el final de temporada: la gent que celebra)
-               'f_cheer_01', 'f_cheer_02', 'f_cheer_03', 'f_cheer_04', 'f_cheer_05', 'f_claphands_01', 'f_claphands_02',
-               'm_cheer_01', 'm_cheer_03', 'm_cheer_04', 'm_cheer_05', 'm_claphands_01', 'm_claphands_02', 'm_wave_01',
-               'm_wave_02', 'm_idle_neutral_01', 'm_idle_neutral_02'],
+               ],
     'xy': ['f_walk_self-assured', 'f_walk_stop'],
 }
 

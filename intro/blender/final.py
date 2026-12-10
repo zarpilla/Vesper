@@ -2,11 +2,10 @@
 Els plans d'espai del final de la temporada 1 (vegeu intro_comu.py i munta.py --final). La Draga ja no xucla, les
 xucladores tornen a la mare, i a les llunes hi tornen els núvols.
 
-  apagada — la Draga a les fosques, a tocar de la Lluna Tèbia: sense el raig, sense llums. «La Draga s'ha apagat.»
   mare    — la xucladora mare, quieta, i les cries que s'hi tornen, a poc a poc. Darrere, la Tèbia amb núvols.
   pluja   — la Lluna Gris de prop: els núvols tornen a cobrir-la.
 
-    blender -b -P final.py -- --pla apagada [--prova | --fotograma N]
+    blender -b -P final.py -- --pla mare [--prova | --fotograma N]
 """
 import math
 import os
@@ -16,8 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from intro_comu import *  # noqa: E402,F403
 import intro_comu as C  # noqa: E402
 
-PLA = sys.argv[sys.argv.index('--pla') + 1] if '--pla' in sys.argv else 'apagada'
-DUR = {'apagada': 132, 'mare': 144, 'pluja': 144}[PLA]
+PLA = sys.argv[sys.argv.index('--pla') + 1] if '--pla' in sys.argv else 'mare'
+DUR = {'mare': 216, 'pluja': 144}[PLA]
 
 comença(48)
 cel_espai(1.0, '#1c3a52', 1.0)
@@ -73,7 +72,7 @@ def núvols(nom, c, r, llavor, cobert=0.5, gira=0.0):
 
 
 def apaga(peces):
-    """Sense llum: totes les emissions del model, gairebé a zero (la Draga apagada), i sense les flames dels motors."""
+    """Sense llum: totes les emissions del model, gairebé a zero, i sense les flames dels motors."""
     for o in peces:
         if o.type != 'MESH':
             continue
@@ -90,27 +89,7 @@ def apaga(peces):
                     n.inputs['Strength'].default_value *= 0.01
 
 
-if PLA == 'apagada':
-    # Com el pla «lluna» de la intro, però a la Tèbia i sense raig: la Draga, morta, davant de la lluna; la càmera
-    # s'hi acosta pel costat del sol, molt a poc a poc. Només una llumeta vermella de posició, que fa pampallugues.
-    # (el sol ve de ESTEL: la lluna és a l'altra banda, perquè se'n vegi la cara il·luminada)
-    tdir = Vector((0.9, -0.1, -0.2)).normalized()
-    dr, peces = model('draga', 1.0, (0, 0, 0), nom='Draga')
-    dr.rotation_euler = tdir.to_track_quat('Y', 'Z').to_euler()
-    realista(peces, escala=0.02, brutor=0.55, panell=7, colors=colors_glb('draga'))
-    apaga(peces)
-    tebia = planeta('lluna_tebia', tdir * 10500, 4200, 'lluna-tebia', 'lluna-tebia-relleu', '#9fd8ff', 0.8, rot=(0.4, 0, 2.2))
-    núvols('tebia_nuvols', tebia.location, 4200, 3.7, 0.25, 0.02)
-    posicio = llum('draga_posicio', dr.matrix_world @ Vector((0, -210, 140)), 0, '#ff3a2a', 2)
-    for f in range(1, DUR + 1, 24):
-        for df, e in ((0, 0), (2, 3.0e5), (6, 0)):
-            posicio.data.energy = e
-            posicio.data.keyframe_insert('energy', frame=f + df)
-    costat = -tdir.cross(Vector((0, 0, 1))).normalized()     # (la banda del sol)
-    mira(cam, -tdir * 1300 + costat * 2100 + Vector((0, 0, 480)), tdir * 900, 1)
-    mira(cam, -tdir * 1150 + costat * 1900 + Vector((0, 0, 430)), tdir * 1000, DUR)
-    cam.data.lens = 32
-elif PLA == 'mare':
+if PLA == 'mare':
     # La mare, quieta, de tres quarts; quatre cries hi arriben des de la dreta i s'hi aturen a sota. Al fons, la
     # Tèbia amb núvols.
     def mida(nom, llargada, lloc, rot):
@@ -141,7 +120,7 @@ elif PLA == 'mare':
     costat = -tdir.cross(Vector((0, 0, 1))).normalized()
     sota = -tdir.cross(costat).normalized()
     # Les cries tornen de la lluna i s'aturen sota la panxa de la mare, una darrere l'altra.
-    for k, (dx, dz, f0) in enumerate(((-40, 0, 1), (0, 10, 16), (40, -5, 32), (80, 8, 48))):
+    for k, (dx, dz, f0) in enumerate(((-40, 0, 1), (0, 10, 28), (40, -5, 56), (80, 8, 84))):
         cria, cpeces = mida('xucladora', 30, (0, 0, 0), (0, 0, 0))
         realista(cpeces, escala=0.1, brutor=0.5, colors=colors_glb('xucladora'))
         fi = tdir * dx + sota * (-70 + dz) + costat * 20
@@ -151,7 +130,7 @@ elif PLA == 'mare':
         cria.location = ini
         cria.keyframe_insert('location', frame=f0)
         cria.location = fi + (ini - fi).normalized() * 60
-        cria.keyframe_insert('location', frame=f0 + 110)
+        cria.keyframe_insert('location', frame=f0 + 130)
         cria.location = fi
         cria.keyframe_insert('location', frame=DUR + 40)
         suau([cria])

@@ -26,6 +26,9 @@ PROVA = '--prova' in sys.argv          # un sol fotograma, menys mostres
 NOMES = None                            # --fotograma N: només aquest
 if '--fotograma' in sys.argv:
     NOMES = int(sys.argv[sys.argv.index('--fotograma') + 1])
+# --esborrany: per mirar el moviment abans del render bo: 1 fotograma de cada 3 (8 fps), a mitja mida i amb poques
+# mostres, a sortida/esborrany/<pla>/ (munta.py --esborrany el munta)
+ESBORRANY = '--esborrany' in sys.argv
 
 scene = None
 
@@ -48,7 +51,7 @@ def comença(mostres=96):
     for d in prefs.devices:
         d.use = d.type == 'OPTIX'
     scene.cycles.device = 'GPU'
-    scene.cycles.samples = 24 if PROVA else mostres
+    scene.cycles.samples = 24 if PROVA else 16 if ESBORRANY else mostres
     scene.cycles.use_denoising = True
     scene.cycles.denoiser = 'OPTIX'
     scene.cycles.max_bounces = 6
@@ -1124,9 +1127,12 @@ def lineal(o):
 
 def renderitza(pla, f0, f1):
     """Fa els fotogrames f0..f1 a sortida/<pla>/NNNN.png (o només un, amb --prova o --fotograma)."""
-    d = os.path.join(OUT, pla)
+    d = os.path.join(OUT, 'esborrany', pla) if ESBORRANY else os.path.join(OUT, pla)
     os.makedirs(d, exist_ok=True)
     scene.frame_start, scene.frame_end = f0, f1
+    if ESBORRANY:
+        scene.frame_step = 3
+        scene.render.resolution_percentage = 50
     if PROVA or NOMES is not None:
         f = NOMES if NOMES is not None else (f0 + f1) // 2
         scene.frame_set(f)
