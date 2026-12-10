@@ -1,0 +1,7 @@
+{
+  "siphon-crates": {
+    "marker": "Caixa",
+    "taken": "Caixa {n} de {total}",
+    "row": "Caixes per a la Juana"
+  }
+}

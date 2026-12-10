@@ -1,0 +1,7 @@
+{
+  "siphon-crates": {
+    "marker": "Crate",
+    "taken": "Crate {n} of {total}",
+    "row": "Crates for Juana"
+  }
+}

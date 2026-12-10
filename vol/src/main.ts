@@ -2328,7 +2328,7 @@ class Game {
       this.effects.spawn(taken, '#ffd166', 30, 0.5, 1.2);
       this.so.piece();
       // (quantes en portes: les peces són lluny les unes de les altres)
-      this.hud.banner(t('ui.game.dest.pieceTaken', { n: pieces!.taken, total: pieces!.total }));
+      this.hud.banner(this.pieceText('taken', 'ui.game.dest.pieceTaken', { n: pieces!.taken, total: pieces!.total }));
       this.bannerFins = this.now + 2.5;
     }
     this.updateTow(dt, f.interact);
@@ -2933,6 +2933,15 @@ class Game {
         if (s.beam) s.beam.visible = false;
       }
     }
+  }
+
+  /**
+   * El nom de les peces d'un grup (`pieces.<grup>.marker|taken|row`: les caixes de la Juana no són peces per a la Vet),
+   * o el de per defecte.
+   */
+  private pieceText(kind: 'marker' | 'taken' | 'row', fallback: string, vars?: Record<string, string | number>, group = this.pieces) {
+    const k = `pieces.${group}.${kind}`;
+    return t(group && has(k) ? k : fallback, vars);
   }
 
   /** L'estació que tens a menys de `d` metres (o null). */
@@ -4126,7 +4135,7 @@ class Game {
     const pieces = this.pieces ? this.world.pieces[this.pieces] : undefined;
     if (pieces)
       for (const q of pieces.remaining) {
-        list.push({ pos: q, label: t('ui.game.markers.piece'), cls: 'piece' });
+        list.push({ pos: q, label: this.pieceText('marker', 'ui.game.markers.piece'), cls: 'piece' });
         points.push({ pos: q, color: '#ffd166', shape: 'piece' });
       }
     // (el que busca l'escàner no es marca fins que no és a tocar: el troba el senyal)
@@ -4376,7 +4385,7 @@ class Game {
     const route = m.phases.find((f) => f.rings)?.rings;
     if (route) rows.push([t('ui.game.end.rows.rings'), t('ui.game.end.values.ofTotal', { n: this.world.routes[route]?.passed ?? 0, total: this.world.routes[route]?.total ?? 0 })]);
     const pg = m.phases.find((f) => f.pieces)?.pieces;
-    if (pg) rows.push([t('ui.game.end.rows.pieces'), t('ui.game.end.values.ofTotal', { n: this.world.pieces[pg]?.taken ?? 0, total: this.world.pieces[pg]?.total ?? 0 })]);
+    if (pg) rows.push([this.pieceText('row', 'ui.game.end.rows.pieces', {}, pg), t('ui.game.end.values.ofTotal', { n: this.world.pieces[pg]?.taken ?? 0, total: this.world.pieces[pg]?.total ?? 0 })]);
     for (const x of m.show ?? []) {
       const v = fill(`{${x.state}}`);
       if (v) rows.push([x.label ?? x.state, v]);
