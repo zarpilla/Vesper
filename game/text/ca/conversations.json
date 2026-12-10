@@ -62,7 +62,7 @@
   },
   "patch": {
     "lines": [
-      "{ship} ha tornat amb el buc ple de ratllades. Ja està: com nova, i no et cobro res.",
+      "{ship} ha tornat amb el buc ple de ratllades. Ja està: el buc, com nou, i no et cobro res.",
       "Ara, si vols, hi poso un pedaç. Perquè se'n recordi."
     ],
     "options": [
@@ -82,7 +82,7 @@
   },
   "patch-2": {
     "lines": [
-      "Ai, {ship}. Què li has fet, una cursa entre roques? Ja la tens arreglada, i de franc.",
+      "Ai, {ship}. Què li has fet, una cursa entre roques? Ja està tot arreglat, i de franc.",
       "Encara hi ha lloc per a un pedaç, si el vols."
     ],
     "options": [
@@ -102,7 +102,7 @@
   },
   "patch-3": {
     "lines": [
-      "Tornes a portar {ship} feta un colador. Tranquil·la: ja està tapada, i no et cobro res.",
+      "Tornes a portar {ship} amb el buc fet un colador. Tranquil·la: ja està tapat, i no et cobro res.",
       "El pedaç de sempre? En tinc un de color menta que t'escauria."
     ],
     "options": [
@@ -122,7 +122,7 @@
   },
   "patch-clean": {
     "lines": [
-      "{ship} torna a estar sencera, i sense pedaç, com l'altra vegada. Ja sé que t'agraden netes."
+      "{ship} torna a tenir el buc sencer, i sense pedaç, com l'altra vegada. Ja sé que t'agrada el buc net."
     ],
     "options": [
       {
