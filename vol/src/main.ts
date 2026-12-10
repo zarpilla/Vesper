@@ -3708,6 +3708,8 @@ class Game {
     // Si la fase demana amagar-se, el temps amagada compta des d'ara, i les guardes no se'n van.
     const hiding = !!findCond(this.fq, 'hidden');
     this.lastSeen = hiding ? this.now : this.now - 999;
+    // (una fugida a mitges torna a començar: les guardes tornaran a sortir; vegeu `MissionRunner.rescued`)
+    if (!phaseRespawn) this.mission?.rescued();
     // Les guardes que la caçaven la perden. (si la fase demana guardes sense motors, no se'n van: sense guardes, la
     // fase no s'acabaria mai)
     const needGuards = !!findCond(this.fq, 'stunned') && this.stunned < (findCond(this.fq, 'stunned')?.stunned ?? 0);

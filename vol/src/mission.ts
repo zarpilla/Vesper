@@ -399,6 +399,10 @@ export class MissionRunner {
   /** Cada vegada que comença (o torna a començar) una fase, un número nou: les naus d'aquell intent. */
   private run = 0;
   private wavesSpawned = new Set<number>();
+  /** Quan ha sortit l'última onada (segons de la fase): l'amagatall compta a partir d'aquí. */
+  private lastWaveAt = 0;
+  /** Després d'una càpsula en una fase de remolc: la fase no torna a córrer fins que tornes a portar la càrrega. */
+  private waitTow = false;
   /** Les onades sense fi: quantes n'han sortit, i quan surt la següent (segons de la fase). */
   private endless = { k: 0, next: 0 };
   private duringFired = new Set<number>();
@@ -451,6 +455,22 @@ export class MissionRunner {
     return f?.doneWhen && !this.done ? findInteractions(f.doneWhen).filter((x) => !this.interactions.has(x)) : [];
   }
 
+  /**
+   * La Confraria t'acaba de recollir. Si la fase era de fugir i amagar-se amb guardes (`hidden` i `waves`), torna a
+   * començar: les guardes tornen a sortir (si portaves una càrrega, quan la tornis a enganxar). Si no, morir seria la
+   * manera més fàcil de despistar-les.
+   */
+  rescued() {
+    const f = this.current;
+    if (this.done || !f?.waves?.length || !f.doneWhen || !findCond(f.doneWhen, 'hidden')) return;
+    this.phaseTime = 0;
+    this.lastWaveAt = 0;
+    this.wavesSpawned.clear();
+    this.run++;
+    this.host.newPhase(this.run, false);
+    this.waitTow = !!f.tow;
+  }
+
   isDone(id: string) {
     return this.interactions.has(id);
   }
@@ -479,6 +499,8 @@ export class MissionRunner {
     this.run++;
     this.host.newPhase(this.run, !!this.def.phases[i]?.retreatAll);
     this.wavesSpawned.clear();
+    this.lastWaveAt = 0;
+    this.waitTow = false;
     this.endless = { k: 0, next: this.def.phases[i]?.endless?.first ?? 0 };
     this.duringFired.clear();
     this.interactions.clear();
@@ -543,7 +565,8 @@ export class MissionRunner {
     if ('dock' in c) return this.host.docked(c.dock) >= (c.seconds ?? 3);
     if ('hidden' in c) {
       const all = (this.current?.waves ?? []).every((_, i) => this.wavesSpawned.has(i));
-      return all && this.host.hidden() >= c.hidden;
+      // (amagada tanta estona des que han sortit les guardes: si no, sense ningú al darrere ja comptaria)
+      return all && this.host.hidden() >= c.hidden && this.phaseTime - this.lastWaveAt >= c.hidden;
     }
     if ('towing' in c) return this.host.towing(c.towing);
     if ('time' in c) return this.phaseTime >= c.time;
@@ -577,10 +600,16 @@ export class MissionRunner {
   update(dt: number) {
     const f = this.current;
     if (this.done || !f) return;
+    if (this.waitTow) {
+      if (!f.tow || !this.host.towing(f.tow)) return;
+      this.waitTow = false;
+      this.host.newPhase(this.run, false);
+    }
     this.phaseTime += dt;
     f.waves?.forEach((o, i) => {
       if (this.wavesSpawned.has(i) || this.phaseTime < o.at) return;
       this.wavesSpawned.add(i);
+      this.lastWaveAt = this.phaseTime;
       if (o.when && !this.test(o.when)) return;
       for (const [type, n] of Object.entries(o.ships)) for (let k = 0; k < n; k++) this.host.spawn(type, o.from, this.run, o.attitude ?? 'attack');
     });
