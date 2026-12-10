@@ -246,6 +246,7 @@
       "merit": "Mèrit",
       "module": "Mòdul nou",
       "newShip": "Nau nova",
+      "loanShip": "A la flota",
       "ship": "Nau",
       "season": "A la temporada",
       "recovered": "Recuperada"
@@ -258,6 +259,7 @@
       "noReward": "Cap: torna-ho a provar des del tauler",
       "ofTotal": "{n} de {total}",
       "newShip": "{ship} (t'espera {to})",
+      "loanShip": "{ship}: ja no te la deixen, és teva (t'espera {to})",
       "module": "{module} (a l'inventari: es posa a l'hangar)",
       "season": "mèrit {merit}",
       "recovered": "{ship}, al Moll 7"

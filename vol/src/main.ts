@@ -4563,7 +4563,9 @@ class Game {
     // (la feina l'havies de fer amb una nau de l'estació, i hi has anat amb la teva: te'n donen una d'una altra classe)
     const giftAt = m.station ?? this.landedStation() ?? 'moll7';
     const gift = !TEST && !late && !season.done.includes(m.id) && season.shipGift === m.id ? giftClass(season, giftAt) : null;
-    if (gift) rows.push([t('ui.game.end.rows.newShip'), t('ui.game.end.values.newShip', { ship: shipClassName(gift), to: toStation(giftAt) })]);
+    // (si ja te la deixaven, no és nova: ara és teva, tasca 1108)
+    const gk = gift && hasLicense(season, gift) ? 'loanShip' : 'newShip';
+    if (gift) rows.push([t(`ui.game.end.rows.${gk}`), t(`ui.game.end.values.${gk}`, { ship: shipClassName(gift), to: toStation(giftAt) })]);
     if (this.rewards.module) rows.push([t('ui.game.end.rows.module'), t('ui.game.end.values.module', { module: t(`modules.${this.rewards.module}`) })]);
     // L'aigua que paga (vegeu aigua.ts): els encàrrecs, sobretot; la història, una mica.
     const risky = m.phases.some((f) => f.waves?.some((o) => o.attitude === 'patrol'));

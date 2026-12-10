@@ -246,6 +246,7 @@
       "merit": "Merit",
       "module": "New module",
       "newShip": "New ship",
+      "loanShip": "Fleet",
       "ship": "Ship",
       "season": "In the season",
       "recovered": "Recovered"
@@ -258,6 +259,7 @@
       "noReward": "None: try again from the board",
       "ofTotal": "{n} of {total}",
       "newShip": "{ship} (waiting for you, taken {to})",
+      "loanShip": "{ship}: no longer on loan, it's yours (waiting for you, taken {to})",
       "module": "{module} (in your inventory: fit it in the hangar)",
       "season": "merit {merit}",
       "recovered": "{ship}, at Dock 7"
