@@ -1055,21 +1055,27 @@ export class Hangar {
     const g = el('div', 'hglist');
     for (const m of SIMS) {
       const s = m.simulator!;
+      // La medalla gran és la de la nau triada (per a la llicència, la que compta); la millor de totes, a sota.
       const done = tp.simulator?.[m.id];
-      const c = el('article', `hgmission hgsim${done?.medal ? ` ${done.medal}` : ''}`);
+      const mine = tp.simByShip?.[cls]?.[m.id];
+      // (d'una partida d'abans: només se sap si la llicència la té feta, amb plata o or)
+      const passedOld = !mine && fetes.includes(m.id);
+      const c = el('article', `hgmission hgsim${mine?.medal ? ` ${mine.medal}` : ''}`);
       const cap = el('div', 'hgmcap');
       cap.append(el('span', 'tag sim', t('ui.hangar.sim.tag', { number: m.number })));
-      cap.append(el('span', `medalla ${done?.medal ?? 'cap'}`, done?.medal ? MEDAL_NAME[done.medal] : done ? t('ui.hangar.sim.noMedal') : t('ui.hangar.sim.untried')));
+      cap.append(el('span', `medalla ${mine?.medal ?? 'cap'}`, mine?.medal ? MEDAL_NAME[mine.medal] : mine ? t('ui.hangar.sim.noMedal') : passedOld ? t('ui.hangar.sim.passed') : t('ui.hangar.sim.untriedWith', { ship: shipClassName(cls) })));
       c.append(cap, el('h3', '', t(missionKey(m.id, 'title'))), el('p', '', t(missionKey(m.id, 'summary'))));
       const dl = el('dl');
       dl.append(el('dt', '', t('ui.hangar.sim.medals')), el('dd', '', t(s.survival ? 'ui.hangar.sim.medalSurvive' : 'ui.hangar.sim.medalTimes', { gold: mmss(s.gold), silver: mmss(s.silver), bronze: mmss(s.bronze) })));
-      if (done) dl.append(el('dt', '', t('ui.hangar.sim.best')), el('dd', '', mmss(done.time)));
+      if (mine) dl.append(el('dt', '', t('ui.hangar.sim.withShipBest', { ship: shipClassName(cls) })), el('dd', '', mmss(mine.time)));
+      if (done && (!mine || done.time !== mine.time))
+        dl.append(el('dt', '', t('ui.hangar.sim.best')), el('dd', '', [mmss(done.time), done.medal ? MEDAL_NAME[done.medal] : '', done.cls && done.cls !== cls ? t('ui.hangar.sim.withShipShort', { ship: shipName(done.cls) }) : ''].filter(Boolean).join(' · ')));
       if (needs.includes(m.id) && !hasLicense(tp, cls))
         dl.append(el('dt', '', t('ui.hangar.sim.forLicense')), el('dd', '', t(fetes.includes(m.id) ? 'ui.hangar.sim.licenseDone' : 'ui.hangar.sim.licenseTodo', { ship: shipName(cls) })));
       if (s.merit) dl.append(el('dt', '', t('ui.hangar.sim.goldGives')), el('dd', '', done?.medal === 'gold' ? t('ui.hangar.sim.meritOwned', { n: s.merit }) : t('ui.hangar.sim.merit', { n: s.merit })));
       c.append(dl);
       const reason = whyNot(cls, m.ship);
-      const b = button(reason ? t('ui.hangar.sim.cannot') : done ? t('ui.hangar.sim.again') : t('ui.hangar.sim.try'), () => this.host.simulate(m, cls), 'hgbtn go2', !!reason);
+      const b = button(reason ? t('ui.hangar.sim.cannot') : mine ? t('ui.hangar.sim.again') : t('ui.hangar.sim.try'), () => this.host.simulate(m, cls), 'hgbtn go2', !!reason);
       const a = el('div', 'hgactions');
       a.append(b);
       c.append(a);

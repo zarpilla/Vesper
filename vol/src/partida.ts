@@ -121,7 +121,9 @@ export interface Season {
   /** La nau (l'id) que ha tornat tocada d'una missió: la Vet l'arregla i pregunta si hi posa un pedaç. */
   patch?: string | null;
   /** El simulador: el millor temps de cada repte, i la millor medalla. */
-  simulator?: Record<string, { time: number; medal: Medal | null }>;
+  simulator?: Record<string, { time: number; medal: Medal | null; cls?: string }>;
+  /** El simulador per classe de nau: el millor temps i la millor medalla de cada repte amb aquella nau. */
+  simByShip?: Record<string, Record<string, { time: number; medal: Medal | null }>>;
   /** Les proves del simulador fetes amb plata o or, per classe de nau (per a la llicència: vegeu `hasLicense`). */
   simPassed?: Record<string, string[]>;
   /** Les fites que has posat al mapa de l'hangar, amb nom; `markGo`, la que segueixes (passa davant del viatge). */

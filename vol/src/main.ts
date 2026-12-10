@@ -4477,7 +4477,13 @@ class Game {
       const order = ['bronze', 'silver', 'gold'];
       const best = !before || (s.survival ? time > before.time : time < before.time);
       const bestMedal = order.indexOf(med ?? '') > order.indexOf(before?.medal ?? '') ? med : (before?.medal ?? null);
-      (season.simulator ??= {})[m.id] = { time: best ? time : before!.time, medal: bestMedal };
+      (season.simulator ??= {})[m.id] = { time: best ? time : before!.time, medal: bestMedal, cls: best ? sc : before?.cls };
+      // (i el de la nau: les targetes del simulador ensenyen el de la nau triada)
+      if (sc) {
+        const mine = ((season.simByShip ??= {})[sc] ??= {}), prev = mine[m.id];
+        const better = !prev || (s.survival ? time > prev.time : time < prev.time);
+        mine[m.id] = { time: better ? time : prev!.time, medal: order.indexOf(med ?? '') > order.indexOf(prev?.medal ?? '') ? med : (prev?.medal ?? null) };
+      }
       if (med === 'gold' && before?.medal !== 'gold' && s.merit) {
         season.merit += s.merit;
         rows.push([t('ui.game.end.rows.merit'), `+${s.merit}`]);
