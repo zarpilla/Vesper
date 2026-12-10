@@ -298,10 +298,17 @@ export class Surface {
         gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); }`,
       fragmentShader: `uniform vec3 uZenit; uniform vec3 uHoritzo; uniform vec3 uSol; uniform float uBlanc; uniform vec3 uNuvol; varying vec3 vD;
         void main() { vec3 d = normalize(vD); float h = max(d.y, 0.0);
-          vec3 c = mix(uHoritzo, uZenit, pow(h, 0.45));
+          // (una calitja ampla sobre l'horitzó, del color de la boira: si el cel es torna fosc de seguida, la plana del
+          // fons es veu com una vora recta)
+          // (l'horitzó, en sRGB com la boira dels materials: si no, el cel just a sobre és més fosc que la plana i es veu
+          // la ratlla; el zenit es queda com estava)
+          vec3 hz = mix(uHoritzo * 12.92, 1.055 * pow(uHoritzo, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), uHoritzo));
+          vec3 c = mix(hz, uZenit, pow(smoothstep(0.0, 0.55, h), 0.75));
           float s = max(dot(d, uSol), 0.0);
           c += vec3(1.0, 0.85, 0.7) * (pow(s, 900.0) * 6.0 + pow(s, 12.0) * 0.25);
           c = mix(c, uNuvol, uBlanc);
+          // (un gra d'1/255, perquè el degradat fosc no faci bandes)
+          c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
           gl_FragColor = vec4(c, 1.0); }`,
       side: THREE.BackSide,
       depthWrite: false,
