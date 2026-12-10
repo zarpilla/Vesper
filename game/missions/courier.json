@@ -47,7 +47,7 @@
         "rings": "ferrum-corridor"
       },
       "limit": {
-        "seconds": 45,
+        "seconds": 32,
         "radio": [
           "mar-c-late"
         ]

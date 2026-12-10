@@ -3,9 +3,9 @@
   "season": "simulator",
   "number": 3,
   "simulator": {
-    "gold": 30,
-    "silver": 45,
-    "bronze": 70,
+    "gold": 20,
+    "silver": 32,
+    "bronze": 50,
     "merit": 1
   },
   "start": {

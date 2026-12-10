@@ -11,8 +11,8 @@
   },
   "length": "short",
   "minutes": [
-    2,
-    3
+    1,
+    2
   ],
   "meet": "cantimplora-exit",
   "call": [
@@ -65,7 +65,7 @@
           "ship": "guard-chaser",
           "team": "draga",
           "route": "ferrum-corridor",
-          "throttle": 0.66,
+          "throttle": 0.8,
           "pilot": "kessel"
         }
       ],
