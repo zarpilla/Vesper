@@ -11,7 +11,11 @@
   "presentation": {"place": "ferrum-beacon"},
   "start": {
     "place": "station-outside",
-    "facing": "station-mouth"
+    "facing": "station-mouth",
+    "radio": [
+      "control-ac-done",
+      "mar-ac-waiting"
+    ]
   },
   "ship": {
     "level": 1,
@@ -27,28 +31,6 @@
   ],
   "respawn": "station-near",
   "phases": [
-    {
-      "id": "load",
-      "doneWhen": {
-        "land": "station-pad1"
-      }
-    },
-    {
-      "id": "cargo",
-      "action": "load",
-      "doneWhen": {
-        "measure": "station-pad1",
-        "seconds": 8
-      },
-      "onEnd": [
-        {
-          "radio": [
-            "control-ac-done",
-            "mar-ac-waiting"
-          ]
-        }
-      ]
-    },
     {
       "id": "carry",
       "waves": [
