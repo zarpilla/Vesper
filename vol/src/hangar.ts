@@ -22,7 +22,7 @@ import type { Effect, Mission } from './mission';
 import { MISSIONS, missionText, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
 import type { Season } from './partida';
 import { MAX_MARKS } from './partida';
-import { mapToWorld, worldToMap } from './mapa';
+import { mapToWorld, setMapHover, worldToMap } from './mapa';
 import { shipModel } from './ships';
 import { character, LANG, t, missionKey } from './text';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
@@ -743,6 +743,7 @@ export class Hangar {
     const c = (this.padCursor ??= [w / 2, h / 2]);
     c[0] = Math.max(0, Math.min(w, c[0] + lx * 6));
     c[1] = Math.max(0, Math.min(h, c[1] + ly * 6));
+    if (this.padUsed) setMapHover(cv, c);
     const marks = this.tp.marks ?? [];
     if (hit(0)) {
       const r = cv.getBoundingClientRect();

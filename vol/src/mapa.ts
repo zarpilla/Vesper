@@ -83,6 +83,24 @@ type Bounds = typeof BASE;
 const shown = new WeakMap<HTMLCanvasElement, { b: Bounds; time: number }>();
 /** Com es passa del món al canvas, l'últim cop que s'ha dibuixat (per clicar-hi: vegeu `mapToWorld`). */
 const frames = new WeakMap<HTMLCanvasElement, { x0: number; z0: number; k: number; ox: number; oy: number }>();
+/** On és el ratolí (o el punt de mira del comandament) damunt de cada mapa: les naus d'una estació surten en passar-hi. */
+const hovers = new WeakMap<HTMLCanvasElement, [number, number] | null>();
+
+/** El punt del mapa que s'assenyala, en píxels del canvas (null: cap). El ratolí ja el posa sol. */
+export function setMapHover(cv: HTMLCanvasElement, at: [number, number] | null) {
+  hovers.set(cv, at);
+}
+
+function watchHover(cv: HTMLCanvasElement) {
+  if (hovers.has(cv)) return;
+  hovers.set(cv, null);
+  cv.addEventListener('pointermove', (e) => {
+    const r = cv.getBoundingClientRect();
+    hovers.set(cv, [e.clientX - r.left, e.clientY - r.top]);
+  });
+  cv.addEventListener('pointerleave', () => hovers.set(cv, null));
+}
+
 
 /** El punt del món (x, z) on cau un clic al mapa (coordenades de la pantalla), o null si encara no s'ha dibuixat. */
 export function mapToWorld(cv: HTMLCanvasElement, cx: number, cy: number): { x: number; z: number } | null {
@@ -138,6 +156,8 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
   }
+  watchHover(cv);
+  const hover = hovers.get(cv) ?? null;
   const g = cv.getContext('2d')!;
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, W, H);
@@ -387,12 +407,13 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
       g.stroke();
       g.lineWidth = 1;
     }
-    // Les naus de la flota que hi ha aparcades, a sota del nom.
-    if (e.ships?.length) {
+    // Les naus de la flota que hi ha aparcades, a sota del nom: només quan hi passes per sobre (si no, el mapa
+    // s'omple de rètols que es trepitgen).
+    if (e.ships?.length && hover && Math.hypot(hover[0] - x, hover[1] - y) < 24) {
       const right = x > W - 160;
       g.fillStyle = '#ffd9a8';
       g.textAlign = right ? 'right' : 'left';
-      lab(t('ui.world.map.ships', { ships: e.ships.join(', ') }), x + (right ? -10 : 10), y + 15, 4);
+      lab(t('ui.world.map.ships', { ships: e.ships.join(', ') }), x + (right ? -10 : 10), y + 15, 8);
     }
   }
   for (const p of points) {
