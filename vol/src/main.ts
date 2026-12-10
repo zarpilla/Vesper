@@ -603,6 +603,8 @@ class Game {
     if (this.state === 'pause') this.so.pause(false);
     this.sim = null;
     this.equipShip();
+    // (si la prova s'ha acabat perquè t'han deixat fora de combat, la nau torna a l'hangar sencera)
+    this.player.revive();
     $('end').classList.add('hidden');
     $('pause').classList.add('hidden');
     $('exitsim').classList.add('hidden');
@@ -1012,6 +1014,9 @@ class Game {
     this.trip = null;
     // Si et seguia un control de la Kessel, l'estació de la missió el fa fora (no entren a la missió).
     this.shooControl(this.stationNear(CONTROL_STATION_D * 2));
+    // Començar des de l'inici («Torna-hi», «Següent», tornar a començar): l'escena es torna a muntar (els blancs,
+    // sencers), i la nau, viva.
+    if (place) this.scene = null;
     this.prepareScene(m);
     this.removeBots();
     this.resetRocks();
@@ -1034,6 +1039,11 @@ class Game {
     this.plumes.length = 0;
     const p = this.player;
     if (place) {
+      if (!p.alive) p.revive();
+      if (this.capsule) {
+        this.world.scene.remove(this.capsule.mesh);
+        this.capsule = null;
+      }
       p.place(this.world.places[m.start.place]!.pos, this.world.places[m.start.facing]!.pos);
       // Si la primera fase té límit de velocitat (un passadís d'anells), ja s'hi comença per sota: el compte enrere no
       // deixa frenar, i el primer anell no comptaria.
