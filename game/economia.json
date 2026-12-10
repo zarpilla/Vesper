@@ -13,15 +13,17 @@
     "tortoise": 30,
     "cantimplora": 60
   },
-  "_burn": "Tones per quilòmetre volat. Amb càrrega (la fase té «load»), es multiplica per la càrrega.",
+  "_burn": "Tones per quilòmetre volat. Amb càrrega (la fase té «load»), es multiplica per la càrrega. Amb el turbo es multiplica per «boost», i amb el creuer per «cruise» (tasca 1098: anar de pressa costa).",
   "burn": {
-    "default": 0.15,
-    "swift": 0.11,
-    "seed": 0.11,
-    "wasp": 0.11,
-    "mule": 0.18,
-    "tortoise": 0.22
+    "default": 0.22,
+    "swift": 0.16,
+    "seed": 0.16,
+    "wasp": 0.16,
+    "mule": 0.27,
+    "tortoise": 0.33
   },
+  "boost": 2.5,
+  "cruise": 1.5,
   "_reserveEngine": "Sense aigua al dipòsit: el motor de reserva, a aquesta velocitat (m/s), sense turbo ni creuer.",
   "reserveEngine": 45,
   "_home": "A l'estació de casa, el dipòsit s'omple de franc fins a aquesta part.",
@@ -34,8 +36,8 @@
   "oldSaveReserve": 30,
   "_storyFreeUntil": "Les missions de la història fins a aquest número (la primera sessió) no gasten aigua.",
   "storyFreeUntil": 3,
-  "_storyPay": "El que dona cada missió de la història a partir de storyFreeUntil+1 (una mica menys del que costa).",
-  "storyPay": 3,
+  "_storyPay": "El que dona cada missió de la història a partir de storyFreeUntil+1 (una mica menys del que costa: en acceptar-la t'omplen el dipòsit, i la reserva creix amb els encàrrecs, tasca 1098).",
+  "storyPay": 1,
   "_price": "Quantes tones de la reserva costa una tona al dipòsit, a cada estació. «after»: el preu quan ja s'ha fet aquella missió.",
   "price": {
     "moll7": 1,
@@ -48,7 +50,7 @@
     "_handmade": "Els encàrrecs escrits a mà (sense ruta generada) paguen això, si no porten «water».",
     "handmade": 5,
     "base": 2,
-    "perKm": 0.25,
+    "perKm": 0.35,
     "risk": 2,
     "clean": 1.5,
     "pay": {

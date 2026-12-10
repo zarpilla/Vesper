@@ -3116,7 +3116,9 @@ class Game {
     if (!this.waterOn()) return this.hud.waterBar(null);
     // (dins l'atmosfera no gasta: hi ets a tocar d'Alena, i des d'allà no et pot venir a buscar la Cantimplora)
     if (p.alive && !this.landed && p.speed > 0.5 && !this.atm.inside) {
-      const k = burn(season, n, p.speed * dt, this.mission?.current?.load ?? 1);
+      // (el turbo i el creuer gasten més per km: anar de pressa costa, tasca 1098)
+      const fast = p.cruising ? ECONOMY.cruise : p.controls.boost ? ECONOMY.boost : 1;
+      const k = burn(season, n, p.speed * dt, (this.mission?.current?.load ?? 1) * fast);
       if (k !== null) {
         if (k === ECONOMY.warn.length - 1) {
           const near = this.nearestStation();

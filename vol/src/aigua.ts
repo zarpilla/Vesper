@@ -28,6 +28,8 @@ interface Economy {
   oldSaveReserve: number;
   storyFreeUntil: number;
   storyPay: number;
+  boost: number;
+  cruise: number;
   price: ByStation;
   jobs: { handmade: number; base: number; perKm: number; risk: number; clean: number; pay: ByStation };
   upgrades: Record<Upgrade, { steps: number[]; cost: number[]; merit: number[] }>;
@@ -128,7 +130,7 @@ export function burns(tp: Season, m: Mission | null, sim: boolean): boolean {
  */
 export function burn(tp: Season, ship: { id: string; cls: string }, meters: number, load = 1): number | null {
   const w = waterOf(tp);
-  const rate = (ECONOMY.burn[ship.cls] ?? ECONOMY.burn.default ?? 0.15) * (1 - upgradeStep(tp, ship, 'engine'));
+  const rate = (ECONOMY.burn[ship.cls] ?? ECONOMY.burn.default ?? 0.22) * (1 - upgradeStep(tp, ship, 'engine'));
   const left = tankOf(tp, ship) - (meters / 1000) * rate * load;
   setTank(tp, ship, left);
   const part = Math.max(0, left) / capacity(tp, ship);
