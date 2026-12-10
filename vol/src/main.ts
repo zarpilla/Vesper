@@ -4232,7 +4232,7 @@ class Game {
    */
   private noLanding() {
     const p = this.player;
-    if (!p.alive || this.atm.inside) return;
+    if (!p.alive || this.atm.inside || !this.calm()) return;
     for (const pl of this.world.planets) {
       const line = NO_LANDING[pl.id];
       const k = `noLanding.${pl.id}`;
@@ -4241,6 +4241,16 @@ class Game {
       saveState();
       this.radio.say([line]);
     }
+  }
+
+  /**
+   * Si es pot dir una línia d'ambient (com la dels planetes on no es baixa): la ràdio calla, no t'han vist fa poc i no
+   * hi ha cap guarda de la Draga a prop. Si no, la línia espera (es torna a mirar a cada fotograma).
+   */
+  private calm() {
+    if (this.radio.busy || this.now - this.lastSeen < 10) return false;
+    const p = this.player;
+    return !this.ships.some((s) => s.alive && s.equip === 'draga' && s.kind === 'guard' && s.pos.distanceTo(p.pos) < 1500);
   }
 
   /** L'objectiu que toca en tornar de la superfície: el de la fase de la missió, el de tornar a una estació o el de sempre. */
