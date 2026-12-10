@@ -36,5 +36,9 @@
     "mar-kv-got": "Ja la tinc. Al far hi ha lloc per a una caixa, i molta paciència.",
     "iri-kv-done": "Sense papers, ningú no pot cobrar la pluja. Els inversors trucaran a la Kessel, i la Kessel no sabrà què dir.",
     "vet-kv-rain": "Potser no plourà demà. Però ja no és de ningú."
+  },
+  "after": {
+    "summary": "La Kessel ha marxat del sistema, però els pagarés de pluja amb què els inversors pagaven la Draga encara són a l'Escuma, el seu dipòsit del cinturó, i encara hi ha guardes. Primer, sense que et vegin, mira quantes caixes hi ha. Després, endú-te'n una al cable fins al far de Ferrum.",
+    "tagline": "Els pagarés de pluja, encara a l'Escuma."
   }
 }

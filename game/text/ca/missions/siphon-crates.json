@@ -14,5 +14,12 @@
     "vet-sc-one": "Una se l'ha empassada. Vés per les del davant, que les altres encara triguen.",
     "juana-sc-lost": "Massa caixes dins l'embut. Torna-hi: encara en suren algunes per la zona.",
     "juana-sc-done": "Cinc caixes! Les altres, que les faci servir la Kessel de cendrer."
+  },
+  "after": {
+    "summary": "Una nau de la Confraria ha perdut set caixes de recanvis a prop de la xucladora mare. Ja no té la Draga on abocar-ho, però l'embut encara estira tot el que hi passa a prop. Recull-ne almenys cinc abans que se'n begui tres.",
+    "tagline": "Set caixes i un embut que encara estira.",
+    "radio": {
+      "juana-sc-call": "{callsign}, aquí la Juana. Se'm van escapar unes caixes a prop de la xucladora mare. Està quieta, però encara estira, i se les està bevent."
+    }
   }
 }

@@ -19,7 +19,7 @@ import type { Conversations } from './converses';
 import { ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, ofShip } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
-import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
+import { MISSIONS, missionText, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
 import type { Season } from './partida';
 import { MAX_MARKS } from './partida';
 import { mapToWorld, worldToMap } from './mapa';
@@ -142,7 +142,7 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
     m.acts.forEach((a, i) => strip.append(el('span', i < half ? 'fet' : i === half && half ? 'ara' : '', `${ROMAN[i] ?? i + 1} · ${t(missionKey(m.id, 'acts', a.id))}`)));
     c.append(strip);
   }
-  if (!opts.compact) c.append(el('p', '', t(missionKey(m.id, 'summary'))));
+  if (!opts.compact) c.append(el('p', '', missionText(tp, m, 'summary')));
   if (long && !opts.compact && st.state !== 'done') c.append(el('p', 'longnote', t('ui.hangar.card.longNote')));
   const dl = el('dl');
   const row = (k: string, v: string) => {

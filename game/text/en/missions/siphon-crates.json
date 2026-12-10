@@ -14,5 +14,12 @@
     "vet-sc-one": "It swallowed one. Go for the front ones, the others are still slow.",
     "juana-sc-lost": "Too many crates in the funnel. Go again: there are still some floating around.",
     "juana-sc-done": "Five crates! Kessel can use the rest as ashtrays."
+  },
+  "after": {
+    "summary": "A Guild ship has lost seven crates of spares near the mother siphon. It has no Dredge to empty into any more, but the funnel still pulls in anything that comes close. Collect at least five before it swallows three.",
+    "tagline": "Seven crates and a funnel that still pulls.",
+    "radio": {
+      "juana-sc-call": "{callsign}, Juana here. Some crates got away from me near the mother siphon. It's still, but it still pulls, and it's drinking them."
+    }
   }
 }

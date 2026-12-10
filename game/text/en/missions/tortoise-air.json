@@ -12,5 +12,9 @@
     "juana-t-hello": "A Tortoise! I haven't seen a full one in years.",
     "juana-t-done": "Air for the colony until winter. You don't know it, but today you've made a lot of people happy.",
     "kessel-t-watch": "Kessel Corp. takes note of the unauthorised air."
+  },
+  "after": {
+    "summary": "The Dredge doesn't drink any more, but the Tepid Moon is still short of air: it had drunk too much. The Guild is bringing it a full Tortoise. She's huge and slow: take her to measuring point 1, stay there while they unload, and go back to Rust.",
+    "tagline": "Huge, slow, and full of air to give back."
   }
 }

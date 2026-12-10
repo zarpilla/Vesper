@@ -11,5 +11,9 @@
     "vet-fb-sting": "El fibló no rebenta res: apaga. Pica, i que vagin a la deriva una estona.",
     "kessel-fb-sting": "Kessel S.A. denuncia l'ús d'insectes contra la seva flota.",
     "mar-fb-off": "El far s'ha apagat. El torno a encendre: tornem-hi."
+  },
+  "after": {
+    "summary": "Sense la Draga, unes quantes xucladores perdudes s'han tornat a aferrar al far de Ferrum, i les guardes que la Kessel no s'ha endut encara les vigilen. Amb la Vespa, el fibló apaga els motors d'una guarda uns segons (no la destrueix). Tapa les xucladores i deixa sense motors almenys quatre guardes.",
+    "tagline": "Xucladores perdudes, aferrades al far."
   }
 }

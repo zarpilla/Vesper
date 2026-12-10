@@ -18,5 +18,12 @@
     "berta-kt-sky": "Look at the sky... Clouds. Thin ones, but clouds.",
     "berta-kt-rain": "It's raining. Not much, but it's raining. Thank you, {callsign}. We'll tell the whole village.",
     "iri-kt-space": "You're up. Go back to a station: the Guild will pay you for the job."
+  },
+  "after": {
+    "summary": "The Dredge doesn't drink any more, but Kessel's tower still stands on the Tepid Moon, sucking up the moon's air into nowhere. Go down in a ship with a stun ray or guns and bring it down. It's a machine: there's nobody inside. Through the river canyon you can get there unseen.",
+    "tagline": "A tower that sucks into nowhere.",
+    "radio": {
+      "iri-kt-brief": "Kessel's gone, but the tower on the Tepid Moon still sucks up the air, into nowhere now. Bring it down, and let the rain come back for good."
+    }
   }
 }

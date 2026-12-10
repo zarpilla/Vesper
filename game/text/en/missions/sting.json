@@ -11,5 +11,9 @@
     "vet-fb-sting": "The sting doesn't break anything: it switches off. Sting, and let them drift a while.",
     "kessel-fb-sting": "Kessel Corp. condemns the use of insects against its fleet.",
     "mar-fb-off": "The lighthouse has gone out. I'm lighting it again: here we go."
+  },
+  "after": {
+    "summary": "With the Dredge gone, a few stray siphons have latched onto the Ferrum lighthouse again, and the guards Kessel left behind still watch over them. With the Wasp, the sting cuts a guard's engines for a few seconds (it doesn't destroy her). Cap the siphons and leave at least four guards without engines.",
+    "tagline": "Stray siphons, latched onto the lighthouse."
   }
 }

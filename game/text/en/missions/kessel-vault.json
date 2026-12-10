@@ -36,5 +36,9 @@
     "mar-kv-got": "Got it. There's room at the lighthouse for one box, and plenty of patience.",
     "iri-kv-done": "No papers, nobody can cash in the rain. The investors will ring Kessel, and Kessel won't know what to say.",
     "vet-kv-rain": "Maybe it won't rain tomorrow. But it doesn't belong to anybody now."
+  },
+  "after": {
+    "summary": "Kessel has left the system, but the rain bonds the investors paid for the Dredge with are still in the Foam, its depot in the belt, and there are still guards. First, without being seen, check how many crates there are. Then take one on the cable to the Ferrum lighthouse.",
+    "tagline": "The rain bonds, still in the Foam."
   }
 }

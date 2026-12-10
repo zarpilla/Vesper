@@ -154,10 +154,21 @@ for (const k of [...FALLBACK.keys(), ...TABLE.keys()]) {
   if (m) RADIO.set(m[1]!, k);
 }
 
+/**
+ * Si la història ja s'ha acabat («La gola»): una línia de ràdio d'una missió pot dir una altra cosa
+ * (`missions.<id>.after.radio.<línia>`), com el resum (vegeu `missionText` a partida.ts).
+ */
+let storyOver = false;
+export const setStoryOver = (v: boolean) => {
+  storyOver = v;
+};
+
 /** Una línia de ràdio, o null si no existeix. */
 export function radioLine(id: string): { who: string; text: string; audio: string | null } | null {
   const k = RADIO.get(id);
   if (!k) return null;
+  const after = k.replace(/^(missions\.[^.]+)\.radio\./, '$1.after.radio.');
+  if (storyOver && after !== k && has(after)) return { who: radioWho(id), text: t(after), audio: null };
   return { who: radioWho(id), text: t(k), audio: AUDIO[`../../game/audio/${LANG}/radio/${id}.mp3`] ?? AUDIO[`../../game/audio/${LANG}/radio/${id}.ogg`] ?? null };
 }
 

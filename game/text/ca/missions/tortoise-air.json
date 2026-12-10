@@ -12,5 +12,9 @@
     "juana-t-hello": "Una Tortuga! Fa anys que no en veia una de plena.",
     "juana-t-done": "Aire per a la colònia fins a l'hivern. Tu no ho saps, però avui has fet molta gent feliç.",
     "kessel-t-watch": "Kessel S.A. pren nota de l'aire no autoritzat."
+  },
+  "after": {
+    "summary": "La Draga ja no beu, però la Lluna Tèbia encara té poc aire: se n'havia begut massa. La Confraria hi porta una Tortuga plena. És enorme i lenta: porta-la fins al punt de mesura 1, queda't-hi mentre descarreguen, i torna a Rovell.",
+    "tagline": "Enorme, lenta, i plena d'aire per tornar."
   }
 }

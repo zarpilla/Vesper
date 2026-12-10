@@ -24,7 +24,7 @@ import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Mover, Choice } from './mission';
 import { loadModels, release } from './models';
-import { MISSIONS, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN } from './partida';
+import { MISSIONS, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import type { Medal } from './partida';
@@ -32,7 +32,7 @@ import { mmss } from './hangar';
 import { Atmosphere, TEST_SURFACE } from './atmosfera';
 import { So } from './so';
 import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
-import { applyStaticText, character, has, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
+import { applyStaticText, character, has, setStoryOver, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
 import { EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel, GUARD_CLASSES } from './ships';
 import type { BrainCtx, GuardClass, Kind, Ship } from './ships';
 import { World, glowSprite, spaceEnvironment, sphereSeg, type Solid } from './world';
@@ -1020,6 +1020,7 @@ class Game {
   /** Comença una missió. `place`: posa la nau al seu lloc d'inici (si no, es comença on s'és: s'hi ha arribat volant). */
   private startMission(m: Mission, place: boolean) {
     this.trip = null;
+    setStoryOver(season.done.includes('maw'));
     // Si et seguia un control de la Kessel, l'estació de la missió el fa fora (no entren a la missió).
     this.shooControl(this.stationNear(CONTROL_STATION_D * 2));
     // Començar des de l'inici («Torna-hi», «Següent», tornar a començar): l'escena es torna a muntar (els blancs,
@@ -1259,6 +1260,7 @@ class Game {
 
   /** A viatjar cap a la missió `m` (o lliure, si ja no en queda cap). */
   private startTrip(m: Mission | null) {
+    setStoryOver(season.done.includes('maw'));
     this.missionDef = null;
     this.mission = null;
     this.trip = m;
@@ -1688,7 +1690,7 @@ class Game {
         : t(acc || this.newGame ? 'ui.game.menu.now' : 'ui.game.menu.story', { mission: missionName(m) })
       : t('ui.game.menu.seasonEnd');
     if (!o) $('menusummary').textContent = m
-      ? `${t(missionKey(m.id, 'summary'))}${!TEST && !acc && !this.newGame && m.station ? t('ui.game.menu.atBoard', { station: fromStation(m.station) }) : ''}`
+      ? `${missionText(season, m, 'summary')}${!TEST && !acc && !this.newGame && m.station ? t('ui.game.menu.atBoard', { station: fromStation(m.station) }) : ''}`
       : t('ui.game.menu.allDone');
     $('seats').innerHTML = (m?.slots ?? [])
       .map((c) => `<span>${t('ui.game.menu.seat', { role: ROLES[c.role] ?? c.role, who: c.bot ? t('ui.game.menu.bot', { name: character(c.bot)?.name ?? c.bot }) : t('ui.game.youInSeat') })}</span>`)
@@ -1883,7 +1885,7 @@ class Game {
       : isJob(m)
         ? station ? t('ui.game.presentation.jobAt', { station: stationName(m.station!) }) : t('ui.season.job')
         : t('ui.game.presentation.story', { n: m.number });
-    const line = has(missionKey(m.id, 'tagline')) ? t(missionKey(m.id, 'tagline')) : undefined;
+    const line = has(missionKey(m.id, 'tagline')) ? missionText(season, m, 'tagline') : undefined;
     return { target, size, kicker, title: t(missionKey(m.id, 'title')), line, props };
   }
 

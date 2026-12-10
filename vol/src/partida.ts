@@ -254,6 +254,15 @@ export function missionStatus(tp: Season, m: Mission): { state: MissionStatus; r
   return { state: 'available' };
 }
 
+/**
+ * El resum o la frase curta d'una missió. Després de «La gola» (la Draga ja no beu), els encàrrecs que encara es poden fer
+ * poden dir una altra cosa (`missions.<id>.after.summary|tagline`): el món ja no és el d'abans.
+ */
+export function missionText(tp: Season, m: Mission, k: 'summary' | 'tagline'): string {
+  const after = missionKey(m.id, 'after', k);
+  return t(tp.done.includes('maw') && has(after) ? after : missionKey(m.id, k));
+}
+
 /** Les missions que surten al tauler d'una estació (les que pots fer ara). */
 export function boardOf(tp: Season, station: string): Mission[] {
   return MISSIONS.filter((m) => m.station === station && missionStatus(tp, m).state === 'available');
