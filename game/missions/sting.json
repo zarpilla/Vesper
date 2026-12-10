@@ -13,6 +13,9 @@
   "call": [
     "moll-fb-call"
   ],
+  "callOwn": [
+    "moll-fb-call-own"
+  ],
   "start": {
     "place": "ferrum-approach",
     "facing": "ferrum-beacon"

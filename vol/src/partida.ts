@@ -302,14 +302,14 @@ export function licenseList(cls: string): string {
 }
 
 /**
- * Les naus de la flota d'una estació que encara no tens allà, i si te'n falta la llicència (sense, només al
- * simulador).
+ * Les naus de la flota d'una estació que encara no tens (ni aquí ni enlloc més: si ja en tens una, et fan servir la
+ * teva), i si te'n falta la llicència (sense, només al simulador). Una de presa per la Kessel no compta.
  */
 export function stationShips(tp: Season, station: string): { cls: string; lock: string | null }[] {
   const e = STATIONS[station];
   if (!e) return [];
   return e.ships
-    .filter((x) => CLASSES[x.ship] && !tp.fleet.some((n) => n.cls === x.ship && (n.at === station || n.id === tp.active)))
+    .filter((x) => CLASSES[x.ship] && !tp.fleet.some((n) => n.cls === x.ship && n.at !== 'draga'))
     .map((x) => ({
       cls: x.ship,
       lock: hasLicense(tp, x.ship) ? null : x.closed ? t('ui.season.locked.closed') : t('ui.season.locked.shipLicense', { have: licenseDone(tp, x.ship).length, need: licenseSims(x.ship).length }),
@@ -318,7 +318,8 @@ export function stationShips(tp: Season, station: string): { cls: string; lock: 
 
 /**
  * Per acceptar una missió en aquesta estació: amb quina nau es farà. La que pilotes, si hi serveix; si no, una de teva
- * aparcada aquí o una que et deixi l'estació. Null (amb el motiu) si aquí no n'hi ha cap que hi serveixi.
+ * aparcada aquí, una de teva d'una altra estació (te la porten), o una que et deixi l'estació. Null (amb el motiu) si
+ * no n'hi ha cap que hi serveixi.
  */
 export function shipFor(
   tp: Season,
@@ -329,6 +330,9 @@ export function shipFor(
   if (!whyNot(act.cls, m.ship)) return { ship: act, cls: act.cls };
   const own = tp.fleet.find((n) => n.at === station && !whyNot(n.cls, m.ship));
   if (own) return { ship: own, cls: own.cls };
+  // (una de teva en una altra estació: l'estació te la fa portar, amb els seus mòduls; no te'n deixa una altra)
+  const away = tp.fleet.find((n) => n.at && n.at !== 'draga' && n.id !== act.id && !whyNot(n.cls, m.ship));
+  if (away) return { ship: away, cls: away.cls };
   const lend = stationShips(tp, station).find((x) => !x.lock && !whyNot(x.cls, m.ship));
   if (lend) return { ship: null, cls: lend.cls };
   // On n'hi ha una que hi serveixi.

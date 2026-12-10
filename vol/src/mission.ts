@@ -289,6 +289,8 @@ export interface Mission {
   call?: string[];
   /** La crida si ja hi vas amb una nau que hi serveix (sense «ves a buscar la nau»). */
   callReady?: string[];
+  /** La crida si hi vas amb una nau que ja era teva (`call` diu que l'estació te'n deixa una). */
+  callOwn?: string[];
   start: { place: string; facing: string; radio?: string[]; effects?: Effect[] };
   /**
    * La presentació abans de començar (uns segons de càmera): on mira (per defecte, `start.facing`; `player`, la nau) i com n'és de gran el

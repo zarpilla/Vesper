@@ -7,6 +7,7 @@
   },
   "radio": {
     "moll-fb-call": "Moll 7 a {callsign}: la Vespa és teva si la vols. El far de Ferrum torna a tenir visita.",
+    "moll-fb-call-own": "Moll 7 a {callsign}: el far de Ferrum torna a tenir visita. Amb la teva Vespa, hi arribes de seguida.",
     "vet-fb-sting": "El fibló no rebenta res: apaga. Pica, i que vagin a la deriva una estona.",
     "kessel-fb-sting": "Kessel S.A. denuncia l'ús d'insectes contra la seva flota.",
     "mar-fb-off": "El far s'ha apagat. El torno a encendre: tornem-hi."

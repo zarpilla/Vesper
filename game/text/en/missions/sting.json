@@ -7,6 +7,7 @@
   },
   "radio": {
     "moll-fb-call": "Dock 7 to {callsign}: the Wasp is yours if you want her. The Ferrum lighthouse has visitors again.",
+    "moll-fb-call-own": "Dock 7 to {callsign}: the Ferrum lighthouse has visitors again. In your Wasp, you'll be there in no time.",
     "vet-fb-sting": "The sting doesn't break anything: it switches off. Sting, and let them drift a while.",
     "kessel-fb-sting": "Kessel Corp. condemns the use of insects against its fleet.",
     "mar-fb-off": "The lighthouse has gone out. I'm lighting it again: here we go."

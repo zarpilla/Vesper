@@ -73,6 +73,7 @@
     "jobs": "Jobs · {station}"
   },
   "accepted": "Accepted: {mission}. Take off whenever you're ready.",
+  "acceptedBrought": "Accepted: {mission}. They've brought over {ship}, which was {from}. Take off whenever you're ready.",
   "account": "Merit {merit}",
   "rain": "Kessel Air · rain in 30 days · {price} ₡/l {arrow}",
   "answerRadioFirst": "Answer the radio first",

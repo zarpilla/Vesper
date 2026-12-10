@@ -48,7 +48,8 @@ export interface HangarHost {
   /** La nau que pilotes ha canviat (una altra, o uns altres mòduls). */
   equip(): void;
   /** Has acceptat una missió: el viatge hi va. */
-  accept(m: Mission): void;
+  /** `lent`: l'estació t'acaba de deixar una nau per a la missió (no és una que ja tenies). */
+  accept(m: Mission, lent: boolean): void;
   /** Has deixat la missió que havies acceptat. */
   lend(): void;
   save(): void;
@@ -556,11 +557,13 @@ export class Hangar {
   private accept(m: Mission) {
     const r = shipFor(this.tp, m, this.station);
     if ('reason' in r) return;
+    // (una de teva d'una altra estació: te la porten aquí)
+    const from = r.ship && r.ship.at && r.ship.at !== this.station ? r.ship.at : null;
     if (r.ship) this.pilot(r.ship);
     else this.request(r.cls);
     this.tp.accepted = m.id;
-    this.host.accept(m);
-    this.warning = t('ui.hangar.accepted', { mission: missionName(m) });
+    this.host.accept(m, !r.ship);
+    this.warning = from ? t('ui.hangar.acceptedBrought', { mission: missionName(m), ship: shipName(r.cls), from: fromStation(from) }) : t('ui.hangar.accepted', { mission: missionName(m) });
     this.save();
   }
 

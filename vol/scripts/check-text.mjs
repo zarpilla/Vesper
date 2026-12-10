@@ -51,7 +51,7 @@ function required() {
     if (Array.isArray(o)) o.forEach((x) => walkRadio(x, from));
     else if (o && typeof o === 'object')
       for (const [k, v] of Object.entries(o)) {
-        if ((k === 'radio' || k === 'call') && Array.isArray(v)) v.forEach((id) => radio.set(id, from));
+        if ((k === 'radio' || k === 'call' || k === 'callReady' || k === 'callOwn') && Array.isArray(v)) v.forEach((id) => radio.set(id, from));
         else walkRadio(v, from);
       }
   };

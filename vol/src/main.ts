@@ -308,6 +308,8 @@ class Game {
   private capsule: { mesh: THREE.Group; until: number } | null = null;
   private shake = 0;
   private lastBump = 0;
+  /** La missió per a la qual l'estació t'acaba de deixar una nau (per triar la crida: vegeu `Mission.callOwn`). */
+  private lentFor: string | null = null;
   /** Dins el raig d'aproximació d'una plataforma (la fase demana aterrar-hi i hi ets a prop). */
   private approach = false;
   /** La velocitat màxima que deixa el raig (Infinity si no n'hi ha). */
@@ -439,7 +441,8 @@ class Game {
     });
     this.hangar = new Hangar(season, {
       equip: () => this.equipShip(),
-      accept: (m) => {
+      accept: (m, lent) => {
+        this.lentFor = lent ? m.id : null;
         this.startTrip(m);
         this.hud.banner(null);
       },
@@ -1279,7 +1282,7 @@ class Game {
       $('mtitle').textContent = t('ui.game.trip.title', { mission: act ? `${missionName(m)} · ${actName(m, act)}` : missionName(m) });
       this.hud.objective(this.markObjective() ?? t('ui.game.trip.objective', { place: t(`places.${this.meet(m)}`) }));
       // (una missió llarga que es reprèn no torna a trucar: en arribar, la ràdio diu la de l'acte)
-      if (m.call && !act) this.radio.say(m.callReady && !whyNot(activeShip(season).cls, m.ship) ? m.callReady : m.call);
+      if (m.call && !act) this.radio.say(m.callOwn && this.lentFor !== m.id ? m.callOwn : m.callReady && !whyNot(activeShip(season).cls, m.ship) ? m.callReady : m.call);
     } else {
       this.clearScene();
       $('mtitle').textContent = t('ui.game.trip.free');

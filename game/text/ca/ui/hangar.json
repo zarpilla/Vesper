@@ -73,6 +73,7 @@
     "jobs": "Encàrrecs · {station}"
   },
   "accepted": "Acceptada: {mission}. Quan vulguis, enlaira't.",
+  "acceptedBrought": "Acceptada: {mission}. T'han portat {ship} des {from}. Quan vulguis, enlaira't.",
   "account": "Mèrit {merit}",
   "rain": "Aire Kessel · pluja a 30 dies · {price} ₡/l {arrow}",
   "answerRadioFirst": "Primer, respon la ràdio",
