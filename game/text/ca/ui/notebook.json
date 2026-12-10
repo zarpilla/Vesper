@@ -1,5 +1,6 @@
 {
   "doJob": "Fes l'encàrrec «{mission}» ({station})",
+  "talkHere": "Ja hi ets. A l'hangar: {name}. Clica el nom per parlar-hi.",
   "count": "{n} de {total}",
   "noted": "Apuntat al quadern: {title}",
   "found": "A bord: {what}",

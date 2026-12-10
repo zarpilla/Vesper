@@ -7,8 +7,7 @@
     "cargo": "Stay on the pad while they fill your tanks",
     "descend": "Go down to the Tepid Moon: get close and enter the atmosphere",
     "land": "Land on the Alena pad, the one with the green light. Loaded, the Mule falls faster",
-    "unload": "Stay on the pad while Alena unloads the water",
-    "climb": "Back to space: climb all the way up"
+    "unload": "Stay on the pad while Alena unloads the water"
   },
   "radio": {
     "control-vw-call": "Rust to {callsign}: Alena is asking for water. We've got full tanks on pad 1, and the Mule ready.",
@@ -20,7 +19,6 @@
     "berta-vw-slow": "Easy does it. Near the ground, the thrusters hold you up: when you're over the pad, let yourself down slowly.",
     "berta-vw-landed": "You're down. Welcome to Alena. Don't lift off yet: we're emptying the tanks.",
     "berta-vw-thanks": "All empty. Water for three weeks, if we don't waste it. Thank you, {callsign}.",
-    "iri-vw-up": "You can go back up now. Without the water, the Mule will do what she's told.",
-    "iri-vw-space": "You're up. Go back to a station: they'll pay you there."
+    "iri-vw-up": "Job done, and paid right here: Alena chips in. Head back up whenever you like; without the water, the Mule will handle better."
   }
 }

@@ -7,8 +7,7 @@
     "cargo": "Queda't a la plataforma mentre t'omplen els dipòsits",
     "descend": "Baixa a la Lluna Tèbia: acosta-t'hi i entra a l'atmosfera",
     "land": "Aterra a la plataforma d'Alena, la del llum verd. Amb la càrrega, la Mula cau més de pressa",
-    "unload": "Queda't a la plataforma mentre a Alena descarreguen l'aigua",
-    "climb": "Torna a l'espai: puja fins a dalt de tot"
+    "unload": "Queda't a la plataforma mentre a Alena descarreguen l'aigua"
   },
   "radio": {
     "control-vw-call": "Rovell a {callsign}: Alena demana aigua. Tenim els dipòsits plens a la plataforma 1, i la Mula a punt.",
@@ -20,7 +19,6 @@
     "berta-vw-slow": "Amb calma. A prop de terra, els propulsors t'aguanten: quan siguis a sobre de la plataforma, deixa't caure a poc a poc.",
     "berta-vw-landed": "Ja hi ets. Benvinguda a Alena. No t'aixequis encara: buidem els dipòsits.",
     "berta-vw-thanks": "Tot buit. Aigua per a tres setmanes, si no la malbaratem. Gràcies, {callsign}.",
-    "iri-vw-up": "Ja pots tornar a pujar. Sense l'aigua, la Mula t'obeirà més.",
-    "iri-vw-space": "Ja ets a dalt. Torna a una estació, que t'hi paguen."
+    "iri-vw-up": "Feina feta, i cobrada aquí mateix: Alena hi posa la seva part. Quan vulguis, tornes a pujar; sense l'aigua, la Mula t'obeirà més."
   }
 }

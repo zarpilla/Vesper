@@ -121,23 +121,8 @@
             "iri-vw-up"
           ]
         }
-      ]
-    },
-    {
-      "id": "climb",
-      "doneWhen": {
-        "not": {
-          "surface": "tebia"
-        }
-      },
-      "end": true,
-      "onEnd": [
-        {
-          "radio": [
-            "iri-vw-space"
-          ]
-        }
-      ]
+      ],
+      "end": true
     }
   ],
   "onEnd": [

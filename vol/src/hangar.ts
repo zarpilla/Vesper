@@ -193,7 +193,7 @@ export function renderLog(box: HTMLElement, tp: Season) {
  * El quadern: els objectius que tens (el seguit, primer), amb les coses que demana cada un i com van. També surt en
  * vol (vegeu main.ts). Si no hi ha cap objectiu obert, la història: la missió que toca, i on.
  */
-export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void, play?: (node: string) => void) {
+export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void, play?: (node: string) => void, here?: string) {
   const fol = followed(tp);
   const act = activeObjectives(tp).sort((a, b) => Number(b === fol) - Number(a === fol));
   if (!act.length) {
@@ -220,14 +220,14 @@ export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void
       );
     c.append(head);
     const ul = el('ul', 'hgneeds');
-    if (!s.given) ul.append(el('li', 'next', objectiveStep(tp, o).text));
+    if (!s.given) ul.append(el('li', 'next', objectiveStep(tp, o, here).text));
     else
       for (const n of o.needs) {
         const done = needDone(s, n) && !s.carry.includes(n.id);
         const li = el('li', done ? 'done' : '');
         li.append(el('b', '', needTitle(o, n)));
         if (!done) {
-          const step = needStep(tp, o, n);
+          const step = needStep(tp, o, n, here);
           li.append(el('span', '', step.text !== needTitle(o, n) ? step.text : t(`objectives.${o.id}.needs.${n.id}.hint`)));
           if (n.advice) li.append(el('span', 'advice', t('ui.notebook.advice', { ship: shipClassName(n.advice) })));
         }
@@ -608,7 +608,7 @@ export class Hangar {
     else if (this.tab === 'notebook')
       renderNotebook(box, tp, () => this.save(), (node) => {
         if (!this.converses?.active) this.converses?.begin([{ id: node, node, repeat: true }]);
-      });
+      }, this.station);
     else if (this.tab === 'simulator') this.paintSimulator(box);
     else if (this.tab === 'map') this.paintMap(box);
     else renderLog(box, tp);

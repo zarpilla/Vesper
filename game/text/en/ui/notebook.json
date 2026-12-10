@@ -1,5 +1,6 @@
 {
   "doJob": "Do the job “{mission}” (go {station})",
+  "talkHere": "You're here. In the hangar: {name}. Click the name to talk.",
   "count": "{n} of {total}",
   "noted": "Noted in the notebook: {title}",
   "found": "On board: {what}",
