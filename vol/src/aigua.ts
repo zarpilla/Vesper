@@ -174,6 +174,17 @@ export function fillFree(tp: Season, ship: { id: string; cls: string }) {
 }
 
 /**
+ * La mànega de la Cantimplora (tasca 1096): mentre hi estàs acoblada, el dipòsit s'omple de franc, ple en `seconds`.
+ * Torna si ha posat aigua.
+ */
+export function hoseFill(tp: Season, ship: { id: string; cls: string }, dt: number, seconds = 3): boolean {
+  const cap = capacity(tp, ship), now = tankOf(tp, ship);
+  if (now >= cap) return false;
+  setTank(tp, ship, Math.min(cap, now + (cap / seconds) * dt));
+  return true;
+}
+
+/**
  * El que és de franc en arribar a una estació: a casa, el dipòsit fins a `homeFree`, sempre; a les altres, també, si la
  * reserva no arriba per pagar-ho. Així ningú no es queda mai en terra (i no es deu res).
  */

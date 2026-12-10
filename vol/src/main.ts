@@ -18,7 +18,7 @@ import { Input } from './input';
 import { Intro, FINAL } from './intro';
 import { Presentation, type Shot } from './presentacio';
 import { statsFase, statsJuga, statsMissio } from './estadistiques';
-import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, payOf, tankOf, tones, waterOf } from './aigua';
+import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, hoseFill, payOf, tankOf, tones, waterOf } from './aigua';
 import { delivered, JOBS, loseJob, syncJobs } from './encarrecs';
 import { Hose } from './manega';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
@@ -3716,6 +3716,11 @@ class Game {
         p.speed = m.ship.speed;
         p.obj.updateMatrixWorld();
         if (ac?.dock === nameText) warning = t('ui.game.hose.docked', { pct: Math.min(100, Math.round((m.attached / (ac.seconds ?? 3)) * 100)) });
+        // (la mànega de repostatge de la Cantimplora omple el dipòsit, de franc; al simulador, no: tasca 1096)
+        if (nameText === 'cantimplora' && !this.sim && !TEST) {
+          const n = activeShip(season);
+          if (hoseFill(season, n, dt) && tankOf(season, n) >= capacity(season, n)) saveSeasonFlag();
+        }
         continue;
       }
       if (!ac || ac.dock !== nameText || !p.alive) continue;
