@@ -185,7 +185,11 @@ for (const lang of langs) {
   if (lang !== BASE) {
     report(`falten (són al ${BASE})`, [...base.keys()].filter((k) => !tab.has(k)));
     report(`sobren (no són al ${BASE})`, [...tab.keys()].filter((k) => !base.has(k)));
-    report('valors {…} diferents del català', [...tab].filter(([k, v]) => base.has(k) && [...v.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join() !== [...base.get(k).matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join()).map(([k]) => k));
+    // (els valors que es fan servir, sense repetir; {aPlace} i {dePlace} són {place} amb la preposició del català, que
+    // l'anglès no necessita: compten com el mateix valor, tasca 1110)
+    const ALIAS = { aPlace: 'place', dePlace: 'place' };
+    const vals = (x) => [...new Set([...x.matchAll(/\{(\w+)\}/g)].map((m) => ALIAS[m[1]] ?? m[1]))].sort().join();
+    report('valors {…} diferents del català', [...tab].filter(([k, v]) => base.has(k) && vals(v) !== vals(base.get(k))).map(([k]) => k));
   }
 }
 if (bad) {
