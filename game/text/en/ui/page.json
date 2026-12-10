@@ -25,13 +25,15 @@
     "controls": "Controls",
     "go": "Fly",
     "intro": "Watch the intro",
+    "final": "Watch the end of the season",
     "restart": "Restart the season",
     "test": "Try a single mission",
     "missions": "Missions",
     "language": "Language"
   },
   "intro": {
-    "skip": "Skip the intro ›"
+    "skip": "Skip the intro ›",
+    "skipFinal": "Skip ›"
   },
   "choice": {
     "sub": "Your call",

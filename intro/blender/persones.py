@@ -174,7 +174,7 @@ class Cos:
                 continue
             for i, m in enumerate(o.data.materials):
                 n = m.name.lower()
-                if 'helmet' in n or 'hat' in n:            # el casc d'obra i la gorra, fora
+                if 'helmet' in n or 'hat' in n or 'tools' in n:    # el casc d'obra, la gorra i les eines, fora
                     o.data.materials[i] = _mat(f'{qui}_buit', rough=1.0, alfa=True, hexc='#000000')
                     o.data.materials[i].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.0
                 elif 'opacity' in n:

@@ -250,6 +250,22 @@ sol per la porta), l'Iri i la Vet esperant, la pilot que arriba, i la Bessona qu
 - El text de la narradora és a `game/text/ca/intro.json` (`1`…`6`, `title`) i a quin pla va, a
   [vol/src/intro.ts](vol/src/intro.ts). El so (un pad greu i el vent del hangar) el fa el joc, sense fitxers.
 
+### El final de la temporada
+
+En acabar «La gola», en continuar, surt el vídeo del final de la temporada 1 (uns 35 s, i el títol), fet de la mateixa
+manera, i després ets a l'hangar del Moll 7, amb l'epíleg de la ràdio. Un sol cop (`finalSeen` a la partida); després,
+des del menú («Mira el final de la temporada»). Sis plans: la Draga apagada a tocar de la Tèbia, la xucladora mare quieta
+i les cries que hi tornen, els núvols de la Lluna Gris ([final.py](intro/blender/final.py): `apagada`, `mare`,
+`pluja`), i al Moll 7 ([moll.py](intro/blender/moll.py)): el rètol del preu de l'aire que baixa (`preu`), la
+Cantimplora i la Bessona que entren i la gent que ho celebra (`arriba`), i la Vet amb la caixa de les celebracions,
+buida (`caixa`). La gent del moll són persones de Rocketbox (`obrer1`, `dona`... a
+[persones/prepara.py](intro/blender/persones/prepara.py)), amb les animacions d'animar, aplaudir i saludar.
+
+- Tot: `intro/blender/render_final.sh` (una hora i mitja, més o menys, amb una RTX 3060) i
+  `python3 intro/blender/munta.py --final` → `game/final/final.mp4` i `final.json`.
+- La música: `python3 intro/musica_final.py` → `game/final/final.ogg` (els instruments i el tema de la intro).
+- El text de la narradora: `game/text/<idioma>/final.json`; a quin pla va, `FINAL` a [vol/src/intro.ts](vol/src/intro.ts).
+
 ## La presentació de cada missió
 
 Abans de cada missió (i dels reptes del simulador), uns 5 segons de càmera ([presentacio.ts](vol/src/presentacio.ts)): un

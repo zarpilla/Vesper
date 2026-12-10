@@ -15,7 +15,7 @@ import { Hangar, renderLog } from './hangar';
 import { Hud } from './hud';
 import type { Marker } from './hud';
 import { Input } from './input';
-import { Intro } from './intro';
+import { Intro, FINAL } from './intro';
 import { Presentation, type Shot } from './presentacio';
 import { statsJuga, statsMissio } from './estadistiques';
 import { Hose } from './manega';
@@ -1696,6 +1696,12 @@ class Game {
     $('introvoice').addEventListener('click', () => {
       $('menu').classList.add('hidden');
       this.intro.play(() => $('menu').classList.remove('hidden'));
+    });
+    // I el final de la temporada, si ja s'ha vist.
+    $('finalvoice').classList.toggle('hidden', TEST !== null || !season.finalSeen);
+    $('finalvoice').addEventListener('click', () => {
+      $('menu').classList.add('hidden');
+      this.intro.play(() => $('menu').classList.remove('hidden'), FINAL);
     });
     $('restart').addEventListener('click', () => {
       if (TEST) {
@@ -4434,8 +4440,26 @@ class Game {
   private continueTrip() {
     if (this.sim) return this.leaveSimulator();
     $('end').classList.add('hidden');
-    $('hud').classList.remove('hidden');
     this.radio.clear();
+    // En acabar «La gola», el final de la temporada (un cop): el vídeo, i després l'hangar del Moll 7, on hi ha l'Iri
+    // i la Vet (i la ràdio de l'epíleg, la conversa `draga-empty`).
+    if (!TEST && season.done.includes('maw') && !season.finalSeen) {
+      season.finalSeen = true;
+      saveSeasonFlag();
+      $('finalvoice').classList.remove('hidden');
+      this.state = 'intro';
+      this.so.continuous(null);
+      this.intro.play(() => {
+        const pad = STATIONS['moll7']?.pads[0];
+        this.startTrip(this.acceptedMission);
+        if (pad && this.world.pads[pad]) {
+          this.landAt(pad);
+          this.openHangar('moll7');
+        } else $('hud').classList.remove('hidden');
+      }, FINAL);
+      return;
+    }
+    $('hud').classList.remove('hidden');
     this.startTrip(this.acceptedMission);
   }
 }

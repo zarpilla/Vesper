@@ -7,6 +7,7 @@ fosos encadenats entre plans i fosa des del negre i cap al negre. Fa:
   game/intro/intro.json  — quan comença i acaba cada pla (segons), per posar-hi el text del narrador
 
     python3 intro/blender/munta.py
+    python3 intro/blender/munta.py --final     # el final de la temporada 1 (final.py i moll.py) → game/final/final.*
 
 (Els fons dels hangars del joc no són aquí: els fa render_hangars.sh.)
 """
@@ -18,8 +19,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'sortida'
 GAME = HERE.parents[1] / 'game'
-PLANS = ['sistema', 'lluna', 'draga', 'moll', 'surt']
-ID = dict(zip(PLANS, ['system', 'moon', 'draga', 'moll', 'leave']))   # com els anomena el joc (vol/src/intro.ts)
+FINAL = '--final' in sys.argv
+if FINAL:
+    PLANS = ['apagada', 'mare', 'pluja', 'preu', 'arriba', 'caixa']
+    ID = dict(zip(PLANS, ['off', 'mother', 'rain', 'price', 'arrive', 'box']))
+    NOM = 'final'
+else:
+    PLANS = ['sistema', 'lluna', 'draga', 'moll', 'surt']
+    ID = dict(zip(PLANS, ['system', 'moon', 'draga', 'moll', 'leave']))   # com els anomena el joc (vol/src/intro.ts)
+    NOM = 'intro'
 FPS = 24
 FOSA = 1.0          # segons de cada fosa encadenada
 
@@ -44,13 +52,13 @@ def main():
         prev, t = out, off + durades[i]
     total = t
     filtres.append(f'{prev}fade=t=in:st=0:d=1.2,fade=t=out:st={total - 1.4:.3f}:d=1.4,format=yuv420p[v]')
-    dest = GAME / 'intro'
+    dest = GAME / NOM
     dest.mkdir(parents=True, exist_ok=True)
     args += ['-filter_complex', ';'.join(filtres), '-map', '[v]', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23',
-             '-movflags', '+faststart', str(dest / 'intro.mp4')]
+             '-movflags', '+faststart', str(dest / f'{NOM}.mp4')]
     subprocess.run(args, check=True)
-    (dest / 'intro.json').write_text(json.dumps({'duration': round(total, 3), 'shots': plans}, indent=2) + '\n')
-    print(f'intro.mp4: {total:.1f} s, {(dest / "intro.mp4").stat().st_size / 1e6:.1f} MB')
+    (dest / f'{NOM}.json').write_text(json.dumps({'duration': round(total, 3), 'shots': plans}, indent=2) + '\n')
+    print(f'{NOM}.mp4: {total:.1f} s, {(dest / f"{NOM}.mp4").stat().st_size / 1e6:.1f} MB')
 
 if __name__ == '__main__':
     main()

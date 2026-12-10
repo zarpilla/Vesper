@@ -116,6 +116,8 @@ export interface Season {
   captured?: string | null;
   /** Les converses de l'hangar que ja han sortit (game/converses.json). */
   converses?: string[];
+  /** Ja s'ha vist el vídeo del final de la temporada (surt un cop, en acabar «La gola»; després, des del menú). */
+  finalSeen?: boolean;
   /** La nau (l'id) que ha tornat tocada d'una missió: la Vet l'arregla i pregunta si hi posa un pedaç. */
   patch?: string | null;
   /** El simulador: el millor temps de cada repte, i la millor medalla. */

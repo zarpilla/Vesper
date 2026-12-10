@@ -1,13 +1,16 @@
 /**
- * La intro: un vídeo fet amb Blender (games/vesper/intro/blender/, `munta.py` → game/intro/intro.mp4) amb el text de
- * la narradora per sobre, com les intros d'Aigua Verne i Ni un ou. El text és a game/textos (`intro.*`) i diu en quin
- * pla surt (game/intro/intro.json: quan comença i acaba cada pla). La música (game/intro/intro.ogg, la fa
- * intro/musica.py a mida dels plans) va amb el vídeo, i continua sota el títol del final. Es pot saltar (Esc, Espai,
- * o el botó).
+ * La intro i el final de la temporada: vídeos fets amb Blender (games/vesper/intro/blender/, `munta.py` →
+ * game/intro/intro.mp4, i `munta.py --final` → game/final/final.mp4) amb el text de la narradora per sobre, com les
+ * intros d'Aigua Verne i Ni un ou. El text és a game/text (`intro.*`, `final.*`) i diu en quin pla surt (el .json de
+ * cada vídeo: quan comença i acaba cada pla). La música (el .ogg, la fan intro/musica.py i intro/musica_final.py a
+ * mida dels plans) va amb el vídeo, i continua sota el títol del final. Es pot saltar (Esc, Espai, o el botó).
  */
 import introUrl from '../../game/intro/intro.mp4?url';
 import introJson from '../../game/intro/intro.json';
 import musicUrl from '../../game/intro/intro.ogg?url';
+import finalUrl from '../../game/final/final.mp4?url';
+import finalJson from '../../game/final/final.json';
+import finalMusicUrl from '../../game/final/final.ogg?url';
 import { t } from './text';
 
 interface Shot {
@@ -16,15 +19,53 @@ interface Shot {
   t1: number;
 }
 
-/** Les línies: en quin pla, quan (segons des que comença el pla) i quant duren. */
-const LINES: { shot: string; a: number; lasts: number; text: string }[] = [
-  { shot: 'system', a: 1.4, lasts: 4.0, text: 'intro.1' },
-  { shot: 'moon', a: 0.8, lasts: 5.4, text: 'intro.2' },
-  { shot: 'draga', a: 0.5, lasts: 4.6, text: 'intro.3' },
-  { shot: 'moll', a: 1.0, lasts: 5.8, text: 'intro.4' },
-  { shot: 'moll', a: 7.3, lasts: 4.2, text: 'intro.5' },
-  { shot: 'moll', a: 12.0, lasts: 4.0, text: 'intro.6' },
-];
+/** Un vídeo amb text: les línies diuen en quin pla, quan (segons des que comença el pla) i quant duren. */
+interface Film {
+  video: string;
+  music: string;
+  shots: { duration: number; shots: Shot[] };
+  lines: { shot: string; a: number; lasts: number; text: string }[];
+  /** Les claus del títol de després (el títol i la línia de sota) i del botó de saltar. */
+  title: string;
+  season: string;
+  skip: string;
+}
+
+export const INTRO: Film = {
+  video: introUrl,
+  music: musicUrl,
+  shots: introJson,
+  lines: [
+    { shot: 'system', a: 1.4, lasts: 4.0, text: 'intro.1' },
+    { shot: 'moon', a: 0.8, lasts: 5.4, text: 'intro.2' },
+    { shot: 'draga', a: 0.5, lasts: 4.6, text: 'intro.3' },
+    { shot: 'moll', a: 1.0, lasts: 5.8, text: 'intro.4' },
+    { shot: 'moll', a: 7.3, lasts: 4.2, text: 'intro.5' },
+    { shot: 'moll', a: 12.0, lasts: 4.0, text: 'intro.6' },
+  ],
+  title: 'intro.title',
+  season: 'intro.season',
+  skip: 'ui.page.intro.skip',
+};
+
+/** El final de la temporada 1, en acabar «La gola» (i des del menú). */
+export const FINAL: Film = {
+  video: finalUrl,
+  music: finalMusicUrl,
+  shots: finalJson,
+  lines: [
+    { shot: 'off', a: 1.0, lasts: 4.0, text: 'final.1' },
+    { shot: 'mother', a: 0.8, lasts: 4.6, text: 'final.2' },
+    { shot: 'rain', a: 0.8, lasts: 4.6, text: 'final.3' },
+    { shot: 'price', a: 0.4, lasts: 3.6, text: 'final.4' },
+    { shot: 'arrive', a: 2.5, lasts: 5.5, text: 'final.5' },
+    { shot: 'box', a: 0.8, lasts: 3.4, text: 'final.6' },
+    { shot: 'box', a: 4.6, lasts: 3.0, text: 'final.7' },
+  ],
+  title: 'final.title',
+  season: 'final.season',
+  skip: 'ui.page.intro.skipFinal',
+};
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -40,18 +81,21 @@ export class Intro {
   private retry = 0;
   private finished = false;
   private onEnd: () => void = () => {};
+  private film: Film = INTRO;
 
-  /** Fa la intro; `end` es crida quan s'acaba o se salta. */
-  play(end: () => void) {
+  /** Fa la intro (o un altre vídeo: el final); `end` es crida quan s'acaba o se salta. */
+  play(end: () => void, film: Film = INTRO) {
     this.onEnd = end;
+    this.film = film;
     this.finished = false;
     this.el.classList.remove('hidden');
     this.sub.textContent = '';
     this.sub.classList.remove('on');
     this.title.classList.remove('on');
-    $('introtitleh').textContent = t('intro.title');
-    $('introtitlep').textContent = t('intro.season');
-    this.video.src = introUrl;
+    $('introtitleh').textContent = t(film.title);
+    $('introtitlep').textContent = t(film.season);
+    $('introskip').textContent = t(film.skip);
+    this.video.src = film.video;
     this.video.currentTime = 0;
     this.video.muted = true;
     this.video.onended = () => this.endTitle();
@@ -86,9 +130,9 @@ export class Intro {
       this.retry = performance.now();
       void this.video.play().catch(() => {});
     }
-    const plans = (introJson as { shots: Shot[] }).shots;
+    const plans = this.film.shots.shots;
     let text = '';
-    for (const l of LINES) {
+    for (const l of this.film.lines) {
       const p = plans.find((x) => x.id === l.shot);
       if (!p) continue;
       const t0 = p.t0 + l.a;
@@ -120,7 +164,7 @@ export class Intro {
       master.gain.value = 0.8;
       master.connect(ctx.destination);
       if (ctx.state === 'suspended') void ctx.resume();
-      const m = (this.music = new Audio(musicUrl));
+      const m = (this.music = new Audio(this.film.music));
       m.preload = 'auto';
       ctx.createMediaElementSource(m).connect(master);
     } catch {
@@ -135,8 +179,9 @@ export class Intro {
     this.title.classList.add('on');
     // La música ja hi porta el cop i l'acord del títol; si el vídeo no ha anat, que en soni el final.
     const m = this.music;
-    if (m && (m.paused || m.currentTime < 30)) {
-      m.currentTime = (introJson as { duration: number }).duration;
+    const dur = this.film.shots.duration;
+    if (m && (m.paused || m.currentTime < dur - 7)) {
+      m.currentTime = dur;
       void m.play().catch(() => {});
     }
     window.setTimeout(() => this.finish(), 4200);

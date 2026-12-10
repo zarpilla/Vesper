@@ -2,13 +2,18 @@
 El Moll 7 de Terra-2, per dins (vegeu intro_comu.py): una nau industrial de 120 m amb la porta gran oberta al desert,
 on la Confraria arregla naus amb el que pot. La llum de Terra-2 entra per la porta i es veu a la pols de l'aire.
 
-Plans:
+Plans de la intro:
   moll  — la càmera baixa de la passarel·la del fons i s'atura de lluny: el hangar, la Cantimplora, la Bessona i, entre
           les dues, l'Iri i la Vet, petites; la pilot nova entra caminant des del fons (persones.py).
   surt  — la Bessona s'enlaira i surt per la porta, cap al cel de Terra-2.
   hangar — una imatge quieta, 1920×1080: el fons de l'hangar del Moll 7 al joc (game/hangars/moll7.jpg). La
           plataforma de la Bessona és buida i queda a l'esquerra (el joc hi posa la nau en 3D); l'Iri i la Vet, al
           costat, a contrallum. La dreta és més fosca: hi va el panell de l'hangar.
+
+Plans del final de la temporada 1 (la Draga ja no xucla):
+  preu   — el rètol del preu de l'aire, sota l'anunci de la Kessel: el preu baixa i baixa.
+  arriba — la Cantimplora i la Bessona entren per la porta i aterren; la gent del moll ho celebra.
+  caixa  — l'Iri, la Vet i la pilot, davant de la Cantimplora: la Vet porta la caixa de les celebracions (buida).
 
     blender -b -P moll.py -- --pla moll [--prova | --fotograma N]
 """
@@ -23,7 +28,8 @@ import intro_comu as C  # noqa: E402
 from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 
 PLA = sys.argv[sys.argv.index('--pla') + 1] if '--pla' in sys.argv else 'moll'
-DUR = {'moll': 396, 'surt': 156, 'hangar': 1}[PLA]
+DUR = {'moll': 396, 'surt': 156, 'hangar': 1, 'preu': 108, 'arriba': 240, 'caixa': 192}[PLA]
+FINAL = PLA in ('preu', 'arriba', 'caixa')      # els plans del final de temporada (munta.py --final)
 
 comença(40)
 random.seed(11)
@@ -155,6 +161,38 @@ for k, lletra in enumerate('LLADRES'):
         caixa(f'regalim{k}', (x + 0.35, YB - 0.73, z - 1.1), (0.08, 0.01, 0.6 + rnd.uniform(0, 0.5)), PINTADA)
     x += 0.95 if lletra != 'L' else 0.8
 
+# El rètol del preu de l'aire, sota l'anunci (només al final de la temporada): una pantalla amb el preu d'un metre
+# cúbic, que baixa (pla `preu`). Els números són rètols que s'encenen i s'apaguen.
+PREUS = ['48,00', '44,60', '39,20', '31,75', '24,10', '17,40', '12,40']
+preus = []
+if FINAL:
+    caixa('preu_marc', (AX, YB - 0.3, 6.0), (8.2, 0.4, 4.0), NEGRE, 0.05)
+    caixa('preu_pantalla', (AX, YB - 0.52, 6.0), (7.8, 0.06, 3.6), mat('preu_fons', '#06100e', 0.3, 0, '#0a2a24', 0.4))
+    rotul('preu_titol', "AIRE · PREU DEL DIA · 1 m³", (AX - 3.6, YB - 0.58, 7.25), 0.42, MENTA_LLUM, rot=(math.pi / 2, 0, 0), align='LEFT')
+    rotul('preu_moneda', 'cr', (AX + 2.6, YB - 0.58, 5.45), 0.6, MENTA_LLUM, rot=(math.pi / 2, 0, 0), align='LEFT')
+    PREU_ALT = llum_mat('preu_alt', '#ff5a3a', 10)
+    PREU_BAIX = llum_mat('preu_baix', '#9ff8e0', 10)
+    for k, v in enumerate(PREUS):
+        r = rotul(f'preu{k}', v, (AX - 3.6, YB - 0.58, 5.35), 1.55, PREU_ALT if k < 3 else PREU_BAIX, rot=(math.pi / 2, 0, 0), align='LEFT')
+        preus.append(r)
+    baixa_ = rotul('preu_baixa', '▼ BAIXA', (AX + 1.7, YB - 0.58, 4.45), 0.42, PREU_BAIX, rot=(math.pi / 2, 0, 0), align='LEFT')
+    llum('preu_llum', (AX, YB - 2.0, 6.0), 120, '#9ff8e0', 4.0, 'AREA', mira=(AX, YB + 2, 6.0))
+    # Al pla `preu`, cada preu surt un moment; fora d'aquest pla, l'últim.
+    canvis = [1, 22, 38, 52, 64, 75, 86] if PLA == 'preu' else [1] * len(PREUS)
+    for k, o in enumerate(preus):
+        for fr, vis in ((1, k == 0 if PLA == 'preu' else k == len(PREUS) - 1),
+                        (canvis[k], True if PLA == 'preu' else k == len(PREUS) - 1),
+                        (canvis[k + 1] if k + 1 < len(canvis) else 10000, PLA != 'preu' and k == len(PREUS) - 1)):
+            o.hide_render = not vis
+            o.keyframe_insert('hide_render', frame=fr)
+    baixa_.hide_render = PLA == 'preu'
+    baixa_.keyframe_insert('hide_render', frame=1)
+    if PLA == 'preu':
+        for fr in range(30, DUR + 1, 12):        # «BAIXA», fent pampallugues
+            for df, vis in ((0, True), (8, False)):
+                baixa_.hide_render = not vis
+                baixa_.keyframe_insert('hide_render', frame=fr + df)
+
 # ─── Fora: Terra-2 ───────────────────────────────────────────────────────────
 caixa('desert', (0, YB + 3000, -1), (8000, 6000, 1.6), SORRA)
 for i in range(20):
@@ -214,8 +252,11 @@ def model_mida(nom, llargada, lloc, rot):
     return pare, peces, k, (mn * k, mx * k)
 
 
-cant, cpeces, ck, (cmn, cmx) = model_mida('cantimplora', 40, (-14, 58, 0), (0, 0, math.radians(-8)))
+# (al final de la temporada, la Cantimplora acaba d'entrar: té el morro cap a dins)
+cant, cpeces, ck, (cmn, cmx) = model_mida('cantimplora', 40, (-14, 58, 0), (0, 0, math.radians(172 if FINAL else -8)))
 cant.location.z = -cmn.z + 2.6          # sobre les potes
+CANT_Z = cant.location.z
+cflames = [o for o in cpeces if o.name.startswith('flama')]
 for o in cpeces:
     if o.name.startswith('flama'):
         o.hide_render = True
@@ -382,6 +423,92 @@ elif PLA == 'surt':
     mira(cam, (GX - 14, GY - 16, 2.6), (GX - 1, GY + 8, GAV_Z + 5), 60)
     mira(cam, (GX - 10, GY - 10, 3.0), (2, YB + 40, 14), DUR)
     cam.data.lens = 28
+elif PLA == 'preu':
+    # El rètol del preu, de prop, sota l'anunci pintat de la Kessel: la càmera s'hi acosta mentre el preu baixa.
+    for p in (pi_, pv, pp):
+        p.arrel.location = (0, 500, 0)
+    mira(cam, (AX + 13, YB - 24, 4.5), (AX, YB, 9.2), 1)
+    mira(cam, (AX + 10, YB - 18, 5.2), (AX - 0.2, YB, 8.4), DUR)
+    cam.data.lens = 35
+    enfoca(cam, 20, 4.0)
+elif PLA in ('arriba', 'caixa'):
+    import persones as P
+    for p in (pi_, pv, pp):
+        p.arrel.location = (0, 500, 0)
+    # La gent del moll: on és cadascú (x, y), qui és, i què fa (a cada pla).
+    GENT = [('obrer1', (-2, 28), 'm'), ('dona', (2.5, 30), 'f'), ('home', (-7, 31), 'm'), ('obrer2', (5.5, 26.5), 'm'),
+            ('dona2', (-4.5, 24.5), 'f'), ('pilot2', (13, 33), 'm')]
+    CELEBRA = {'m': [('m_cheer_01', 1, 300), ('m_claphands_01', 1, 211), ('m_wave_02', 1, 187), ('m_cheer_04', 1, 203), ('m_claphands_02', 1, 421), ('m_cheer_05', 1, 191)],
+               'f': [('f_cheer_02', 1, 300), ('f_claphands_01', 1, 300), ('f_wave_02', 1, 253), ('f_cheer_04', 1, 201), ('f_claphands_02', 1, 300), ('f_cheer_05', 1, 201)]}
+    QUIET = {'m': ('m_idle_neutral_01', 1, 160), 'f': ('f_idle_neutral_02', 1, 160)}
+    if PLA == 'caixa':
+        GENT = [(q, (x - 1, y + 22), g) for q, (x, y), g in GENT]
+    cossos = []
+    for k, (qui, (x, y), g) in enumerate(GENT):
+        mira_a = Vector((-12, 64, 0)) if PLA == 'arriba' else Vector((-5, 40, 0))
+        d = mira_a - Vector((x, y, 0))
+        c = P.Cos(qui, (x, y), math.atan2(d.x, -d.y))
+        if PLA == 'arriba':
+            # Quiets fins que entren les naus; després, ho celebren (cadascú a la seva).
+            q = QUIET[g]
+            c.fes(1, [(q[0], q[1], q[1] + 70 + 12 * k), CELEBRA[g][k % 6]])
+        else:
+            c.fes(1, [CELEBRA[g][(k + 2) % 6], CELEBRA[g][(k + 4) % 6]])
+        c.posa_a_terra(1)
+        cossos.append(c)
+    if PLA == 'arriba':
+        for c in cossos:
+            c.mira([(1, (0, YB + 40, 20)), (70, (-6, YB - 10, 12)), (150, (-14, 58, 6))], gira=24)
+        for o in bpy.data.objects:
+            if o.name.startswith(('pota', 'pota_peu')):
+                o.hide_render = True
+        # La Cantimplora entra per la porta i baixa a la seva plataforma; la Bessona, darrere, a la seva.
+        for o in cflames + flames:
+            o.hide_render = False
+        rot_c = cant.rotation_euler.copy()
+        for fr, loc, rz in ((1, (2, YB + 320, 60), 180), (95, (-2, YB - 8, 11), 178), (175, (-14, 58, CANT_Z + 4), 172), (215, (-14, 58, CANT_Z + 0.4), 172), (DUR, (-14, 58, CANT_Z), 172)):
+            cant.location = loc
+            cant.rotation_euler = (rot_c.x, rot_c.y, math.radians(rz))
+            cant.keyframe_insert('location', frame=fr)
+            cant.keyframe_insert('rotation_euler', frame=fr)
+        for fr, loc, rz in ((1, (12, YB + 520, 90), 180), (60, (12, YB + 200, 40), 180), (140, (6, YB - 6, 9), 185), (205, (GX, GY, GAV_Z + 3.5), 200), (DUR, (GX, GY, GAV_Z + 0.3), 200)):
+            gav.location = loc
+            gav.rotation_euler = (0, 0, math.radians(rz))
+            gav.keyframe_insert('location', frame=fr)
+            gav.keyframe_insert('rotation_euler', frame=fr)
+        suau([cant, gav])
+        mira(cam, (17, 12, 3.0), (0, YB, 14), 1)
+        mira(cam, (16.5, 13, 3.1), (-3, YB - 10, 10), 100)
+        mira(cam, (16, 14, 3.2), (-9, 60, 5), DUR)
+        cam.data.lens = 26
+    else:
+        # L'Iri, la Vet i la pilot, davant de la Cantimplora. La Vet porta la caixa (buida) a la mà esquerra; l'Iri parla,
+        # la pilot escolta, i la Vet fa que sí.
+        IRI, VET, PIL = (-6.6, 40.8), (-4.9, 41.6), (-3.1, 40.6)
+        ci = P.Cos('iri', IRI, math.radians(-20))
+        cv = P.Cos('vet', VET, math.radians(5))
+        cp = P.Cos('pilot', PIL, math.radians(25))
+        ci.fes(1, [('f_gestic_talk_relaxed_01', 40, 300)])
+        cv.fes(1, [('f_hold_bag_idle_01', 40, 300)])
+        cp.fes(1, [('f_gestic_listen_relaxed_01', 60, 320)])
+        for c in (ci, cv, cp):
+            c.posa_a_terra(1)
+        ci.mira([(1, cv), (120, cp)])
+        cv.mira([(1, ci), (100, (-4, 30, 1.6))])
+        cp.mira([(1, cv), (90, ci)])
+        complements(ci, cv, None)
+        C.scene.frame_set(1)
+        ma = cv.arm.matrix_world @ cv.arm.pose.bones['Bip01 L Hand'].tail
+        cx = caixa('caixa_vet', ma + Vector((0, 0, -0.2)), (0.42, 0.3, 0.3), CAIXA_MENTA, 0.02)
+        rotul('caixa_vet_text', 'PER SI DE CAS', ma + Vector((0, -0.152, -0.18)), 0.05, STENCIL, rot=(math.pi / 2, 0, 0), extrude=0.002)
+        cv.penja(cx, 'Bip01 L Hand', 1)
+        cv.penja(bpy.data.objects['caixa_vet_text'], 'Bip01 L Hand', 1)
+        for c in cossos:
+            c.mira([(1, (-5, 41, 1.6))], gira=20)
+        mira(cam, (-3.2, 33.0, 1.7), (-5.0, 41.0, 1.35), 1)
+        mira(cam, (-3.6, 34.2, 1.65), (-5.0, 41.0, 1.35), DUR)
+        cam.data.lens = 40
+        enfoca(cam, 7.5, 2.8)
 elif PLA == 'hangar':
     # La plataforma buida (la nau la posa el joc), i l'Iri i la Vet que esperen al costat.
     for o in [gav] + list(gav.children_recursive) + [bpy.data.objects[n] for n in bpy.data.objects.keys() if n.startswith(('cavallet', 'escala', 'banc', 'pantalla_banc'))]:

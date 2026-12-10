@@ -25,13 +25,15 @@
     "controls": "Controls",
     "go": "Vola",
     "intro": "Mira la intro",
+    "final": "Mira el final de la temporada",
     "restart": "Torna a començar la temporada",
     "test": "Prova una missió sola",
     "missions": "Missions",
     "language": "Idioma"
   },
   "intro": {
-    "skip": "Salta la intro ›"
+    "skip": "Salta la intro ›",
+    "skipFinal": "Salta ›"
   },
   "choice": {
     "sub": "Decideixes tu",
