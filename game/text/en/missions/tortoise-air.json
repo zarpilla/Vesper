@@ -7,6 +7,9 @@
     "unload": "Stay at the point while they unload the air",
     "return": "Go back to Rust Station"
   },
+  "actions": {
+    "unload": "They're unloading the air"
+  },
   "radio": {
     "moll-t-call": "Dock 7 to {callsign}: we've got a Tortoise full of air for the Tepid Moon. She flies on patience.",
     "juana-t-hello": "A Tortoise! I haven't seen a full one in years.",

@@ -8,6 +8,9 @@
     "carry": "Take the air to the Ferrum lighthouse and land on the pad. The patrols carry searchlights: stay out of the beam",
     "unload": "Stay on the pad while Mar unloads"
   },
+  "actions": {
+    "unload": "Mar is unloading"
+  },
   "radio": {
     "control-ac-call": "Rust to {callsign}: we've got six containers of air for the lighthouse. The Mule is on pad 1.",
     "control-ac-done": "Loaded. Six boxes. If you lose one, Mar will tell you.",

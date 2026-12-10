@@ -183,8 +183,13 @@ export interface Phase {
   pieces?: string;
   /** L'objecte que la jugadora remolca durant la fase. */
   tow?: string;
-  /** El text de l'avís d'interacció («Prem E per ...»). */
+  /** El text de l'avís d'interacció («Prem E per ...») o de la feina que s'hi fa («... 40%»): `actions.<action>`. */
   action?: string;
+  /**
+   * La clau del text de l'acció: la de la missió (`missions.<missió>.actions.<fase>`) si n'hi ha, i si no la genèrica
+   * (`actions.<action>`). La posa el lector; no va al JSON.
+   */
+  actionText?: string;
   /** La velocitat màxima per passar els anells (aproximació a un moll): si es passa més de pressa, no compta. */
   maxSpeed?: number;
   /** Una decisió: la fase s'acaba en triar (i no cal `doneWhen`). */

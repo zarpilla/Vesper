@@ -17,6 +17,9 @@ import { has, missionKey, t } from './text';
 function withText(m: Mission): Mission {
   for (const f of m.phases) {
     f.objective = missionKey(m.id, 'objectives', f.id);
+    // (el text de la feina, si la missió en porta un de propi; si no, el genèric de l'acció)
+    if (has(missionKey(m.id, 'actions', f.id))) f.actionText = missionKey(m.id, 'actions', f.id);
+    else if (f.action) f.actionText = `actions.${f.action}`;
     if (f.choice) {
       f.choice.question = missionKey(m.id, 'choices', f.id, 'question');
       f.choice.options.forEach((o, i) => (o.text = missionKey(m.id, 'choices', f.id, 'options', String(i))));

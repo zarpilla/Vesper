@@ -13,6 +13,9 @@
     "flee": "Les guardes t'han vist. Fuig amb la caixa i amaga't entre les roques fins que et perdin",
     "carry": "Porta la caixa fins al far de Ferrum"
   },
+  "actions": {
+    "count": "La Vet compta les caixes"
+  },
   "objects": {
     "strongbox": {
       "name": "La caixa dels pagarés",

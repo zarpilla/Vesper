@@ -13,6 +13,9 @@
     "flee": "The guards have seen you. Run with the box and hide among the rocks until they lose you",
     "carry": "Take the box to the Ferrum lighthouse"
   },
+  "actions": {
+    "count": "Vet is counting the boxes"
+  },
   "objects": {
     "strongbox": {
       "name": "The bond box",

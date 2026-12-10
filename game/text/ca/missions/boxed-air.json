@@ -8,6 +8,9 @@
     "carry": "Porta l'aire al far de Ferrum i aterra a la plataforma. Les patrulles porten llanterna: no t'hi posis davant",
     "unload": "Queda't a la plataforma mentre la Mar descarrega"
   },
+  "actions": {
+    "unload": "La Mar descarrega"
+  },
   "radio": {
     "control-ac-call": "Rovell a {callsign}: tenim sis contenidors d'aire per al far. La Mula és a la plataforma 1.",
     "control-ac-done": "Carregat. Sis caixes. Si en perds una, la Mar t'ho dirà.",

@@ -7,6 +7,9 @@
     "unload": "Queda't al punt mentre descarreguen l'aire",
     "return": "Torna a l'Estació Rovell"
   },
+  "actions": {
+    "unload": "Descarreguen l'aire"
+  },
   "radio": {
     "moll-t-call": "Moll 7 a {callsign}: tenim una Tortuga plena d'aire per a la Lluna Tèbia. Es pilota amb paciència.",
     "juana-t-hello": "Una Tortuga! Fa anys que no en veia una de plena.",

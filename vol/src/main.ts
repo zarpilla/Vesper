@@ -2382,7 +2382,7 @@ class Game {
     for (const wi of this.mission?.waitingInteractions ?? []) {
       const zone = this.world.places[wi];
       if (!zone || !p.alive || p.pos.distanceTo(zone.pos) >= zone.radius) continue;
-      warning = work = t('ui.game.prompt.work', { how: this.how, action: t(`actions.${this.mission?.current?.action ?? 'beacon'}`) });
+      warning = work = t('ui.game.prompt.work', { how: this.how, action: t(this.mission?.current?.actionText ?? 'actions.beacon') });
       if (f.interact) {
         this.mission!.interact(wi);
         if (wi === 'ferrum-beacon-ring') this.so.far();
@@ -2430,7 +2430,7 @@ class Game {
     if (ms && p.alive) {
       const inside = this.world.places[ms.place] && p.pos.distanceTo(this.world.places[ms.place]!.pos) < this.world.places[ms.place]!.radius;
       warning = inside
-        ? t('ui.game.prompt.measuring', { action: t(`actions.${this.mission?.current?.action ?? 'measure'}`), pct: Math.min(100, Math.round((ms.done / ms.needs) * 100)) })
+        ? t('ui.game.prompt.measuring', { action: t(this.mission?.current?.actionText ?? 'actions.measure'), pct: Math.min(100, Math.round((ms.done / ms.needs) * 100)) })
         : t('ui.game.prompt.measureBack');
     }
     const at = findCond(fq, 'land');
@@ -4267,9 +4267,9 @@ class Game {
   surfacePrompt(): string | null {
     const f = this.mission && !this.mission.done ? this.mission.current : null;
     const c = f ? findCond(f.doneWhen, 'landSurface') : null;
-    if (!f?.action || !c?.seconds) return null;
+    if (!f?.actionText || !c?.seconds) return null;
     const s = this.atm.sup?.onPad ?? 0;
-    return s > 0 ? t('ui.game.prompt.measuring', { action: t(`actions.${f.action}`), pct: Math.min(100, Math.round((s / c.seconds) * 100)) }) : null;
+    return s > 0 ? t('ui.game.prompt.measuring', { action: t(f.actionText), pct: Math.min(100, Math.round((s / c.seconds) * 100)) }) : null;
   }
 
   /** Les estacions, per al mapa del sistema: amb les missions del tauler i les naus teves que hi són aparcades. */
