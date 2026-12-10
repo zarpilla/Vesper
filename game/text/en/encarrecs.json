@@ -1,5 +1,5 @@
 {
-  "_": "Templates for generated jobs (vol/src/encarrecs.ts). Values: {to} and {back} (\"to Rovell Station\"), {place} (the place's name, mid-sentence: \"the old cistern\"), {carry} (tonnes), {share} (per cent). {callsign} is filled in when said. Titles and summaries go in pairs (the same index in each list).",
+  "_": "Templates for generated jobs (vol/src/encarrecs.ts). Values: {to} and {back} (\"to Rovell Station\"), {place} (the place's name, mid-sentence: \"the old cistern\"), {carry} (tonnes), {share} (per cent). {callsign} is filled in when said. Titles and summaries go in pairs (the same index in each list). In «stations», each station's radio lines (who says them: game/encarrecs.json); if missing, the general ones.",
   "porta": {
     "title": [
       "A parcel {to}",
@@ -94,5 +94,88 @@
     "moon-measure-1": "measuring point 1",
     "moon-measure-2": "measuring point 2",
     "moon-measure-3": "measuring point 3"
+  },
+  "stations": {
+    "moll7": {
+      "porta": {
+        "call": [
+          "Dock 7 to {callsign}: we've got a parcel to take {to}. Paid in water, on arrival.",
+          "Dock 7 to {callsign}: a crate {to}. Pad's clear and there's no rush."
+        ],
+        "done": [
+          "Dock 7: parcel received in one piece. The water's in your reserve, {callsign}."
+        ]
+      },
+      "aigua": {
+        "call": [
+          "Dock 7 to {callsign}: there's {carry} of water to take {to}. You keep a share of what arrives."
+        ],
+        "done": [
+          "Dock 7: water received. Your share is in the reserve. Fly safe, {callsign}."
+        ]
+      },
+      "mesura": {
+        "call": [
+          "Dock 7 to {callsign}: we need a reading from {place}. Out, measure, back."
+        ],
+        "done": [
+          "Dock 7: reading received. You're paid in water, as always."
+        ]
+      }
+    },
+    "rovell": {
+      "porta": {
+        "call": [
+          "Rust to {callsign}: we've got a job {to}. A short one, honestly.",
+          "Rust to {callsign}: some spare parts need to go {to}. Pad's open whenever you like."
+        ],
+        "done": [
+          "Rust: received. Water's dear around here, but yours is already in the reserve."
+        ]
+      },
+      "aigua": {
+        "call": [
+          "Rust to {callsign}: {carry} of water to take {to}. Mind the hull: what spills doesn't get paid."
+        ],
+        "done": [
+          "Rust: tanks full. Your share's in the reserve, {callsign}."
+        ]
+      },
+      "mesura": {
+        "call": [
+          "Rust to {callsign}: the radar can't tell us how the air is at {place}. We need a reading."
+        ],
+        "done": [
+          "Rust: reading received. Thanks, {callsign}: you're paid."
+        ]
+      }
+    },
+    "beacon": {
+      "porta": {
+        "call": [
+          "{callsign}, I've got a crate that has to go {to}. It's not heavy, and they pay well.",
+          "A parcel {to}, {callsign}. Take it and I'll keep you some soup."
+        ],
+        "done": [
+          "Delivered! Told you they paid well. The water's in your reserve."
+        ]
+      },
+      "aigua": {
+        "call": [
+          "{callsign}, {carry} of water to take {to}. Go carefully: it's worth more than anything between here and Ferrum."
+        ],
+        "done": [
+          "Water at the lighthouse! Your share's in the reserve. And the soup's on the table."
+        ]
+      },
+      "mesura": {
+        "call": [
+          "{callsign}, I want to know how the air is at {place}. Go, measure and come back, there's soup."
+        ],
+        "done": [
+          "Got the reading. The Guild pays: the water's in your reserve."
+        ]
+      }
+    }
   }
 }

@@ -113,6 +113,9 @@ function placeVars(id?: string): { place: string; aPlace: string; dePlace: strin
   return { place: p, aPlace: art ? `a${art.slice(1) === 'l' ? 'l' : 'ls'} ${p.slice(art.length + 1)}` : `a ${p}`, dePlace: art ? `de${art.slice(1)} ${p.slice(art.length + 1)}` : `de ${p}` };
 }
 
+/** Les línies de ràdio d'una estació (cadascuna parla a la seva manera), o les generals si no en té. */
+const lineKey = (station: string, kind: JobKind, line: 'call' | 'done') => (has(`encarrecs.stations.${station}.${kind}.${line}.0`) ? `encarrecs.stations.${station}.${kind}.${line}` : `encarrecs.${kind}.${line}`);
+
 /** La missió d'un encàrrec generat (amb els seus textos, a l'idioma d'ara, i el lloc de la patrulla). */
 function build(s: JobSpec, places: Record<string, Place>): Mission {
   const st = JOBS.stations[s.from]!;
@@ -157,8 +160,8 @@ function build(s: JobSpec, places: Record<string, Place>): Mission {
     [`missions.${s.id}.title`]: tpl(`${k}.title`, s.v, vars),
     [`missions.${s.id}.summary`]: [tpl(`${k}.summary`, s.v, vars), s.prepaid ? t('encarrecs.prepaid') : '', s.risky ? t('encarrecs.patrol') : ''].filter(Boolean).join(' '),
     [`missions.${s.id}.tagline`]: tpl(`${k}.tagline`, s.v, vars),
-    [`missions.${s.id}.radio.${who}-${s.id}-call`]: tpl(`${k}.call`, s.v, vars),
-    [`missions.${s.id}.radio.${whoTo}-${s.id}-done`]: tpl(`${k}.done`, s.v, vars),
+    [`missions.${s.id}.radio.${who}-${s.id}-call`]: tpl(lineKey(s.from, s.kind, 'call'), s.v, vars),
+    [`missions.${s.id}.radio.${whoTo}-${s.id}-done`]: tpl(lineKey(s.to ?? s.from, s.kind, 'done'), s.v, vars),
   };
   if (s.risky) tx[`missions.${s.id}.radio.${who}-${s.id}-patrol`] = t('encarrecs.patrol');
   for (const f of phases) {

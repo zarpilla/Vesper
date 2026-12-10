@@ -1,5 +1,5 @@
 {
-  "_": "Plantilles dels encàrrecs generats (vol/src/encarrecs.ts). Valors: {to} i {back} («a l'Estació Rovell»), {place} (el nom del lloc, enmig de la frase: «la Càpsula 7»), {aPlace} i {dePlace} («al punt de mesura 1», «del punt de mesura 1»), {carry} (les tones), {share} (el tant per cent). {callsign} es posa en dir-ho. El títol i el resum van per parelles (el mateix número de cada llista).",
+  "_": "Plantilles dels encàrrecs generats (vol/src/encarrecs.ts). Valors: {to} i {back} («a l'Estació Rovell»), {place} (el nom del lloc, enmig de la frase: «la Càpsula 7»), {aPlace} i {dePlace} («al punt de mesura 1», «del punt de mesura 1»), {carry} (les tones), {share} (el tant per cent). {callsign} es posa en dir-ho. El títol i el resum van per parelles (el mateix número de cada llista). A «stations», les línies de ràdio de cada estació (qui les diu: game/encarrecs.json); si no n'hi ha, les generals.",
   "porta": {
     "title": [
       "Un paquet {to}",
@@ -94,5 +94,88 @@
     "moon-measure-1": "el punt de mesura 1",
     "moon-measure-2": "el punt de mesura 2",
     "moon-measure-3": "el punt de mesura 3"
+  },
+  "stations": {
+    "moll7": {
+      "porta": {
+        "call": [
+          "Moll 7 a {callsign}: tenim un paquet per portar {to}. Es paga en aigua, en arribar.",
+          "Moll 7 a {callsign}: una caixa {to}. Plataforma lliure i res de pressa."
+        ],
+        "done": [
+          "Moll 7: paquet rebut i sencer. L'aigua ja és a la teva reserva, {callsign}."
+        ]
+      },
+      "aigua": {
+        "call": [
+          "Moll 7 a {callsign}: hi ha {carry} d'aigua per portar {to}. Et quedes una part del que hi arribi."
+        ],
+        "done": [
+          "Moll 7: aigua rebuda. La teva part, a la reserva. Bon vol, {callsign}."
+        ]
+      },
+      "mesura": {
+        "call": [
+          "Moll 7 a {callsign}: necessitem una lectura {dePlace}. Anar, mesurar i tornar."
+        ],
+        "done": [
+          "Moll 7: lectura rebuda. Cobres en aigua, com sempre."
+        ]
+      }
+    },
+    "rovell": {
+      "porta": {
+        "call": [
+          "Rovell a {callsign}: tenim un encàrrec {to}. Curt, de veritat.",
+          "Rovell a {callsign}: uns recanvis han de sortir {to}. Plataforma oberta quan vulguis."
+        ],
+        "done": [
+          "Rovell: rebut. Aquí l'aigua la paguem cara, però la teva ja és a la reserva."
+        ]
+      },
+      "aigua": {
+        "call": [
+          "Rovell a {callsign}: {carry} d'aigua per portar {to}. Compte amb el buc: el que es vessa, no es cobra."
+        ],
+        "done": [
+          "Rovell: dipòsits plens. La teva part, a la reserva, {callsign}."
+        ]
+      },
+      "mesura": {
+        "call": [
+          "Rovell a {callsign}: el radar no ens diu com està l'aire {aPlace}. Ens cal una mesura."
+        ],
+        "done": [
+          "Rovell: mesura rebuda. Gràcies, {callsign}: ja cobres."
+        ]
+      }
+    },
+    "beacon": {
+      "porta": {
+        "call": [
+          "{callsign}, tinc una caixa que ha d'anar {to}. No pesa gaire, i paguen bé.",
+          "Un paquet {to}, {callsign}. Si el portes, et guardo sopa."
+        ],
+        "done": [
+          "Arribat! Ja t'ho deia, que pagaven bé. L'aigua, a la reserva."
+        ]
+      },
+      "aigua": {
+        "call": [
+          "{callsign}, {carry} d'aigua per portar {to}. Vés amb compte: és el que val més d'aquí fins a Ferrum."
+        ],
+        "done": [
+          "Aigua al far! La teva part, a la reserva. I la sopa, a taula."
+        ]
+      },
+      "mesura": {
+        "call": [
+          "{callsign}, vull saber com està l'aire {aPlace}. Hi vas, mesures i tornes, que tinc sopa."
+        ],
+        "done": [
+          "Ja la tinc, la mesura. Paga la Confraria: l'aigua, a la reserva."
+        ]
+      }
+    }
   }
 }
