@@ -112,6 +112,8 @@ const allGot = (o: Objective, s: ObjectiveState) => o.needs.every((n) => s.got.i
 export interface Step {
   /** El text del HUD i del quadern. */
   text: string;
+  /** El rètol curt de la marca de destinació (el títol del que falta; la frase llarga és a `text`). */
+  label?: string;
   /** On (l'estació, per aterrar-hi), o el lloc del món. */
   station?: string;
   place?: string;
@@ -126,25 +128,27 @@ const talkHere = (who: string) => t('ui.notebook.talkHere', { name: character(wh
 export function needStep(tp: Season, o: Objective, n: Need, here?: string): Step {
   const s = stateOf(tp, o);
   if (n.kind === 'find') {
-    if (s.carry.includes(n.id)) return { text: here === o.giver.at ? talkHere(o.giver.who) : t(key(o, 'needs', n.id, 'carry')), station: o.giver.at };
-    return { text: needTitle(o, n), place: n.place, zone: n.zone ?? n.place };
+    if (s.carry.includes(n.id)) return { text: here === o.giver.at ? talkHere(o.giver.who) : t(key(o, 'needs', n.id, 'carry')), station: o.giver.at, label: needTitle(o, n) };
+    return { text: needTitle(o, n), place: n.place, zone: n.zone ?? n.place, label: needTitle(o, n) };
   }
   if (n.kind === 'meet') {
     if (n.job && s.asked.includes(n.id) && !tp.done.includes(n.job)) {
       const m = MISSIONS.find((x) => x.id === n.job);
-      if (has(key(o, 'needs', n.id, 'job'))) return { text: t(key(o, 'needs', n.id, 'job')), station: m?.station ?? n.at };
-      return { text: t('ui.notebook.doJob', { mission: m ? missionName(m) : n.job, station: m?.station ? toStation(m.station) : '' }), station: m?.station ?? n.at };
+      // (el rètol, l'encàrrec que cal fer: és el que hi ha a l'estació marcada)
+      const label = m ? missionName(m) : needTitle(o, n);
+      if (has(key(o, 'needs', n.id, 'job'))) return { text: t(key(o, 'needs', n.id, 'job')), station: m?.station ?? n.at, label };
+      return { text: t('ui.notebook.doJob', { mission: m ? missionName(m) : n.job, station: m?.station ? toStation(m.station) : '' }), station: m?.station ?? n.at, label };
     }
-    return { text: here && here === n.at && n.who ? talkHere(n.who) : needTitle(o, n), station: n.at };
+    return { text: here && here === n.at && n.who ? talkHere(n.who) : needTitle(o, n), station: n.at, label: needTitle(o, n) };
   }
-  return { text: needTitle(o, n), place: n.place, zone: n.zone ?? n.place };
+  return { text: needTitle(o, n), place: n.place, zone: n.zone ?? n.place, label: needTitle(o, n) };
 }
 
 /** El pas que toca d'un objectiu (el de la primera cosa que falta, o tornar a qui te l'ha donat). */
 export function objectiveStep(tp: Season, o: Objective, here?: string): Step {
   const s = stateOf(tp, o);
-  if (!s.given) return { text: here === o.giver.at ? talkHere(o.giver.who) : t(key(o, 'meet')), station: o.giver.at };
-  if (allGot(o, s)) return { text: here === o.giver.at ? talkHere(o.giver.who) : t(key(o, 'back')), station: o.giver.at };
+  if (!s.given) return { text: here === o.giver.at ? talkHere(o.giver.who) : t(key(o, 'meet')), station: o.giver.at, label: objectiveTitle(o) };
+  if (allGot(o, s)) return { text: here === o.giver.at ? talkHere(o.giver.who) : t(key(o, 'back')), station: o.giver.at, label: objectiveTitle(o) };
   // (primer el que portes a bord: és el que tens més a mà)
   const carrying = o.needs.find((n) => s.carry.includes(n.id));
   const n = carrying ?? o.needs.find((x) => !s.got.includes(x.id))!;

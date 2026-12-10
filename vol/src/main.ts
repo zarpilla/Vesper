@@ -3125,12 +3125,12 @@ class Game {
       const e = STATIONS[step.station];
       const pad = e?.pads[0];
       const pos = (pad && this.world.pads[pad]?.pos) ?? (e && this.world.places[e.place]?.pos);
-      return pos ? { pos, label: `${stationName(step.station)} · ${step.text}` } : null;
+      return pos ? { pos, label: `${stationName(step.station)} · ${step.label ?? step.text}` } : null;
     }
     const z = step.zone ? this.world.places[step.zone] : undefined;
-    if (z) return z.pos.distanceTo(this.player.pos) < z.radius ? null : { pos: z.pos, label: t('ui.notebook.zone', { what: step.text }) };
+    if (z) return z.pos.distanceTo(this.player.pos) < z.radius ? null : { pos: z.pos, label: t('ui.notebook.zone', { what: step.label ?? step.text }) };
     const l = step.place ? this.world.places[step.place] : undefined;
-    return l ? { pos: l.pos, label: step.text } : null;
+    return l ? { pos: l.pos, label: step.label ?? step.text } : null;
   }
 
   /** La zona de l'objectiu que segueixes, per al mapa (null si no en té). */
