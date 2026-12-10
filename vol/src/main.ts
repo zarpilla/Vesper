@@ -144,6 +144,8 @@ class Radio {
   /** Quan comença una línia (el clic de la ràdio). */
   onLine: (() => void) | null = null;
   private voice: HTMLAudioElement | null = null;
+  /** Fins quan es mou l'ona si la línia no té veu gravada. */
+  private talkUntil = 0;
   constructor(private readonly hud: Hud) {}
   /** Una línia urgent (un rescat, una alarma) talla la que sona i passa davant. */
   say(ids: string[], urgent = false) {
@@ -160,7 +162,11 @@ class Radio {
     this.until = 0;
   }
   update(now: number) {
-    if (this.current && now < this.until) return;
+    if (this.current && now < this.until) {
+      // (sense veu gravada, l'ona es mou el temps que trigaria a escriure's la línia a l'hangar)
+      this.hud.speaking(this.voice ? !this.voice.paused && !this.voice.ended : now < this.talkUntil);
+      return;
+    }
     let next: string | undefined, text: string | null = null;
     // (les línies que necessiten un valor que no hi és, p. ex. què t'has endut, no es diuen)
     let line: ReturnType<typeof radioLine> = null;
@@ -168,12 +174,15 @@ class Radio {
     if (next === undefined || text === null) {
       this.current = null;
       this.hud.radio(null);
+      this.hud.speaking(false);
       return;
     }
     const who = character(line?.who ?? radioWho(next));
     this.current = next;
     this.until = now + Math.max(2.4, text.length * 0.06);
     this.hud.radio(who?.name ?? next, who?.color ?? '#fff', text);
+    this.talkUntil = now + text.length / 55;
+    this.hud.speaking(!matchMedia('(prefers-reduced-motion: reduce)').matches);
     // La veu gravada, si n'hi ha en aquest idioma (game/audio/<idioma>/radio/<id>.mp3).
     this.voice?.pause();
     this.voice = null;

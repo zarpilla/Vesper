@@ -70,7 +70,13 @@ export class Hud {
     this.rname.textContent = name;
     this.rname.style.color = color;
     this.radioBox.style.borderColor = color;
+    this.radioBox.style.setProperty('--who', color);
     this.rtext.textContent = text;
+  }
+
+  /** L'ona de dalt a la dreta es mou mentre la línia «sona» (com a la ràdio de l'hangar). */
+  speaking(on: boolean) {
+    this.radioBox.classList.toggle('speaking', on);
   }
 
   bars(shield: number, hull: number, boost: number, speed: number, gas: number) {
