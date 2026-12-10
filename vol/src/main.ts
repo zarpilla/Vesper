@@ -1669,11 +1669,10 @@ class Game {
       $('restart').textContent = t('ui.game.menu.backToSeason');
       $('logmenu').classList.add('hidden');
     } else {
-      // Una partida nova: la portada neta (el títol, «Comença» i l'idioma; els controls, plegats). La resta (la missió,
-      // el diari, tornar a començar, provar missions) surt quan ja s'ha jugat.
+      // Una partida nova: la portada neta (el títol, «Comença» i l'idioma). La resta (la missió, el diari, tornar a
+      // començar, provar missions) surt quan ja s'ha jugat. Els controls, sempre plegats: també surten a la pausa.
       const fresh = this.newGame;
       $('menu').classList.toggle('fresh', fresh);
-      ($('ctrlmenu') as HTMLDetailsElement).open = !fresh;
       $('menusub').textContent = t(fresh ? 'ui.game.menu.freshSub' : 'ui.game.menu.sub');
       $('go').textContent = this.newGame ? t('ui.game.menu.start') : t('ui.game.menu.continue');
       renderLog($('log'), season);

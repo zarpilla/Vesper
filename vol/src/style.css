@@ -467,6 +467,33 @@ body.presenting #hud, body.presenting #radio { visibility: hidden; }
 #menu.fresh .langs { justify-content: center; }
 #menu.fresh #ctrlmenu { text-align: left; }
 #menu.fresh #ctrlmenu summary { text-align: center; }
+/* La portada (tasca 1042): la targeta, a l'esquerra i translúcida, perquè es vegi l'art (Ferrum, l'estació, Hèlix);
+   ha de cabre a 1280×720 i a l'iframe d'itch sense desplaçament. */
+#menu { place-items: center start; padding: 16px clamp(16px, 6vw, 88px);
+  background: linear-gradient(90deg, rgba(7, 5, 26, 0.82) 0%, rgba(7, 5, 26, 0.5) 42%, rgba(7, 5, 26, 0) 75%); }
+#menu .card { width: min(500px, 100%); background: rgba(21, 17, 42, 0.62); border-color: rgba(58, 50, 100, 0.7);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: clamp(18px, 3vw, 28px); }
+#menu h1 { font-size: clamp(56px, 10vw, 96px); text-shadow: 0 3px 18px rgba(0, 0, 0, 0.6); }
+#menu .sub { letter-spacing: 0.06em; }
+#menu h2 { font-size: 23px; margin-top: 16px; }
+#menu #menusummary { font-size: 14.5px; color: var(--ink); opacity: 0.9; }
+#menu .go { font-size: 26px; padding: 12px 52px; }
+#menu #menubuttons { gap: 4px 16px; margin-bottom: 12px; }
+#menu #menubuttons .go { flex-basis: 100%; max-width: max-content; margin-bottom: 4px; }
+#menu .link { font-size: 13.5px; min-height: 34px; padding: 6px 2px; }
+#menu #logmenu, #menu #ctrlmenu { margin: 0 0 8px; }
+#menu #test { margin-top: 10px; }
+#menu.fresh .card { width: min(440px, 100%); }
+#menu.fresh #menubuttons .go { margin-inline: auto; }
+@media (max-width: 700px) { #menu { place-items: center; background: rgba(7, 5, 26, 0.6); } }
+@media (max-height: 660px) {
+  #menu .card { padding-block: 16px; }
+  #menu h1 { font-size: clamp(52px, 11vh, 72px); }
+  #menu h2 { margin-top: 10px; }
+  #menu .go { padding-block: 8px; }
+  #menu .langs { margin-top: 6px; }
+  #menu #test { margin-top: 4px; }
+}
 /* La fosa a negre entre la presentació i el vol: es fon en 0,45 s i s'aclareix en 0,8 s. */
 #presblack { position: fixed; inset: 0; z-index: 46; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
 #presblack.on { opacity: 1; transition-duration: 0.45s; }
