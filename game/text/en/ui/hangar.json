@@ -48,7 +48,8 @@
       "done": "Done",
       "accepted": "Accepted",
       "available": "Available",
-      "locked": "Not yet"
+      "locked": "Not yet",
+      "lost": "Lost"
     },
     "rows": {
       "where": "Where",
@@ -56,14 +57,17 @@
       "with": "With",
       "gives": "Pays",
       "needs": "Needs",
-      "done": "Done"
+      "done": "Done",
+      "lost": "Why",
+      "until": "Until"
     },
     "merit": "merit +{n}",
     "doneValue": "{date} · with {ship} · {time}",
     "minutes": "◷ {min}–{max} min",
     "minutesActs": "◷ {min}–{max} min · {acts} acts",
     "halfway": "In progress · {act}",
-    "longNote": "Long: it saves at the end of each act. If you leave it (from the pause menu), it picks up where you left off."
+    "longNote": "Long: it saves at the end of each act. If you leave it (from the pause menu), it picks up where you left off.",
+    "untilValue": "“{mission}”: after that, it can't be done"
   },
   "log": {
     "missionsDone": "{done} of {total} missions done",
@@ -130,7 +134,8 @@
     "alreadyAccepted": "You've already accepted one",
     "notYet": "Not yet",
     "done": "Done",
-    "continue": "Continue · {act}"
+    "continue": "Continue · {act}",
+    "lost": "Lost"
   },
   "sim": {
     "intro": "Short trials to learn to fly, in any of the station's ships. If you get it wrong, it doesn't matter: they don't count towards the season and nobody can take your ship. Each ship has its own trials: do them in it, with silver or gold, and you'll get its licence. Gold, the first time, earns you merit.",

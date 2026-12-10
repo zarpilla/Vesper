@@ -229,7 +229,8 @@ export const fromStation = (id: string) => t(`stations.${id}.from`);
 /** «a l'Estació Rovell», «al Moll 7». */
 export const toStation = (id: string) => t(`stations.${id}.to`);
 
-export type MissionStatus = 'done' | 'accepted' | 'available' | 'locked';
+/** `lost`: ja no es pot fer mai (una missió de la història que l'ha tancada ja és feta: vegeu `requires.before`). */
+export type MissionStatus = 'done' | 'accepted' | 'available' | 'locked' | 'lost';
 
 /** Com està una missió: feta, l'has acceptada, la pots fer, o encara no (i per què). */
 export function missionStatus(tp: Season, m: Mission): { state: MissionStatus; reason?: string } {
@@ -246,7 +247,7 @@ export function missionStatus(tp: Season, m: Mission): { state: MissionStatus; r
   const gone = m.requires?.before?.find((id) => tp.done.includes(id));
   if (gone) {
     const x = MISSIONS.find((y) => y.id === gone);
-    return { state: 'locked', reason: t('ui.season.locked.gone', { mission: x ? missionName(x) : gone }) };
+    return { state: 'lost', reason: t('ui.season.locked.gone', { mission: x ? missionName(x) : gone }) };
   }
   const lock = LOCKS.get(m.id);
   if (lock && !tp.objectives?.[lock]?.done) return { state: 'locked', reason: t('ui.season.locked.objective', { title: t(`objectives.${lock}.title`) }) };

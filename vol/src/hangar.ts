@@ -155,7 +155,10 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   const r = rewards(m);
   const rec = [r.merit ? t('ui.hangar.card.merit', { n: r.merit }) : '', ...r.modules.map((x) => t(`modules.${x}`))].filter(Boolean);
   if (rec.length) row(t('ui.hangar.card.rows.gives'), rec.join(' · '));
-  if (st.reason) row(t('ui.hangar.card.rows.needs'), st.reason);
+  if (st.reason) row(t(st.state === 'lost' ? 'ui.hangar.card.rows.lost' : 'ui.hangar.card.rows.needs'), st.reason);
+  // (un encàrrec que es perdrà quan facis una missió de la història: que se sàpiga abans)
+  const until = st.state === 'available' ? m.requires?.before?.map((id) => MISSIONS.find((x) => x.id === id)).find((x) => x) : undefined;
+  if (until) row(t('ui.hangar.card.rows.until'), t('ui.hangar.card.untilValue', { mission: missionName(until) }));
   const d = [...tp.log].reverse().find((x) => x.id === m.id);
   if (d) row(t('ui.hangar.card.rows.done'), t('ui.hangar.card.doneValue', { date: new Date(d.when).toLocaleDateString(LANG), ship: shipName(d.ship), time: `${Math.floor(d.time / 60)}:${String(Math.floor(d.time % 60)).padStart(2, '0')}` }));
   c.append(dl);
@@ -1020,6 +1023,14 @@ export class Hangar {
       box.append(el('h4', '', t('ui.hangar.board.done')));
       const g = el('div', 'hglist');
       for (const m of done) g.append(missionCard(tp, m, { station: this.station, compact: true }));
+      box.append(g);
+    }
+    // Els que ja no es poden fer (els va tancar una missió de la història), al final i a part.
+    const lost = here.filter((m) => missionStatus(tp, m).state === 'lost');
+    if (lost.length) {
+      box.append(el('h4', '', t('ui.hangar.board.lost')));
+      const g = el('div', 'hglist');
+      for (const m of lost) g.append(missionCard(tp, m, { station: this.station, compact: true }));
       box.append(g);
     }
   }

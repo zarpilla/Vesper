@@ -48,7 +48,8 @@
       "done": "Feta",
       "accepted": "Acceptada",
       "available": "Disponible",
-      "locked": "Encara no"
+      "locked": "Encara no",
+      "lost": "Perdut"
     },
     "rows": {
       "where": "On",
@@ -56,14 +57,17 @@
       "with": "Amb",
       "gives": "Dona",
       "needs": "Cal",
-      "done": "Feta"
+      "done": "Feta",
+      "lost": "Per què",
+      "until": "Fins a"
     },
     "merit": "mèrit +{n}",
     "doneValue": "{date} · amb {ship} · {time}",
     "minutes": "◷ {min}–{max} min",
     "minutesActs": "◷ {min}–{max} min · {acts} actes",
     "halfway": "A mitges · {act}",
-    "longNote": "Llarga: es desa en acabar cada acte. Si la deixes (a la pausa), es reprèn on l'havies deixada."
+    "longNote": "Llarga: es desa en acabar cada acte. Si la deixes (a la pausa), es reprèn on l'havies deixada.",
+    "untilValue": "«{mission}»: després, ja no es podrà fer"
   },
   "log": {
     "missionsDone": "{done} de {total} missions fetes",
@@ -130,7 +134,8 @@
     "alreadyAccepted": "Ja n'has acceptat una",
     "notYet": "Encara no",
     "done": "Fetes",
-    "continue": "Continua · {act}"
+    "continue": "Continua · {act}",
+    "lost": "Perduts"
   },
   "sim": {
     "intro": "Proves curtes per aprendre a volar, amb qualsevol nau de l'estació. Si t'hi equivoques, no passa res: no compten a la temporada i no et poden prendre la nau. Cada nau té les seves proves: fes-les amb ella, amb plata o or, i en tindràs la llicència. L'or, el primer cop, et dona mèrit.",
