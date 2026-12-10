@@ -232,6 +232,7 @@
     "rows": {
       "time": "Total time",
       "limit": "Corridor time",
+      "limitJob": "Delivery time",
       "reward": "Reward",
       "rescues": "Rescued by Tomàs",
       "capsules": "Escape pods",

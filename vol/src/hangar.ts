@@ -153,9 +153,12 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   if (m.station && !opts.station) row(t('ui.hangar.card.rows.where'), stationName(m.station));
   // (els encàrrecs generats: on vas, quants km i quanta aigua hi gastaràs amb la nau d'ara, tasca 1099)
   if (m.dest && m.km !== undefined && st.state !== 'done') {
-    const n = activeShip(tp);
+    // (amb la nau que es farà servir: la teva si pot, si no la que et deixen; vegeu `shipFor`)
+    const r = m.station ? shipFor(tp, m, m.station) : null;
+    const n = r && 'cls' in r ? { id: r.ship?.id ?? '', cls: r.cls } : activeShip(tp);
     const cost = m.km * burnRate(tp, n) * (m.phases.find((f) => f.load)?.load ?? 1);
-    row(t('ui.hangar.card.rows.to'), t('ui.hangar.card.toValue', { place: t(`places.${m.dest}`), km: m.km.toLocaleString(LANG) }));
+    const to = m.payAt ? stationName(m.payAt) : t(`places.${m.dest}`);
+    row(t('ui.hangar.card.rows.to'), t('ui.hangar.card.toValue', { place: to, km: m.km.toLocaleString(LANG) }));
     row(t('ui.hangar.card.rows.cost'), t('ui.hangar.card.costValue', { water: tones(cost, LANG), ship: shipName(n.cls) }));
   }
   row(t('ui.hangar.card.rows.ship'), requestedShip(m));

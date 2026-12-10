@@ -1,5 +1,5 @@
 {
-  "_": "Plantilles dels encàrrecs generats (vol/src/encarrecs.ts). Valors: {to} i {back} («a l'Estació Rovell»), {place} (el nom del lloc, enmig de la frase: «la Càpsula 7»), {aPlace} i {dePlace} («al punt de mesura 1», «del punt de mesura 1»), {carry} (les tones), {share} (el tant per cent). {callsign} es posa en dir-ho. El títol i el resum van per parelles (el mateix número de cada llista). A «stations», les línies de ràdio de cada estació (qui les diu: game/encarrecs.json); si no n'hi ha, les generals.",
+  "_": "Plantilles dels encàrrecs generats (vol/src/encarrecs.ts). Valors: {to} i {back} («a l'Estació Rovell»), {place} (el nom del lloc, enmig de la frase: «la Càpsula 7»), {aPlace} i {dePlace} («al punt de mesura 1», «del punt de mesura 1»), {carry} (les tones), {share} (el tant per cent), {minutes} (el temps límit dels urgents). {callsign} es posa en dir-ho. El títol i el resum van per parelles (el mateix número de cada llista). A «stations», les línies de ràdio de cada estació (qui les diu: game/encarrecs.json); si no n'hi ha, les generals.",
   "porta": {
     "title": [
       "Un paquet {to}",
@@ -28,6 +28,36 @@
       "Paquet sencer. Gràcies: l'aigua, a la reserva."
     ]
   },
+  "urgent": {
+    "title": [
+      "Correu amb pressa {to}",
+      "Una peça que no pot esperar {to}",
+      "Medicines {to}"
+    ],
+    "summary": [
+      "Correu que ha d'arribar {to} abans de {minutes} minuts. Si arribes tard, no es paga.",
+      "Una peça de recanvi que s'espera {to}: tenen una màquina aturada. Tens {minutes} minuts; tard, no cobres.",
+      "Unes medicines {to}, i hi ha pressa: {minutes} minuts. Fes servir el creuer, però vigila el dipòsit."
+    ],
+    "tagline": [
+      "Amb pressa: arriba a temps o no cobres."
+    ],
+    "objectives": {
+      "go": "Porta-ho {to} a temps: aterra a la plataforma"
+    },
+    "call": [
+      "{callsign}, tinc una cosa que ha d'arribar {to} de seguida. Paga més, si arribes a temps.",
+      "Feina amb pressa, {callsign}: {to}, en {minutes} minuts."
+    ],
+    "done": [
+      "Just a temps, {callsign}. L'aigua, a la reserva, i un extra per la pressa.",
+      "Arribat a l'hora! Ja cobres, {callsign}."
+    ],
+    "late": [
+      "Massa tard, {callsign}. Ja ho han resolt d'una altra manera: aquesta no es paga.",
+      "S'ha acabat el temps, {callsign}. Ho sento: no es cobra."
+    ]
+  },
   "aigua": {
     "title": [
       "{carry} d'aigua {to}",
@@ -52,6 +82,33 @@
     "done": [
       "L'aigua és aquí. La teva part ja és a la reserva, {callsign}.",
       "Descarregada. Gràcies: la teva part, a la reserva."
+    ]
+  },
+  "alena": {
+    "title": [
+      "{carry} d'aigua per a Alena",
+      "Aigua per a la vila",
+      "Una càrrega d'aigua a Alena"
+    ],
+    "summary": [
+      "A Alena falta aigua. Carrega {carry} aquí, baixa a la Lluna Tèbia i descarrega a la plataforma de la vila. Et quedes el {share} % del que hi arribi, i a Alena paguen bé.",
+      "La vila d'Alena ho paga car: porta-hi {carry} d'aigua. Baixar a la Tèbia carregada costa, però el {share} % del que hi arribi és teu."
+    ],
+    "tagline": [
+      "Aigua per a la vila, a baix de tot."
+    ],
+    "objectives": {
+      "go": "Porta l'aigua a Alena: entra a l'atmosfera de la Lluna Tèbia",
+      "land": "Aterra a la plataforma d'Alena",
+      "pour": "Descarreguen l'aigua"
+    },
+    "call": [
+      "{callsign}, hi ha {carry} d'aigua per a Alena. Qui la baixi, en cobra una part.",
+      "Alena torna a anar justa d'aigua, {callsign}. Tenim {carry} per baixar-hi."
+    ],
+    "done": [
+      "L'aigua és a la vila! La teva part, a la reserva. Gràcies, {callsign}.",
+      "A Alena ja raja l'aixeta. La teva part, a la reserva."
     ]
   },
   "mesura": {

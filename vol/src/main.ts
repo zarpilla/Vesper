@@ -4536,7 +4536,7 @@ class Game {
     const late = !!this.mission?.late;
     const rows: [string, string][] = [[t('ui.game.end.rows.time'), mmss(time)]];
     const lc = this.mission?.clock;
-    if (lc) rows.push([t('ui.game.end.rows.limit'), t(late ? 'ui.game.end.values.limitLate' : 'ui.game.end.values.limitOk', { time: mmss(lc.time), limit: mmss(lc.limit) })]);
+    if (lc) rows.push([t(m.generated ? 'ui.game.end.rows.limitJob' : 'ui.game.end.rows.limit'), t(late ? 'ui.game.end.values.limitLate' : 'ui.game.end.values.limitOk', { time: mmss(lc.time), limit: mmss(lc.limit) })]);
     if (late) rows.push([t('ui.game.end.rows.reward'), t('ui.game.end.values.noReward')]);
     if (m.slots.some((c) => c.bot === 'tomas')) rows.push([t('ui.game.end.rows.rescues'), `${this.rescues}`]);
     else if (this.deaths) rows.push([t('ui.game.end.rows.capsules'), `${this.deaths}`]);
@@ -4567,7 +4567,7 @@ class Game {
     // L'aigua que paga (vegeu aigua.ts): els encàrrecs, sobretot; la història, una mica.
     const risky = m.phases.some((f) => f.waves?.some((o) => o.attitude === 'patrol'));
     // (els d'aigua, a més, una part de la que hi arriba: amb el buc tocat, se n'ha vessat)
-    const arrived = m.generated === 'aigua' ? delivered(m.carry ?? 0, this.minHull) : 0;
+    const arrived = m.generated === 'aigua' || m.generated === 'alena' ? delivered(m.carry ?? 0, this.minHull) : 0;
     if (arrived) rows.push([t('encarrecs.delivered'), t('encarrecs.deliveredValue', { n: tones(arrived, LANG), total: tones(m.carry ?? 0, LANG) })]);
     const water = !TEST && !late && !season.done.includes(m.id) ? payOf(season, m, { seen: this.views, risky, km: m.km, bonus: arrived * JOBS.share }) : 0;
     if (water) rows.push([t('ui.game.water.paid'), `+${tones(water, LANG)}`]);

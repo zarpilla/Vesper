@@ -169,6 +169,8 @@ export interface Season {
   /** Els encàrrecs generats que hi ha als taulers (vegeu encarrecs.ts), i el número del següent. */
   jobs?: JobSpec[];
   jobSeq?: number;
+  /** Els últims encàrrecs generats fets (mena:lloc), perquè el tauler no els torni a treure tot seguit. */
+  jobLast?: string[];
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */

@@ -1,5 +1,5 @@
 {
-  "_": "Templates for generated jobs (vol/src/encarrecs.ts). Values: {to} and {back} (\"to Rovell Station\"), {place} (the place's name, mid-sentence: \"the old cistern\"), {carry} (tonnes), {share} (per cent). {callsign} is filled in when said. Titles and summaries go in pairs (the same index in each list). In «stations», each station's radio lines (who says them: game/encarrecs.json); if missing, the general ones.",
+  "_": "Templates for generated jobs (vol/src/encarrecs.ts). Values: {to} and {back} (\"to Rovell Station\"), {place} (the place's name, mid-sentence: \"the old cistern\"), {carry} (tonnes), {share} (per cent), {minutes} (the time limit of urgent jobs). {callsign} is filled in when said. Titles and summaries go in pairs (the same index in each list). In «stations», each station's radio lines (who says them: game/encarrecs.json); if missing, the general ones.",
   "porta": {
     "title": [
       "A parcel {to}",
@@ -28,6 +28,36 @@
       "Parcel in one piece. Thanks: the water's in your reserve."
     ]
   },
+  "urgent": {
+    "title": [
+      "Rush mail {to}",
+      "A part that can't wait {to}",
+      "Medicine {to}"
+    ],
+    "summary": [
+      "Mail that has to get {to} within {minutes} minutes. Arrive late and it doesn't pay.",
+      "A spare part they're waiting for {to}: a machine's stopped. You have {minutes} minutes; late, and you don't get paid.",
+      "Medicine {to}, and it's urgent: {minutes} minutes. Use the cruise, but watch the tank."
+    ],
+    "tagline": [
+      "In a hurry: arrive on time or don't get paid."
+    ],
+    "objectives": {
+      "go": "Take it {to} on time: land on the pad"
+    },
+    "call": [
+      "{callsign}, I've got something that has to get {to} right away. It pays extra if you're on time.",
+      "Rush job, {callsign}: {to}, in {minutes} minutes."
+    ],
+    "done": [
+      "Just in time, {callsign}. The water's in your reserve, plus extra for the rush.",
+      "Right on time! You're paid, {callsign}."
+    ],
+    "late": [
+      "Too late, {callsign}. They've sorted it out another way: this one doesn't pay.",
+      "Time's up, {callsign}. Sorry: no pay."
+    ]
+  },
   "aigua": {
     "title": [
       "{carry} of water {to}",
@@ -52,6 +82,33 @@
     "done": [
       "The water's here. Your share's in the reserve, {callsign}.",
       "Unloaded. Thanks: your share's in the reserve."
+    ]
+  },
+  "alena": {
+    "title": [
+      "{carry} of water for Alena",
+      "Water for the village",
+      "A load of water to Alena"
+    ],
+    "summary": [
+      "Alena is short of water. Load {carry} here, go down to the Tepid Moon and unload on the village pad. You keep {share} % of what arrives, and Alena pays well.",
+      "The village of Alena pays dearly for it: take them {carry} of water. Going down to the Tepid Moon loaded is hard work, but {share} % of what arrives is yours."
+    ],
+    "tagline": [
+      "Water for the village, all the way down."
+    ],
+    "objectives": {
+      "go": "Take the water to Alena: enter the Tepid Moon's atmosphere",
+      "land": "Land on the Alena pad",
+      "pour": "Unloading the water"
+    },
+    "call": [
+      "{callsign}, there's {carry} of water for Alena. Whoever takes it down gets a share.",
+      "Alena's running short of water again, {callsign}. We've got {carry} to take down."
+    ],
+    "done": [
+      "The water's in the village! Your share's in the reserve. Thanks, {callsign}.",
+      "The taps are running in Alena. Your share's in the reserve."
     ]
   },
   "mesura": {

@@ -232,6 +232,7 @@
     "rows": {
       "time": "Temps total",
       "limit": "Temps al corredor",
+      "limitJob": "Temps de l'entrega",
       "reward": "Recompensa",
       "rescues": "Rescats d'en Tomàs",
       "capsules": "Càpsules",

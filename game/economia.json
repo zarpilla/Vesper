@@ -53,6 +53,8 @@
     "perKm": 0.35,
     "risk": 2,
     "clean": 1.5,
+    "_urgent": "El que paguen de més els encàrrecs amb pressa (si arribes a temps).",
+    "urgent": 2,
     "pay": {
       "moll7": 1,
       "rovell": 1.15,
