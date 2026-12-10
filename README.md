@@ -49,14 +49,14 @@ proves del simulador que calen per a la llicència, `license`); els comptes, a [
 
 | Nau | On | Què és | Sap fer |
 |---|---|---|---|
-| Bessona | Moll 7 | Polivalent: la de sempre | Remolc, canons |
-| Falzia | Far | Ràpida, poc escut | Canons |
+| Bessona | Moll 7 | Polivalent: la de sempre | Remolc, raig paralitzant |
+| Falzia | Far | Ràpida, poc escut | Raig paralitzant |
 | Llavor | Far | Càpsula d'una plaça, molt àgil | Escletxes |
-| Mussol (5 h) | Far | Mat i fosca | Sigil: et veuen de més a prop; canons |
+| Mussol (5 h) | Far | Mat i fosca | Sigil: et veuen de més a prop; raig paralitzant |
 | Mula | Rovell | Càrrega: sis contenidors | Bodega gran |
 | Cigonya (2 h) | Rovell | Mèdica | Cura (l'escut de qui vola a prop), remolc |
 | Escarabat (3 h) | Rovell | Remolcador i trencaroques | Remolc fort (gairebé no frena), canons de debò: avarien guardes i trenquen màquines i roques (no té raig) |
-| Corb marí | Far | L'arrossegador de la Vet: coberta, torn i mànega (la missió 2 es fa amb ell) | Remolc, canons |
+| Corb marí | Far | L'arrossegador de la Vet: coberta, torn i mànega (la missió 2 es fa amb ell) | Remolc, raig paralitzant |
 | Vespa (6 h) | Moll 7 | La que pica | Fibló: apaga motors, no destrueix |
 | Tortuga (8 h) | Moll 7 | La nau gran: no cap a les plataformes, s'amarra a fora (`E`) | Bodega enorme, mànega |
 

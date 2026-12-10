@@ -33,6 +33,7 @@
     "tooBigF": "{ship} is too big",
     "tooBigM": "{ship} is too big"
   },
+  "rayOrGuns": "stun ray or guns",
   "ability": {
     "tow": "Tow cable",
     "strong-tow": "Strong tow",

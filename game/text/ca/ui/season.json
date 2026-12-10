@@ -33,6 +33,7 @@
     "tooBigF": "{ship} és massa grossa",
     "tooBigM": "{ship} és massa gros"
   },
+  "rayOrGuns": "raig paralitzant o canons",
   "ability": {
     "tow": "Cable de remolc",
     "strong-tow": "Remolc fort",

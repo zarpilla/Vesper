@@ -20,6 +20,7 @@
     "stealth": "stealth",
     "tow": "towing power",
     "cannons": "ray power",
+    "guns": "gun power",
     "scan": "scanner range",
     "percent": "{sign}{pct}% {stat}",
     "hold": "+{n} container",

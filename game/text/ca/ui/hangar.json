@@ -20,6 +20,7 @@
     "stealth": "sigil",
     "tow": "força de remolc",
     "cannons": "força del raig",
+    "guns": "força dels canons",
     "scan": "abast de l'escàner",
     "percent": "{sign}{pct}% {stat}",
     "hold": "+{n} contenidor",

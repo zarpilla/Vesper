@@ -177,11 +177,17 @@ export function whyNot(cls: string, req: { classes?: string[]; needs?: Ability[]
   if (!c) return t('ui.season.whyNot.unknownShip');
   if (req.classes && !req.classes.includes(cls)) return t('ui.season.whyNot.needClass', { ships: req.classes.map(shipName).join(t('ui.season.whyNot.or')) });
   // (els canons de debò també serveixen on es demana el raig: a les màquines hi fan el mateix)
-  for (const k of req.needs ?? []) if (!c.abilities.includes(k) && !(k === 'cannons' && c.abilities.includes('guns'))) return t('ui.season.whyNot.needAbility', { ability: ABILITY[k].toLowerCase() });
+  for (const k of req.needs ?? []) if (!c.abilities.includes(k) && !(k === 'cannons' && c.abilities.includes('guns'))) return t('ui.season.whyNot.needAbility', { ability: needName(k) });
   const order: Size[] = ['small', 'medium', 'large'];
   if (req.maxSize && order.indexOf(c.size) > order.indexOf(req.maxSize)) return t(shipName(cls).startsWith('la') ? 'ui.season.whyNot.tooBigF' : 'ui.season.whyNot.tooBigM', { ship: Maj(shipName(cls)) });
   return null;
 }
+
+/**
+ * Una capacitat que demana una missió, en minúscules. On es demana el raig, també hi serveixen els canons (vegeu
+ * `whyNot`): «raig paralitzant o canons».
+ */
+export const needName = (k: Ability) => (k === 'cannons' ? t('ui.season.rayOrGuns') : ABILITY[k].toLowerCase());
 
 export const ABILITY: Record<Ability, string> = {
   tow: t('ui.season.ability.tow'),

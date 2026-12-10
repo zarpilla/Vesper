@@ -16,7 +16,7 @@
  */
 import * as THREE from 'three';
 import type { Conversations } from './converses';
-import { ABILITY, ABILITY_DESC, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, ofShip } from './flota';
+import { ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, ofShip } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
 import { MISSIONS, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
@@ -67,12 +67,14 @@ export type Tab = 'ships' | 'modules' | 'board' | 'notebook' | 'simulator' | 'lo
 const TABS: [Tab, string][] = [['ships', t('ui.hangar.tabs.ships')], ['modules', t('ui.hangar.tabs.modules')], ['board', t('ui.hangar.tabs.board')], ['notebook', t('ui.hangar.tabs.notebook')], ['simulator', t('ui.hangar.tabs.simulator')], ['log', t('ui.hangar.tabs.log')], ['map', t('ui.hangar.tabs.map')]];
 
 /** El que fa un mòdul, en paraules («+8% velocitat · +12% acceleració»). */
-export function moduleEffect(m: Module | undefined): string {
+export function moduleEffect(m: Module | undefined, cls?: string): string {
   if (!m) return '';
+  // (la força de l'arma: la del raig, o la dels canons si la nau en porta)
+  const guns = !!cls && CLASSES[cls]?.abilities.includes('guns');
   const names: (keyof Module)[] = ['speed', 'turbo', 'acceleration', 'turn', 'roll', 'shield', 'hull', 'recharge', 'stealth', 'tow', 'cannons', 'scan'];
   const out = names
     .filter((k) => m[k])
-    .map((k) => t('ui.hangar.effect.percent', { sign: (m[k] as number) > 0 ? '+' : '−', pct: Math.round(Math.abs(m[k] as number) * 100), stat: t(`ui.hangar.effect.${k}`) }));
+    .map((k) => t('ui.hangar.effect.percent', { sign: (m[k] as number) > 0 ? '+' : '−', pct: Math.round(Math.abs(m[k] as number) * 100), stat: t(k === 'cannons' && guns ? 'ui.hangar.effect.guns' : `ui.hangar.effect.${k}`) }));
   if (m.hold) out.push(t('ui.hangar.effect.hold', { n: m.hold }));
   return out.join(t('ui.hangar.effect.separator'));
 }
@@ -98,7 +100,7 @@ export function requestedShip(m: Mission): string {
   const parts: string[] = [];
   if (n.classes) parts.push(n.classes.map(shipClassName).join(t('ui.hangar.request.or')));
   if (!n.classes && n.needs?.length) parts.push(t('ui.hangar.request.any'));
-  if (n.needs?.length) parts.push(t('ui.hangar.request.with', { abilities: n.needs.map((k) => ABILITY[k].toLowerCase()).join(t('ui.hangar.request.and')) }));
+  if (n.needs?.length) parts.push(t('ui.hangar.request.with', { abilities: n.needs.map(needName).join(t('ui.hangar.request.and')) }));
   if (n.maxSize === 'small') parts.push(t('ui.hangar.request.small'));
   if (!parts.length) return n.maxSize === 'medium' ? t('ui.hangar.request.anyButBig') : t('ui.hangar.request.any');
   return parts.join(t('ui.hangar.request.separator'));
@@ -933,7 +935,7 @@ export class Hangar {
     if (!act.modules.length) g.append(el('p', 'empty', t('ui.hangar.modules.none')));
     act.modules.forEach((m, i) => {
       const card = el('article', 'hgmodule');
-      card.append(el('h3', '', t(`modules.${m}`)), el('p', '', moduleEffect(MODULES[m])));
+      card.append(el('h3', '', t(`modules.${m}`)), el('p', '', moduleEffect(MODULES[m], act.cls)));
       const a = el('div', 'hgactions');
       a.append(button(t('ui.hangar.modules.remove'), () => {
         act.modules.splice(i, 1);
@@ -950,7 +952,7 @@ export class Hangar {
     if (!tp.modules.length) inv.append(el('p', 'empty', t('ui.hangar.modules.emptyInventory')));
     tp.modules.forEach((m, i) => {
       const card = el('article', 'hgmodule');
-      card.append(el('h3', '', t(`modules.${m}`)), el('p', '', moduleEffect(MODULES[m])));
+      card.append(el('h3', '', t(`modules.${m}`)), el('p', '', moduleEffect(MODULES[m], act.cls)));
       const full = act.modules.length >= c.slots, repeated = act.modules.includes(m);
       const a = el('div', 'hgactions');
       a.append(button(full ? t('ui.hangar.modules.noRoom') : repeated ? t('ui.hangar.modules.alreadyHas') : t('ui.hangar.modules.fit'), () => {
