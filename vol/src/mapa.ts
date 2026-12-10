@@ -521,14 +521,27 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     g.restore();
   }
 
-  placeLabels(g, labels, W, H, marks);
+  g.font = FONT;
+  const lines = legendLines(g, legend, W - 32);
+  placeLabels(g, labels, W, H, marks, lines);
   g.fillStyle = 'rgba(236, 232, 246, 0.9)';
   g.textAlign = 'left';
   g.font = "700 20px 'Saira Condensed', sans-serif";
   g.fillText(title, 16, 22);
   g.font = FONT;
   g.fillStyle = 'rgba(179, 171, 204, 0.9)';
-  g.fillText(legend, 16, 44);
+  lines.forEach((l, i) => g.fillText(l, 16, 44 + i * 18));
+}
+
+/** La llegenda, partida per « · » en tantes línies com calgui perquè no es talli (tasca 1111). */
+function legendLines(g: CanvasRenderingContext2D, legend: string, max: number): string[] {
+  const out: string[] = [];
+  for (const part of legend.split(' · ')) {
+    const last = out.length ? out[out.length - 1]! : null;
+    if (last !== null && g.measureText(`${last} · ${part}`).width <= max) out[out.length - 1] = `${last} · ${part}`;
+    else out.push(part);
+  }
+  return out;
 }
 
 /** On es prova de posar un nom, del seu lloc cap enfora: amunt i avall, i una mica de costat. */
@@ -551,10 +564,11 @@ interface Label {
  * Pinta els noms del mapa sense que es trepitgin: per ordre d'importància, cadascun al seu lloc o, si hi ha un altre
  * nom, una mica més avall o més amunt; si no hi cap, els de poca importància no hi surten (i els altres, al seu lloc).
  */
-function placeLabels(g: CanvasRenderingContext2D, labels: Label[], W: number, H: number, marks: [number, number, number, number][] = []) {
+function placeLabels(g: CanvasRenderingContext2D, labels: Label[], W: number, H: number, marks: [number, number, number, number][] = [], legend: string[] = []) {
   // (el títol i la llegenda, a dalt a l'esquerra, ja hi són; i els senyals)
   g.font = FONT;
-  const taken: [number, number, number, number][] = [[0, 8, 30 + g.measureText(t('ui.world.map.legend')).width, 54], ...marks];
+  const wide = Math.max(0, ...legend.map((l) => g.measureText(l).width));
+  const taken: [number, number, number, number][] = [[0, 8, 30 + wide, 54 + Math.max(0, legend.length - 1) * 18], ...marks];
   const hits = (r: [number, number, number, number]) => taken.some((o) => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
   const put: Label[] = [];
   for (const l of [...labels].sort((a, b) => b.prio - a.prio)) {
