@@ -179,5 +179,10 @@
     "inputLabel": "El teu indicatiu",
     "another": "Un altre",
     "ok": "D'acord"
+  },
+  "radioBar": {
+    "head": "Ràdio de l'estació",
+    "person": "A l'hangar",
+    "more": "Clic per continuar ▸"
   }
 }

@@ -229,14 +229,14 @@ body.mapopen #hud { visibility: hidden; }
 #hgcv { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
 /* La ràdio de l'estació: qui parla, el que diu i, si cal, les opcions. Clic (o espai) per a la línia següent. */
 #hgradio { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; background: rgba(12, 9, 34, 0.94); border: 1px solid var(--lila, #b9aeff); border-left: 4px solid var(--lila, #b9aeff); border-radius: 8px; padding: 26px 16px 12px; cursor: pointer; backdrop-filter: blur(3px); box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(185, 174, 255, 0.25); }
-#hgradio::before { content: "● Ràdio de l'estació"; position: absolute; left: 16px; top: 7px; font: 700 11px 'IBM Plex Sans', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lila, #b9aeff); animation: mes 2s infinite; }
-#hgradio.person::before { content: "● A l'hangar"; }
+#hgradio::before { content: "● " attr(data-head); position: absolute; left: 16px; top: 7px; font: 700 11px 'IBM Plex Sans', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lila, #b9aeff); animation: mes 2s infinite; }
+#hgradio.person::before { content: "● " attr(data-person); }
 #hgradio.call, #hgradio.speaking.call { animation: crida 0.5s 3; }
 @keyframes crida { 50% { border-color: var(--light); box-shadow: 0 0 0 3px var(--light); } }
 #hgrtext { margin: 0; font-size: 17px; line-height: 1.45; padding-right: 18px; }
 #hgrtext b { font-family: var(--display); font-size: 18px; }
 #hgrtext .narrator { font-style: italic; color: var(--ink); opacity: 0.85; }
-#hgradio.more::after { content: "Clic per continuar ▸"; position: absolute; right: 12px; bottom: 6px; font: 600 12px 'IBM Plex Sans', sans-serif; letter-spacing: 0.04em; color: var(--light); animation: mes 1.4s infinite; }
+#hgradio.more::after { content: attr(data-more); position: absolute; right: 12px; bottom: 6px; font: 600 12px 'IBM Plex Sans', sans-serif; letter-spacing: 0.04em; color: var(--light); animation: mes 1.4s infinite; }
 #hgradio.more { padding-bottom: 24px; }
 /* Qui parla: la vora i la lluïssor agafen el seu color, i l'ona es mou mentre «parla» (encara no hi ha veus). */
 #hgradio { border-left-color: var(--who, var(--lila, #b9aeff)); transition: border-left-color 0.2s; }

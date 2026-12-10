@@ -149,7 +149,12 @@ export class Conversations {
   vars: Record<string, string> = {};
 
   constructor(private readonly host: ConversationHost) {
-    $('hgradio').addEventListener('click', () => this.tap());
+    // (els rètols de la franja, que pinta el CSS: «Ràdio de l'estació», «A l'hangar», «Clic per continuar»)
+    const bar = $('hgradio');
+    bar.dataset.head = t('ui.hangar.radioBar.head');
+    bar.dataset.person = t('ui.hangar.radioBar.person');
+    bar.dataset.more = t('ui.hangar.radioBar.more');
+    bar.addEventListener('click', () => this.tap());
     addEventListener('keydown', (e) => {
       if (!this.active || $('hangar').classList.contains('hidden')) return;
       if ((e.key === ' ' || e.key === 'Enter') && !this.choosing) {

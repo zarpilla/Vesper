@@ -179,5 +179,10 @@
     "inputLabel": "Your call sign",
     "another": "Another one",
     "ok": "OK"
+  },
+  "radioBar": {
+    "head": "Station radio",
+    "person": "In the hangar",
+    "more": "Click to continue ▸"
   }
 }
