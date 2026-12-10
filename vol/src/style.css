@@ -142,6 +142,12 @@ body.touch #prompt { top: auto; bottom: 30px; }
 .overlay p { margin: 0 0 12px; }
 .overlay .sub { color: var(--muted); margin: 6px 0 0; }
 .overlay .note { color: var(--muted); font-size: 13.5px; }
+/* La càrrega dels models (index.html, #carrega): el menú no es veu fins que respon. */
+#carrega { display: none; }
+body.carregant #carrega { display: grid; position: fixed; inset: 0; z-index: 50; place-content: center; justify-items: center; gap: 14px; background: var(--bg); color: var(--muted); font: 500 15px 'IBM Plex Sans', sans-serif; }
+#carrega .barra { width: min(320px, 70vw); height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+#carregabarra { display: block; height: 100%; width: 0; background: var(--light); transition: width 0.25s; }
+body.carregant #menu .card { visibility: hidden; }
 #seats { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
 #seats span { border: 1px solid var(--line); border-radius: 99px; padding: 3px 11px; font-size: 13.5px; }
 #seats span b { font-weight: 600; color: var(--light); }

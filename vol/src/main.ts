@@ -17,7 +17,7 @@ import type { Marker } from './hud';
 import { Input } from './input';
 import { Intro, FINAL } from './intro';
 import { Presentation, type Shot } from './presentacio';
-import { statsJuga, statsMissio } from './estadistiques';
+import { statsFase, statsJuga, statsMissio } from './estadistiques';
 import { Hose } from './manega';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
 import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
@@ -1249,6 +1249,8 @@ class Game {
   private scanPing = 0;
   /** Fins quan dura el compte enrere de l'inici (la nau va recta i no es pot governar). */
   private countdownUntil = 0;
+  /** La lliçó de la primera missió (vegeu `lessonText`): de quina missió és, quanta estona has girat, i el gas d'abans. */
+  private lesson: { of: Mission | null; steer: number; gas0: number; done: boolean } = { of: null, steer: 0, gas0: -1, done: false };
   private heldBanner = false;
   /** Quan la guia ha dit per últim cop que vens perduda. */
   private guideLostSaid = -Infinity;
@@ -1450,6 +1452,7 @@ class Game {
       // (ara, a la superfície només hi ha la plataforma d'Alena)
       landedSurface: (place) => (place === 'village' && this.atm.inside ? (this.atm.sup?.onPad ?? 0) : 0),
       newPhase: (run, all) => {
+        if (this.mission && !TEST) statsFase(this.mission.def.id, this.mission.phase);
         this.lastSeen = this.now;
         this.stunned = 0;
         this.retire(run, all);
@@ -2483,6 +2486,7 @@ class Game {
     if (this.atm.warning) warning = this.atm.warning;
     if (this.cruiseWarning && now < this.cruiseWarning.until) warning = this.cruiseWarning.text;
     else if (p.cruising) warning = t('ui.game.prompt.cruise', { key: t(`ui.game.keys.cruise.${this.input.device}`) });
+    warning ??= this.lessonText(dt);
     this.hud.prompt(warning);
     $('prompt').classList.toggle('warn', red);
 
@@ -3076,6 +3080,29 @@ class Game {
       this.stopCruise(t('ui.game.cruise.stopGuards'));
       this.resumeHint = true;
     }
+  }
+
+  /**
+   * A la primera missió, els controls s'ensenyen volant: primer girar (fins que has girat una estona) i després el gas
+   * (fins que l'has canviat). Només quan no hi ha cap altre avís; a la pantalla tàctil el gas va sol, i no cal.
+   */
+  private lessonText(dt: number): string | null {
+    const def = this.missionDef;
+    if (this.lesson.of !== def) this.lesson = { of: def, steer: 0, gas0: -1, done: false };
+    const l = this.lesson;
+    const p = this.player;
+    if (l.done || def?.id !== 'four-years' || !p.alive || this.countdownUntil > this.now || this.landed || this.approach) return null;
+    const device = this.input.device;
+    // (mentre el rètol del mig demana centrar el ratolí, primer això)
+    if (this.heldBanner) return null;
+    if (l.steer < 1.5) {
+      if (Math.abs(p.controls.yaw) + Math.abs(p.controls.pitch) > 0.2) l.steer += dt;
+      return t(`ui.game.lesson.steer.${device}`);
+    }
+    if (device === 'touch') l.done = true;
+    if (l.gas0 < 0) l.gas0 = this.input.throttle;
+    if (Math.abs(this.input.throttle - l.gas0) > 0.15) l.done = true;
+    return l.done ? null : t(`ui.game.lesson.gas.${device}`);
   }
 
   /** Aturat per unes guardes: quan ja són lluny (i encara queda camí), avisa que pots tornar a posar el creuer. */
@@ -4581,8 +4608,16 @@ class Game {
   }
 }
 
-// Primer els models de Blender (si no carreguen, el joc fa servir formes simples), després el joc.
-void loadModels().then(() => {
+// Primer els models de Blender (si no carreguen, el joc fa servir formes simples), després el joc. Mentrestant, la
+// barra de #carrega (body.carregant amaga el menú, que encara no respon).
+const loading = (part: number) => {
+  const pct = Math.min(99, Math.floor(part * 100));
+  $('carregabarra').style.width = `${pct}%`;
+  $('carregatext').textContent = t('ui.game.loading', { pct });
+};
+loading(0);
+void loadModels(loading).then(() => {
   const game = new Game();
   (window as unknown as { __vesper: Game }).__vesper = game;
+  document.body.classList.remove('carregant');
 });

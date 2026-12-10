@@ -1,4 +1,5 @@
 {
+  "loading": "Loading the ships and planets… {pct}%",
   "you": "You",
   "youInSeat": "you",
   "defaultShip": "the ship",
@@ -86,6 +87,18 @@
     "bot": "{name} (bot)",
     "confirmRestart": "Restart the season? You'll lose what you've done (your callsign, your decisions, your merit).",
     "notebook": "In the notebook: {title}"
+  },
+  "lesson": {
+    "steer": {
+      "keyboard": "Move the mouse to turn: the further from the centre, the sharper the turn",
+      "gamepad": "The left stick points the ship",
+      "touch": "One finger on the left of the screen points the ship"
+    },
+    "gas": {
+      "keyboard": "W and S (or the mouse wheel): more or less throttle",
+      "gamepad": "RB and LB: more or less throttle",
+      "touch": ""
+    }
   },
   "countdown": {
     "mouse": "{n} · centre the mouse",

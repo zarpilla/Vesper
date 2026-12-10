@@ -1,4 +1,5 @@
 {
+  "loading": "Carregant les naus i els planetes… {pct} %",
   "you": "Tu",
   "youInSeat": "tu",
   "defaultShip": "La nau",
@@ -86,6 +87,18 @@
     "bot": "{name} (bot)",
     "confirmRestart": "Tornar a començar la temporada? Es perd el que has fet (l'indicatiu, les decisions, el mèrit).",
     "notebook": "Al quadern: {title}"
+  },
+  "lesson": {
+    "steer": {
+      "keyboard": "Mou el ratolí per girar: com més lluny del centre, més gira",
+      "gamepad": "La palanca esquerra apunta la nau",
+      "touch": "Un dit a l'esquerra de la pantalla apunta la nau"
+    },
+    "gas": {
+      "keyboard": "W i S (o la roda del ratolí): més o menys gas",
+      "gamepad": "RB i LB: més o menys gas",
+      "touch": ""
+    }
   },
   "countdown": {
     "mouse": "{n} · centra el ratolí",

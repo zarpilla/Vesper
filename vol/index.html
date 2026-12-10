@@ -9,7 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
 </head>
-<body>
+<body class="carregant">
+<!-- Mentre es carreguen els models (vegeu el final de main.ts): el menú encara no respon, i no es veu. -->
+<div id="carrega" role="status" aria-live="polite"><div class="barra"><i id="carregabarra"></i></div><span id="carregatext">Carregant…</span></div>
 <div id="game">
   <canvas id="c"></canvas>
 

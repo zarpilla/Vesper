@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { quality } from './quality';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { keepWeather, weather } from './desgast';
 import cantimploraUrl from '../../models/cantimplora.glb?url';
 import dragaUrl from '../../models/draga.glb?url';
@@ -44,9 +45,28 @@ export function planetTex(name: string): THREE.Texture | null {
   return textures.get(name) ?? null;
 }
 
-export async function loadModels(): Promise<void> {
-  const loader = new GLTFLoader();
+/**
+ * Carrega els models i les textures. `progress` rep la part feta (de 0 a 1), pels bytes: cada fitxer compta el que pesa
+ * quan se sap (els models ho diuen en començar a baixar; les textures, en acabar) i, fins llavors, `GUESS`.
+ */
+export async function loadModels(progress?: (part: number) => void): Promise<void> {
+  // En compilar, els models es comprimeixen amb meshopt (build/comprimeix-glb.ts).
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const tl = new THREE.TextureLoader();
+  const GUESS = 300_000;
+  const parts = new Map<string, [number, number]>();
+  for (const url of [...Object.values(TEX_URLS), ...Object.values(URLS)]) parts.set(url, [0, GUESS]);
+  const tell = (url: string, got: number, of: number) => {
+    parts.set(url, [got, of]);
+    let a = 0;
+    let b = 0;
+    for (const [x, y] of parts.values()) (a += x), (b += y);
+    progress?.(b ? a / b : 1);
+  };
+  const done = (url: string) => {
+    const of = parts.get(url)![1];
+    tell(url, of, of);
+  };
   await Promise.all([
     ...Object.entries(TEX_URLS).map(async ([path, url]) => {
       try {
@@ -58,10 +78,11 @@ export async function loadModels(): Promise<void> {
       } catch (err) {
         console.warn(`No s'ha pogut carregar la textura ${path}`, err);
       }
+      done(url);
     }),
     ...(Object.keys(URLS) as ModelName[]).map(async (name) => {
       try {
-        const gltf = await loader.loadAsync(URLS[name]);
+        const gltf = await loader.loadAsync(URLS[name], (e) => e.total > 0 && tell(URLS[name], e.loaded, e.total));
         gltf.scene.traverse((o) => {
           const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
           if (!m || !('metalness' in m)) return;
@@ -72,6 +93,7 @@ export async function loadModels(): Promise<void> {
       } catch (err) {
         console.warn(`No s'ha pogut carregar el model ${name}`, err);
       }
+      done(URLS[name]);
     }),
   ]);
 }

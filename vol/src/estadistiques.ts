@@ -1,6 +1,6 @@
 /**
  * Estadístiques anònimes per al panell de Mala Herba Soft: quantes partides es comencen o es continuen, quines missions
- * es fan i quanta estona es juga. El panell només suma comptadors per dia; no hi ha cap identificador. La mateixa regla
+ * es fan, fins a quina fase s'arriba de cada una (per veure on es plega) i quanta estona es juga. El panell només suma comptadors per dia; no hi ha cap identificador. La mateixa regla
  * que les aventures (jocs-benne/adapters/benne/runtime/estadistiques.ts).
  *
  * Res no es desa al dispositiu, i no s'envia res si el navegador demana no ser seguit (Global Privacy Control o Do Not
@@ -26,7 +26,7 @@ const origen = /(^|\.)itch\.(zone|io)$/.test(location.hostname)
     ? 'web'
     : 'altres';
 
-function envia(ev: 'nova' | 'continua' | 'missio' | 'temps', v: string | number = '') {
+function envia(ev: 'nova' | 'continua' | 'missio' | 'fase' | 'temps', v: string | number = '') {
   if (desactivat) return;
   const cos = JSON.stringify({ joc: JOC, ev, v: String(v), o: origen });
   // sendBeacon arriba encara que es tanqui la pestanya; si no hi és, fetch amb keepalive.
@@ -77,4 +77,16 @@ export function statsJuga(nova: boolean) {
 /** Una missió feta (la primera vegada). */
 export function statsMissio(id: string) {
   envia('missio', id);
+}
+
+const fases = new Set<string>();
+/**
+ * S'entra en una fase d'una missió (0: la missió comença). Una vegada per pàgina cada fase, perquè tornar-la a provar
+ * no compti com si hi arribés més gent: el panell compara quants comencen una missió amb quants arriben a cada fase.
+ */
+export function statsFase(id: string, fase: number) {
+  const v = `${id}:${fase}`;
+  if (fases.has(v)) return;
+  fases.add(v);
+  envia('fase', v);
 }
