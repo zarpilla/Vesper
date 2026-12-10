@@ -73,6 +73,8 @@ const CONTROL_MAX_T = 60;
 const CONTROL_MAX_D = 3000;
 /** A aquesta distància d'una estació, el seu control fa fora les guardes de la Kessel. */
 const CONTROL_STATION_D = 1200;
+/** Fins on arriben les guardes a la boca d'un moll de la Confraria (vegeu `keepGuardsOutOfDocks`). */
+const DOCK_SAFE_D = 180;
 /** Qui parla per ràdio a cada estació (quan fa fora les guardes de la Kessel). */
 const STATION_VOICE: Record<string, string> = { moll7: 'moll', rovell: 'control', beacon: 'mar', village: 'berta' };
 /** Els controls: a quina distància del lloc surten les guardes, quan les has vist (al mapa) i quan se'n tornen a amagar. */
@@ -2350,6 +2352,7 @@ class Game {
       }
     }
     this.updateControl(dt);
+    this.keepGuardsOutOfDocks();
     this.updateStorms(dt);
     this.updateRemind(dt);
     const objectiveWarning = this.updateObjectives(dt, f.interact) ?? this.updateDiscoveries(dt, f.interact);
@@ -2908,6 +2911,24 @@ class Game {
       // (la Vet ho diu el primer cop que en trobes un en aquell lloc)
       if (!season.sensed?.includes(`ctl:${post}`)) this.radio.say(['vet-control-near']);
       return;
+    }
+  }
+
+  /**
+   * Els molls de la Confraria són llocs segurs: una guarda de la Kessel que s'acosta a la boca d'un moll (o hi entra
+   * perseguint-te) dona mitja volta i se'n va.
+   */
+  private keepGuardsOutOfDocks() {
+    for (const e of Object.values(STATIONS)) {
+      const ent = this.world.entrances[e.place];
+      if (!ent) continue;
+      for (const s of this.ships) {
+        if (s.equip !== 'draga' || !s.alive || s.brain instanceof RetreatBrain || s.pos.distanceTo(ent.mouth) > DOCK_SAFE_D) continue;
+        this.patrols.delete(s);
+        s.brain = new RetreatBrain(ent.front.clone().sub(ent.mouth).normalize(), this.now);
+        s.draining = false;
+        if (s.beam) s.beam.visible = false;
+      }
     }
   }
 
@@ -3700,6 +3721,8 @@ class Game {
     const phaseRespawn = this.mission?.current?.respawn;
     const r = this.world.places[phaseRespawn ?? m?.respawn ?? 'ferrum-beacon-respawn']!;
     this.player.revive();
+    // (si ja havies fet la feina i anaves a cobrar, la Confraria et porta a cobrar: igual a totes les missions)
+    const paid = this.returning && !!this.mission;
     // (si el lloc és davant d'una boca, mirant enfora)
     const ent = phaseRespawn ? Object.values(this.world.entrances).find((e) => e.front.distanceTo(r.pos) < 1) : undefined;
     const look = ent
@@ -3726,6 +3749,7 @@ class Game {
     }
     this.hud.banner(null);
     this.camera.position.copy(this.player.pos).add(new THREE.Vector3(0, 6, 30));
+    if (paid) this.finishMission();
   }
 
   private updateBots() {
