@@ -124,13 +124,18 @@ export function burns(tp: Season, m: Mission | null, sim: boolean): boolean {
   return !(m.type === 'story' && m.number <= ECONOMY.storyFreeUntil);
 }
 
+/** Les tones per km que gasta una nau (amb les millores de motor), sense turbo ni creuer. */
+export function burnRate(tp: Season, ship: { id: string; cls: string }): number {
+  return (ECONOMY.burn[ship.cls] ?? ECONOMY.burn.default ?? 0.22) * (1 - upgradeStep(tp, ship, 'engine'));
+}
+
 /**
  * Crema l'aigua d'haver volat `meters` (amb una càrrega `load`, 1 sense). Torna l'avís que toca dir ara, si n'hi ha
  * (l'índex a `warn`: 0 el primer, el 25 %), o null. Quan es torna a omplir per sobre d'un avís, es pot tornar a dir.
  */
 export function burn(tp: Season, ship: { id: string; cls: string }, meters: number, load = 1): number | null {
   const w = waterOf(tp);
-  const rate = (ECONOMY.burn[ship.cls] ?? ECONOMY.burn.default ?? 0.22) * (1 - upgradeStep(tp, ship, 'engine'));
+  const rate = burnRate(tp, ship);
   const left = tankOf(tp, ship) - (meters / 1000) * rate * load;
   setTank(tp, ship, left);
   const part = Math.max(0, left) / capacity(tp, ship);

@@ -25,7 +25,7 @@ import { MAX_MARKS } from './partida';
 import { mapToWorld, setMapHover, worldToMap } from './mapa';
 import { shipModel } from './ships';
 import { character, LANG, t, missionKey } from './text';
-import { buyUpgrade, capacity, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
+import { burnRate, buyUpgrade, capacity, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
 import { JOBS } from './encarrecs';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
@@ -151,6 +151,13 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
     dl.append(el('dt', '', k), el('dd', '', v));
   };
   if (m.station && !opts.station) row(t('ui.hangar.card.rows.where'), stationName(m.station));
+  // (els encàrrecs generats: on vas, quants km i quanta aigua hi gastaràs amb la nau d'ara, tasca 1099)
+  if (m.dest && m.km !== undefined && st.state !== 'done') {
+    const n = activeShip(tp);
+    const cost = m.km * burnRate(tp, n) * (m.phases.find((f) => f.load)?.load ?? 1);
+    row(t('ui.hangar.card.rows.to'), t('ui.hangar.card.toValue', { place: t(`places.${m.dest}`), km: m.km.toLocaleString(LANG) }));
+    row(t('ui.hangar.card.rows.cost'), t('ui.hangar.card.costValue', { water: tones(cost, LANG), ship: shipName(n.cls) }));
+  }
   row(t('ui.hangar.card.rows.ship'), requestedShip(m));
   const bots = m.slots.filter((x) => x.bot).map((x) => character(x.bot!)?.name ?? x.bot!);
   if (bots.length && !opts.compact) row(t('ui.hangar.card.rows.with'), bots.join(', '));
@@ -158,7 +165,9 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   // (l'aigua que paga, si no t'hi veuen: vegeu aigua.ts; un encàrrec ja fet no torna a pagar)
   const risky = m.phases.some((f) => f.waves?.some((o) => o.attitude === 'patrol'));
   const water = st.state === 'done' ? 0 : payOf(tp, m, { seen: 1, km: m.km, risky, bonus: (m.carry ?? 0) * JOBS.share });
-  const rec = [water ? t('ui.hangar.water.pays', { water: tones(water, LANG) }) : '', r.merit ? t('ui.hangar.card.merit', { n: r.merit }) : '', ...r.modules.map((x) => t(`modules.${st.state === 'done' ? x : newModule(tp, x)}`))].filter(Boolean);
+  // (la prima per no deixar-te veure, als arriscats)
+  const clean = risky && water ? payOf(tp, m, { seen: 0, km: m.km, risky, bonus: (m.carry ?? 0) * JOBS.share }) - water : 0;
+  const rec = [water ? t('ui.hangar.water.pays', { water: tones(water, LANG) }) : '', clean > 0 ? t('ui.hangar.water.clean', { water: tones(clean, LANG) }) : '', r.merit ? t('ui.hangar.card.merit', { n: r.merit }) : '', ...r.modules.map((x) => t(`modules.${st.state === 'done' ? x : newModule(tp, x)}`))].filter(Boolean);
   if (rec.length) row(t('ui.hangar.card.rows.gives'), rec.join(' · '));
   if (st.reason) row(t(st.state === 'lost' ? 'ui.hangar.card.rows.lost' : 'ui.hangar.card.rows.needs'), st.reason);
   // (un encàrrec que es perdrà quan facis una missió de la història: que se sàpiga abans)

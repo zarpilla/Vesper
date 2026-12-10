@@ -52,7 +52,9 @@
       "lost": "Lost"
     },
     "rows": {
-      "where": "Where",
+      "where": "Leaves from",
+      "to": "Bound for",
+      "cost": "Burns",
       "ship": "Ship",
       "with": "With",
       "gives": "Pays",
@@ -62,6 +64,8 @@
       "until": "Until"
     },
     "merit": "merit +{n}",
+    "toValue": "{place} · {km} km",
+    "costValue": "about {water} with {ship}",
     "doneValue": "{date} · with {ship} · {time}",
     "minutes": "◷ {min}–{max} min",
     "minutesActs": "◷ {min}–{max} min · {acts} acts",
@@ -201,7 +205,8 @@
     "full": "Tank full",
     "cantPay": "Not enough in the reserve to fill the tank",
     "price": "Here, a tonne in the tank costs {price} from the reserve.",
-    "pays": "{water} of water"
+    "pays": "{water} of water",
+    "clean": "+{water} if you stay unseen"
   },
   "upgrades": {
     "heading": "Ship upgrades (paid with reserve water)",

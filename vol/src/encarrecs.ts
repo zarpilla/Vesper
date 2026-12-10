@@ -188,6 +188,7 @@ function build(s: JobSpec, places: Record<string, Place>): Mission {
     onEnd: [{ radio: [`${whoTo}-${s.id}-done`] }],
     generated: s.kind,
     km: Math.round(km * 10) / 10,
+    dest,
     carry: s.carry,
     payAt: s.to,
     prepaid: s.prepaid || undefined,

@@ -331,6 +331,8 @@ export interface Mission {
   generated?: string;
   /** Un encàrrec generat (encarrecs.ts): la ruta, en km, per al que paga. */
   km?: number;
+  /** Un encàrrec generat: el lloc on has d'anar (per a la fitxa del tauler, tasca 1099). */
+  dest?: string;
   /** Un encàrrec d'aigua generat: les tones que portes (en cobres una part del que hi arriba). */
   carry?: number;
   /** On es cobra (si no, a `station`): als encàrrecs generats de portar, l'estació on arribes; cada una paga diferent. */
