@@ -24,7 +24,7 @@ import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Mover, Choice } from './mission';
 import { loadModels, release } from './models';
-import { MISSIONS, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN } from './partida';
+import { MISSIONS, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import type { Medal } from './partida';
@@ -4412,6 +4412,10 @@ class Game {
     if (this.rewards.merit) rows.push([t('ui.game.end.rows.merit'), `${this.rewards.merit}`]);
     // (un mòdul que ja tens: en dona un altre del mateix tipus)
     if (this.rewards.module && !season.done.includes(m.id)) this.rewards.module = newModule(season, this.rewards.module);
+    // (la feina l'havies de fer amb una nau de l'estació, i hi has anat amb la teva: te'n donen una d'una altra classe)
+    const giftAt = m.station ?? this.landedStation() ?? 'moll7';
+    const gift = !TEST && !late && !season.done.includes(m.id) && season.shipGift === m.id ? giftClass(season, giftAt) : null;
+    if (gift) rows.push([t('ui.game.end.rows.newShip'), t('ui.game.end.values.newShip', { ship: shipClassName(gift), to: toStation(giftAt) })]);
     if (this.rewards.module) rows.push([t('ui.game.end.rows.module'), t('ui.game.end.values.module', { module: t(`modules.${this.rewards.module}`) })]);
     rows.push([t('ui.game.end.rows.ship'), shipClassName(activeShip(season).cls)]);
     let returnTrip: string | null = null;
@@ -4423,6 +4427,8 @@ class Game {
         statsMissio(m.id);
         season.merit += this.rewards.merit ?? 0;
         if (this.rewards.module) season.modules.push(this.rewards.module);
+        if (gift) newShip(season, gift, giftAt);
+        season.shipGift = null;
       }
       if (!late) season.log.push({ id: m.id, station: this.landedStation(), ship: activeShip(season).cls, time, when: Date.now() });
       if (season.accepted === m.id) season.accepted = null;

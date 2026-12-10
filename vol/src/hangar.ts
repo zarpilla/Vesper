@@ -567,6 +567,9 @@ export class Hangar {
     if (r.ship) this.pilot(r.ship);
     else this.request(r.cls);
     this.tp.accepted = m.id;
+    // (l'estació t'hauria deixat (i donat) una nau seva, però ja en tens una d'aquesta classe: en acabar, una altra)
+    const gift = !!r.ship && (STATIONS[this.station]?.ships ?? []).some((x) => !x.closed && !whyNot(x.ship, m.ship));
+    this.tp.shipGift = gift ? m.id : null;
     this.host.accept(m, !r.ship);
     this.warning = from ? t('ui.hangar.acceptedBrought', { mission: missionName(m), ship: shipName(r.cls), from: fromStation(from) }) : t('ui.hangar.accepted', { mission: missionName(m) });
     this.save();

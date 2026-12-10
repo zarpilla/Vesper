@@ -107,6 +107,11 @@ export interface Season {
   active: string;
   /** La missió que has acceptat (hi vas), o null. */
   accepted: string | null;
+  /**
+   * Una missió que l'estació t'hauria fet amb una nau seva, però que fas amb una de teva de la mateixa classe: en
+   * acabar-la, et donen una nau d'una classe que encara no tens (vegeu `giftClass`).
+   */
+  shipGift?: string | null;
   /** Les missions que ja s'han presentat (la presentació de cada una, uns segons de càmera, surt un sol cop). */
   presented?: string[];
   /** L'estació on t'has quedat aterrada (en tornar, hi apareixes, a l'hangar). */
@@ -317,6 +322,17 @@ export function licenseList(cls: string): string {
  * Les naus de la flota d'una estació que encara no tens (ni aquí ni enlloc més: si ja en tens una, et fan servir la
  * teva), i si te'n falta la llicència (sense, només al simulador). Una de presa per la Kessel no compta.
  */
+/**
+ * La nau que et regalen en acabar una missió de `shipGift`: la primera classe que no tens (ni et té la Kessel) de la
+ * flota de l'estació, o si no de les altres. Null si ja les tens totes.
+ */
+export function giftClass(tp: Season, station: string | null): string | null {
+  const order = [...(station ? [station] : []), ...Object.keys(STATIONS).filter((k) => k !== station)];
+  for (const id of order)
+    for (const x of STATIONS[id]?.ships ?? []) if (CLASSES[x.ship] && !x.closed && !tp.fleet.some((n) => n.cls === x.ship)) return x.ship;
+  return null;
+}
+
 export function stationShips(tp: Season, station: string): { cls: string; lock: string | null }[] {
   const e = STATIONS[station];
   if (!e) return [];

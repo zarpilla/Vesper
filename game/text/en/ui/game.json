@@ -231,6 +231,7 @@
       "pieces": "Parts for Vet",
       "merit": "Merit",
       "module": "New module",
+      "newShip": "New ship",
       "ship": "Ship",
       "season": "In the season",
       "recovered": "Recovered"
@@ -242,6 +243,7 @@
       "limitLate": "{time} (limit {limit}: too slow)",
       "noReward": "None: try again from the board",
       "ofTotal": "{n} of {total}",
+      "newShip": "{ship} (waiting for you, taken {to})",
       "module": "{module} (in your inventory: fit it in the hangar)",
       "season": "merit {merit}",
       "recovered": "{ship}, at Dock 7"

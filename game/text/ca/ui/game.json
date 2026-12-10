@@ -231,6 +231,7 @@
       "pieces": "Peces per a la Vet",
       "merit": "Mèrit",
       "module": "Mòdul nou",
+      "newShip": "Nau nova",
       "ship": "Nau",
       "season": "A la temporada",
       "recovered": "Recuperada"
@@ -242,6 +243,7 @@
       "limitLate": "{time} (límit {limit}: massa lent)",
       "noReward": "Cap: torna-ho a provar des del tauler",
       "ofTotal": "{n} de {total}",
+      "newShip": "{ship} (t'espera {to})",
       "module": "{module} (a l'inventari: es posa a l'hangar)",
       "season": "mèrit {merit}",
       "recovered": "{ship}, al Moll 7"
