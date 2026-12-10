@@ -105,6 +105,8 @@ export interface Situation {
 }
 
 export function due(s: Situation): Conversation[] {
+  // (la del pedaç, l'última: primer el que ha passat, com l'epíleg o la captura, tasca 1104)
+  const last = (c: Conversation) => (c.when?.patch ? 1 : 0);
   return CONVERSATIONS.filter((c) => {
     if (!c.repeat && s.views.includes(c.id)) return false;
     if (c.at && c.at !== s.station) return false;
@@ -117,7 +119,7 @@ export function due(s: Situation): Conversation[] {
     if (q.license && !s.license.includes(q.license)) return false;
     if (q.flew && s.flew !== q.flew) return false;
     return true;
-  });
+  }).sort((a, b) => last(a) - last(b));
 }
 
 export interface ConversationHost {

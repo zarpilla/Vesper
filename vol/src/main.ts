@@ -583,8 +583,9 @@ class Game {
     this.padHangar = true;
     saveSeasonFlag();
     this.hangar.openUp(station, this.acceptedMission && !warning ? 'ships' : 'board', warning);
-    // La ràdio de l'estació: les converses que toquen ara.
-    const n = season.fleet.find((x) => x.id === season.patch);
+    // La ràdio de l'estació: les converses que toquen ara. (el pedaç, no per a una nau que t'ha pres la Kessel: es
+    // queda pendent per quan la recuperis, tasca 1104)
+    const n = season.fleet.find((x) => x.id === season.patch && x.at !== 'draga');
     this.converses.vars = { ship: n ? shipName(n.cls) : t('ui.game.defaultShip') };
     this.converses.begin(
       due({
