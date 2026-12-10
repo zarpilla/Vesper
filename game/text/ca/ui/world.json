@@ -14,6 +14,7 @@
     "cruiseStop": "Creuer aturat: la {planet} és al davant",
     "entering": "Entrant a l'atmosfera…",
     "objective": "Lluna Tèbia · aterra a la plataforma d'Alena",
+    "tripObjective": "Lluna Tèbia · {place} és a l'espai: puja per sortir-hi",
     "crashed": "T'has estavellat: tornes a dalt",
     "leaving": "Sortint a l'espai…"
   },

@@ -434,6 +434,9 @@ class Game {
       get inMission() {
         return !!game.missionDef;
       },
+      get tripPlace() {
+        return !game.mission && game.trip ? t(`places.${game.meet(game.trip)}`) : null;
+      },
       // Si plou a la Tèbia: el que digui la missió; si no, com es veu des de l'espai (vegeu `rainState`): sec fins que
       // cau la torre de la Kessel o s'atura la Draga (amb les vàlvules plou poc, i la Draga se'n va cap a la Tèbia i se la
       // torna a beure fins a «La gola»). (null: el de l'adreça, per provar)

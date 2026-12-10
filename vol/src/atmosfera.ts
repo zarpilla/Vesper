@@ -40,6 +40,8 @@ export interface AtmosphereHost {
   readonly free: boolean;
   /** Amb una missió en marxa (l'objectiu és el de la missió, no el de passejar). */
   readonly inMission: boolean;
+  /** De viatge cap a una missió acceptada (encara no començada): el nom del lloc on comença, o null (tasca 1097). */
+  readonly tripPlace: string | null;
   /** Com és la lluna: amb núvols (true), seca (false), o la de sempre (null: `?clouds=0` la fa seca). */
   weather(): boolean | null;
   /** El pes de la càrrega (1, sense). */
@@ -209,7 +211,10 @@ export class Atmosphere {
     this.h.camera.position.copy(p.pos).add(new THREE.Vector3(0, 6, 18).applyQuaternion(p.obj.quaternion));
     this.h.camera.quaternion.copy(p.obj.quaternion);
     this.h.hud.banner(null);
-    if (!this.h.inMission) this.h.hud.objective(t('ui.world.atmosphere.objective'));
+    // (de camí a una missió, el destí no canvia: només com tornar a l'espai, tasca 1097)
+    const trip = this.h.tripPlace;
+    if (trip) this.h.hud.objective(t('ui.world.atmosphere.tripObjective', { place: trip }));
+    else if (!this.h.inMission) this.h.hud.objective(t('ui.world.atmosphere.objective'));
     document.getElementById('radar')?.classList.add('hidden');
   }
 
