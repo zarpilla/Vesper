@@ -9,7 +9,7 @@
 import './style.css';
 import * as THREE from 'three';
 import { Effects, Weapons } from './combat';
-import { CLASSES, STATIONS, stationOfPad, shipName, shipClassName, whyNot, shipSpec, licenseSims } from './flota';
+import { CLASSES, STATIONS, stationOfPad, shipName, shipClassName, whyNot, shipSpec, licenseSims, newModule } from './flota';
 import type { Extras } from './flota';
 import { Hangar, renderLog } from './hangar';
 import { Hud } from './hud';
@@ -3428,9 +3428,10 @@ class Game {
     const notes: string[] = [t(time <= c.gold ? 'ui.game.corner.clean' : 'ui.game.corner.forClean', { time: mmss(c.gold) })];
     if (!TEST) {
       if (!before && c.module) {
-        season.modules.push(c.module);
-        rows.push([t('ui.game.corner.module'), t(`modules.${c.module}`)]);
-        notes.unshift(t('ui.game.corner.first', { module: t(`modules.${c.module}`) }));
+        const mod = newModule(season, c.module);
+        season.modules.push(mod);
+        rows.push([t('ui.game.corner.module'), t(`modules.${mod}`)]);
+        notes.unshift(t('ui.game.corner.first', { module: t(`modules.${mod}`) }));
       } else notes.unshift(t('ui.game.corner.again'));
       if (before) rows.push([t('ui.game.sim.best'), `${mmss(Math.min(time, before.time))}${time < before.time ? t('ui.game.sim.newBest') : ''}`]);
       (season.corners ??= {})[m.id] = { time: before ? Math.min(before.time, time) : time };
@@ -4409,6 +4410,8 @@ class Game {
       if (v) rows.push([x.label ?? x.state, v]);
     }
     if (this.rewards.merit) rows.push([t('ui.game.end.rows.merit'), `${this.rewards.merit}`]);
+    // (un mòdul que ja tens: en dona un altre del mateix tipus)
+    if (this.rewards.module && !season.done.includes(m.id)) this.rewards.module = newModule(season, this.rewards.module);
     if (this.rewards.module) rows.push([t('ui.game.end.rows.module'), t('ui.game.end.values.module', { module: t(`modules.${this.rewards.module}`) })]);
     rows.push([t('ui.game.end.rows.ship'), shipClassName(activeShip(season).cls)]);
     let returnTrip: string | null = null;

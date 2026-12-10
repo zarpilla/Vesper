@@ -12,6 +12,10 @@ import { flat, glowSprite } from './world';
 import type { Far, Route } from './world';
 import { instance, markers } from './models';
 import { keepWeather } from './desgast';
+import fleetJson from '../../game/fleet.json';
+
+/** La peça que posa cada mòdul (les variants, la d'un altre: `look` a game/fleet.json). */
+const LOOK = (fleetJson as { modules: Record<string, { look?: string }> }).modules;
 import type { ModelName } from './models';
 
 export interface Controls {
@@ -212,7 +216,8 @@ export function decorateModules(m: Model, modules: string[]) {
     g.add(o);
     return o;
   };
-  for (const mod of modules) {
+  for (const id of modules) {
+    const mod = LOOK[id]?.look ?? id;
     if (mod === 'tuned-engine')
       for (const e of m.engines) {
         const p = g.worldToLocal(e.getWorldPosition(new THREE.Vector3()));

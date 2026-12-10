@@ -289,6 +289,85 @@
       "type": "hold",
       "hold": 1
     },
+    "fresh-injectors": {
+      "type": "engine",
+      "acceleration": 0.22,
+      "look": "tuned-engine"
+    },
+    "bru-tweaks": {
+      "type": "engine",
+      "speed": 0.05,
+      "acceleration": 0.06,
+      "turn": 0.04,
+      "look": "tuned-engine"
+    },
+    "long-turbo": {
+      "type": "turbo",
+      "turbo": 0.08,
+      "speed": 0.03,
+      "look": "clean-turbo"
+    },
+    "cold-turbo": {
+      "type": "turbo",
+      "turbo": 0.16,
+      "look": "clean-turbo"
+    },
+    "gyroscope": {
+      "type": "handling",
+      "turn": 0.08,
+      "roll": 0.25,
+      "look": "fine-fins"
+    },
+    "layered-shield": {
+      "type": "shield",
+      "shield": 0.2,
+      "recharge": 0.2,
+      "look": "reflector-shield"
+    },
+    "spare-cell": {
+      "type": "shield",
+      "shield": 0.1,
+      "recharge": 0.4,
+      "look": "fast-shield"
+    },
+    "mint-shield": {
+      "type": "shield",
+      "shield": 0.4,
+      "speed": -0.02,
+      "look": "reflector-shield"
+    },
+    "rock-plating": {
+      "type": "hull",
+      "hull": 0.25,
+      "look": "double-hull"
+    },
+    "new-ribs": {
+      "type": "hull",
+      "hull": 0.18,
+      "turn": 0.04,
+      "look": "double-hull"
+    },
+    "lights-out": {
+      "type": "stealth",
+      "stealth": 0.2,
+      "look": "matte-paint"
+    },
+    "quick-winch": {
+      "type": "cable",
+      "tow": 0.3,
+      "look": "long-cable"
+    },
+    "double-hook": {
+      "type": "cable",
+      "tow": 0.25,
+      "hull": 0.05,
+      "look": "long-cable"
+    },
+    "cargo-hooks": {
+      "type": "hold",
+      "hold": 1,
+      "look": "extra-hold"
+    },
     "double-cannons": {
       "type": "cannons",
       "cannons": 0.6

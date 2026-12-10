@@ -60,6 +60,8 @@ export interface Module {
   cannons?: number;
   /** Fins on capta l'escàner (els «?» i les coses dels objectius). */
   scan?: number;
+  /** Com es veu a la nau: la peça d'un altre mòdul (els que són variants d'un altre; per defecte, la seva). */
+  look?: string;
 }
 
 export interface StationDef {
@@ -99,6 +101,17 @@ export interface StationDef {
 
 export const CLASSES = (fleetJson as { ships: Record<string, ShipClass> }).ships;
 export const MODULES = (fleetJson as { modules: Record<string, Module> }).modules;
+
+/**
+ * El mòdul que dona una recompensa: el que diu, o, si ja el tens (a l'inventari o en una nau), el primer del mateix
+ * tipus que encara no tens (a `game/fleet.json`, en ordre). Si ja els tens tots, el que diu.
+ */
+export function newModule(tp: { modules: string[]; fleet: OwnShip[] }, id: string): string {
+  const owned = new Set([...tp.modules, ...tp.fleet.flatMap((n) => n.modules)]);
+  if (!owned.has(id)) return id;
+  const type = MODULES[id]?.type;
+  return Object.keys(MODULES).find((k) => MODULES[k]!.type === type && !owned.has(k)) ?? id;
+}
 export const STATIONS = stationsJson as unknown as Record<string, StationDef>;
 
 /** Una nau teva: on és (una estació, o null si hi vas volant) i els mòduls que porta. */

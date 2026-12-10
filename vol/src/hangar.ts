@@ -16,7 +16,7 @@
  */
 import * as THREE from 'three';
 import type { Conversations } from './converses';
-import { ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, ofShip } from './flota';
+import { ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, ofShip, newModule } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
 import { MISSIONS, missionText, MEDAL_NAME, rainPrice, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
@@ -153,7 +153,7 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   const bots = m.slots.filter((x) => x.bot).map((x) => character(x.bot!)?.name ?? x.bot!);
   if (bots.length && !opts.compact) row(t('ui.hangar.card.rows.with'), bots.join(', '));
   const r = rewards(m);
-  const rec = [r.merit ? t('ui.hangar.card.merit', { n: r.merit }) : '', ...r.modules.map((x) => t(`modules.${x}`))].filter(Boolean);
+  const rec = [r.merit ? t('ui.hangar.card.merit', { n: r.merit }) : '', ...r.modules.map((x) => t(`modules.${st.state === 'done' ? x : newModule(tp, x)}`))].filter(Boolean);
   if (rec.length) row(t('ui.hangar.card.rows.gives'), rec.join(' · '));
   if (st.reason) row(t(st.state === 'lost' ? 'ui.hangar.card.rows.lost' : 'ui.hangar.card.rows.needs'), st.reason);
   // (un encàrrec que es perdrà quan facis una missió de la història: que se sàpiga abans)
@@ -279,7 +279,7 @@ export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void
     for (const c of seen) {
       const best = tp.corners?.[c.id];
       const li = el('li', best ? 'done' : '');
-      li.append(el('b', '', t(missionKey(c.id, 'title'))), el('span', '', best ? t('ui.notebook.cornerBest', { time: mmss(best.time) }) : t('ui.notebook.cornerTodo', { module: c.mission.corner?.module ? t(`modules.${c.mission.corner.module}`) : '' })));
+      li.append(el('b', '', t(missionKey(c.id, 'title'))), el('span', '', best ? t('ui.notebook.cornerBest', { time: mmss(best.time) }) : t('ui.notebook.cornerTodo', { module: c.mission.corner?.module ? t(`modules.${newModule(tp, c.mission.corner.module)}`) : '' })));
       ul.append(li);
     }
     box.append(ul);
