@@ -76,6 +76,24 @@ function required() {
       for (const a of m.acts ?? []) need(k('acts', a.id), from);
       for (const x of m.show ?? []) need(k('show', x.state), from);
       walkRadio(m, from);
+      // Els llocs que surten com a destinació a l'HUD (vegeu `destination` a main.ts): aterrar, mesurar, una zona on
+      // ha d'anar la jugadora, prémer E; i, per a les missions del tauler, on es comença. Els objectes de la missió ja
+      // tenen el seu nom.
+      const own = new Set((m.objects ?? []).map((o) => o.id));
+      const place = (id) => id && !own.has(id) && need(`places.${id}`, from);
+      const walkCond = (c) => {
+        if (Array.isArray(c)) return c.forEach(walkCond);
+        if (!c || typeof c !== 'object') return;
+        if (c.land) place(c.land);
+        if (c.measure) place(c.measure);
+        if (c.zone && c.who === 'player') place(c.zone);
+        if (c.interaction) place(c.interaction);
+        // (dins de «not» no és cap destinació: és on no s'ha de ser)
+        walkCond(c.all);
+        walkCond(c.any);
+      };
+      for (const ph of m.phases) walkCond(ph.doneWhen);
+      if (dir === 'missions') place(m.meet ?? m.start?.place);
     }
   }
   const cv = read(path.join(GAME, 'conversations.json'));
