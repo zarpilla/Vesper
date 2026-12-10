@@ -46,6 +46,14 @@
       "tow": "tank",
       "waves": [
         {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "tank-path",
+          "attitude": "patrol"
+        },
+        {
           "at": 20,
           "ships": {
             "guard": 2

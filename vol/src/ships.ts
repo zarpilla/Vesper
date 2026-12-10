@@ -50,6 +50,8 @@ export interface Spec {
   spread: number;
   /** Com de lluny veu una guarda (multiplica l'abast de la vista i de la llanterna); 1 si no hi és. */
   sight?: number;
+  /** La velocitat del creuer d'aquesta nau (CRUISE si no hi és). */
+  cruise?: number;
 }
 
 export type Kind = 'player' | 'iri' | 'vet' | 'juana' | 'siphon' | 'guard' | 'cantimplora';
@@ -526,7 +528,7 @@ export class Ship {
     else if (this.boostEnergy <= 0.02) this.boostSpent = true;
     this.boosting = c.boost && !this.boostSpent && !this.cruising;
     if (this.cruising) {
-      target = CRUISE;
+      target = s.cruise ?? CRUISE;
       this.boostEnergy = Math.min(1, this.boostEnergy + dt * 0.14);
     } else if (this.boosting) {
       target = s.boostSpeed * this.limit;

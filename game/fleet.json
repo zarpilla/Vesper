@@ -212,6 +212,7 @@
       "recharge": 12,
       "hold": 12,
       "slots": 4,
+      "cruise": 200,
       "abilities": [
         "cargo",
         "hose"

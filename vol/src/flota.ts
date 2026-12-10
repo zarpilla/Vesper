@@ -39,6 +39,8 @@ export interface ShipClass {
   hold: number;
   /** Quants mòduls s'hi poden posar. */
   slots: number;
+  /** La velocitat del creuer, si no és la de sempre (la Tortuga, que és lenta fins i tot en creuer). */
+  cruise?: number;
   abilities: Ability[];
 }
 
@@ -160,6 +162,7 @@ export function shipSpec(cls: string, modules: string[]): { spec: Spec; extras: 
       damage: sting ? 0 : c.cannons * (c.abilities.includes('guns') ? 2 : 1) * (1 + sum('cannons')),
       radius: c.radius,
       spread: 0,
+      ...(c.cruise ? { cruise: c.cruise } : {}),
     },
     extras: {
       stealth: clamp01((c.abilities.includes('stealth') ? 0.45 : 0) + sum('stealth')),
