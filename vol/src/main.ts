@@ -1414,9 +1414,10 @@ class Game {
       objective: (k) => this.hud.objective(k ? fill(t(k)) ?? t(k) : null),
       reward: (r) => Object.assign(this.rewards, r),
       completed: () => {
-        // Ja a una base (aterrada a una estació, o acabada d'acoblar a la Cantimplora): s'acaba ara. Si no, cal tornar-hi.
+        // Ja a una base (aterrada a una estació, també la de la vila a la superfície, o acabada d'acoblar a la
+        // Cantimplora): s'acaba ara i es cobra aquí. Si no, cal tornar-hi (tasca 1105).
         const done = this.mission?.current?.doneWhen;
-        const toBase = (this.landed && stationOfPad(this.landed.id)) || findCond(done, 'dock') || this.missionDef?.simulator || this.missionDef?.corner;
+        const toBase = this.landedStation() || findCond(done, 'dock') || this.missionDef?.simulator || this.missionDef?.corner;
         if (toBase) return this.finishMission();
         this.returning = true;
         this.so.phase();
