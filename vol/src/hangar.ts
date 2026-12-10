@@ -699,6 +699,9 @@ export class Hangar {
       box.append(label);
       return { p, fig, label };
     });
+    // (s'han de tornar a col·locar, i al costat on es vegin: si no, una persona que acaba de canviar queda fora de la
+    // vista, i el seu nom, enganxat a la vora, tasca 1103; vegeu `frame`)
+    this.crowdSide = 0;
   }
 
 
