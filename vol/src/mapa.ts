@@ -192,6 +192,8 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
   // Els noms no es pinten on toca sinó al final (vegeu `placeLabels`): els més importants primer, i els altres es
   // desplacen (o, si no hi caben, no hi surten) per no trepitjar-se.
   const labels: Label[] = [];
+  /** El que ja hi ha pintat i els noms han d'esquivar (els senyals «?»). */
+  const marks: [number, number, number, number][] = [];
   const lab = (text: string, x: number, y: number, prio: number, color = g.fillStyle as string, font = g.font, align = g.textAlign) =>
     labels.push({ text, x, y, prio, color, font, align });
   // Per on ha passat la Draga: una taca rogenca, que creix al llarg de la temporada.
@@ -289,6 +291,9 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
   for (const d of finds) {
     const [x, y] = clampP(px(d.pos.x), py(d.pos.z), 20);
     if (d.kind === 'signal') {
+      // (els senyals gairebé al mateix punt, un sol «?»: si no, a prop del far se'n veu un pilot)
+      if (marks.some((r) => Math.abs((r[0] + r[2]) / 2 - x) < 12 && Math.abs((r[1] + r[3]) / 2 - y) < 12)) continue;
+      marks.push([x - 5, y - 8, x + 5, y + 8]);
       g.fillStyle = 'rgba(255, 209, 102, 0.95)';
       g.textAlign = 'center';
       g.font = "700 13px 'Saira Condensed', sans-serif";
@@ -495,7 +500,7 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
     g.restore();
   }
 
-  placeLabels(g, labels, W, H);
+  placeLabels(g, labels, W, H, marks);
   g.fillStyle = 'rgba(236, 232, 246, 0.9)';
   g.textAlign = 'left';
   g.font = "700 20px 'Saira Condensed', sans-serif";
@@ -504,6 +509,11 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
   g.fillStyle = 'rgba(179, 171, 204, 0.9)';
   g.fillText(legend, 16, 44);
 }
+
+/** On es prova de posar un nom, del seu lloc cap enfora: amunt i avall, i una mica de costat. */
+const TRIES: [number, number][] = [0, 14, -14, 28, -28, 42, -42, 56, -56]
+  .flatMap((dy) => [0, 24, -24, 48, -48].map((dx): [number, number] => [dx, dy]))
+  .sort((a, b) => Math.hypot(a[0] * 0.6, a[1]) - Math.hypot(b[0] * 0.6, b[1]));
 
 interface Label {
   text: string;
@@ -520,10 +530,10 @@ interface Label {
  * Pinta els noms del mapa sense que es trepitgin: per ordre d'importància, cadascun al seu lloc o, si hi ha un altre
  * nom, una mica més avall o més amunt; si no hi cap, els de poca importància no hi surten (i els altres, al seu lloc).
  */
-function placeLabels(g: CanvasRenderingContext2D, labels: Label[], W: number, H: number) {
-  // (el títol i la llegenda, a dalt a l'esquerra, ja hi són)
+function placeLabels(g: CanvasRenderingContext2D, labels: Label[], W: number, H: number, marks: [number, number, number, number][] = []) {
+  // (el títol i la llegenda, a dalt a l'esquerra, ja hi són; i els senyals)
   g.font = FONT;
-  const taken: [number, number, number, number][] = [[0, 8, 30 + g.measureText(t('ui.world.map.legend')).width, 54]];
+  const taken: [number, number, number, number][] = [[0, 8, 30 + g.measureText(t('ui.world.map.legend')).width, 54], ...marks];
   const hits = (r: [number, number, number, number]) => taken.some((o) => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1]);
   const put: Label[] = [];
   for (const l of [...labels].sort((a, b) => b.prio - a.prio)) {
@@ -534,13 +544,16 @@ function placeLabels(g: CanvasRenderingContext2D, labels: Label[], W: number, H:
     const w = g.measureText(l.text).width;
     // (dins del marc: el que en sortiria per un costat, es fa enrere)
     const x0 = THREE.MathUtils.clamp(l.align === 'right' ? l.x - w : l.align === 'center' ? l.x - w / 2 : l.x, 4, Math.max(4, W - w - 4));
-    const rect = (dy: number): [number, number, number, number] => [x0 - 2, l.y + dy - 8, x0 + w + 2, l.y + dy + 8];
-    const dy = [0, 15, -15, 30, -30].find((d) => !hits(rect(d)) && l.y + d > 8 && l.y + d < H - 8);
-    if (dy === undefined && l.prio < 3) continue;
-    taken.push(rect(dy ?? 0));
+    // (on va: al seu lloc, o una mica més avall o amunt, o una mica de costat; el primer lloc lliure)
+    const rect = ([dx, dy]: [number, number]): [number, number, number, number] => [x0 + dx - 2, l.y + dy - 8, x0 + dx + w + 2, l.y + dy + 8];
+    const at = TRIES.find((d) => !hits(rect(d)) && l.y + d[1] > 8 && l.y + d[1] < H - 8 && x0 + d[0] > 2 && x0 + d[0] + w < W - 2);
+    // (si no hi cap enlloc: els noms de les estacions i el destí, al seu lloc igualment; els altres, no)
+    if (at === undefined && l.prio < 5) continue;
+    const [dx, dy] = at ?? [0, 0];
+    taken.push(rect([dx, dy]));
     g.fillStyle = l.color;
     g.textAlign = 'left';
-    g.fillText(l.text, x0, l.y + (dy ?? 0));
+    g.fillText(l.text, x0 + dx, l.y + dy);
   }
   g.font = FONT;
 }
