@@ -195,6 +195,7 @@
     },
     {
       "id": "flee",
+      "rings": "shipyard-flee",
       "waves": [
         {
           "at": 3,
@@ -213,9 +214,8 @@
         }
       ],
       "doneWhen": {
-        "hidden": 12
+        "rings": "shipyard-flee"
       },
-      "end": true,
       "onEnd": [
         {
           "radio": [
@@ -223,6 +223,14 @@
           ]
         }
       ]
+    },
+    {
+      "id": "gone",
+      "retreatAll": true,
+      "doneWhen": {
+        "time": 5
+      },
+      "end": true
     }
   ],
   "onEnd": [
