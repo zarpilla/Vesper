@@ -2322,8 +2322,12 @@ class Game {
       if (r === 'ok') this.so.ring();
       if (r === 'fast') this.so.ringFast();
       if (r === 'ok') this.effects.spawn(p.pos.clone().addScaledVector(p.forward(), 10), '#7ef0d0', 30, 0.5, 1.2);
-      if (r === 'fast') routeWarning = t('ui.game.prompt.ringFast', { vmax: route.vmax });
+      if (r === 'fast') {
+        this.ringFastUntil = now + 3;
+        this.effects.spawn(p.pos.clone().addScaledVector(p.forward(), 10), '#ff6a5a', 24, 0.5, 1);
+      }
     }
+    if (route && p.alive && now < this.ringFastUntil) routeWarning = t('ui.game.prompt.ringFast', { vmax: route.vmax });
     const pieces = this.pieces ? this.world.pieces[this.pieces] : undefined;
     const taken = pieces && p.alive ? pieces.check(p.pos) : null;
     if (taken) {
@@ -3632,6 +3636,8 @@ class Game {
   }
 
   private towWarning: string | null = null;
+  /** Fins quan es veu l'avís d'un anell passat massa de pressa (només es passa un instant: si no, no es llegeix). */
+  private ringFastUntil = 0;
 
   /** El remolc: l'objecte segueix la nau, lligat amb un cable, i la nau va més lenta. Si es deixa anar, E l'enganxa. */
   private updateTow(dt: number, interact: boolean) {

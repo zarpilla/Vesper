@@ -93,7 +93,7 @@
   },
   "prompt": {
     "noFirstShot": "We never shoot first: only if they shoot at you",
-    "ringFast": "Too fast: the ring doesn't count (you need less than {vmax}). Brake with S and try again.",
+    "ringFast": "Too fast: the ring doesn't count (you need less than {vmax} m/s). Brake with S and try again.",
     "wrongShip": "{why} for this mission: change ships in a hangar",
     "work": "{how} {action}",
     "cap": "Hold {how} to plug the siphon",

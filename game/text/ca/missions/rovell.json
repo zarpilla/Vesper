@@ -3,8 +3,8 @@
   "summary": "La Juana t'espera a l'Estació Rovell, a l'òrbita de Ferrum. Entra al moll pel passadís d'anells, a poc a poc, i atura't a la plataforma 2. Després, acobla't a la Cantimplora en ple vol.",
   "tagline": "L'Estació Rovell, a l'òrbita de Ferrum.",
   "objectives": {
-    "passage": "Entra al moll pel passadís d'anells, a menys de 25",
-    "land": "Atura't damunt la plataforma 2 (a menys de 6)",
+    "passage": "Entra al moll pel passadís d'anells, a menys de 25 m/s",
+    "land": "Atura't damunt la plataforma 2 (a menys de 6 m/s)",
     "unload": "Queda't a la plataforma mentre descarreguen les peces de la Vet",
     "leave": "Surt del moll (a poc a poc: les parets piquen)",
     "dock": "La Cantimplora fa voltes davant l'estació: acobla't a la mànega en ple vol. Iguala-li la velocitat"

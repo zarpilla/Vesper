@@ -3,8 +3,8 @@
   "summary": "Juana is waiting for you at Rust Station, in orbit round Ferrum. Enter the dock through the ring corridor, slowly, and stop on pad 2. Then couple to the Canteen in flight.",
   "tagline": "Rust Station, in orbit round Ferrum.",
   "objectives": {
-    "passage": "Enter the dock through the ring corridor, under 25",
-    "land": "Stop over pad 2 (under 6)",
+    "passage": "Enter the dock through the ring corridor, under 25 m/s",
+    "land": "Stop over pad 2 (under 6 m/s)",
     "unload": "Stay on the pad while they unload Vet's parts",
     "leave": "Leave the dock (slowly: the walls bite)",
     "dock": "The Canteen is circling in front of the station: couple to the hose in flight. Match her speed"

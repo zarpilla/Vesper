@@ -93,7 +93,7 @@
   },
   "prompt": {
     "noFirstShot": "No disparem primer: només si et disparen",
-    "ringFast": "Massa de pressa: l'anell no compta (cal menys de {vmax}). Frena amb S i torna-hi.",
+    "ringFast": "Massa de pressa: l'anell no compta (cal menys de {vmax} m/s). Frena amb S i torna-hi.",
     "wrongShip": "{why} per a aquesta missió: canvia de nau en un hangar",
     "work": "{how} {action}",
     "cap": "Mantén {how} per tapar-li la boca a la xucladora",
