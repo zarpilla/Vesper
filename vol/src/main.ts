@@ -23,7 +23,7 @@ import { SystemMap, Radar, drawSystemMap } from './mapa';
 import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Mover, Choice } from './mission';
-import { loadModels } from './models';
+import { loadModels, release } from './models';
 import { MISSIONS, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
@@ -848,6 +848,8 @@ class Game {
     const i = this.ships.indexOf(s);
     if (i >= 0) this.ships.splice(i, 1);
     this.patrols.delete(s);
+    // (ja no torna: la memòria de la GPU, fora; vegeu `release`)
+    release([s.obj, s.beam], this.world.scene);
   }
 
   private get far() {
@@ -861,10 +863,11 @@ class Game {
     for (const p of this.parked) this.removeShip(p.ship);
     this.parked.length = 0;
     for (const m of this.hoses.values()) this.world.scene.remove(m.group);
-    this.hoses.clear();
     for (const o of this.objects.values()) this.world.scene.remove(o.obj);
-    this.objects.clear();
     for (const b of this.targets) if (b.obj) this.world.scene.remove(b.obj);
+    release([...[...this.hoses.values()].map((m) => m.group), ...[...this.objects.values()].map((o) => o.obj), ...this.targets.map((b) => b.obj)], this.world.scene);
+    this.hoses.clear();
+    this.objects.clear();
     this.targets.length = 0;
     this.tow = null;
     this.scene = null;
@@ -2044,7 +2047,9 @@ class Game {
       this.so.continuous(null);
       if (this.state === 'pause' && this.input.read(0).pause) this.togglePause();
       if (this.state === 'choice') this.stepChoice();
-      if (this.draw) this.renderer.render(this.atm.scene ?? this.world.scene, this.camera);
+      // (amb l'hangar obert no es pinta: el tapa tot, i el pinta el seu renderer; dibuixar-hi l'espai a sota no es veu i
+      // fa treballar la GPU de franc)
+      if (this.draw && !this.hangar.isOpen) this.renderer.render(this.atm.scene ?? this.world.scene, this.camera);
       return;
     }
     // Un viatge cap a una missió que encara no s'ha presentat (en continuar des del menú, o després d'una altra missió):

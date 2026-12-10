@@ -479,6 +479,12 @@ export class Hangar {
     background.style.backgroundImage = url ? `url(${url})` : '';
     background.style.setProperty('--fx', `${est?.focus ?? 30}%`);
     // (només escriuen la profunditat: no es veuen, però el que de la nau queda al darrere no es pinta)
+    // (les d'abans s'alliberen: si no, cada visita en deixa una còpia a la GPU)
+    for (const o of this.painted.children) {
+      const m = o as THREE.Mesh;
+      m.geometry.dispose();
+      (m.material as THREE.Material).dispose();
+    }
     this.painted.clear();
     for (const [x, z, alt] of (url && est?.standing) || []) {
       const m = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, alt, 10), new THREE.MeshBasicMaterial({ colorWrite: false }));

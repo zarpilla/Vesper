@@ -77,6 +77,36 @@ export async function loadModels(): Promise<void> {
   ]);
 }
 
+/** Les geometries i els materials d'un objecte (i dels seus fills) a `out`. */
+function resources(root: THREE.Object3D, out: Set<object>) {
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (m.geometry) out.add(m.geometry);
+    for (const x of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) out.add(x);
+  });
+}
+
+/** El que comparteixen les còpies dels models carregats (es torna a fer si se n'ha carregat algun de nou). */
+let shared: { n: number; set: Set<object> } | null = null;
+
+/**
+ * Allibera la memòria (de la GPU, sobretot) dels objectes que ja no es tornaran a fer servir: les naus i els objectes
+ * d'una missió, en treure'ls de l'escena. Sense això, three.js es queda les geometries per sempre. Només allibera
+ * geometries i materials que no comparteixin els models carregats ni res de `keep` (l'escena: el que encara s'hi veu).
+ * Les textures no es toquen (són dels models o compartides).
+ */
+export function release(objs: (THREE.Object3D | null | undefined)[], keep: THREE.Object3D) {
+  if (!shared || shared.n !== loaded.size) {
+    shared = { n: loaded.size, set: new Set() };
+    for (const src of loaded.values()) resources(src, shared.set);
+  }
+  const used = new Set<object>();
+  resources(keep, used);
+  const mine = new Set<object>();
+  for (const o of objs) if (o) resources(o, mine);
+  for (const x of mine) if (!shared.set.has(x) && !used.has(x)) (x as THREE.BufferGeometry | THREE.Material).dispose();
+}
+
 /**
  * Una còpia del model, o null si no s'ha carregat. Les còpies comparteixen materials; `recolor` en canvia uns quants
  * només per a aquesta còpia (p. ex. el corall de la Bessona pel color de cada pilot).
