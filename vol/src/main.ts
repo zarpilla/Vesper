@@ -73,6 +73,9 @@ const CONTROL_MAX_T = 60;
 const CONTROL_MAX_D = 3000;
 /** A aquesta distància d'una estació, el seu control fa fora les guardes de la Kessel. */
 const CONTROL_STATION_D = 1200;
+/** La càpsula: si el lloc de tornada és a més d'això de la feina, et deixa a prop d'on has caigut, tant enrere. */
+const CAPSULE_NEAR = 700;
+const CAPSULE_BACK = 300;
 /** Fins on arriben les guardes a la boca d'un moll de la Confraria (vegeu `keepGuardsOutOfDocks`). */
 const DOCK_SAFE_D = 180;
 /** Qui parla per ràdio a cada estació (quan fa fora les guardes de la Kessel). */
@@ -3728,7 +3731,21 @@ class Game {
     const look = ent
       ? r.pos.clone().multiplyScalar(2).sub(ent.mouth)
       : m?.respawn ? this.world.places[m.start.facing]!.pos : this.far.ringPos.clone().add(new THREE.Vector3(0, 0, -400));
-    this.player.place(r.pos, look);
+    // La càpsula no et porta lluny de la feina: si el lloc de tornada és lluny del que feies, et deixa a prop d'on has
+    // caigut (una mica enrere, cap a la base, i fora de les roques); les guardes, de tota manera, et perden.
+    const at = r.pos.clone();
+    let lookAt = look;
+    const work = !phaseRespawn && !paid && m && !m.simulator ? (this.currentDestination()?.pos ?? c.mesh.position) : null;
+    if (work && r.pos.distanceTo(work) > CAPSULE_NEAR) {
+      const fell = c.mesh.position;
+      at.copy(fell).addScaledVector(r.pos.clone().sub(fell).normalize(), Math.min(CAPSULE_BACK, fell.distanceTo(r.pos)));
+      for (const o of [...this.world.rocks, ...this.world.planets.map((x) => ({ pos: x.pos, r: x.r + 80 }))]) {
+        const d = at.distanceTo(o.pos), min = o.r + 30;
+        if (d < min) at.copy(o.pos).addScaledVector(at.clone().sub(o.pos).normalize(), min);
+      }
+      lookAt = work.clone();
+    }
+    this.player.place(at, lookAt);
     this.player.speed = 30;
     this.rescues++;
     // Si la fase demana amagar-se, el temps amagada compta des d'ara, i les guardes no se'n van.
@@ -3745,7 +3762,7 @@ class Game {
       if (needGuards && s.equip === 'draga' && s.kind === 'guard') continue;
       const pt = this.patrols.get(s);
       if (pt) this.placePatrol(s, pt);
-      else s.brain = new RetreatBrain(s.pos.clone().sub(r.pos).normalize(), this.now);
+      else s.brain = new RetreatBrain(s.pos.clone().sub(at).normalize(), this.now);
     }
     this.hud.banner(null);
     this.camera.position.copy(this.player.pos).add(new THREE.Vector3(0, 6, 30));
