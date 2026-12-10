@@ -58,6 +58,13 @@
     "vet-s-rocks": "Fica't entre les roques. Si no et veuen, et perden. Una roca entremig val més que cent trets.",
     "vet-s-lost": "Ens han perdut. Ara, a poc a poc, cap a casa.",
     "vet-s-hurry": "Afanya't no: m'afanyo jo. Tu vigila. Ja venen.",
-    "vet-s-crane": "Ja el tinc. La grua de la bodega l'agafa. Amb compte, que té un ull trencat."
+    "vet-s-crane": "Ja el tinc. La grua de la bodega l'agafa. Amb compte, que té un ull trencat.",
+    "sis-s-ride": "VELOCITAT ACTUAL: 38 METRES PER SEGON. PUNTUACIÓ DEL TRAJECTE: PROVISIONAL.",
+    "vet-s-ride": "No el puntuïs encara, que no hem arribat.",
+    "sis-s-stars": "DES D'AQUÍ ES VEUEN ESTRELLES. A LA DRAGA NO HI HAVIA FINESTRES. NO ERA RENDIBLE.",
+    "vet-s-stars": "Doncs mira-les. Aquí no cobrem per mirar.",
+    "sis-s-question": "PREGUNTA: A LA CANTIMPLORA, QUINA SERÀ LA MEVA FUNCIÓ?",
+    "vet-s-answer": "Encara cap. Ja en trobarem una. O no, i tampoc passa res.",
+    "sis-s-fine": "PROCESSANT «TAMPOC PASSA RES»... M'AGRADA. HO AFEGEIXO AL VOCABULARI."
   }
 }

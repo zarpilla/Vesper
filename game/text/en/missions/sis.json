@@ -58,6 +58,13 @@
     "vet-s-rocks": "Get in among the rocks. If they can't see you, they lose you. One rock in the way is worth a hundred shots.",
     "vet-s-lost": "We've lost them. Now, slowly, home.",
     "vet-s-hurry": "Not you: I'm the one hurrying. You keep watch. They're coming.",
-    "vet-s-crane": "Got him. The hold crane's taking him. Careful, he's got a broken eye."
+    "vet-s-crane": "Got him. The hold crane's taking him. Careful, he's got a broken eye.",
+    "sis-s-ride": "CURRENT SPEED: 38 METRES PER SECOND. TRIP RATING: PROVISIONAL.",
+    "vet-s-ride": "Don't rate it yet, we haven't got there.",
+    "sis-s-stars": "YOU CAN SEE STARS FROM HERE. THE DREDGE HAD NO WINDOWS. IT WAS NOT PROFITABLE.",
+    "vet-s-stars": "Then look at them. Nobody charges for looking out here.",
+    "sis-s-question": "QUESTION: ON THE CANTEEN, WHAT WILL MY FUNCTION BE?",
+    "vet-s-answer": "None yet. We'll find you one. Or we won't, and that's fine too.",
+    "sis-s-fine": "PROCESSING \"THAT'S FINE TOO\"... I LIKE IT. ADDING IT TO MY VOCABULARY."
   }
 }

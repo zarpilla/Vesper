@@ -156,6 +156,15 @@
     {
       "id": "carry",
       "tow": "sis",
+      "during": [
+        {"at": 12, "radio": ["sis-s-ride"], "once": true},
+        {"at": 17, "radio": ["vet-s-ride"], "once": true},
+        {"at": 35, "radio": ["sis-s-stars"], "once": true},
+        {"at": 41, "radio": ["vet-s-stars"], "once": true},
+        {"at": 60, "radio": ["sis-s-question"], "once": true},
+        {"at": 65, "radio": ["vet-s-answer"], "once": true},
+        {"at": 85, "radio": ["sis-s-fine"], "once": true}
+      ],
       "doneWhen": {
         "all": [
           {
