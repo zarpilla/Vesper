@@ -177,6 +177,14 @@
       "Juana says there hasn't been a single cloud on Tepid for weeks. And that some people are already buying. Just in case."
     ]
   },
+  "water": {
+    "lines": [
+      "One thing, {callsign}: until now the Guild paid for your flying, but that's over. Every kilometre drinks water from your tank, and the boost and the cruise drink even more.",
+      "What you earn goes into your reserve. With the reserve you fill the tank at any station, and you pay for your ship's upgrades too. At Dock 7, the first part of the tank is free.",
+      "Jobs on the boards pay in water, and story missions fill your tank for you. Before taking a job far away, check what you have left.",
+      "And if you run dry, the reserve engine gets you home slowly. Very slowly."
+    ]
+  },
   "maw": {
     "lines": [
       "The Dredge's maw has stopped siphoning. The Tepid Moon keeps its air, and the clouds are coming back to the Grey Moon.",

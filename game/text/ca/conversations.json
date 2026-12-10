@@ -177,6 +177,14 @@
       "La Juana diu que a la Tèbia fa setmanes que no hi ha ni un núvol. I que hi ha gent que ja en compra. Per si de cas."
     ]
   },
+  "water": {
+    "lines": [
+      "Una cosa, {callsign}: fins ara la Confraria et pagava el vol, però això s'ha acabat. Cada quilòmetre es beu aigua del dipòsit, i el turbo i el creuer, encara més.",
+      "El que cobres va a la reserva. Amb la reserva omples el dipòsit a qualsevol estació, i també pagues les millores de la nau. Al Moll 7, el primer tros del dipòsit és de franc.",
+      "Els encàrrecs dels taulers es paguen en aigua, i per a les missions de la història t'omplen el dipòsit. Abans d'agafar un encàrrec lluny, mira què et queda.",
+      "I si et quedes sec, el motor de reserva et porta a casa a poc a poc. Molt a poc a poc."
+    ]
+  },
   "maw": {
     "lines": [
       "La gola de la Draga ja no xucla. La Tèbia es queda el seu aire, i a la Gris tornen els núvols.",

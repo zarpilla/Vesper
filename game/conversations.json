@@ -90,6 +90,14 @@
       "node": "announcement"
     },
     {
+      "_": "L'aigua com a combustible i moneda: a partir d'ara, volar en gasta (economia.json, storyFreeUntil; tasca 1102).",
+      "id": "water",
+      "when": {
+        "done": "canisters"
+      },
+      "node": "water"
+    },
+    {
       "id": "draga-empty",
       "when": {
         "done": "maw"
@@ -340,6 +348,14 @@
     },
     "announcement": {
       "lines": [
+        "vet",
+        "iri",
+        "vet"
+      ]
+    },
+    "water": {
+      "lines": [
+        "iri",
         "vet",
         "iri",
         "vet"
