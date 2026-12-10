@@ -263,6 +263,7 @@ body.mapopen #hud { visibility: hidden; }
 #hgrops .hginput:focus { outline: none; border-color: var(--light); box-shadow: 0 0 0 2px rgba(126, 240, 208, 0.25); }
 #hgrops .hginput::selection { background: rgba(126, 240, 208, 0.35); color: var(--ink); }
 #hgrops .hgdice { font-size: 20px; padding: 4px 12px; text-align: center; }
+#hgrops .hgbtn.padsel { background: rgba(126, 240, 208, 0.28); outline: 2px solid #fff; outline-offset: 1px; }
 #hgcv:active { cursor: grabbing; }
 /* Les persones de l'hangar: siluetes a contrallum (el color del personatge, de vora), a l'esquerra de la nau. */
 #hgpeople { position: absolute; inset: 0; pointer-events: none; z-index: 2; }

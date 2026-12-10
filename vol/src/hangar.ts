@@ -449,13 +449,21 @@ export class Hangar {
     this.render();
   }
 
-  /** El comandament, a l'hangar: LB i RB canvien de pestanya, Select obre (i tanca) el mapa, i B en surt. */
+  /**
+   * El comandament, a l'hangar: LB i RB canvien de pestanya, Select obre (i tanca) el mapa, i B en surt. Mentre parla
+   * la ràdio, els botons són de la conversa (vegeu `Conversations.pad`).
+   */
   private pad() {
-    if (this.converses?.active) return;
     for (const p of navigator.getGamepads?.() ?? []) {
       if (!p) continue;
       const now = p.buttons.map((b) => b.pressed);
-      const hit = (i: number) => now[i] && !this.padPrev[i];
+      const prev = this.padPrev;
+      const hit = (i: number) => now[i] && !prev[i];
+      this.padPrev = now;
+      if (this.converses?.active) {
+        this.converses.pad(hit);
+        break;
+      }
       const tabs = this.shownTabs();
       const i = tabs.indexOf(this.tab);
       if (hit(4)) this.goTab(tabs[(i + tabs.length - 1) % tabs.length]!);
@@ -463,7 +471,6 @@ export class Hangar {
       if (hit(8) && this.shown('map')) this.goTab(this.tab === 'map' ? this.beforeMap : 'map');
       if (hit(1) && this.tab === 'map') this.goTab(this.beforeMap);
       if (this.tab === 'map') this.padMarks(p, hit);
-      this.padPrev = now;
       break;
     }
   }

@@ -145,6 +145,9 @@ export class Conversations {
   /** La línia que s'està escrivint (lletra a lletra, com si parlés: encara no hi ha veus). */
   private typing: { shown: HTMLElement; rest: HTMLElement; text: string; at: number; timer: number } | null = null;
   private arrivingTimer = 0;
+  /** Amb el comandament: l'opció marcada, i el dau i el «D'acord» del camp de text (si n'hi ha). */
+  private padSel = 0;
+  private padInput: { dice: HTMLButtonElement; ok: HTMLButtonElement } | null = null;
   /** Valors de més per als textos ({nau}). */
   vars: Record<string, string> = {};
 
@@ -199,6 +202,29 @@ export class Conversations {
   private tap() {
     if (this.typing) this.endTyping();
     else this.advance();
+  }
+
+  /**
+   * El comandament (l'hangar el crida cada fotograma, amb els botons que s'acaben de prémer): A passa la línia o tria
+   * l'opció marcada, amunt/avall o LB/RB en marquen una altra; al camp de text, X canvia la proposta i A la confirma.
+   */
+  pad(hit: (i: number) => boolean) {
+    if (!this.active) return;
+    if (!this.choosing) {
+      if (hit(0)) this.tap();
+      return;
+    }
+    if (this.padInput) {
+      if (hit(2)) this.padInput.dice.click();
+      if (hit(0)) this.padInput.ok.click();
+      return;
+    }
+    const bs = [...$('hgrops').querySelectorAll('button')];
+    if (!bs.length) return;
+    const step = (hit(12) || hit(4) ? -1 : 0) + (hit(13) || hit(5) ? 1 : 0);
+    this.padSel = (this.padSel + step + bs.length) % bs.length;
+    bs.forEach((b, i) => b.classList.toggle('padsel', i === this.padSel));
+    if (hit(0)) bs[this.padSel]!.click();
   }
 
   /** Acaba d'escriure la línia de cop (i ja es pot passar a la següent). */
@@ -342,6 +368,8 @@ export class Conversations {
   private choice(nodeId: string) {
     const n = NODES[nodeId]!;
     this.choosing = nodeId;
+    this.padSel = 0;
+    this.padInput = null;
     $('hgradio').classList.remove('more');
     const box = $('hgrops');
     box.replaceChildren();
@@ -436,6 +464,7 @@ export class Conversations {
       }
     });
     box.append(field, dice, ok);
+    this.padInput = { dice, ok };
     // (en pantalles tàctils, el teclat no s'obre sol: només si hi toques)
     if (!document.body.classList.contains('touch')) {
       field.focus();
