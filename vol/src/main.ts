@@ -26,7 +26,7 @@ import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Mover, Choice, Slot } from './mission';
 import { loadModels, release } from './models';
-import { MISSIONS, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass } from './partida';
+import { MISSIONS, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, theStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import type { Medal } from './partida';
@@ -3312,8 +3312,8 @@ class Game {
         if (k === ECONOMY.warn.length - 1) {
           const near = this.nearestStation();
           if (near) {
-            const km = (p.pos.distanceTo(this.world.places[STATIONS[near]!.place]!.pos) / 1000).toFixed(1);
-            addTexts({ 'radio.iri-water-5': t('ui.game.water.warnLast', { station: stationName(near), km }) });
+            const km = (p.pos.distanceTo(this.world.places[STATIONS[near]!.place]!.pos) / 1000).toLocaleString(LANG, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+            addTexts({ 'radio.iri-water-5': t('ui.game.water.warnLast', { station: theStation(near), km }) });
             this.radio.say(['iri-water-5']);
           }
         } else this.radio.say([['iri-water-25', 'vet-water-10'][k] ?? 'vet-water-10']);

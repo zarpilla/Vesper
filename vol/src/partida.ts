@@ -239,6 +239,8 @@ export const stationName = (id: string | null) => (id ? t(`stations.${id}.name`)
 export const fromStation = (id: string) => t(`stations.${id}.from`);
 /** «a l'Estació Rovell», «al Moll 7». */
 export const toStation = (id: string) => t(`stations.${id}.to`);
+/** «l'Estació Rovell», «el far de Ferrum» (dins d'una frase). */
+export const theStation = (id: string) => t(`stations.${id}.the`);
 
 /** `lost`: ja no es pot fer mai (una missió de la història que l'ha tancada ja és feta: vegeu `requires.before`). */
 export type MissionStatus = 'done' | 'accepted' | 'available' | 'locked' | 'lost';
