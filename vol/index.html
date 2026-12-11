@@ -8,6 +8,15 @@
   <title data-t="ui.page.title">Vesper · prototip de vol</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <!-- La pantalla de càrrega va aquí, no a style.css: així, en obrir o recarregar (canvi d'idioma),
+       es veu el fons fosc i la barra des del primer instant, i no la pàgina blanca sense estils. -->
+  <style>
+    html { background: #07051a; color-scheme: dark; }
+    #carrega { display: none; }
+    body.carregant #carrega { display: grid; position: fixed; inset: 0; z-index: 50; place-content: center; justify-items: center; gap: 14px; background: #07051a; color: #b3abcc; font: 500 15px 'IBM Plex Sans', sans-serif; }
+    #carrega .barra { width: min(320px, 70vw); height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    #carregabarra { display: block; height: 100%; width: 0; background: #7ef0d0; transition: width 0.25s; }
+  </style>
 </head>
 <body class="carregant">
 <!-- Mentre es carreguen els models (vegeu el final de main.ts): el menú encara no respon, i no es veu. -->
