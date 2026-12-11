@@ -296,7 +296,9 @@
   },
   "view": {
     "cockpit": "Vista des de la cabina (V)",
-    "outside": "Vista de fora (V)"
+    "outside": "Vista de fora (V)",
+    "helmet": "Vista des del casc (V)",
+    "speed": "{speed} m/s"
   },
   "act": {
     "title": "{mission} · Acte {n} de {total}",

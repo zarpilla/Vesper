@@ -296,7 +296,9 @@
   },
   "view": {
     "cockpit": "Cockpit view (V)",
-    "outside": "Outside view (V)"
+    "outside": "Outside view (V)",
+    "helmet": "Helmet view (V)",
+    "speed": "{speed} m/s"
   },
   "act": {
     "title": "{mission} · Act {n} of {total}",

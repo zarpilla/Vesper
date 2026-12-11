@@ -90,6 +90,25 @@ export class Hud {
     this.gas.style.height = `${gas * 100}%`;
   }
 
+  private readonly hudEl = $('hud');
+  private readonly arcShield = $('a-shield');
+  private readonly arcHull = $('a-hull');
+  private readonly arcSpeed = $('a-speed');
+
+  /** La vista del casc: els arcs de l'escut i el buc al voltant de la mira. */
+  helmet(on: boolean) {
+    this.hudEl.classList.toggle('helmet', on);
+  }
+
+  /** L'escut i el buc (0–1) en els arcs de la mira, i la velocitat a sota (només es veuen a la vista del casc). */
+  arcs(shield: number, hull: number, speed: number) {
+    const part = (v: number) => `${Math.max(0, Math.min(1, v)).toFixed(3)} 1`;
+    this.arcShield.setAttribute('stroke-dasharray', part(shield));
+    this.arcHull.setAttribute('stroke-dasharray', part(hull));
+    this.arcHull.classList.toggle('low', hull < 0.35);
+    this.arcSpeed.textContent = t('ui.game.view.speed', { speed: Math.round(speed) });
+  }
+
   /** L'aigua del dipòsit (0–1), o null si aquí no es gasta (el simulador, les primeres missions): no es veu. */
   waterBar(part: number | null) {
     this.waterRow.classList.toggle('hidden', part === null);

@@ -4458,30 +4458,39 @@ class Game {
 
   private updateCamera(dt: number) {
     const cam = this.camera, p = this.player;
-    // La vista des de la cabina (V): la càmera als ulls de la pilot (la marca `cabina` del model, o el davant de la
-    // nau), la nau amagada, i la cabina de la seva classe per sobre (cabina.ts).
-    const cockpit = this.input.cockpit && p.alive;
+    // Les vistes de dins (V): la càmera als ulls de la pilot (la marca `cabina` del model, o el davant de la nau) i la
+    // nau amagada. A la de la cabina, la cabina de la seva classe per sobre (cabina.ts); a la del casc, res: l'espai
+    // net, i l'escut i el buc en dos arcs al voltant de la mira (hud.ts).
+    const view = p.alive ? this.input.view : 'outside';
+    const inside = view !== 'outside', cockpit = view === 'cockpit';
     this.cabinOn = cockpit;
+    this.hud.helmet(view === 'helmet');
     if (this.input.viewChanged) {
       this.input.viewChanged = false;
-      this.hud.banner(t(this.input.cockpit ? 'ui.game.view.cockpit' : 'ui.game.view.outside'));
+      this.hud.banner(t(`ui.game.view.${this.input.view}`));
       this.bannerFins = this.now + 1.4;
     }
-    this.so.cabin(cockpit);
-    if (cockpit !== this.hiddenByCockpit) {
-      p.obj.visible = !cockpit;
-      this.hiddenByCockpit = cockpit;
+    this.so.cabin(inside);
+    if (inside !== this.hiddenByCockpit) {
+      p.obj.visible = !inside;
+      this.hiddenByCockpit = inside;
     }
-    if (cockpit) {
+    if (inside) {
       const m = p.obj.getObjectByName('cabina');
       if (m) m.getWorldPosition(this.eye);
       else this.eye.copy(p.pos).addScaledVector(p.forward(), p.spec.radius * 0.5).add(new THREE.Vector3(0, p.spec.radius * 0.3, 0).applyQuaternion(p.obj.quaternion));
-      // (el cap es queda una mica enrere quan acceleres i gires: la cabina es mou davant dels ulls)
-      this.cabin ??= new Cockpit(SUN_DIR, this.world.scene.environment, () => quality.level !== 'low');
-      this.cabin.setShip(this.sim?.cls ?? activeShip(season).cls);
-      this.cabin.follow(dt, p.vel, p.obj.quaternion, p.boosting);
-      cam.position.copy(this.eye).add(this.cabin.headWorld);
-      cam.quaternion.slerp(p.obj.quaternion, 1 - Math.exp(-dt * 14));
+      if (cockpit) {
+        // (el cap es queda una mica enrere quan acceleres i gires: la cabina es mou davant dels ulls)
+        this.cabin ??= new Cockpit(SUN_DIR, this.world.scene.environment, () => quality.level !== 'low');
+        this.cabin.setShip(this.sim?.cls ?? activeShip(season).cls);
+        this.cabin.follow(dt, p.vel, p.obj.quaternion, p.boosting);
+        cam.position.copy(this.eye).add(this.cabin.headWorld);
+        cam.quaternion.slerp(p.obj.quaternion, 1 - Math.exp(-dt * 14));
+      } else {
+        // (sense marc no es veuria que el cap s'endarrereix: només semblaria que la vista va tova; el gir, poc suavitzat)
+        cam.position.copy(this.eye);
+        cam.quaternion.slerp(p.obj.quaternion, 1 - Math.exp(-dt * 24));
+      }
     } else if (p.alive && this.hoseShot()) {
       // Acoblada a la mànega: un pla de costat (la Bessona, la cistella i la mànega cap a la Cantimplora), i torna enrere.
       const k = Math.max(0.75, p.spec.radius / 3.2) ** 0.85;
@@ -4511,10 +4520,10 @@ class Game {
       cam.position.lerp(new THREE.Vector3(c.x + Math.sin(a) * 34, c.y + 12, c.z + Math.cos(a) * 34), 1 - Math.exp(-dt * 2));
       cam.lookAt(c);
     }
-    for (const m of this.hoses.values()) m.hideNear(cockpit ? this.eye : null);
+    for (const m of this.hoses.values()) m.hideNear(inside ? this.eye : null);
     if (this.shake > 0.01) {
       // (des de la cabina, la sacsejada és més petita: si no, el cap sortiria fora de la nau)
-      cam.position.add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(this.shake * (cockpit ? 0.04 : 1)));
+      cam.position.add(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(this.shake * (inside ? 0.04 : 1)));
       this.shake *= Math.exp(-dt * 6);
     }
     if (cockpit && this.cabin) {
@@ -4612,6 +4621,7 @@ class Game {
       this.lampBeam?.lookAt(this.lamp.target.position);
     }
     this.hud.bars(p.shield / p.spec.shield, p.hull / p.spec.hull, p.boostEnergy, p.speed, p.controls.throttle);
+    this.hud.arcs(p.shield / p.spec.shield, p.hull / p.spec.hull, p.speed);
     if (this.missionDef) this.minHull = Math.min(this.minHull, p.alive ? p.hull / p.spec.hull : 0);
     this.hud.far(this.far.glowLight);
     // Els cronòmetres (només a les missions amb un límit de temps): el total i el del tram amb límit.

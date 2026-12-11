@@ -35,6 +35,16 @@ canvas { display: block; width: 100%; height: 100%; }
 #crosshair i::after { content: ''; position: absolute; left: 11px; top: 11px; width: 2px; height: 2px; background: #fff; border-radius: 50%; }
 #crosshair.lock i { border-color: var(--draga); }
 #crosshair.hit i { animation: hitc 0.18s; }
+/* La vista del casc: l'escut (a l'esquerra) i el buc (a la dreta) en dos arcs al voltant de la mira, de baix a dalt, i la
+   velocitat a sota; un holograma prim, perquè no tapi res. A les altres vistes no hi és. */
+#arcs { position: absolute; left: -90px; top: -90px; width: 180px; height: 180px; overflow: visible; display: none; pointer-events: none; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.7)); }
+#hud.helmet #arcs { display: block; }
+#arcs path { fill: none; stroke-width: 3; stroke-linecap: round; }
+#arcs .track { stroke: rgba(236, 232, 246, 0.14); }
+#arcs .shield { stroke: rgba(159, 216, 255, 0.75); }
+#arcs .hull { stroke: rgba(236, 232, 246, 0.7); }
+#arcs .hull.low { stroke: var(--draga); }
+#arcs text { fill: rgba(236, 232, 246, 0.75); font: 600 12px var(--display); text-anchor: middle; }
 @keyframes hitc { 50% { transform: scale(1.35); border-color: #fff; } }
 #scan { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 #scan .sx, #scan .sy { position: absolute; left: 0; top: 0; background: rgba(159, 216, 255, 0.75); box-shadow: 0 0 8px rgba(159, 216, 255, 0.9); }
@@ -355,6 +365,7 @@ body.mapopen #hud { visibility: hidden; }
 .hgmcap { display: flex; justify-content: space-between; gap: 8px; }
 .hgmcap .len { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .hgmcap .len.long { color: var(--warm); }
+.hgmcap .diff { font-size: 10px; letter-spacing: 1px; color: var(--muted); white-space: nowrap; cursor: default; }
 .hgmission.long:not(.done) { border-color: var(--warm); box-shadow: 0 0 0 1px var(--warm) inset; }
 .hgmission.long.accepted { border-color: var(--light); box-shadow: 0 0 0 1px var(--light) inset; }
 .hgacts { display: flex; gap: 4px; margin: 2px 0 6px; }

@@ -10,6 +10,9 @@ import type { Controls } from './ships';
 
 export type Device = 'keyboard' | 'gamepad' | 'touch';
 
+const VIEWS = ['outside', 'cockpit', 'helmet'] as const;
+export type View = typeof VIEWS[number];
+
 export interface Frame extends Controls {
   interact: boolean;
   /** La tecla d'activar, mantinguda (E, F, A del comandament, «Activa»): per a les feines que duren, com tapar. */
@@ -42,15 +45,18 @@ export class Input {
   private releaseMouse() {
     if (this.mouseHeld && Math.hypot(this.mouse.x, this.mouse.y) < 0.15) this.mouseHeld = false;
   }
-  /** La vista des de la cabina (V, o clicar la palanca dreta); si no, la de fora. Es guarda a `vesper.view`. */
-  cockpit = localStorage.getItem('vesper.view') === 'cockpit';
+  /**
+   * La vista (V, o clicar la palanca dreta), per torns: la de fora, la de la cabina i la del casc (els ulls de la pilot
+   * sense res de la nau al voltant). Es guarda a `vesper.view`.
+   */
+  view: View = VIEWS.find((v) => v === localStorage.getItem('vesper.view')) ?? 'outside';
   /** Ha canviat la vista en aquest pas (per avisar-ne). */
   viewChanged = false;
 
   toggleView() {
-    this.cockpit = !this.cockpit;
+    this.view = VIEWS[(VIEWS.indexOf(this.view) + 1) % VIEWS.length]!;
     this.viewChanged = true;
-    localStorage.setItem('vesper.view', this.cockpit ? 'cockpit' : 'outside');
+    localStorage.setItem('vesper.view', this.view);
   }
   throttle = 0.6;
   device: Device = 'keyboard';

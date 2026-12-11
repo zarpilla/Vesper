@@ -26,7 +26,14 @@
 
   <div id="hud" class="hidden">
     <div id="markers"></div>
-    <div id="crosshair"><i></i></div>
+    <div id="crosshair"><i></i>
+      <svg id="arcs" viewBox="-90 -90 180 180" aria-hidden="true">
+        <path class="track" d="M -39.85 47.5 A 62 62 0 0 1 -39.85 -47.5" /><path class="track" d="M 39.85 47.5 A 62 62 0 0 0 39.85 -47.5" />
+        <path id="a-shield" class="shield" pathLength="1" d="M -39.85 47.5 A 62 62 0 0 1 -39.85 -47.5" />
+        <path id="a-hull" class="hull" pathLength="1" d="M 39.85 47.5 A 62 62 0 0 0 39.85 -47.5" />
+        <text id="a-speed" x="0" y="84"></text>
+      </svg>
+    </div>
     <div id="reticle"></div>
     <div id="scan" class="hidden"><i class="sx"></i><i class="sy"></i><b></b></div>
 
