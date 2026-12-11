@@ -52,6 +52,7 @@ import { Locks, migrateLocks } from './panys';
 import { LEVELS, quality } from './quality';
 import type { QualityMode } from './quality';
 import { solveThreads, threadLines } from './fils';
+import { acabaDeSortir, dins, disponible, enSortir, pantallaCompleta } from './pantalla';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -1812,7 +1813,11 @@ class Game {
     $('controls2').innerHTML = CONTROLS_HTML;
     this.paintQuality();
     this.paintLangs();
-    $('go').addEventListener('click', () => this.start());
+    // (la pantalla completa, amb el clic: el navegador només la deixa demanar just després d'un gest; vegeu pantalla.ts)
+    $('go').addEventListener('click', () => {
+      pantallaCompleta();
+      this.start();
+    });
     // Tornar a mirar la intro, des del menú (i en acabar, al menú).
     $('introvoice').addEventListener('click', () => {
       $('menu').classList.add('hidden');
@@ -1835,6 +1840,14 @@ class Game {
       location.reload();
     });
     $('continua').addEventListener('click', () => this.togglePause());
+    $('fullscreen').addEventListener('click', () => {
+      pantallaCompleta();
+      $('fullscreen').classList.add('hidden');
+    });
+    // Si se surt de la pantalla completa en ple vol (Esc, a Firefox i Safari), es fa la pausa.
+    enSortir(() => {
+      if (this.state === 'game') this.togglePause();
+    });
     // Informa d'un error o una idea (tasca 1053): des de la pausa i des del menú.
     preparaInforme({
       context: () => this.reportContext(),
@@ -2140,6 +2153,7 @@ class Game {
       $('pause').classList.remove('hidden');
       this.paintRadioLog();
       $('exitsim').classList.toggle('hidden', !this.sim);
+      $('fullscreen').classList.toggle('hidden', !disponible() || dins());
       $('restartmission').classList.toggle('hidden', !this.missionDef || !this.mission || this.completedAt !== null);
       $('rescue-box').classList.toggle('hidden', !this.waterOn() || !empty(season, activeShip(season)) || this.atm.inside);
       const m = this.missionDef;
@@ -2261,7 +2275,7 @@ class Game {
     }
     if (this.state !== 'game') {
       this.so.continuous(null);
-      if (this.state === 'pause' && this.input.read(0).pause) this.togglePause();
+      if (this.state === 'pause' && this.input.read(0).pause && !acabaDeSortir()) this.togglePause();
       if (this.state === 'choice') this.stepChoice();
       // (amb l'hangar obert no es pinta: el tapa tot, i el pinta el seu renderer; dibuixar-hi l'espai a sota no es veu i
       // fa treballar la GPU de franc)

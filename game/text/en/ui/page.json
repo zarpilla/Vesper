@@ -48,6 +48,7 @@
   "pause": {
     "title": "Paused",
     "continue": "Continue",
+    "fullscreen": "Full screen",
     "exitSim": "Leave the simulator",
     "leaveMission": "Stop here (resumes at {act})",
     "restartMission": "Restart the mission",

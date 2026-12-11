@@ -48,6 +48,7 @@
   "pause": {
     "title": "Pausa",
     "continue": "Continua",
+    "fullscreen": "Pantalla completa",
     "exitSim": "Surt del simulador",
     "leaveMission": "Deixa-ho aquí (es reprèn a l'{act})",
     "restartMission": "Torna a començar la missió",
