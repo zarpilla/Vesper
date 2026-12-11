@@ -143,23 +143,53 @@ function fill(s: string): string | null {
   return out.charAt(0).toUpperCase() + out.slice(1);
 }
 
-/** La ràdio: una cua de línies, cadascuna el temps que cal per llegir-la. */
+/** Una línia que ja ha sortit per la ràdio: qui la diu (amb el seu color) i què. */
+export interface RadioSaid {
+  who: string;
+  color: string;
+  text: string;
+}
+
+/**
+ * La ràdio: una cua de línies, cadascuna el temps que cal per llegir-la mentre es pilota (sense veu, unes 13 lletres
+ * per segon i un marge; amb veu, com a mínim el que dura la veu). Les últimes que han sortit queden a `said`, per
+ * tornar-les a llegir a la pausa.
+ */
 class Radio {
-  private queue: string[] = [];
+  /** Quantes línies es guarden per tornar-les a llegir. */
+  static readonly KEEP = 15;
+  private queue: { id: string; urgent: boolean }[] = [];
   private until = 0;
+  /** Quan ha començat la línia d'ara, i si és urgent (una urgent no torna a sortir si en talla una altra). */
+  private from = 0;
+  private urgentNow = false;
+  private lastNow = 0;
   current: string | null = null;
+  /** Les últimes línies dites, la més vella primer. */
+  readonly said: RadioSaid[] = [];
   /** Quan comença una línia (el clic de la ràdio). */
   onLine: (() => void) | null = null;
   private voice: HTMLAudioElement | null = null;
   /** Fins quan es mou l'ona si la línia no té veu gravada. */
   private talkUntil = 0;
   constructor(private readonly hud: Hud) {}
-  /** Una línia urgent (un rescat, una alarma) talla la que sona i passa davant. */
+  /**
+   * Una línia urgent (un rescat, una alarma) talla la que sona i passa davant. Si la tallada encara no s'havia pogut
+   * llegir (no n'havia passat la meitat), torna a sortir sencera després de les urgents.
+   */
   say(ids: string[], urgent = false) {
-    if (urgent) {
-      this.queue.unshift(...ids);
-      this.until = 0;
-    } else this.queue.push(...ids);
+    if (!urgent) {
+      this.queue.push(...ids.map((id) => ({ id, urgent })));
+      return;
+    }
+    // (una alarma que ja és a la cua, o que és la que sona, no es repeteix)
+    const fresh = ids.filter((id) => !(this.urgentNow && id === this.current) && !this.queue.some((q) => q.urgent && q.id === id));
+    if (!fresh.length) return;
+    const cut = this.current;
+    const back = cut !== null && !this.urgentNow && this.lastNow - this.from < (this.until - this.from) / 2;
+    if (back) this.said.pop();
+    this.queue.unshift(...fresh.map((id) => ({ id, urgent: true })), ...(back ? [{ id: cut, urgent: false }] : []));
+    this.until = 0;
   }
   get busy() {
     return this.current !== null || this.queue.length > 0;
@@ -169,25 +199,34 @@ class Radio {
     this.until = 0;
   }
   update(now: number) {
+    this.lastNow = now;
     if (this.current && now < this.until) {
       // (sense veu gravada, l'ona es mou el temps que trigaria a escriure's la línia a l'hangar)
       this.hud.speaking(this.voice ? !this.voice.paused && !this.voice.ended : now < this.talkUntil);
       return;
     }
-    let next: string | undefined, text: string | null = null;
+    let next: { id: string; urgent: boolean } | undefined, text: string | null = null;
     // (les línies que necessiten un valor que no hi és, p. ex. què t'has endut, no es diuen)
     let line: ReturnType<typeof radioLine> = null;
-    while ((next = this.queue.shift()) !== undefined && (text = fill((line = radioLine(next))?.text ?? next)) === null);
+    while ((next = this.queue.shift()) !== undefined && (text = fill((line = radioLine(next.id))?.text ?? next.id)) === null);
     if (next === undefined || text === null) {
       this.current = null;
+      this.urgentNow = false;
       this.hud.radio(null);
       this.hud.speaking(false);
       return;
     }
-    const who = character(line?.who ?? radioWho(next));
-    this.current = next;
-    this.until = now + Math.max(2.4, text.length * 0.06);
-    this.hud.radio(who?.name ?? next, who?.color ?? '#fff', text);
+    const id = next.id;
+    const who = character(line?.who ?? radioWho(id));
+    const name = who?.name ?? id;
+    const color = who?.color ?? '#fff';
+    this.current = id;
+    this.urgentNow = next.urgent;
+    this.from = now;
+    this.until = now + Math.max(3, 1 + text.length * 0.075);
+    this.hud.radio(name, color, text);
+    this.said.push({ who: name, color, text });
+    if (this.said.length > Radio.KEEP) this.said.shift();
     this.talkUntil = now + text.length / 55;
     this.hud.speaking(!matchMedia('(prefers-reduced-motion: reduce)').matches);
     // La veu gravada, si n'hi ha en aquest idioma (game/audio/<idioma>/radio/<id>.mp3).
@@ -196,7 +235,7 @@ class Radio {
     if (line?.audio) {
       this.voice = new Audio(line.audio);
       this.voice.addEventListener('loadedmetadata', () => {
-        if (this.current === next && this.voice) this.until = Math.max(this.until, now + this.voice.duration + 0.4);
+        if (this.current === id && this.voice) this.until = Math.max(this.until, now + this.voice.duration + 0.4);
       });
       void this.voice.play().catch(() => {});
     }
@@ -2062,6 +2101,7 @@ class Game {
       this.state = 'pause';
       this.so.pause(true);
       $('pause').classList.remove('hidden');
+      this.paintRadioLog();
       $('exitsim').classList.toggle('hidden', !this.sim);
       $('restartmission').classList.toggle('hidden', !this.missionDef || !this.mission || this.completedAt !== null);
       $('rescue-box').classList.toggle('hidden', !this.waterOn() || !empty(season, activeShip(season)) || this.atm.inside);
@@ -2078,6 +2118,30 @@ class Game {
       $('pause').classList.add('hidden');
       this.input.reset();
     }
+  }
+
+  /** A la pausa, les últimes línies de la ràdio (la més nova a dalt), per llegir-les amb calma. */
+  private paintRadioLog() {
+    const box = $('pauseradio');
+    const said = this.radio.said;
+    box.classList.toggle('hidden', !said.length);
+    // (amb ràdio per llegir, els controls es pleguen perquè la pausa hi càpiga)
+    ($('ctrlpause') as HTMLDetailsElement).open = !said.length;
+    const list = $('pauseradiolist');
+    list.replaceChildren(
+      ...said
+        .slice()
+        .reverse()
+        .map((l) => {
+          const li = document.createElement('li');
+          const b = document.createElement('b');
+          b.textContent = l.who;
+          b.style.color = l.color;
+          li.append(b, document.createTextNode(l.text));
+          return li;
+        }),
+    );
+    list.scrollTop = 0;
   }
 
   /** Els botons de l'idioma, al menú: cadascun amb el seu nom en el seu idioma. Si només n'hi ha un, no hi surt. */

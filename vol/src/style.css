@@ -430,6 +430,12 @@ body.mapopen #hud { visibility: hidden; }
 .hgneeds .hgbtn.small { justify-self: start; padding: 3px 12px; font-size: 13px; margin-top: 2px; }
 
 /* La qualitat gràfica, a la pausa (vegeu quality.ts). */
+#pauseradio h3 { font: 700 16px var(--display); margin: 4px 0 6px; color: var(--muted); letter-spacing: 0.03em; }
+#pauseradiolist { list-style: none; margin: 0 0 12px; padding: 6px 12px; max-height: min(30vh, 220px); overflow-y: auto; background: rgba(13, 10, 29, 0.6);
+  border-radius: 8px; font-size: 15px; line-height: 1.35; }
+#pauseradiolist li { padding: 5px 0; }
+#pauseradiolist li + li { border-top: 1px solid rgba(255, 255, 255, 0.07); opacity: 0.8; }
+#pauseradiolist b { display: block; font: 700 14px var(--display); letter-spacing: 0.03em; }
 #pause .quality { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px; }
 #pause .quality > span { font: 700 14px var(--display); margin-right: 4px; }
 #qualitybtns { display: flex; gap: 6px; }
@@ -462,6 +468,8 @@ body.mapopen #hud { visibility: hidden; }
 body.presenting #hud, body.presenting #radio { visibility: hidden; }
 /* La portada d'una partida nova: només el títol, «Comença», l'idioma i els controls plegats. */
 #ctrlmenu { margin: 0 0 14px; }
+#ctrlpause summary { cursor: pointer; color: var(--light); font-weight: 600; padding: 4px 0; }
+#ctrlpause[open] summary { margin-bottom: 8px; }
 #ctrlmenu summary { cursor: pointer; color: var(--light); font-weight: 600; padding: 4px 0; }
 #ctrlmenu[open] summary { margin-bottom: 8px; }
 #menu.fresh .card { width: min(460px, 100%); text-align: center; padding-top: clamp(28px, 6vw, 48px); }
