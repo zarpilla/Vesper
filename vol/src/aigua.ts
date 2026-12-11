@@ -172,11 +172,13 @@ export function donate(tp: Season, station: string): { given: number; level: num
 
 /**
  * Si volar en aquesta missió (o lliure, sense) gasta aigua: no al simulador ni als racons, ni a la primera sessió (fins
- * que s'ha fet la missió `storyFreeUntil` de la història, ni els viatges d'entremig).
+ * que s'ha fet la missió `storyFreeUntil` de la història, ni els viatges d'entremig). Tampoc el viatge (`trip`) cap a
+ * una missió de la història que et posa la nau («El pas», amb la Vespa): no l'has triada tu, i amb el seu dipòsit no
+ * hi arribaries (tasca 1114).
  */
-export function burns(tp: Season, m: Mission | null, sim: boolean): boolean {
+export function burns(tp: Season, m: Mission | null, sim: boolean, trip: Mission | null = null): boolean {
   if (sim || tp.next <= ECONOMY.storyFreeUntil) return false;
-  if (!m) return true;
+  if (!m) return !(trip?.type === 'story' && trip.ship.classes?.length);
   if (m.simulator || m.corner) return false;
   return !(m.type === 'story' && m.number <= ECONOMY.storyFreeUntil);
 }

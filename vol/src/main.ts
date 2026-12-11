@@ -3286,7 +3286,7 @@ class Game {
 
   /** Si ara volar gasta aigua (vegeu aigua.ts): no a les proves, al simulador, als racons ni a les primeres missions. */
   private waterOn(): boolean {
-    return !TEST && burns(season, this.missionDef, !!this.sim) && this.state !== 'hangar';
+    return !TEST && burns(season, this.missionDef, !!this.sim, this.trip) && this.state !== 'hangar';
   }
 
   private waterSaved = 0;

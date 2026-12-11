@@ -34,7 +34,7 @@
   "startReserve": 20,
   "_oldSaveReserve": "Les partides d'abans de l'aigua comencen amb aquesta reserva.",
   "oldSaveReserve": 30,
-  "_storyFreeUntil": "Les missions de la història fins a aquest número (la primera sessió) no gasten aigua.",
+  "_storyFreeUntil": "Les missions de la història fins a aquest número (la primera sessió) no gasten aigua. Després, tampoc el viatge cap a una missió de la història que et posa la nau (tasca 1114).",
   "storyFreeUntil": 3,
   "_storyPay": "El que dona cada missió de la història a partir de storyFreeUntil+1 (una mica menys del que costa: en acceptar-la t'omplen el dipòsit, i la reserva creix amb els encàrrecs, tasca 1098).",
   "storyPay": 1,
