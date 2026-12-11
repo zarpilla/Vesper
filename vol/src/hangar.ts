@@ -185,8 +185,9 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
     const cost = trip.km * burnRate(tp, n) * trip.load;
     row(t('ui.hangar.card.rows.to'), t('ui.hangar.card.toValue', { place: trip.to, km: trip.km.toLocaleString(LANG, { maximumFractionDigits: 1 }) }));
     // (el viatge que no gasta, ho diu; si gasta, també amb el creuer, que gasta més: tasca 1098)
+    // (a la primera sessió no es diu: volar encara no gasta, i l'aigua no l'ha presentat ningú; tasca 1124)
     const free = !burns(tp, null, false, m.dest ? null : m);
-    row(t('ui.hangar.card.rows.cost'), free ? t('ui.hangar.card.costFree') : t('ui.hangar.card.costValue', { water: tones(cost, LANG), cruise: tones(cost * ECONOMY.cruise, LANG), ship: shipName(n.cls) }));
+    if (tp.next > ECONOMY.storyFreeUntil) row(t('ui.hangar.card.rows.cost'), free ? t('ui.hangar.card.costFree') : t('ui.hangar.card.costValue', { water: tones(cost, LANG), cruise: tones(cost * ECONOMY.cruise, LANG), ship: shipName(n.cls) }));
   }
   row(t('ui.hangar.card.rows.ship'), requestedShip(m));
   const bots = m.slots.filter((x) => x.bot).map((x) => character(x.bot!)?.name ?? x.bot!);
