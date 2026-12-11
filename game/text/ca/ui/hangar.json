@@ -8,6 +8,10 @@
     "log": "Diari",
     "map": "Mapa"
   },
+  "tabsLocked": {
+    "map": "El mapa de la zona només el passen a qui ja vola amb ells. Encara no és el teu cas.",
+    "modules": "Encara no tens cap mòdul per posar a la nau."
+  },
   "effect": {
     "speed": "velocitat",
     "turbo": "turbo",

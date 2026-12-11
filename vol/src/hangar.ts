@@ -359,6 +359,8 @@ export class Hangar {
   /** La nau que es veu en gran: una de teva (id) o una classe de l'estació. */
   private sel: { ship: OwnShip | null; shipCls: string } | null = null;
   private warning: string | null = null;
+  /** Per què la pestanya bloquejada encara no s'obre (en clicar-la). */
+  private lockNote: string | null = null;
   /** La nau triada per al simulador (null: la que pilotes). */
   private simCls: string | null = null;
   isOpen = false;
@@ -469,11 +471,16 @@ export class Hangar {
   /**
    * L'hangar es va obrint a poc a poc (el primer, el del far, només té la nau i el tauler): cada pestanya surt quan
    * serveix, i una conversa de la ràdio la presenta (vegeu game/conversations.json: `module-first`, `simulator`, `tabs`).
-   * La que és oberta (p. ex. el simulador des de «Prova-la al simulador») sempre es veu.
+   * La que és oberta (p. ex. el simulador des de «Prova-la al simulador») sempre es veu, i la que ja ha sortit algun cop
+   * no torna a desaparèixer (`Season.tabsSeen`, tasca 1144).
    */
   private shown(k: Tab): boolean {
+    return k === this.tab || this.ready(k) || !!this.tp.tabsSeen?.includes(k);
+  }
+
+  /** Si la pestanya ja serveix. */
+  private ready(k: Tab): boolean {
     const tp = this.tp, after2 = tp.done.includes('just-in-case');
-    if (k === this.tab) return true;
     switch (k) {
       case 'modules':
         // (o, des que l'aigua compta, si l'estació en ven: tasca 1101)
@@ -489,13 +496,28 @@ export class Hangar {
     }
   }
 
-  /** Les pestanyes que es veuen, en ordre. */
+  /**
+   * La pestanya següent que s'obrirà, que es veu bloquejada perquè faci ganes d'arribar-hi (tasca 1144): només una. El
+   * Mapa surt alhora que el Quadern, el Diari i el Simulador, i és el que es mostra; després, els Mòduls.
+   */
+  private locked(): Tab | null {
+    return (['map', 'modules'] as Tab[]).find((k) => !this.shown(k)) ?? null;
+  }
+
+  /** Les pestanyes que es veuen (i es poden obrir), en ordre: la bloquejada no hi és. */
   private shownTabs(): Tab[] {
     return TABS.map(([k]) => k).filter((k) => this.shown(k));
   }
 
   /** Canvia de pestanya. */
   private goTab(k: Tab) {
+    if (!this.shown(k)) {
+      // (la bloquejada: només diu per què encara no)
+      this.lockNote = t(`ui.hangar.tabsLocked.${k}`);
+      this.render();
+      return;
+    }
+    this.lockNote = null;
     if (k === this.tab) return;
     if (k === 'map') this.beforeMap = this.tab;
     this.tab = k;
@@ -536,6 +558,7 @@ export class Hangar {
     this.tab = tab;
     this.sel = null;
     this.warning = warning;
+    this.lockNote = null;
     this.isOpen = true;
     $('hangar').classList.remove('hidden');
     $('hgname').textContent = stationName(station);
@@ -666,14 +689,31 @@ export class Hangar {
   private render() {
     const tp = this.tp;
     this.renderAccount();
+    const fresh = TABS.map(([k]) => k).filter((k) => this.ready(k) && !tp.tabsSeen?.includes(k));
+    if (fresh.length) {
+      tp.tabsSeen = [...(tp.tabsSeen ?? []), ...fresh];
+      this.save();
+    }
+    const lock = this.locked();
     for (const b of $('hgtabs').children) {
       const k = (b as HTMLElement).dataset.k as Tab;
+      const isLocked = k === lock;
       (b as HTMLElement).setAttribute('aria-selected', String(k === this.tab));
-      (b as HTMLElement).classList.toggle('hidden', !this.shown(k));
+      (b as HTMLElement).classList.toggle('hidden', !this.shown(k) && !isLocked);
+      (b as HTMLElement).classList.toggle('locked', isLocked);
+      if (isLocked) {
+        (b as HTMLElement).setAttribute('aria-disabled', 'true');
+        (b as HTMLElement).title = t(`ui.hangar.tabsLocked.${k}`);
+      } else {
+        (b as HTMLElement).removeAttribute('aria-disabled');
+        (b as HTMLElement).removeAttribute('title');
+      }
     }
     const av = $('hgnotice');
-    av.textContent = this.warning ?? '';
-    av.classList.toggle('hidden', !this.warning);
+    const notice = this.lockNote ?? this.warning;
+    av.textContent = notice ?? '';
+    av.classList.toggle('hidden', !notice);
+    av.classList.toggle('lock', !!this.lockNote);
     const leave = $('hgexit') as HTMLButtonElement;
     const waiting = !!this.converses?.blocking;
     leave.classList.toggle('waiting', waiting);

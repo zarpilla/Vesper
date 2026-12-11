@@ -8,6 +8,10 @@
     "log": "Log",
     "map": "Map"
   },
+  "tabsLocked": {
+    "map": "They only hand the area map to pilots who already fly with them. Not you, not yet.",
+    "modules": "You don't have any modules to fit to your ship yet."
+  },
   "effect": {
     "speed": "speed",
     "turbo": "boost",
