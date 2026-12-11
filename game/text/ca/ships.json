@@ -73,5 +73,11 @@
     "role": "Gran",
     "desc": "La nau grossa de la Confraria: una biga llarga amb sis dipòsits i una mànega. No cap a les plataformes: s'amarra a fora de les estacions.",
     "withArticle": "la Tortuga"
+  },
+  "lammergeier": {
+    "name": "Trencalòs",
+    "role": "D'altura",
+    "desc": "La nau de la Kessel que puja per sobre dels núvols: un cos de gota, un anell que xucla l'aigua dels núvols des de dalt, i dos ventalls de palmes com les ales obertes d'un trencalòs. La vas treure avariada de l'Escuma.",
+    "withArticle": "el Trencalòs"
   }
 }

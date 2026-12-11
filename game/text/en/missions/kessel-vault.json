@@ -4,14 +4,19 @@
   "tagline": "Where does Kessel keep the rain bonds?",
   "acts": {
     "foam": "The Foam",
-    "box": "The box"
+    "box": "The box",
+    "ship": "The Lammergeier"
   },
   "objectives": {
     "sneak": "Get close to the Foam, up to the lookout, without being seen. The patrols carry searchlights",
     "count": "Stay at the lookout while Vet counts the boxes",
     "grab": "Hook the bond box onto your cable",
     "flee": "The guards have seen you. Run with the box and hide among the rocks until they lose you",
-    "carry": "Take the box to the Ferrum lighthouse"
+    "carry": "Take the box to the Ferrum lighthouse",
+    "wreck-back": "Go back to the Foam for the ship. Iri is coming to help",
+    "wreck": "Hook the Lammergeier onto your cable. Iri will keep the guards off you",
+    "wreck-flee": "Run with the Lammergeier and hide among the rocks until they lose you",
+    "wreck-home": "Take the Lammergeier to Rovell"
   },
   "actions": {
     "count": "Vet is counting the boxes"
@@ -23,6 +28,10 @@
     },
     "depot": {
       "name": "The Foam"
+    },
+    "wreck": {
+      "name": "The Lammergeier",
+      "phrase": "the Lammergeier"
     }
   },
   "radio": {
@@ -38,7 +47,19 @@
     "vet-kv-lost": "They've lost you. Now, slowly, to the lighthouse.",
     "mar-kv-got": "Got it. There's room at the lighthouse for one box, and plenty of patience.",
     "iri-kv-done": "No papers, nobody can cash in the rain. The investors will ring Kessel, and Kessel won't know what to say.",
-    "vet-kv-rain": "Maybe it won't rain tomorrow. But it doesn't belong to anybody now."
+    "vet-kv-rain": "Maybe it won't rain tomorrow. But it doesn't belong to anybody now.",
+    "vet-kv-ship": "And something else, at the back, under a tarp: a ship. I've never seen anything like it.",
+    "vet-kv-wreck": "Now, that ship in the Foam. If we leave it there, they'll strip it for parts tomorrow. Shall we go back?",
+    "iri-kv-coming": "I'm coming with you. You tow it, I'll keep the guards off.",
+    "kessel-kv-double": "Double rounds at the Foam. Nobody goes near the Lammergeier.",
+    "iri-kv-there": "I can see it. It's bigger than the box, but it's ours if we're quick.",
+    "kessel-kv-ship": "Alarm! They're taking the Lammergeier! All guards to the Lammergeier!",
+    "vet-kv-wreck-heavy": "It weighs twice what the box did. Don't stop: Iri has your tail.",
+    "iri-kv-lost": "They can't see us now. Off to Rovell, nice and slow. Juana is waiting.",
+    "juana-kv-ship": "Good grief. Get it into the hangar, and don't let anyone outside see it.",
+    "vet-kv-ship-what": "Plates missing, the glass smashed, engines dead. But it's no cargo ship: look at that ring.",
+    "iri-kv-clouds": "Kessel built it to climb above the clouds and drink them from the top. If we ever get it flying, we'll go where nobody else can.",
+    "vet-kv-ship-back": "Back to the Foam for the ship."
   },
   "after": {
     "summary": "Kessel has left the system, but the rain bonds the investors paid for the Dredge with are still in the Foam, its depot in the belt, and there are still guards. First, without being seen, check how many crates there are. Then take one on the cable to the Ferrum lighthouse.",

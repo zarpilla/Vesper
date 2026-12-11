@@ -195,6 +195,27 @@
         "tow"
       ]
     },
+    "lammergeier": {
+      "model": "lammergeier",
+      "cannons": 0,
+      "scale": 0.8,
+      "size": "medium",
+      "radius": 4.4,
+      "flame": 2.2,
+      "speed": 110,
+      "turbo": 230,
+      "acceleration": 70,
+      "turn": 1.8,
+      "roll": 2.6,
+      "shield": 120,
+      "hull": 110,
+      "recharge": 20,
+      "hold": 0,
+      "slots": 2,
+      "abilities": [
+        "clouds"
+      ]
+    },
     "tortoise": {
       "model": "tortoise",
       "cannons": 0,

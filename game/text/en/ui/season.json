@@ -15,7 +15,8 @@
     "shipLicense": "No licence (simulator: {have} of {need} trials with silver)",
     "closed": "Tanker licence: for now, the Guild won't give you one",
     "objective": "First, in the notebook: {title}",
-    "thread": "First, in the notebook: solve the lead “{title}”"
+    "thread": "First, in the notebook: solve the lead “{title}”",
+    "wreck": "Wrecked: nobody in the Guild knows how to fix it yet"
   },
   "stats": {
     "speed": "Speed",
@@ -44,7 +45,8 @@
     "gaps": "Gaps",
     "hose": "Hose",
     "cannons": "Freeze ray",
-    "guns": "Cannons"
+    "guns": "Cannons",
+    "clouds": "Above the clouds"
   },
   "abilityDesc": {
     "tow": "Drags things on a cable (you go slower)",
@@ -56,7 +58,8 @@
     "gaps": "So small it gets through where nothing else fits",
     "hose": "Carries a hose: others can couple to it",
     "cannons": "Freezes guards that fire on you for a few seconds: hold the click to lock one, then let go. On weapons missions, it runs at full power against machines",
-    "guns": "Real cannons: they disable guards that shoot at you (they don't explode: they leave), and break machines and rocks"
+    "guns": "Real cannons: they disable guards that shoot at you (they don't explode: they leave), and break machines and rocks",
+    "clouds": "Climbs above the clouds, where no other ship can hold"
   },
   "act": "act {n} · {title}",
   "cornerName": "Nook · {title}",

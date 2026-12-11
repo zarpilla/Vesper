@@ -16,7 +16,7 @@
  */
 import * as THREE from 'three';
 import type { Conversations } from './converses';
-import { ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, ofShip, newModule } from './flota';
+import { ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, isWreck, ofShip, newModule } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
 import { hasCargo } from './mission';
@@ -24,7 +24,7 @@ import { MISSIONS, missionText, MEDAL_NAME, SIMS, toStation, fromStation, isJob,
 import type { Season } from './partida';
 import { MAX_MARKS } from './partida';
 import { mapToWorld, setMapHover, worldToMap } from './mapa';
-import { shipModel, showCargo } from './ships';
+import { shipModel, showCargo, wreckLook } from './ships';
 import { character, LANG, t, missionKey } from './text';
 import { burnRate, buyModule, buyPaint, buyUpgrade, capacity, donate, donatedAt, donationLevel, ECONOMY, PAINTS, paintColor, shopAt, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
 import { JOBS } from './encarrecs';
@@ -907,11 +907,15 @@ export class Hangar {
     // (la càrrega es veu si l'has de portar: la nau que pilotes, amb una missió acceptada que descarrega, tasca 1106)
     const acc = sel.ship?.id === act.id ? MISSIONS.find((m) => m.id === this.tp.accepted) : undefined;
     const cargo = !!acc && hasCargo(acc.phases);
-    const key = `${c.model}:${modules.join(',')}:${patches.join(',')}:${cargo}:${sel.ship?.paint ?? ''}`;
+    // (una nau avariada que encara no és teva, el Trencalòs: es veu com és, sense plaques ni vidre)
+    const wreck = !sel.ship && isWreck(sel.shipCls) && !hasLicense(this.tp, sel.shipCls);
+    const key = `${c.model}:${modules.join(',')}:${patches.join(',')}:${cargo}:${sel.ship?.paint ?? ''}:${wreck}`;
     if (key !== this.modelKey) {
       this.modelKey = key;
       if (this.model) this.support.remove(this.model);
-      const m = shipModel(c.model, c.scale, c.flame, modules, patches, paintColor(sel.ship)).group;
+      const sm = shipModel(c.model, c.scale, c.flame, modules, patches, paintColor(sel.ship));
+      if (wreck) wreckLook(sm);
+      const m = sm.group;
       showCargo(m, cargo);
       // Que hi càpiga: el mida de la nau a 1 (i la plataforma una mica més gran).
       const bb = new THREE.Box3().setFromObject(m);

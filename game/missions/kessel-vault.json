@@ -5,18 +5,23 @@
   "type": "job",
   "thread": "who-pays",
   "length": "long",
-  "minutes": [6, 10],
+  "minutes": [10, 16],
   "acts": [
     {"id": "foam", "from": "sneak"},
-    {"id": "box", "from": "grab", "radio": ["vet-kv-back"]}
+    {"id": "box", "from": "grab", "radio": ["vet-kv-back"]},
+    {"id": "ship", "from": "wreck-back", "radio": ["vet-kv-ship-back"]}
   ],
   "station": "rovell",
   "meet": "vault-entry",
   "call": ["iri-kv-call"],
   "start": {"place": "vault-entry", "facing": "vault", "radio": ["iri-kv-hello", "vet-kv-quiet"]},
   "ship": {"level": 1, "needs": ["tow"], "maxSize": "medium"},
-  "slots": [{"role": "pilot", "bot": null}],
-  "objects": [{"id": "strongbox", "model": "strongbox", "place": "vault"}, {"id": "depot", "model": "depot", "place": "vault-depot"}],
+  "slots": [{"role": "pilot", "bot": null}, {"role": "helper", "bot": "iri", "joins": "wreck-back", "radio": ["iri-kv-coming"]}],
+  "objects": [
+    {"id": "strongbox", "model": "strongbox", "place": "vault", "until": "wreck-back"},
+    {"id": "depot", "model": "depot", "place": "vault-depot"},
+    {"id": "wreck", "model": "lammergeier-wreck", "place": "vault-wreck"}
+  ],
   "respawn": "vault-entry",
   "phases": [
     {
@@ -29,7 +34,7 @@
       "id": "count",
       "action": "observe",
       "doneWhen": {"measure": "vault-lookout", "seconds": 15},
-      "onEnd": [{"radio": ["vet-kv-count", "iri-kv-box"]}]
+      "onEnd": [{"radio": ["vet-kv-count", "vet-kv-ship", "iri-kv-box"]}]
     },
     {
       "id": "grab",
@@ -49,9 +54,35 @@
       "id": "carry",
       "tow": "strongbox",
       "doneWhen": {"all": [{"zone": "ferrum-beacon", "who": "player"}, {"towing": "strongbox"}]},
+      "onEnd": [{"hide": "strongbox"}, {"radio": ["mar-kv-got", "iri-kv-done", "vet-kv-wreck"]}]
+    },
+    {
+      "id": "wreck-back",
+      "during": [{"at": 8, "radio": ["kessel-kv-double"]}],
+      "doneWhen": {"zone": "vault-lookout", "who": "player"},
+      "onEnd": [{"radio": ["iri-kv-there"]}]
+    },
+    {
+      "id": "wreck",
+      "tow": "wreck",
+      "waves": [{"at": 3, "ships": {"guard": 3}, "from": "vault-guards"}],
+      "during": [{"at": 2, "radio": ["kessel-kv-ship"]}],
+      "doneWhen": {"towing": "wreck"},
+      "onEnd": [{"radio": ["vet-kv-wreck-heavy"]}]
+    },
+    {
+      "id": "wreck-flee",
+      "tow": "wreck",
+      "doneWhen": {"all": [{"towing": "wreck"}, {"hidden": 12}]},
+      "onEnd": [{"radio": ["iri-kv-lost"]}]
+    },
+    {
+      "id": "wreck-home",
+      "tow": "wreck",
+      "doneWhen": {"all": [{"zone": "station-near", "who": "player"}, {"towing": "wreck"}]},
       "end": true,
-      "onEnd": [{"hide": "strongbox"}, {"radio": ["mar-kv-got", "iri-kv-done", "vet-kv-rain"]}]
+      "onEnd": [{"hide": "wreck"}, {"radio": ["juana-kv-ship", "vet-kv-ship-what", "iri-kv-clouds", "vet-kv-rain"]}]
     }
   ],
-  "onEnd": [{"give": {"merit": 3, "module": "long-cable"}}]
+  "onEnd": [{"give": {"merit": 4, "module": "long-cable"}}]
 }

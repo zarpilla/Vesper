@@ -24,7 +24,7 @@ import { Hose } from './manega';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
 import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
 import { MissionRunner, findCond } from './mission';
-import type { Target, Phase, MissionHost, Mission, Mover, Choice } from './mission';
+import type { Target, Phase, MissionHost, Mission, Mover, Choice, Slot } from './mission';
 import { loadModels, release } from './models';
 import { MISSIONS, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass } from './partida';
 import { Conversations, due } from './converses';
@@ -224,6 +224,12 @@ interface PatrolGroup {
 }
 
 const BOTS = ['iri', 'vet', 'juana'];
+/** On vola cada bot, respecte de la jugadora (x a la dreta, z endavant és negatiu). */
+const BOT_SLOTS: Record<string, THREE.Vector3> = {
+  iri: new THREE.Vector3(28, 3, -10),
+  vet: new THREE.Vector3(-28, 3, -10),
+  juana: new THREE.Vector3(0, 8, -45),
+};
 /** Quants segons apaga els motors d'una guarda el fibló de la Vespa. */
 const STING_S = 10;
 /** A quina distància d'una xucladora se li pot tapar la boca. */
@@ -1009,7 +1015,11 @@ class Game {
       }
       if (a.near) this.world.places[a.near] = { pos: ship.pos, radius: 160 };
     }
+    // (una missió que es reprèn a mig fer: els objectes que ja no hi són, no hi surten)
+    const startAt = m.acts?.[TEST === m ? TEST_ACT : TEST ? 0 : actOf(season, m)]?.from;
+    const startPhase = startAt ? m.phases.findIndex((f) => f.id === startAt) : 0;
     for (const o of m.objects ?? []) {
+      if (o.until && startPhase >= m.phases.findIndex((f) => f.id === o.until)) continue;
       const obj = objectModel(o.model);
       obj.position.copy(this.world.places[o.place]!.pos);
       this.world.scene.add(obj);
@@ -1086,30 +1096,9 @@ class Game {
       this.input.holdMouse();
     } else this.countdownUntil = 0;
     p.cruising = false;
-    const slots: Record<string, THREE.Vector3> = {
-      iri: new THREE.Vector3(28, 3, -10),
-      vet: new THREE.Vector3(-28, 3, -10),
-      juana: new THREE.Vector3(0, 8, -45),
-    };
     const guideRoute = m.phases.find((f) => f.rings)?.rings;
     const look = p.pos.clone().addScaledVector(p.forward(), 100);
-    for (const c of m.slots) {
-      if (!c.bot || !BOTS.includes(c.bot)) continue;
-      const nameText = character(c.bot)?.name ?? c.bot;
-      const ship = makeShip(c.ship ? t('ui.game.botShip', { ship: t(`ships.${c.ship}.name`), name: nameText }) : nameText, (c.ship ?? c.bot) as Kind, 'junta', m.ship.level);
-      // La guia surt una mica davant, per marcar el camí (si és la Cantimplora, d'on acabes de sortir, més lluny).
-      const slot = c.role === 'guide' ? new THREE.Vector3(10, 4, c.ship === 'cantimplora' ? -90 : -70) : slots[c.bot]!;
-      ship.brain =
-        c.role === 'guide' && guideRoute && this.world.routes[guideRoute]
-          ? new GuideBrain(this.world.routes[guideRoute]!)
-          : c.follow === 'phase'
-            ? new PhaseGuideBrain(() => this.phaseTarget())
-            : new EscortBrain(slot);
-      ship.place(slot.clone().applyQuaternion(p.obj.quaternion).add(p.pos), look);
-      ship.speed = 40;
-      this.addShip(ship);
-      this.bots.set(c.bot, { ship, role: c.role, back: null });
-    }
+    for (const c of m.slots) if (!c.joins) this.spawnBot(c, m, guideRoute, look);
     this.buildCrew(m);
     $('beaconbox').classList.toggle('hidden', !this.withSiphons(m));
     // Una missió llarga a mitges es reprèn a l'acte on s'havia deixat: els blancs que ja s'hi havien destruït, ho estan.
@@ -1810,8 +1799,45 @@ class Game {
     });
   }
 
+  /** Un bot de la tripulació: la seva nau, al seu lloc al costat de la jugadora (o, si arriba més tard, `far` enrere). */
+  private spawnBot(c: Slot, m: Mission, guideRoute: string | undefined, look: THREE.Vector3, far = 0) {
+    if (!c.bot || !BOTS.includes(c.bot)) return;
+    const p = this.player;
+    const nameText = character(c.bot)?.name ?? c.bot;
+    const ship = makeShip(c.ship ? t('ui.game.botShip', { ship: t(`ships.${c.ship}.name`), name: nameText }) : nameText, (c.ship ?? c.bot) as Kind, 'junta', m.ship.level);
+    // La guia surt una mica davant, per marcar el camí (si és la Cantimplora, d'on acabes de sortir, més lluny).
+    const slot = c.role === 'guide' ? new THREE.Vector3(10, 4, c.ship === 'cantimplora' ? -90 : -70) : BOT_SLOTS[c.bot]!;
+    ship.brain =
+      c.role === 'guide' && guideRoute && this.world.routes[guideRoute]
+        ? new GuideBrain(this.world.routes[guideRoute]!)
+        : c.follow === 'phase'
+          ? new PhaseGuideBrain(() => this.phaseTarget())
+          : new EscortBrain(slot);
+    ship.place(slot.clone().applyQuaternion(p.obj.quaternion).add(p.pos), look);
+    ship.speed = 40;
+    this.addShip(ship);
+    this.bots.set(c.bot, { ship, role: c.role, back: null });
+    if (far) ship.place(ship.pos.clone().addScaledVector(p.forward(), -far), look);
+  }
+
+  /** Els bots que arriben a mitja missió (`Slot.joins`): quan comença la seva fase, els crides i vénen (tasca 953). */
+  private joinBots() {
+    const m = this.missionDef, r = this.mission;
+    if (!m || !r || r.done) return;
+    for (const c of m.slots) {
+      if (!c.joins || !c.bot || this.bots.has(c.bot)) continue;
+      const at = m.phases.findIndex((f) => f.id === c.joins);
+      if (at < 0 || r.phase < at) continue;
+      const p = this.player;
+      this.spawnBot(c, m, undefined, p.pos.clone().addScaledVector(p.forward(), 100), 260);
+      if (c.radio) this.radio.say(c.radio);
+      this.buildCrew(m);
+    }
+  }
+
   private buildCrew(m: Mission | null) {
-    const cad = m?.slots ?? [{ role: 'pilot', bot: null }];
+    // (els que arriben més tard, quan hi són)
+    const cad = (m?.slots ?? [{ role: 'pilot', bot: null }]).filter((c: Slot) => !c.joins || (c.bot && this.bots.has(c.bot)));
     $('crew').innerHTML = cad
       .map((c) => `<div id="crew-${c.bot ?? 'tu'}"><span class="dot" style="--k:${c.bot ? character(c.bot)?.color : '#ffffff'}"></span><b>${ROLES[c.role] ?? c.role}</b><span>${c.bot ? character(c.bot)?.name : t('ui.game.you')}</span>${c.role === 'shield' ? `<em>${t('ui.game.crewShield')}</em>` : ''}</div>`)
       .join('');
@@ -2381,6 +2407,7 @@ class Game {
     this.updateBots();
     this.updateCapsule();
     if (this.mission && this.completedAt === null) this.mission.update(dt);
+    this.joinBots();
     // El viatge: en arribar al lloc de la missió que ve, comença.
     if (this.trip && p.alive && !TEST) {
       const l = this.world.places[this.meet(this.trip)];

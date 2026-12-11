@@ -28,10 +28,11 @@ import drassanaUrl from '../../models/drassana.glb?url';
 import torreUrl from '../../models/torre.glb?url';
 import corbUrl from '../../models/corb.glb?url';
 import roquesUrl from '../../models/roques.glb?url';
+import trencalosUrl from '../../models/trencalos.glb?url';
 
 const URLS = { gull: bessonaUrl, siphon: xucladoraUrl, siphonMother: xucladoraMareUrl, guard: guardaUrl, guardChaser: guardaEscarabatUrl, guardLeader: guardaMartellUrl, guardRam: guardaArietUrl,
   beacon: farUrl, cantimplora: cantimploraUrl, station: estacioUrl, draga: dragaUrl,
-  swift: falziaUrl, seed: llavorUrl, owl: mussolUrl, mule: mulaUrl, stork: cigonyaUrl, beetle: escarabatUrl, wasp: vespaUrl, tortoise: tortugaUrl, shipyard: drassanaUrl, tower: torreUrl, cormorant: corbUrl, rocks: roquesUrl };
+  swift: falziaUrl, seed: llavorUrl, owl: mussolUrl, mule: mulaUrl, stork: cigonyaUrl, beetle: escarabatUrl, wasp: vespaUrl, tortoise: tortugaUrl, shipyard: drassanaUrl, tower: torreUrl, cormorant: corbUrl, rocks: roquesUrl, lammergeier: trencalosUrl };
 export type ModelName = keyof typeof URLS;
 
 const loaded = new Map<ModelName, THREE.Object3D>();

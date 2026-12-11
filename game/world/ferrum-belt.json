@@ -20,6 +20,7 @@
     "tank-path": {"pos": [-1165, -110, -105], "radius": 130},
     "vault": {"pos": [1204, -80, 462], "radius": 40},
     "vault-depot": {"pos": [1232, -84, 482], "radius": 30},
+    "vault-wreck": {"pos": [1168, -92, 508], "radius": 40},
     "vault-guards": {"pos": [1204, -60, 462], "radius": 220},
     "vault-lookout": {"pos": [1054, -40, 422], "radius": 45},
     "vault-entry": {"pos": [1500, -40, -150], "radius": 60},
@@ -105,7 +106,7 @@
       "place": "vault-rocks",
       "flatten": 0.6,
       "seed": 9061,
-      "avoid": [{"place": "vault", "r": 60}, {"place": "vault-depot", "r": 50}, {"place": "vault-lookout", "r": 45}, {"place": "vault-entry", "r": 80}],
+      "avoid": [{"place": "vault", "r": 60}, {"place": "vault-depot", "r": 50}, {"place": "vault-wreck", "r": 50}, {"place": "vault-lookout", "r": 45}, {"place": "vault-entry", "r": 80}],
       "big": {"chance": 0.35, "min": 20, "range": 18},
       "small": {"min": 6, "range": 10}
     },

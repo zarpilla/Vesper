@@ -64,6 +64,13 @@
           "sim-tow",
           "sim-targets"
         ]
+      },
+      {
+        "ship": "lammergeier",
+        "closed": true,
+        "after": "kessel-vault",
+        "wreck": true,
+        "lock": "wreck"
       }
     ],
     "background": "rovell.jpg",

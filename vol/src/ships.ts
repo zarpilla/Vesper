@@ -136,6 +136,31 @@ export function shipModel(model: ModelName, scale: number, flame: number, module
   return m;
 }
 
+/**
+ * Una nau avariada (el Trencalòs, tasca 953): sense les plaques del cos (`placa*`) ni el vidre de la cabina (`vidre*`),
+ * els motors apagats, i tot més fosc i socarrimat.
+ */
+export function wreckLook(m: Model) {
+  for (const e of m.engines) e.visible = false;
+  const done = new Map<THREE.Material, THREE.Material>();
+  m.group.traverse((o) => {
+    if (o.name.startsWith('placa') || o.name.startsWith('vidre')) o.visible = false;
+    const mesh = o as THREE.Mesh;
+    const mm = mesh.material as THREE.MeshStandardMaterial | undefined;
+    if (!mesh.isMesh || !mm?.color) return;
+    let x = done.get(mm);
+    if (!x) {
+      const n = mm.clone();
+      n.color.multiplyScalar(0.55);
+      n.roughness = Math.min(1, n.roughness + 0.3);
+      if (n.emissive) n.emissiveIntensity *= 0.15;
+      keepWeather(mm, n);
+      done.set(mm, (x = n));
+    }
+    mesh.material = x;
+  });
+}
+
 /** La càrrega que es veu (els contenidors de la Mula, les peces `cont*` del model): només quan en porta (tasca 1106). */
 export function showCargo(obj: THREE.Object3D, on: boolean) {
   obj.traverse((o) => {
@@ -936,6 +961,17 @@ export class PhaseGuideBrain implements Brain {
 /** Els objectes de les missions que hi ha a l'espai: en Sis (una extractora petita de la Draga, avariada). */
 export function objectModel(name: string): THREE.Group {
   const g = new THREE.Group();
+  if (name === 'lammergeier-wreck') {
+    // El Trencalòs avariat de l'Escuma, per remolcar (tasca 953). (Inclinat: va a la deriva.)
+    const c = (fleetJson as { ships: Record<string, { scale: number; flame: number }> }).ships.lammergeier!;
+    const m = modelBlender('lammergeier', c.scale, '#ffb27a', c.flame);
+    if (m) {
+      wreckLook(m);
+      m.group.rotation.set(0.25, 0.6, 0.35);
+      g.add(m.group);
+      return g;
+    }
+  }
   if (name === 'sis') {
     const m = instance('siphon', { draga: '#6b6478', draga2: '#8a8296' });
     if (m) {

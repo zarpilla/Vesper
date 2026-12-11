@@ -14,8 +14,11 @@ import type { Spec } from './ships';
 
 export type Size = 'small' | 'medium' | 'large';
 
-/** Què sap fer una nau: `tow` (cable), `strong-tow` (remolca sense frenar), `cargo` (bodega gran), `heal`, `stealth`, `sting`, `gaps`, `hose`. */
-export type Ability = 'tow' | 'strong-tow' | 'cargo' | 'heal' | 'stealth' | 'sting' | 'gaps' | 'hose' | 'cannons' | 'guns';
+/**
+ * Què sap fer una nau: `tow` (cable), `strong-tow` (remolca sense frenar), `cargo` (bodega gran), `heal`, `stealth`,
+ * `sting`, `gaps`, `hose`; `clouds`, pujar per sobre dels núvols (el Trencalòs: a la temporada 2).
+ */
+export type Ability = 'tow' | 'strong-tow' | 'cargo' | 'heal' | 'stealth' | 'sting' | 'gaps' | 'hose' | 'cannons' | 'guns' | 'clouds';
 
 export interface ShipClass {
   model: ModelName;
@@ -76,9 +79,10 @@ export interface StationDef {
    * Les naus de la flota de l'estació. `license`: les proves del simulador que s'han de fer amb aquella nau, amb plata
    * o or, per tenir-ne la llicència (sense, la tens des del principi). Sense llicència, una nau només es pot pilotar al
    * simulador. `closed`: una llicència que (de moment) no es pot aconseguir: la nau es veu a l'hangar però no es pot
-   * pilotar, ni al simulador.
+   * pilotar, ni al simulador. `after`: no hi és fins que has fet aquesta missió. `wreck`: es veu avariada (sense plaques
+   * ni vidre). `lock`: el motiu, si no és el de sempre (`ui.season.locked.<lock>`).
    */
-  ships: { ship: string; license?: string[]; closed?: boolean }[];
+  ships: { ship: string; license?: string[]; closed?: boolean; after?: string; wreck?: boolean; lock?: string }[];
   /**
    * El fons de l'hangar (game/hangars/<fons>): un render de l'estació per dins, amb la plataforma buida (la nau en 3D
    * s'hi posa al damunt). `focus`: quina part de la imatge es veu quan la pantalla és més estreta (0–100, per defecte 30).
@@ -218,6 +222,7 @@ export const ABILITY: Record<Ability, string> = {
   hose: t('ui.season.ability.hose'),
   cannons: t('ui.season.ability.cannons'),
   guns: t('ui.season.ability.guns'),
+  clouds: t('ui.season.ability.clouds'),
 };
 
 export const ABILITY_DESC: Record<Ability, string> = {
@@ -231,6 +236,7 @@ export const ABILITY_DESC: Record<Ability, string> = {
   hose: t('ui.season.abilityDesc.hose'),
   cannons: t('ui.season.abilityDesc.cannons'),
   guns: t('ui.season.abilityDesc.guns'),
+  clouds: t('ui.season.abilityDesc.clouds'),
 };
 
 /** El nom d'una classe (game/textos: `nau.<classe>`). */
@@ -255,6 +261,11 @@ export function licenseSims(cls: string): string[] {
 /** Si la llicència d'una classe és tancada: no es pot aconseguir (vegeu `StationDef.ships`). */
 export function licenseClosed(cls: string): boolean {
   return Object.values(STATIONS).some((e) => e.ships.some((x) => x.ship === cls && x.closed));
+}
+
+/** Si una classe es veu avariada a l'hangar (vegeu `StationDef.ships`). */
+export function isWreck(cls: string): boolean {
+  return Object.values(STATIONS).some((e) => e.ships.some((x) => x.ship === cls && x.wreck));
 }
 
 /** L'estació d'una plataforma (null si no és de cap estació). */

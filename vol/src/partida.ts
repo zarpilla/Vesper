@@ -338,10 +338,10 @@ export function stationShips(tp: Season, station: string): { cls: string; lock: 
   const e = STATIONS[station];
   if (!e) return [];
   return e.ships
-    .filter((x) => CLASSES[x.ship] && !tp.fleet.some((n) => n.cls === x.ship && n.at !== 'draga'))
+    .filter((x) => CLASSES[x.ship] && !tp.fleet.some((n) => n.cls === x.ship && n.at !== 'draga') && (!x.after || tp.done.includes(x.after)))
     .map((x) => ({
       cls: x.ship,
-      lock: hasLicense(tp, x.ship) ? null : x.closed ? t('ui.season.locked.closed') : t('ui.season.locked.shipLicense', { have: licenseDone(tp, x.ship).length, need: licenseSims(x.ship).length }),
+      lock: hasLicense(tp, x.ship) ? null : x.closed ? t(`ui.season.locked.${x.lock ?? 'closed'}`) : t('ui.season.locked.shipLicense', { have: licenseDone(tp, x.ship).length, need: licenseSims(x.ship).length }),
     }));
 }
 

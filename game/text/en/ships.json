@@ -73,5 +73,11 @@
     "role": "Heavy",
     "desc": "The Guild's big ship: a long beam with six tanks and a hose. Too big for the pads: she moors outside stations.",
     "withArticle": "the Tortoise"
+  },
+  "lammergeier": {
+    "name": "Lammergeier",
+    "role": "High-altitude",
+    "desc": "Kessel's ship that climbs above the clouds: a teardrop hull, a ring that drinks the clouds' water from above, and two fans of vanes like a lammergeier's open wings. You dragged it out of the Foam, wrecked.",
+    "withArticle": "the Lammergeier"
   }
 }

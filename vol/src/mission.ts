@@ -143,6 +143,8 @@ export interface MissionObject {
   name: string;
   /** Com se'n parla en una frase («en Sis»); si no hi és, el nom. */
   phrase?: string;
+  /** Ja no hi és si la missió es reprèn en aquesta fase o més enllà (la caixa, ja lliurada, tasca 953). */
+  until?: string;
 }
 
 /**
@@ -265,6 +267,12 @@ export interface Slot {
   follow?: 'phase';
   /** La guia: el que diu per ràdio quan la jugadora s'ha perdut i la torna a anar a buscar. */
   lost?: string;
+  /**
+   * El bot no hi és des del principi: el crides per ràdio i arriba quan comença aquesta fase (o si la missió es reprèn
+   * més enllà). `radio`: el que es diu quan el crides (tasca 953: l'Iri et guarda l'esquena mentre remolques).
+   */
+  joins?: string;
+  radio?: string[];
 }
 
 export interface Mission {

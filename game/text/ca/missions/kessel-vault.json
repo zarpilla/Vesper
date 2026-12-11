@@ -4,14 +4,19 @@
   "tagline": "On guarda la Kessel els pagarés de pluja?",
   "acts": {
     "foam": "L'Escuma",
-    "box": "La caixa"
+    "box": "La caixa",
+    "ship": "El Trencalòs"
   },
   "objectives": {
     "sneak": "Acosta't a l'Escuma fins al mirador sense que et vegin. Les patrulles porten llanterna",
     "count": "Queda't al mirador mentre la Vet compta les caixes",
     "grab": "Enganxa la caixa dels pagarés al cable",
     "flee": "Les guardes t'han vist. Fuig amb la caixa i amaga't entre les roques fins que et perdin",
-    "carry": "Porta la caixa fins al far de Ferrum"
+    "carry": "Porta la caixa fins al far de Ferrum",
+    "wreck-back": "Torna a l'Escuma a buscar la nau. L'Iri ve a ajudar-te",
+    "wreck": "Enganxa el Trencalòs al cable. L'Iri t'aparta les guardes",
+    "wreck-flee": "Fuig amb el Trencalòs i amaga't entre les roques fins que et perdin",
+    "wreck-home": "Porta el Trencalòs a Rovell"
   },
   "actions": {
     "count": "La Vet compta les caixes"
@@ -23,6 +28,10 @@
     },
     "depot": {
       "name": "L'Escuma"
+    },
+    "wreck": {
+      "name": "El Trencalòs",
+      "phrase": "el Trencalòs"
     }
   },
   "radio": {
@@ -38,7 +47,19 @@
     "vet-kv-lost": "T'han perdut. Ara, a poc a poc, cap al far.",
     "mar-kv-got": "Ja la tinc. Al far hi ha lloc per a una caixa, i molta paciència.",
     "iri-kv-done": "Sense papers, ningú no pot cobrar la pluja. Els inversors trucaran a la Kessel, i la Kessel no sabrà què dir.",
-    "vet-kv-rain": "Potser no plourà demà. Però ja no és de ningú."
+    "vet-kv-rain": "Potser no plourà demà. Però ja no és de ningú.",
+    "vet-kv-ship": "I una altra cosa, al fons, sota una lona: una nau. No n'havia vist mai cap de semblant.",
+    "vet-kv-wreck": "I ara, aquella nau de l'Escuma. Si la deixem allà, demà la desmunten per peces. Hi tornem?",
+    "iri-kv-coming": "Vinc amb tu. Tu remolca-la, que jo t'aparto les guardes.",
+    "kessel-kv-double": "Ronda doble a l'Escuma. Que ningú no s'acosti al Trencalòs.",
+    "iri-kv-there": "Ja la veig. És més grossa que la caixa, però és nostra si ens afanyem.",
+    "kessel-kv-ship": "Alarma! S'enduen el Trencalòs! Totes les guardes al Trencalòs!",
+    "vet-kv-wreck-heavy": "Pesa el doble que la caixa. No et paris: l'Iri et guarda la cua.",
+    "iri-kv-lost": "Ja no ens veuen. Cap a Rovell, a poc a poc. La Juana ens hi espera.",
+    "juana-kv-ship": "Mare meva. Feu-la entrar a l'hangar, i que no la vegi ningú de fora.",
+    "vet-kv-ship-what": "Li falten plaques, té el vidre rebentat i els motors morts. Però no és cap nau de càrrega: mira aquell anell.",
+    "iri-kv-clouds": "La Kessel la va fer per pujar per sobre dels núvols i xuclar-los des de dalt. Si mai la fem volar, arribarem on no arriba ningú.",
+    "vet-kv-ship-back": "Tornem a l'Escuma per la nau."
   },
   "after": {
     "summary": "La Kessel ha marxat del sistema, però els pagarés de pluja amb què els inversors pagaven la Draga encara són a l'Escuma, el seu dipòsit del cinturó, i encara hi ha guardes. Primer, sense que et vegin, mira quantes caixes hi ha. Després, endú-te'n una al cable fins al far de Ferrum.",
