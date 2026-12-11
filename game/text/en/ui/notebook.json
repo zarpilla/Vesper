@@ -54,5 +54,11 @@
   "threads": "Leads",
   "thread": "Lead",
   "threadSolved": "Solved",
-  "threadNext": "Hint"
+  "threadNext": "Hint",
+  "locks": "Closed places · open: {n} of {total}",
+  "lock": {
+    "open": "Open",
+    "pass": "Open to this ship",
+    "closed": "Closed"
+  }
 }

@@ -1,0 +1,85 @@
+{
+  "draga": {
+    "name": "The Draga",
+    "why": "Kessel guards it closely: get near without a Brotherhood mission and they stop you and take your ship.",
+    "how": "Story missions take you there, with a plan. To roam around it on your own you'd need a Kessel ship: nobody looks twice at theirs.",
+    "howAfter": "The Lammergeier is a Kessel ship, and it's yours now. Once Vet has fixed it (season 2), you'll roam around the Draga unseen.",
+    "prompt": "The Draga · get closer and Kessel takes your ship",
+    "passPrompt": "The Draga · in the Lammergeier, they take you for one of theirs",
+    "radio": {
+      "vet-lk-draga-1": "Hey, that's the Draga. Get close without a plan and Kessel takes the ship. And I fixed that ship myself.",
+      "iri-lk-draga-2": "We'll come back, with a mission and a plan. To roam around it our own way we'd need a Kessel ship: nobody looks at theirs.",
+      "kessel-lk-draga": "Brotherhood vessel: you are inside the Draga zone. Cut your engines. Your vessel now belongs to Kessel. Thank you for your cooperation.",
+      "vet-lk-draga-pass": "In the Lammergeier they take us for one of theirs. Don't wave at anyone."
+    }
+  },
+  "reef": {
+    "name": "The Grey Moon reef",
+    "state": "Guarded",
+    "why": "Kessel has put patrols with lanterns there. If they see you, they call it in and hunt you; if they destroy you, they take your ship.",
+    "how": "In the Owl (matte and dark) the lanterns barely see you: you tiptoe through. In any other ship, keep rocks between you; if they see you, run for a station.",
+    "howAfter": "After «The Pass» there are fewer patrols. In the Owl you still tiptoe through.",
+    "prompt": "Grey Moon reef · patrols with lanterns: hide among the rocks",
+    "passPrompt": "Grey Moon reef · in the Owl, the lanterns barely see you",
+    "radio": {
+      "vet-lk-reef-1": "See those moving lights? Kessel patrols, with lanterns. If they catch you in the beam, they call it in.",
+      "vet-lk-reef-2": "In this ship, keep to the rocks and go slow. In the Owl we'd tiptoe through: it's matte and dark, nobody lights it up.",
+      "vet-lk-reef-pass": "In the Owl the lanterns can't find us. Still, don't fly right under their noses."
+    }
+  },
+  "corner-reef": {
+    "name": "The Reef corner",
+    "why": "A rusty hatch blocks the way into the corner.",
+    "how": "The Wasp's sting opens it. The Wasp is at Dock 7: you get its licence by passing its simulator tests.",
+    "prompt": "A rusty hatch blocks the corner · the Wasp's sting would open it",
+    "radio": {
+      "vet-lk-creef-1": "That hatch hasn't opened in years. With the Wasp, one sting on the lock and it'd swing open.",
+      "vet-lk-creef-pass": "Sting the hatch and it's open. Give the Wasp a hug from me."
+    }
+  },
+  "helix": {
+    "name": "The Helix gates",
+    "why": "Helix's atmosphere is so thick here that it shakes the ship and spits it back out.",
+    "how": "You need an atmosphere shield on the ship. The Rubble corner, on the Tepid Moon, has one as its prize.",
+    "prompt": "Helix's atmosphere spits you out · you need an atmosphere shield on the ship",
+    "open": "You have the atmosphere shield: fit it in the hangar and Helix will let you through.",
+    "radio": {
+      "vet-lk-helix-1": "Feel that? Helix's atmosphere. It's so thick here it spits us out like a pip.",
+      "iri-lk-helix-2": "We won't get in without an atmosphere shield. The old Brotherhood made them: the Rubble corner, on the Tepid Moon, keeps one.",
+      "vet-lk-helix-pass": "Atmosphere shield ready. Helix lets us through now. Hold on, it still blows.",
+      "vet-lk-helix-open": "That's an atmosphere shield! Fit it in the hangar and Helix won't spit us out any more."
+    }
+  },
+  "corner-helix": {
+    "name": "The Whirl",
+    "why": "The course is so long no ordinary ship makes it in time.",
+    "how": "Only the Swift is fast enough. It's at Ferrum Lighthouse.",
+    "prompt": "The Whirl is too long · only the Swift makes it in time",
+    "radio": {
+      "vet-lk-chelix-1": "This corner is for ships in a hurry. In this one we wouldn't make it with the wind behind us. The Swift would.",
+      "vet-lk-chelix-pass": "The Swift's itching to run. Go on."
+    }
+  },
+  "tebia-surface": {
+    "name": "The Tepid Moon's surface",
+    "why": "The Tepid Moon's clouds won't let you see where to land.",
+    "how": "The people of Alena can guide you down to the village. Do «Water for Alena», on the Rust Station board.",
+    "prompt": "The clouds won't let you see where to land · do «Water for Alena» (Rust Station)",
+    "open": "The Tepid Moon is open: Alena will guide you through the clouds.",
+    "radio": {
+      "vet-lk-tebia-1": "I wouldn't go down blind. Under those clouds you don't know where the ground is until you hit it.",
+      "iri-lk-tebia-2": "Alena knows where the landing pad is. If we bring them water, they'll guide us down: the job's on the Rust Station board.",
+      "vet-lk-tebia-open": "Alena will guide us through the clouds. We can go down to the Tepid Moon whenever we like now."
+    }
+  },
+  "tebia-light": {
+    "name": "The Tepid Lighthouse",
+    "why": "The lighthouse battery is dead, and a new one won't fit in a small ship.",
+    "how": "The Mule carries the battery up in its hold. There's one at Rust Station and one at Alena.",
+    "prompt": "The lighthouse won't light: the battery's dead · the Mule could bring a new one",
+    "radio": {
+      "vet-lk-tlight-1": "This lighthouse's battery is dead. A new one weighs a ton: we need the Mule to haul it up.",
+      "vet-lk-tlight-pass": "New battery in the Mule's hold. Dock and I'll plug it in."
+    }
+  }
+}

@@ -43,6 +43,8 @@ export interface ControlJ {
   id: string;
   posts: string[];
   guards: number;
+  /** Després d'una missió, menys guardes (l'escull de la Gris, després d'«El pas»: tasca 1112). */
+  fewer?: { after: string; guards: number };
 }
 
 /** Una tempesta de pols: cada `every` segons, durant `lasts`, al lloc `place`. Hi tapa la vista i l'escàner. */
@@ -90,6 +92,9 @@ export const shown = (x: { when?: State }) => !x.when || Object.entries(x.when).
 
 /** On és ara un control: un dels seus llocs, que canvia a cada missió feta. */
 export const controlPost = (c: ControlJ, tp: Season) => c.posts[tp.done.length % c.posts.length]!;
+
+/** Quantes guardes té ara un control. */
+export const controlGuards = (c: ControlJ, tp: Season) => (c.fewer && tp.done.includes(c.fewer.after) ? c.fewer.guards : c.guards);
 
 /** Si una tempesta bufa ara (segons el rellotge del joc). */
 export const stormOn = (s: StormJ, now: number) => (now + (s.offset ?? 0)) % s.every < s.lasts;

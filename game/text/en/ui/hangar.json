@@ -24,7 +24,8 @@
     "scan": "scanner range",
     "percent": "{sign}{pct}% {stat}",
     "hold": "+{n} container",
-    "separator": " · "
+    "separator": " · ",
+    "atmosphere": "withstands Helix's atmosphere"
   },
   "request": {
     "or": " or ",
@@ -170,7 +171,7 @@
   },
   "map": {
     "title": "The system",
-    "legend": "Seen from above · each square, 2 km · ? signal · ○ nook · ▲ lighthouse (light it and the fog lifts) · 7, M or Back closes it",
+    "legend": "Seen from above · each square, 2 km · ? signal · ○ nook · ▲ lighthouse (light it and the fog lifts) · padlock: closed place (the notebook says what you need) · 7, M or Back closes it",
     "aria": "The system map: the planets, the stations and the work there, where you are, where the mission goes and where your ships are"
   },
   "marks": {

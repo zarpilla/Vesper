@@ -65,6 +65,8 @@ export interface Module {
   cannons?: number;
   /** Fins on capta l'escàner (els «?» i les coses dels objectius). */
   scan?: number;
+  /** Aguanta les atmosferes denses (Hèlix): obre el pany de les portes d'Hèlix (tasca 1112). */
+  atmosphere?: number;
   /** Com es veu a la nau: la peça d'un altre mòdul (els que són variants d'un altre; per defecte, la seva). */
   look?: string;
 }

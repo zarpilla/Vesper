@@ -1,0 +1,85 @@
+{
+  "draga": {
+    "name": "La Draga",
+    "why": "La Kessel la vigila de prop: si t'hi acostes sense una missió de la Confraria, t'aturen i et prenen la nau.",
+    "how": "Les missions de la història t'hi porten, amb un pla. Per voltar-hi pel teu compte et caldria una nau de la Kessel: les seves no les mira ningú.",
+    "howAfter": "El Trencalòs és una nau de la Kessel, i ara és teu. Quan la Vet l'hagi arreglat (temporada 2), podràs voltar per la Draga sense que et mirin.",
+    "prompt": "La Draga · si t'hi acostes, la Kessel et pren la nau",
+    "passPrompt": "La Draga · amb el Trencalòs, et prenen per una de les seves",
+    "radio": {
+      "vet-lk-draga-1": "Ep, que això és la Draga. Si t'hi acostes sense un pla, la Kessel ens pren la nau. I la nau l'he arreglada jo.",
+      "iri-lk-draga-2": "Hi tornarem, amb una missió i un pla. Per voltar-hi a la nostra ens caldria una nau de la Kessel: les seves no les mira ningú.",
+      "kessel-lk-draga": "Nau de la Confraria: és dins la zona de la Draga. Aturi els motors. La seva nau passa a ser propietat de la Kessel. Gràcies per la col·laboració.",
+      "vet-lk-draga-pass": "Amb el Trencalòs ens prenen per una de les seves. No saludis ningú."
+    }
+  },
+  "reef": {
+    "name": "L'escull de la Gris",
+    "state": "Vigilat",
+    "why": "La Kessel hi ha posat patrulles amb llanterna. Si et veuen, avisen i et cacen; si et destrueixen, et prenen la nau.",
+    "how": "Amb el Mussol (mat i fosc) les llanternes gairebé no et veuen: hi passes de puntetes. Amb una altra nau, posa roques entremig; si et veuen, fuig cap a una estació.",
+    "howAfter": "Després d'«El pas» hi ha menys patrulles. Amb el Mussol encara hi passes de puntetes.",
+    "prompt": "Escull de la Gris · patrulles amb llanterna: amaga't entre les roques",
+    "passPrompt": "Escull de la Gris · amb el Mussol, les llanternes gairebé no et veuen",
+    "radio": {
+      "vet-lk-reef-1": "Veus aquelles llums que es mouen? Patrulles de la Kessel, amb llanterna. Si t'enfoquen, avisen.",
+      "vet-lk-reef-2": "Amb aquesta nau, entre les roques i a poc a poc. Amb el Mussol passaríem de puntetes: és mat i fosc, no l'enfoca ningú.",
+      "vet-lk-reef-pass": "Amb el Mussol, les llanternes no ens troben. Però no els passis per davant del nas, eh."
+    }
+  },
+  "corner-reef": {
+    "name": "El racó de l'escull",
+    "why": "Una comporta rovellada tanca l'entrada del racó.",
+    "how": "El fibló de la Vespa l'obre. La Vespa és al Moll 7: en tens la llicència quan fas les seves proves al simulador.",
+    "prompt": "Una comporta rovellada tanca el racó · el fibló de la Vespa l'obriria",
+    "radio": {
+      "vet-lk-creef-1": "Aquesta comporta fa anys que no s'obre. Amb la Vespa, una picada de fibló al pany i s'obriria sola.",
+      "vet-lk-creef-pass": "Fibló a la comporta i ja és oberta. Una abraçada per a la Vespa."
+    }
+  },
+  "helix": {
+    "name": "Les portes d'Hèlix",
+    "why": "L'atmosfera d'Hèlix hi és tan densa que sacseja la nau i l'escup enfora.",
+    "how": "Cal un escut d'atmosfera a la nau. El racó de la runa, a la Lluna Tèbia, en té un de premi.",
+    "prompt": "L'atmosfera d'Hèlix t'escup enfora · cal un escut d'atmosfera a la nau",
+    "open": "Ja tens l'escut d'atmosfera: posa'l a la nau, a l'hangar, i Hèlix et deixarà passar.",
+    "radio": {
+      "vet-lk-helix-1": "Ho notes? És l'atmosfera d'Hèlix. Aquí és tan espessa que ens escup com un pinyol.",
+      "iri-lk-helix-2": "Sense un escut d'atmosfera no hi entrarem. La Confraria vella en feia: el racó de la runa, a la Tèbia, en guarda un.",
+      "vet-lk-helix-pass": "Escut d'atmosfera a punt. Ara Hèlix ens deixa passar. Agafa't, que encara bufa.",
+      "vet-lk-helix-open": "Això és un escut d'atmosfera! Posa'l a la nau, a l'hangar, i a Hèlix ja no ens escupiran."
+    }
+  },
+  "corner-helix": {
+    "name": "El remolí",
+    "why": "El recorregut és tan llarg que cap nau normal no hi arriba a temps.",
+    "how": "Només la Falzia és prou ràpida. És al far de Ferrum.",
+    "prompt": "El remolí és massa llarg · només la Falzia hi arriba a temps",
+    "radio": {
+      "vet-lk-chelix-1": "Aquest racó és per a naus amb pressa. Amb aquesta no hi arribaríem ni amb vent a favor. Amb la Falzia, sí.",
+      "vet-lk-chelix-pass": "La Falzia ja té ganes de córrer. Vinga."
+    }
+  },
+  "tebia-surface": {
+    "name": "La superfície de la Tèbia",
+    "why": "Els núvols de la Tèbia no et deixen veure on aterrar.",
+    "how": "La gent d'Alena et pot guiar fins a la vila. Fes «Aigua per a Alena», al tauler de Rovell.",
+    "prompt": "Els núvols no et deixen veure on aterrar · fes «Aigua per a Alena» (Rovell)",
+    "open": "La Tèbia ja és oberta: des d'Alena et guiaran entre els núvols.",
+    "radio": {
+      "vet-lk-tebia-1": "Jo no hi baixaria a cegues. Sota aquests núvols no saps on és terra fins que hi toques.",
+      "iri-lk-tebia-2": "A Alena saben on és la plataforma. Si els portem aigua, ens hi guiaran: al tauler de Rovell hi ha la feina.",
+      "vet-lk-tebia-open": "Alena ens guiarà entre els núvols. Ara ja podem baixar a la Tèbia quan vulguem."
+    }
+  },
+  "tebia-light": {
+    "name": "El far de la Tèbia",
+    "why": "La bateria del far és morta, i la nova no hi cap en una nau petita.",
+    "how": "La Mula hi puja la bateria a la bodega. N'hi ha a Rovell i a Alena.",
+    "prompt": "El far no s'encén: la bateria és morta · la Mula n'hi pujaria una de nova",
+    "radio": {
+      "vet-lk-tlight-1": "La bateria d'aquest far és morta. Una de nova pesa com un pecat: cal la Mula per pujar-la.",
+      "vet-lk-tlight-pass": "Bateria nova a la bodega de la Mula. Atraca i la connecto."
+    }
+  }
+}

@@ -24,7 +24,8 @@
     "scan": "abast de l'escàner",
     "percent": "{sign}{pct}% {stat}",
     "hold": "+{n} contenidor",
-    "separator": " · "
+    "separator": " · ",
+    "atmosphere": "aguanta l'atmosfera d'Hèlix"
   },
   "request": {
     "or": " o ",
@@ -170,7 +171,7 @@
   },
   "map": {
     "title": "El sistema",
-    "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far (encén-lo i s'aixeca la boira) · 7, M o Back el tanca",
+    "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far (encén-lo i s'aixeca la boira) · cadenat: lloc tancat (el quadern diu què cal) · 7, M o Back el tanca",
     "aria": "El mapa del sistema: els planetes, les estacions amb la feina que hi ha, on ets, on va la missió i on tens les naus"
   },
   "marks": {

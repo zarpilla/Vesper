@@ -31,7 +31,7 @@
     "toSpace": "{m} m fins a l'espai"
   },
   "map": {
-    "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far (encén-lo i s'aixeca la boira) · Tab tanca el mapa",
+    "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far (encén-lo i s'aixeca la boira) · cadenat: lloc tancat (el quadern diu què cal) · Tab tanca el mapa",
     "fog": "Boira",
     "dry": "Sec · per on ha passat la Draga, ja no plou",
     "storm": "Tempesta de pols",
@@ -43,7 +43,9 @@
     "distance": "{dist} m",
     "here": "{place} · ets aquí",
     "ships": "Hi tens: {ships}",
-    "seized": "{ship} (la té la Kessel)"
+    "seized": "{ship} (la té la Kessel)",
+    "lock": "Tancat: {name}",
+    "lockOpen": "{name}"
   },
   "hud": {
     "markerDistance": "{label} · {dist} m"

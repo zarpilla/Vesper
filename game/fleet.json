@@ -281,6 +281,12 @@
       "type": "shield",
       "shield": 0.3
     },
+    "atmo-shield": {
+      "type": "atmosphere",
+      "atmosphere": 1,
+      "shield": 0.05,
+      "look": "reflector-shield"
+    },
     "fast-shield": {
       "type": "shield",
       "recharge": 0.6

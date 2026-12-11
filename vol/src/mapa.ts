@@ -44,7 +44,7 @@ export interface MapFog {
  */
 export interface MapFind {
   pos: THREE.Vector3;
-  kind: 'signal' | 'corner' | 'cornerDone' | 'found' | 'light' | 'lightOff' | 'control';
+  kind: 'signal' | 'corner' | 'cornerDone' | 'found' | 'light' | 'lightOff' | 'control' | 'lock' | 'lockOpen';
   label?: string;
 }
 
@@ -347,6 +347,17 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
       g.arc(x, y, 16, -0.4 + time * 0.8, 0.4 + time * 0.8);
       g.closePath();
       g.fill();
+    } else if (d.kind === 'lock' || d.kind === 'lockOpen') {
+      // Un pany (tasca 1112): un cadenat, vermell si és tancat, verd si ja hi pots passar (obert de dalt).
+      const open = d.kind === 'lockOpen';
+      g.strokeStyle = g.fillStyle = open ? '#7ef0d0' : '#ff6a5a';
+      g.lineWidth = 1.6;
+      g.beginPath();
+      if (open) g.arc(x + 3, y - 2, 3.2, Math.PI, Math.PI * 1.9);
+      else g.arc(x, y - 2, 3.2, Math.PI, 0);
+      g.stroke();
+      g.fillRect(x - 4.5, y - 2, 9, 7);
+      g.lineWidth = 1;
     } else if (d.kind === 'found') {
       g.fillStyle = 'rgba(159, 216, 255, 0.8)';
       g.beginPath();

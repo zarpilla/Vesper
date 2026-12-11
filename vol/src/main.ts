@@ -42,9 +42,10 @@ import { Cockpit } from './cabina';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
 import { CornerMark, Find } from './troballes';
-import { ALL_DROPS, CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, SURFACE_FINDS, controlPost, shown, stormOn, useState } from './descobertes';
+import { ALL_DROPS, CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, SURFACE_FINDS, controlGuards, controlPost, shown, stormOn, useState } from './descobertes';
 import type { Surface } from './superficie';
 import { Lighthouse } from './fars';
+import { Locks, migrateLocks } from './panys';
 import { LEVELS, quality } from './quality';
 import type { QualityMode } from './quality';
 import { solveThreads, threadLines } from './fils';
@@ -112,6 +113,7 @@ useState(state);
 
 /** La partida: les missions, la flota, l'inventari (vegeu partida.ts). */
 const season = loadSeason();
+migrateLocks(season);
 /** A les estadístiques, els encàrrecs generats van junts per mena (`g-porta`...): cada un té un id diferent. */
 const statsId = (m: Mission) => (m.generated ? `g-${m.generated}` : m.id);
 const saveSeasonFlag = () => saveSeason(season);
@@ -345,6 +347,8 @@ class Game {
    */
   private landed: { id: string; t: number; gas0: number | null; hangar?: boolean } | null = null;
   readonly hangar: Hangar;
+  /** Els panys del món lliure (vegeu panys.ts). */
+  readonly locks: Locks;
   /** L'entrada a l'atmosfera de la Lluna Tèbia, i la superfície (prototip). */
   readonly atm: Atmosphere;
   /** El que sap fer la nau que pilotes (sigil, remolc, bodega). */
@@ -461,12 +465,32 @@ class Game {
       },
       follow: (dt) => this.updateCamera(dt),
       shakeIt: (k) => (this.shake = Math.min(1.2, Math.max(this.shake, k))),
+      closed: (tried) => game.locks.surface(game.atm.planet, tried),
       stopCruise: (reason) => this.stopCruise(reason ?? null),
       radio: (now) => this.radio.update(now),
       restore: () => this.restoreObjective(),
       landedPad: (seconds, active) => this.surfacePad(seconds, active),
       surfaceFinds: (sup, dt, active) => this.surfaceFinds(sup, dt, active),
     });
+    this.locks = new Locks(
+      {
+        player: this.player,
+        place: (id) => this.world.places[id],
+        planet: (id) => this.world.planets.find((x) => x.id === id)?.pos,
+        free: () => !TEST && !this.mission && !this.trip && !this.sim && !this.capsule && !this.landed && this.state === 'game' && !this.atm.inside,
+        say: (lines, urgent) => this.radio.say(lines, urgent),
+        busy: () => this.radio.busy,
+        banner: (text, seconds) => {
+          this.hud.banner(text);
+          this.bannerFins = this.now + seconds;
+        },
+        capture: () => this.capture(),
+        stopCruise: (reason) => this.stopCruise(reason),
+        shake: (k) => (this.shake = Math.min(1.2, Math.max(this.shake, k))),
+        save: () => saveSeasonFlag(),
+      },
+      () => season,
+    );
     this.hangar = new Hangar(season, {
       equip: () => this.equipShip(),
       accept: (m, lent) => {
@@ -2422,7 +2446,8 @@ class Game {
     this.keepGuardsOutOfDocks();
     this.updateStorms(dt);
     this.updateRemind(dt);
-    const objectiveWarning = this.updateObjectives(dt, f.interact) ?? this.updateDiscoveries(dt, f.interact);
+    const lock = this.locks.update(dt);
+    const objectiveWarning = this.updateObjectives(dt, f.interact) ?? this.updateDiscoveries(dt, f.interact) ?? lock?.text ?? null;
     if (this.bannerFins && now > this.bannerFins && !this.capsule) {
       this.bannerFins = 0;
       this.hud.banner(null);
@@ -2434,7 +2459,8 @@ class Game {
     }
 
     // Les feines (prémer E), i els avisos del que s'està fent.
-    let warning: string | null = routeWarning ?? hoseWarning ?? this.towWarning ?? this.scanWarning() ?? objectiveWarning;
+    // (el compte enrere de la Draga i l'empenta d'Hèlix, davant de tot: tasca 1112)
+    let warning: string | null = (lock?.urgent ? lock.text : null) ?? routeWarning ?? hoseWarning ?? this.towWarning ?? this.scanWarning() ?? objectiveWarning;
     let red = false;
     let work: string | null = null;
     for (const wi of this.mission?.waitingInteractions ?? []) {
@@ -2775,6 +2801,9 @@ class Game {
     // A un far apagat: s'encén si t'hi estàs uns segons.
     const lh = this.lighthouses.find((l) => l.padId === a.id);
     if (lh && !lh.lit) {
+      // (un far que només pot encendre una nau concreta: tasca 1112)
+      const no = this.locks.blocked('lighthouse', lh.def.id);
+      if (no) return no;
       const k = (a.t - 1.5) / 3;
       if (k < 1) return t('ui.notebook.lighting', { pct: Math.round(k * 100) });
       this.lightUp(lh);
@@ -2950,8 +2979,9 @@ class Game {
           c.t0 = this.now;
           this.stopCruise(t('ui.game.control.stopCruise'));
           if (!season.sensed?.includes(`ctl:${c.post}`)) (season.sensed ??= []).push(`ctl:${c.post}`);
-        } else if (d > CONTROL_LEAVE || !guards.length) {
-          // Te n'has anat: la patrulla es queda (es torna a posar quan hi tornis).
+        } else if (d > CONTROL_LEAVE || !guards.length || this.nearerControl(c.post, d)) {
+          // Te n'has anat (o ets més a prop d'un altre control: l'escull, tasca 1112): la patrulla es queda (es torna a
+          // posar quan hi tornis).
           for (const g of guards) this.removeShip(g);
           this.control = null;
         }
@@ -2969,10 +2999,13 @@ class Game {
       return;
     }
     if (!season.done.includes('canisters') || this.landed || this.state !== 'game') return;
-    for (const def of CONTROLS) {
+    // (el més proper: si n'hi ha dos a prop, com el de la Gris i el de l'escull, el de l'escull no es tornen a canviar)
+    const near = CONTROLS.map((def) => {
       const post = controlPost(def, season), l = this.world.places[post];
+      return { def, post, l, d: l ? p.pos.distanceTo(l.pos) : Infinity };
+    }).sort((a, b) => a.d - b.d);
+    for (const { def, post, l, d } of near) {
       if (!l) continue;
-      const d = p.pos.distanceTo(l.pos);
       if (this.quietPost === post) {
         if (d > CONTROL_LEAVE) this.quietPost = null;
         continue;
@@ -2980,13 +3013,21 @@ class Game {
       if (d > CONTROL_NEAR) continue;
       const run = 900 + Math.floor(Math.random() * 1000);
       this.control = { run, t0: this.now, centre: l.pos.clone(), post, alarmed: false };
-      for (let k = 0; k < def.guards; k++) this.spawn('guard', post, run, 'patrol');
+      for (let k = 0; k < controlGuards(def, season); k++) this.spawn('guard', post, run, 'patrol');
       // (la Vet ho diu el primer cop que en trobes un en aquell lloc)
       // (després de la temporada, la Kessel diu que se'n va, però els controls hi són: tasca 1109)
       const line = season.objectives?.['kessel-leftovers']?.done ? 'vet-control-hired' : season.done.includes('maw') ? 'vet-control-left' : 'vet-control-near';
       if (!season.sensed?.includes(`ctl:${post}`)) this.radio.say([line]);
       return;
     }
+  }
+
+  /** Si hi ha un altre control més a prop que el d'ara (`post`, a `d` metres), i prou a prop perquè surti. */
+  private nearerControl(post: string, d: number): boolean {
+    return CONTROLS.some((def) => {
+      const other = controlPost(def, season), l = this.world.places[other];
+      return other !== post && other !== this.quietPost && !!l && this.player.pos.distanceTo(l.pos) < Math.min(CONTROL_NEAR, d);
+    });
   }
 
   /**
@@ -3494,6 +3535,12 @@ class Game {
         saveSeasonFlag();
       }
       if (d > 60 || !p.alive || this.landed) continue;
+      // (un racó que només pot fer una nau concreta: tasca 1112)
+      const no = this.locks.blocked('corner', c.id);
+      if (no) {
+        warning = no;
+        continue;
+      }
       warning = best ? t('ui.notebook.cornerPromptBest', { key, title, time: mmss(best.time) }) : t('ui.notebook.cornerPrompt', { key, title });
       if (interact) {
         this.radio.clear();
@@ -4508,6 +4555,7 @@ class Game {
       if (l && season.sensed?.includes(`ctl:${post}`)) finds.push({ pos: l.pos, kind: 'control', label: t('ui.world.map.control') });
     }
     const storms = STORMS.filter((s) => stormOn(s, this.now) && this.world.places[s.place]).map((s) => ({ pos: this.world.places[s.place]!.pos, radius: this.world.places[s.place]!.radius }));
+    finds.push(...this.locks.mapFinds());
     return { fog, finds, storms, dry: this.dryFront() };
   }
 

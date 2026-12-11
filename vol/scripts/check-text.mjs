@@ -124,6 +124,13 @@ function required() {
       need(`places.${l.id}-pad`, `world/${f}`);
       walkRadio(l, `world/${f}`);
     }
+    // Els panys (vol/src/panys.ts): el nom, què passa, com s'obre, l'avís, i la ràdio (la de la Kessel, a la Draga).
+    for (const l of z.locks ?? []) {
+      for (const x of ['name', 'why', 'how', 'prompt']) need(`locks.${l.id}.${x}`, `world/${f}`);
+      if (l.after) need(`locks.${l.id}.howAfter`, `world/${f}`);
+      if (l.opens?.done || l.opens?.module) need(`locks.${l.id}.open`, `world/${f}`);
+      for (const id of [...(l.radio?.near ?? []), ...(l.radio?.pass ?? []), ...(l.radio?.open ?? []), ...(l.kind === 'capture' ? [`kessel-lk-${l.id}`] : [])]) radio.set(id, `world/${f}`);
+    }
   }
   // Els fils del quadern (vegeu vol/src/fils.ts): el títol, el recompte, la conclusió, i cada prova (què s'apunta i la pista).
   for (const f of fs.readdirSync(path.join(GAME, 'threads')).filter((x) => x.endsWith('.json'))) {
@@ -179,7 +186,7 @@ for (const lang of langs) {
   const tab = lang === BASE ? base : table(lang);
   console.log(`${lang}: ${tab.size} textos`);
   report('falten (les dades els demanen)', [...req].filter(([k]) => !tab.has(k)).map(([k, from]) => `${k}  ← ${from}`));
-  const radioKeys = new Set([...tab.keys()].map((k) => /^(?:(?:missions|recordings|threads|lighthouses|objectives)\.[^.]+\.)?radio\.(.+)$/.exec(k)?.[1]).filter(Boolean));
+  const radioKeys = new Set([...tab.keys()].map((k) => /^(?:(?:missions|recordings|threads|lighthouses|objectives|locks)\.[^.]+\.)?radio\.(.+)$/.exec(k)?.[1]).filter(Boolean));
   report('línies de ràdio que no existeixen', [...radio].filter(([id]) => !radioKeys.has(id)).map(([id, from]) => `${id}  ← ${from}`));
   report('personatges de la ràdio sense nom', [...new Set([...radioKeys].map((id) => id.split('-')[0]))].filter((w) => !tab.has(`characters.${w}`)));
   if (lang !== BASE) {

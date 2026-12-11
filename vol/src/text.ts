@@ -149,7 +149,7 @@ export const radioWho = (id: string) => id.split('-')[0]!;
  * (`recordings.<id>.radio.<línia>`), a un fil (`threads.`), a un far (`lighthouses.`) o a radio.json.
  */
 const RADIO = new Map<string, string>();
-const RADIO_KEY = /^(?:(?:missions|recordings|threads|lighthouses|objectives)\.[^.]+\.)?radio\.(.+)$/;
+const RADIO_KEY = /^(?:(?:missions|recordings|threads|lighthouses|objectives|locks)\.[^.]+\.)?radio\.(.+)$/;
 for (const k of [...FALLBACK.keys(), ...TABLE.keys()]) {
   const m = RADIO_KEY.exec(k);
   if (m) RADIO.set(m[1]!, k);

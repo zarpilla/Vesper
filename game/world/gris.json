@@ -52,7 +52,8 @@
     {"id": "reef-light", "pos": [2950, 560, -7350], "rock": 34, "spin": 0.05, "reveals": {"pos": [4300, 650, -7500], "radius": 1500}, "radio": ["vet-rl-1", "iri-rl-2"]}
   ],
   "controls": [
-    {"id": "gris-control", "posts": ["ctl-gris-1", "ctl-gris-2"], "guards": 3}
+    {"id": "gris-control", "posts": ["ctl-gris-1", "ctl-gris-2"], "guards": 3},
+    {"id": "reef-patrol", "posts": ["gris-reef"], "guards": 4, "fewer": {"after": "pass", "guards": 2}}
   ],
   "routes": [
     {"id": "corner-reef", "radius": 12, "start": {"place": "corner-reef-start", "radius": 30}, "points": [[3571.6, 626.7, -6917.6], [3556.0, 698.4, -6915.3], [3561.8, 754.7, -6963.7], [3604.1, 754.7, -7038.7], [3581.3, 729.3, -7110.8], [3591.2, 637.8, -7130.5], [3573.9, 515.7, -6982.7], [3528.4, 551.6, -6909.8], [3464.6, 500.7, -6893.4], [3370.0, 495.5, -6879.6], [3304.7, 553.7, -6974.9]]}
@@ -68,5 +69,11 @@
       },
       "places": {"draga": "draga-tebia", "draga-guards": "draga-tebia-guards"}
     }
+  ],
+  "_locks": "Els panys (vegeu vol/src/panys.ts): la Draga et pren la nau si hi vas sense missió (fins que tinguis una nau de la Kessel); l'escull, amb més patrulles fins a «El pas» (el Mussol hi passa de puntetes); el racó de l'escull, només amb la Vespa.",
+  "locks": [
+    {"id": "draga", "kind": "capture", "place": "draga", "radius": 480, "warn": 850, "opens": {"ship": "lammergeier"}, "after": "kessel-vault", "radio": {"near": ["vet-lk-draga-1", "iri-lk-draga-2"], "pass": ["vet-lk-draga-pass"]}},
+    {"id": "reef", "kind": "patrol", "place": "gris-reef", "warn": 700, "control": "reef-patrol", "from": "canisters", "opens": {"ship": "owl"}, "after": "pass", "radio": {"near": ["vet-lk-reef-1", "vet-lk-reef-2"], "pass": ["vet-lk-reef-pass"]}},
+    {"id": "corner-reef", "kind": "ship", "corner": "corner-reef", "opens": {"ship": "wasp"}, "radio": {"near": ["vet-lk-creef-1"], "pass": ["vet-lk-creef-pass"]}}
   ]
 }

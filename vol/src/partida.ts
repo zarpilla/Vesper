@@ -162,6 +162,9 @@ export interface Season {
   sights?: string[];
   sensed?: string[];
   lit?: string[];
+  /** Els panys del món lliure que ja has trobat, i els que ja s'han anunciat oberts (vegeu panys.ts). */
+  locksSeen?: string[];
+  locksOpen?: string[];
   /** Els fils resolts (vegeu fils.ts). */
   threads?: string[];
   /** Els recordatoris de la ràdio que ja s'han dit (un per objectiu i pas: vegeu `updateRemind`). */

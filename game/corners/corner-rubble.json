@@ -3,7 +3,7 @@
   "season": "corner",
   "number": 0,
   "corner": {
-    "module": "double-hull",
+    "module": "atmo-shield",
     "gold": 65
   },
   "start": {

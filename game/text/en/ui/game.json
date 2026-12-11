@@ -335,5 +335,9 @@
     "rescued": "The Cantimplora brought you {station}. You owe nothing; the job you were doing is lost.",
     "warnLast": "Nearly dry, {callsign}! The nearest station is {station}, {km} km away.",
     "rescuedFree": "The Cantimplora brought you {station}. You owe nothing."
+  },
+  "lock": {
+    "capture": "Kessel has seen you · leave the Draga or they'll take your ship · {s}",
+    "away": "You got away in time"
   }
 }

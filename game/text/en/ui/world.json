@@ -31,7 +31,7 @@
     "toSpace": "{m} m to space"
   },
   "map": {
-    "legend": "Seen from above · each square, 2 km · ? signal · ○ nook · ▲ lighthouse (light it and the fog lifts) · Tab closes the map",
+    "legend": "Seen from above · each square, 2 km · ? signal · ○ nook · ▲ lighthouse (light it and the fog lifts) · padlock: closed place (the notebook says what you need) · Tab closes the map",
     "fog": "Fog",
     "dry": "Dry · where the Dredge has been, it no longer rains",
     "storm": "Dust storm",
@@ -43,7 +43,9 @@
     "distance": "{dist} m",
     "here": "{place} · you are here",
     "ships": "Your ships here: {ships}",
-    "seized": "{ship} (Kessel has it)"
+    "seized": "{ship} (Kessel has it)",
+    "lock": "Closed: {name}",
+    "lockOpen": "{name}"
   },
   "hud": {
     "markerDistance": "{label} · {dist} m"

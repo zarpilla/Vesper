@@ -67,6 +67,8 @@ export interface AtmosphereHost {
   landedPad(seconds: number, active: boolean): string | null;
   /** Les troballes de la superfície (gotes, gravacions, l'antena): l'avís de sota (o null) i les marques del visor. */
   surfaceFinds(sup: Surface, dt: number, active: boolean): { warning: string | null; hint: string | null; marks: { pos: THREE.Vector3; label: string; cls: string }[] };
+  /** Si la superfície encara és tancada (un pany: tasca 1112), per què; `tried`: s'ha premut «Activa». */
+  closed(tried: boolean): string | null;
 }
 
 export class Atmosphere {
@@ -155,6 +157,11 @@ export class Atmosphere {
         if (vn > 0) p.vel.addScaledVector(inward, -vn);
       }
       if (!this.h.free) return false;
+      const closed = this.h.closed(active);
+      if (closed) {
+        this.warning = closed;
+        return false;
+      }
       if (active) {
         this.state = 'entering';
         this.t = 0;

@@ -173,6 +173,9 @@ for (const dir of ['missions', 'simulator', 'corners']) for (const [id, m] of js
 // Els racons: cada un, amb la seva missió (game/corners/<id>.json) i el lloc on comença.
 const cornerMissions = new Set(jsons('corners').map(([id]) => id));
 const found = new Set();
+const locks = new Set();
+/** Els panys, per mirar quan ja se sap tot (les naus, els mòduls, els fars i els racons). */
+const lockChecks = [];
 for (const id of system.zones) {
   const z = zoneFiles.get(id);
   if (!z) continue;
@@ -194,6 +197,18 @@ for (const id of system.zones) {
     if (!c.posts?.length || !(c.guards > 0)) fail(where, `el control «${c.id}»: li falten «posts» i «guards»`);
     for (const p of c.posts ?? []) if (!places.has(p)) fail(where, `el control «${c.id}»: el lloc no hi és: ${p}`);
   }
+  for (const l of z.locks ?? []) {
+    const what = `el pany «${l.id}»`;
+    add(locks, l.id, where);
+    if (!['capture', 'patrol', 'push', 'clouds', 'ship'].includes(l.kind)) fail(where, `${what}: «kind» no és cap dels que hi ha: ${l.kind}`);
+    if (l.place && !places.has(l.place)) fail(where, `${what}: el lloc no hi és: ${l.place}`);
+    if (['capture', 'patrol', 'push'].includes(l.kind) && !l.place) fail(where, `${what}: li falta «place»`);
+    if (l.kind === 'clouds' && !system.planets.some((p) => p.id === l.planet)) fail(where, `${what}: el planeta no hi és: ${l.planet}`);
+    if (l.kind === 'ship' && !l.corner && !l.lighthouse) fail(where, `${what}: li falta «corner» o «lighthouse»`);
+    if (l.kind === 'patrol' && !(z.controls ?? []).some((c) => c.id === l.control)) fail(where, `${what}: el control no hi és: ${l.control}`);
+    if (!l.opens || !(l.opens.ship || l.opens.module || l.opens.done)) fail(where, `${what}: li falta «opens» (ship, module o done)`);
+    lockChecks.push([where, l]);
+  }
   for (const s of z.storms ?? []) {
     if (!places.has(s.place)) fail(where, `la tempesta «${s.id}»: el lloc no hi és: ${s.place}`);
     if (!(s.every > s.lasts && s.lasts > 0)) fail(where, `la tempesta «${s.id}»: cal «every» més gran que «lasts»`);
@@ -206,6 +221,21 @@ const recordingIds = new Set(system.zones.flatMap((id) => (zoneFiles.get(id)?.re
 const sightIds = new Set(system.zones.flatMap((id) => (zoneFiles.get(id)?.sights ?? []).map((r) => r.id)));
 const lighthouseIds = new Set(system.zones.flatMap((id) => (zoneFiles.get(id)?.lighthouses ?? []).map((r) => r.id)));
 const moduleIds = new Set(Object.keys(read('fleet.json').modules));
+// Els panys: el que els obre i el que tanquen, que hi sigui.
+{
+  const missionIds = new Set(jsons('missions').map(([id]) => id));
+  for (const [where, l] of lockChecks) {
+    const what = `el pany «${l.id}»`;
+    if (l.opens?.ship && !fleetShips.has(l.opens.ship)) fail(where, `${what}: la nau no és a fleet.json: ${l.opens.ship}`);
+    if (l.opens?.module && !moduleIds.has(l.opens.module)) fail(where, `${what}: el mòdul no és a fleet.json: ${l.opens.module}`);
+    for (const k of ['done', 'from', 'after']) {
+      const m = k === 'done' ? l.opens?.done : l[k];
+      if (m && !missionIds.has(m)) fail(where, `${what}: la missió no hi és: ${m}`);
+    }
+    if (l.corner && !cornerMissions.has(l.corner)) fail(where, `${what}: el racó no hi és: ${l.corner}`);
+    if (l.lighthouse && !lighthouseIds.has(l.lighthouse)) fail(where, `${what}: el far no hi és: ${l.lighthouse}`);
+  }
+}
 const threadIds = new Set();
 for (const [id, th] of jsons('threads')) {
   const where = `threads/${id}.json`;

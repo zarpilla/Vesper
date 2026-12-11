@@ -54,5 +54,11 @@
   "threads": "Fils",
   "thread": "Fil",
   "threadSolved": "Resolt",
-  "threadNext": "Pista"
+  "threadNext": "Pista",
+  "locks": "Llocs tancats · oberts: {n} de {total}",
+  "lock": {
+    "open": "Obert",
+    "pass": "Hi passes amb aquesta nau",
+    "closed": "Tancat"
+  }
 }

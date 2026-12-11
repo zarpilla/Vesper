@@ -335,5 +335,9 @@
     "rescued": "La Cantimplora t'ha portat {station}. No deus res; l'encàrrec que feies s'ha perdut.",
     "warnLast": "Gairebé seca, {callsign}! L'estació més propera és {station}, a {km} km.",
     "rescuedFree": "La Cantimplora t'ha portat {station}. No deus res."
+  },
+  "lock": {
+    "capture": "La Kessel t'ha vist · surt de la Draga o et prendran la nau · {s}",
+    "away": "T'has allunyat a temps"
   }
 }

@@ -14,6 +14,7 @@
  * Al fons hi ha el render de l'estació per dins (game/hangars/), amb la nau en 3D al damunt, i a sota la ràdio de
  * l'estació (converses.ts), que parla quan passa alguna cosa.
  */
+import { renderLocks } from './panys';
 import * as THREE from 'three';
 import type { Conversations } from './converses';
 import { ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, isWreck, ofShip, newModule } from './flota';
@@ -79,6 +80,7 @@ export function moduleEffect(m: Module | undefined, cls?: string): string {
     .filter((k) => m[k])
     .map((k) => t('ui.hangar.effect.percent', { sign: (m[k] as number) > 0 ? '+' : '−', pct: Math.round(Math.abs(m[k] as number) * 100), stat: t(k === 'cannons' && guns ? 'ui.hangar.effect.guns' : `ui.hangar.effect.${k}`) }));
   if (m.hold) out.push(t('ui.hangar.effect.hold', { n: m.hold }));
+  if (m.atmosphere) out.push(t('ui.hangar.effect.atmosphere'));
   return out.join(t('ui.hangar.effect.separator'));
 }
 
@@ -305,6 +307,7 @@ export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void
     box.append(ul);
   }
   const heard = ALL_RECORDINGS.filter((r) => tp.recordings?.includes(r.id));
+  renderLocks(box, tp);
   box.append(el('h4', '', t('ui.notebook.recordings', { n: heard.length, total: ALL_RECORDINGS.filter(shown).length })));
   if (!heard.length) box.append(el('p', 'hgempty', t('ui.notebook.noRecordings')));
   else {
