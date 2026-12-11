@@ -238,10 +238,18 @@
     "have": "En tens {n}",
     "bought": "Comprat: {module}. És a l'inventari: posa'l a la nau que vulguis."
   },
+  "confirm": {
+    "yes": "Sí, paga {cost}",
+    "no": "No"
+  },
   "paint": {
     "heading": "Pintura",
-    "what": "Les franges de la nau, del color que vulguis. Cada pintura costa {cost} de la reserva; tornar a la de la Confraria és de franc.",
+    "what": "Les franges de la nau, del color que vulguis. Clica un color per veure com queda: només pagues si la pintes. Cada pintura costa {cost} de la reserva; tornar a la de la Confraria és de franc.",
     "current": "Ara: {name}",
+    "trying": "Provant: {name}. Encara no has pagat res.",
+    "apply": "Pinta-la · {cost}",
+    "applyFree": "Torna-la a la de la Confraria · de franc",
+    "keep": "Deixa-la com era",
     "names": {
       "coral": "Corall (la de la Confraria)",
       "mint": "Menta",

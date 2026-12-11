@@ -238,10 +238,18 @@
     "have": "You have {n}",
     "bought": "Bought: {module}. It's in your inventory: fit it to whichever ship you like."
   },
+  "confirm": {
+    "yes": "Yes, pay {cost}",
+    "no": "No"
+  },
   "paint": {
     "heading": "Paint",
-    "what": "Your ship's stripes, in whatever colour you like. Each paint job costs {cost} from your reserve; going back to the Guild's colour is free.",
+    "what": "Your ship's stripes, in whatever colour you like. Click a colour to see how it looks: you only pay if you paint it. Each paint job costs {cost} from your reserve; going back to the Guild's colour is free.",
     "current": "Now: {name}",
+    "trying": "Trying: {name}. You haven't paid anything yet.",
+    "apply": "Paint it · {cost}",
+    "applyFree": "Back to the Guild's · free",
+    "keep": "Leave it as it was",
     "names": {
       "coral": "Coral (the Guild's)",
       "mint": "Mint",

@@ -396,6 +396,13 @@ export class Hangar {
   /** La nau que es veu en gran: una de teva (id) o una classe de l'estació. */
   private sel: { ship: OwnShip | null; shipCls: string } | null = null;
   private warning: string | null = null;
+  /**
+   * La compra que espera el «sí» (vegeu `buyButton`): res no es paga amb un sol clic. `at`, quan s'ha armat: el «sí»
+   * no val fins al cap d'una estona, perquè un doble clic no compri.
+   */
+  private armed: { key: string; at: number } | null = null;
+  /** La pintura que s'està provant a la nau que pilotes: es veu, però encara no s'ha pagat. */
+  private paintTry: { ship: string; paint: string } | null = null;
   /** La nau triada per al simulador (null: la que pilotes). */
   private simCls: string | null = null;
   isOpen = false;
@@ -551,7 +558,33 @@ export class Hangar {
     if (k === 'map') this.beforeMap = this.tab;
     this.tab = k;
     this.sel = null;
+    this.armed = null;
+    this.paintTry = null;
     this.render();
+  }
+
+  /**
+   * Un botó que paga aigua: el primer clic només pregunta («Sí, paga…» / «No»), i el segon compra. Així no es gasta
+   * reserva per un clic de més, ni dues vegades amb un doble clic (el botó del nivell següent surt al mateix lloc).
+   */
+  private buyButton(key: string, text: string, cost: number, doIt: () => void, disabled = false): HTMLElement[] {
+    if (this.armed?.key !== key || disabled)
+      return [button(text, () => {
+        this.armed = { key, at: performance.now() };
+        this.render();
+      }, 'hgbtn go2', disabled)];
+    const at = this.armed.at;
+    return [
+      button(t('ui.hangar.confirm.yes', { cost: tones(cost, LANG) }), () => {
+        if (performance.now() - at < 400) return;
+        this.armed = null;
+        doIt();
+      }, 'hgbtn go2 sure'),
+      button(t('ui.hangar.confirm.no'), () => {
+        this.armed = null;
+        this.render();
+      }, 'hgbtn link'),
+    ];
   }
 
   /**
@@ -586,6 +619,8 @@ export class Hangar {
     this.crowdSide = 0;
     this.tab = tab;
     this.sel = null;
+    this.armed = null;
+    this.paintTry = null;
     this.warning = warning;
     this.isOpen = true;
     $('hangar').classList.remove('hidden');
@@ -1008,11 +1043,14 @@ export class Hangar {
     const cargo = !!acc && hasCargo(acc.phases);
     // (una nau avariada que encara no és teva, el Trencalòs: es veu com és, sense plaques ni vidre)
     const wreck = !sel.ship && isWreck(sel.shipCls) && !hasLicense(this.tp, sel.shipCls);
-    const key = `${c.model}:${modules.join(',')}:${patches.join(',')}:${cargo}:${sel.ship?.paint ?? ''}:${wreck}`;
+    // (la pintura que s'està provant es veu a la nau que pilotes abans de pagar-la)
+    const tried = sel.ship && this.paintTry?.ship === sel.ship.id ? this.paintTry.paint : undefined;
+    const paint = tried !== undefined ? (tried === PAINTS[0]![0] ? undefined : tried) : sel.ship?.paint;
+    const key = `${c.model}:${modules.join(',')}:${patches.join(',')}:${cargo}:${paint ?? ''}:${wreck}`;
     if (key !== this.modelKey) {
       this.modelKey = key;
       if (this.model) this.support.remove(this.model);
-      const sm = shipModel(c.model, c.scale, c.flame, modules, patches, sel.ship?.paint ? paintColor(sel.ship) : undefined, c.paintMat);
+      const sm = shipModel(c.model, c.scale, c.flame, modules, patches, paint ? paintColor({ paint }) : undefined, c.paintMat);
       if (wreck) wreckLook(sm);
       const m = sm.group;
       showCargo(m, cargo);
@@ -1110,18 +1148,19 @@ export class Hangar {
       c.append(cap, el('h3', '', t(`ui.hangar.upgrades.${u}.name`)), el('p', '', t(`ui.hangar.upgrades.${u}.what`)));
       if (n) {
         const short = tp.merit < n.merit ? t('ui.hangar.upgrades.needMerit', { n: n.merit }) : waterOf(tp).reserve < n.cost ? t('ui.hangar.upgrades.cantPay') : '';
-        const b = button(
+        const b = this.buyButton(
+          `upgrade:${ship.id}:${u}:${n.cost}`,
           t('ui.hangar.upgrades.buy', { step: Math.round(n.step * 100), cost: tones(n.cost, LANG) }),
+          n.cost,
           () => {
             if (!buyUpgrade(tp, ship, u)) return;
             this.save();
             this.render();
           },
-          'hgbtn go2',
           !!short,
         );
         const a = el('div', 'hgactions');
-        a.append(b);
+        a.append(...b);
         c.append(a);
         if (short) c.append(el('p', 'note', short));
       } else c.append(el('p', 'note', t('ui.hangar.upgrades.maxed')));
@@ -1165,19 +1204,38 @@ export class Hangar {
     c.append(el('p', '', t('ui.hangar.paint.what', { cost: tones(ECONOMY.paint.cost, LANG) })));
     const row = el('div', 'hgpaints');
     const now = ship.paint ?? PAINTS[0]![0];
-    PAINTS.forEach(([k, color], i) => {
-      const poor = i > 0 && waterOf(tp).reserve < ECONOMY.paint.cost;
+    // (clicar un color només el prova a la nau de l'hangar: es paga amb el botó de sota)
+    const tried = this.paintTry?.ship === ship.id ? this.paintTry.paint : null;
+    PAINTS.forEach(([k, color]) => {
       const b = button('', () => {
-        if (!buyPaint(tp, ship, k)) return;
-        this.host.equip();
-        this.save();
+        this.paintTry = k === now ? null : { ship: ship.id, paint: k };
         this.render();
-      }, `hgpaint${k === now ? ' cur' : ''}`, k !== now && poor);
+      }, `hgpaint${k === now ? ' cur' : ''}${k === tried ? ' try' : ''}`);
       b.style.setProperty('--paint', color);
       b.title = b.ariaLabel = t(`ui.hangar.paint.names.${k}`);
       row.append(b);
     });
     c.append(row, el('p', 'note', t('ui.hangar.paint.current', { name: t(`ui.hangar.paint.names.${now}`) })));
+    if (tried) {
+      const free = tried === PAINTS[0]![0];
+      const poor = !free && waterOf(tp).reserve < ECONOMY.paint.cost;
+      c.append(el('p', '', t('ui.hangar.paint.trying', { name: t(`ui.hangar.paint.names.${tried}`) })));
+      const a = el('div', 'hgactions');
+      a.append(
+        button(free ? t('ui.hangar.paint.applyFree') : t('ui.hangar.paint.apply', { cost: tones(ECONOMY.paint.cost, LANG) }), () => {
+          if (!buyPaint(tp, ship, tried)) return;
+          this.paintTry = null;
+          this.host.equip();
+          this.save();
+        }, 'hgbtn go2', poor),
+        button(t('ui.hangar.paint.keep'), () => {
+          this.paintTry = null;
+          this.render();
+        }, 'hgbtn link'),
+      );
+      c.append(a);
+      if (poor) c.append(el('p', 'note', t('ui.hangar.upgrades.cantPay')));
+    }
     box.append(c);
   }
 
@@ -1231,12 +1289,12 @@ export class Hangar {
       if (have) card.append(el('p', 'note', t('ui.hangar.shop.have', { n: have })));
       const poor = waterOf(tp).reserve < it.cost;
       const a = el('div', 'hgactions');
-      a.append(button(t('ui.hangar.shop.buy', { cost: tones(it.cost, LANG) }), () => {
+      a.append(...this.buyButton(`module:${this.station}:${it.module}`, t('ui.hangar.shop.buy', { cost: tones(it.cost, LANG) }), it.cost, () => {
         if (!buyModule(tp, this.station, it.module)) return;
         this.warning = t('ui.hangar.shop.bought', { module: t(`modules.${it.module}`) });
         this.save();
         this.render();
-      }, 'hgbtn go2', poor));
+      }, poor));
       card.append(a);
       if (poor) card.append(el('p', 'note', t('ui.hangar.upgrades.cantPay')));
       sg.append(card);

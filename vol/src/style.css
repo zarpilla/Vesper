@@ -561,6 +561,11 @@ body.presenting #hud, body.presenting #radio { visibility: hidden; }
   border-color: #fff;
   box-shadow: 0 0 0 2px var(--paint);
 }
+.hgpaint.try {
+  border-color: var(--paint);
+  border-style: dashed;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
 .hgpaint:disabled {
   opacity: 0.35;
   cursor: not-allowed;
