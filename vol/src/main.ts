@@ -4827,10 +4827,14 @@ class Game {
     $('retry').classList.add('hidden');
     $('nextsim').classList.add('hidden');
     $('end').querySelector('.sub')!.textContent = t(late ? 'ui.game.end.late' : 'ui.game.end.completed');
-    $('next').textContent = est ? t('ui.game.end.toHangar', { station: fromStation(est) }) : t('ui.game.end.continueTrip');
+    // (la fi de «La gola»: encara falta el vídeo final, i el quadern ja ho dirà l'epíleg; tasca 1117)
+    const finale = !TEST && season.done.includes('maw') && !season.finalSeen;
+    $('next').textContent = finale ? t('ui.game.end.toFinal') : est ? t('ui.game.end.toHangar', { station: fromStation(est) }) : t('ui.game.end.continueTrip');
     const fo = TEST ? null : followed(season);
     $('endnote').textContent = TEST
       ? t('ui.game.end.testNote')
+      : finale
+        ? ''
       : fo
         ? t('ui.game.end.notebookNote', { step: objectiveStep(season, fo).text, title: objectiveTitle(fo) })
       : next

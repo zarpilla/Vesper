@@ -266,6 +266,7 @@
     },
     "toHangar": "To the hangar {station}",
     "continueTrip": "Continue the journey",
+    "toFinal": "Continue",
     "testNote": "It was a trial run: what you did doesn't count towards the season.",
     "storyNote": "The story continues with “{mission}”, on the board {station}. {more}",
     "moreAtBoard": "There's more work on the board.",
