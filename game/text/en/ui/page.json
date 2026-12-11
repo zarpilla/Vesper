@@ -68,5 +68,21 @@
     "next": "Continue the journey",
     "retry": "Try again",
     "back": "Back to the menu"
+  },
+  "report": {
+    "open": "Report a bug or an idea",
+    "title": "Tell us about it",
+    "hint": "Everything helps: a bug, something that doesn't make sense, an idea... Say what you were doing and what happened. We read every one.",
+    "shot": "Attach a screenshot of the game",
+    "email": "Your email (optional): we'll let you know when we've done something about it",
+    "privacy": "We send what you write, the screenshot if you keep it, and technical details of the game (mission, position, ship, browser). Your email is only used to let you know, and is then deleted.",
+    "send": "Send",
+    "cancel": "Cancel",
+    "sending": "Sending…",
+    "thanks": "Thank you so much! You're really helping us make Vesper better. We got it (no. {id}). Write to us whenever you like.",
+    "short": "Please write a little more.",
+    "wait": "You've sent a lot of reports in a row. Try again in a while.",
+    "badEmail": "That email doesn't look right. Check it or leave it blank.",
+    "failed": "It couldn't be sent. Check your connection and try again."
   }
 }

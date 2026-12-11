@@ -7,6 +7,9 @@
  * Amb `?mission=<id>` es prova una missió sola, sense el viatge.
  */
 import './style.css';
+// Primer de tot: el formulari d'informe ha de veure les tecles abans que el joc (i els errors des del principi).
+import { obreInforme, preparaInforme } from './informe';
+import { version } from '../package.json';
 import * as THREE from 'three';
 import { Effects, Weapons } from './combat';
 import { CLASSES, STATIONS, stationOfPad, shipName, shipClassName, whyNot, shipSpec, licenseSims, newModule } from './flota';
@@ -1832,6 +1835,15 @@ class Game {
       location.reload();
     });
     $('continua').addEventListener('click', () => this.togglePause());
+    // Informa d'un error o una idea (tasca 1053): des de la pausa i des del menú.
+    preparaInforme({
+      context: () => this.reportContext(),
+      llenc: () => {
+        this.renderer.render(this.world.scene, this.camera); // (el buffer de WebGL es buida després de cada quadre)
+        return this.renderer.domElement;
+      },
+    });
+    for (const id of ['reportpause', 'reportmenu']) $(id).addEventListener('click', () => obreInforme());
     $('tpause').addEventListener('pointerdown', (e) => {
       e.stopPropagation();
       this.togglePause();
@@ -2094,6 +2106,31 @@ class Game {
     this.startMission(m, place);
     this.camera.position.copy(this.player.pos).add(new THREE.Vector3(0, 30, 80));
     if (place) this.present(m, () => {});
+  }
+
+  /** El que el joc sap de la partida, per a un informe: on és, què fa i amb què. */
+  private reportContext(): Record<string, unknown> {
+    const m = this.missionDef;
+    const p = this.player.pos;
+    return {
+      version,
+      lang: LANG,
+      state: this.state,
+      mission: m?.id ?? null,
+      phase: this.mission?.current?.id ?? null,
+      phaseSeconds: this.mission ? Math.round(this.mission.phaseTime) : null,
+      act: m?.acts ? actOf(season, m) : null,
+      sim: this.sim ? `${this.sim.station}/${this.sim.cls}` : null,
+      trip: this.trip?.id ?? null,
+      landed: this.landed?.id ?? null,
+      ship: this.sim?.cls ?? activeShip(season).cls,
+      pos: [p.x, p.y, p.z].map((v) => Math.round(v * 10) / 10),
+      graphics: `${quality.mode}/${quality.level}`,
+      screen: `${innerWidth}x${innerHeight}@${devicePixelRatio}`,
+      browser: navigator.userAgent,
+      site: location.hostname,
+      test: TEST?.id ?? null,
+    };
   }
 
   togglePause() {

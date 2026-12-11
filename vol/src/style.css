@@ -513,6 +513,18 @@ body.presenting #hud, body.presenting #radio { visibility: hidden; }
 #presblack { position: fixed; inset: 0; z-index: 46; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
 #presblack.on { opacity: 1; transition-duration: 0.45s; }
 
+/* Informa d'un error o una idea (tasca 1053) */
+#report textarea, #report input[type="email"] { width: 100%; font: 15px/1.45 'IBM Plex Sans', system-ui, sans-serif; color: var(--ink); background: rgba(7, 5, 26, 0.7); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; user-select: text; -webkit-user-select: text; }
+#report textarea { resize: vertical; min-height: 120px; }
+#report textarea:focus-visible, #report input:focus-visible { outline: 2px solid var(--light); outline-offset: 1px; }
+#report .reportrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+#report .reportrow input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--light); }
+#report #reportthumb { height: 54px; border-radius: 4px; border: 1px solid var(--line); }
+#report .reportemail { display: grid; gap: 6px; }
+#report .note { margin-top: 12px; }
+#reportsay { min-height: 1.45em; margin: 10px 0; color: var(--light); }
+#reportsay.bad { color: var(--warm); }
+
 /* Les pintures de la nau (tasca 1101): una mostra de cada color; la d'ara, amb vora. */
 .hgpaints {
   display: flex;

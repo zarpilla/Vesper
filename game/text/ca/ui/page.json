@@ -68,5 +68,21 @@
     "next": "Continua el viatge",
     "retry": "Torna-hi",
     "back": "Torna al menú"
+  },
+  "report": {
+    "open": "Informa d'un error o una idea",
+    "title": "Explica'ns-ho",
+    "hint": "Tot ens ajuda: un error, una cosa que no s'entén, una idea... Explica què feies i què ha passat. Ho llegim tot.",
+    "shot": "Adjunta una captura de la partida",
+    "email": "El teu correu (opcional): t'avisarem quan hi hàgim fet alguna cosa",
+    "privacy": "S'envia el que escriguis, la captura si la deixes i dades tècniques de la partida (missió, posició, nau, navegador). El correu només serveix per avisar-te, i després s'esborra.",
+    "send": "Envia",
+    "cancel": "Cancel·la",
+    "sending": "S'està enviant…",
+    "thanks": "Moltes gràcies! Ens ajudes de veritat a fer Vesper millor. Ho hem rebut (núm. {id}). Escriu-nos sempre que vulguis.",
+    "short": "Escriu una mica més, si us plau.",
+    "wait": "Has enviat molts informes seguits. Torna-ho a provar d'aquí a una estona.",
+    "badEmail": "Sembla que el correu no és correcte. Revisa'l o deixa'l en blanc.",
+    "failed": "No s'ha pogut enviar. Comprova la connexió i torna-ho a provar."
   }
 }
