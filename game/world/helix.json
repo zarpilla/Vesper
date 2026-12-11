@@ -44,5 +44,8 @@
   "routes": [
     {"id": "corner-helix", "radius": 14, "start": {"place": "corner-helix-start", "radius": 30}, "points": [[5819.9, 1038.6, -9800.5], [5844.6, 982.1, -9747.6], [5842.7, 925.1, -9679.7], [5883.0, 912.6, -9575.6], [5961.9, 933.2, -9519.1], [6103.5, 969.5, -9606.9], [6180.5, 916.1, -9593.4], [6249.2, 829.6, -9705.4], [6195.7, 826.8, -9800.5]]}
   ],
-  "corners": [{"id": "corner-helix", "place": "corner-helix"}]
+  "corners": [{"id": "corner-helix", "place": "corner-helix"}],
+  "wrecks": [
+    {"id": "wreck-stork", "ship": "stork", "pos": [6050, 900, -9850], "rot": [0.2, -1.2, -0.6]}
+  ]
 }

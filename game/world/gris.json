@@ -68,5 +68,8 @@
       },
       "places": {"draga": "draga-tebia", "draga-guards": "draga-tebia-guards"}
     }
+  ],
+  "wrecks": [
+    {"id": "wreck-hammer-gris", "ship": "hammer", "pos": [3785, 505, -7565], "rot": [-0.3, 0.9, 1.1]}
   ]
 }

@@ -45,6 +45,8 @@ export interface ShipClass {
   /** La velocitat del creuer, si no és la de sempre (la Tortuga, que és lenta fins i tot en creuer). */
   cruise?: number;
   abilities: Ability[];
+  /** El material que es pinta, si no és `coral` (les de la Kessel: `draga2`; sense pintura, queden com són). */
+  paintMat?: string;
 }
 
 /** Un mòdul: cada número és una proporció que se suma (0.1 = un 10% més), menys `hold` (contenidors). */

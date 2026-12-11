@@ -216,6 +216,29 @@
         "clouds"
       ]
     },
+    "hammer": {
+      "model": "guardLeader",
+      "cannons": 3,
+      "scale": 1.1,
+      "size": "medium",
+      "radius": 4.0,
+      "flame": 1.4,
+      "speed": 98,
+      "turbo": 190,
+      "acceleration": 70,
+      "turn": 1.7,
+      "roll": 2.4,
+      "shield": 140,
+      "hull": 150,
+      "recharge": 20,
+      "hold": 0,
+      "slots": 2,
+      "paintMat": "draga2",
+      "abilities": [
+        "cannons",
+        "tow"
+      ]
+    },
     "tortoise": {
       "model": "tortoise",
       "cannons": 0,

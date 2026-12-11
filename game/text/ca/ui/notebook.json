@@ -54,5 +54,12 @@
   "threads": "Fils",
   "thread": "Fil",
   "threadSolved": "Resolt",
-  "threadNext": "Pista"
+  "threadNext": "Pista",
+  "wreckPrompt": "{key} · Nau avariada ({ship}): enganxa-la al cable",
+  "wreckNoTow": "Nau avariada ({ship}): per remolcar-la, cal una nau amb cable",
+  "wreckTowing": "Remolques una nau avariada ({ship}): porta-la a una estació",
+  "wreckGot": "Has rescatat {ship} · la Vet l'apedaça {station} · {n} de {total}",
+  "wreckMark": "Nau avariada",
+  "wrecks": "Naus rescatades · {n} de {total}",
+  "wrecksHint": "Hi ha naus avariades amagades pel món, sovint aterrades. Remolca-les fins a una estació i seran teves."
 }

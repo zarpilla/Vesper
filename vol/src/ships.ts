@@ -129,8 +129,10 @@ function modelBlender(name: ModelName, scale: number, flame: string, flameSize: 
  * El model d'una nau de la flota (la jugadora): el de Blender de la classe, amb el corall del seu color, i una peça per
  * cada mòdul que porta (vegeu `decorateModules`).
  */
-export function shipModel(model: ModelName, scale: number, flame: number, modules: string[] = [], patches: number[] = [], paint = PILOT_COLOR.player!): Model {
-  const m = modelBlender(model, scale, '#ffb27a', flame, { coral: paint }) ?? hunterModel('#d9d3ee', paint);
+export function shipModel(model: ModelName, scale: number, flame: number, modules: string[] = [], patches: number[] = [], paint?: string, paintMat = 'coral'): Model {
+  // (les de la Kessel, sense pintura, es queden granat: només es pinten si n'has triat una)
+  const recolor = paint || paintMat === 'coral' ? { [paintMat]: paint ?? PILOT_COLOR.player! } : {};
+  const m = modelBlender(model, scale, '#ffb27a', flame, recolor) ?? hunterModel('#d9d3ee', paint ?? PILOT_COLOR.player!);
   decorateModules(m, modules);
   decoratePatches(m, patches);
   return m;
@@ -159,6 +161,18 @@ export function wreckLook(m: Model) {
     }
     mesh.material = x;
   });
+}
+
+/** Una nau de la flota avariada, per remolcar (el Trencalòs, les naus amagades pel món: tasques 953 i 1113). */
+export function wreckModel(cls: string): THREE.Group {
+  const c = (fleetJson as { ships: Record<string, { model: ModelName; scale: number; flame: number }> }).ships[cls];
+  const g = new THREE.Group();
+  if (!c) return g;
+  const m = modelBlender(c.model, c.scale, '#ffb27a', c.flame);
+  if (!m) return g;
+  wreckLook(m);
+  g.add(m.group);
+  return g;
 }
 
 /** La càrrega que es veu (els contenidors de la Mula, les peces `cont*` del model): només quan en porta (tasca 1106). */
@@ -963,14 +977,10 @@ export function objectModel(name: string): THREE.Group {
   const g = new THREE.Group();
   if (name === 'lammergeier-wreck') {
     // El Trencalòs avariat de l'Escuma, per remolcar (tasca 953). (Inclinat: va a la deriva.)
-    const c = (fleetJson as { ships: Record<string, { scale: number; flame: number }> }).ships.lammergeier!;
-    const m = modelBlender('lammergeier', c.scale, '#ffb27a', c.flame);
-    if (m) {
-      wreckLook(m);
-      m.group.rotation.set(0.25, 0.6, 0.35);
-      g.add(m.group);
-      return g;
-    }
+    const w = wreckModel('lammergeier');
+    w.rotation.set(0.25, 0.6, 0.35);
+    g.add(w);
+    return g;
   }
   if (name === 'sis') {
     const m = instance('siphon', { draga: '#6b6478', draga2: '#8a8296' });

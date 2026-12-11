@@ -79,5 +79,11 @@
     "role": "High-altitude",
     "desc": "Kessel's ship that climbs above the clouds: a teardrop hull, a ring that drinks the clouds' water from above, and two fans of vanes like a lammergeier's open wings. You dragged it out of the Foam, wrecked.",
     "withArticle": "the Lammergeier"
+  },
+  "hammer": {
+    "name": "Hammer",
+    "role": "Kessel's",
+    "desc": "A Kessel patrol leader, rescued as a wreck. Vet put a seat where the sensors used to be: it sees far and takes a lot of punishment.",
+    "withArticle": "the Hammer"
   }
 }

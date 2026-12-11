@@ -126,6 +126,8 @@ export interface Season {
   captured?: string | null;
   /** Les converses de l'hangar que ja han sortit (game/converses.json). */
   converses?: string[];
+  /** Les naus avariades que has remolcat fins a una estació (tasca 1113: ara són teves). */
+  wrecks?: string[];
   /** Ja s'ha vist el vídeo del final de la temporada (surt un cop, en acabar «La gola»; després, des del menú). */
   finalSeen?: boolean;
   /** La nau (l'id) que ha tornat tocada d'una missió: la Vet l'arregla i pregunta si hi posa un pedaç. */

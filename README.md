@@ -60,6 +60,12 @@ proves del simulador que calen per a la llicència, `license`); els comptes, a [
 | Vespa (6 h) | Moll 7 | La que pica | Fibló: apaga motors, no destrueix |
 | Tortuga (8 h) | Moll 7 | La nau gran: no cap a les plataformes, s'amarra a fora (`E`) | Bodega enorme, mànega |
 | Trencalòs | Rovell | La nau de la Kessel que puja per sobre dels núvols. Te l'endus avariada de l'Escuma a «On dormen els diners» (l'Iri ve a ajudar-te); a l'hangar, sense plaques ni vidre (`wreck` a stations.json), i no es pot pilotar fins a la temporada 2 | Per sobre dels núvols |
+| Martell | — | Un cap de patrulla de la Kessel (el model de la guarda), que només es té rescatant-lo avariat. Es pinta el granat clar (`paintMat`) | Raig paralitzant, remolc |
+
+**Naus avariades** (`wrecks` a les zones de game/world/ i a les superfícies): poques i amagades, sovint aterrades, de
+la Confraria i de la Kessel. A prop, `E` les enganxa al cable (cal una nau amb remolc); portades a les rodalies d'una
+estació (o a la plataforma d'Alena), la Vet les apedaça i són teves: es piloten i es pinten. El quadern les compta
+(`Season.wrecks`). És `stepWrecks` a [main.ts](vol/src/main.ts).
 
 Mòduls: motor afinat, turbo net, aletes fines, escut reflector, escut ràpid, buc doble, pintura mat (sigil), cable
 fort (remolc), bodega de més i canons dobles. **Cada mòdul es veu a la nau** (a l'hangar i en vol): anells de menta

@@ -35,14 +35,14 @@ import { Atmosphere, TEST_SURFACE } from './atmosfera';
 import { So } from './so';
 import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
 import { addTexts, applyStaticText, character, has, setStoryOver, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
-import { EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, showCargo, objectModel, GUARD_CLASSES } from './ships';
+import { EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, showCargo, objectModel, wreckModel, GUARD_CLASSES } from './ships';
 import type { BrainCtx, GuardClass, Kind, Ship } from './ships';
 import { World, glowSprite, spaceEnvironment, sphereSeg, SUN_DIR, type Solid } from './world';
 import { Cockpit } from './cabina';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
 import { CornerMark, Find } from './troballes';
-import { ALL_DROPS, CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, SURFACE_FINDS, controlPost, shown, stormOn, useState } from './descobertes';
+import { ALL_DROPS, ALL_WRECKS, CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, SURFACE_FINDS, WRECKS, controlPost, shown, stormOn, useState } from './descobertes';
 import type { Surface } from './superficie';
 import { Lighthouse } from './fars';
 import { LEVELS, quality } from './quality';
@@ -224,6 +224,15 @@ interface PatrolGroup {
 }
 
 const BOTS = ['iri', 'vet', 'juana'];
+/** Una nau avariada al món (tasca 1113): vegeu `stepWrecks`. */
+interface WreckObj {
+  id: string;
+  ship: string;
+  obj: THREE.Group;
+  home: THREE.Vector3;
+  homeQ: THREE.Quaternion;
+  sup: Surface | null;
+}
 /** On vola cada bot, respecte de la jugadora (x a la dreta, z endavant és negatiu). */
 const BOT_SLOTS: Record<string, THREE.Vector3> = {
   iri: new THREE.Vector3(28, 3, -10),
@@ -452,7 +461,8 @@ class Game {
         if (TEST_SURFACE) return null;
         return season.done.includes('maw') || season.done.includes('kessel-tower') || state['kesselTower'] === 'down';
       },
-      load: () => game.mission?.current?.load ?? 1,
+      // (remolcar una nau avariada també pesa: tasca 1113)
+      load: () => game.mission?.current?.load ?? (game.towedWreck ? 1.6 : 1),
       missionPrompt: () => game.surfacePrompt(),
       armed: () => !!game.missionDef?.weapons && game.cls.cannons > 0,
       towerFallen: () => state['kesselTower'] === 'down',
@@ -554,7 +564,7 @@ class Game {
     const n = this.sim && this.sim.cls !== act.cls ? { cls: this.sim.cls, modules: [] as string[], patches: undefined, paint: undefined } : act;
     const c = CLASSES[n.cls]!;
     const { spec, extras } = shipSpec(n.cls, n.modules);
-    this.player.equipModules(shipModel(c.model, c.scale, c.flame, n.modules, n.patches, paintColor(n)), spec);
+    this.player.equipModules(shipModel(c.model, c.scale, c.flame, n.modules, n.patches, n.paint ? paintColor(n) : undefined, c.paintMat), spec);
     this.cargoShown = null;
     this.player.stealth = extras.stealth;
     this.extras = extras;
@@ -1246,7 +1256,10 @@ class Game {
   private readonly finds = new Map<string, Find>();
   private readonly listenT = new Map<string, number>();
   /** El que es troba volant (vegeu descobertes.ts): les gotes, les gravacions i les entrades dels racons. */
-  private found: { drops: Map<string, Find>; recs: Map<string, Find>; corners: Map<string, CornerMark>; sights: Map<string, Find> } | null = null;
+  private found: { drops: Map<string, Find>; recs: Map<string, Find>; corners: Map<string, CornerMark>; sights: Map<string, Find>; wrecks: WreckObj[] } | null = null;
+  /** La nau avariada que remolques (tasca 1113), o null. */
+  towedWreck: WreckObj | null = null;
+  private wreckCable: THREE.Line | null = null;
   /** Els fars apagats de la Confraria vella (vegeu fars.ts): la roca hi és sempre; la plataforma, a world.pads. */
   readonly lighthouses = LIGHTHOUSES.map((d) => new Lighthouse(d));
   private scanPing = 0;
@@ -2836,8 +2849,96 @@ class Game {
     return t('ui.game.landing.station', { station: stationName(est), key: t(`ui.game.keys.act.${this.input.device}`), gas: t(`ui.game.keys.gas.${this.input.device}`) });
   }
 
+  // ─── Les naus avariades (tasca 1113) ──────────────────────────────────────────
+
+  /** Una nau avariada al món: el model, on era i com era (hi torna si la deixes anar). */
+  private makeWreck(id: string, ship: string, pos: THREE.Vector3, rot: [number, number, number] | undefined, scene: THREE.Scene, sup: Surface | null = null): WreckObj {
+    const obj = wreckModel(ship);
+    obj.position.copy(pos);
+    obj.rotation.set(...(rot ?? [0.15, 0.8, -0.1]));
+    scene.add(obj);
+    return { id, ship, obj, home: pos.clone(), homeQ: obj.quaternion.clone(), sup };
+  }
+
+  /**
+   * Les naus avariades amagades pel món (game/world/*.json i les superfícies, `wrecks`): a prop, E les enganxa al cable
+   * (cal una nau que remolqui); les remolques fins a una estació (les seves rodalies, o la plataforma de la vila), i
+   * allà la Vet les apedaça: són teves, i es poden pilotar i pintar. Al quadern, quantes n'has rescatat. Si et
+   * destrueixen o comences una missió, la nau torna on era. Torna l'avís de la part de baix.
+   */
+  private stepWrecks(dt: number, interact: boolean, wrecks: WreckObj[], scene: THREE.Scene, landed: boolean, sup: Surface | null): string | null {
+    const p = this.player;
+    const free = !this.mission && !TEST && !this.sim && !this.capsule;
+    let tw = this.towedWreck;
+    if (tw && wrecks.includes(tw) && (!free || !p.alive)) {
+      tw.obj.position.copy(tw.home);
+      tw.obj.quaternion.copy(tw.homeQ);
+      this.towedWreck = tw = null;
+    }
+    if (!this.wreckCable) {
+      this.wreckCable = this.cable.clone();
+      this.wreckCable.geometry = this.cable.geometry.clone();
+    }
+    const cable = this.wreckCable;
+    if (cable.parent !== scene) scene.add(cable);
+    cable.visible = false;
+    const cls = CLASSES[activeShip(season).cls];
+    const canTow = !!cls?.abilities.some((a) => a === 'tow' || a === 'strong-tow');
+    const key = t(`ui.game.keys.act.${this.input.device}`);
+    let warning: string | null = null;
+    for (const w of wrecks) {
+      w.obj.visible = free && !season.wrecks?.includes(w.id);
+      if (!w.obj.visible || tw || !p.alive || landed || p.pos.distanceTo(w.obj.position) > 55) continue;
+      const ship = shipClassName(w.ship);
+      warning = canTow ? t('ui.notebook.wreckPrompt', { key, ship }) : t('ui.notebook.wreckNoTow', { ship });
+      if (!canTow || !interact) continue;
+      this.towedWreck = tw = w;
+      this.so.piece();
+    }
+    if (!tw || !wrecks.includes(tw)) return warning;
+    // El remolc: com el de les missions (`updateTow`), però a fora.
+    const want = p.pos.clone().addScaledVector(p.forward(), -24);
+    tw.obj.position.lerp(want, 1 - Math.exp(-dt * 2.2));
+    if (sup) tw.obj.position.y = Math.max(tw.obj.position.y, sup.groundY(tw.obj.position.x, tw.obj.position.z) + 3);
+    tw.obj.lookAt(p.pos);
+    tw.obj.rotateY(Math.PI);
+    if (!sup) p.limit = 0.62 + 0.38 * this.extras.tow;
+    const pos = cable.geometry.attributes.position as THREE.BufferAttribute;
+    const tail = p.pos.clone().addScaledVector(p.forward(), -3.5);
+    pos.setXYZ(0, tail.x, tail.y, tail.z);
+    pos.setXYZ(1, tw.obj.position.x, tw.obj.position.y, tw.obj.position.z);
+    pos.needsUpdate = true;
+    cable.visible = true;
+    // On es lliura: les rodalies d'una estació de l'espai, o la plataforma de la vila (a la superfície).
+    let station: string | null = null;
+    for (const [id, e] of Object.entries(STATIONS)) {
+      if (sup) {
+        if (e.surface === this.atm.planet && Math.hypot(p.pos.x - sup.pad.x, p.pos.z - sup.pad.z) < 260) station = id;
+      } else if (!e.surface) {
+        const l = this.world.places[e.near];
+        if (l && p.pos.distanceTo(l.pos) < l.radius) station = id;
+      }
+    }
+    if (!station) return t('ui.notebook.wreckTowing', { ship: shipClassName(tw.ship) });
+    (season.wrecks ??= []).push(tw.id);
+    const n = newShip(season, tw.ship, station);
+    // (la Vet l'apedaça: tres pedaços, que es veuen)
+    n.patches = [0, 1, 2].map(() => Math.floor(Math.random() * 0xffffffff));
+    tw.obj.visible = false;
+    cable.visible = false;
+    this.effects.spawn(tw.obj.position, '#7ef0d0', 30, 0.8, 1.6);
+    this.towedWreck = null;
+    if (!sup) p.limit = 1;
+    this.so.piece();
+    this.hud.banner(t('ui.notebook.wreckGot', { ship: shipName(tw.ship), station: toStation(station), n: season.wrecks.length, total: ALL_WRECKS.length }));
+    this.bannerFins = this.now + 4;
+    this.radio.say(['vet-wreck-got']);
+    saveSeasonFlag();
+    return null;
+  }
+
   /** Les troballes de la superfície on ets (es fan en entrar-hi el primer cop). */
-  private sfound: { sup: Surface; drops: Map<string, Find>; recs: Map<string, Find>; antenna: Find | null } | null = null;
+  private sfound: { sup: Surface; drops: Map<string, Find>; recs: Map<string, Find>; antenna: Find | null; wrecks: WreckObj[] } | null = null;
 
   /**
    * Les troballes de la superfície (`finds` de game/surfaces/<planeta>.json), sense missió: les gotes (passant-hi a
@@ -2850,7 +2951,9 @@ class Game {
     if (!j) return out;
     if (this.sfound?.sup !== sup) {
       const at = (x: number, z: number, up: number) => new THREE.Vector3(x, sup.groundY(x, z) + up, z);
-      const f = (this.sfound = { sup, drops: new Map<string, Find>(), recs: new Map<string, Find>(), antenna: null as Find | null });
+      const f = (this.sfound = { sup, drops: new Map<string, Find>(), recs: new Map<string, Find>(), antenna: null as Find | null, wrecks: [] as WreckObj[] });
+      // (les naus avariades, aterrades: a terra, amb el ventre a tocar)
+      for (const w of j.wrecks ?? []) f.wrecks.push(this.makeWreck(w.id, w.ship, at(w.pos[0], w.pos[1], 2.5), w.rot, sup.scene, sup));
       for (const d of j.drops ?? []) f.drops.set(d.id, new Find('drop', at(d.pos[0], d.pos[1], 7), '#9fd8ff'));
       for (const r of j.recordings ?? []) f.recs.set(r.id, new Find(r.model, at(r.pos[0], r.pos[1], 3), '#ff8e6e'));
       if (j.antenna) f.antenna = new Find('mast', at(j.antenna.pos[0], j.antenna.pos[1], 0), '#ffd166');
@@ -2893,6 +2996,9 @@ class Game {
       this.threadNews();
       saveSeasonFlag();
     }
+    const ww = this.stepWrecks(dt, active, f.wrecks, sup.scene, !!sup.groundedAt, sup);
+    if (ww) out.warning = ww;
+    if (lit) for (const w of f.wrecks) if (w.obj.visible && w !== this.towedWreck) out.marks.push({ pos: w.obj.position, label: t('ui.notebook.wreckMark'), cls: 'ally' });
     if (j.antenna && f.antenna) {
       const a = f.antenna, name = t(`lighthouses.${j.antenna.id}.name`);
       a.lit = lit;
@@ -3401,7 +3507,8 @@ class Game {
   private updateDiscoveries(dt: number, interact: boolean): string | null {
     const p = this.player;
     if (!this.found) {
-      const f = (this.found = { drops: new Map<string, Find>(), recs: new Map<string, Find>(), corners: new Map<string, CornerMark>(), sights: new Map<string, Find>() });
+      const f = (this.found = { drops: new Map<string, Find>(), recs: new Map<string, Find>(), corners: new Map<string, CornerMark>(), sights: new Map<string, Find>(), wrecks: [] as WreckObj[] });
+      for (const w of WRECKS) f.wrecks.push(this.makeWreck(w.id, w.ship, new THREE.Vector3(...w.pos), w.rot, this.world.scene));
       for (const x of SIGHTS) f.sights.set(x.id, new Find(x.model, new THREE.Vector3(...x.pos), '#ffb27a'));
       for (const d of DROPS) f.drops.set(d.id, new Find('drop', new THREE.Vector3(...d.pos), '#9fd8ff'));
       for (const r of RECORDINGS) f.recs.set(r.id, new Find(r.model, new THREE.Vector3(...r.pos), '#ff8e6e'));
@@ -3458,6 +3565,7 @@ class Game {
       this.threadNews();
       saveSeasonFlag();
     }
+    warning = this.stepWrecks(dt, interact, this.found.wrecks, this.world.scene, !!this.landed, null) ?? warning;
     // L'escàner, de passada: el que és a prop i encara no saps què és queda al mapa com a «?».
     if (free && p.alive && !this.storm) {
       const sense = (id: string, pos: THREE.Vector3 | [number, number, number], range: number) => {
@@ -3471,6 +3579,7 @@ class Game {
       for (const d of DROPS) if (!season.drops?.includes(d.id)) sense(d.id, d.pos, SENSE);
       for (const r of RECORDINGS) if (shown(r) && !season.recordings?.includes(r.id)) sense(r.id, r.pos, SENSE);
       for (const x of SIGHTS) if (shown(x) && !season.sights?.includes(x.id)) sense(x.id, x.pos, SENSE);
+      for (const w of WRECKS) if (!season.wrecks?.includes(w.id)) sense(w.id, w.pos, SENSE);
       for (const lh of this.lighthouses)
         if (!lh.lit && sense(lh.def.id, lh.group.position, SENSE_LIGHTHOUSE)) {
           this.hud.banner(t('ui.notebook.lighthouseSensed'));
@@ -4492,6 +4601,7 @@ class Game {
     for (const d of DROPS) add(d.id, new THREE.Vector3(...d.pos), !!season.drops?.includes(d.id), false);
     for (const r of RECORDINGS) if (shown(r)) add(r.id, new THREE.Vector3(...r.pos), !!season.recordings?.includes(r.id));
     for (const x of SIGHTS) if (shown(x)) add(x.id, new THREE.Vector3(...x.pos), !!season.sights?.includes(x.id));
+    for (const w of WRECKS) add(w.id, new THREE.Vector3(...w.pos), !!season.wrecks?.includes(w.id));
     for (const c of CORNER_SPOTS) {
       const pos = this.world.places[c.place]?.pos;
       if (!pos) continue;

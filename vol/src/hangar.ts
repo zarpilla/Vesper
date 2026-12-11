@@ -30,7 +30,7 @@ import { burnRate, buyModule, buyPaint, buyUpgrade, capacity, donate, donatedAt,
 import { JOBS } from './encarrecs';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
-import { ALL_DROPS, ALL_RECORDINGS, CORNER_SPOTS, DROPS_PER_PATCH, dropsFound, dropsLeft, shown } from './descobertes';
+import { ALL_DROPS, ALL_RECORDINGS, ALL_WRECKS, CORNER_SPOTS, DROPS_PER_PATCH, dropsFound, dropsLeft, shown, wrecksFound } from './descobertes';
 import type { Person } from './objectius';
 import { Person as Figure, SPOTS } from './persones';
 
@@ -319,6 +319,10 @@ export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void
   }
   box.append(el('h4', '', t('ui.notebook.drops', { n: dropsFound(tp), total: ALL_DROPS.length })));
   box.append(el('p', 'hgempty', t(dropsLeft(tp) >= DROPS_PER_PATCH ? 'ui.notebook.dropsVet' : 'ui.notebook.dropsHint', { left: dropsLeft(tp), per: DROPS_PER_PATCH })));
+  // Les naus avariades que has rescatat (tasca 1113): una col·lecció, i són teves.
+  box.append(el('h4', '', t('ui.notebook.wrecks', { n: wrecksFound(tp), total: ALL_WRECKS.length })));
+  const saved = ALL_WRECKS.filter((w) => tp.wrecks?.includes(w.id));
+  box.append(el('p', 'hgempty', saved.length ? saved.map((w) => shipClassName(w.ship)).join(' · ') : t('ui.notebook.wrecksHint')));
 }
 
 export class Hangar {
@@ -913,7 +917,7 @@ export class Hangar {
     if (key !== this.modelKey) {
       this.modelKey = key;
       if (this.model) this.support.remove(this.model);
-      const sm = shipModel(c.model, c.scale, c.flame, modules, patches, paintColor(sel.ship));
+      const sm = shipModel(c.model, c.scale, c.flame, modules, patches, sel.ship?.paint ? paintColor(sel.ship) : undefined, c.paintMat);
       if (wreck) wreckLook(sm);
       const m = sm.group;
       showCargo(m, cargo);

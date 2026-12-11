@@ -54,5 +54,12 @@
   "threads": "Leads",
   "thread": "Lead",
   "threadSolved": "Solved",
-  "threadNext": "Hint"
+  "threadNext": "Hint",
+  "wreckPrompt": "{key} · Wrecked ship ({ship}): hook it onto your cable",
+  "wreckNoTow": "Wrecked ship ({ship}): to tow it, you need a ship with a cable",
+  "wreckTowing": "You're towing a wrecked ship ({ship}): take it to a station",
+  "wreckGot": "You rescued {ship} · it goes {station} for Vet to patch up · {n} of {total}",
+  "wreckMark": "Wrecked ship",
+  "wrecks": "Rescued ships · {n} of {total}",
+  "wrecksHint": "There are wrecked ships hidden around the world, often landed. Tow them to a station and they're yours."
 }

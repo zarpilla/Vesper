@@ -167,5 +167,8 @@
   "storms": [
     {"id": "storm-west", "place": "storm-west", "every": 420, "lasts": 110, "offset": 60},
     {"id": "storm-east", "place": "storm-east", "every": 520, "lasts": 130, "offset": 300}
+  ],
+  "wrecks": [
+    {"id": "wreck-owl", "ship": "owl", "pos": [-470, 95, 640], "rot": [0.4, 2.1, 0.5]}
   ]
 }
