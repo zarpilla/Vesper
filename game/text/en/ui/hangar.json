@@ -112,7 +112,7 @@
   },
   "modules": {
     "heading": "On {ship} ({n} of {slots})",
-    "none": "No modules. You earn them by doing missions.",
+    "none": "No modules. You earn them by doing missions, and some stations sell them.",
     "remove": "Remove",
     "inventory": "Inventory",
     "emptyInventory": "The inventory is empty.",
@@ -223,5 +223,37 @@
     "needMerit": "Needs merit {n}: earned in the story and the simulator.",
     "cantPay": "Not enough reserve: the jobs on the board pay water.",
     "maxed": "Already at the top."
+  },
+  "shop": {
+    "heading": "Modules for sale · {station}",
+    "buy": "Buy it · {cost}",
+    "have": "You have {n}",
+    "bought": "Bought: {module}. It's in your inventory: fit it to whichever ship you like."
+  },
+  "paint": {
+    "heading": "Paint",
+    "what": "Your ship's stripes, in whatever colour you like. Each paint job costs {cost} from your reserve; going back to the Guild's colour is free.",
+    "current": "Now: {name}",
+    "names": {
+      "coral": "Coral (the Guild's)",
+      "mint": "Mint",
+      "sky": "Sky",
+      "sun": "Sun",
+      "plum": "Plum",
+      "bone": "Bone",
+      "rust": "Rust"
+    }
+  },
+  "donate": {
+    "tag": "Water given · {n} of {max}",
+    "title": "Water {to}",
+    "what": {
+      "village": "It hasn't rained in Alena for weeks, and the wells aren't filling. The water you give won't make you rich, but the village will feel it: the more arrives, the less it costs everyone, you included.",
+      "beacon": "The Ferrum lighthouse lives on the water people bring it. If Mar has some to spare, she charges you less for it, and the light stays on."
+    },
+    "progress": "You've given {given}. Next step at {next}.",
+    "full": "You've given {given}. Nothing's missing here now.",
+    "give": "Give {step}",
+    "given": "You gave {given} {to}."
   }
 }

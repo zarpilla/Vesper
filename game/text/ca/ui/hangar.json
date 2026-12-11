@@ -112,7 +112,7 @@
   },
   "modules": {
     "heading": "{ship} ({n} de {slots})",
-    "none": "Cap mòdul. Se'n guanyen fent missions.",
+    "none": "Cap mòdul. Se'n guanyen fent missions, i n'hi ha estacions que en venen.",
     "remove": "Desmunta",
     "inventory": "Inventari",
     "emptyInventory": "L'inventari és buit.",
@@ -223,5 +223,37 @@
     "needMerit": "Cal mèrit {n}: es guanya a la història i al simulador.",
     "cantPay": "No hi ha prou reserva: els encàrrecs del tauler paguen aigua.",
     "maxed": "Ja és al màxim."
+  },
+  "shop": {
+    "heading": "Mòduls a la venda · {station}",
+    "buy": "Compra'l · {cost}",
+    "have": "En tens {n}",
+    "bought": "Comprat: {module}. És a l'inventari: posa'l a la nau que vulguis."
+  },
+  "paint": {
+    "heading": "Pintura",
+    "what": "Les franges de la nau, del color que vulguis. Cada pintura costa {cost} de la reserva; tornar a la de la Confraria és de franc.",
+    "current": "Ara: {name}",
+    "names": {
+      "coral": "Corall (la de la Confraria)",
+      "mint": "Menta",
+      "sky": "Cel",
+      "sun": "Sol",
+      "plum": "Pruna",
+      "bone": "Os",
+      "rust": "Rovell"
+    }
+  },
+  "donate": {
+    "tag": "Aigua donada · {n} de {max}",
+    "title": "Aigua {to}",
+    "what": {
+      "village": "A Alena fa setmanes que no plou, i els pous no s'omplen. L'aigua que hi donis no et farà rica, però la vila ho notarà: com més n'hi arribi, menys li costarà a tothom, a tu també.",
+      "beacon": "El far de Ferrum viu de l'aigua que li porten. Si la Mar en té de sobres, te la cobra més barata, i el far no s'apaga."
+    },
+    "progress": "N'has donat {given}. El pas següent, a {next}.",
+    "full": "N'has donat {given}. Aquí ja no en falta.",
+    "give": "Dona'n {step}",
+    "given": "Has donat {given} {to}."
   }
 }

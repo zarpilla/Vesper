@@ -33,6 +33,9 @@ interface Economy {
   price: ByStation;
   jobs: { handmade: number; base: number; perKm: number; risk: number; clean: number; urgent: number; pay: ByStation };
   upgrades: Record<Upgrade, { steps: number[]; cost: number[]; merit: number[] }>;
+  shop: Record<string, { module: string; cost: number }[]>;
+  paint: { cost: number; colors: Record<string, string> };
+  donate: Record<string, { levels: number[]; discount: number; step: number }>;
 }
 
 /** Les millores d'una nau, que es paguen amb aigua de la reserva (el mèrit és la porta): més dipòsit, menys consum. */
@@ -111,7 +114,60 @@ function byStation(t: ByStation, station: string | null | undefined, done: strin
 }
 
 /** Quantes tones de reserva costa una tona al dipòsit, en aquesta estació. */
-export const priceAt = (tp: Season, station: string) => byStation(ECONOMY.price, station, tp.done);
+export const priceAt = (tp: Season, station: string) =>
+  round(byStation(ECONOMY.price, station, tp.done) * (1 - (ECONOMY.donate[station]?.discount ?? 0) * donationLevel(tp, station)));
+
+// ─── En què es gasta la reserva, a part del dipòsit i les millores (tasca 1101) ───────────────────────────────────
+
+/** Paga de la reserva, si n'hi ha prou (mai no es deu res). Torna si s'ha pagat. */
+function pay(tp: Season, cost: number): boolean {
+  const w = waterOf(tp);
+  if (w.reserve < cost) return false;
+  w.reserve = round(w.reserve - cost);
+  return true;
+}
+
+/** Els mòduls que ven una estació. */
+export const shopAt = (station: string) => ECONOMY.shop[station] ?? [];
+
+/** Compra un mòdul de la botiga de l'estació: va a l'inventari. Torna si s'ha comprat. */
+export function buyModule(tp: Season, station: string, module: string): boolean {
+  const item = shopAt(station).find((x) => x.module === module);
+  if (!item || !pay(tp, item.cost)) return false;
+  tp.modules.push(module);
+  return true;
+}
+
+/** Les pintures: el nom (la clau del text) i el color. La primera és la de la Confraria, la de sèrie. */
+export const PAINTS = Object.entries(ECONOMY.paint.colors);
+
+/** Pinta una nau teva (null o la primera, la de sèrie, de franc; les altres costen `paint.cost`). Torna si s'ha fet. */
+export function buyPaint(tp: Season, ship: { paint?: string }, paint: string): boolean {
+  const first = PAINTS[0]![0];
+  if ((ship.paint ?? first) === paint || !ECONOMY.paint.colors[paint]) return false;
+  if (paint !== first && !pay(tp, ECONOMY.paint.cost)) return false;
+  if (paint === first) delete ship.paint;
+  else ship.paint = paint;
+  return true;
+}
+
+/** El color de la pintura d'una nau (el de sèrie, si no en té). */
+export const paintColor = (ship: { paint?: string } | null | undefined) => ECONOMY.paint.colors[ship?.paint ?? ''] ?? PAINTS[0]![1];
+
+/** Les tones donades a una estació, i el nivell (quants llindars de `donate` s'han passat). */
+export const donatedAt = (tp: Season, station: string) => tp.donated?.[station] ?? 0;
+export const donationLevel = (tp: Season, station: string) => (ECONOMY.donate[station]?.levels ?? []).filter((x) => donatedAt(tp, station) >= x).length;
+
+/** Dona aigua de la reserva a una estació (`step` tones, o el que quedi). Torna el nivell nou si n'ha passat un, o null. */
+export function donate(tp: Season, station: string): { given: number; level: number | null } {
+  const d = ECONOMY.donate[station];
+  const v = Math.min(d?.step ?? 0, waterOf(tp).reserve);
+  if (!d || v <= 0 || !pay(tp, v)) return { given: 0, level: null };
+  const before = donationLevel(tp, station);
+  (tp.donated ??= {})[station] = round(donatedAt(tp, station) + v);
+  const after = donationLevel(tp, station);
+  return { given: v, level: after > before ? after : null };
+}
 
 /**
  * Si volar en aquesta missió (o lliure, sense) gasta aigua: no al simulador ni als racons, ni a la primera sessió (fins

@@ -504,3 +504,28 @@ body.presenting #hud, body.presenting #radio { visibility: hidden; }
 /* La fosa a negre entre la presentació i el vol: es fon en 0,45 s i s'aclareix en 0,8 s. */
 #presblack { position: fixed; inset: 0; z-index: 46; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.8s ease; }
 #presblack.on { opacity: 1; transition-duration: 0.45s; }
+
+/* Les pintures de la nau (tasca 1101): una mostra de cada color; la d'ara, amb vora. */
+.hgpaints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+.hgpaint {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: var(--paint);
+  cursor: pointer;
+  padding: 0;
+}
+.hgpaint.cur {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--paint);
+}
+.hgpaint:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

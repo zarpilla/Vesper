@@ -129,8 +129,8 @@ function modelBlender(name: ModelName, scale: number, flame: string, flameSize: 
  * El model d'una nau de la flota (la jugadora): el de Blender de la classe, amb el corall del seu color, i una peça per
  * cada mòdul que porta (vegeu `decorateModules`).
  */
-export function shipModel(model: ModelName, scale: number, flame: number, modules: string[] = [], patches: number[] = []): Model {
-  const m = modelBlender(model, scale, '#ffb27a', flame, { coral: PILOT_COLOR.player! }) ?? hunterModel('#d9d3ee', PILOT_COLOR.player!);
+export function shipModel(model: ModelName, scale: number, flame: number, modules: string[] = [], patches: number[] = [], paint = PILOT_COLOR.player!): Model {
+  const m = modelBlender(model, scale, '#ffb27a', flame, { coral: paint }) ?? hunterModel('#d9d3ee', paint);
   decorateModules(m, modules);
   decoratePatches(m, patches);
   return m;

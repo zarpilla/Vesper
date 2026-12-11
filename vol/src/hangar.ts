@@ -26,7 +26,7 @@ import { MAX_MARKS } from './partida';
 import { mapToWorld, setMapHover, worldToMap } from './mapa';
 import { shipModel, showCargo } from './ships';
 import { character, LANG, t, missionKey } from './text';
-import { burnRate, buyUpgrade, capacity, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
+import { burnRate, buyModule, buyPaint, buyUpgrade, capacity, donate, donatedAt, donationLevel, ECONOMY, PAINTS, paintColor, shopAt, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
 import { JOBS } from './encarrecs';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
@@ -443,7 +443,8 @@ export class Hangar {
     if (k === this.tab) return true;
     switch (k) {
       case 'modules':
-        return tp.modules.length > 0 || tp.fleet.some((n) => n.modules.length > 0);
+        // (o, des que l'aigua compta, si l'estació en ven: tasca 1101)
+        return tp.modules.length > 0 || tp.fleet.some((n) => n.modules.length > 0) || (tp.next > ECONOMY.storyFreeUntil && shopAt(this.station).length > 0);
       case 'simulator':
         return after2 || Object.keys(tp.simPassed ?? {}).length > 0;
       case 'notebook':
@@ -906,11 +907,11 @@ export class Hangar {
     // (la càrrega es veu si l'has de portar: la nau que pilotes, amb una missió acceptada que descarrega, tasca 1106)
     const acc = sel.ship?.id === act.id ? MISSIONS.find((m) => m.id === this.tp.accepted) : undefined;
     const cargo = !!acc && hasCargo(acc.phases);
-    const key = `${c.model}:${modules.join(',')}:${patches.join(',')}:${cargo}`;
+    const key = `${c.model}:${modules.join(',')}:${patches.join(',')}:${cargo}:${sel.ship?.paint ?? ''}`;
     if (key !== this.modelKey) {
       this.modelKey = key;
       if (this.model) this.support.remove(this.model);
-      const m = shipModel(c.model, c.scale, c.flame, modules, patches).group;
+      const m = shipModel(c.model, c.scale, c.flame, modules, patches, paintColor(sel.ship)).group;
       showCargo(m, cargo);
       // Que hi càpiga: el mida de la nau a 1 (i la plataforma una mica més gran).
       const bb = new THREE.Box3().setFromObject(m);
@@ -962,6 +963,7 @@ export class Hangar {
     box.append(el('h4', '', t('ui.hangar.ships.piloting')));
     box.append(this.shipCard(act, act.cls, t('ui.hangar.ships.withYou', { warning: abilityWarning(act.cls) }), []));
     this.paintUpgrades(box, act);
+    this.paintPaint(box, act);
     const here = tp.fleet.filter((n) => n.at === this.station);
     if (here.length) {
       box.append(el('h4', '', t('ui.hangar.ships.parkedHere')));
@@ -1024,6 +1026,58 @@ export class Hangar {
     }
   }
 
+  /** Donar aigua a l'estació: no et fa ric, però el lloc ho nota (més barata, i algú t'ho diu). Tasca 1101. */
+  private donateCard(): HTMLElement {
+    const tp = this.tp, st = this.station, d = ECONOMY.donate[st]!;
+    const level = donationLevel(tp, st), next = d.levels[level];
+    const c = el('article', `hgmission ${next === undefined ? 'done' : 'available'}`);
+    const cap = el('div', 'hgmcap');
+    cap.append(el('span', 'tag job', t('ui.hangar.donate.tag', { n: level, max: d.levels.length })));
+    c.append(cap, el('h3', '', t('ui.hangar.donate.title', { to: toStation(st) })), el('p', '', t(`ui.hangar.donate.what.${st}`)));
+    const given = tones(donatedAt(tp, st), LANG);
+    c.append(el('p', 'note', next === undefined ? t('ui.hangar.donate.full', { given }) : t('ui.hangar.donate.progress', { given, next: tones(next, LANG) })));
+    if (next !== undefined) {
+      const a = el('div', 'hgactions');
+      a.append(
+        button(t('ui.hangar.donate.give', { step: tones(d.step, LANG) }), () => {
+          const r = donate(tp, st);
+          if (!r.given) return;
+          this.warning = t('ui.hangar.donate.given', { given: tones(r.given, LANG), to: toStation(st) });
+          this.save();
+          this.render();
+          // (a cada nivell, algú de l'estació t'ho diu: game/conversations.json, `donate-<estació>-<nivell>`)
+          if (r.level) this.converses?.begin([{ id: `donate-${st}-${r.level}`, node: `donate-${st}-${r.level}`, repeat: true }]);
+        }, 'hgbtn go2', waterOf(tp).reserve <= 0),
+      );
+      c.append(a);
+    }
+    return c;
+  }
+
+  /** La pintura de la nau que pilotes: les franges, del color que vulguis. Tasca 1101. */
+  private paintPaint(box: HTMLElement, ship: OwnShip) {
+    const tp = this.tp;
+    box.append(el('h4', '', t('ui.hangar.paint.heading')));
+    const c = el('article', 'hgmission available');
+    c.append(el('p', '', t('ui.hangar.paint.what', { cost: tones(ECONOMY.paint.cost, LANG) })));
+    const row = el('div', 'hgpaints');
+    const now = ship.paint ?? PAINTS[0]![0];
+    PAINTS.forEach(([k, color], i) => {
+      const poor = i > 0 && waterOf(tp).reserve < ECONOMY.paint.cost;
+      const b = button('', () => {
+        if (!buyPaint(tp, ship, k)) return;
+        this.host.equip();
+        this.save();
+        this.render();
+      }, `hgpaint${k === now ? ' cur' : ''}`, k !== now && poor);
+      b.style.setProperty('--paint', color);
+      b.title = b.ariaLabel = t(`ui.hangar.paint.names.${k}`);
+      row.append(b);
+    });
+    c.append(row, el('p', 'note', t('ui.hangar.paint.current', { name: t(`ui.hangar.paint.names.${now}`) })));
+    box.append(c);
+  }
+
   private paintModules(box: HTMLElement) {
     const tp = this.tp, act = activeShip(tp), c = CLASSES[act.cls]!;
     box.append(el('h4', '', t('ui.hangar.modules.heading', { ship: shipName(act.cls).replace(/^la /, 'A la ').replace(/^el /, 'Al ').replace(/^l'/, 'A l\''), n: act.modules.length, slots: c.slots })));
@@ -1061,6 +1115,30 @@ export class Hangar {
       inv.append(card);
     });
     box.append(inv);
+    // La botiga de l'estació: mòduls que es compren amb aigua (tasca 1101).
+    const shop = shopAt(this.station);
+    if (!shop.length) return;
+    box.append(el('h4', '', t('ui.hangar.shop.heading', { station: stationName(this.station) })));
+    const sg = el('div', 'hglist');
+    const owned = [...tp.modules, ...tp.fleet.flatMap((n) => n.modules)];
+    for (const it of shop) {
+      const card = el('article', 'hgmodule');
+      card.append(el('h3', '', t(`modules.${it.module}`)), el('p', '', moduleEffect(MODULES[it.module], act.cls)));
+      const have = owned.filter((x) => x === it.module).length;
+      if (have) card.append(el('p', 'note', t('ui.hangar.shop.have', { n: have })));
+      const poor = waterOf(tp).reserve < it.cost;
+      const a = el('div', 'hgactions');
+      a.append(button(t('ui.hangar.shop.buy', { cost: tones(it.cost, LANG) }), () => {
+        if (!buyModule(tp, this.station, it.module)) return;
+        this.warning = t('ui.hangar.shop.bought', { module: t(`modules.${it.module}`) });
+        this.save();
+        this.render();
+      }, 'hgbtn go2', poor));
+      card.append(a);
+      if (poor) card.append(el('p', 'note', t('ui.hangar.upgrades.cantPay')));
+      sg.append(card);
+    }
+    box.append(sg);
   }
 
   private paintBoard(box: HTMLElement) {
@@ -1111,6 +1189,8 @@ export class Hangar {
       for (const m of notYet) g.append(missionCard(tp, m, { station: this.station, compact: true }));
       box.append(g);
     }
+    // (donar aigua a l'estació, on es pot: tasca 1101)
+    if (ECONOMY.donate[this.station]) box.append(this.donateCard());
     const done = here.filter((m) => missionStatus(tp, m).state === 'done');
     if (done.length) {
       box.append(el('h4', '', t('ui.hangar.board.done')));

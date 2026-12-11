@@ -151,6 +151,8 @@ export interface Season {
   /** Les gotes trobades (ids), i quantes se n'han canviat a la Vet per pedaços. */
   drops?: string[];
   dropsSpent?: number;
+  /** L'aigua donada a cada estació, en tones (tasca 1101; vegeu `donate` a aigua.ts). */
+  donated?: Record<string, number>;
   /** Les gravacions escoltades (ids). */
   recordings?: string[];
   /** Els racons: els que has vist (i surten al quadern) i el millor temps dels que has fet. */

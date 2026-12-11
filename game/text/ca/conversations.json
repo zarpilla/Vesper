@@ -185,6 +185,40 @@
       "I si et quedes sec, el motor de reserva et porta a casa a poc a poc. Molt a poc a poc."
     ]
   },
+  "donate-village-1": {
+    "lines": [
+      "{callsign}? Aquí la Berta, d'Alena. Ens ha arribat la teva aigua. No calia… però gràcies. Ja és al dipòsit de la plaça.",
+      "A Alena, ara, l'aigua els surt una mica més barata. A tu també, quan hi baixis."
+    ]
+  },
+  "donate-village-2": {
+    "lines": [
+      "Amb el que ens has donat, el pou del mig torna a tenir fons. La canalla s'hi treu el cap per veure-s'hi la cara.",
+      "Ja ho veuràs: la propera vegada que baixis, et diran pel nom."
+    ]
+  },
+  "donate-village-3": {
+    "lines": [
+      "Ja no anem justos, {callsign}. Hem tornat a regar els horts de dalt. Quan vinguis, l'aigua, per a tu, a preu de vila.",
+      "La Kessel ven la pluja a futurs, i tu l'has regalada. M'agrada més la teva manera."
+    ]
+  },
+  "donate-beacon-1": {
+    "lines": [
+      "Aigua al far! Amb aquesta, la sopa es fa sola. A partir d'ara, omplir-te el dipòsit et costarà menys."
+    ]
+  },
+  "donate-beacon-2": {
+    "lines": [
+      "La cisterna del far no era tan plena des de fa quatre anys. Ho diré per la ràdio, que ho sàpiga tothom.",
+      "Ho ha dit de debò, eh? Ho he sentit."
+    ]
+  },
+  "donate-beacon-3": {
+    "lines": [
+      "{callsign}, aquest any el far no passarà set. Un far és de qui el necessita. Ara, una mica, també és teu."
+    ]
+  },
   "maw": {
     "lines": [
       "La gola de la Draga ja no xucla. La Tèbia es queda el seu aire, i a la Gris tornen els núvols.",

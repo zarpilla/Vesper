@@ -18,7 +18,7 @@ import { Input } from './input';
 import { Intro, FINAL } from './intro';
 import { Presentation, type Shot } from './presentacio';
 import { statsFase, statsJuga, statsMissio } from './estadistiques';
-import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, hoseFill, payOf, tankOf, tones, waterOf } from './aigua';
+import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, hoseFill, paintColor, payOf, tankOf, tones, waterOf } from './aigua';
 import { delivered, JOBS, loseJob, syncJobs } from './encarrecs';
 import { Hose } from './manega';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
@@ -545,10 +545,10 @@ class Game {
   equipShip() {
     const act = activeShip(season);
     // Al simulador, amb una altra classe: de sèrie (sense mòduls ni pedaços).
-    const n = this.sim && this.sim.cls !== act.cls ? { cls: this.sim.cls, modules: [] as string[], patches: undefined } : act;
+    const n = this.sim && this.sim.cls !== act.cls ? { cls: this.sim.cls, modules: [] as string[], patches: undefined, paint: undefined } : act;
     const c = CLASSES[n.cls]!;
     const { spec, extras } = shipSpec(n.cls, n.modules);
-    this.player.equipModules(shipModel(c.model, c.scale, c.flame, n.modules, n.patches), spec);
+    this.player.equipModules(shipModel(c.model, c.scale, c.flame, n.modules, n.patches, paintColor(n)), spec);
     this.cargoShown = null;
     this.player.stealth = extras.stealth;
     this.extras = extras;

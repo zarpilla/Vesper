@@ -185,6 +185,40 @@
       "And if you run dry, the reserve engine gets you home slowly. Very slowly."
     ]
   },
+  "donate-village-1": {
+    "lines": [
+      "{callsign}? Berta here, from Alena. Your water's arrived. You didn't have to… but thank you. It's already in the square's tank.",
+      "Water's a little cheaper in Alena now. For you too, when you go down."
+    ]
+  },
+  "donate-village-2": {
+    "lines": [
+      "With what you've given us, the middle well has a bottom again. The kids lean over it to see their faces.",
+      "You'll see: next time you go down, they'll call you by name."
+    ]
+  },
+  "donate-village-3": {
+    "lines": [
+      "We're not scraping by any more, {callsign}. We've started watering the upper gardens again. When you come, water for you is at village price.",
+      "Kessel sells rain as futures, and you gave it away. I like your way better."
+    ]
+  },
+  "donate-beacon-1": {
+    "lines": [
+      "Water at the lighthouse! With this, the soup makes itself. From now on, filling your tank costs you less."
+    ]
+  },
+  "donate-beacon-2": {
+    "lines": [
+      "The lighthouse cistern hasn't been this full in four years. I'll say so on the radio, so everyone knows.",
+      "She meant it, you know. I heard."
+    ]
+  },
+  "donate-beacon-3": {
+    "lines": [
+      "{callsign}, the lighthouse won't go thirsty this year. A lighthouse belongs to whoever needs it. Now it's a little bit yours too."
+    ]
+  },
   "maw": {
     "lines": [
       "The Dredge's maw has stopped siphoning. The Tepid Moon keeps its air, and the clouds are coming back to the Grey Moon.",

@@ -361,6 +361,40 @@
         "vet"
       ]
     },
+    "donate-village-1": {
+      "lines": [
+        "berta",
+        "iri"
+      ]
+    },
+    "donate-village-2": {
+      "lines": [
+        "berta",
+        "vet"
+      ]
+    },
+    "donate-village-3": {
+      "lines": [
+        "berta",
+        "iri"
+      ]
+    },
+    "donate-beacon-1": {
+      "lines": [
+        "mar"
+      ]
+    },
+    "donate-beacon-2": {
+      "lines": [
+        "mar",
+        "iri"
+      ]
+    },
+    "donate-beacon-3": {
+      "lines": [
+        "mar"
+      ]
+    },
     "maw": {
       "lines": [
         "iri",

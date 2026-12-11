@@ -125,6 +125,8 @@ export interface OwnShip {
   modules: string[];
   /** Els pedaços de la Vet (es veuen a la nau): una llavor per pedaç, que diu on va i com és. */
   patches?: number[];
+  /** La pintura de les franges (una clau de `paint.colors` a economia.json); sense, la de la Confraria (tasca 1101). */
+  paint?: string;
 }
 
 /** El que la nau sap fer, a més del vol: per a les missions i l'hangar. */

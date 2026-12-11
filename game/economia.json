@@ -62,6 +62,23 @@
       "village": { "value": 1.6, "after": { "kessel-tower": 1.3 } }
     }
   },
+  "_shop": "Els mòduls que ven cada estació, amb aigua de la reserva (tasca 1101): es poden comprar tantes vegades com vulguis (un per a cada nau).",
+  "shop": {
+    "moll7": [{ "module": "tuned-engine", "cost": 18 }, { "module": "long-turbo", "cost": 22 }, { "module": "spare-cell", "cost": 20 }, { "module": "cargo-hooks", "cost": 15 }],
+    "rovell": [{ "module": "rock-plating", "cost": 20 }, { "module": "new-ribs", "cost": 18 }, { "module": "quick-winch", "cost": 15 }, { "module": "fine-fins", "cost": 22 }],
+    "beacon": [{ "module": "gyroscope", "cost": 22 }, { "module": "layered-shield", "cost": 28 }, { "module": "double-hook", "cost": 18 }, { "module": "lights-out", "cost": 30 }],
+    "village": [{ "module": "mint-shield", "cost": 35 }, { "module": "cold-turbo", "cost": 32 }]
+  },
+  "_paint": "Les pintures de les franges de cada nau teva: el que costa cada una (tornar a la de la Confraria, la primera, és de franc) i els colors (els noms, a ui.hangar.paint.names).",
+  "paint": {
+    "cost": 8,
+    "colors": { "coral": "#ff8e6e", "mint": "#6fe3c1", "sky": "#7fb6ff", "sun": "#f2c94c", "plum": "#b48cff", "bone": "#e8e4f0", "rust": "#c8553d" }
+  },
+  "_donate": "Donar aigua a una estació (tasca 1101): no et fa ric, però el lloc ho nota. A cada nivell (les tones donades en total), l'aigua hi és més barata (discount, la part que baixa el preu per nivell) i algú t'ho diu (la conversa donate-<estació>-<nivell>). step, el que dona cada clic.",
+  "donate": {
+    "village": { "levels": [10, 30, 60], "discount": 0.12, "step": 5 },
+    "beacon": { "levels": [10, 30, 60], "discount": 0.08, "step": 5 }
+  },
   "_upgrades": "Les millores de cada nau, amb aigua de la reserva; el mèrit és la porta (no es gasta). «steps», el que dona cada nivell: tank, la part de dipòsit de més; engine, la part de consum de menys.",
   "upgrades": {
     "tank": {"steps": [0.25, 0.5], "cost": [12, 25], "merit": [4, 10]},
