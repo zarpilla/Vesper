@@ -1203,6 +1203,13 @@ class Game {
       // deixa frenar, i el primer anell no comptaria.
       p.speed = Math.min(40, (m.phases[0]?.maxSpeed ?? Infinity) * 0.6);
       if (m.phases[0]?.maxSpeed) this.input.throttle = Math.min(this.input.throttle, p.speed / p.spec.maxSpeed);
+      // (les lliçons de vol lliure, aturada i sense gas: sense assistència, el compte enrere et deixaria a sobre del primer
+      // anell sense temps de corregir)
+      if (m.flight === 'free') {
+        p.speed = 0;
+        p.vel.set(0, 0, 0);
+        this.input.throttle = 0;
+      }
       // Es comença ja volant: uns segons recte i sense control (3, 2, 1), que no saps on tens el ratolí.
       this.countdownUntil = this.now + 3;
       this.input.holdMouse();

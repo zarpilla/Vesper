@@ -75,6 +75,11 @@ const STRAFE_SPEED = 22;
 const STRAFE_ACCEL = 0.8;
 /** Frenant la deriva, quant més empenyen els propulsors de costat (sobre STRAFE_ACCEL). */
 const STEADY_BOOST = 1.5;
+/**
+ * Sense assistència, un fregament mínim (1/s) a la deriva (el que no va cap al morro): s'apaga sola en uns 4-5 s si no
+ * fas res. No és realista, però si et perds, la nau no se'n va per sempre.
+ */
+const FREE_DRAG = 0.6;
 /** Quant triga l'assistència a agafar la nau quan s'engega volant (s): fins llavors, encara rellisca. */
 const ASSIST_RAMP = 1.2;
 /** Sense assistència, com de pressa es torna al sostre de velocitat (part de l'acceleració del motor). */
@@ -650,6 +655,10 @@ export class Ship {
       const room = Math.sqrt(Math.max(0, Math.max(cap, v0) ** 2 - (v0 * v0 - along * along)));
       this.vel.addScaledVector(fwd, THREE.MathUtils.clamp(Math.min(target, room) - along, -brake * dt, accel * dt));
       const a = ((s.accel * STRAFE_ACCEL) / m) * dt;
+      {
+        const lat = this.vel.clone().addScaledVector(fwd, -this.vel.dot(fwd));
+        this.vel.addScaledVector(lat, -(1 - Math.exp(-dt * FREE_DRAG)));
+      }
       if (c.steady) {
         // (el que no va cap al morro, la deriva, es frena amb els propulsors: no de cop, al ritme que donen)
         const lat = this.vel.clone().addScaledVector(fwd, -this.vel.dot(fwd)), l = lat.length();

@@ -4,9 +4,9 @@
   "number": 9,
   "flight": "free",
   "simulator": {
-    "gold": 35,
-    "silver": 50,
-    "bronze": 75,
+    "gold": 26,
+    "silver": 36,
+    "bronze": 55,
     "merit": 1
   },
   "start": {
