@@ -403,6 +403,8 @@ export class Hangar {
   private armed: { key: string; at: number } | null = null;
   /** La pintura que s'està provant a la nau que pilotes: es veu, però encara no s'ha pagat. */
   private paintTry: { ship: string; paint: string } | null = null;
+  /** El que es veia al tauler l'últim cop (estació, pestanya i nau triada): si no canvia, es manté el desplaçament. */
+  private view = '';
   /** La nau triada per al simulador (null: la que pilotes). */
   private simCls: string | null = null;
   isOpen = false;
@@ -621,6 +623,7 @@ export class Hangar {
     this.sel = null;
     this.armed = null;
     this.paintTry = null;
+    this.view = '';
     this.warning = warning;
     this.isOpen = true;
     $('hangar').classList.remove('hidden');
@@ -784,12 +787,16 @@ export class Hangar {
     leave.textContent = tp.accepted ? t('ui.page.hangar.exit') : t('ui.hangar.exitFly');
     this.paintPeople();
     const box = $('hgpanel');
+    // (es queda on era si només s'ha refet el que hi ha, p. ex. en provar una pintura o en dir «Sí, paga»; torna a dalt
+    // si canvies de pestanya, de nau triada o d'estació; es llegeix abans de treure'n la fitxa, que l'escurçaria)
+    const view = `${this.station}:${this.tab}:${this.sel?.ship?.id ?? ''}:${this.sel?.shipCls ?? ''}`;
+    const top = view === this.view ? box.scrollTop : 0;
+    this.view = view;
     // La fitxa de la nau, a dalt de les pestanyes de la nau; a les altres, no hi és (es veu la nau i prou).
     // (es treu del tauler abans de buidar-lo: si no, se'n va amb la resta i ja no es troba)
     const card = $('hgcard');
     box.after(card);
     box.replaceChildren();
-    box.scrollTop = 0;
     if (this.tab === 'ships' || this.tab === 'modules') box.append(card);
     else $('hgpanel').after(card);
     if (this.tab === 'ships') this.paintShips(box);
@@ -804,6 +811,7 @@ export class Hangar {
     else renderLog(box, tp);
     if (this.tab !== 'map') this.mapCv = null;
     box.classList.toggle('map', this.tab === 'map');
+    box.scrollTop = top;
     this.paintShip();
   }
 
