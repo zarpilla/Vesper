@@ -11,11 +11,13 @@
  *   - `clouds` (la superfície de la Tèbia): els núvols no et deixen trobar on aterrar fins a fer una missió.
  *   - `ship` (fars i racons): hi arribes, però la feina només la pot fer una nau concreta.
  *
- * Fora de les missions i dels viatges cap a una missió: les missions hi van igualment.
+ * Fora de les missions. De viatge cap a una missió, també, tret dels panys de la zona on va la missió (o, els núvols, si
+ * la missió baixa a aquella superfície): la missió hi va igualment (tasca 1115).
  * Els textos, a game/text/<idioma>/locks.json (`locks.<id>.name|why|how|prompt|open`, i la ràdio a `radio`).
  */
 import * as THREE from 'three';
 import { MODULES } from './flota';
+import type { Mission } from './mission';
 import { activeShip, CORNERS } from './partida';
 import type { Season } from './partida';
 import type { Ship } from './ships';
@@ -49,8 +51,23 @@ export interface LockJ {
   radio: { near: string[]; pass?: string[]; open?: string[] };
 }
 
-const ZONES = Object.values(import.meta.glob('../../game/world/*.json', { eager: true, import: 'default' }) as Record<string, { locks?: LockJ[] }>);
+const ZONES = Object.values(import.meta.glob('../../game/world/*.json', { eager: true, import: 'default' }) as Record<string, { locks?: LockJ[]; places?: Record<string, unknown> }>);
 export const LOCKS: LockJ[] = ZONES.flatMap((z) => z.locks ?? []);
+/** Els llocs de la zona de cada pany. */
+const ZONE_PLACES = new Map(ZONES.flatMap((z) => (z.locks ?? []).map((l) => [l.id, new Set(Object.keys(z.places ?? {}))] as const)));
+
+/** Si alguna cadena de la missió (llocs d'inici, de les fases, naus aparcades...) és un d'aquests llocs. */
+const mentions = (o: unknown, places: Set<string>): boolean =>
+  typeof o === 'string' ? places.has(o) : !!o && typeof o === 'object' && Object.values(o).some((v) => mentions(v, places));
+
+/**
+ * Si una missió va on és el pany, i el pany no l'ha d'aturar: els núvols, si la missió baixa a aquella superfície; els
+ * altres, si la missió passa per algun lloc de la seva zona.
+ */
+export function missionGoes(l: LockJ, m: Mission): boolean {
+  if (l.kind === 'clouds') return m.surface?.planet === l.planet;
+  return mentions(m, ZONE_PLACES.get(l.id) ?? new Set());
+}
 
 /** Si la Kessel ja hi vigila (o el pany ja hi és). */
 export const lockActive = (l: LockJ, s: Season) => !l.from || s.done.includes(l.from);
@@ -122,6 +139,8 @@ export interface LockHost {
   planet(id: string): THREE.Vector3 | undefined;
   /** Volant sense missió (ni de viatge cap a una), en joc. */
   free(): boolean;
+  /** De viatge cap a una missió (encara no començada), en joc: la missió; si no, null. */
+  trip(): Mission | null;
   say(lines: string[], urgent?: boolean): void;
   busy(): boolean;
   banner(text: string, seconds: number): void;
@@ -159,6 +178,13 @@ export class Locks {
     this.h.save();
   }
 
+  /** Si el pany actua ara: en vol lliure, sí; de viatge cap a una missió, si la missió no hi va. */
+  private acts(l: LockJ): boolean {
+    if (this.h.free()) return true;
+    const m = this.h.trip();
+    return !!m && !missionGoes(l, m);
+  }
+
   private sayOnce(l: LockJ, which: 'near' | 'pass', urgent = false) {
     const lines = l.radio[which];
     const k = `${l.id}:${which}`;
@@ -173,14 +199,18 @@ export class Locks {
    */
   update(dt: number): { text: string; urgent: boolean } | null {
     const s = this.s(), p = this.h.player;
-    if (!this.h.free() || !p.alive) {
+    if ((!this.h.free() && !this.h.trip()) || !p.alive) {
       this.danger.clear();
       return null;
     }
-    this.news();
+    if (this.h.free()) this.news();
     let warning: string | null = null, urgent = false;
     for (const l of LOCKS) {
       if (!l.place || !lockActive(l, s)) continue;
+      if (!this.acts(l)) {
+        this.danger.delete(l.id);
+        continue;
+      }
       const pl = this.h.place(l.place);
       if (!pl) continue;
       const d = p.pos.distanceTo(pl.pos), r = l.radius ?? pl.radius, warn = l.warn ?? r * 1.6;
@@ -260,7 +290,7 @@ export class Locks {
   surface(planet: string, tried: boolean): string | null {
     const s = this.s();
     const l = LOCKS.find((x) => x.kind === 'clouds' && x.planet === planet);
-    if (!l || !this.h.free()) return null;
+    if (!l || !this.acts(l)) return null;
     this.seen(l);
     if (passes(l, s)) return null;
     if (tried) this.sayOnce(l, 'near');

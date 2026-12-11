@@ -487,7 +487,8 @@ class Game {
         player: this.player,
         place: (id) => this.world.places[id],
         planet: (id) => this.world.planets.find((x) => x.id === id)?.pos,
-        free: () => !TEST && !this.mission && !this.trip && !this.sim && !this.capsule && !this.landed && this.state === 'game' && !this.atm.inside,
+        free: () => !this.trip && this.flyingFree(),
+        trip: () => (this.trip && this.flyingFree() ? this.trip : null),
         say: (lines, urgent) => this.radio.say(lines, urgent),
         busy: () => this.radio.busy,
         banner: (text, seconds) => {
@@ -3282,6 +3283,11 @@ class Game {
       this.stopCruise(t('ui.game.cruise.stopGuards'));
       this.resumeHint = true;
     }
+  }
+
+  /** Volant pel món sense cap missió començada (potser de viatge cap a una): on actuen els panys (panys.ts). */
+  private flyingFree(): boolean {
+    return !TEST && !this.mission && !this.sim && !this.capsule && !this.landed && this.state === 'game' && !this.atm.inside;
   }
 
   /** Si ara volar gasta aigua (vegeu aigua.ts): no a les proves, al simulador, als racons ni a les primeres missions. */
