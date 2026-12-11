@@ -26,7 +26,7 @@ const origen = /(^|\.)itch\.(zone|io)$/.test(location.hostname)
     ? 'web'
     : 'altres';
 
-function envia(ev: 'nova' | 'continua' | 'missio' | 'fase' | 'temps', v: string | number = '') {
+function envia(ev: 'nova' | 'continua' | 'missio' | 'fase' | 'valora' | 'desvalora' | 'temps', v: string | number = '') {
   if (desactivat) return;
   const cos = JSON.stringify({ joc: JOC, ev, v: String(v), o: origen });
   // sendBeacon arriba encara que es tanqui la pestanya; si no hi és, fetch amb keepalive.
@@ -89,4 +89,13 @@ export function statsFase(id: string, fase: number) {
   if (fases.has(v)) return;
   fases.add(v);
   envia('fase', v);
+}
+
+/**
+ * Les estrelles que algú dona a una missió feta (1 a 5), al diari. Si les canvia, primer es treuen les d'abans: al panell,
+ * cada jugador compta una vegada.
+ */
+export function statsValora(id: string, estrelles: number, abans?: number) {
+  if (abans) envia('desvalora', `${id}:${abans}`);
+  envia('valora', `${id}:${estrelles}`);
 }

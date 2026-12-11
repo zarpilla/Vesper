@@ -23,6 +23,8 @@ import type { Effect, Mission } from './mission';
 import { hasCargo } from './mission';
 import { MISSIONS, missionText, MEDAL_NAME, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
 import type { Season } from './partida';
+import { saveSeason } from './partida';
+import { statsValora } from './estadistiques';
 import { MAX_MARKS } from './partida';
 import { mapToWorld, setMapHover, worldToMap } from './mapa';
 import { shipModel, showCargo, wreckLook } from './ships';
@@ -151,7 +153,7 @@ function tripOf(m: Mission): { to: string; km: number; load: number } | null {
   return km >= 1 ? { to: t(`places.${id}`), km, load: 1 } : null;
 }
 
-function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?: HTMLElement[]; compact?: boolean } = {}): HTMLElement {
+function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?: HTMLElement[]; compact?: boolean; rate?: boolean } = {}): HTMLElement {
   const st = missionStatus(tp, m);
   const long = m.length === 'long';
   const half = st.state !== 'done' ? actOf(tp, m) : 0;
@@ -207,12 +209,47 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   const d = [...tp.log].reverse().find((x) => x.id === m.id);
   if (d) row(t('ui.hangar.card.rows.done'), t('ui.hangar.card.doneValue', { date: new Date(d.when).toLocaleDateString(LANG), ship: shipName(d.ship), time: `${Math.floor(d.time / 60)}:${String(Math.floor(d.time % 60)).padStart(2, '0')}` }));
   c.append(dl);
+  if (opts.rate && st.state === 'done') c.append(stars(tp, m));
   if (opts.actions?.length) {
     const a = el('div', 'hgactions');
     a.append(...opts.actions);
     c.append(a);
   }
   return c;
+}
+
+/** Les estrelles d'una missió feta (1 a 5): les que hi has donat, i les pots canviar. Van al panell (estadistiques.ts). */
+function stars(tp: Season, m: Mission): HTMLElement {
+  const box = el('div', 'hgstars');
+  box.setAttribute('role', 'radiogroup');
+  box.setAttribute('aria-label', t('ui.hangar.card.rate'));
+  const label = el('span', 'hgstarslabel', t('ui.hangar.card.rate'));
+  box.append(label);
+  const bs: HTMLButtonElement[] = [];
+  const paint = () => {
+    const n = tp.ratings?.[m.id] ?? 0;
+    bs.forEach((b, i) => {
+      b.classList.toggle('on', i < n);
+      b.setAttribute('aria-checked', String(i + 1 === n));
+    });
+  };
+  for (let k = 1; k <= 5; k++) {
+    const b = button('★', () => {
+      const before = tp.ratings?.[m.id];
+      if (before === k) return;
+      (tp.ratings ??= {})[m.id] = k;
+      saveSeason(tp);
+      statsValora(m.id, k, before);
+      paint();
+    }, 'hgstar');
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-label', t('ui.hangar.card.stars', { n: k }));
+    b.title = t('ui.hangar.card.stars', { n: k });
+    bs.push(b);
+    box.append(b);
+  }
+  paint();
+  return box;
 }
 
 /** El diari: totes les missions, la història i els encàrrecs de cada estació. També el fa servir el menú. */
@@ -233,7 +270,7 @@ export function renderLog(box: HTMLElement, tp: Season) {
     if (!ms.length) return;
     box.append(el('h4', '', title));
     const g = el('div', 'hglist');
-    for (const m of ms) g.append(missionCard(tp, m, { compact: true }));
+    for (const m of ms) g.append(missionCard(tp, m, { compact: true, rate: true }));
     box.append(g);
   };
   section(t('ui.hangar.log.season'), hist);

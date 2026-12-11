@@ -122,6 +122,8 @@ export interface Season {
   /** L'estació on t'has quedat aterrada (en tornar, hi apareixes, a l'hangar). */
   station: string | null;
   log: LogEntry[];
+  /** Les estrelles (1 a 5) que has donat a cada missió feta, al diari (van al panell, anònimes). */
+  ratings?: Record<string, number>;
   /** Quan t'ha capturat la Kessel l'últim cop (per al missatge de l'hangar). */
   captured?: string | null;
   /** Les converses de l'hangar que ja han sortit (game/converses.json). */

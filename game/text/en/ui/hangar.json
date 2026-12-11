@@ -77,7 +77,9 @@
     "minutesActs": "◷ {min}–{max} min · {acts} acts",
     "halfway": "In progress · {act}",
     "longNote": "Long: it saves at the end of each act. If you leave it (from the pause menu), it picks up where you left off.",
-    "untilValue": "“{mission}”: after that, it can't be done"
+    "untilValue": "“{mission}”: after that, it can't be done",
+    "rate": "Your rating",
+    "stars": "{n} out of 5"
   },
   "log": {
     "missionsDone": "{done} of {total} missions done",

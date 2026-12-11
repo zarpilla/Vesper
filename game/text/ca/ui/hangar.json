@@ -77,7 +77,9 @@
     "minutesActs": "◷ {min}–{max} min · {acts} actes",
     "halfway": "A mitges · {act}",
     "longNote": "Llarga: es desa en acabar cada acte. Si la deixes (a la pausa), es reprèn on l'havies deixada.",
-    "untilValue": "«{mission}»: després, ja no es podrà fer"
+    "untilValue": "«{mission}»: després, ja no es podrà fer",
+    "rate": "La teva valoració",
+    "stars": "{n} de 5"
   },
   "log": {
     "missionsDone": "{done} de {total} missions fetes",
