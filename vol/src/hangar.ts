@@ -396,8 +396,6 @@ export class Hangar {
   /** La nau que es veu en gran: una de teva (id) o una classe de l'estació. */
   private sel: { ship: OwnShip | null; shipCls: string } | null = null;
   private warning: string | null = null;
-  /** Per què la pestanya bloquejada encara no s'obre (en clicar-la). */
-  private lockNote: string | null = null;
   /** La nau triada per al simulador (null: la que pilotes). */
   private simCls: string | null = null;
   isOpen = false;
@@ -548,14 +546,8 @@ export class Hangar {
 
   /** Canvia de pestanya. */
   private goTab(k: Tab) {
-    if (!this.shown(k)) {
-      // (la bloquejada: només diu per què encara no)
-      this.lockNote = t(`ui.hangar.tabsLocked.${k}`);
-      this.render();
-      return;
-    }
-    this.lockNote = null;
-    if (k === this.tab) return;
+    // (la bloquejada no fa res: el perquè ja surt en passar-hi per sobre)
+    if (k === this.tab || !this.shown(k)) return;
     if (k === 'map') this.beforeMap = this.tab;
     this.tab = k;
     this.sel = null;
@@ -595,7 +587,6 @@ export class Hangar {
     this.tab = tab;
     this.sel = null;
     this.warning = warning;
-    this.lockNote = null;
     this.isOpen = true;
     $('hangar').classList.remove('hidden');
     $('hgname').textContent = stationName(station);
@@ -747,10 +738,8 @@ export class Hangar {
       }
     }
     const av = $('hgnotice');
-    const notice = this.lockNote ?? this.warning;
-    av.textContent = notice ?? '';
-    av.classList.toggle('hidden', !notice);
-    av.classList.toggle('lock', !!this.lockNote);
+    av.textContent = this.warning ?? '';
+    av.classList.toggle('hidden', !this.warning);
     const leave = $('hgexit') as HTMLButtonElement;
     const waiting = !!this.converses?.blocking;
     leave.classList.toggle('waiting', waiting);
