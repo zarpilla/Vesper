@@ -35,7 +35,7 @@ import { Atmosphere, TEST_SURFACE } from './atmosfera';
 import { So } from './so';
 import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
 import { addTexts, applyStaticText, character, has, setStoryOver, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
-import { EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, objectModel, GUARD_CLASSES } from './ships';
+import { EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, showCargo, objectModel, GUARD_CLASSES } from './ships';
 import type { BrainCtx, GuardClass, Kind, Ship } from './ships';
 import { World, glowSprite, spaceEnvironment, sphereSeg, SUN_DIR, type Solid } from './world';
 import { Cockpit } from './cabina';
@@ -549,6 +549,7 @@ class Game {
     const c = CLASSES[n.cls]!;
     const { spec, extras } = shipSpec(n.cls, n.modules);
     this.player.equipModules(shipModel(c.model, c.scale, c.flame, n.modules, n.patches), spec);
+    this.cargoShown = null;
     this.player.stealth = extras.stealth;
     this.extras = extras;
     $('tsting').classList.toggle('hidden', !c.abilities.includes('sting'));
@@ -2122,6 +2123,7 @@ class Game {
     if (this.atm.inside) {
       // (a la superfície també avança la missió, si és de les que hi baixen)
       if (this.mission && this.completedAt === null) this.mission.update(dt);
+      this.cargoStep();
       // (i s'hi pot acabar: de tornada, a la plataforma de la vila)
       if (this.mission && this.completedAt !== null && now > this.completedAt + 2 && !this.radio.busy) this.end();
       if (this.bannerFins && now > this.bannerFins) {
@@ -2174,6 +2176,7 @@ class Game {
       if (Math.random() < dt * 6) this.effects.spawn(p.pos.clone().addScaledVector(p.forward(), -4), '#7a7488', 4, 1.2, 2.2);
     }
     this.waterStep(dt);
+    this.cargoStep();
     this.exitGuide(dt);
     if (this.atm.space(dt, f.interact && !this.landed)) f.interact = f.fire = f.cruise = false;
     this.noLanding();
@@ -3149,6 +3152,15 @@ class Game {
     this.hud.waterBar(tankOf(season, n) / capacity(season, n));
   }
   private wasEmpty = false;
+
+  /** Els contenidors de la Mula: només es veuen mentre porta la càrrega (tasca 1106). */
+  private cargoStep() {
+    const on = !!this.mission?.cargo;
+    if (on === this.cargoShown) return;
+    this.cargoShown = on;
+    showCargo(this.player.obj, on);
+  }
+  private cargoShown: boolean | null = null;
 
   /** L'estació amb plataformes més propera (a l'espai), o null. */
   private nearestStation(): string | null {

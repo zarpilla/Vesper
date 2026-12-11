@@ -136,6 +136,13 @@ export function shipModel(model: ModelName, scale: number, flame: number, module
   return m;
 }
 
+/** La càrrega que es veu (els contenidors de la Mula, les peces `cont*` del model): només quan en porta (tasca 1106). */
+export function showCargo(obj: THREE.Object3D, on: boolean) {
+  obj.traverse((o) => {
+    if (o.name.startsWith('cont')) o.visible = on;
+  });
+}
+
 /** Els colors dels pedaços de la Vet: xapes que no fan joc amb res (com els de la Cantimplora). */
 const PATCH_COLORS = ['#8a8f96', '#a0623a', '#5f7a6a', '#c9a06a', '#6a6890', '#9a4a3a'];
 

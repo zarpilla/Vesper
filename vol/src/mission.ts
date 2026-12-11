@@ -9,6 +9,12 @@
 import type { Ability, Size } from './flota';
 import type { State } from './converses';
 
+/** Les fases que descarreguen (vegeu `hasCargo`). */
+const UNLOAD = ['unload', 'pour'];
+
+/** Si una missió porta càrrega a partir de la fase `from`: en queda una de descarregar (ara o més endavant). */
+export const hasCargo = (phases: { action?: string }[], from = 0) => phases.slice(from).some((f) => !!f.action && UNLOAD.includes(f.action));
+
 export type Cond =
   | { zone: string; who?: 'player' | 'anyone' }
   | { wavesDone: true }
@@ -468,6 +474,11 @@ export class MissionRunner {
 
   get current(): Phase | undefined {
     return this.def.phases[this.phase];
+  }
+
+  /** Encara porta la càrrega: queda una fase de descarregar, ara o més endavant (tasca 1106). */
+  get cargo(): boolean {
+    return !this.done && hasCargo(this.def.phases, this.phase);
   }
 
   /** Les interaccions que la fase d'ara espera i encara no s'han fet (per ensenyar «Prem E»). */

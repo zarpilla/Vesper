@@ -19,11 +19,12 @@ import type { Conversations } from './converses';
 import { ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, ofShip, newModule } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
+import { hasCargo } from './mission';
 import { MISSIONS, missionText, MEDAL_NAME, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
 import type { Season } from './partida';
 import { MAX_MARKS } from './partida';
 import { mapToWorld, setMapHover, worldToMap } from './mapa';
-import { shipModel } from './ships';
+import { shipModel, showCargo } from './ships';
 import { character, LANG, t, missionKey } from './text';
 import { burnRate, buyUpgrade, capacity, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
 import { JOBS } from './encarrecs';
@@ -902,11 +903,15 @@ export class Hangar {
       rn.append(el('span', `slot${m ? ' full' : ''}`, m ? t(`modules.${m}`) : t('ui.hangar.ship.emptySlot')));
     }
     const patches = sel.ship?.patches ?? [];
-    const key = `${c.model}:${modules.join(',')}:${patches.join(',')}`;
+    // (la càrrega es veu si l'has de portar: la nau que pilotes, amb una missió acceptada que descarrega, tasca 1106)
+    const acc = sel.ship?.id === act.id ? MISSIONS.find((m) => m.id === this.tp.accepted) : undefined;
+    const cargo = !!acc && hasCargo(acc.phases);
+    const key = `${c.model}:${modules.join(',')}:${patches.join(',')}:${cargo}`;
     if (key !== this.modelKey) {
       this.modelKey = key;
       if (this.model) this.support.remove(this.model);
       const m = shipModel(c.model, c.scale, c.flame, modules, patches).group;
+      showCargo(m, cargo);
       // Que hi càpiga: el mida de la nau a 1 (i la plataforma una mica més gran).
       const bb = new THREE.Box3().setFromObject(m);
       const sz = bb.getSize(new THREE.Vector3());
