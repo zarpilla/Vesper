@@ -53,6 +53,7 @@ interface Data {
   perStation: number;
   kinds: Record<JobKind, number>;
   risky: number;
+  riskyFrom: string;
   carry: number[];
   share: number;
   lost: number;
@@ -98,7 +99,7 @@ function newSpec(tp: Season, from: string, places: Record<string, Place>, prepai
   }
   if (kind !== 'mesura' && kind !== 'alena' && !others.length) kind = 'mesura';
   if (kind === 'mesura' && !spots.length) return null;
-  const s: JobSpec = { id: '', kind, from, risky: !prepaid && kind !== 'alena' && Math.random() < JOBS.risky, prepaid, v: Math.floor(Math.random() * 100), day: today() };
+  const s: JobSpec = { id: '', kind, from, risky: !prepaid && kind !== 'alena' && tp.done.includes(JOBS.riskyFrom) && Math.random() < JOBS.risky, prepaid, v: Math.floor(Math.random() * 100), day: today() };
   // (el que no es repeteix: el que s'acaba de fer i el que ja és al tauler; si no queda res, es deixa estar)
   const ok = (x: JobSpec) => !avoid.has(keyOf(x));
   if (kind === 'mesura') {

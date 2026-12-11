@@ -10,6 +10,8 @@
   "alena": "village-water",
   "_risky": "La part dels encàrrecs que porten una patrulla a la ruta (2 guardes, en un lloc de radi 130, vegeu la 1085).",
   "risky": 0.5,
+  "_riskyFrom": "Les patrulles a la ruta no surten fins que s'ha fet aquesta missió: a «Sis» la història presenta les guardes i t'ensenya a amagar-te (tasca 1118).",
+  "riskyFrom": "sis",
   "_carry": "Les tones d'aigua dels encàrrecs d'aigua, i quina part te'n quedes (de la que hi arriba).",
   "carry": [8, 10, 12],
   "share": 0.3,
