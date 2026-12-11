@@ -9,7 +9,7 @@
     "map": "Map"
   },
   "tabsLocked": {
-    "map": "They only hand the area map to pilots who already fly with them. Not you, not yet.",
+    "map": "They'll hand you the map once you've done a couple of jobs for them.",
     "modules": "You don't have any modules to fit to your ship yet."
   },
   "effect": {
