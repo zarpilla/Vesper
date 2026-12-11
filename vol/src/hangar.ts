@@ -27,7 +27,7 @@ import { MAX_MARKS } from './partida';
 import { mapToWorld, setMapHover, worldToMap } from './mapa';
 import { shipModel, showCargo, wreckLook } from './ships';
 import { character, LANG, t, missionKey } from './text';
-import { burnRate, buyModule, buyPaint, buyUpgrade, capacity, donate, donatedAt, donationLevel, ECONOMY, PAINTS, paintColor, shopAt, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
+import { burnRate, burns, buyModule, buyPaint, buyUpgrade, capacity, donate, donatedAt, donationLevel, ECONOMY, PAINTS, paintColor, shopAt, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
 import { JOBS } from './encarrecs';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
@@ -65,7 +65,13 @@ export interface HangarHost {
   drawMap(cv: HTMLCanvasElement, time: number): void;
   /** El planeta de l'hangar és sec ara mateix (per al fons dels llocs de la superfície, `backgroundDry`). */
   dryMoon(): boolean;
+  /** On és ara un lloc del món (per a la distància de les fitxes). */
+  place(id: string): Pos | undefined;
 }
+
+type Pos = { x: number; y: number; z: number };
+/** On és ara un lloc del món (vegeu `HangarHost.place`). */
+let placeAt: (id: string) => Pos | undefined = () => undefined;
 
 export type Tab = 'ships' | 'modules' | 'board' | 'notebook' | 'simulator' | 'log' | 'map';
 const TABS: [Tab, string][] = [['ships', t('ui.hangar.tabs.ships')], ['modules', t('ui.hangar.tabs.modules')], ['board', t('ui.hangar.tabs.board')], ['notebook', t('ui.hangar.tabs.notebook')], ['simulator', t('ui.hangar.tabs.simulator')], ['log', t('ui.hangar.tabs.log')], ['map', t('ui.hangar.tabs.map')]];
@@ -130,6 +136,21 @@ function button(text: string, doIt: () => void, cls = 'hgbtn', disabled = false)
 }
 
 /** Una targeta de missió (per al tauler i el diari). */
+/**
+ * El trajecte d'una missió per a la fitxa: als encàrrecs generats, la ruta (amb la càrrega); a les altres, de l'estació
+ * fins on comença. Null si no se sap (un repte, un racó, o un lloc que el món no té).
+ */
+function tripOf(m: Mission): { to: string; km: number; load: number } | null {
+  if (m.dest && m.km !== undefined) return { to: m.payAt ? stationName(m.payAt) : t(`places.${m.dest}`), km: m.km, load: m.phases.find((f) => f.load)?.load ?? 1 };
+  if (m.simulator || m.corner || !m.station) return null;
+  const id = m.meet ?? m.start.place;
+  const a = placeAt(STATIONS[m.station]?.place ?? ''), b = placeAt(id);
+  if (!a || !b) return null;
+  const km = Math.round(Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) / 100) / 10;
+  // (les que comencen a tocar de l'estació, no: no hi ha viatge)
+  return km >= 1 ? { to: t(`places.${id}`), km, load: 1 } : null;
+}
+
 function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?: HTMLElement[]; compact?: boolean } = {}): HTMLElement {
   const st = missionStatus(tp, m);
   const long = m.length === 'long';
@@ -154,15 +175,18 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
     dl.append(el('dt', '', k), el('dd', '', v));
   };
   if (m.station && !opts.station) row(t('ui.hangar.card.rows.where'), stationName(m.station));
-  // (els encàrrecs generats: on vas, quants km i quanta aigua hi gastaràs amb la nau d'ara, tasca 1099)
-  if (m.dest && m.km !== undefined && st.state !== 'done') {
+  // On vas, quants km i quanta aigua hi gastaràs amb la nau que es farà servir (tasca 1099): als encàrrecs generats, la
+  // ruta; a la resta (la història, els encàrrecs a mà), el viatge fins on comença la missió (tasca 1122).
+  const trip = st.state === 'done' ? null : tripOf(m);
+  if (trip) {
     // (amb la nau que es farà servir: la teva si pot, si no la que et deixen; vegeu `shipFor`)
     const r = m.station ? shipFor(tp, m, m.station) : null;
     const n = r && 'cls' in r ? { id: r.ship?.id ?? '', cls: r.cls } : activeShip(tp);
-    const cost = m.km * burnRate(tp, n) * (m.phases.find((f) => f.load)?.load ?? 1);
-    const to = m.payAt ? stationName(m.payAt) : t(`places.${m.dest}`);
-    row(t('ui.hangar.card.rows.to'), t('ui.hangar.card.toValue', { place: to, km: m.km.toLocaleString(LANG) }));
-    row(t('ui.hangar.card.rows.cost'), t('ui.hangar.card.costValue', { water: tones(cost, LANG), ship: shipName(n.cls) }));
+    const cost = trip.km * burnRate(tp, n) * trip.load;
+    row(t('ui.hangar.card.rows.to'), t('ui.hangar.card.toValue', { place: trip.to, km: trip.km.toLocaleString(LANG, { maximumFractionDigits: 1 }) }));
+    // (el viatge que no gasta, ho diu; si gasta, també amb el creuer, que gasta més: tasca 1098)
+    const free = !burns(tp, null, false, m.dest ? null : m);
+    row(t('ui.hangar.card.rows.cost'), free ? t('ui.hangar.card.costFree') : t('ui.hangar.card.costValue', { water: tones(cost, LANG), cruise: tones(cost * ECONOMY.cruise, LANG), ship: shipName(n.cls) }));
   }
   row(t('ui.hangar.card.rows.ship'), requestedShip(m));
   const bots = m.slots.filter((x) => x.bot).map((x) => character(x.bot!)?.name ?? x.bot!);
@@ -370,6 +394,7 @@ export class Hangar {
   private readonly painted = new THREE.Group();
 
   constructor(private readonly tp: Season, private readonly host: HangarHost) {
+    placeAt = (id) => host.place(id);
     const tabs = $('hgtabs');
     for (const [k, nameText] of TABS) {
       const b = button(nameText, () => this.goTab(k), 'hgtab');

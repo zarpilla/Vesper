@@ -528,6 +528,7 @@ class Game {
           ...this.mapFinds(),
         }),
       dryMoon: () => this.atm.dry,
+      place: (id) => this.world.places[id]?.pos,
     });
     this.converses = new Conversations({
       state,
