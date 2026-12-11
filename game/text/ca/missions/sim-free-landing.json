@@ -1,0 +1,8 @@
+{
+  "title": "Aterrar en vol lliure",
+  "summary": "Aterra a la plataforma del Moll 7 sense assistència: el raig no et frena ni t'estira. Treu la deriva amb X, frena amb S i arriba-hi a poc a poc.",
+  "tagline": "Aterrar sense assistència.",
+  "objectives": {
+    "landing": "Aterra a la plataforma 2 del Moll 7, a menys de 6 m/s, en vol lliure."
+  }
+}

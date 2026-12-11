@@ -29,6 +29,12 @@ export interface Controls {
   throttle: number;
   boost: boolean;
   fire: boolean;
+  /** -1..1: els propulsors de costat (dreta, positiu). Només la jugadora (A D). */
+  strafeX?: number;
+  /** -1..1: els propulsors d'amunt i avall (amunt, positiu). Només la jugadora (R F). */
+  strafeY?: number;
+  /** Frena la deriva: els propulsors de costat s'encenen sols contra el que no va cap al morro (X, B, el centre de la creu). */
+  steady?: boolean;
 }
 
 export const emptyControls = (): Controls => ({ pitch: 0, yaw: 0, roll: 0, throttle: 0, boost: false, fire: false });
@@ -52,7 +58,29 @@ export interface Spec {
   sight?: number;
   /** La velocitat del creuer d'aquesta nau (CRUISE si no hi és). */
   cruise?: number;
+  /**
+   * L'adherència (1/s): com de pressa la velocitat torna a seguir el morro després d'un gir. Alta, va on apuntes; baixa,
+   * rellisca (derrapa). GRIP si no hi és (el de les naus de la Draga, que la IA té ajustades així).
+   */
+  grip?: number;
+  /** Quanta adherència queda amb el turbo (0..1): a tota velocitat, els girs derrapen. 1 si no hi és. */
+  boostGrip?: number;
 }
+
+/** L'adherència de sempre (el vol d'abans: la velocitat segueix el morro en un quart de segon). */
+export const GRIP = 4;
+/** Els propulsors de costat: la velocitat de costat que donen amb l'assistència (m/s)... */
+const STRAFE_SPEED = 22;
+/** ...i, sense, l'acceleració que donen (part de la del motor). */
+const STRAFE_ACCEL = 0.8;
+/** Frenant la deriva, quant més empenyen els propulsors de costat (sobre STRAFE_ACCEL). */
+const STEADY_BOOST = 1.5;
+/** Quant triga l'assistència a agafar la nau quan s'engega volant (s): fins llavors, encara rellisca. */
+const ASSIST_RAMP = 1.2;
+/** Sense assistència, com de pressa es torna al sostre de velocitat (part de l'acceleració del motor). */
+const FREE_CAP_BLEED = 0.15;
+const RIGHT = new THREE.Vector3(1, 0, 0);
+const UP = new THREE.Vector3(0, 1, 0);
 
 export type Kind = 'player' | 'iri' | 'vet' | 'juana' | 'siphon' | 'guard' | 'cantimplora';
 export type Team = 'junta' | 'draga';
@@ -494,6 +522,21 @@ export class Ship {
   idle = false;
   /** Un fre a la velocitat màxima (0..1): p. ex. quan remolca. */
   limit = 1;
+  /**
+   * La massa, relativa a la nau buida (1): l'aigua del dipòsit, la càrrega i el remolc la pugen. Amb més massa, la nau
+   * accelera i frena més a poc a poc, gira una mica menys i rellisca més. Només la de la jugadora (vegeu `Game.flightStep`).
+   */
+  mass = 1;
+  /**
+   * L'assistència de vol (vegeu vol-mode.ts): amb, la velocitat segueix el morro; sense, la nau conserva l'impuls i el
+   * motor només empeny. En creuer sempre n'hi ha. Les naus de la Draga sempre en tenen.
+   */
+  assist = true;
+  /** 0..1: com d'engegada està l'assistència (puja a poc a poc quan s'engega volant). */
+  private assistOn = 1;
+  private wasFree = false;
+  /** La velocitat que va deixar l'últim pas sense assistència: si algú l'ha canviada des de fora, mana la nova. */
+  private freeSpeed = 0;
   /** El creuer: per viatjar lluny, molt de pressa i girant poc. */
   cruising = false;
   /** Una xucladora tapada (missió del far): ja no xucla, i se'n va. */
@@ -559,12 +602,13 @@ export class Ship {
   }
 
   update(dt: number, now: number) {
-    const c = this.controls, s = this.spec;
+    const c = this.controls, s = this.spec, m = this.mass;
     const k = 1 - Math.exp(-dt * 6);
-    const turn = s.turn * (this.cruising ? 0.4 : 1);
+    // (la massa pesa menys al gir que a l'acceleració: una nau carregada ha de continuar sent pilotable)
+    const turn = (s.turn * (this.cruising ? 0.4 : 1)) / Math.sqrt(m);
     this.pr += (c.pitch * turn - this.pr) * k;
     this.yr += (c.yaw * turn - this.yr) * k;
-    this.rr += (c.roll * s.roll - this.rr) * k;
+    this.rr += ((c.roll * s.roll) / Math.sqrt(m) - this.rr) * k;
     this.obj.rotateX(this.pr * dt);
     this.obj.rotateY(-this.yr * dt);
     this.obj.rotateZ(-this.rr * dt);
@@ -582,13 +626,52 @@ export class Ship {
     } else {
       this.boostEnergy = Math.min(1, this.boostEnergy + dt * 0.14);
     }
-    const dv = target - this.speed;
+    const fwd = this.forward();
+    const free = !this.assist && !this.cruising;
+    if (free !== this.wasFree) {
+      this.wasFree = free;
+      // (en engegar l'assistència, el motor parteix del que ja anava cap endavant, i la deriva es corregeix a poc a poc)
+      if (!free) {
+        this.speed = Math.max(0, this.vel.dot(fwd));
+        this.assistOn = 0;
+      } else this.freeSpeed = this.speed;
+    }
+    const accel = (this.cruising ? 240 : s.accel * (this.boosting ? 2 : 1)) / m;
     // (en sortir del creuer es frena de pressa, perquè no s'entri a les roques a 700)
-    const brake = this.speed > s.boostSpeed ? 420 : s.accel * 1.6;
-    this.speed += THREE.MathUtils.clamp(dv, -brake * dt, (this.cruising ? 240 : s.accel * (this.boosting ? 2 : 1)) * dt);
-    // Vol d'arcade: la velocitat segueix el morro, amb una mica de lliscament.
-    const f = this.forward().multiplyScalar(this.speed);
-    this.vel.lerp(f, 1 - Math.exp(-dt * 4));
+    const brake = this.speed > s.boostSpeed ? 420 : (s.accel * 1.6) / m;
+    const sx = c.strafeX ?? 0, sy = c.strafeY ?? 0;
+    if (free) {
+      // Sense assistència: el motor només fa la part de la velocitat que va cap al morro; la resta (la deriva) es queda
+      // com és, i només la canvien els propulsors de costat.
+      if (Math.abs(this.speed - this.freeSpeed) > 1e-3 && Math.abs(this.vel.length() - this.speed) > 1e-3) this.vel.copy(fwd).multiplyScalar(this.speed);
+      const along = this.vel.dot(fwd), v0 = this.vel.length();
+      const cap = (this.boosting ? s.boostSpeed : s.maxSpeed) * this.limit;
+      // (el motor no et fa passar del sostre: la deriva es menja part de la velocitat cap endavant, no s'hi suma)
+      const room = Math.sqrt(Math.max(0, Math.max(cap, v0) ** 2 - (v0 * v0 - along * along)));
+      this.vel.addScaledVector(fwd, THREE.MathUtils.clamp(Math.min(target, room) - along, -brake * dt, accel * dt));
+      const a = ((s.accel * STRAFE_ACCEL) / m) * dt;
+      if (c.steady) {
+        // (el que no va cap al morro, la deriva, es frena amb els propulsors: no de cop, al ritme que donen)
+        const lat = this.vel.clone().addScaledVector(fwd, -this.vel.dot(fwd)), l = lat.length();
+        if (l > 1e-3) this.vel.addScaledVector(lat, -Math.min(l, a * STEADY_BOOST) / l);
+      }
+      if (sx) this.vel.addScaledVector(RIGHT.clone().applyQuaternion(this.obj.quaternion), sx * a);
+      if (sy) this.vel.addScaledVector(UP.clone().applyQuaternion(this.obj.quaternion), sy * a);
+      // (un sostre, com a Vendetta: el del turbo, o el de la velocitat màxima, on es torna a poc a poc: prou lent perquè
+      // la deriva d'un gir es mantingui, i l'hagis de corregir tu)
+      const v = this.vel.length();
+      if (v > cap) this.vel.multiplyScalar(Math.max(cap, v - (this.speed > s.boostSpeed ? 420 : (s.accel * FREE_CAP_BLEED) / m) * dt) / v);
+      this.speed = this.freeSpeed = this.vel.length();
+    } else {
+      this.speed += THREE.MathUtils.clamp(target - this.speed, -brake * dt, accel * dt);
+      // Vol d'arcade amb pes: la velocitat segueix el morro amb l'adherència (més lliscament amb càrrega i amb el turbo).
+      this.assistOn = Math.min(1, this.assistOn + dt / ASSIST_RAMP);
+      const grip = (((s.grip ?? GRIP) * (this.boosting ? s.boostGrip ?? 1 : 1)) / m) * Math.max(0.05, this.assistOn ** 2);
+      const f = fwd.multiplyScalar(this.speed);
+      if (sx) f.addScaledVector(RIGHT.clone().applyQuaternion(this.obj.quaternion), sx * STRAFE_SPEED);
+      if (sy) f.addScaledVector(UP.clone().applyQuaternion(this.obj.quaternion), sy * STRAFE_SPEED);
+      this.vel.lerp(f, 1 - Math.exp(-dt * grip));
+    }
     this.obj.position.addScaledVector(this.vel, dt);
     this.obj.updateMatrixWorld();
 

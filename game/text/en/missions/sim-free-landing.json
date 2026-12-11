@@ -1,0 +1,8 @@
+{
+  "title": "Landing in free flight",
+  "summary": "Land on the Dock 7 pad without assist: the beam won't slow you down or pull you in. Kill the drift with X, brake with S and come in slowly.",
+  "tagline": "Landing without assist.",
+  "objectives": {
+    "landing": "Land on Dock 7's pad 2, under 6 m/s, in free flight."
+  }
+}

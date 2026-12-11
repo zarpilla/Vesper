@@ -44,6 +44,8 @@ export interface ShipClass {
   slots: number;
   /** La velocitat del creuer, si no és la de sempre (la Tortuga, que és lenta fins i tot en creuer). */
   cruise?: number;
+  /** L'adherència (vegeu `Spec.grip`), si no és la de la seva mida (GRIP_BY_SIZE). */
+  grip?: number;
   abilities: Ability[];
   /** El material que es pinta, si no és `coral` (les de la Kessel: `draga2`; sense pintura, queden com són). */
   paintMat?: string;
@@ -151,6 +153,11 @@ export interface Extras {
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
 /** Les xifres d'una nau amb els seus mòduls: el vol (Spec) i els extres. */
+/** L'adherència de cada mida: les petites van on apuntes; les grosses, amb la seva inèrcia, rellisquen als girs. */
+const GRIP_BY_SIZE: Record<Size, number> = { small: 3.6, medium: 2.6, large: 1.5 };
+/** Quanta adherència queda amb el turbo: a tota velocitat, els girs derrapen. */
+const BOOST_GRIP = 0.55;
+
 export function shipSpec(cls: string, modules: string[]): { spec: Spec; extras: Extras } {
   const c = CLASSES[cls] ?? CLASSES.gull!;
   const sum = (k: keyof Module) => modules.reduce((a, m) => a + ((MODULES[m]?.[k] as number | undefined) ?? 0), 0);
@@ -173,6 +180,8 @@ export function shipSpec(cls: string, modules: string[]): { spec: Spec; extras: 
       radius: c.radius,
       spread: 0,
       ...(c.cruise ? { cruise: c.cruise } : {}),
+      grip: c.grip ?? GRIP_BY_SIZE[c.size] ?? 3.6,
+      boostGrip: BOOST_GRIP,
     },
     extras: {
       stealth: clamp01((c.abilities.includes('stealth') ? 0.45 : 0) + sum('stealth')),

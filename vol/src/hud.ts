@@ -195,6 +195,21 @@ export class Hud {
     this.cross.classList.toggle('lock', locked);
   }
 
+  private readonly pro = $('prograde');
+
+  /**
+   * On va la nau de debò (un punt endavant en la direcció de la velocitat), en vol lliure: amb la deriva, no és on
+   * apunta el morro. `retro`: la nau va enrere. null, s'amaga.
+   */
+  prograde(p: THREE.Vector3 | null, cam: THREE.Camera, w: number, h: number, retro = false) {
+    this.pro.classList.toggle('hidden', !p);
+    if (!p) return;
+    const r = this.project(p, cam, w, h);
+    this.pro.style.transform = `translate(${r.x}px, ${r.y}px)`;
+    this.pro.classList.toggle('edge', !r.at);
+    this.pro.classList.toggle('retro', retro);
+  }
+
   private readonly scanEl = $('scan');
 
   /**

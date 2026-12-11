@@ -34,6 +34,8 @@ import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import type { Medal } from './partida';
 import { mmss } from './hangar';
+import { flight, paintFlight, showControlsFor } from './vol-mode';
+import type { FlightMode } from './vol-mode';
 import { Atmosphere, TEST_SURFACE } from './atmosfera';
 import { So } from './so';
 import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
@@ -59,6 +61,11 @@ const $ = (id: string) => document.getElementById(id) as HTMLElement;
 // Amb ?mission=<id>, només aquella missió (per provar-la).
 // Els textos de l'HTML, a l'idioma de la partida (abans que res els faci servir).
 applyStaticText();
+
+/** El que pesa cada cosa, sobre la nau buida (1): el dipòsit ple, els contenidors i el remolc (vegeu `flightStep`). */
+const MASS = { water: 0.3, cargo: 0.15, tow: 0.5 };
+/** El vol lliure gasta menys aigua: no hi ha l'assistència corregint la deriva (vegeu vol-mode.ts). */
+const FREE_BURN = 0.85;
 
 /** Les roques que tapen un pas i que una missió obre: [missió, lloc]. Un cop feta, el pas queda obert. */
 const OPENED_ROCKS: [string, string][] = [['blocked-pass', 'rovell-plug']];
@@ -477,7 +484,7 @@ class Game {
     };
     this.weapons = new Weapons(this.world.scene);
     this.effects = new Effects(this.world.scene);
-    this.input = new Input($('game'), { base: $('tbase'), knob: $('tknob'), boost: $('tboost'), act: $('tact'), cruise: $('tcruise'), map: $('tmap'), sting: $('tsting') });
+    this.input = new Input($('game'), { base: $('tbase'), knob: $('tknob'), boost: $('tboost'), act: $('tact'), cruise: $('tcruise'), map: $('tmap'), sting: $('tsting'), strafe: $('tstrafe'), strafeKnob: $('tsknob'), flight: $('tflight') });
 
     for (const lh of this.lighthouses) {
       this.world.scene.add(lh.group);
@@ -1843,6 +1850,14 @@ class Game {
     $('controls2').innerHTML = CONTROLS_HTML;
     this.paintQuality();
     this.paintLangs();
+    paintFlight();
+    // (canviar de mode volant: es diu, i l'assistència s'engega a poc a poc, vegeu `Ship.update`)
+    flight.onChange(() => {
+      if (this.state !== 'game') return;
+      this.so.click();
+      this.hud.banner(t(`ui.game.flight.${this.flightMode}`));
+      this.bannerFins = this.now + 2;
+    });
     // (la pantalla completa, amb el clic: el navegador només la deixa demanar just després d'un gest; vegeu pantalla.ts)
     $('go').addEventListener('click', () => {
       pantallaCompleta();
@@ -2340,6 +2355,7 @@ class Game {
       // (a la superfície també avança la missió, si és de les que hi baixen)
       if (this.mission && this.completedAt === null) this.mission.update(dt);
       this.cargoStep();
+      this.flightStep();
       // (i s'hi pot acabar: de tornada, a la plataforma de la vila)
       if (this.mission && this.completedAt !== null && now > this.completedAt + 2 && !this.radio.busy) this.end();
       if (this.bannerFins && now > this.bannerFins) {
@@ -2349,10 +2365,10 @@ class Game {
       return this.atm.step(dt, f, now, this.draw ? this.renderer : null);
     }
 
-    if (p.alive) Object.assign(p.controls, { pitch: f.pitch, yaw: f.yaw, roll: f.roll, throttle: f.throttle, boost: f.boost, fire: false });
+    if (p.alive) Object.assign(p.controls, { pitch: f.pitch, yaw: f.yaw, roll: f.roll, throttle: f.throttle, boost: f.boost, fire: false, strafeX: f.strafeX, strafeY: f.strafeY, steady: f.steady });
     const account = this.countdownUntil > now;
     if (account) {
-      Object.assign(p.controls, { pitch: 0, yaw: 0, roll: 0, boost: false });
+      Object.assign(p.controls, { pitch: 0, yaw: 0, roll: 0, boost: false, strafeX: 0, strafeY: 0, steady: false });
       f.fire = f.cruise = false;
       const n = Math.ceil(this.countdownUntil - now);
       const mouse = this.input.mouseSteer && this.input.device === 'keyboard';
@@ -2371,12 +2387,20 @@ class Game {
       this.heldBanner = false;
     }
     this.updateCruise(f.cruise, f.throttle);
+    if (f.flight) {
+      // (una lliçó que força el mode, la del vol lliure del simulador: no es canvia, i es diu)
+      if (this.missionDef?.flight) {
+        this.hud.banner(t('ui.game.flight.forced', { mode: t(`ui.page.flight.${this.missionDef.flight}`) }));
+        this.bannerFins = this.now + 2;
+      } else flight.toggle();
+    }
     this.hintResume();
     if (this.approach) {
       p.controls.boost = false;
-      p.limit = Math.min(p.limit, this.approachHeading / p.spec.maxSpeed);
+      // (en vol lliure, el raig no frena: hi has d'arribar a poc a poc tu)
+      if (this.flightMode === 'assist') p.limit = Math.min(p.limit, this.approachHeading / p.spec.maxSpeed);
     }
-    if (this.landed) Object.assign(p.controls, { pitch: 0, yaw: 0, roll: 0, throttle: 0, boost: false });
+    if (this.landed) Object.assign(p.controls, { pitch: 0, yaw: 0, roll: 0, throttle: 0, boost: false, strafeX: 0, strafeY: 0, steady: false });
     // (una decisió que espera que la ràdio acabi: la nau frena, perquè no s'allunyi del que s'ha de decidir)
     if (this.pendingChoice) {
       if (p.cruising) this.stopCruise(null);
@@ -2393,6 +2417,7 @@ class Game {
     }
     this.waterStep(dt);
     this.cargoStep();
+    this.flightStep();
     this.exitGuide(dt);
     if (this.atm.space(dt, f.interact && !this.landed)) f.interact = f.fire = f.cruise = false;
     this.noLanding();
@@ -2869,7 +2894,7 @@ class Game {
     if (align > -0.2) this.approachHeading = vmax * 0.8 + (90 - vmax * 0.8) * k;
     // Encarada i sense res entremig, el raig l'estira cap a la plataforma; als últims metres, encara que no la miri.
     const near = d < 20;
-    if ((align > 0.6 || near) && free) {
+    if ((align > 0.6 || near) && free && this.flightMode === 'assist') {
       const pull = near ? 3 : (3 + 9 * (1 - k)) * ((align - 0.6) / 0.4);
       p.obj.position.addScaledVector(dir, Math.min(d, pull * dt));
     }
@@ -2882,7 +2907,7 @@ class Game {
       const seesMouth = this.world.sees(p.pos, ent.mouth) && p.pos.distanceTo(ent.front) < p.pos.distanceTo(ent.mouth) + 30;
       this.entranceMark = seesMouth || p.pos.distanceTo(ent.front) < 25 ? ent.mouth : ent.front;
     }
-    const what = t(ent ? 'ui.game.approach.blockedDock' : align > 0.6 || near ? (free ? 'ui.game.approach.pulling' : 'ui.game.approach.blocked') : 'ui.game.approach.face');
+    const what = t(ent ? 'ui.game.approach.blockedDock' : align > 0.6 || near ? (!free ? 'ui.game.approach.blocked' : this.flightMode === 'free' ? 'ui.game.approach.manual' : 'ui.game.approach.pulling') : 'ui.game.approach.face');
     // Sense missió: en tocar la plataforma a poc a poc, s'aterra (i s'obre l'hangar).
     if ((!this.mission || this.returning) && d < radius && p.speed < vmax) {
       this.landed = { id: at.land, t: 0, gas0: null };
@@ -3458,7 +3483,7 @@ class Game {
     // (dins l'atmosfera no gasta: hi ets a tocar d'Alena, i des d'allà no et pot venir a buscar la Cantimplora)
     if (p.alive && !this.landed && p.speed > 0.5 && !this.atm.inside) {
       // (el turbo i el creuer gasten més per km: anar de pressa costa, tasca 1098)
-      const fast = p.cruising ? ECONOMY.cruise : p.controls.boost ? ECONOMY.boost : 1;
+      const fast = (p.cruising ? ECONOMY.cruise : p.controls.boost ? ECONOMY.boost : 1) * (p.assist || p.cruising ? 1 : FREE_BURN);
       const k = burn(season, n, p.speed * dt, (this.mission?.current?.load ?? 1) * fast);
       if (k !== null) {
         if (k === ECONOMY.warn.length - 1) {
@@ -3497,6 +3522,51 @@ class Game {
     showCargo(this.player.obj, on);
   }
   private cargoShown: boolean | null = null;
+  private flightShown: string | null = null;
+  /** El mode de vol d'ara: el que força la missió (les lliçons de vol lliure del simulador) o el triat. */
+  get flightMode(): FlightMode {
+    return this.missionDef?.flight ?? flight.mode;
+  }
+  private padShown = false;
+  /** A prop de la mànega que demana la fase (per a la creu dels propulsors, vegeu `flightStep`). */
+  private hoseNear = false;
+
+  /**
+   * El que fa volar la nau d'una manera o d'una altra, a cada pas:
+   *  - l'assistència (vegeu vol-mode.ts): la del mode triat, però sempre a l'atmosfera i aterrada;
+   *  - la massa (vegeu `Ship.mass`): l'aigua del dipòsit, la càrrega de la fase i el que remolca. Amb el dipòsit ple es
+   *    nota feixuga, i en buidar-lo torna a ser àgil; les naus de remolc fort ho noten menys.
+   */
+  private flightStep() {
+    const p = this.player, n = activeShip(season);
+    p.assist = this.flightMode === 'assist' || this.atm.inside || !!this.landed;
+    const shown = p.assist && !p.cruising && this.flightMode === 'free' ? 'forced' : this.flightMode;
+    if (shown !== this.flightShown) {
+      this.flightShown = shown;
+      const el = $('flightmode');
+      el.textContent = t(shown === 'free' ? 'ui.game.flight.hudFree' : 'ui.game.flight.hudAssist');
+      el.classList.toggle('free', shown === 'free');
+      const tb = $('tflight');
+      tb.textContent = t(`ui.page.flight.${this.flightMode}`);
+      tb.classList.toggle('free', this.flightMode === 'free');
+      // (a la pausa, els controls del mode d'ara: el de la lliçó, si en força un)
+      showControlsFor(this.flightMode);
+    }
+    // La creu dels propulsors, a la tàctil: en vol lliure, i amb l'assistència només a prop d'una plataforma o de la
+    // mànega, que és on cal afinar.
+    const pad = p.alive && !this.landed && !p.cruising && ((this.flightMode === 'free' && !this.atm.inside) || this.approach || this.hoseNear);
+    if (pad !== this.padShown) {
+      this.padShown = pad;
+      $('tstrafe').classList.toggle('hidden', !pad);
+      if (!pad) this.input.releaseStrafe();
+    }
+    let m = 1;
+    if (this.waterOn()) m += MASS.water * (tankOf(season, n) / Math.max(0.1, capacity(season, n)));
+    m += Math.max(0, (this.mission?.current?.load ?? 1) - 1);
+    if (this.mission?.cargo) m += MASS.cargo;
+    if ((this.tow?.attached && !this.mission?.done) || this.towedWreck) m += MASS.tow * (1 - this.extras.tow);
+    p.mass = m;
+  }
 
   /** L'estació amb plataformes més propera (a l'espai), o null. */
   private nearestStation(): string | null {
@@ -4074,6 +4144,7 @@ class Game {
     const p = this.player;
     const ac = findCond(this.fq, 'dock');
     let warning: string | null = null;
+    this.hoseNear = false;
     for (const [nameText, m] of this.hoses) {
       m.guide = ac?.dock === nameText && p.alive;
       const nose = p.pos.clone().addScaledVector(p.forward(), 3.6);
@@ -4110,6 +4181,7 @@ class Game {
       // A prop i ben encarada, la cistella l'estira una mica (com un imant).
       if (d < 9 && align > 0.7 && rel < 22) p.obj.position.addScaledVector(m.tip.clone().sub(nose).normalize(), Math.min(d, 4 * dt));
       if (d < 140) {
+        this.hoseNear = true;
         const vmax = 14;
         warning = t('ui.game.hose.approach', {
           m: Math.round(d),
@@ -4732,6 +4804,9 @@ class Game {
     }
     this.hud.markers(list, this.camera, p.pos, w, h);
     if (p.alive) this.hud.crosshair(p.pos.clone().addScaledVector(p.forward(), 300), this.camera, w, h, this.canFire && this.cls.cannons > 0);
+    // (en vol lliure, on vas de debò: amb la deriva, no és on apunta el morro)
+    const drift = p.alive && !p.assist && !p.cruising && p.speed > 2;
+    this.hud.prograde(drift ? p.pos.clone().addScaledVector(p.vel, 300 / p.speed) : null, this.camera, w, h, drift && p.vel.dot(p.forward()) < 0);
     this.ray.draw(this.hud, this.camera, this.rayCandsNow, w, h, this.hasRay);
     // El botó tàctil: el fibló (sempre), o els canons (quan et disparen).
     const fb = this.cls.abilities.includes('sting'), tb = $('tsting');

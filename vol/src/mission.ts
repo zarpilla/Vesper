@@ -324,6 +324,8 @@ export interface Mission {
   slots: Slot[];
   /** Una missió de disparar: els canons es poden fer servir sempre (no cal que t'hagin disparat abans). */
   weapons?: boolean;
+  /** El mode de vol que força (vegeu vol-mode.ts): les lliçons de vol lliure del simulador. Si no hi és, el triat. */
+  flight?: 'assist' | 'free';
   /**
    * Una missió que baixa a la superfície d'un planeta (`planet`, ara només `tebia`): es pot entrar a l'atmosfera durant
    * la missió, i la lluna és com diu `weather` (`wet`, amb núvols i pluja; `dry`, seca).

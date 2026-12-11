@@ -17,7 +17,9 @@
     "map": "Mapa",
     "act": "Activa",
     "sting": "Fibló",
-    "pause": "Pausa"
+    "pause": "Pausa",
+    "strafe": "Propulsors de costat",
+    "flight": "Mode de vol (assistit o lliure)"
   },
   "menu": {
     "title": "Vesper",
@@ -85,6 +87,15 @@
     "wait": "Has enviat molts informes seguits. Torna-ho a provar d'aquí a una estona.",
     "badEmail": "Sembla que el correu no és correcte. Revisa'l o deixa'l en blanc.",
     "failed": "No s'ha pogut enviar. Comprova la connexió i torna-ho a provar."
+  },
+  "flight": {
+    "label": "Vol",
+    "assist": "Assistit",
+    "free": "Lliure",
+    "note": {
+      "assist": "La nau va on apuntes, amb el pes del que portes, i el raig de les plataformes t'hi frena i t'hi estira.",
+      "free": "Sense assistència: la nau conserva l'impuls, i el cercle petit de la mira et diu cap on vas de debò. La deriva la frenes amb els propulsors de costat (A D R F, o la creu) o mantenint X (LT al comandament), i a les plataformes hi has d'arribar a poc a poc tu. Gasta menys aigua."
+    }
   },
   "radioSkip": "Salta ⌫",
   "radioSkipTitle": "Salta la línia (Retrocés, o B del comandament)"

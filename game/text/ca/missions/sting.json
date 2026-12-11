@@ -3,7 +3,7 @@
   "summary": "Les xucladores tornen al far de Ferrum, i aquesta vegada amb més guardes. Amb la Vespa, el fibló apaga els motors d'una guarda uns segons (no la destrueix). Tapa les xucladores i deixa sense motors almenys quatre guardes.",
   "tagline": "Les xucladores tornen al far.",
   "objectives": {
-    "defense": "Tapa les xucladores (apunta-les i mantén el clic o E) i apaga els motors de quatre guardes amb el fibló (clic o Espai)"
+    "defense": "Tapa les xucladores (apunta-les i mantén el clic o G) i apaga els motors de quatre guardes amb el fibló (clic o Espai)"
   },
   "radio": {
     "moll-fb-call": "Moll 7 a {callsign}: la Vespa és teva si la vols. El far de Ferrum torna a tenir visita.",

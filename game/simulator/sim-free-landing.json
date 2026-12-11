@@ -1,0 +1,37 @@
+{
+  "id": "sim-free-landing",
+  "season": "simulator",
+  "number": 10,
+  "flight": "free",
+  "simulator": {
+    "gold": 30,
+    "silver": 50,
+    "bronze": 80,
+    "merit": 1
+  },
+  "start": {
+    "place": "moll7-near",
+    "facing": "moll7-mouth"
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "moll7-near",
+  "phases": [
+    {
+      "id": "landing",
+      "doneWhen": {
+        "land": "moll7-pad2",
+        "speed": 6
+      }
+    }
+  ],
+  "onEnd": []
+}

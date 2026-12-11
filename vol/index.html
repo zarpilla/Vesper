@@ -26,6 +26,7 @@
 
   <div id="hud" class="hidden">
     <div id="markers"></div>
+    <div id="prograde" class="hidden" aria-hidden="true"><i></i></div>
     <div id="crosshair"><i></i>
       <svg id="arcs" viewBox="-90 -90 180 180" aria-hidden="true">
         <path class="track" d="M -39.85 47.5 A 62 62 0 0 1 -39.85 -47.5" /><path class="track" d="M 39.85 47.5 A 62 62 0 0 0 39.85 -47.5" />
@@ -65,7 +66,7 @@
         <div class="row"><span data-t="ui.page.hud.turbo">Turbo</span><div class="bar"><i id="b-turbo" class="turbo"></i></div></div>
         <div class="row" id="r-water"><span data-t="ui.game.water.hud">Aigua</span><div class="bar"><i id="b-water" class="water"></i></div></div>
       </div>
-      <div class="spd"><b id="speed">0</b><span data-t="ui.page.hud.speedUnit">m/s</span></div>
+      <div class="spd"><b id="speed">0</b><span data-t="ui.page.hud.speedUnit">m/s</span><span id="flightmode"></span></div>
     </div>
 
     <canvas id="radar" aria-label="Radar" data-t-aria="ui.page.hud.radar"></canvas>
@@ -84,6 +85,8 @@
     <button id="tact" type="button" data-t="ui.page.touch.act">Activa</button>
     <button id="tsting" type="button" class="hidden" data-t="ui.page.touch.sting">Fibló</button>
     <button id="tpause" type="button" aria-label="Pausa" data-t-aria="ui.page.touch.pause">II</button>
+    <div id="tstrafe" class="hidden" role="img" aria-label="Propulsors de costat" data-t-aria="ui.page.touch.strafe"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><div id="tsknob"></div></div>
+    <button id="tflight" type="button" data-t-aria="ui.page.touch.flight" aria-label="Mode de vol"></button>
   </div>
 
   <div id="menu" class="overlay">
@@ -95,6 +98,7 @@
       <div id="seats"></div>
       <div class="buttons" id="menubuttons"><button class="go" id="go" type="button" data-t="ui.page.menu.go">Vola</button><button class="link" id="introvoice" type="button" data-t="ui.page.menu.intro">Mira la intro</button><button class="link hidden" id="finalvoice" type="button" data-t="ui.page.menu.final">Mira el final de la temporada</button><button class="link" id="restart" type="button" data-t="ui.page.menu.restart">Torna a començar la temporada</button><button class="link" id="reportmenu" type="button" data-t="ui.page.report.open">Informa d'un error o una idea</button></div>
       <details id="logmenu"><summary data-t="ui.page.menu.log">Diari de missions</summary><div id="log"></div></details>
+      <div class="langs flight" role="group"><span data-t="ui.page.flight.label">Vol</span><div class="flightbtns"></div><p class="note flightnote"></p></div>
       <details id="ctrlmenu"><summary data-t="ui.page.menu.controls">Controls</summary><div class="controls" id="controls"></div></details>
       <div class="langs" role="group"><span data-t="ui.page.menu.language">Idioma</span><div id="langbtns"></div></div>
       <details id="test"><summary data-t="ui.page.menu.test">Prova una missió sola</summary><div id="missions" role="group" aria-label="Missions" data-t-aria="ui.page.menu.missions"></div></details>
@@ -144,6 +148,7 @@
           <div id="hgbars"></div>
           <div id="hgcaps"></div>
           <div id="hgslots"></div>
+          <div class="hgflight" role="group"><span data-t="ui.page.flight.label">Vol</span><div class="flightbtns"></div><p class="note flightnote"></p></div>
         </div>
       </section>
     </div>
@@ -155,6 +160,7 @@
     <div class="card">
       <h2 data-t="ui.page.pause.title">Pausa</h2>
       <div id="pauseradio" class="hidden"><h3 data-t="ui.page.pause.radio">El que ha dit la ràdio</h3><ol id="pauseradiolist"></ol></div>
+      <div class="quality flight" role="group"><span data-t="ui.page.flight.label">Vol</span><div class="flightbtns"></div><p class="note flightnote"></p></div>
       <details id="ctrlpause" open><summary data-t="ui.page.menu.controls">Controls</summary><div class="controls" id="controls2"></div></details>
       <div class="quality"><span data-t="ui.page.pause.quality">Gràfics</span><div id="qualitybtns"></div><p class="note" id="qualitynote"></p></div>
       <div class="buttons"><button class="go" id="continua" type="button" data-t="ui.page.pause.continue">Continua</button><button class="link hidden" id="fullscreen" type="button" data-t="ui.page.pause.fullscreen">Pantalla completa</button><button class="link hidden" id="exitsim" type="button" data-t="ui.page.pause.exitSim">Surt del simulador</button><button class="link hidden" id="leavemission" type="button"></button><button class="link hidden" id="restartmission" type="button" data-t="ui.page.pause.restartMission">Torna a començar la missió</button><button class="link" id="tomenu" type="button" data-t="ui.page.pause.toMenu">Torna al menú</button><button class="link" id="reportpause" type="button" data-t="ui.page.report.open">Informa d'un error o una idea</button></div>

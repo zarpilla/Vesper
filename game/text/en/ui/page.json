@@ -17,7 +17,9 @@
     "map": "Map",
     "act": "Use",
     "sting": "Sting",
-    "pause": "Pause"
+    "pause": "Pause",
+    "strafe": "Side thrusters",
+    "flight": "Flight mode (assisted or free)"
   },
   "menu": {
     "title": "Vesper",
@@ -85,6 +87,15 @@
     "wait": "You've sent a lot of reports in a row. Try again in a while.",
     "badEmail": "That email doesn't look right. Check it or leave it blank.",
     "failed": "It couldn't be sent. Check your connection and try again."
+  },
+  "flight": {
+    "label": "Flight",
+    "assist": "Assisted",
+    "free": "Free",
+    "note": {
+      "assist": "The ship goes where you point it, feeling the weight of what you carry, and the pad beams slow you down and pull you in.",
+      "free": "No assist: the ship keeps its momentum, and the small circle by the crosshair shows where you're really going. You stop the drift with the side thrusters (A D R F, or the D-pad) or by holding X (LT on a controller), and you have to reach the pads slowly on your own. Uses less water."
+    }
   },
   "radioSkip": "Skip ⌫",
   "radioSkipTitle": "Skip the line (Backspace, or B on the gamepad)"

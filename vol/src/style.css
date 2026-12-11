@@ -31,6 +31,15 @@ canvas { display: block; width: 100%; height: 100%; }
 .mk.edge i { width: 10px; height: 10px; left: -5px; top: -5px; }
 
 #crosshair { position: absolute; left: 0; top: 0; }
+/* On va la nau de debò, en vol lliure (vegeu Hud.prograde): un cercle petit amb tres pals; si vas enrere, ratllat. */
+#prograde { position: absolute; left: 0; top: 0; pointer-events: none; }
+#prograde.hidden { display: none; }
+#prograde i { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border: 2px solid #ffb86b; border-radius: 50%; }
+#prograde i::before, #prograde i::after { content: ''; position: absolute; background: #ffb86b; }
+#prograde i::before { left: -9px; top: 5px; width: 30px; height: 2px; }
+#prograde i::after { left: 5px; top: -9px; width: 2px; height: 7px; }
+#prograde.retro i { border-style: dashed; opacity: 0.8; }
+#prograde.edge i { opacity: 0.55; }
 #crosshair i { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border: 2px solid rgba(236, 232, 246, 0.8); border-radius: 50%; }
 #crosshair i::after { content: ''; position: absolute; left: 11px; top: 11px; width: 2px; height: 2px; background: #fff; border-radius: 50%; }
 #crosshair.lock i { border-color: var(--draga); }
@@ -149,6 +158,19 @@ body.touch #prompt { top: auto; bottom: 30px; }
 #tcruise { right: 36px; bottom: 132px; width: 62px; height: 62px; font-size: 12px; }
 #tmap { right: 16px; top: 16px; width: 54px; height: 54px; font-size: 12px; }
 #tpause { right: 16px; top: 50%; width: 44px; height: 44px; }
+/* Els propulsors de costat (vegeu vol-mode.ts): una creu que s'arrossega, a sobre del creuer; només quan serveix. */
+#tstrafe { position: absolute; right: 20px; bottom: 210px; width: 96px; height: 96px; border-radius: 50%; border: 2px solid rgba(236, 232, 246, 0.3); background: rgba(21, 17, 42, 0.45); touch-action: none; }
+#tstrafe.hidden { display: none; }
+#tstrafe i { position: absolute; width: 0; height: 0; border: 7px solid transparent; }
+#tstrafe .u { left: 41px; top: 4px; border-bottom-color: rgba(236, 232, 246, 0.55); }
+#tstrafe .d { left: 41px; bottom: 4px; border-top-color: rgba(236, 232, 246, 0.55); }
+#tstrafe .l { top: 41px; left: 4px; border-right-color: rgba(236, 232, 246, 0.55); }
+#tstrafe .r { top: 41px; right: 4px; border-left-color: rgba(236, 232, 246, 0.55); }
+#tsknob { position: absolute; left: 30px; top: 30px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 184, 107, 0.4); pointer-events: none; }
+#tstrafe.on #tsknob { background: rgba(255, 184, 107, 0.7); }
+/* El mode de vol, a la tàctil: un toc i canvia (assistit o lliure). */
+#touch #tflight { right: 16px; top: 80px; width: auto; min-width: 54px; height: 30px; padding: 0 10px; border-radius: 15px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+#touch #tflight.free { border-color: #ffb86b; color: #ffb86b; }
 
 /* Menús */
 .overlay { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at 30% 30%, rgba(42, 33, 86, 0.55), rgba(7, 5, 26, 0.85)); padding: 16px; overflow-y: auto; }
@@ -483,6 +505,17 @@ body.mapopen #hud { visibility: hidden; }
 #menu .langs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 4px; }
 #menu .langs > span { font: 700 14px var(--display); margin-right: 4px; }
 #langbtns { display: flex; gap: 6px; }
+/* El mode de vol (vegeu vol-mode.ts): al menú, a la pausa i a l'hangar, amb la nota del que fa el triat. */
+.flightbtns { display: flex; gap: 6px; }
+/* Els controls, segons el mode: el que només serveix en vol lliure, o només amb l'assistència (vegeu vol-mode.ts). */
+.controls .fl-free { display: none; }
+body.flight-free .controls .fl-free { display: inline; }
+body.flight-free .controls .fl-assist { display: none; }
+.flight .flightnote, .hgflight .flightnote { flex-basis: 100%; margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.hgflight { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.hgflight > span { font: 700 14px var(--display); margin-right: 4px; }
+#stats .spd #flightmode { margin-top: 2px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+#stats .spd #flightmode.free { color: #ffb86b; }
 #qualitynote { flex-basis: 100%; margin: 2px 0 0; font-size: 12.5px; }
 
 /* Les opcions de la ràdio, just quan surten: no es poden clicar (vegeu converses.ts, `choice`). */

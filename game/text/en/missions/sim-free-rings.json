@@ -1,0 +1,8 @@
+{
+  "title": "Rings in free flight",
+  "summary": "The twelve rings, without assist: the ship keeps its momentum. Follow the small circle by the crosshair (where you're really going), correct the drift with A D R F or by holding X, and go through them all in order.",
+  "tagline": "Twelve rings, no assist.",
+  "objectives": {
+    "rings": "Go through the twelve rings, in order, in free flight."
+  }
+}

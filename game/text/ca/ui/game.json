@@ -16,24 +16,24 @@
     "helper": "Ajuda",
     "measure": "Mesura"
   },
-  "controls": "\n  <div><h3>Ratolí i teclat</h3>El ratolí apunta: com més lluny del centre, més gira.<br>\n  <kbd>W</kbd> <kbd>S</kbd> gas · <kbd>A</kbd> <kbd>D</kbd> rodolar<br>\n  Clic dret o <kbd>Maj</kbd> turbo · <kbd>E</kbd> activa<br>Mantén clic o <kbd>Espai</kbd>: el raig fixa una guarda, i en deixar-lo anar la congela (només si et disparen); la Vespa pica<br><kbd>C</kbd> creuer · <kbd>Tab</kbd> mapa · <kbd>Esc</kbd> pausa<br>\n  <kbd>M</kbd> ratolí sí/no · <kbd>Y</kbd> inverteix · <kbd>N</kbd> so · <kbd>V</kbd> vista</div>\n  <div><h3>Comandament</h3>Palanca esquerra apunta<br>Palanca dreta rodola<br>\n  <kbd>LT</kbd> o <kbd>RT</kbd> turbo · <kbd>LB</kbd> <kbd>RB</kbd> gas<br><kbd>A</kbd> activa · <kbd>X</kbd> dispara · <kbd>Y</kbd> creuer · <kbd>Back</kbd> mapa · <kbd>R3</kbd> vista</div>\n  <div><h3>Pantalla tàctil</h3>Un dit a l'esquerra apunta<br>Botons a la dreta: turbo, activa, creuer i mapa (i «Raig» quan et disparen o a les missions amb armes; amb l'Escarabat, «Dispara»; amb la Vespa, «Fibló» sempre)</div>",
+  "controls": "\n  <div><h3>Ratolí i teclat</h3>El ratolí apunta: com més lluny del centre, més gira.<br>\n  <kbd>W</kbd> <kbd>S</kbd> gas · <kbd>A</kbd> <kbd>D</kbd> de costat · <kbd>R</kbd> <kbd>F</kbd> amunt i avall<span class=\"fl-assist\"> (per afinar a les plataformes)</span> · <kbd>Q</kbd> <kbd>E</kbd> rodolar<br><span class=\"fl-free\"><kbd>X</kbd> (mantén) frena la deriva · el cercle taronja de la mira és on vas de debò<br></span><kbd>L</kbd> vol assistit o lliure<br>\n  Clic dret o <kbd>Maj</kbd> turbo · <kbd>G</kbd> activa<br>Mantén clic o <kbd>Espai</kbd>: el raig fixa una guarda, i en deixar-lo anar la congela (només si et disparen); la Vespa pica<br><kbd>C</kbd> creuer · <kbd>Tab</kbd> mapa · <kbd>Esc</kbd> pausa<br>\n  <kbd>M</kbd> ratolí sí/no · <kbd>Y</kbd> inverteix · <kbd>N</kbd> so · <kbd>V</kbd> vista<br><kbd>Retrocés</kbd> salta la ràdio (a les repeticions del simulador)</div>\n  <div><h3>Comandament</h3>Palanca esquerra apunta<br>Palanca dreta rodola<br>\n  <kbd>RT</kbd> turbo<span class=\"fl-free\"> · <kbd>LT</kbd> frena la deriva</span> · <kbd>LB</kbd> <kbd>RB</kbd> gas<br><kbd>A</kbd> activa · <kbd>X</kbd> dispara · <kbd>Y</kbd> creuer · <kbd>Back</kbd> mapa · <kbd>R3</kbd> vista<br>la creu, de costat i amunt i avall · <kbd>L3</kbd> vol assistit o lliure<br><kbd>B</kbd> salta la ràdio (a les repeticions del simulador)</div>\n  <div><h3>Pantalla tàctil</h3>Un dit a l'esquerra apunta<br>Botons a la dreta: turbo, activa, creuer i mapa (i «Raig» quan et disparen o a les missions amb armes; amb l'Escarabat, «Dispara»; amb la Vespa, «Fibló» sempre). En vol lliure, i a prop de les plataformes i de la mànega, una creu per moure't de costat<span class=\"fl-free\"> (prement-ne el centre, frenes la deriva)</span>; a dalt a la dreta, el mode de vol</div>",
   "sound": {
     "off": "So apagat (N)",
     "on": "So encès (N)"
   },
   "how": {
-    "keyboard": "Prem E",
+    "keyboard": "Prem G",
     "gamepad": "Prem A",
     "touch": "Toca «Activa»"
   },
   "howCap": {
-    "keyboard": "el clic (o E)",
+    "keyboard": "el clic (o G)",
     "gamepad": "X (o A)",
     "touch": "«Activa»"
   },
   "keys": {
     "act": {
-      "keyboard": "E",
+      "keyboard": "G",
       "gamepad": "A",
       "touch": "Toca «Activa»"
     },
@@ -137,7 +137,8 @@
     "pulling": "el raig t'estira",
     "blocked": "hi ha alguna cosa entremig",
     "blockedDock": "la paret és entremig: segueix la marca fins a la boca i entra-hi de cara",
-    "face": "encara la plataforma"
+    "face": "encara la plataforma",
+    "manual": "vol lliure: el raig no t'ajuda, frena tu"
   },
   "mooring": {
     "brake": "{station} · frena per amarrar-te (menys de 15)",
@@ -347,5 +348,12 @@
   "lock": {
     "capture": "La Kessel t'ha vist · surt de la Draga o et prendran la nau · {s}",
     "away": "T'has allunyat a temps"
+  },
+  "flight": {
+    "assist": "Vol assistit: la nau va on apuntes",
+    "free": "Vol lliure: sense assistència, la nau conserva l'impuls",
+    "hudAssist": "assistit",
+    "hudFree": "lliure",
+    "forced": "En aquesta lliçó es vola en mode {mode}"
   }
 }
