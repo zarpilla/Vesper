@@ -154,7 +154,6 @@
     "noMedal": "No medal",
     "untried": "Not tried",
     "passed": "Silver or gold",
-    "untriedWith": "Not tried with {ship}",
     "withShipBest": "With {ship}",
     "withShipShort": "with {ship}",
     "medals": "Medals",

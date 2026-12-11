@@ -1418,7 +1418,9 @@ export class Hangar {
       const c = el('article', `hgmission hgsim${mine?.medal ? ` ${mine.medal}` : ''}`);
       const cap = el('div', 'hgmcap');
       cap.append(el('span', 'tag sim', t('ui.hangar.sim.tag', { number: m.number })));
-      cap.append(el('span', `medalla ${mine?.medal ?? 'cap'}`, mine?.medal ? MEDAL_NAME[mine.medal] : mine ? t('ui.hangar.sim.noMedal') : passedOld ? t('ui.hangar.sim.passed') : t('ui.hangar.sim.untriedWith', { ship: shipClassName(cls) })));
+      // (sense provar, res: la nau ja és la marcada a dalt)
+      if (mine || passedOld)
+        cap.append(el('span', `medal ${mine?.medal ?? 'none'}`, mine?.medal ? MEDAL_NAME[mine.medal] : mine ? t('ui.hangar.sim.noMedal') : t('ui.hangar.sim.passed')));
       c.append(cap, el('h3', '', t(missionKey(m.id, 'title'))), el('p', '', t(missionKey(m.id, 'summary'))));
       const dl = el('dl');
       dl.append(el('dt', '', t('ui.hangar.sim.medals')), el('dd', '', t(s.survival ? 'ui.hangar.sim.medalSurvive' : 'ui.hangar.sim.medalTimes', { gold: mmss(s.gold), silver: mmss(s.silver), bronze: mmss(s.bronze) })));

@@ -386,6 +386,11 @@ body.mapopen #hud { visibility: hidden; }
 .medal.silver { color: #d8dce8; }
 .medal.bronze { color: #e0965a; }
 .hgsim.gold { border-color: rgba(255, 209, 102, 0.6); }
+/* El botó sempre a baix, alineat entre targetes de la mateixa fila. */
+.hgsim { display: flex; flex-direction: column; }
+.hgsim .hgactions { margin-top: auto; padding-top: 8px; }
+/* La medalla, al costat de l'etiqueta sense fer més alta la línia (la lletra de títols és més alta). */
+.hgsim .hgmcap .medal { line-height: 1; align-self: center; }
 #hgpanel p.intro { color: var(--muted); font-size: 14px; margin: 12px 0 10px; }
 .hgmission dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 4px 0 0; font-size: 13px; }
 .hgmission dt { color: var(--muted); }
