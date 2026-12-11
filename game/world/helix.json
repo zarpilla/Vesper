@@ -48,5 +48,8 @@
   "locks": [
     {"id": "helix", "kind": "push", "place": "helix-gate", "radius": 620, "warn": 1150, "opens": {"module": "atmo-shield"}, "radio": {"near": ["vet-lk-helix-1", "iri-lk-helix-2"], "pass": ["vet-lk-helix-pass"], "open": ["vet-lk-helix-open"]}},
     {"id": "corner-helix", "kind": "ship", "corner": "corner-helix", "opens": {"ship": "swift"}, "radio": {"near": ["vet-lk-chelix-1"], "pass": ["vet-lk-chelix-pass"]}}
+  ],
+  "wrecks": [
+    {"id": "wreck-stork", "ship": "stork", "pos": [6050, 900, -9850], "rot": [0.2, -1.2, -0.6]}
   ]
 }

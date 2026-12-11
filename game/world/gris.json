@@ -75,5 +75,8 @@
     {"id": "draga", "kind": "capture", "place": "draga", "radius": 480, "warn": 850, "opens": {"ship": "lammergeier"}, "after": "kessel-vault", "radio": {"near": ["vet-lk-draga-1", "iri-lk-draga-2"], "pass": ["vet-lk-draga-pass"]}},
     {"id": "reef", "kind": "patrol", "place": "gris-reef", "warn": 700, "control": "reef-patrol", "from": "canisters", "opens": {"ship": "owl"}, "after": "pass", "radio": {"near": ["vet-lk-reef-1", "vet-lk-reef-2"], "pass": ["vet-lk-reef-pass"]}},
     {"id": "corner-reef", "kind": "ship", "corner": "corner-reef", "opens": {"ship": "wasp"}, "radio": {"near": ["vet-lk-creef-1"], "pass": ["vet-lk-creef-pass"]}}
+  ],
+  "wrecks": [
+    {"id": "wreck-hammer-gris", "ship": "hammer", "pos": [3785, 505, -7565], "rot": [-0.3, 0.9, 1.1]}
   ]
 }

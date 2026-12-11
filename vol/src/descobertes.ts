@@ -32,6 +32,18 @@ interface ZoneFinds {
   lighthouses?: LighthouseJ[];
   controls?: ControlJ[];
   storms?: StormJ[];
+  wrecks?: WreckJ[];
+}
+
+/**
+ * Una nau avariada (tasca 1113): sovint aterrada, amagada. S'enganxa al cable (E) i es remolca fins a una estació; allà
+ * la Vet l'apedaça i és teva (`ship`: la classe, de la Confraria o de la Kessel). `rot`: com hi ha quedat.
+ */
+export interface WreckJ {
+  id: string;
+  ship: string;
+  pos: V3;
+  rot?: V3;
 }
 
 /**
@@ -65,6 +77,8 @@ export interface SurfaceFindsJ {
   drops?: { id: string; pos: [number, number] }[];
   recordings?: { id: string; pos: [number, number]; model: string; radio: string[]; when?: State }[];
   antenna?: { id: string; pos: [number, number]; radio: string[] };
+  /** Les naus avariades, aterrades: [x, z] (vegeu `WreckJ`); `rot`, la inclinació i cap on mira. */
+  wrecks?: { id: string; ship: string; pos: [number, number]; rot?: V3 }[];
 }
 export const SURFACE_FINDS: Record<string, SurfaceFindsJ> = Object.fromEntries(
   Object.entries(import.meta.glob('../../game/surfaces/*.json', { eager: true, import: 'default' }) as Record<string, { finds?: SurfaceFindsJ }>).map(([k, v]) => [
@@ -83,6 +97,10 @@ export const CONTROLS = ZONES.flatMap((z) => z.controls ?? []);
 export const ALL_DROPS: { id: string }[] = [...DROPS, ...Object.values(SURFACE_FINDS).flatMap((f) => f.drops ?? [])];
 export const ALL_RECORDINGS: { id: string; radio: string[]; when?: State }[] = [...RECORDINGS, ...Object.values(SURFACE_FINDS).flatMap((f) => f.recordings ?? [])];
 export const STORMS = ZONES.flatMap((z) => z.storms ?? []);
+export const WRECKS = ZONES.flatMap((z) => z.wrecks ?? []);
+/** Totes les naus avariades, les de l'espai i les de les superfícies (per comptar-les al quadern). */
+export const ALL_WRECKS: { id: string; ship: string }[] = [...WRECKS, ...Object.values(SURFACE_FINDS).flatMap((f) => f.wrecks ?? [])];
+export const wrecksFound = (tp: Season) => tp.wrecks?.length ?? 0;
 
 /** L'estat de la partida (el que s'ha triat), per a `when`: el posa main.ts en arrencar. */
 let STATE: State = {};

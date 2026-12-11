@@ -79,5 +79,11 @@
     "role": "D'altura",
     "desc": "La nau de la Kessel que puja per sobre dels núvols: un cos de gota, un anell que xucla l'aigua dels núvols des de dalt, i dos ventalls de palmes com les ales obertes d'un trencalòs. La vas treure avariada de l'Escuma.",
     "withArticle": "el Trencalòs"
+  },
+  "hammer": {
+    "name": "Martell",
+    "role": "De la Kessel",
+    "desc": "Un cap de patrulla de la Kessel, rescatat avariat. La Vet li ha posat un seient on hi havia els sensors: veu de lluny i aguanta molt.",
+    "withArticle": "el Martell"
   }
 }

@@ -30,6 +30,10 @@
     "recordings": [
       {"id": "water-carriers", "pos": [900, 1500], "model": "radio", "radio": ["berta-wc-1", "berta-wc-2", "berta-wc-3"]}
     ],
-    "antenna": {"id": "tebia-antenna", "pos": [-1800, 1200], "radio": ["vet-ta-1", "iri-ta-2"]}
+    "antenna": {"id": "tebia-antenna", "pos": [-1800, 1200], "radio": ["vet-ta-1", "iri-ta-2"]},
+    "wrecks": [
+      {"id": "wreck-wasp", "ship": "wasp", "pos": [1560, 1120], "rot": [0.08, 2.4, 0.12]},
+      {"id": "wreck-hammer-tebia", "ship": "hammer", "pos": [-1120, -2380], "rot": [-0.1, 0.5, 0.2]}
+    ]
   }
 }
