@@ -181,7 +181,9 @@ export class Intro {
       m.currentTime = dur;
       void m.play().catch(() => {});
     }
-    window.setTimeout(() => this.finish(), 4200);
+    // El títol dura fins que s'acaba la música (que ja hi porta la cua del títol), perquè no la talli.
+    const cua = m && Number.isFinite(m.duration) ? m.duration - m.currentTime : 0;
+    window.setTimeout(() => this.finish(), Math.max(4200, cua * 1000 + 200));
   }
 
   private finish() {
