@@ -254,8 +254,12 @@ body.mapopen #hud { visibility: hidden; }
 #hgrtext { margin: 0; font-size: 17px; line-height: 1.45; padding-right: 18px; }
 #hgrtext b { font-family: var(--display); font-size: 18px; }
 #hgrtext .narrator { font-style: italic; color: var(--ink); opacity: 0.85; }
-#hgradio.more::after { content: attr(data-more); position: absolute; right: 12px; bottom: 6px; font: 600 12px 'IBM Plex Sans', sans-serif; letter-spacing: 0.04em; color: var(--light); animation: mes 1.4s infinite; }
-#hgradio.more { padding-bottom: 24px; }
+/* Quan es pot continuar: la vora es torna menta i respira, i l'avís es veu sencer (no parpelleja fins a desaparèixer). */
+#hgradio.more::after { content: attr(data-more); position: absolute; right: 10px; bottom: 6px; padding: 2px 8px; border-radius: 4px; font: 700 13px 'IBM Plex Sans', sans-serif; letter-spacing: 0.04em; color: #0d0a1d; background: var(--light); animation: continua 1.4s ease-in-out infinite; }
+#hgradio.more { padding-bottom: 30px; border-top-color: var(--light); border-right-color: var(--light); border-bottom-color: var(--light); animation: respira 1.4s ease-in-out infinite; }
+#hgradio.more:hover { box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6), 0 0 0 2px var(--light), 0 0 24px rgba(126, 240, 208, 0.5); }
+@keyframes respira { 50% { box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6), 0 0 22px rgba(126, 240, 208, 0.45); } }
+@keyframes continua { 50% { transform: translateX(3px); opacity: 0.8; } }
 /* Qui parla: la vora i la lluïssor agafen el seu color, i l'ona es mou mentre «parla» (encara no hi ha veus). */
 #hgradio { border-left-color: var(--who, var(--lila, #b9aeff)); transition: border-left-color 0.2s; }
 #hgradio.speaking { animation: parla 0.9s ease-in-out infinite; }
@@ -272,7 +276,7 @@ body.mapopen #hud { visibility: hidden; }
 #hgradio.speaking #hgrwave i:nth-child(5) { animation-delay: -0.25s; animation-duration: 0.35s; }
 @keyframes ona { from { height: 4px; } to { height: 18px; } }
 #hgradio.person #hgrwave { display: none; }
-@media (prefers-reduced-motion: reduce) { #hgradio.speaking, #hgradio.line #hgrtext, #hgradio.speaking #hgrwave i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #hgradio.more, #hgradio.more::after, #hgradio.speaking, #hgradio.line #hgrtext, #hgradio.speaking #hgrwave i { animation: none; } }
 #hgrops { display: flex; flex-wrap: wrap; gap: 6px; }
 #hgrops:not(:empty) { margin-top: 8px; }
 #hgrops .hgbtn { font: 600 15px 'IBM Plex Sans', sans-serif; text-align: left; }
