@@ -134,10 +134,10 @@ export function renderLocks(box: HTMLElement, s: Season) {
     const li = el('li', state === 'open' ? 'done' : '');
     // (l'escull no és tancat: és vigilat)
     const label = state === 'closed' && has(`locks.${l.id}.state`) ? t(`locks.${l.id}.state`) : t(`ui.notebook.lock.${state}`);
-    li.append(el('b', '', `${t(`locks.${l.id}.name`)} · ${label}`), el('span', '', lockText(l, s, 'why')));
-    if (state !== 'open') li.append(el('span', 'advice', howText(l, s)));
-    // (obert, però el mòdul no el portes: el quadern t'ho recorda)
-    else if (!passes(l, s) && has(`locks.${l.id}.open`)) li.append(el('span', 'advice', t(`locks.${l.id}.open`)));
+    li.append(el('b', '', `${t(`locks.${l.id}.name`)} · ${label}`));
+    if (state !== 'open') li.append(el('span', '', lockText(l, s, 'why')), el('span', 'advice', howText(l, s)));
+    // (obert: el per què de quan era tancat ja no és cert; el text d'obert, que també recorda que portis el mòdul; tasca 1121)
+    else if (has(`locks.${l.id}.open`)) li.append(el('span', passes(l, s) ? '' : 'advice', t(`locks.${l.id}.open`)));
     ul.append(li);
   }
   box.append(ul);
