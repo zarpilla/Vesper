@@ -158,6 +158,12 @@
       "Mentre el far fa llum, els miners del cinturó saben tornar a casa. Si s'apaga, no."
     ]
   },
+  "village-first": {
+    "lines": [
+      "Aquí la Berta, del port d'Alena. Benvinguda a la vila, {callsign}: ara que saps baixar entre els núvols, aquesta plataforma també és teva.",
+      "Aquí tens hangar i tauler, i aigua, si en necessites. No és barata, però és de la vila, no de la Kessel."
+    ]
+  },
   "rovell-first": {
     "lines": [
       "Plataforma assignada. Benvinguda a l'estació.",
@@ -182,7 +188,8 @@
       "Una cosa, {callsign}: fins ara la Confraria et pagava el vol, però això s'ha acabat. Cada quilòmetre es beu aigua del dipòsit, i el turbo i el creuer, encara més.",
       "El que cobres va a la reserva. Amb la reserva omples el dipòsit a qualsevol estació, i també pagues les millores de la nau. Al Moll 7, el primer tros del dipòsit és de franc.",
       "Els encàrrecs dels taulers es paguen en aigua, i per a les missions de la història t'omplen el dipòsit. Abans d'agafar un encàrrec lluny, mira què et queda.",
-      "I si et quedes sec, el motor de reserva et porta a casa a poc a poc. Molt a poc a poc."
+      "I si et quedes sec, el motor de reserva et porta a casa a poc a poc. Molt a poc a poc.",
+      "I el que et sobri, és teu: a les estacions venen mòduls i pintura, i al far i a Alena agraeixen l'aigua que els donis. També la trobaràs volant: les gotes amagades donen aigua a la reserva."
     ]
   },
   "donate-village-1": {

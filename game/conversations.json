@@ -76,6 +76,12 @@
       "node": "rovell-first"
     },
     {
+      "_": "La primera vegada a l'hangar d'Alena, la Berta et rep (tasca 1115).",
+      "id": "village-first",
+      "at": "village",
+      "node": "village-first"
+    },
+    {
       "id": "module-first",
       "when": {
         "module": true
@@ -348,6 +354,12 @@
         "juana"
       ]
     },
+    "village-first": {
+      "lines": [
+        "berta",
+        "berta"
+      ]
+    },
     "module": {
       "lines": [
         "vet",
@@ -366,7 +378,8 @@
         "iri",
         "vet",
         "iri",
-        "vet"
+        "vet",
+        "iri"
       ]
     },
     "donate-village-1": {

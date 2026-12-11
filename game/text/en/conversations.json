@@ -158,6 +158,12 @@
       "While the lighthouse is lit, the belt miners can find their way home. If it goes out, they can't."
     ]
   },
+  "village-first": {
+    "lines": [
+      "Berta here, from the Alena port. Welcome to the village, {callsign}: now you know how to get down through the clouds, this pad is yours too.",
+      "There's a hangar and a board here, and water if you need it. It isn't cheap, but it's the village's water, not Kessel's."
+    ]
+  },
   "rovell-first": {
     "lines": [
       "Pad assigned. Welcome to the station.",
@@ -182,7 +188,8 @@
       "One thing, {callsign}: until now the Guild paid for your flying, but that's over. Every kilometre drinks water from your tank, and the boost and the cruise drink even more.",
       "What you earn goes into your reserve. With the reserve you fill the tank at any station, and you pay for your ship's upgrades too. At Dock 7, the first part of the tank is free.",
       "Jobs on the boards pay in water, and story missions fill your tank for you. Before taking a job far away, check what you have left.",
-      "And if you run dry, the reserve engine gets you home slowly. Very slowly."
+      "And if you run dry, the reserve engine gets you home slowly. Very slowly.",
+      "And whatever you have left over is yours: stations sell modules and paint, and the lighthouse and Alena are grateful for any water you give them. You'll find some flying, too: the hidden drops add water to your reserve."
     ]
   },
   "donate-village-1": {
