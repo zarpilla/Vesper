@@ -2,13 +2,18 @@
   "draga": {
     "name": "The Draga",
     "why": "Kessel guards it closely: get near without a Brotherhood mission and they stop you and take your ship.",
+    "whyEnd": "Kessel says they've gone, but the Draga is still guarded: get near and they stop you and take your ship.",
     "how": "Story missions take you there, with a plan. To roam around it on your own you'd need a Kessel ship: nobody looks twice at theirs.",
+    "howEnd": "No mission takes you there now. To roam around it on your own you'd need a Kessel ship: nobody looks twice at theirs.",
     "howAfter": "The Lammergeier is a Kessel ship, and it's yours now. Once Vet has fixed it (season 2), you'll roam around the Draga unseen.",
     "prompt": "The Draga · get closer and Kessel takes your ship",
+    "promptEnd": "The Draga · get closer and they take your ship",
     "passPrompt": "The Draga · in the Lammergeier, they take you for one of theirs",
     "radio": {
       "vet-lk-draga-1": "Hey, that's the Draga. Get close without a plan and Kessel takes the ship. And I fixed that ship myself.",
       "iri-lk-draga-2": "We'll come back, with a mission and a plan. To roam around it our own way we'd need a Kessel ship: nobody looks at theirs.",
+      "vet-lk-draga-end-1": "The Draga. Kessel says they've gone, but someone's still guarding it. Keep away, or they'll take the ship.",
+      "iri-lk-draga-end-2": "Nothing left for us here. To roam around it we'd need a Kessel ship: nobody looks at theirs.",
       "kessel-lk-draga": "Brotherhood vessel: you are inside the Draga zone. Cut your engines. Your vessel now belongs to Kessel. Thank you for your cooperation.",
       "vet-lk-draga-pass": "In the Lammergeier they take us for one of theirs. Don't wave at anyone."
     }

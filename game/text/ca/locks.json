@@ -2,13 +2,18 @@
   "draga": {
     "name": "La Draga",
     "why": "La Kessel la vigila de prop: si t'hi acostes sense una missió de la Confraria, t'aturen i et prenen la nau.",
+    "whyEnd": "La Kessel diu que se n'ha anat, però la Draga encara és vigilada: si t'hi acostes, t'aturen i et prenen la nau.",
     "how": "Les missions de la història t'hi porten, amb un pla. Per voltar-hi pel teu compte et caldria una nau de la Kessel: les seves no les mira ningú.",
+    "howEnd": "Ara cap missió no t'hi porta. Per voltar-hi pel teu compte et caldria una nau de la Kessel: les seves no les mira ningú.",
     "howAfter": "El Trencalòs és una nau de la Kessel, i ara és teu. Quan la Vet l'hagi arreglat (temporada 2), podràs voltar per la Draga sense que et mirin.",
     "prompt": "La Draga · si t'hi acostes, la Kessel et pren la nau",
+    "promptEnd": "La Draga · si t'hi acostes, et prenen la nau",
     "passPrompt": "La Draga · amb el Trencalòs, et prenen per una de les seves",
     "radio": {
       "vet-lk-draga-1": "Ep, que això és la Draga. Si t'hi acostes sense un pla, la Kessel ens pren la nau. I la nau l'he arreglada jo.",
       "iri-lk-draga-2": "Hi tornarem, amb una missió i un pla. Per voltar-hi a la nostra ens caldria una nau de la Kessel: les seves no les mira ningú.",
+      "vet-lk-draga-end-1": "La Draga. La Kessel diu que se n'ha anat, però algú encara la vigila. No t'hi acostis, que ens prendrien la nau.",
+      "iri-lk-draga-end-2": "Aquí ja no hi tenim res a fer. Per voltar-hi ens caldria una nau de la Kessel: les seves no les mira ningú.",
       "kessel-lk-draga": "Nau de la Confraria: és dins la zona de la Draga. Aturi els motors. La seva nau passa a ser propietat de la Kessel. Gràcies per la col·laboració.",
       "vet-lk-draga-pass": "Amb el Trencalòs ens prenen per una de les seves. No saludis ningú."
     }

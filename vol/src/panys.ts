@@ -13,7 +13,8 @@
  *
  * Fora de les missions. De viatge cap a una missió, també, tret dels panys de la zona on va la missió (o, els núvols, si
  * la missió baixa a aquella superfície): la missió hi va igualment (tasca 1115).
- * Els textos, a game/text/<idioma>/locks.json (`locks.<id>.name|why|how|prompt|open`, i la ràdio a `radio`).
+ * Els textos, a game/text/<idioma>/locks.json (`locks.<id>.name|why|how|prompt|open`, i la ràdio a `radio`). Després de la
+ * missió `end` (la fi de la temporada), `whyEnd`, `howEnd`, `promptEnd` i la ràdio `nearEnd`, si n'hi ha (tasca 1116).
  */
 import * as THREE from 'three';
 import { MODULES } from './flota';
@@ -47,8 +48,11 @@ export interface LockJ {
   opens: { ship?: string; module?: string; done?: string };
   /** Després d'aquesta missió, el «com s'obre» del quadern és un altre (`locks.<id>.howAfter`). */
   after?: string;
-  /** La ràdio: en topar-hi (`near`), quan hi passes amb el que l'obre (`pass`) i quan s'obre per sempre (`open`). */
-  radio: { near: string[]; pass?: string[]; open?: string[] };
+  /** Després d'aquesta missió, els textos que en tenen variant `…End` diuen aquesta (la Kessel ja se n'ha anat). */
+  end?: string;
+  /** La ràdio: en topar-hi (`near`, i després de `end`, `nearEnd`), quan hi passes amb el que l'obre (`pass`) i quan
+   * s'obre per sempre (`open`). */
+  radio: { near: string[]; nearEnd?: string[]; pass?: string[]; open?: string[] };
 }
 
 const ZONES = Object.values(import.meta.glob('../../game/world/*.json', { eager: true, import: 'default' }) as Record<string, { locks?: LockJ[]; places?: Record<string, unknown> }>);
@@ -90,8 +94,16 @@ export function opened(l: LockJ, s: Season): boolean {
   return false;
 }
 
-/** El text de com s'obre (canvia després de `after`). */
-export const howText = (l: LockJ, s: Season) => t(`locks.${l.id}.${l.after && s.done.includes(l.after) && has(`locks.${l.id}.howAfter`) ? 'howAfter' : 'how'}`);
+/** Si ja s'ha fet la missió `end` del pany. */
+const ended = (l: LockJ, s: Season) => !!l.end && s.done.includes(l.end);
+
+/** Un text del pany (`why`, `how`, `prompt`), o la seva variant de després de `end` (`whyEnd`...), si n'hi ha. */
+export const lockText = (l: LockJ, s: Season, key: 'why' | 'how' | 'prompt') =>
+  t(`locks.${l.id}.${ended(l, s) && has(`locks.${l.id}.${key}End`) ? `${key}End` : key}`);
+
+/** El text de com s'obre (canvia després de `after`, i després de `end`). */
+export const howText = (l: LockJ, s: Season) =>
+  l.after && s.done.includes(l.after) && has(`locks.${l.id}.howAfter`) ? t(`locks.${l.id}.howAfter`) : lockText(l, s, 'how');
 
 /**
  * Els que han fet el racó que dona el mòdul d'un pany abans que n'hi hagués (el racó donava una altra cosa): el mòdul,
@@ -122,7 +134,7 @@ export function renderLocks(box: HTMLElement, s: Season) {
     const li = el('li', state === 'open' ? 'done' : '');
     // (l'escull no és tancat: és vigilat)
     const label = state === 'closed' && has(`locks.${l.id}.state`) ? t(`locks.${l.id}.state`) : t(`ui.notebook.lock.${state}`);
-    li.append(el('b', '', `${t(`locks.${l.id}.name`)} · ${label}`), el('span', '', t(`locks.${l.id}.why`)));
+    li.append(el('b', '', `${t(`locks.${l.id}.name`)} · ${label}`), el('span', '', lockText(l, s, 'why')));
     if (state !== 'open') li.append(el('span', 'advice', howText(l, s)));
     // (obert, però el mòdul no el portes: el quadern t'ho recorda)
     else if (!passes(l, s) && has(`locks.${l.id}.open`)) li.append(el('span', 'advice', t(`locks.${l.id}.open`)));
@@ -186,7 +198,7 @@ export class Locks {
   }
 
   private sayOnce(l: LockJ, which: 'near' | 'pass', urgent = false) {
-    const lines = l.radio[which];
+    const lines = which === 'near' && ended(l, this.s()) && l.radio.nearEnd?.length ? l.radio.nearEnd : l.radio[which];
     const k = `${l.id}:${which}`;
     if (!lines?.length || this.said.has(k)) return;
     this.said.add(k);
@@ -232,7 +244,7 @@ export class Locks {
       } else if (l.kind === 'push') {
         warning = this.push(l, pl.pos, d, r, warn, dt);
         urgent = true;
-      } else warning ??= t(`locks.${l.id}.prompt`);
+      } else warning ??= lockText(l, this.s(), 'prompt');
     }
     return warning ? { text: warning, urgent } : null;
   }
@@ -242,11 +254,11 @@ export class Locks {
     if (d > r) {
       if (this.danger.get(l.id)) this.h.banner(t('ui.game.lock.away'), 2.2);
       this.danger.delete(l.id);
-      return t(`locks.${l.id}.prompt`);
+      return lockText(l, this.s(), 'prompt');
     }
     const k = (this.danger.get(l.id) ?? 0) + dt;
     if (k === dt) {
-      this.h.stopCruise(t(`locks.${l.id}.prompt`));
+      this.h.stopCruise(lockText(l, this.s(), 'prompt'));
       this.h.say([`kessel-lk-${l.id}`], true);
     }
     this.danger.set(l.id, k);
@@ -263,13 +275,13 @@ export class Locks {
     const out = this.tmp.copy(p.pos).sub(c);
     if (out.lengthSq() < 1) out.set(1, 0, 0);
     out.normalize();
-    if (p.cruising) this.h.stopCruise(t(`locks.${l.id}.prompt`));
+    if (p.cruising) this.h.stopCruise(lockText(l, this.s(), 'prompt'));
     p.obj.position.addScaledVector(out, THREE.MathUtils.lerp(PUSH_EDGE, PUSH_MAX, k * k) * dt);
     // (el que t'hi feia entrar, s'ho menja l'atmosfera)
     const vin = -p.vel.dot(out);
     if (vin > 0) p.vel.addScaledVector(out, vin * Math.min(1, dt * (1 + 6 * k)));
     this.h.shake(0.12 + 0.4 * k);
-    return t(`locks.${l.id}.prompt`);
+    return lockText(l, this.s(), 'prompt');
   }
 
   /** Un far o un racó que només pot fer una nau: el text de per què no (o null si hi pots fer la feina). */
@@ -283,7 +295,7 @@ export class Locks {
       return null;
     }
     this.sayOnce(l, 'near');
-    return t(`locks.${l.id}.prompt`);
+    return lockText(l, this.s(), 'prompt');
   }
 
   /** Entrar a una superfície: el text de per què no (o null si es pot). */
@@ -294,7 +306,7 @@ export class Locks {
     this.seen(l);
     if (passes(l, s)) return null;
     if (tried) this.sayOnce(l, 'near');
-    return t(`locks.${l.id}.prompt`);
+    return lockText(l, this.s(), 'prompt');
   }
 
   /** Els panys que s'han obert per sempre des de l'últim cop: la ràdio i un rètol. */
