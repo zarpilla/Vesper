@@ -3532,7 +3532,15 @@ class Game {
             s = 0;
             warning = t('ui.notebook.listenControl');
           } else if (p.speed > (n.maxSpeed ?? 30)) warning = t('ui.notebook.listenSlow');
-          else s += dt;
+          else {
+            // (el que se sent, repartit pels segons: tasca 1123)
+            const heard = n.heard ?? [], before = s;
+            s += dt;
+            heard.forEach((line, i) => {
+              const at = ((i + 1) * total) / (heard.length + 1);
+              if (before < at && s >= at) this.radio.say([line]);
+            });
+          }
           this.listenT.set(id, s);
           if (s >= total) {
             this.listenT.delete(id);
@@ -3540,7 +3548,8 @@ class Game {
             continue;
           }
         }
-        scan = { text: t('ui.notebook.listen', { s: Math.floor(s), total }), k: s / total, hot: d < r };
+        const what = has(`objectives.${o.id}.listening`) ? `objectives.${o.id}.listening` : 'ui.notebook.listen';
+        scan = { text: t(what, { s: Math.floor(s), total }), k: s / total, hot: d < r };
       }
     }
     if (!needs.length) this.scanPing = 0;

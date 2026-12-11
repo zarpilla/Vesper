@@ -20,6 +20,7 @@
       "radius": 520,
       "seconds": 25,
       "maxSpeed": 30,
+      "heard": ["ga-lf-ferrum-1", "gb-lf-ferrum-2", "ga-lf-ferrum-3"],
       "advice": "owl"
     },
     {
@@ -30,6 +31,7 @@
       "radius": 520,
       "seconds": 25,
       "maxSpeed": 30,
+      "heard": ["ga-lf-gris-1", "gb-lf-gris-2", "ga-lf-gris-3"],
       "advice": "owl"
     }
   ],

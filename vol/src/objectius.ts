@@ -9,7 +9,8 @@
  *   - find: un objecte en una zona del món (el mapa marca la zona; l'escàner, el punt). Amb `bring`, cal portar-lo a
  *     qui ha donat l'objectiu.
  *   - meet: parlar amb algú a l'hangar d'una estació. Amb `job`, abans et demana un favor: un encàrrec del tauler.
- *   - listen: estar-se a prop d'un lloc uns segons, a poc a poc i sense cap control de la Kessel al darrere.
+ *   - listen: estar-se a prop d'un lloc uns segons, a poc a poc i sense cap control de la Kessel al darrere. Mentre
+ *     escoltes, la ràdio diu `heard`; el rètol és `objectives.<id>.listening`, si n'hi ha (si no, el de l'antena).
  *
  * Les converses (`talks`) són línies, sense opcions: qui les diu és al JSON de l'objectiu, i el text, a
  * game/text/<idioma>/objectives/<id>.json (`talks.<conversa>.<n>`). Es diuen per la ràdio de l'hangar (converses.ts).
@@ -42,6 +43,8 @@ export interface Need {
   radius?: number;
   seconds?: number;
   maxSpeed?: number;
+  /** listen: les línies de ràdio que se senten mentre escoltes, repartides pels segons (`objectives.<id>.radio`). */
+  heard?: string[];
   /** La nau que hi va bé (només és un consell, al quadern). */
   advice?: string;
 }

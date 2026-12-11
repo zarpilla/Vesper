@@ -152,6 +152,7 @@ function required() {
       need(k('needs', n.id, 'title'), from);
       need(k('needs', n.id, 'hint'), from);
       if (n.bring) need(k('needs', n.id, 'carry'), from);
+      for (const id of n.heard ?? []) radio.set(id, from);
     }
     if (o.remind) radio.set(o.remind, from);
     for (const [talk, who] of Object.entries(o.talks))

@@ -1,5 +1,14 @@
 {
   "title": "The ones who stayed",
+  "listening": "Listening to the checkpoint · {s} of {total} s",
+  "radio": {
+    "ga-lf-ferrum-1": "East checkpoint to the Draga. Come in… Nothing. Same as yesterday.",
+    "gb-lf-ferrum-2": "Give it up. The Draga doesn't answer any more. They left without paying our way home.",
+    "ga-lf-ferrum-3": "Then the ones passing through can pay it. Next ship, toll.",
+    "ga-lf-gris-1": "How many ships today?",
+    "gb-lf-gris-2": "Two. One paid in water; the other with an excuse.",
+    "ga-lf-gris-3": "Excuses won't get us home. No ship home, so this checkpoint is home."
+  },
   "meet": "Go to Rust to find Juana",
   "back": "Back to Rust: Juana is waiting",
   "needs": {

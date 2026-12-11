@@ -20,6 +20,7 @@ import { NODES } from './converses';
 import type { Line } from './converses';
 import type { Mission } from './mission';
 import { radioWho } from './text';
+import { worldNeeds } from './objectius';
 import type { LighthouseJ } from './fars';
 import type { State } from './converses';
 
@@ -109,7 +110,12 @@ export const useState = (s: State) => void (STATE = s);
 export const shown = (x: { when?: State }) => !x.when || Object.entries(x.when).every(([k, v]) => STATE[k] === v);
 
 /** On és ara un control: un dels seus llocs, que canvia a cada missió feta. */
-export const controlPost = (c: ControlJ, tp: Season) => c.posts[tp.done.length % c.posts.length]!;
+/**
+ * On és ara un control: canvia a cada missió feta; però si un objectiu obert demana escoltar un dels seus llocs, hi és
+ * (tasca 1123: «Els que es van quedar»).
+ */
+export const controlPost = (c: ControlJ, tp: Season) =>
+  worldNeeds(tp).find(({ n }) => n.kind === 'listen' && !!n.place && c.posts.includes(n.place))?.n.place ?? c.posts[tp.done.length % c.posts.length]!;
 
 /** Quantes guardes té ara un control. */
 export const controlGuards = (c: ControlJ, tp: Season) => (c.fewer && tp.done.includes(c.fewer.after) ? c.fewer.guards : c.guards);

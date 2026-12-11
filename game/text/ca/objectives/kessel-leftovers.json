@@ -1,5 +1,14 @@
 {
   "title": "Els que es van quedar",
+  "listening": "Escoltant el control · {s} de {total} s",
+  "radio": {
+    "ga-lf-ferrum-1": "Control de l'est a la Draga. Contesteu… Res. Com ahir.",
+    "gb-lf-ferrum-2": "Deixa-ho córrer. La Draga ja no contesta. Se'n van anar sense pagar-nos la tornada.",
+    "ga-lf-ferrum-3": "Doncs la tornada ens la paguen els que passen. La propera nau, peatge.",
+    "ga-lf-gris-1": "Quantes naus avui?",
+    "gb-lf-gris-2": "Dues. Una ha pagat en aigua; l'altra, amb una excusa.",
+    "ga-lf-gris-3": "Amb excuses no tornem a casa. Sense nau de tornada, aquest control és casa nostra."
+  },
   "meet": "Ves a Rovell a trobar la Juana",
   "back": "Torna a Rovell: la Juana t'espera",
   "needs": {
