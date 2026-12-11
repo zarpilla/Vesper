@@ -240,6 +240,7 @@
   },
   "confirm": {
     "yes": "Yes, pay {cost}",
+    "give": "Yes, give {cost}",
     "no": "No"
   },
   "paint": {

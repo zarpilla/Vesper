@@ -240,6 +240,7 @@
   },
   "confirm": {
     "yes": "Sí, paga {cost}",
+    "give": "Sí, dona'n {cost}",
     "no": "No"
   },
   "paint": {

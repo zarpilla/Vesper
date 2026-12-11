@@ -569,7 +569,7 @@ export class Hangar {
    * Un botó que paga aigua: el primer clic només pregunta («Sí, paga…» / «No»), i el segon compra. Així no es gasta
    * reserva per un clic de més, ni dues vegades amb un doble clic (el botó del nivell següent surt al mateix lloc).
    */
-  private buyButton(key: string, text: string, cost: number, doIt: () => void, disabled = false): HTMLElement[] {
+  private buyButton(key: string, text: string, cost: number, doIt: () => void, disabled = false, yes = 'ui.hangar.confirm.yes'): HTMLElement[] {
     if (this.armed?.key !== key || disabled)
       return [button(text, () => {
         this.armed = { key, at: performance.now() };
@@ -577,7 +577,7 @@ export class Hangar {
       }, 'hgbtn go2', disabled)];
     const at = this.armed.at;
     return [
-      button(t('ui.hangar.confirm.yes', { cost: tones(cost, LANG) }), () => {
+      button(t(yes, { cost: tones(cost, LANG) }), () => {
         if (performance.now() - at < 400) return;
         this.armed = null;
         doIt();
@@ -1188,8 +1188,10 @@ export class Hangar {
     c.append(el('p', 'note', next === undefined ? t('ui.hangar.donate.full', { given }) : t('ui.hangar.donate.progress', { given, next: tones(next, LANG) })));
     if (next !== undefined) {
       const a = el('div', 'hgactions');
+      // (també demana el «sí»: l'aigua donada no torna)
+      const give = Math.min(d.step, waterOf(tp).reserve);
       a.append(
-        button(t('ui.hangar.donate.give', { step: tones(d.step, LANG) }), () => {
+        ...this.buyButton(`donate:${st}:${donatedAt(tp, st)}`, t('ui.hangar.donate.give', { step: tones(d.step, LANG) }), give, () => {
           const r = donate(tp, st);
           if (!r.given) return;
           this.warning = t('ui.hangar.donate.given', { given: tones(r.given, LANG), to: toStation(st) });
@@ -1197,7 +1199,7 @@ export class Hangar {
           this.render();
           // (a cada nivell, algú de l'estació t'ho diu: game/conversations.json, `donate-<estació>-<nivell>`)
           if (r.level) this.converses?.begin([{ id: `donate-${st}-${r.level}`, node: `donate-${st}-${r.level}`, repeat: true }]);
-        }, 'hgbtn go2', waterOf(tp).reserve <= 0),
+        }, waterOf(tp).reserve <= 0, 'ui.hangar.confirm.give'),
       );
       c.append(a);
     }
