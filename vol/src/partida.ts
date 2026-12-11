@@ -140,6 +140,11 @@ export interface Season {
   simulator?: Record<string, { time: number; medal: Medal | null; cls?: string }>;
   /** El simulador per classe de nau: el millor temps i la millor medalla de cada repte amb aquella nau. */
   simByShip?: Record<string, Record<string, { time: number; medal: Medal | null }>>;
+  /**
+   * Les missions de la història tornades a jugar des del diari (al simulador, sense recompensa): el millor temps de cada
+   * una, per classe de nau (vegeu `bestTimes`, que hi suma el de quan la vas fer).
+   */
+  replays?: Record<string, Record<string, number>>;
   /** Les proves del simulador fetes amb plata o or, per classe de nau (per a la llicència: vegeu `hasLicense`). */
   simPassed?: Record<string, string[]>;
   /** Les fites que has posat al mapa de l'hangar, amb nom; `markGo`, la que segueixes (passa davant del viatge). */
@@ -286,6 +291,13 @@ export function missionText(tp: Season, m: Mission, k: 'summary' | 'tagline'): s
 /** Les missions que surten al tauler d'una estació (les que pots fer ara). */
 export function boardOf(tp: Season, station: string): Mission[] {
   return MISSIONS.filter((m) => m.station === station && missionStatus(tp, m).state === 'available');
+}
+
+/** El millor temps d'una missió per classe de nau: el de quan la vas fer, i els de tornar-hi des del diari. */
+export function bestTimes(tp: Season, m: Mission): Record<string, number> {
+  const out: Record<string, number> = { ...tp.replays?.[m.id] };
+  for (const e of tp.log) if (e.id === m.id && e.time > 0) out[e.ship] = Math.min(out[e.ship] ?? Infinity, e.time);
+  return out;
 }
 
 /** L'acte on es reprèn una missió llarga a mitges (0 si no ho és). */

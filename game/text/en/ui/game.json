@@ -294,6 +294,11 @@
     "license": "Licence · {ship}",
     "licenseNew": "it's yours!"
   },
+  "replay": {
+    "sub": "Simulator · playing it again",
+    "best": "Your record with {ship}",
+    "note": "It was in the simulator: it costs and gives nothing. The time counts towards this ship's record."
+  },
   "view": {
     "cockpit": "Cockpit view (V)",
     "outside": "Outside view (V)",

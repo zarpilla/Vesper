@@ -107,6 +107,10 @@ canvas { display: block; width: 100%; height: 100%; }
 #stats .spd span { font-size: 12px; color: var(--muted); }
 
 #radio { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(620px, calc(100vw - 32px)); background: rgba(13, 10, 29, 0.85); border: 1px solid var(--light); border-radius: 8px; padding: 10px 16px; font-size: 16px; }
+/* (tornant a jugar una missió feta: saltar la línia; Retrocés o B del comandament també) */
+#rskip { display: none; pointer-events: auto; position: absolute; right: 52px; top: 8px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 6px; background: rgba(7, 5, 26, 0.6); color: var(--muted); font: 600 12px var(--display); cursor: pointer; }
+#rskip:hover { color: var(--light); border-color: var(--light); }
+body.replay #rskip { display: block; }
 #radio b { display: block; font: 700 16px var(--display); letter-spacing: 0.03em; }
 /* L'ona de qui parla, a dalt a la dreta (la mateixa que a la ràdio de l'hangar). */
 #rwave { position: absolute; right: 14px; top: 10px; display: flex; align-items: center; gap: 3px; height: 18px; }
@@ -342,6 +346,12 @@ body.mapopen #hud { visibility: hidden; }
 .hgtab.locked::before { content: "🔒"; font-size: 0.75em; margin-right: 6px; filter: grayscale(1); }
 #hgpanel { flex: 1; overflow-y: auto; background: rgba(28, 23, 54, 0.92); border: 1px solid var(--line); border-radius: 0 0 12px 12px; padding: 6px 16px 18px; }
 #hgpanel h4, #log h4 { font: 700 15px var(--display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 8px; }
+/* (al diari, dins de la història: ara, després, fetes) */
+#hgpanel h5, #log h5 { font: 600 12px var(--display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--light); margin: 10px 0 6px; }
+.hgmore { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.hgactions:has(.note) { flex-wrap: wrap; }
+.hgactions .hgbtn { white-space: nowrap; }
+.hgactions .note { flex-basis: 100%; text-align: right; margin: 0; font-size: 12px; }
 #hgpanel .empty, #log .empty { color: var(--muted); font-size: 14px; margin: 4px 0; }
 .hglist { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 .hgmission, .hgshipcard, .hgmodule { background: rgba(7, 5, 26, 0.55); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
@@ -362,11 +372,11 @@ body.mapopen #hud { visibility: hidden; }
 .hgmission.locked { opacity: 0.6; border-style: dashed; }
 .hgmission.lost { opacity: 0.45; border-style: dotted; }
 .hgmission.accepted { border-color: var(--light); box-shadow: 0 0 0 1px var(--light) inset; }
-.hgmcap { display: flex; justify-content: space-between; gap: 8px; }
+.hgmcap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; }
 .hgmcap .len { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .hgmcap .len.long { color: var(--warm); }
 .hgmcap .diff { font-size: 10px; letter-spacing: 1px; color: var(--muted); white-space: nowrap; cursor: default; }
-.hgmission.long:not(.done) { border-color: var(--warm); box-shadow: 0 0 0 1px var(--warm) inset; }
+.hgmission.long:not(.done):not(.locked) { border-color: var(--warm); box-shadow: 0 0 0 1px var(--warm) inset; }
 .hgmission.long.accepted { border-color: var(--light); box-shadow: 0 0 0 1px var(--light) inset; }
 .hgacts { display: flex; gap: 4px; margin: 2px 0 6px; }
 .hgacts span { flex: 1; font-size: 11px; font-weight: 600; color: var(--muted); border-top: 3px solid var(--line); padding-top: 3px; }

@@ -294,6 +294,11 @@
     "license": "Llicència · {ship}",
     "licenseNew": "ja la tens!"
   },
+  "replay": {
+    "sub": "Simulador · la tornes a jugar",
+    "best": "El teu rècord amb {ship}",
+    "note": "Era al simulador: no gasta ni dona res. El temps compta per al rècord d'aquesta nau."
+  },
   "view": {
     "cockpit": "Vista des de la cabina (V)",
     "outside": "Vista de fora (V)",

@@ -85,5 +85,7 @@
     "wait": "Has enviat molts informes seguits. Torna-ho a provar d'aquí a una estona.",
     "badEmail": "Sembla que el correu no és correcte. Revisa'l o deixa'l en blanc.",
     "failed": "No s'ha pogut enviar. Comprova la connexió i torna-ho a provar."
-  }
+  },
+  "radioSkip": "Salta ⌫",
+  "radioSkipTitle": "Salta la línia (Retrocés, o B del comandament)"
 }

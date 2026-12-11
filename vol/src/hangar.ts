@@ -21,7 +21,7 @@ import { ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, 
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
 import { hasCargo } from './mission';
-import { MISSIONS, missionText, MEDAL_NAME, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory } from './partida';
+import { MISSIONS, missionText, MEDAL_NAME, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory, bestTimes } from './partida';
 import type { Season } from './partida';
 import { saveSeason } from './partida';
 import { statsValora } from './estadistiques';
@@ -63,6 +63,8 @@ export interface HangarHost {
   leave(): void;
   /** Un repte del simulador, amb una classe de nau (la teva, si és la que pilotes; si no, de sèrie). */
   simulate(m: Mission, cls: string): void;
+  /** Torna a jugar una missió de la història ja feta (des del diari): al simulador, amb la nau que pilotes. */
+  replay(m: Mission): void;
   /** Dibuixa el mapa del sistema (la pestanya Mapa) en aquest canvas. */
   drawMap(cv: HTMLCanvasElement, time: number): void;
   /** El planeta de l'hangar és sec ara mateix (per al fons dels llocs de la superfície, `backgroundDry`). */
@@ -157,25 +159,34 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   const st = missionStatus(tp, m);
   const long = m.length === 'long';
   const half = st.state !== 'done' ? actOf(tp, m) : 0;
+  // (la que encara no toca, només s'anuncia: el títol, què cal abans i, si s'ha de preparar, la nau; la resta, quan arribi)
+  const later = st.state === 'locked';
   const c = el('article', `hgmission ${st.state}${long ? ' long' : ''}`);
   const cap = el('div', 'hgmcap');
   cap.append(el('span', `tag ${isJob(m) ? 'job' : 'story'}`, m.thread ? t('ui.hangar.card.thread', { title: t(`threads.${m.thread}.title`) }) : m.generated ? t('encarrecs.tag') : isJob(m) ? t('ui.hangar.card.job') : t('ui.hangar.card.story', { number: m.number })));
   // Quant dura (les llargues, en taronja, amb els actes); i si és a mitges, on es reprèn.
-  if (m.minutes && st.state !== 'done')
-    cap.append(el('span', `len${long ? ' long' : ''}`, half ? t('ui.hangar.card.halfway', { act: actName(m, half) }) : t(m.acts ? 'ui.hangar.card.minutesActs' : 'ui.hangar.card.minutes', { min: m.minutes[0], max: m.minutes[1], acts: m.acts?.length ?? 0 })));
+  if (m.minutes && st.state !== 'done' && !later)
+    cap.append(el('span', `len${long ? ' long' : ''}`, half ? t('ui.hangar.card.halfway', { act: actName(m, half) }) : t(m.acts ? 'ui.hangar.card.minutesActs' : 'ui.hangar.card.minutes', { min: m.minutes[0], max: m.minutes[1] })));
   cap.append(el('span', `state ${st.state}`, t(`ui.hangar.card.state.${st.state}`)));
   c.append(cap, el('h3', '', t(missionKey(m.id, 'title'))));
-  if (m.acts && m.acts.length > 1 && st.state !== 'done') {
+  // (els actes, quan és a mitges: on la vas deixar; abans, els títols només avançarien què hi passa)
+  if (m.acts && m.acts.length > 1 && half) {
     const strip = el('div', 'hgacts');
     m.acts.forEach((a, i) => strip.append(el('span', i < half ? 'fet' : i === half && half ? 'ara' : '', `${ROMAN[i] ?? i + 1} · ${t(missionKey(m.id, 'acts', a.id))}`)));
     c.append(strip);
   }
-  if (!opts.compact) c.append(el('p', '', missionText(tp, m, 'summary')));
-  if (long && !opts.compact && st.state !== 'done') c.append(el('p', 'longnote', t('ui.hangar.card.longNote')));
+  if (!opts.compact && !later) c.append(el('p', '', missionText(tp, m, 'summary')));
+  if (long && !opts.compact && st.state !== 'done' && !later) c.append(el('p', 'longnote', t('ui.hangar.card.longNote')));
   const dl = el('dl');
   const row = (k: string, v: string) => {
     dl.append(el('dt', '', k), el('dd', '', v));
   };
+  if (later) {
+    if (m.ship.needs?.length || m.ship.classes) row(t('ui.hangar.card.rows.ship'), requestedShip(m));
+    if (st.reason) row(t('ui.hangar.card.rows.needs'), st.reason);
+    c.append(dl);
+    return c;
+  }
   if (m.station && !opts.station) row(t('ui.hangar.card.rows.where'), stationName(m.station));
   // On vas, quants km i quanta aigua hi gastaràs amb la nau que es farà servir (tasca 1099): als encàrrecs generats, la
   // ruta; a la resta (la història, els encàrrecs a mà), el viatge fins on comença la missió (tasca 1122).
@@ -207,7 +218,13 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   const until = st.state === 'available' ? m.requires?.before?.map((id) => MISSIONS.find((x) => x.id === id)).find((x) => x) : undefined;
   if (until) row(t('ui.hangar.card.rows.until'), t('ui.hangar.card.untilValue', { mission: missionName(until) }));
   const d = [...tp.log].reverse().find((x) => x.id === m.id);
-  if (d) row(t('ui.hangar.card.rows.done'), t('ui.hangar.card.doneValue', { date: new Date(d.when).toLocaleDateString(LANG), ship: shipName(d.ship), time: `${Math.floor(d.time / 60)}:${String(Math.floor(d.time % 60)).padStart(2, '0')}` }));
+  if (d) row(t('ui.hangar.card.rows.done'), t('ui.hangar.card.doneValue', { date: new Date(d.when).toLocaleDateString(LANG), ship: shipName(d.ship), time: mmss(d.time) }));
+  // (el millor temps amb cada classe de nau: el de quan la vas fer, i els de tornar-hi; la que pilotes, primer)
+  if (st.state === 'done' && !isJob(m)) {
+    const cur = activeShip(tp).cls;
+    const best = Object.entries(bestTimes(tp, m)).sort(([a, x], [b, y]) => Number(b === cur) - Number(a === cur) || x - y);
+    if (best.length > 1 || (best[0] && tp.replays?.[m.id])) row(t('ui.hangar.card.rows.best'), best.map(([k, v]) => t('ui.hangar.card.bestValue', { ship: shipClassName(k), time: mmss(v) })).join(' · '));
+  }
   c.append(dl);
   if (opts.rate && st.state === 'done') c.append(stars(tp, m));
   if (opts.actions?.length) {
@@ -252,8 +269,12 @@ function stars(tp: Season, m: Mission): HTMLElement {
   return box;
 }
 
-/** El diari: totes les missions, la història i els encàrrecs de cada estació. També el fa servir el menú. */
-export function renderLog(box: HTMLElement, tp: Season) {
+/**
+ * El diari: totes les missions, la història i els encàrrecs de cada estació. També el fa servir el menú. Primer el que
+ * pots fer ara; de la història, després, només les dues següents (el títol i què cal) i quantes en queden; i les fetes, al
+ * final. A l'hangar (`replay`), les de la història fetes es poden tornar a jugar al simulador (`here`: on ets).
+ */
+export function renderLog(box: HTMLElement, tp: Season, replay?: (m: Mission) => void, here?: string) {
   box.replaceChildren();
   // (els encàrrecs generats no hi van: n'hi ha sempre de nous; vegeu encarrecs.ts)
   const all = MISSIONS.filter((m) => !m.generated);
@@ -266,15 +287,41 @@ export function renderLog(box: HTMLElement, tp: Season) {
     el('span', '', t(tp.fleet.length === 1 ? 'ui.hangar.log.oneShip' : 'ui.hangar.log.manyShips', { n: tp.fleet.length })),
   );
   box.append(summary);
-  const section = (title: string, ms: Mission[]) => {
+  const state = (m: Mission) => missionStatus(tp, m).state;
+  const ORDER = ['accepted', 'available', 'locked', 'lost', 'done'];
+  const list = (ms: Mission[], sub?: string) => {
     if (!ms.length) return;
-    box.append(el('h4', '', title));
+    if (sub) box.append(el('h5', '', sub));
     const g = el('div', 'hglist');
-    for (const m of ms) g.append(missionCard(tp, m, { compact: true, rate: true }));
+    for (const m of ms) g.append(missionCard(tp, m, { compact: true, rate: true, actions: replay && state(m) === 'done' && !isJob(m) ? replayButton(tp, m, replay, here) : undefined }));
     box.append(g);
   };
-  section(t('ui.hangar.log.season'), hist);
-  for (const id of Object.keys(STATIONS)) section(t('ui.hangar.log.jobs', { station: stationName(id) }), all.filter((m) => isJob(m) && m.station === id));
+  // La història: la que toca, les dues següents, quantes més, i les fetes.
+  box.append(el('h4', '', t('ui.hangar.log.season')));
+  const now = hist.filter((m) => ['accepted', 'available'].includes(state(m)));
+  const later = hist.filter((m) => state(m) === 'locked');
+  list(now, t('ui.hangar.log.now'));
+  list(later.slice(0, 2), t('ui.hangar.log.next'));
+  if (later.length > 2) box.append(el('p', 'hgmore', t(later.length - 2 === 1 ? 'ui.hangar.log.oneMore' : 'ui.hangar.log.more', { n: later.length - 2 })));
+  list(hist.filter((m) => state(m) === 'done'), t('ui.hangar.log.done'));
+  // Els encàrrecs de cada estació: els que pots fer, primer; els fets, al final.
+  for (const id of Object.keys(STATIONS)) {
+    const ms = all.filter((m) => isJob(m) && m.station === id).sort((a, b) => ORDER.indexOf(state(a)) - ORDER.indexOf(state(b)));
+    if (!ms.length) continue;
+    box.append(el('h4', '', t('ui.hangar.log.jobs', { station: stationName(id) })));
+    list(ms);
+  }
+}
+
+/** «Torna-hi»: una missió de la història feta, al simulador, amb la nau que pilotes (si la pot fer, i si n'hi ha aquí). */
+function replayButton(tp: Season, m: Mission, replay: (m: Mission) => void, here?: string): HTMLElement[] {
+  const cls = activeShip(tp).cls;
+  const noSim = !!(here && STATIONS[here]?.surface);
+  const reason = noSim ? '' : (whyNot(cls, m.ship) ?? '');
+  const b = button(t('ui.hangar.log.replay', { ship: shipClassName(cls) }), () => replay(m), 'hgbtn go2', noSim || !!reason);
+  b.title = t('ui.hangar.log.replayHint');
+  if (!noSim && !reason) return [b];
+  return [b, el('span', 'note', noSim ? t('ui.hangar.log.replayNoSim') : t('ui.hangar.log.replayShip', { reason }))];
 }
 
 
@@ -683,6 +730,11 @@ export class Hangar {
     this.save();
   }
 
+  /** Obre el diari (en tornar d'una missió de la història tornada a jugar). */
+  toLog() {
+    this.goTab('log');
+  }
+
   /** Obre la pestanya del simulador amb aquesta nau triada (en tornar d'una prova). */
   toSimulator(cls: string) {
     this.trySim(cls);
@@ -808,7 +860,7 @@ export class Hangar {
       }, this.station);
     else if (this.tab === 'simulator') this.paintSimulator(box);
     else if (this.tab === 'map') this.paintMap(box);
-    else renderLog(box, tp);
+    else renderLog(box, tp, (m) => this.host.replay(m), this.station);
     if (this.tab !== 'map') this.mapCv = null;
     box.classList.toggle('map', this.tab === 'map');
     box.scrollTop = top;

@@ -20,6 +20,8 @@ export interface Frame extends Controls {
   pause: boolean;
   cruise: boolean;
   map: boolean;
+  /** Salta la línia de ràdio que sona (Retrocés, B del comandament): només tornant a jugar una missió feta. */
+  skip: boolean;
 }
 
 const clamp = (v: number, a = -1, b = 1) => Math.max(a, Math.min(b, v));
@@ -167,7 +169,7 @@ export class Input {
 
   read(dt: number): Frame {
     const k = this.keys;
-    const f: Frame = { pitch: 0, yaw: 0, roll: 0, throttle: this.throttle, boost: false, fire: false, interact: false, act: false, pause: false, cruise: false, map: false };
+    const f: Frame = { pitch: 0, yaw: 0, roll: 0, throttle: this.throttle, boost: false, fire: false, interact: false, act: false, pause: false, cruise: false, map: false, skip: false };
     f.act = k.has('KeyE') || k.has('KeyF') || this.touchBtn.interact;
 
     if (k.has('KeyW')) this.throttle = clamp(this.throttle + dt * 0.8, 0, 1);
@@ -209,6 +211,7 @@ export class Input {
       if (now[9] && !this.padPrev[9]) f.pause = true;
       if (now[3] && !this.padPrev[3]) f.cruise = true;
       if (now[8] && !this.padPrev[8]) f.map = true;
+      if (now[1] && !this.padPrev[1]) f.skip = true;
       if (now[11] && !this.padPrev[11]) this.toggleView();
       this.padPrev = now;
       break;
@@ -232,6 +235,7 @@ export class Input {
     if (e.has('Escape') || e.has('KeyP')) f.pause = true;
     if (e.has('KeyC') || e.has('touch-creuer')) f.cruise = true;
     if (e.has('Tab') || e.has('touch-mapa')) f.map = true;
+    if (e.has('Backspace')) f.skip = true;
     e.clear();
     return f;
   }

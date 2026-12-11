@@ -29,7 +29,7 @@ import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Mover, Choice, Slot } from './mission';
 import { loadModels, release } from './models';
-import { MISSIONS, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, theStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass } from './partida';
+import { MISSIONS, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, theStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass, bestTimes } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import type { Medal } from './partida';
@@ -202,6 +202,12 @@ class Radio {
     this.queue = [];
     this.until = 0;
   }
+  /** Salta la línia que sona: calla la veu, i a la propera actualització ve la següent de la cua. */
+  skip() {
+    if (this.current === null) return;
+    this.voice?.pause();
+    this.until = 0;
+  }
   update(now: number) {
     this.lastNow = now;
     if (this.current && now < this.until) {
@@ -329,7 +335,8 @@ class Game {
    * Un repte del simulador en marxa: on tornes en acabar (l'estació i la plataforma), i amb quina classe de nau (si no
    * és la que pilotes, de sèrie: les proves fetes amb plata compten per a la seva llicència).
    */
-  sim: { station: string; pad: string; cls: string } | null = null;
+  /** Al simulador: una prova, o (`replay`) una missió de la història feta, tornada a jugar des del diari. */
+  sim: { station: string; pad: string; cls: string; replay?: boolean } | null = null;
   /** Quan ha començat el tros de simulador que encara no s'ha comptat per a la llicència. */
   /** El buc més baix de la missió (0–1): si la nau torna tocada, la Vet l'arregla (i pregunta pel pedaç). */
   private minHull = 1;
@@ -556,6 +563,7 @@ class Game {
       save: saveSeasonFlag,
       leave: () => this.closeHangar(),
       simulate: (m, cls) => this.simulate(m, cls),
+      replay: (m) => this.simulate(m, activeShip(season).cls, true),
       drawMap: (cv, time) =>
         drawSystemMap(cv, {
           world: this.world,
@@ -698,9 +706,15 @@ class Game {
   }
 
   /** Un repte del simulador, des de l'hangar: hi vas directament, i en acabar tornes a la plataforma. */
-  private simulate(m: Mission, cls: string) {
+  /**
+   * Amb `replay`, una missió de la història ja feta, des del diari: amb la nau d'ara, sense gastar ni cobrar res, i sense
+   * tocar la partida; només es guarda el temps (`Season.replays`).
+   */
+  private simulate(m: Mission, cls: string, replay = false) {
     const est = season.station ?? 'moll7';
-    this.sim = { station: est, pad: this.landed?.id ?? STATIONS[est]!.pads[0]!, cls };
+    this.sim = { station: est, pad: this.landed?.id ?? STATIONS[est]!.pads[0]!, cls, replay };
+    this.stateBefore = replay ? { ...state } : null;
+    document.body.classList.toggle('replay', replay);
     this.equipShip();
     this.hangar.close();
     this.landed = null;
@@ -712,12 +726,22 @@ class Game {
     this.fly(m, true);
   }
 
+  /** L'estat de la història d'abans de tornar a jugar una missió (es recupera en sortir del simulador). */
+  private stateBefore: State | null = null;
+
   /** Surt del simulador: a la plataforma de l'estació, i a l'hangar. */
   private leaveSimulator() {
     const s = this.sim;
     if (!s) return;
     if (this.state === 'pause') this.so.pause(false);
     this.sim = null;
+    document.body.classList.remove('replay');
+    // (el que la missió tornada a jugar hagi canviat de l'estat de la història, es desfà)
+    if (this.stateBefore) {
+      for (const k of Object.keys(state)) delete state[k];
+      Object.assign(state, this.stateBefore);
+      this.stateBefore = null;
+    }
     this.equipShip();
     // (si la prova s'ha acabat perquè t'han deixat fora de combat, la nau torna a l'hangar sencera)
     this.player.revive();
@@ -728,8 +752,10 @@ class Game {
     this.startTrip(this.acceptedMission);
     this.landAt(s.pad);
     this.openHangar(s.station);
-    // (a la pestanya del simulador, amb la mateixa nau: per a una llicència en calen unes quantes seguides)
-    this.hangar.toSimulator(s.cls);
+    // (a la pestanya del simulador, amb la mateixa nau: per a una llicència en calen unes quantes seguides; si tornaves a
+    // jugar una missió de la història, al diari, d'on havies sortit)
+    if (s.replay) this.hangar.toLog();
+    else this.hangar.toSimulator(s.cls);
   }
 
   /** Posa la nau aterrada a una plataforma (sense animació). */
@@ -1297,6 +1323,8 @@ class Game {
     if (!m?.acts) return;
     const prev = TEST ? undefined : season.progress?.[m.id];
     const resumed = prev?.act === k || (TEST === m && TEST_ACT === k);
+    // (tornant-hi des del diari, no es desa res: la missió ja és feta)
+    if (this.sim) return this.missionTitle();
     if (!TEST) {
       season.progress ??= {};
       season.progress[m.id] = { act: k, destroyed: this.targets.filter((b) => b.done).map((b) => b.def.id) };
@@ -1490,7 +1518,8 @@ class Game {
         // Ja a una base (aterrada a una estació, també la de la vila a la superfície, o acabada d'acoblar a la
         // Cantimplora): s'acaba ara i es cobra aquí. Si no, cal tornar-hi (tasca 1105).
         const done = this.mission?.current?.doneWhen;
-        const toBase = this.landedStation() || findCond(done, 'dock') || this.missionDef?.simulator || this.missionDef?.corner;
+        // (tornant-hi des del diari, tampoc: s'acaba aquí, i el temps també)
+        const toBase = this.landedStation() || findCond(done, 'dock') || this.missionDef?.simulator || this.missionDef?.corner || this.sim?.replay;
         if (toBase) return this.finishMission();
         this.returning = true;
         this.so.phase();
@@ -1548,7 +1577,8 @@ class Game {
       state: (k) => state[k],
       setState: (e) => {
         Object.assign(state, e);
-        saveState();
+        // (tornant-hi des del diari, només per a la prova: en sortir, l'estat torna a ser el d'abans; vegeu `simulate`)
+        if (!this.sim?.replay) saveState();
       },
       hide: (id) => {
         const o = this.objects.get(id);
@@ -1884,6 +1914,10 @@ class Game {
       this.fly(m, true);
     });
     $('exitsim').addEventListener('click', () => this.leaveSimulator());
+    $('rskip').addEventListener('pointerdown', (e) => e.stopPropagation());
+    $('rskip').addEventListener('click', () => {
+      if (this.sim?.replay) this.radio.skip();
+    });
     $('leavemission').addEventListener('click', () => this.leaveMission());
     $('rescue').addEventListener('click', () => this.rescue());
     // A la pausa: tornar a començar la missió d'ara (des del seu lloc d'inici), o tornar al menú.
@@ -2294,6 +2328,8 @@ class Game {
       this.togglePause();
       return;
     }
+    // (tornant a jugar una missió feta, els diàlegs ja els coneixes: es poden saltar)
+    if (f.skip && this.sim?.replay) this.radio.skip();
     if (f.map) {
       this.map.toggle();
       this.so.click();
@@ -4870,6 +4906,7 @@ class Game {
     const m = this.missionDef!;
     if (m.simulator) return this.endSim(m);
     if (m.corner) return this.endCorner(m);
+    if (this.sim?.replay) return this.endReplay(m);
     // La nau ha tornat tocada (o l'han destruïda): la Vet l'arregla a l'hangar, i pregunta si hi posa un pedaç.
     if (!TEST && this.minHull < 0.75) season.patch = activeShip(season).id;
     this.state = 'end';
@@ -5050,6 +5087,41 @@ class Game {
       $('nextsim').dataset.id = nextSim.id;
       $('nextsim').textContent = t('ui.game.sim.nextForLicense', { sim: t(missionKey(nextSim.id, 'title')) });
     }
+    $('end').classList.remove('hidden');
+  }
+
+  /** El final d'una missió de la història tornada a jugar: el temps, i el millor amb aquesta classe de nau. */
+  private endReplay(m: Mission) {
+    this.state = 'end';
+    this.map.toggle(false);
+    $('hud').classList.add('hidden');
+    $('endtitle').textContent = t(missionKey(m.id, 'title'));
+    $('end').querySelector('.sub')!.textContent = t('ui.game.replay.sub');
+    const time = (this.completedAt ?? this.now) - this.missionT0;
+    const cls = this.sim!.cls;
+    const before = bestTimes(season, m)[cls];
+    const best = before === undefined || time < before;
+    const rows: [string, string][] = [[t('ui.game.end.rows.time'), mmss(time)], [t('ui.game.end.rows.ship'), shipClassName(cls)]];
+    if (this.deaths) rows.push([t('ui.game.end.rows.capsules'), `${this.deaths}`]);
+    if (before !== undefined) rows.push([t('ui.game.replay.best', { ship: shipClassName(cls) }), `${mmss(best ? time : before)}${best ? t('ui.game.sim.newBest') : ''}`]);
+    if (!TEST && best) {
+      ((season.replays ??= {})[m.id] ??= {})[cls] = time;
+      saveSeasonFlag();
+    }
+    const fs = $('endstats');
+    fs.replaceChildren();
+    for (const [k, v] of rows) {
+      const a = document.createElement('span');
+      a.textContent = k;
+      const b = document.createElement('b');
+      b.textContent = v;
+      fs.append(a, b);
+    }
+    $('endnote').textContent = t('ui.game.replay.note');
+    $('next').classList.remove('hidden');
+    $('next').textContent = t('ui.game.sim.backToHangar');
+    $('retry').classList.remove('hidden');
+    $('nextsim').classList.add('hidden');
     $('end').classList.remove('hidden');
   }
 
