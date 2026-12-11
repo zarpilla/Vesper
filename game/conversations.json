@@ -105,6 +105,14 @@
       "node": "maw"
     },
     {
+      "_": "Després de la temporada: la Kessel diu que se'n va, però els controls hi són (porta a l'objectiu kessel-leftovers; tasca 1109).",
+      "id": "kessel-after",
+      "when": {
+        "done": "maw"
+      },
+      "node": "kessel-after"
+    },
+    {
       "id": "draga-moved",
       "when": {
         "done": "draga"
@@ -399,6 +407,12 @@
       "lines": [
         "iri",
         "vet",
+        "iri",
+        "vet"
+      ]
+    },
+    "kessel-after": {
+      "lines": [
         "iri",
         "vet"
       ]

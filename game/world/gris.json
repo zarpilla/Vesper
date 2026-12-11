@@ -15,6 +15,8 @@
     "ctl-gris-1": {"pos": [2700, 620, -6000], "radius": 260},
     "ctl-gris-2": {"pos": [3200, 900, -5100], "radius": 260},
     "kessel-antenna5": {"pos": [3995.345, 819.313, -7651.763], "radius": 40},
+    "old-capsule": {"pos": [2950, 760, -5600], "radius": 30},
+    "old-capsule-zone": {"pos": [2950, 720, -5650], "radius": 380},
     "corner-reef": {"pos": [3597.2, 509.5, -6921.3], "radius": 40}
   },
   "models": [

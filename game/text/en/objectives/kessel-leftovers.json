@@ -1,0 +1,30 @@
+{
+  "title": "The ones who stayed",
+  "meet": "Go to Rust to find Juana",
+  "back": "Back to Rust: Juana is waiting",
+  "needs": {
+    "ferrum": {
+      "title": "Listen to the checkpoint east of Ferrum",
+      "hint": "In the Ferrum belt, to the east. Stay a few hundred metres from the checkpoint, slowly, for 25 seconds, unseen."
+    },
+    "gris": {
+      "title": "Listen to the checkpoint on the Grey road",
+      "hint": "On the road to the Grey reef. From a distance, slowly, for 25 seconds, unseen."
+    }
+  },
+  "talks": {
+    "open": [
+      "Kessel says it's leaving. But the checkpoints are still there, and someone's stopping ships at them.",
+      "I want to know who they are. Listen to them on the radio: the one east of Ferrum and the one on the Grey road.",
+      "From a distance, eh? Don't let them see you."
+    ],
+    "wait": [
+      "We still need to hear one of them. It's in your notebook."
+    ],
+    "done": [
+      "Now we know. They're not Kessel: they're contract guards. Kessel left without paying their way home, and now they charge tolls on their own account.",
+      "There aren't that many, and they're not that strong. The Guild knows now; for the moment, you keep slipping past, as always. Here, for the work.",
+      "The ones who stayed: done."
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "_": "Després de la temporada (tasca 1109): la càpsula perduda de l'Elies, el pare d'en Tomàs. Surt quan s'ha fet «Els horts de dalt».",
+  "id": "tomas-capsule",
+  "kind": "side",
+  "opens": {
+    "done": [
+      "maw"
+    ],
+    "objectives": [
+      "berta-gardens"
+    ]
+  },
+  "giver": {
+    "who": "tomas",
+    "at": "rovell"
+  },
+  "needs": [
+    {
+      "id": "box",
+      "kind": "find",
+      "item": "blackbox",
+      "place": "old-capsule",
+      "zone": "old-capsule-zone",
+      "bring": true
+    },
+    {
+      "id": "mar",
+      "kind": "meet",
+      "who": "mar",
+      "at": "beacon"
+    }
+  ],
+  "talks": {
+    "open": [
+      "tomas",
+      "tomas",
+      "tomas"
+    ],
+    "wait": [
+      "tomas"
+    ],
+    "bring-box": [
+      "tomas",
+      "tomas"
+    ],
+    "done": [
+      "tomas",
+      "tomas",
+      null
+    ],
+    "mar-done": [
+      "mar",
+      "mar"
+    ]
+  },
+  "reward": {
+    "water": 10,
+    "merit": 2
+  }
+}

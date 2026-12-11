@@ -18,7 +18,9 @@ import { NODES } from './converses';
 import type { Line } from './converses';
 import { MISSIONS, missionName, toStation } from './partida';
 import type { Season } from './partida';
-import { character, has, t } from './text';
+import { character, has, LANG, t } from './text';
+import { earn, tones } from './aigua';
+import { newModule } from './flota';
 
 export interface Need {
   id: string;
@@ -47,12 +49,15 @@ export interface Need {
 export interface Objective {
   id: string;
   kind: 'story' | 'side';
-  opens?: { done?: string[] };
+  /** Quan surt: les missions fetes, i els objectius fets (per encadenar-los, tasca 1109). */
+  opens?: { done?: string[]; objectives?: string[] };
   giver: { who: string; at: string };
   needs: Need[];
   /** Qui diu cada línia de cada conversa (null: la narradora). */
   talks: Record<string, (string | null)[]>;
   unlocks?: string[];
+  /** El que et donen en acabar-lo (aigua a la reserva, mèrit, un mòdul), tasca 1109. */
+  reward?: { water?: number; merit?: number; module?: string };
   /**
    * La línia de ràdio que et recorda l'objectiu, una vegada, si fa estona que no avances (el text, a
    * game/text/<idioma>/objectives/<id>.json, `radio`).
@@ -90,7 +95,7 @@ export function stateOf(tp: Season, o: Objective): ObjectiveState {
 
 /** Si un objectiu ja ha sortit (les missions que demana, fetes). */
 export function isOpen(tp: Season, o: Objective): boolean {
-  return (o.opens?.done ?? []).every((id) => tp.done.includes(id));
+  return (o.opens?.done ?? []).every((id) => tp.done.includes(id)) && (o.opens?.objectives ?? []).every((id) => !!tp.objectives?.[id]?.done);
 }
 
 /** Els objectius oberts o donats, encara no fets (la història primer). */
@@ -219,7 +224,22 @@ function talked(tp: Season, o: Objective, who: string, talk: string): string | n
   if (p.talk === 'done') {
     s.done = true;
     if (tp.follow === o.id) tp.follow = null;
-    return t('ui.notebook.done', { title: objectiveTitle(o) });
+    // (la recompensa, si en té: tasca 1109)
+    const r = o.reward, got: string[] = [];
+    if (r?.water) {
+      earn(tp, r.water);
+      got.push(t('ui.notebook.rewardWater', { water: tones(r.water, LANG) }));
+    }
+    if (r?.merit) {
+      tp.merit += r.merit;
+      got.push(t('ui.notebook.rewardMerit', { n: r.merit }));
+    }
+    if (r?.module) {
+      const m = newModule(tp, r.module);
+      tp.modules.push(m);
+      got.push(t(`modules.${m}`));
+    }
+    return t('ui.notebook.done', { title: objectiveTitle(o) }) + (got.length ? ` · ${got.join(' · ')}` : '');
   }
   const n = o.needs.find((x) => x.kind === 'meet' && x.who === p.who);
   if (!n) return null;

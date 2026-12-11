@@ -1,0 +1,57 @@
+{
+  "_": "Després de la temporada (tasca 1109): la Mar vol tornar a emetre des del far.",
+  "id": "mar-records",
+  "kind": "side",
+  "opens": {
+    "done": [
+      "maw"
+    ]
+  },
+  "giver": {
+    "who": "mar",
+    "at": "beacon"
+  },
+  "needs": [
+    {
+      "id": "relay",
+      "kind": "find",
+      "item": "radio",
+      "place": "mar-relay",
+      "zone": "mar-relay-zone",
+      "bring": true
+    },
+    {
+      "id": "tomas",
+      "kind": "meet",
+      "who": "tomas",
+      "at": "rovell"
+    }
+  ],
+  "talks": {
+    "open": [
+      "mar",
+      "mar",
+      "mar"
+    ],
+    "wait": [
+      "mar"
+    ],
+    "bring-relay": [
+      "mar",
+      "mar"
+    ],
+    "done": [
+      "mar",
+      "mar",
+      null
+    ],
+    "tomas-done": [
+      "tomas",
+      "tomas"
+    ]
+  },
+  "reward": {
+    "water": 10,
+    "merit": 2
+  }
+}

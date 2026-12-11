@@ -1,0 +1,39 @@
+{
+  "title": "The upper gardens",
+  "meet": "Go down to Alena to find Berta",
+  "back": "Back to Alena: Berta is waiting",
+  "needs": {
+    "pump": {
+      "title": "A spare water pump",
+      "hint": "In the Ferrum belt, east of the lighthouse, in an abandoned Kessel depot. The map shows the area; there, use the scanner.",
+      "carry": "It's on board. Take it to Berta, in Alena."
+    },
+    "bru": {
+      "title": "Talk to Bru, in Alena",
+      "hint": "Bru is in the Alena hangar."
+    }
+  },
+  "talks": {
+    "open": [
+      "With the water that's reached us, we want to water the upper gardens again. But the old pump can't take it any more.",
+      "East of the Ferrum lighthouse there's an abandoned Kessel depot with spare pumps. Bring us one.",
+      "And talk to Bru: she'll know if it fits."
+    ],
+    "wait": [
+      "Something's still missing for the pump. It's in your notebook."
+    ],
+    "bring-pump": [
+      "This one! It weighs more than I do.",
+      "Bru's already looking at it with that face she makes when she likes something."
+    ],
+    "done": [
+      "The pump works. Tomorrow we water the gardens for the first time all summer.",
+      "Here: water the gardens don't need. And Bru has made a few tweaks to your ship.",
+      "The upper gardens: done."
+    ],
+    "bru-done": [
+      "A pump for the gardens? If it's a Kessel one, it fits with two bolts.",
+      "Bring it and I'll fit it. Meanwhile, let me have a look at your ship's engine."
+    ]
+  }
+}

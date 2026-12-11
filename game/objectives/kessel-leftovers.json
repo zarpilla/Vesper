@@ -1,0 +1,55 @@
+{
+  "_": "Després de la temporada (tasca 1109): qui hi ha als controls, ara que la Kessel diu que se'n va.",
+  "id": "kessel-leftovers",
+  "kind": "side",
+  "opens": {
+    "done": [
+      "maw"
+    ]
+  },
+  "giver": {
+    "who": "juana",
+    "at": "rovell"
+  },
+  "needs": [
+    {
+      "id": "ferrum",
+      "kind": "listen",
+      "place": "ctl-ferrum-2",
+      "zone": "ctl-ferrum-2",
+      "radius": 520,
+      "seconds": 25,
+      "maxSpeed": 30,
+      "advice": "owl"
+    },
+    {
+      "id": "gris",
+      "kind": "listen",
+      "place": "ctl-gris-2",
+      "zone": "ctl-gris-2",
+      "radius": 520,
+      "seconds": 25,
+      "maxSpeed": 30,
+      "advice": "owl"
+    }
+  ],
+  "talks": {
+    "open": [
+      "juana",
+      "juana",
+      "juana"
+    ],
+    "wait": [
+      "juana"
+    ],
+    "done": [
+      "juana",
+      "juana",
+      null
+    ]
+  },
+  "reward": {
+    "water": 8,
+    "merit": 3
+  }
+}

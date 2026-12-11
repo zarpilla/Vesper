@@ -23,6 +23,8 @@
   "berta-control-out": "Alena port here. Kessel: this moon's air is ours, and so is the port. Get out of here.",
   "vet-control-station": "See? They don't meddle at the stations. Yet.",
   "vet-control-near": "Careful: a Kessel checkpoint, straight ahead. Go round it, or slip past in the dark: they carry searchlights.",
+  "vet-control-left": "Watch it: a checkpoint. Kessel says it's gone, but someone's still stopping ships there. Go round it, or slip past in the dark.",
+  "vet-control-hired": "Watch it: a checkpoint run by the guards who stayed. They charge tolls on their own account: go round it, or slip past in the dark.",
   "vet-storm": "Dust storm. The scanner can't pick up anything, and you can't see the rocks till they're on top of you. Slowly.",
   "iri-no-land-helix": "Helix is all gas, pilot. Nowhere to put your feet down: whatever goes down doesn't come back up.",
   "vet-no-land-gris": "We don't go down to Grey. The Dredge is drinking it, and everything left down there belongs to Kessel.",

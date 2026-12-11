@@ -227,6 +227,12 @@
       "Just in case."
     ]
   },
+  "kessel-after": {
+    "lines": [
+      "Kessel says it's leaving the system. “For now.” But look at the radar: the checkpoints are still there, lights on.",
+      "Someone's stopping ships at them. Juana wants to know who: drop by Rust when you can. And Mar was looking for you too, at the lighthouse."
+    ]
+  },
   "draga-moved": {
     "lines": [
       "Have you seen the beam? The Dredge isn't at the Grey Moon any more: it's parked right by the Tepid Moon, and it's drinking it straight.",

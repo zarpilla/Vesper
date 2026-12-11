@@ -1,0 +1,39 @@
+{
+  "title": "Els horts de dalt",
+  "meet": "Baixa a Alena a trobar la Berta",
+  "back": "Torna a Alena: la Berta t'espera",
+  "needs": {
+    "pump": {
+      "title": "Una bomba d'aigua de recanvi",
+      "hint": "Al cinturó de Ferrum, a l'est del far, en un dipòsit abandonat de la Kessel. Al mapa hi ha la zona; allà, l'escàner.",
+      "carry": "La portes a bord. Porta-la a la Berta, a Alena."
+    },
+    "bru": {
+      "title": "Parla amb la Bru, a Alena",
+      "hint": "La Bru és a l'hangar d'Alena."
+    }
+  },
+  "talks": {
+    "open": [
+      "Amb l'aigua que ens ha arribat, volem tornar a regar els horts de dalt. Però la bomba vella ja no aguanta.",
+      "A l'est del far de Ferrum hi ha un dipòsit abandonat de la Kessel, amb bombes de recanvi. Porta'ns-en una.",
+      "I parla amb la Bru: ella sabrà si s'hi adapta."
+    ],
+    "wait": [
+      "Encara falta alguna cosa per a la bomba. Ho tens al quadern."
+    ],
+    "bring-pump": [
+      "Aquesta! Pesa més que jo.",
+      "La Bru ja la mira amb aquella cara de quan una cosa li agrada."
+    ],
+    "done": [
+      "La bomba funciona. Demà regarem els horts per primer cop en tot l'estiu.",
+      "Té: aigua que els horts no necessiten. I la Bru t'ha fet uns retocs per a la nau.",
+      "Els horts de dalt: fet."
+    ],
+    "bru-done": [
+      "Una bomba per als horts? Si és de les de la Kessel, s'adapta amb dos cargols.",
+      "Porta-la i jo la munto. I mentrestant, deixa'm mirar el motor de la teva nau."
+    ]
+  }
+}

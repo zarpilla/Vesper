@@ -1,0 +1,39 @@
+{
+  "title": "The lighthouse radio",
+  "meet": "Go to the Ferrum lighthouse to find Mar",
+  "back": "Back to the lighthouse: Mar is waiting",
+  "needs": {
+    "relay": {
+      "title": "The lighthouse's old relay",
+      "hint": "In the Ferrum belt, south of the lighthouse. The map shows the area; there, use the scanner.",
+      "carry": "It's on board. Take it to Mar, at the lighthouse."
+    },
+    "tomas": {
+      "title": "Talk to Tomàs, at Rust",
+      "hint": "Land at Rust: Tomàs is in the hangar."
+    }
+  },
+  "talks": {
+    "open": [
+      "Now that the Dredge has stopped drinking, I want to broadcast again like four years ago: the lighthouse talking every night, for anyone who wants to listen.",
+      "The old relay drifted off into the belt, to the south. Bring it to me.",
+      "And Tomàs, at Rust, keeps the radio valves it needs. Ask him for them from me."
+    ],
+    "wait": [
+      "Something's still missing for the radio. It's in your notebook."
+    ],
+    "bring-relay": [
+      "The relay! Covered in rock dust, but in one piece.",
+      "With a bit of oil, it'll sing again."
+    ],
+    "done": [
+      "The relay and Tomàs's valves. Tonight, the lighthouse talks again.",
+      "Here: water from the lighthouse, for your trouble. And listen to us now and then.",
+      "The lighthouse radio: done."
+    ],
+    "tomas-done": [
+      "Mar wants to broadcast again? Here, the radio valves: I kept them just in case.",
+      "Tell her I'll tune in every night."
+    ]
+  }
+}

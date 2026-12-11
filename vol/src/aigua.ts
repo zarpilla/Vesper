@@ -33,6 +33,7 @@ interface Economy {
   price: ByStation;
   jobs: { handmade: number; base: number; perKm: number; risk: number; clean: number; urgent: number; pay: ByStation };
   upgrades: Record<Upgrade, { steps: number[]; cost: number[]; merit: number[] }>;
+  dropWater: number;
   shop: Record<string, { module: string; cost: number }[]>;
   paint: { cost: number; colors: Record<string, string> };
   donate: Record<string, { levels: number[]; discount: number; step: number }>;

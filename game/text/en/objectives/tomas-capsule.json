@@ -1,0 +1,39 @@
+{
+  "title": "Elies's capsule",
+  "meet": "Go to Rust to find Tomàs",
+  "back": "Back to Rust: Tomàs is waiting",
+  "needs": {
+    "box": {
+      "title": "Elies's black box",
+      "hint": "On the Grey Moon, on the road to the reef, before the checkpoints. The map shows the area; there, use the scanner.",
+      "carry": "It's on board. Take it to Tomàs, at Rust."
+    },
+    "mar": {
+      "title": "Ask Mar about Elies",
+      "hint": "Mar is at the Ferrum lighthouse."
+    }
+  },
+  "talks": {
+    "open": [
+      "Now that Kessel doesn't watch the Grey like before, there's something I've wanted to do for years.",
+      "My father's capsule, Elies's, was lost on the road to the reef. We never found it.",
+      "If you find the black box, bring it to me. And ask Mar: she heard him on the radio that night."
+    ],
+    "wait": [
+      "Haven't found it yet? It's in your notebook."
+    ],
+    "bring-box": [
+      "That's it. It still has the scratch he made with the key.",
+      "I'll listen to it alone, if you don't mind."
+    ],
+    "done": [
+      "Thank you, {callsign}. Now I know where he was, and what he said.",
+      "Here: the Guild owed my father water. Now I owe it to you.",
+      "Elies's capsule: done."
+    ],
+    "mar-done": [
+      "Elies… Yes. He called the lighthouse that night: he said he had the Grey ahead and all was well.",
+      "Tell Tomàs his father wasn't afraid. I heard it in his voice."
+    ]
+  }
+}

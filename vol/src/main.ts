@@ -2841,7 +2841,9 @@ class Game {
       if (p.alive && p.pos.distanceTo(g.group.position) < 16) {
         (season.drops ??= []).push(d.id);
         this.so.piece();
-        this.hud.banner(t('ui.notebook.dropGot', { n: season.drops.length, total: ALL_DROPS.length }));
+        // (i aigua per a la reserva: explorar també dona, tasca 1109)
+        earn(season, ECONOMY.dropWater);
+        this.hud.banner(t('ui.notebook.dropGot', { n: season.drops.length, total: ALL_DROPS.length, water: tones(ECONOMY.dropWater, LANG) }));
         this.bannerFins = this.now + 2.2;
         saveSeasonFlag();
       }
@@ -2953,7 +2955,9 @@ class Game {
       this.control = { run, t0: this.now, centre: l.pos.clone(), post, alarmed: false };
       for (let k = 0; k < def.guards; k++) this.spawn('guard', post, run, 'patrol');
       // (la Vet ho diu el primer cop que en trobes un en aquell lloc)
-      if (!season.sensed?.includes(`ctl:${post}`)) this.radio.say(['vet-control-near']);
+      // (després de la temporada, la Kessel diu que se'n va, però els controls hi són: tasca 1109)
+      const line = season.objectives?.['kessel-leftovers']?.done ? 'vet-control-hired' : season.done.includes('maw') ? 'vet-control-left' : 'vet-control-near';
+      if (!season.sensed?.includes(`ctl:${post}`)) this.radio.say([line]);
       return;
     }
   }
@@ -3391,7 +3395,8 @@ class Game {
         (season.drops ??= []).push(id);
         this.so.piece();
         this.effects.spawn(f.group.position, '#9fd8ff', 24, 0.5, 1);
-        this.hud.banner(t('ui.notebook.dropGot', { n: season.drops.length, total: ALL_DROPS.length }));
+        earn(season, ECONOMY.dropWater);
+        this.hud.banner(t('ui.notebook.dropGot', { n: season.drops.length, total: ALL_DROPS.length, water: tones(ECONOMY.dropWater, LANG) }));
         this.bannerFins = this.now + 2.2;
         saveSeasonFlag();
       }

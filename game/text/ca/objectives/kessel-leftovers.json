@@ -1,0 +1,30 @@
+{
+  "title": "Els que es van quedar",
+  "meet": "Ves a Rovell a trobar la Juana",
+  "back": "Torna a Rovell: la Juana t'espera",
+  "needs": {
+    "ferrum": {
+      "title": "Escolta el control de l'est de Ferrum",
+      "hint": "Al cinturó de Ferrum, a l'est. Queda't a uns centenars de metres del control, a poc a poc, 25 segons, sense que et vegin."
+    },
+    "gris": {
+      "title": "Escolta el control del camí de la Gris",
+      "hint": "Al camí de l'escull de la Gris. De lluny, a poc a poc, 25 segons, sense que et vegin."
+    }
+  },
+  "talks": {
+    "open": [
+      "La Kessel diu que se'n va. Però els controls encara hi són, i algú hi para les naus.",
+      "Vull saber qui són. Escolta'ls per ràdio: el de l'est de Ferrum i el del camí de la Gris.",
+      "De lluny, eh? Que no et vegin."
+    ],
+    "wait": [
+      "Encara ens falta escoltar-ne un. Ho tens al quadern."
+    ],
+    "done": [
+      "Ja ho tenim. No són de la Kessel: són guardes de contracte. La Kessel se'n va anar sense pagar-los la tornada, i ara cobren peatge pel seu compte.",
+      "No són tants ni tan forts. La Confraria ja ho sap; de moment, tu passa d'amagat, com sempre. Té, per la feina.",
+      "Els que es van quedar: fet."
+    ]
+  }
+}

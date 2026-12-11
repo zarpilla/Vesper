@@ -1,0 +1,39 @@
+{
+  "title": "La ràdio del far",
+  "meet": "Ves al far de Ferrum a trobar la Mar",
+  "back": "Torna al far: la Mar t'espera",
+  "needs": {
+    "relay": {
+      "title": "El repetidor vell del far",
+      "hint": "Al cinturó de Ferrum, cap al sud del far. Al mapa hi ha la zona; allà, l'escàner.",
+      "carry": "El portes a bord. Porta'l a la Mar, al far."
+    },
+    "tomas": {
+      "title": "Parla amb en Tomàs, a Rovell",
+      "hint": "Aterra a Rovell: en Tomàs és a l'hangar."
+    }
+  },
+  "talks": {
+    "open": [
+      "Ara que la Draga ja no xucla, vull tornar a emetre com fa quatre anys: el far parlant cada nit, per a qui vulgui escoltar.",
+      "El repetidor vell va quedar a la deriva al cinturó, cap al sud. Porta-me'l.",
+      "I en Tomàs, a Rovell, guarda les vàlvules de ràdio que hi van. Demana-les-hi de part meva."
+    ],
+    "wait": [
+      "Encara falta alguna cosa per a la ràdio. Ho tens al quadern."
+    ],
+    "bring-relay": [
+      "El repetidor! Ple de pols de roca, però sencer.",
+      "Amb una mica d'oli, tornarà a cantar."
+    ],
+    "done": [
+      "El repetidor i les vàlvules d'en Tomàs. Aquesta nit, el far torna a parlar.",
+      "Té: aigua del far, per les molèsties. I escolta'ns, de tant en tant.",
+      "La ràdio del far: fet."
+    ],
+    "tomas-done": [
+      "La Mar vol tornar a emetre? Té, les vàlvules de ràdio: les guardava per si de cas.",
+      "Digues-li que la sintonitzaré cada nit."
+    ]
+  }
+}

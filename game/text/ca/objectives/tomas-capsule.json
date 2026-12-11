@@ -1,0 +1,39 @@
+{
+  "title": "La càpsula de l'Elies",
+  "meet": "Ves a Rovell a trobar en Tomàs",
+  "back": "Torna a Rovell: en Tomàs t'espera",
+  "needs": {
+    "box": {
+      "title": "La caixa negra de l'Elies",
+      "hint": "A la Lluna Gris, al camí de l'escull, abans dels controls. Al mapa hi ha la zona; allà, l'escàner.",
+      "carry": "La portes a bord. Porta-la a en Tomàs, a Rovell."
+    },
+    "mar": {
+      "title": "Pregunta a la Mar per l'Elies",
+      "hint": "La Mar és al far de Ferrum."
+    }
+  },
+  "talks": {
+    "open": [
+      "Ara que la Kessel no vigila la Gris com abans, hi ha una cosa que fa anys que vull fer.",
+      "La càpsula del meu pare, l'Elies, es va perdre al camí de l'escull. No la vam trobar mai.",
+      "Si trobes la caixa negra, porta-me-la. I pregunta a la Mar: ella el va sentir per ràdio aquella nit."
+    ],
+    "wait": [
+      "Encara no l'has trobada? Ho tens al quadern."
+    ],
+    "bring-box": [
+      "És aquesta. Encara té la ratllada que li va fer amb la clau.",
+      "L'escoltaré sol, si no et sap greu."
+    ],
+    "done": [
+      "Gràcies, {callsign}. Ara sé on era, i què deia.",
+      "Té: la Confraria li devia aigua al pare. Ara te la dec jo.",
+      "La càpsula de l'Elies: fet."
+    ],
+    "mar-done": [
+      "L'Elies… Sí. Va trucar al far aquella nit: deia que tenia la Gris al davant i que tot anava bé.",
+      "Digues-li a en Tomàs que el seu pare no tenia por. Ho vaig sentir a la veu."
+    ]
+  }
+}

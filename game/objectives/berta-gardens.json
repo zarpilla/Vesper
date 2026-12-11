@@ -1,0 +1,61 @@
+{
+  "_": "Després de la temporada (tasca 1109): els horts d'Alena. Surt quan s'ha fet «La ràdio del far».",
+  "id": "berta-gardens",
+  "kind": "side",
+  "opens": {
+    "done": [
+      "maw"
+    ],
+    "objectives": [
+      "mar-records"
+    ]
+  },
+  "giver": {
+    "who": "berta",
+    "at": "village"
+  },
+  "needs": [
+    {
+      "id": "pump",
+      "kind": "find",
+      "item": "valve",
+      "place": "pump-part",
+      "zone": "pump-part-zone",
+      "bring": true
+    },
+    {
+      "id": "bru",
+      "kind": "meet",
+      "who": "bru",
+      "at": "village"
+    }
+  ],
+  "talks": {
+    "open": [
+      "berta",
+      "berta",
+      "berta"
+    ],
+    "wait": [
+      "berta"
+    ],
+    "bring-pump": [
+      "berta",
+      "berta"
+    ],
+    "done": [
+      "berta",
+      "berta",
+      null
+    ],
+    "bru-done": [
+      "bru",
+      "bru"
+    ]
+  },
+  "reward": {
+    "water": 8,
+    "merit": 2,
+    "module": "bru-tweaks"
+  }
+}
