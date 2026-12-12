@@ -203,6 +203,12 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   Cementiri» (`graveyard-light`) i «Comboi» (`convoy`: tres Mules de la Bru i el control de la Kessel). Efectes nous:
   `cargo` (caixes a la bodega) i `tithe` (el delme, 1 de cada N; quantes, a l'estat `tithe`). `landSurface` ja accepta
   qualsevol plataforma d'una superfície (`aqua-saltworks`), i el pilot automàtic hi va.
+- **La nau de bord, el corredor, la Boira i la Cua** (temporada 2): en sortir d'una estació amb la Cantimplora, s'hi
+  puja una nau petita teva d'allà (`at: "aboard"`); quieta i lluny de les estacions, G per sortir-ne (la Cantimplora es
+  queda a l'espai, `at: "adrift"` i `Season.mothership`), i G a tocar per tornar a bord. El corredor de la Kessel, la
+  Boira i la Cua són a [game/rutes.json](game/rutes.json) i [rutes.ts](vol/src/rutes.ts) (el que fan, a `updateRide`,
+  `fogNow` i `cometWarning` de main.ts): només en vol lliure, després de «La gola». Els fons d'hangar poden tenir
+  `backgroundWithout` (el del Moll 7, sense la Cantimplora quan és teva i no hi és).
 
 ## Models 3D (Blender, fet per la IA)
 
