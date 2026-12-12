@@ -3,7 +3,7 @@
  * cada nau i quins mòduls porta), els mòduls de l'inventari, el mèrit i el diari. I els comptes de les
  * missions: quines surten al tauler de cada estació i per què n'hi ha que encara no.
  */
-import { CLASSES, STATIONS, licenseClosed, licenseSims, whyNot } from './flota';
+import { ADRIFT, CLASSES, STATIONS, licenseClosed, licenseSims, whyNot } from './flota';
 import type { OwnShip } from './flota';
 import { SEASON_KEY, desa } from './compte';
 import type { Mission } from './mission';
@@ -35,6 +35,14 @@ export function withText(m: Mission): Mission {
   for (const b of m.targets ?? []) b.name = t(missionKey(m.id, 'targets', b.id));
   for (const x of m.show ?? []) x.label = t(missionKey(m.id, 'show', x.state));
   return m;
+}
+
+/**
+ * El número d'una missió de la història dins de la seva temporada (la 1 de la temporada 2 és la 11 de tota la
+ * partida, `number`: l'ordre de `nextStory`).
+ */
+export function storyNumber(m: Mission): number {
+  return m.number - MISSIONS.filter((x) => !isJob(x) && x.season !== m.season && x.number < m.number).length;
 }
 
 export const MISSIONS = Object.values(import.meta.glob('../../game/missions/*.json', { eager: true, import: 'default' }) as Record<string, Mission>).map(withText).sort(
@@ -79,7 +87,7 @@ export function isJob(m: Mission) {
 export function missionName(m: Mission) {
   if (m.corner) return t('ui.season.cornerName', { title: t(missionKey(m.id, 'title')) });
   if (m.thread) return t('ui.season.threadName', { title: t(missionKey(m.id, 'title')) });
-  return t('ui.season.missionName', { number: isJob(m) ? t('ui.season.job') : m.number, title: t(missionKey(m.id, 'title')) });
+  return t('ui.season.missionName', { number: isJob(m) ? t('ui.season.job') : storyNumber(m), title: t(missionKey(m.id, 'title')) });
 }
 
 export interface LogEntry {
@@ -141,6 +149,8 @@ export interface Season {
   wrecks?: string[];
   /** Ja s'ha vist el vídeo del final de la temporada (surt un cop, en acabar «La gola»; després, des del menú). */
   finalSeen?: boolean;
+  /** El mateix, el de la temporada 2 (en acabar «La ruta franca»). */
+  final2Seen?: boolean;
   /** La nau (l'id) que ha tornat tocada d'una missió: la Vet l'arregla i pregunta si hi posa un pedaç. */
   patch?: string | null;
   /** El simulador: el millor temps de cada repte, i la millor medalla. */
@@ -198,6 +208,16 @@ export interface Season {
   lastFamily?: string | null;
   /** Els encàrrecs del dia escrits (game/daily) que has fet, i quin dia va ser l'últim cop. */
   dailyDone?: Record<string, string>;
+  /** La taula de canvi (temporada 2): les existències de cada estació i quan es van refer (ms; vegeu comerc.ts). */
+  markets?: Record<string, { stock: Record<string, number>; at: number }>;
+  /** On has deixat la Cantimplora quieta a l'espai, quan n'has sortit amb la nau de bord (vegeu `ADRIFT`). */
+  mothership?: { pos: [number, number, number]; look: [number, number, number] } | null;
+  /** El glaç recollit a la cua de la Cua aquesta setmana (de veritat: vegeu rutes.ts). */
+  comet?: { week: number; taken: number };
+  /** La notorietat amb la Kessel (contraban trobat a les barreres), i quan va canviar (ms): baixa sola (vegeu rutes.ts). */
+  notoriety?: { n: number; at: number };
+  /** El que s'ha lliurat per a cada nau que es construeix (el Rorqual: vegeu `deliverBuild` a comerc.ts). */
+  built?: Record<string, Record<string, number>>;
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */
@@ -323,6 +343,18 @@ export function nextStory(tp: Season): Mission | null {
   return MISSIONS.find((m) => !isJob(m) && !tp.done.includes(m.id)) ?? null;
 }
 
+/**
+ * La missió de la temporada 2 que toca, si ja es pot fer i no segueixes un altre objectiu del quadern a posta: passa
+ * davant dels objectius que queden de la temporada 1 (tasca 1199). `follow` és «story» quan has triat la història.
+ */
+export function storyFirst(tp: Season): Mission | null {
+  const m = nextStory(tp);
+  if (!m || m.season !== 'toll' || !m.station || missionStatus(tp, m).state === 'locked') return null;
+  return !tp.follow || tp.follow === STORY || tp.objectives?.[tp.follow]?.done ? m : null;
+}
+/** El valor de `follow` quan segueixes la història. */
+export const STORY = 'story';
+
 /** Una medalla que compta per a la llicència. */
 export const LICENSE_MEDALS: (Medal | null)[] = ['silver', 'gold'];
 
@@ -358,7 +390,7 @@ export function licenseList(cls: string): string {
 export function giftClass(tp: Season, station: string | null): string | null {
   const order = [...(station ? [station] : []), ...Object.keys(STATIONS).filter((k) => k !== station)];
   for (const id of order)
-    for (const x of STATIONS[id]?.ships ?? []) if (CLASSES[x.ship] && !x.closed && !tp.fleet.some((n) => n.cls === x.ship)) return x.ship;
+    for (const x of STATIONS[id]?.ships ?? []) if (CLASSES[x.ship] && !x.closed && (!x.after || tp.done.includes(x.after)) && !tp.fleet.some((n) => n.cls === x.ship)) return x.ship;
   return null;
 }
 
@@ -388,7 +420,7 @@ export function shipFor(
   const own = tp.fleet.find((n) => n.at === station && !whyNot(n.cls, m.ship));
   if (own) return { ship: own, cls: own.cls };
   // (una de teva en una altra estació: l'estació te la fa portar, amb els seus mòduls; no te'n deixa una altra)
-  const away = tp.fleet.find((n) => n.at && n.at !== 'draga' && n.id !== act.id && !whyNot(n.cls, m.ship));
+  const away = tp.fleet.find((n) => n.at && n.at !== 'draga' && n.at !== ADRIFT && n.id !== act.id && !whyNot(n.cls, m.ship));
   if (away) return { ship: away, cls: away.cls };
   const lend = stationShips(tp, station).find((x) => !x.lock && !whyNot(x.cls, m.ship));
   if (lend) return { ship: null, cls: lend.cls };

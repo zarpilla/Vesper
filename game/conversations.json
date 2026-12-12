@@ -139,6 +139,179 @@
         "license": "wasp"
       },
       "node": "license-wasp"
+    },
+    {
+      "_": "La primera vegada a l'hangar del port d'Aqua (temporada 2).",
+      "id": "aqua-first",
+      "at": "aqua-port",
+      "node": "aqua-first"
+    },
+    {
+      "_": "L'obertura de la temporada 2: què són els peatges, els dipòsits més grans i el dipòsit de l'òrbita d'Aqua (tasques 1190 i 1200).",
+      "id": "corridors",
+      "when": {
+        "done": "maw",
+        "before": "house"
+      },
+      "blocking": true,
+      "node": "corridors"
+    },
+    {
+      "_": "Temporada 2: després de «La gola», l'Iri et deixa la Cantimplora (la casa). Et queda a la flota, al Moll 7.",
+      "id": "cantimplora-yours",
+      "at": "moll7",
+      "when": {
+        "done": "maw"
+      },
+      "blocking": true,
+      "node": "cantimplora-yours"
+    },
+    {
+      "_": "La primera vegada a l'hangar de la Fira (temporada 2).",
+      "id": "fira-first",
+      "at": "fira",
+      "node": "fira-first"
+    },
+    {
+      "id": "salt-talk",
+      "at": "fira",
+      "when": {
+        "done": "salt-iron"
+      },
+      "node": "salt-talk"
+    },
+    {
+      "_": "La Kessel s'hi torna: el delme puja (rutes.json, `tithe`; tasca 1197).",
+      "id": "tithe-four",
+      "when": {
+        "done": "graveyard-light"
+      },
+      "node": "tithe-four"
+    },
+    {
+      "id": "convoy-seeds",
+      "at": "aqua-port",
+      "when": {
+        "done": "convoy",
+        "state": {
+          "convoy": "seeds"
+        }
+      },
+      "node": "convoy-seeds"
+    },
+    {
+      "id": "convoy-filters",
+      "at": "moll7",
+      "when": {
+        "done": "convoy",
+        "state": {
+          "convoy": "filters"
+        }
+      },
+      "node": "convoy-filters"
+    },
+    {
+      "_": "Presenta la construcció del Rorqual i el Martell (tasques 1192 i 1193).",
+      "id": "yard",
+      "at": "fira",
+      "when": {
+        "done": "big-hull"
+      },
+      "node": "yard"
+    },
+    {
+      "id": "barrier-moll",
+      "at": "moll7",
+      "when": {
+        "done": "barrier"
+      },
+      "node": "barrier-moll"
+    },
+    {
+      "id": "barrier-juana",
+      "at": "rovell",
+      "when": {
+        "done": "barrier"
+      },
+      "node": "barrier-juana"
+    },
+    {
+      "_": "Presenta el Trencalòs i la recompensa (tasques 1192 i 1197).",
+      "id": "wings",
+      "at": "fira",
+      "when": {
+        "done": "barrier"
+      },
+      "node": "wings"
+    },
+    {
+      "id": "treasurer-fira",
+      "at": "fira",
+      "when": {
+        "done": "belly"
+      },
+      "node": "treasurer-fira"
+    },
+    {
+      "id": "treasurer-juana",
+      "at": "rovell",
+      "when": {
+        "done": "belly"
+      },
+      "node": "treasurer-juana"
+    },
+    {
+      "_": "Quan s'acaba el Rorqual a la drassana de la Fira (tasca 1193).",
+      "id": "rorqual-built",
+      "at": "fira",
+      "when": {
+        "owns": "rorqual",
+        "before": "rorqual"
+      },
+      "node": "rorqual-built"
+    },
+    {
+      "id": "free-moll",
+      "at": "moll7",
+      "when": {
+        "done": "free-route"
+      },
+      "node": "free-moll"
+    },
+    {
+      "id": "free-juana",
+      "at": "rovell",
+      "when": {
+        "done": "free-route"
+      },
+      "node": "free-juana"
+    },
+    {
+      "id": "free-port",
+      "at": "aqua-port",
+      "when": {
+        "done": "free-route"
+      },
+      "node": "free-port"
+    },
+    {
+      "id": "ice-farms",
+      "at": "terra2-farms",
+      "when": {
+        "done": "free-route",
+        "state": {
+          "treasurer": "ice"
+        }
+      },
+      "node": "ice-farms"
+    },
+    {
+      "id": "helix-talk",
+      "at": "fira",
+      "when": {
+        "done": "free-route"
+      },
+      "node": "helix-talk"
     }
   ],
   "nodes": {
@@ -456,6 +629,212 @@
         "iri",
         "vet",
         "vet"
+      ]
+    },
+    "aqua-first": {
+      "lines": [
+        "iri",
+        "vet",
+        "iri",
+        "vet"
+      ]
+    },
+    "cantimplora-yours": {
+      "lines": [
+        "iri",
+        "vet",
+        "iri"
+      ],
+      "options": [
+        {
+          "does": "ship:cantimplora",
+          "lines": [
+            "iri",
+            "vet"
+          ],
+          "end": true
+        }
+      ]
+    },
+    "fira-first": {
+      "lines": [
+        "vet",
+        "iri",
+        "vet",
+        "iri"
+      ]
+    },
+    "corridors": {
+      "lines": [
+        "iri",
+        "vet",
+        "iri",
+        "vet",
+        "vet"
+      ],
+      "options": [
+        {
+          "lines": [
+            "iri"
+          ]
+        },
+        {
+          "end": true,
+          "lines": [
+            "vet"
+          ]
+        }
+      ]
+    },
+    "salt-talk": {
+      "lines": [
+        "fira",
+        "bru",
+        "iri"
+      ]
+    },
+    "tithe-four": {
+      "lines": [
+        "vet",
+        "iri",
+        "vet"
+      ]
+    },
+    "convoy-seeds": {
+      "lines": [
+        "port",
+        "port"
+      ]
+    },
+    "convoy-filters": {
+      "lines": [
+        "moll",
+        "moll"
+      ]
+    },
+    "yard": {
+      "lines": [
+        "vet",
+        "vet",
+        "fira"
+      ],
+      "options": [
+        {
+          "lines": [
+            "fira"
+          ]
+        },
+        {
+          "end": true,
+          "lines": [
+            "vet"
+          ]
+        }
+      ]
+    },
+    "barrier-moll": {
+      "lines": [
+        "moll",
+        "moll"
+      ]
+    },
+    "barrier-juana": {
+      "lines": [
+        "juana",
+        "juana"
+      ]
+    },
+    "wings": {
+      "lines": [
+        "vet",
+        "iri",
+        "vet"
+      ],
+      "options": [
+        {
+          "lines": [
+            "iri",
+            "vet"
+          ]
+        },
+        {
+          "end": true,
+          "lines": [
+            "iri"
+          ]
+        }
+      ]
+    },
+    "treasurer-fira": {
+      "lines": [
+        "fira",
+        "iri",
+        "fira"
+      ]
+    },
+    "treasurer-juana": {
+      "lines": [
+        "juana",
+        "juana"
+      ]
+    },
+    "rorqual-built": {
+      "lines": [
+        "vet",
+        "iri",
+        "vet"
+      ]
+    },
+    "free-moll": {
+      "lines": [
+        "moll",
+        "moll"
+      ]
+    },
+    "free-juana": {
+      "lines": [
+        "juana",
+        "juana"
+      ]
+    },
+    "free-port": {
+      "lines": [
+        "port",
+        "port"
+      ]
+    },
+    "ice-farms": {
+      "lines": [
+        "bru",
+        "bru"
+      ]
+    },
+    "helix-talk": {
+      "lines": [
+        "vet",
+        "iri"
+      ],
+      "options": [
+        {
+          "setState": {
+            "helix": "go"
+          },
+          "end": true,
+          "lines": [
+            "iri",
+            "vet"
+          ]
+        },
+        {
+          "setState": {
+            "helix": "trap"
+          },
+          "end": true,
+          "lines": [
+            "iri",
+            "vet"
+          ]
+        }
       ]
     }
   }

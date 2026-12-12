@@ -1,0 +1,185 @@
+{
+  "id": "false-bottom",
+  "season": "toll",
+  "number": 18,
+  "type": "story",
+  "station": "fira",
+  "family": "stealth",
+  "meet": "fira-outside",
+  "call": [
+    "iri-fb-call"
+  ],
+  "presentation": {
+    "place": "toll-aqua",
+    "size": 700
+  },
+  "start": {
+    "place": "fira-outside",
+    "facing": "toll-aqua",
+    "radio": [
+      "iri-fb-hello",
+      "vet-fb-cells"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "hammer"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "fira-outside",
+  "difficulty": 3,
+  "phases": [
+    {
+      "id": "go",
+      "during": [
+        {
+          "when": {
+            "all": [
+              {
+                "time": 6
+              },
+              {
+                "state": "convoy",
+                "is": "seeds"
+              }
+            ]
+          },
+          "radio": [
+            "vet-fb-lost"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "time": 6
+              },
+              {
+                "state": "convoy",
+                "is": "filters"
+              }
+            ]
+          },
+          "radio": [
+            "vet-fb-saved"
+          ],
+          "once": true
+        },
+        {
+          "at": 20,
+          "radio": [
+            "iri-fb-kessel"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "toll-aqua-after",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-fb-slow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toll",
+      "disguise": 35,
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "toll-aqua-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 2,
+          "radio": [
+            "toll-fb-hail"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "toll-aqua",
+            "seconds": 2
+          },
+          "radio": [
+            "toll-fb-scan"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "toll-aqua",
+            "seconds": 7
+          },
+          "radio": [
+            "toll-fb-pass",
+            "vet-fb-breathe"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "toll-fb-caught",
+          "iri-fb-again"
+        ],
+        "backTo": "toll",
+        "leave": "toll-aqua-wide"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "toll-aqua",
+            "seconds": 7
+          },
+          {
+            "zone": "toll-aqua-before",
+            "who": "player"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deliver",
+      "doneWhen": {
+        "zone": "moll7-near",
+        "who": "player"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "moll-fb-welcome",
+        "iri-fb-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3
+      }
+    }
+  ]
+}

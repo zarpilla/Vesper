@@ -1,22 +1,23 @@
 {
   "draga": {
-    "name": "The Draga",
+    "name": "The Dredge",
     "why": "Kessel guards it closely: get near without a Brotherhood mission and they stop you and take your ship.",
-    "whyEnd": "Kessel says they've gone, but the Draga is still guarded: get near and they stop you and take your ship.",
+    "whyEnd": "Kessel says they've gone, but the Dredge is still guarded: get near and they stop you and take your ship.",
     "how": "Story missions take you there, with a plan. To roam around it on your own you'd need a Kessel ship: nobody looks twice at theirs.",
     "howEnd": "No mission takes you there now. To roam around it on your own you'd need a Kessel ship: nobody looks twice at theirs.",
-    "howAfter": "The Lammergeier is a Kessel ship, and it's yours now. Once Vet has fixed it (season 2), you'll roam around the Draga unseen.",
-    "prompt": "The Draga · get closer and Kessel takes your ship",
-    "promptEnd": "The Draga · get closer and they take your ship",
-    "passPrompt": "The Draga · in the Lammergeier, they take you for one of theirs",
+    "howAfter": "The Lammergeier is a Kessel ship, and it's yours now. Once Vet has fixed it (season 2), you'll roam around the Dredge unseen.",
+    "prompt": "The Dredge · get closer and Kessel takes your ship",
+    "promptEnd": "The Dredge · get closer and they take your ship",
+    "passPrompt": "The Dredge · in the Lammergeier, they take you for one of theirs",
     "radio": {
-      "vet-lk-draga-1": "Hey, that's the Draga. Get close without a plan and Kessel takes the ship. And I fixed that ship myself.",
+      "vet-lk-draga-1": "Hey, that's the Dredge. Get close without a plan and Kessel takes the ship. And I fixed that ship myself.",
       "iri-lk-draga-2": "We'll come back, with a mission and a plan. To roam around it our own way we'd need a Kessel ship: nobody looks at theirs.",
-      "vet-lk-draga-end-1": "The Draga. Kessel says they've gone, but someone's still guarding it. Keep away, or they'll take the ship.",
+      "vet-lk-draga-end-1": "The Dredge. Kessel says they've gone, but someone's still guarding it. Keep away, or they'll take the ship.",
       "iri-lk-draga-end-2": "Nothing left for us here. To roam around it we'd need a Kessel ship: nobody looks at theirs.",
-      "kessel-lk-draga": "Brotherhood vessel: you are inside the Draga zone. Cut your engines. Your vessel now belongs to Kessel. Thank you for your cooperation.",
+      "kessel-lk-draga": "Brotherhood vessel: you are inside the Dredge zone. Cut your engines. Your vessel now belongs to Kessel. Thank you for your cooperation.",
       "vet-lk-draga-pass": "In the Lammergeier they take us for one of theirs. Don't wave at anyone."
-    }
+    },
+    "open": "The Dredge is stuck fast, its head buried in Aqua's salt. Get as close as you like: it doesn't stop anyone any more."
   },
   "reef": {
     "name": "The Grey Moon reef",
@@ -85,6 +86,50 @@
     "radio": {
       "vet-lk-tlight-1": "This lighthouse's battery is dead. A new one weighs a ton: we need the Mule to haul it up.",
       "vet-lk-tlight-pass": "New battery in the Mule's hold. Dock and I'll plug it in."
+    }
+  },
+  "aqua-surface": {
+    "name": "The surface of Aqua",
+    "why": "There's nothing for us on Aqua yet: the job is the Dredge.",
+    "how": "Finish season 1 («The Maw»).",
+    "prompt": "It's not time to land on Aqua yet · finish «The Maw»",
+    "open": "Aqua is open now: you can land whenever you like.",
+    "radio": {
+      "iri-lk-aqua-1": "Aqua. Four years since I saw it this close.",
+      "vet-lk-aqua-2": "We'll get there, Iri. The Dredge first.",
+      "iri-lk-aqua-open": "Now that the Dredge isn't drinking anymore, we could go and see how Aqua's doing."
+    }
+  },
+  "ferrum-surface": {
+    "name": "The surface of Ferrum",
+    "why": "No outsider lands at the mines: the Kessel holds the permits, and while the Dredge drinks, they're in charge.",
+    "how": "Finish season 1 («The Maw»).",
+    "prompt": "It's not time to land on Ferrum yet · finish «The Maw»",
+    "open": "Ferrum is open now: you can land at the mines whenever you like.",
+    "radio": {
+      "iri-lk-ferrum-1": "The mines are down there. I've never been: the Kessel won't let anyone land.",
+      "vet-lk-ferrum-2": "Don't even try. The Dredge first; then we'll see who runs Ferrum."
+    }
+  },
+  "terra2-surface": {
+    "name": "The surface of Terra-2",
+    "why": "The farms buy their water from the Kessel and want no trouble: nobody from the Brotherhood lands there.",
+    "how": "Finish season 1 («The Maw»).",
+    "prompt": "It's not time to land on Terra-2 yet · finish «The Maw»",
+    "open": "Terra-2 is open now: you can land at the farms whenever you like.",
+    "radio": {
+      "iri-lk-terra2-1": "The farms. We see them from Dock 7 every day, and I've never once been down.",
+      "vet-lk-terra2-2": "They pay the Kessel for water: they don't want to see anyone from the Brotherhood. The Dredge first."
+    }
+  },
+  "graveyard-light": {
+    "name": "The Graveyard lighthouse",
+    "why": "An old Guild lighthouse, dead among the dead ships. Lighting it takes a whole lens, and the parts are scattered around the Graveyard.",
+    "how": "Do “Salt for Iron” (season 2): then Iri will know what it needs.",
+    "prompt": "The lighthouse won't light: parts are missing · later, in season 2",
+    "open": "The Graveyard lighthouse can be lit now.",
+    "radio": {
+      "vet-lk-gl-1": "A lighthouse, here in the middle? It won't light. It's missing bits… and there are bits everywhere here."
     }
   }
 }

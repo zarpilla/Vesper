@@ -32,6 +32,7 @@
       }
     ],
     "background": "moll7.jpg",
+    "backgroundWithout": {"ship": "cantimplora", "file": "moll7-sense.jpg"},
     "pad": [
       0.25,
       0.62,
@@ -132,5 +133,44 @@
       0.55,
       0.33
     ]
+  },
+  "aqua-port": {
+    "place": "aqua",
+    "near": "aqua",
+    "pads": [],
+    "surface": "aqua",
+    "ships": [],
+    "background": "aqua.jpg",
+    "pad": [
+      0.25,
+      0.69,
+      0.36
+    ]
+  },
+  "ferrum-mines": {
+    "place": "ferrum",
+    "near": "ferrum",
+    "pads": [],
+    "surface": "ferrum",
+    "ships": [],
+    "background": "ferrum.jpg",
+    "pad": [0.25, 0.70, 0.36]
+  },
+  "terra2-farms": {
+    "place": "terra2",
+    "near": "terra2",
+    "pads": [],
+    "surface": "terra2",
+    "ships": [],
+    "background": "terra2.jpg",
+    "pad": [0.25, 0.67, 0.36]
+  },
+  "fira": {
+    "place": "fira",
+    "near": "fira-near",
+    "pads": ["fira-pad1"],
+    "ships": [{"ship": "hammer", "after": "big-hull"}, {"ship": "lammergeier", "after": "barrier"}],
+    "background": "fira.jpg",
+    "pad": [0.25, 0.69, 0.34]
   }
 }

@@ -1,0 +1,139 @@
+{
+  "id": "graveyard-light",
+  "season": "toll",
+  "number": 14,
+  "type": "story",
+  "station": "rovell",
+  "meet": "graveyard-edge",
+  "call": [
+    "iri-gl-call"
+  ],
+  "presentation": {
+    "place": "graveyard",
+    "size": 1200
+  },
+  "start": {
+    "place": "graveyard-edge",
+    "facing": "graveyard-heart",
+    "radio": [
+      "iri-gl-hello",
+      "vet-gl-dead"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "graveyard-edge",
+  "difficulty": 3,
+  "phases": [
+    {
+      "id": "enter",
+      "during": [
+        {
+          "at": 25,
+          "radio": [
+            "vet-gl-blink"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "graveyard-heart",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "iri-gl-lens",
+            "vet-gl-parts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "pieces": "graveyard-parts",
+      "waves": [
+        {
+          "at": 15,
+          "ships": {
+            "guard": 2
+          },
+          "from": "graveyard-scavengers",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 16,
+          "radio": [
+            "vet-gl-scavengers"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "pieces": "graveyard-parts",
+            "atLeast": 3
+          },
+          "radio": [
+            "iri-gl-half"
+          ]
+        }
+      ],
+      "failWhen": {
+        "hull": 0.15
+      },
+      "onFail": {
+        "radio": [
+          "vet-gl-hurt"
+        ],
+        "backTo": "parts"
+      },
+      "doneWhen": {
+        "pieces": "graveyard-parts",
+        "atLeast": 5
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "iri-gl-go"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "doneWhen": {
+        "measure": "graveyard-light-pad",
+        "seconds": 6
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "iri-gl-done",
+        "vet-gl-done"
+      ]
+    },
+    {
+      "cargo": {
+        "parts": 1
+      }
+    },
+    {
+      "give": {
+        "merit": 3
+      }
+    }
+  ]
+}

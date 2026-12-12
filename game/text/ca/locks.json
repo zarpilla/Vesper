@@ -16,7 +16,8 @@
       "iri-lk-draga-end-2": "Aquí ja no hi tenim res a fer. Per voltar-hi ens caldria una nau de la Kessel: les seves no les mira ningú.",
       "kessel-lk-draga": "Nau de la Confraria: és dins la zona de la Draga. Aturi els motors. La seva nau passa a ser propietat de la Kessel. Gràcies per la col·laboració.",
       "vet-lk-draga-pass": "Amb el Trencalòs ens prenen per una de les seves. No saludis ningú."
-    }
+    },
+    "open": "La Draga és encallada: té el cap enterrat a la sal d'Aqua. T'hi pots acostar tant com vulguis, que ja no atura ningú."
   },
   "reef": {
     "name": "L'escull de la Gris",
@@ -85,6 +86,50 @@
     "radio": {
       "vet-lk-tlight-1": "La bateria d'aquest far és morta. Una de nova pesa com un pecat: cal la Mula per pujar-la.",
       "vet-lk-tlight-pass": "Bateria nova a la bodega de la Mula. Atraca i la connecto."
+    }
+  },
+  "aqua-surface": {
+    "name": "La superfície d'Aqua",
+    "why": "Encara no hi tenim res a fer, a Aqua: la feina és a la Draga.",
+    "how": "Acaba la temporada 1 («La gola»).",
+    "prompt": "Encara no és hora de baixar a Aqua · acaba «La gola»",
+    "open": "Aqua ja és oberta: s'hi pot baixar quan vulguis.",
+    "radio": {
+      "iri-lk-aqua-1": "Aqua. Fa quatre anys que no la veia de tan a prop.",
+      "vet-lk-aqua-2": "Ja hi baixarem, Iri. Primer, la Draga.",
+      "iri-lk-aqua-open": "Ara que la Draga ja no beu, podríem anar a veure com està Aqua."
+    }
+  },
+  "ferrum-surface": {
+    "name": "La superfície de Ferrum",
+    "why": "A les mines no hi aterra ningú de fora: els permisos són de la Kessel, i mentre la Draga begui, hi manen ells.",
+    "how": "Acaba la temporada 1 («La gola»).",
+    "prompt": "Encara no és hora de baixar a Ferrum · acaba «La gola»",
+    "open": "Ferrum ja és oberta: es pot baixar a les mines quan vulguis.",
+    "radio": {
+      "iri-lk-ferrum-1": "Allà baix hi ha les mines. Mai no hi he baixat: la Kessel no hi deixa aterrar ningú.",
+      "vet-lk-ferrum-2": "Ni ho provis. Primer, la Draga; després ja veurem qui mana a Ferrum."
+    }
+  },
+  "terra2-surface": {
+    "name": "La superfície de Terra-2",
+    "why": "Les granges compren l'aigua a la Kessel i no volen problemes: no hi aterra ningú de la Confraria.",
+    "how": "Acaba la temporada 1 («La gola»).",
+    "prompt": "Encara no és hora de baixar a Terra-2 · acaba «La gola»",
+    "open": "Terra-2 ja és oberta: es pot baixar a les granges quan vulguis.",
+    "radio": {
+      "iri-lk-terra2-1": "Les granges. Des del Moll 7 les veiem cada dia, i encara no hi he baixat mai.",
+      "vet-lk-terra2-2": "Paguen l'aigua a la Kessel: no volen veure ningú de la Confraria. Primer, la Draga."
+    }
+  },
+  "graveyard-light": {
+    "name": "El far del Cementiri",
+    "why": "Un far de la Confraria vella, mort enmig de les naus mortes. Per encendre'l cal la lent sencera, i les peces són pel Cementiri.",
+    "how": "Fes «Sal per ferro» (temporada 2): després, l'Iri ja sabrà què hi cal.",
+    "prompt": "El far no s'encén: li falten peces · més endavant, a la temporada 2",
+    "open": "El far del Cementiri ja es pot encendre.",
+    "radio": {
+      "vet-lk-gl-1": "Un far, aquí al mig? No s'encén. Li falten trossos… i aquí n'hi ha a grapats, de trossos."
     }
   }
 }

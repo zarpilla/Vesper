@@ -527,6 +527,8 @@ export class Ship {
   idle = false;
   /** Un fre a la velocitat màxima (0..1): p. ex. quan remolca. */
   limit = 1;
+  /** La part de la velocitat del creuer (amb una càrrega al cable, menys: vegeu `updateTow`). */
+  cruiseFactor = 1;
   /**
    * La massa, relativa a la nau buida (1): l'aigua del dipòsit, la càrrega i el remolc la pugen. Amb més massa, la nau
    * accelera i frena més a poc a poc, gira una mica menys i rellisca més. Només la de la jugadora (vegeu `Game.flightStep`).
@@ -623,7 +625,7 @@ export class Ship {
     else if (this.boostEnergy <= 0.02) this.boostSpent = true;
     this.boosting = c.boost && !this.boostSpent && !this.cruising;
     if (this.cruising) {
-      target = s.cruise ?? CRUISE;
+      target = (s.cruise ?? CRUISE) * this.cruiseFactor;
       this.boostEnergy = Math.min(1, this.boostEnergy + dt * 0.14);
     } else if (this.boosting) {
       target = s.boostSpeed * this.limit;
@@ -938,6 +940,31 @@ export class PatrolBrain implements Brain {
   }
 }
 
+/**
+ * Temporada 2: una guarda que va a tallar un cable del tren del Rorqual. No dispara: s'acosta a un contenidor (el que
+ * li diu `target`) i s'hi queda a tocar (vegeu `updateTrain` a main.ts).
+ */
+export class CutterBrain implements Brain {
+  /** Les picades que ha rebut de l'ajudant: a la segona, se'n va i no torna (`iriSupport`). */
+  stings = 0;
+  constructor(private readonly target: () => THREE.Vector3 | null) {}
+
+  think(ship: Ship) {
+    const c = ship.controls;
+    c.fire = false;
+    const t = this.target();
+    if (!t) {
+      c.throttle = 0.3;
+      c.boost = false;
+      return;
+    }
+    const d = ship.pos.distanceTo(t);
+    steer(ship, t, 2.5);
+    c.throttle = THREE.MathUtils.clamp(d / 60, 0.25, 1);
+    c.boost = d > 350 && ship.boostEnergy > 0.3;
+  }
+}
+
 /** Se'n va: vola lluny cap a una direcció (una xucladora tapada, les guardes quan s'acaba la feina). */
 export class RetreatBrain implements Brain {
   constructor(readonly cap: THREE.Vector3, readonly des = 0) {}
@@ -1070,6 +1097,25 @@ export class PhaseGuideBrain implements Brain {
 /** Els objectes de les missions que hi ha a l'espai: en Sis (una extractora petita de la Draga, avariada). */
 export function objectModel(name: string): THREE.Group {
   const g = new THREE.Group();
+  if (name === 'rorqual-wreck') {
+    // El buc del Rorqual, al Cementiri (temporada 2): per remolcar amb la Cantimplora fins a la Fira. (Inclinat i quiet:
+    // un buc tan gros no fa voltes.)
+    const w = wreckModel('rorqual');
+    w.rotation.set(0.12, 0.4, 0.3);
+    g.add(w);
+    g.userData.still = true;
+    return g;
+  }
+  if (name === 'tresorer') {
+    // El Tresorer, quiet a l'hangar de la Comptadoria (temporada 2): s'hi puja (l'efecte `board`) i passa a ser teu.
+    const c = (fleetJson as { ships: Record<string, { model: ModelName; scale: number; flame: number; paintMat?: string }> }).ships.tresorer!;
+    const m = shipModel(c.model, c.scale, c.flame, [], [], undefined, c.paintMat);
+    for (const e of m.engines) e.visible = false;
+    g.add(m.group);
+    g.userData.still = true;
+    g.userData.ship = 'tresorer';
+    return g;
+  }
   if (name === 'lammergeier-wreck') {
     // El Trencalòs avariat de l'Escuma, per remolcar (tasca 953). (Inclinat: va a la deriva.)
     const w = wreckModel('lammergeier');
@@ -1208,6 +1254,30 @@ export function objectModel(name: string): THREE.Group {
       g.add(cap);
     }
     const light = glowSprite('#ff6a5a', 10);
+    light.name = 'eye';
+    g.add(light);
+  }
+  if (name === 'generator') {
+    // Un generador de la barrera d'un peatge (temporada 2): un bloc granat amb aletes, una bobina que brilla i un cable.
+    const red = flat('#5c1c27'), dark = flat('#2e2850'), steel = flat('#8a8296');
+    const body = new THREE.Mesh(new THREE.BoxGeometry(12, 10, 12), red);
+    g.add(body);
+    for (const x of [-5, -2.5, 0, 2.5, 5]) {
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(0.5, 11, 14), dark);
+      fin.position.x = x;
+      g.add(fin);
+    }
+    const coil = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.5, 8, 14), steel);
+    coil.position.y = 9;
+    g.add(coil);
+    for (const y of [6.5, 9, 11.5]) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(3.8, 0.45, 6, 18), new THREE.MeshBasicMaterial({ color: '#ff6a5a' }));
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = y;
+      g.add(ring);
+    }
+    const light = glowSprite('#ff8a6a', 9);
+    light.position.y = 14;
     light.name = 'eye';
     g.add(light);
   }

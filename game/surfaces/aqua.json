@@ -1,0 +1,37 @@
+{
+  "_": "La superfície d'Aqua (temporada 2): el mar que es va assecar. Una regió d'uns 30 × 30 km: al nord, la terra ferma (ocre i grisa); al sud, el fons del mar vell, de sal, amb les costes en graons i vaixells encallats. El port d'Aqua és a la costa; les salines, al fons; la Canonada va del port a l'estació de bombament, terra endins. Sempre sec (sense núvols ni pluja). Vegeu vol/src/superficie.ts.",
+  "size": 34000,
+  "segments": 640,
+  "playable": 15000,
+  "ceiling": 2600,
+  "gravity": 3.0,
+  "water": 0,
+  "clouds": {"low": 1700, "high": 2000},
+  "fixedWeather": "dry",
+  "weather": {
+    "wet": {"zenith": "#6f7f98", "horizon": "#ece6da", "fog": [1500, 16000], "stars": 0, "sun": 3.2},
+    "dry": {"zenith": "#6f7f98", "horizon": "#ece6da", "fog": [1500, 16000], "stars": 0.15, "sun": 3.2}
+  },
+  "sky": {"planet": "terra2", "radius": 3200, "dir": [0.55, 0.32, -0.77], "distance": 50000, "rotation": [0.2, 1.4, 0.1], "fallbackColor": "#d2a466"},
+  "terrain": {
+    "base": {"height": 170, "amp": 120, "scale": 3000, "offset": [5.2, 2.9], "detail": {"amp": 10, "scale": 200}},
+    "edges": {"from": 14500, "to": 17000, "height": 260, "ridge": 520, "scale": 1500},
+    "ranges": [],
+    "sea": {"scale": 9000, "offset": [1.3, -0.4], "coast": [-0.05, 0.2], "floor": 10, "terraces": 5}
+  },
+  "villageId": "aqua-port",
+  "villageKind": "port",
+  "village": {"pos": [2500, null, 330], "plateau": [70, 150], "padRadius": 24},
+  "pads": [
+    {"id": "aqua-saltworks", "kind": "saltworks", "pos": [1500, 4000], "plateau": [60, 140], "padRadius": 20},
+    {"id": "aqua-pump", "kind": "pump", "pos": [1000, -7000], "plateau": [60, 140], "padRadius": 20},
+    {"id": "aqua-dredge", "kind": "pump", "secret": true, "pos": [-3000, 6500], "plateau": [60, 140], "padRadius": 20}
+  ],
+  "pipes": [{"points": [[1060, -6900], [1500, -5200], [1700, -4000], [2200, -2600], [2400, -1500], [2470, -300], [2490, 230]], "radius": 2.2}],
+  "hulls": [[3300, 700, 30, 90], [1700, 1000, 110, 70], [4300, 1600, 200, 120], [500, 2300, 60, 80], [2900, 2700, 150, 60], [-900, 1300, 10, 100], [5600, 3400, 75, 140], [-2400, 4200, 130, 85]],
+  "arrive": [1200, 2200, -4200],
+  "beyond": {"y": 300, "color": "#a89c86"},
+  "colors": {"dust": "#b8ae9c", "rock": "#7a7266", "dark": "#55504a", "bed": "#ddd5da", "village": "#8a847a", "salt": "#f1eee8", "saltDark": "#cbc5ba"},
+  "light": {"sun": "#fffaf2", "sky": "#dce6f2", "ground": "#bcb8b0", "hemi": 1.05},
+  "dustColor": "#f0ece4"
+}

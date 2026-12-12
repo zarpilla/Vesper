@@ -1,0 +1,107 @@
+{
+  "id": "hull-names",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "fira",
+  "requires": {
+    "missions": [
+      "graveyard-light"
+    ]
+  },
+  "family": "measure",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 3,
+  "meet": "graveyard-exit",
+  "call": [
+    "fira-hn-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "graveyard-exit",
+    "facing": "graveyard-heart",
+    "radio": [
+      "fira-hn-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "graveyard-exit",
+  "phases": [
+    {
+      "id": "first",
+      "doneWhen": {
+        "measure": "graveyard-heart",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-hn-first"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "graveyard-scavengers",
+          "attitude": "patrol"
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "graveyard-edge",
+            "seconds": 8
+          },
+          {
+            "hidden": 6
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-hn-second",
+            "iri-hn-quiet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "doneWhen": {
+        "land": "fira-pad1"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-hn-done"
+      ]
+    }
+  ]
+}

@@ -17,5 +17,10 @@
   "p3": "Patrulla 3 (Draga)",
   "p5": "Patrulla 5 (Draga)",
   "ga": "Guarda del control",
-  "gb": "Una altra guarda"
+  "gb": "Una altra guarda",
+  "toll": "Peatge (Kessel)",
+  "fira": "La Fira",
+  "port": "Port d'Aqua",
+  "hunter": "Caçadors (la Fira)",
+  "helix": "Senyal d'Hèlix"
 }

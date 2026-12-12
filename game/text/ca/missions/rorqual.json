@@ -1,0 +1,19 @@
+{
+  "title": "El Rorqual",
+  "summary": "El primer vol del Rorqual: dotze contenidors, de la Fira a Aqua, i el port paga cada un que hi arribi. La Kessel no ho vol: enviarà Escarabats a tallar-te els cables. Tu no tens canons, però l'Iri sí que pica.",
+  "tagline": "Dotze contenidors, un cable per a cadascun, i tothom amb unes tisores.",
+  "objectives": {
+    "go": "Porta el Rorqual i els seus contenidors fins a l'òrbita d'Aqua. Que no te'ls tallin"
+  },
+  "radio": {
+    "vet-rq-call": "{callsign}! Dotze contenidors per a Aqua, i una nau que els pot portar tots alhora. El primer vol del Rorqual és teu.",
+    "vet-rq-hello": "Mira'l. Dotze contenidors, i cap no és de la Kessel. Gira ample, que el tren talla per dins.",
+    "iri-rq-plan": "Cap a Aqua. Jo et cobreixo: si s'acosten al tren, me'ls trec de sobre.",
+    "vet-rq-scissors": "Escarabats! Van a pels cables: que no es quedin enganxats al tren.",
+    "iri-rq-cut": "N'han tallat un! Fes voltes, que no puguin seguir el tren.",
+    "vet-rq-lost": "Ens n'han tallat massa! A la Fira només en queden sis. Els enganxem i continuem: més val mitja càrrega que cap.",
+    "port-rq-welcome": "Port d'Aqua a... a un tren? Quina bestiesa. Benvinguts!",
+    "vet-rq-done": "El primer viatge del Rorqual! Amb la bodega de dotze naus.",
+    "iri-rq-done": "Dotze naus de càrrega en una. D'ara endavant, quan sortim, sortim tots."
+  }
+}

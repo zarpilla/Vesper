@@ -49,6 +49,11 @@ export interface ShipClass {
   abilities: Ability[];
   /** El material que es pinta, si no és `coral` (les de la Kessel: `draga2`; sense pintura, queden com són). */
   paintMat?: string;
+  /**
+   * El tren de contenidors (el Rorqual, temporada 2): en porta `cars` (fins a `max`) lligats amb cables al darrere, cada
+   * un amb `hold` caixes més. Cada contenidor treu `turn` del gir i `speed` de la velocitat (una proporció).
+   */
+  train?: { max: number; cars: number; hold: number; turn: number; speed: number };
 }
 
 /** Un mòdul: cada número és una proporció que se suma (0.1 = un 10% més), menys `hold` (contenidors). */
@@ -65,6 +70,8 @@ export interface Module {
   stealth?: number;
   tow?: number;
   hold?: number;
+  /** Caixes de contraban que l'escàner de les barreres no veu (el doble fons). */
+  hide?: number;
   /** Més mal als canons. */
   cannons?: number;
   /** Fins on capta l'escàner (els «?» i les coses dels objectius). */
@@ -109,6 +116,8 @@ export interface StationDef {
   surface?: string;
   /** El fons quan el planeta és sec (sense núvols). */
   backgroundDry?: string;
+  /** El fons quan una nau del fons és teva (la Cantimplora, a la temporada 2): el mateix hangar sense ella. */
+  backgroundWithout?: { ship: string; file: string };
 }
 
 export const CLASSES = (fleetJson as { ships: Record<string, ShipClass> }).ships;
@@ -137,7 +146,23 @@ export interface OwnShip {
   patches?: number[];
   /** La pintura de les franges (una clau de `paint.colors` a economia.json); sense, la de la Confraria (tasca 1101). */
   paint?: string;
+  /** El que porta a la bodega (temporada 2): caixes de cada material (vegeu comerc.ts). */
+  cargo?: Record<string, number>;
+  /** Els contenidors del tren (el Rorqual: vegeu `ShipClass.train`); sense, els de la classe. */
+  cars?: number;
 }
+
+/**
+ * La nau gran que porta una nau petita al damunt (temporada 2): la Cantimplora. Mentre la pilotes, la petita hi va a
+ * bord (`at: ABOARD`); si en surts, la Cantimplora es queda quieta a l'espai (`at: ADRIFT`, a `Season.mothership`).
+ * A l'hangar, la de bord es queda a l'estació (vegeu `openHangar`), i en enlairar-te hi torna a pujar.
+ */
+export const CARRIER = 'cantimplora';
+export const ABOARD = 'aboard';
+export const ADRIFT = 'adrift';
+
+/** La nau petita que va a bord de la Cantimplora, si n'hi ha. */
+export const riderOf = (fleet: OwnShip[]) => fleet.find((n) => n.at === ABOARD) ?? null;
 
 /** El que la nau sap fer, a més del vol: per a les missions i l'hangar. */
 export interface Extras {
@@ -148,6 +173,8 @@ export interface Extras {
   hold: number;
   /** Quant més lluny capta l'escàner (0 = com sempre; 0.8 = un 80 % més). */
   scan: number;
+  /** Caixes de contraban amagades (el doble fons). */
+  hide: number;
 }
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -158,10 +185,13 @@ const GRIP_BY_SIZE: Record<Size, number> = { small: 3.6, medium: 2.6, large: 1.5
 /** Quanta adherència queda amb el turbo: a tota velocitat, els girs derrapen. */
 const BOOST_GRIP = 0.55;
 
-export function shipSpec(cls: string, modules: string[]): { spec: Spec; extras: Extras } {
+export function shipSpec(cls: string, modules: string[], cars?: number): { spec: Spec; extras: Extras } {
   const c = CLASSES[cls] ?? CLASSES.gull!;
   const sum = (k: keyof Module) => modules.reduce((a, m) => a + ((MODULES[m]?.[k] as number | undefined) ?? 0), 0);
-  const x = (base: number, k: keyof Module) => base * (1 + sum(k));
+  // (el tren: cada contenidor fa la nau més lenta i més difícil de girar)
+  const n = c.train ? (cars ?? c.train.cars) : 0;
+  const drag = (k: 'turn' | 'speed') => (c.train ? Math.max(0.35, 1 - n * c.train[k]) : 1);
+  const x = (base: number, k: keyof Module) => base * (1 + sum(k)) * (k === 'turn' || k === 'roll' ? drag('turn') : k === 'speed' || k === 'turbo' || k === 'acceleration' ? drag('speed') : 1);
   const sting = c.abilities.includes('sting');
   return {
     spec: {
@@ -186,8 +216,9 @@ export function shipSpec(cls: string, modules: string[]): { spec: Spec; extras: 
     extras: {
       stealth: clamp01((c.abilities.includes('stealth') ? 0.45 : 0) + sum('stealth')),
       tow: clamp01((c.abilities.includes('strong-tow') ? 0.85 : 0) + sum('tow')),
-      hold: c.hold + sum('hold'),
+      hold: c.hold + sum('hold') + n * (c.train?.hold ?? 0),
       scan: sum('scan'),
+      hide: sum('hide'),
     },
   };
 }

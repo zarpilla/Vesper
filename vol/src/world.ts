@@ -13,9 +13,10 @@
 import * as THREE from 'three';
 import { quality } from './quality';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { instance, markers, materialsNamed, modelMesh, planetTex } from './models';
+import { instance, markers, materialsNamed, modelMesh, planetTex, release } from './models';
 import { t } from './text';
 import systemJson from '../../game/world/system.json';
+import { forgetPlaces, buildCounting, buildFira, buildGraveyard, buildTank, buildToll, graveyardStep, tollStep } from './fira';
 
 /** Un vector dels JSON del món: [x, y, z]. */
 type Vec3J = [number, number, number];
@@ -51,7 +52,11 @@ interface PlaceJ {
 
 /** Un model d'una zona (far, estació, Draga, drassana). Cadascun posa els seus llocs (vegeu `World.model`). */
 interface ModelJ {
-  type: 'beacon' | 'station' | 'draga' | 'shipyard';
+  type: 'beacon' | 'station' | 'draga' | 'shipyard' | 'fira' | 'toll' | 'graveyard' | 'counting' | 'tank';
+  /** El Cementiri (vegeu fira.ts): quants bucs, a quina distància del centre, i on no n'hi ha d'haver. */
+  count?: number;
+  spread?: number;
+  avoid?: { place: string; r: number }[];
   id: string;
   pos?: Vec3J;
   from?: string;
@@ -300,6 +305,10 @@ export class Solid {
 }
 
 let seed = 20261206;
+/** La llavor amb què s'ha fet el món (per refer-lo igual: `World.complete`). */
+let worldSeed = 0;
+/** Si les roques són les de Blender (es decideix un cop: en refer el món, han de ser les mateixes). */
+let rockDetail: boolean | null = null;
 export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const hash = (x: number, y: number, z: number) => {
   const n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
@@ -321,6 +330,22 @@ function makeGlowTexture(): THREE.Texture {
   return t;
 }
 export const glowTex = makeGlowTexture();
+
+/**
+ * Una columna de llum (un cilindre obert, vertical) s'esvaeix quan la càmera hi és a prop o a dins: si no, la paret del
+ * cilindre tapa mitja pantalla (tasca 1208). Es fa amb el color, que amb la barreja additiva és la llum que hi posa.
+ */
+export function fadeNearBeam(beam: THREE.Mesh, radius: number) {
+  const mat = beam.material as THREE.MeshBasicMaterial, color = mat.color.clone();
+  const up = new THREE.Vector3(), rel = new THREE.Vector3();
+  beam.onBeforeRender = (_r, _s, camera) => {
+    up.set(0, 1, 0).applyQuaternion(beam.quaternion);
+    rel.setFromMatrixPosition(camera.matrixWorld).sub(beam.position);
+    const along = rel.dot(up), over = Math.max(0, along - beam.scale.y, -along);
+    const d = Math.hypot(rel.addScaledVector(up, -along).length(), over);
+    mat.color.copy(color).multiplyScalar(THREE.MathUtils.smoothstep(d, radius * 2, radius * 7));
+  };
+}
 
 export function glowSprite(color: THREE.ColorRepresentation, size: number, opacity = 1): THREE.Sprite {
   const m = new THREE.SpriteMaterial({
@@ -755,6 +780,8 @@ function scatterAtmosphere(r: number, color: string, thickness: number, force: n
 }
 
 export const SUN_DIR = new THREE.Vector3(-1, 0.45, 0.7).normalize();
+/** A quina distància de la càmera es veu el sol (més enllà de tots els planetes, i abans del `far` de la càmera). */
+const SUN_FAR = 72000;
 
 /**
  * El mapa d'entorn de l'espai (el que reflecteixen el metall i la pintura): el fons fosc, la claror lila de la nebulosa
@@ -1247,6 +1274,8 @@ export class World {
   /** L'escull de roques davant de la Draga (per al mapa). */
   readonly reef = { pos: new THREE.Vector3(), r: 0 };
   private readonly stars: THREE.Points;
+  /** El sol (la claror i el disc), que segueix la càmera. */
+  private readonly sunGroup = new THREE.Group();
   private readonly dust: THREE.Points;
   private readonly dustPos: Float32Array;
   /** Els raigs de les xucladores mare (bateguen). */
@@ -1288,7 +1317,12 @@ export class World {
   private readonly basePlaces: Record<string, Place> = {};
   private stage = -1;
 
+  /** El que el món ha posat a l'escena (la resta hi ha vingut de fora: naus, efectes...). */
+  private own: THREE.Object3D[] = [];
+
   constructor() {
+    if (worldSeed) seed = worldSeed;
+    else worldSeed = seed;
     const s = this.scene;
     s.background = new THREE.Color('#07051a');
     // (la resta de la claror la fa el mapa d'entorn, spaceEnvironment)
@@ -1297,12 +1331,14 @@ export class World {
     const sun = new THREE.DirectionalLight('#ffe6cc', 3.2);
     sun.position.copy(sunDir).multiplyScalar(100);
     s.add(sun);
-    const sunGlow = glowSprite('#ffd9b0', 5200);
-    sunGlow.position.copy(sunDir).multiplyScalar(26000);
-    s.add(sunGlow);
-    const sunCore = glowSprite('#ffffff', 1400);
+    // El sol: segueix la càmera (com les estrelles), molt lluny, perquè es vegi al mateix lloc des de tot el sistema (des
+    // d'Aqua, a 60 km, un sol a 26 km del centre es veia on no tocava). Més lluny que cap planeta, i més gran.
+    const sunGlow = glowSprite('#ffd9b0', 5200 * SUN_FAR / 26000);
+    sunGlow.position.copy(sunDir).multiplyScalar(SUN_FAR);
+    const sunCore = glowSprite('#ffffff', 1400 * SUN_FAR / 26000);
     sunCore.position.copy(sunGlow.position);
-    s.add(sunCore);
+    this.sunGroup.add(sunGlow, sunCore);
+    s.add(this.sunGroup);
 
     // Estrelles: una esfera de punts que segueix la càmera.
     const sp: number[] = [];
@@ -1374,6 +1410,25 @@ export class World {
         s.add(pieces.group);
         this.pieces[pieces.id] = pieces;
       }
+    this.own = [...s.children];
+  }
+
+  /**
+   * Torna a fer el món, ara amb tots els models: en una partida nova, el menú surt quan només hi ha els que s'hi veuen
+   * (tasca 1094). És el mateix objecte i la mateixa escena (qui els té els continua tenint), i les roques queden al
+   * mateix lloc (la mateixa llavor). Només des del menú, abans de volar.
+   */
+  complete() {
+    const after = seed;
+    forgetPlaces();
+    const w = new World();
+    seed = after;
+    const scene = this.scene, old = this.own;
+    scene.remove(...old);
+    release(old, scene);
+    const { scene: _, ...rest } = w;
+    Object.assign(this, rest);
+    scene.add(...w.own);
   }
 
   /** On és un lloc del JSON: `pos`, o `offset` des d'un planeta o d'un altre lloc (`from`). */
@@ -1461,6 +1516,21 @@ export class World {
       for (const [id, pj] of Object.entries(mj.places ?? {}))
         this.places[id] = { pos: mouth.clone().addScaledVector(fwd, pj.along).add(new THREE.Vector3(0, pj.up ?? 0, 0)), radius: pj.radius };
     } else if (mj.type === 'draga' || mj.type === 'shipyard') this.placeMovable(mj, pos, mj.faces!);
+    else if (mj.type === 'fira' || mj.type === 'toll' || mj.type === 'counting' || mj.type === 'tank') {
+      // (temporada 2: la Fira, els peatges i la Comptadoria, fets amb peces que ja hi ha: vegeu fira.ts)
+      const fwd = this.facing(mj.faces!, pos).sub(pos).normalize();
+      const b = (mj.type === 'fira' ? buildFira : mj.type === 'toll' ? buildToll : mj.type === 'tank' ? buildTank : buildCounting)(mj.id, pos, fwd);
+      this.scene.add(b.group);
+      Object.assign(this.places, b.places);
+      Object.assign(this.pads, b.pads);
+      this.solids.push(new Solid(mj.type === 'toll' ? 'toll' : mj.id, b.group));
+    } else if (mj.type === 'graveyard') {
+      const avoid = (mj.avoid ?? []).map((a) => ({ pos: this.places[a.place]!.pos, r: a.r }));
+      const b = buildGraveyard(mj.id, pos, mj.count ?? 30, mj.spread ?? 900, avoid);
+      this.scene.add(b.group);
+      Object.assign(this.places, b.places);
+      this.solids.push(new Solid('graveyard', b.group));
+    }
   }
 
   /** La Draga o la drassana, en un grup propi (perquè les etapes la puguin treure i tornar a posar en un altre lloc). */
@@ -1580,7 +1650,7 @@ export class World {
     // (Amb la qualitat baixa, les d'aquí: no ocupen memòria de textures i tenen menys triangles.)
     const baked = type.map((_, k) => [modelMesh('rocks', `roca${k + 1}`), modelMesh('rocks', `roca${k + 1}_gran`)] as const);
     const dustMesh = modelMesh('rocks', 'roca3_pols');
-    const useBaked = quality.level !== 'low' && !!dustMesh && baked.every(([a, b]) => a && b);
+    const useBaked = (rockDetail ??= quality.level !== 'low') && !!dustMesh && baked.every(([a, b]) => a && b);
     const bakedMats = useBaked ? baked.flatMap(([a, b]) => [a!, b!].map((x) => rockMaterial((x.material as THREE.MeshStandardMaterial).clone()))) : [];
     const geos = useBaked ? baked.map(([a]) => a!.geometry) : type.map(([a, b, c], k) => rockGeometry(k + 1, 2, a, b, c));
     const bigGeos = useBaked ? baked.map(([, b]) => b!.geometry) : type.map(([a, b, c], k) => rockGeometry(k + 1, 3, a, b, c));
@@ -1866,7 +1936,7 @@ export class World {
   obstacle(p: THREE.Vector3, dir: THREE.Vector3, far: number): string | null {
     const end = p.clone().addScaledVector(dir, far);
     for (const r of this.rocks) if (sphereSeg(p, end, r.pos, r.r + 25)) return t('ui.world.obstacle.rocks');
-    for (const so of this.solids) if (sphereSeg(p, end, so.centre, so.radius + 60)) return t(`ui.world.obstacle.${so.id === 'draga' || so.id === 'beacon' || so.id === 'shipyard' ? so.id : 'station'}`);
+    for (const so of this.solids) if (sphereSeg(p, end, so.centre, so.radius + 60)) return t(`ui.world.obstacle.${['draga', 'beacon', 'shipyard', 'toll', 'graveyard', 'fira', 'aqua-tank'].includes(so.id) ? so.id : 'station'}`);
     for (const pl of this.planets) if (sphereSeg(p, end, pl.pos, pl.r * 1.06)) return pl.name;
     return null;
   }
@@ -2030,10 +2100,13 @@ export class World {
 
   update(dt: number, t: number, camera: THREE.Camera) {
     this.stars.position.copy(camera.position);
+    this.sunGroup.position.copy(camera.position);
     for (const f of Object.values(this.beacons)) f.update(dt, t);
     for (const r of Object.values(this.routes)) r.update(t);
     for (const p of Object.values(this.pieces)) if (p.group.visible) p.update(dt);
     for (const a of this.stationRings) a.rotation.y += dt * 0.05;
+    tollStep(t);
+    graveyardStep(t);
     // Les boies de guia s'encenen en seqüència cap a la boca (la més llunyana primer), i el camp tremola.
     for (const seq of this.guideLights) {
       const head = (t * 2.2) % (seq.length + 2);

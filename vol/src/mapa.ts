@@ -145,6 +145,110 @@ export class SystemMap {
     if (!this.open) return;
     drawSystemMap(this.cv, { ...v, legend: v.legend ?? t('ui.world.map.legend') });
   }
+
+  /** El mapa de la superfície d'un planeta (Tab, a sota dels núvols). */
+  drawSurface(v: SurfaceMapView) {
+    if (!this.open) return;
+    drawSurfaceMap(this.cv, v);
+  }
+}
+
+/** El que surt al mapa d'una superfície. */
+export interface SurfaceMapView {
+  /** La imatge del terra (vegeu `Surface.mapImage`), de -half a half en x i en z. */
+  image: HTMLCanvasElement;
+  half: number;
+  title: string;
+  legend: string;
+  player: Ship;
+  /** Les plataformes on s'aterra (`here`: hi ets aterrada). */
+  pads: { pos: THREE.Vector3; label: string; here: boolean }[];
+  /** Altres marques (`enemy`, `ally`...), com al visor. */
+  marks: { pos: THREE.Vector3; label: string; cls: string }[];
+}
+
+/** El mapa d'una superfície: el terra des de dalt, les plataformes amb el nom, les marques i la nau. */
+export function drawSurfaceMap(cv: HTMLCanvasElement, v: SurfaceMapView) {
+  const dpr = Math.min(devicePixelRatio, 2);
+  const W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+  }
+  const g = cv.getContext('2d')!;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, W, H);
+  const side = Math.min(W, H) - 24, ox = (W - side) / 2, oy = (H - side) / 2, k = side / (2 * v.half);
+  const px = (x: number) => ox + (x + v.half) * k, py = (z: number) => oy + (z + v.half) * k;
+  frames.set(cv, { x0: -v.half, z0: -v.half, k, ox, oy });
+  g.globalAlpha = 0.92;
+  g.imageSmoothingEnabled = true;
+  g.drawImage(v.image, ox, oy, side, side);
+  g.globalAlpha = 1;
+  g.strokeStyle = 'rgba(126, 240, 208, 0.35)';
+  g.strokeRect(ox, oy, side, side);
+  // La quadrícula (cada 2 km).
+  g.strokeStyle = 'rgba(21, 17, 42, 0.18)';
+  for (let a = Math.ceil(-v.half / 2000) * 2000; a <= v.half; a += 2000) {
+    g.beginPath();
+    g.moveTo(px(a), py(-v.half));
+    g.lineTo(px(a), py(v.half));
+    g.moveTo(px(-v.half), py(a));
+    g.lineTo(px(v.half), py(a));
+    g.stroke();
+  }
+  g.font = FONT;
+  g.textBaseline = 'middle';
+  const labels: Label[] = [];
+  for (const q of v.pads) {
+    const x = px(q.pos.x), y = py(q.pos.z);
+    g.fillStyle = q.here ? '#7ef0d0' : '#15112a';
+    g.strokeStyle = '#7ef0d0';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.arc(x, y, 6, 0, Math.PI * 2);
+    g.fill();
+    g.stroke();
+    g.lineWidth = 1;
+    labels.push({ text: q.label, x: x + 10, y, prio: 8, color: '#ffffff', font: "700 13px 'IBM Plex Sans', sans-serif", align: 'left' });
+  }
+  for (const m of v.marks) {
+    const x = px(m.pos.x), y = py(m.pos.z);
+    g.fillStyle = m.cls === 'enemy' ? '#e0564a' : '#ffd166';
+    g.beginPath();
+    g.arc(x, y, 4, 0, Math.PI * 2);
+    g.fill();
+    labels.push({ text: m.label, x: x + 8, y, prio: 4, color: g.fillStyle as string, font: FONT, align: 'left' });
+  }
+  // La nau: un triangle cap on va.
+  const f = v.player.forward();
+  g.save();
+  g.translate(THREE.MathUtils.clamp(px(v.player.pos.x), ox, ox + side), THREE.MathUtils.clamp(py(v.player.pos.z), oy, oy + side));
+  g.rotate(Math.atan2(f.z, f.x));
+  g.fillStyle = '#ff8e6e';
+  g.strokeStyle = '#15112a';
+  g.beginPath();
+  g.moveTo(11, 0);
+  g.lineTo(-7, 6);
+  g.lineTo(-3, 0);
+  g.lineTo(-7, -6);
+  g.closePath();
+  g.fill();
+  g.stroke();
+  g.restore();
+  // (els noms, amb una ombra fosca: el terra pot ser molt clar, com la sal d'Aqua)
+  g.shadowColor = 'rgba(10, 8, 20, 0.9)';
+  g.shadowBlur = 4;
+  const lines = legendLines(g, v.legend, W - 32);
+  placeLabels(g, labels, W, H, [], lines);
+  g.fillStyle = 'rgba(236, 232, 246, 0.95)';
+  g.textAlign = 'left';
+  g.font = "700 20px 'Saira Condensed', sans-serif";
+  g.fillText(v.title, 16, 22);
+  g.font = FONT;
+  g.fillStyle = 'rgba(214, 208, 232, 0.95)';
+  lines.forEach((l, i) => g.fillText(l, 16, 44 + i * 18));
+  g.shadowBlur = 0;
 }
 
 /** El mapa del sistema en un canvas: el de Tab, en vol, i el de la pestanya Mapa de l'hangar. */
@@ -639,7 +743,8 @@ export class Radar {
   private readonly inv = new THREE.Quaternion();
   private readonly l = new THREE.Vector3();
 
-  draw(world: World, player: Ship, points: MapPoint[], destination: THREE.Vector3 | null) {
+  /** `blind`: dins de la Boira, el radar no hi veu res (només soroll). */
+  draw(world: World, player: Ship, points: MapPoint[], destination: THREE.Vector3 | null, blind = false) {
     const cv = this.cv;
     const dpr = Math.min(devicePixelRatio, 2);
     const S = cv.clientWidth;
@@ -660,6 +765,18 @@ export class Radar {
       g.beginPath();
       g.arc(c, c, R * f, 0, Math.PI * 2);
       g.stroke();
+    }
+    if (blind) {
+      g.fillStyle = 'rgba(201, 212, 228, 0.35)';
+      for (let i = 0; i < 140; i++) {
+        const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * R;
+        g.fillRect(c + Math.cos(a) * r, c + Math.sin(a) * r, 1.5, 1.5);
+      }
+      g.fillStyle = 'rgba(201, 212, 228, 0.8)';
+      g.font = '600 11px system-ui, sans-serif';
+      g.textAlign = 'center';
+      g.fillText(t('ui.game.fog.radar'), c, c + 4);
+      return;
     }
     this.inv.copy(player.obj.quaternion).invert();
     const proj = (p: THREE.Vector3) => {

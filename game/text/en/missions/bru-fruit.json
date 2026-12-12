@@ -1,0 +1,17 @@
+{
+  "title": "Ripe Fruit",
+  "tagline": "Bru, a Mule and a hurry: fruit doesn't wait.",
+  "summary": "Bru's bringing up a Mule full of pears from the Terra-2 farms, and the Kessel's back on the free route today. Meet her halfway and see her to the Fair: don't let any lantern spot her.",
+  "objectives": {
+    "escort": "See Bru's Mule to the Fair. Don't let any lantern spot it: if you must, let them see you",
+    "home": "Land on the Fair's pad"
+  },
+  "radio": {
+    "bru-ff-call": "{callsign}, it's Bru! I've got pears. If they get there tomorrow, they're jam. Will you meet me on the free route?",
+    "bru-ff-hello": "Over here! I go straight, and slowly. You distract the lanterns, I'll look after the pears.",
+    "bru-ff-smell": "The whole cabin smells of pears. I'm not complaining. Well, a bit.",
+    "bru-ff-seen": "They've seen me! I'll turn back and we try again. Meanwhile, the pears are ripening.",
+    "bru-ff-there": "I can see the bunting! Come down too, I've put one aside for you.",
+    "fira-ff-done": "Pears! Real ones! Your share's in the reserve. And the pear's in your hand."
+  }
+}

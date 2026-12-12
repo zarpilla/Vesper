@@ -1,0 +1,21 @@
+{
+  "title": "The Pump Has a Cough",
+  "tagline": "The Pipeline's running in fits and starts: someone has to look at the pump.",
+  "summary": "The port's water comes from inland, down the Pipeline, and for days it's been arriving in fits and starts. Follow the pipe to the pumping station, land there and let Vet have a go at it. Then come back to port.",
+  "objectives": {
+    "pump": "Follow the Pipeline inland, land at the pumping station and wait for Vet to fix it",
+    "back": "Go back to Aqua port and land"
+  },
+  "actions": {
+    "pump": "Vet takes the pump apart"
+  },
+  "radio": {
+    "port-dp-call": "{callsign}, the pump has a cough. Yes, I know pumps don't cough. Well, this one does.",
+    "port-dp-hello": "Follow the pipe inland. You can't miss it: it's the only straight thing left on Aqua.",
+    "port-dp-pipe": "When there was a sea, the pump brought up salt water. Now it brings down fresh, what little there is. It's never got used to it.",
+    "vet-dp-there": "Engines off. Give me a minute, and don't touch anything that spins.",
+    "vet-dp-fixed": "There was a nest in the filter. A bird's nest! On Aqua! I've put it on the roof, with a view.",
+    "port-dp-drip": "It's coming! Just a trickle, but a steady one.",
+    "port-dp-done": "A nest? There haven't been birds here in four years. Come back whenever you like, {callsign}: your share's in the reserve."
+  }
+}

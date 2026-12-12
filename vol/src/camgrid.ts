@@ -103,11 +103,27 @@ export function segmentHit(m: THREE.Mesh, from: THREE.Vector3, dir: THREE.Vector
   lo.copy(ray.origin).min(end);
   hi.copy(ray.origin).max(end);
   const x0 = cellOf(lo.x), y0 = cellOf(lo.y), z0 = cellOf(lo.z), x1 = cellOf(hi.x), y1 = cellOf(hi.y), z1 = cellOf(hi.z);
-  for (let x = x0; x <= x1; x++)
-    for (let y = y0; y <= y1; y++)
-      for (let z = z0; z <= z1; z++) {
-        const l = g.cells.get(`${x},${y},${z}`);
-        if (l) for (const t of l) test(t);
-      }
+  const cell = (x: number, y: number, z: number) => {
+    const l = g.cells.get(`${x},${y},${z}`);
+    if (l) for (const t of l) test(t);
+  };
+  // Un segment llarg i de biaix (la càmera lluny de la nau, p. ex. en saltar d'un lloc a un altre): la capsa que
+  // l'envolta té massa cel·les (milers de milions, i el joc es penja). Llavors, només les del llarg del segment (i les
+  // del costat: un triangle és a totes les cel·les que toca).
+  if ((x1 - x0 + 1) * (y1 - y0 + 1) * (z1 - z0 + 1) > 4096) {
+    const steps = Math.ceil(llen / (CELL * 0.5));
+    let px = NaN, py = NaN, pz = NaN;
+    for (let i = 0; i <= steps; i++) {
+      const k = (i / steps) * llen;
+      const cx = cellOf(ray.origin.x + ray.direction.x * k), cy = cellOf(ray.origin.y + ray.direction.y * k), cz = cellOf(ray.origin.z + ray.direction.z * k);
+      if (cx === px && cy === py && cz === pz) continue;
+      px = cx;
+      py = cy;
+      pz = cz;
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) cell(cx + dx, cy + dy, cz + dz);
+    }
+    return best;
+  }
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) cell(x, y, z);
   return best;
 }

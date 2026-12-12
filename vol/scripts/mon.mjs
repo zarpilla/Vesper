@@ -62,6 +62,16 @@ export function loadWorld(fail = () => {}) {
       for (const s of ['', '-entrance', '-near', '-exit', '-guards', '-compressor']) add(places, m.id + s, where);
       for (let k = 1; k <= 4; k++) for (const s of ['door', 'hangar']) add(places, `${m.id}-${s}${k}`, where);
       add(routes, m.id, where);
+    } else if (m.type === 'fira') {
+      for (const s of ['', '-pad1', '-near', '-outside']) add(places, m.id + s, where);
+      add(pads, `${m.id}-pad1`, where);
+    } else if (m.type === 'graveyard' || m.type === 'tank') {
+      add(places, m.id, where);
+    } else if (m.type === 'toll') {
+      for (const s of ['', '-before', '-after', '-guards']) add(places, m.id + s, where);
+    } else if (m.type === 'counting') {
+      for (const s of ['', '-far', '-mouth', '-out', '-inside', '-tresorer', '-pad', '-guards']) add(places, m.id + s, where);
+      add(pads, `${m.id}-pad`, where);
     } else fail(where, `model desconegut: ${m.type}`);
   }
 
@@ -78,6 +88,11 @@ export function loadWorld(fail = () => {}) {
       if (r.start) add(places, r.start.place, where);
     }
     for (const p of z.pieces ?? []) add(pieces, p.id, where);
+    // (els fars apagats: la plataforma `<far>-pad`)
+    for (const l of z.lighthouses ?? []) {
+      add(places, `${l.id}-pad`, where);
+      add(pads, `${l.id}-pad`, where);
+    }
     // (la xucladora mare: el lloc `<planeta>-siphon`)
     for (const s of z.siphons ?? []) add(places, `${s.target}-siphon`, where);
   }
@@ -88,6 +103,8 @@ export function loadWorld(fail = () => {}) {
   for (const s of surfaces.values()) {
     if (s.village) surfacePlaces.add('village');
     if (s.tower) surfacePlaces.add('tower');
+    // (les altres plataformes: les salines i la bomba d'Aqua)
+    for (const p of s.pads ?? []) surfacePlaces.add(p.id);
   }
 
   const stations = read('stations.json');
@@ -145,9 +162,9 @@ const PLACE_KEYS = new Set(['place', 'facing', 'respawn', 'meet', 'near', 'zone'
 /** Que tot el que esmenta una missió (llocs, rutes, peces, fars, estacions) hi sigui. */
 export function checkMissionRefs(where, m, w, fail) {
   const KINDS = { rings: w.routes, pieces: w.pieces, beaconLight: w.beacons, landSurface: w.surfacePlaces };
-  // Els llocs que posa la missió mateixa: les naus aparcades (`near`), els objectes i els blancs (i `player`, la nau, per
-  // a la presentació).
-  const own = new Set([...(m.parked ?? []).map((a) => a.near).filter(Boolean), ...(m.objects ?? []).map((o) => o.id), ...(m.targets ?? []).map((o) => o.id), 'control', 'player']);
+  // Els llocs que posa la missió mateixa: les naus aparcades (`near`), els objectes, els blancs i les naus que fan una
+  // ruta (la condició `near`) (i `player`, la nau, per a la presentació).
+  const own = new Set([...(m.parked ?? []).map((a) => a.near).filter(Boolean), ...(m.objects ?? []).map((o) => o.id), ...(m.targets ?? []).map((o) => o.id), ...m.phases.flatMap((f) => (f.movers ?? []).map((x) => x.id)), 'control', 'player']);
   const parkedShips = new Set((m.parked ?? []).map((a) => a.ship));
   if (m.station && !w.stations[m.station]) fail(where, `l'estació no és a stations.json: ${m.station}`);
   // Els actes (missions llargues) comencen en una fase de la missió.

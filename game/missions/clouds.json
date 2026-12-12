@@ -1,0 +1,331 @@
+{
+  "id": "clouds",
+  "season": "toll",
+  "number": 20,
+  "type": "story",
+  "station": "fira",
+  "family": "stealth",
+  "meet": "clouds-start",
+  "call": [
+    "vet-cl-call"
+  ],
+  "presentation": {
+    "place": "draga-aqua",
+    "size": 1400
+  },
+  "start": {
+    "place": "clouds-start",
+    "facing": "draga-under",
+    "radio": [
+      "vet-cl-hello",
+      "iri-cl-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "lammergeier"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "clouds-start",
+  "difficulty": 4,
+  "phases": [
+    {
+      "id": "under",
+      "disguise": 40,
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "draga-aqua-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "vet-cl-quiet"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "zone": "draga-slow",
+            "who": "player"
+          },
+          "radio": [
+            "vet-cl-slow"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "alarm": true
+          },
+          {
+            "all": [
+              {
+                "zone": "draga-wide",
+                "who": "player"
+              },
+              {
+                "faster": 62
+              }
+            ]
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "iri-cl-seen"
+        ],
+        "backTo": "under",
+        "leave": "draga-wide"
+      },
+      "doneWhen": {
+        "zone": "draga-under",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "kessel-cl-ask",
+            "vet-cl-ask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "choice": {
+        "options": [
+          {
+            "radio": [
+              "kessel-cl-seals"
+            ],
+            "goTo": "listen"
+          },
+          {
+            "radio": [
+              "kessel-cl-silence"
+            ],
+            "goTo": "listen-watched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "listen",
+      "disguise": 40,
+      "during": [
+        {
+          "at": 1,
+          "radio": [
+            "vet-cl-here"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "draga-under",
+            "seconds": 5
+          },
+          "radio": [
+            "kessel-cl-1",
+            "kessel-cl-2"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "draga-under",
+            "seconds": 14
+          },
+          "radio": [
+            "kessel-cl-3",
+            "kessel-cl-4",
+            "kessel-cl-5"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "alarm": true
+          },
+          {
+            "all": [
+              {
+                "zone": "draga-wide",
+                "who": "player"
+              },
+              {
+                "faster": 62
+              }
+            ]
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "iri-cl-seen"
+        ],
+        "backTo": "under",
+        "leave": "draga-wide"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "draga-under",
+            "seconds": 20
+          },
+          {
+            "radioQuiet": true
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-cl-belly",
+            "iri-cl-away"
+          ]
+        }
+      ],
+      "next": "away"
+    },
+    {
+      "id": "listen-watched",
+      "disguise": 40,
+      "during": [
+        {
+          "at": 1,
+          "radio": [
+            "vet-cl-here"
+          ],
+          "once": true
+        },
+        {
+          "at": 9,
+          "radio": [
+            "iri-cl-watched"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "draga-under",
+            "seconds": 5
+          },
+          "radio": [
+            "kessel-cl-1",
+            "kessel-cl-2"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "draga-under",
+            "seconds": 14
+          },
+          "radio": [
+            "kessel-cl-3",
+            "kessel-cl-4",
+            "kessel-cl-5"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "alarm": true
+          },
+          {
+            "all": [
+              {
+                "zone": "draga-wide",
+                "who": "player"
+              },
+              {
+                "faster": 62
+              }
+            ]
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "iri-cl-seen"
+        ],
+        "backTo": "under",
+        "leave": "draga-wide"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "draga-under",
+            "seconds": 20
+          },
+          {
+            "radioQuiet": true
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-cl-belly",
+            "iri-cl-away"
+          ]
+        }
+      ],
+      "next": "away",
+      "waves": [
+        {
+          "at": 2,
+          "ships": {
+            "guard": 2
+          },
+          "from": "draga-under-guards",
+          "attitude": "patrol"
+        }
+      ]
+    },
+    {
+      "id": "away",
+      "disguise": 40,
+      "doneWhen": {
+        "not": {
+          "zone": "draga-aqua-far",
+          "who": "player"
+        }
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "iri-cl-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 4
+      }
+    }
+  ]
+}

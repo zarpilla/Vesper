@@ -20,6 +20,8 @@ export interface LighthouseJ {
   spin: number;
   /** El que destapa al mapa quan s'encén. */
   reveals: { pos: [number, number, number]; radius: number };
+  /** Només compta (l'escàner el capta, i al mapa tapa la zona) després d'aquesta missió: els de la temporada 2. */
+  from?: string;
   /** Les línies de ràdio en encendre's (text a game/text/<idioma>/lighthouses.json). */
   radio: string[];
 }

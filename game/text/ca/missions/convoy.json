@@ -1,0 +1,39 @@
+{
+  "title": "Comboi",
+  "summary": "La Bru porta tres Mules de Rovell a la Fira per la ruta franca nova, la del far del Cementiri: la seva, una de llavors per al port d'Aqua i una de filtres d'aire per al Moll 7. Però la Kessel hi ha posat un control a mig camí: si veuen les Mules, les fan tornar. Vola-hi al davant i, si una llanterna s'hi gira, fes-te veure tu.",
+  "tagline": "Tres Mules, una ruta nova i un control que no hi hauria de ser.",
+  "objectives": {
+    "escort": "Fes passar les tres Mules pel control. Que no en vegin cap: si cal, fes-te veure tu",
+    "split": "No les pots salvar totes: decideix amb quina Mula et quedes",
+    "seeds": "Porta la Bru i la Mula de les llavors fins a la Fira, sense que les vegin",
+    "filters": "Porta la Bru i la Mula dels filtres fins a la Fira, sense que les vegin"
+  },
+  "radio": {
+    "bru-cv-call": "{callsign}, aquí la Bru! Tres Mules plenes per a la Fira, per la ruta del far. M'acompanyes?",
+    "bru-cv-hello": "Tres Mules, tres vegades més lentes que una. Jo, al davant; després, la de les llavors per a Aqua i la dels filtres per al Moll 7.",
+    "iri-cv-plan": "La ruta és franca, però la Kessel hi ha posat un control. Vés davant i mira què hi ha.",
+    "vet-cv-customs": "Allà: llanternes. Duaners de la Kessel. No poden cobrar, però poden fer tornar.",
+    "toll-cv-stop": "Control de la Kessel. Tota nau de càrrega s'ha d'aturar per inspecció. Per la vostra seguretat.",
+    "vet-cv-more": "N'arriba un altre. Que et persegueixin a tu, que tu corres més.",
+    "bru-cv-slow": "Ja hi anem, ja hi anem. Les Mules tenen dues velocitats: a poc a poc i parades.",
+    "toll-cv-caught": "Nau de càrrega, atureu-vos. Torneu al punt de partida per inspecció.",
+    "bru-cv-back": "Ens han vist! Tornem enrere, que amb la llanterna a sobre no passo.",
+    "vet-cv-again": "Una altra vegada. Distreu-los abans que les Mules hi arribin.",
+    "bru-cv-done": "Dues Mules a la Fira, i sense pagar ni una caixa. Et dec un sopar. I a la tercera, li'n dec dos.",
+    "fira-cv-welcome": "Mules de Rovell, aquí la Fira. Benvingudes! Hi ha lloc per a tothom.",
+    "iri-cv-done": "Una ruta franca, oberta, i la gent fent-la servir. Això a la Kessel no li agradarà gens.",
+    "toll-cv-split": "Control a Mules: en tenim dues a la llista. Una s'atura ara mateix, per les bones. L'altra, ja la trobarem.",
+    "bru-cv-split": "Ens tenen enxampades, a les dues del darrere! Només en pots cobrir una, {callsign}. L'altra tornarà enrere. Digues quina.",
+    "bru-cv-seeds": "Les llavors, amb nosaltres. I els filtres... se'ls queda la Kessel. Corre, que encara ens busquen.",
+    "bru-cv-filters": "Els filtres, amb nosaltres. I les llavors... se les queda la Kessel. Corre, que encara ens busquen."
+  },
+  "choices": {
+    "split": {
+      "question": "La Kessel s'endú una Mula. Amb quina et quedes?",
+      "options": [
+        "La de les llavors: a Aqua en faran un hort",
+        "La dels filtres: al Moll 7 respiren amb els vells"
+      ]
+    }
+  }
+}

@@ -17,5 +17,10 @@
   "p3": "Patrol 3 (Dredge)",
   "p5": "Patrol 5 (Dredge)",
   "ga": "Checkpoint guard",
-  "gb": "Another guard"
+  "gb": "Another guard",
+  "toll": "Toll (Kessel)",
+  "fira": "The Fair",
+  "port": "Aqua port",
+  "hunter": "Hunters (the Fair)",
+  "helix": "Signal from Helix"
 }

@@ -20,7 +20,7 @@
   "_lost": "Quanta aigua es perd si arribes amb el buc a zero (a parts: amb el buc sencer, no se'n perd gens).",
   "lost": 0.6,
   "measureSeconds": 10,
-  "_stations": "Qui parla (un personatge), on comences i els llocs on es pot anar a mesurar (amb nom a places.json).",
+  "_stations": "Qui parla (un personatge), on comences i els llocs on es pot anar a mesurar (amb nom a places.json). «after»: només quan ja s'ha fet aquella missió (la temporada 2).",
   "stations": {
     "moll7": {
       "who": "moll",
@@ -36,6 +36,18 @@
       "who": "mar",
       "start": "ferrum-beacon-respawn",
       "measure": ["old-cistern", "deaf-capsule", "gris-reef"]
+    },
+    "fira": {
+      "who": "fira",
+      "after": "maw",
+      "start": "fira-outside",
+      "measure": ["graveyard-exit", "graveyard-heart", "convoy-mid"]
+    },
+    "aqua-port": {
+      "who": "port",
+      "after": "salt",
+      "start": "aqua-orbit",
+      "measure": ["aqua-tank", "shadow-rocks", "salt-patrol"]
     }
   }
 }

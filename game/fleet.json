@@ -281,7 +281,53 @@
       "slots": 5,
       "abilities": [
         "cargo",
-        "hose"
+        "hose",
+        "strong-tow"
+      ]
+    },
+    "rorqual": {
+      "model": "rorqual",
+      "cannons": 0,
+      "scale": 1,
+      "size": "large",
+      "radius": 15,
+      "flame": 6,
+      "speed": 44,
+      "turbo": 62,
+      "acceleration": 14,
+      "turn": 0.55,
+      "roll": 0.45,
+      "shield": 600,
+      "hull": 900,
+      "recharge": 12,
+      "hold": 4,
+      "slots": 4,
+      "train": {"max": 12, "cars": 6, "hold": 4, "turn": 0.04, "speed": 0.015},
+      "abilities": [
+        "cargo",
+        "strong-tow"
+      ]
+    },
+    "tresorer": {
+      "model": "tresorer",
+      "cannons": 0,
+      "scale": 1,
+      "size": "large",
+      "radius": 30,
+      "flame": 10,
+      "speed": 40,
+      "turbo": 56,
+      "acceleration": 9,
+      "turn": 0.28,
+      "roll": 0.25,
+      "shield": 900,
+      "hull": 1600,
+      "recharge": 10,
+      "hold": 40,
+      "slots": 4,
+      "paintMat": "tresorer_pell",
+      "abilities": [
+        "cargo"
       ]
     }
   },
@@ -422,6 +468,11 @@
     "double-cannons": {
       "type": "cannons",
       "cannons": 0.6
+    },
+    "false-bottom": {
+      "type": "hold",
+      "hide": 2,
+      "look": "extra-hold"
     }
   }
 }

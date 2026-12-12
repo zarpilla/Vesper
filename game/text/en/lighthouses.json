@@ -33,5 +33,6 @@
       "vet-hl-1": "The oldest of them all. Look at it: it still has the Guild plaque, the first one.",
       "iri-hl-2": "Ramon lit this one, years ago. I was little. Thanks, {callsign}."
     }
-  }
+  },
+  "graveyard-light": {"name": "The Graveyard lighthouse", "radio": {"vet-gl-1": "It's lit! For years there's been no light here except from dead ships.", "iri-gl-2": "Now the Graveyard has a way through. Anyone who wants to reach Aqua without the toll knows where to go."}}
 }

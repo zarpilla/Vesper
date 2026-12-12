@@ -1,0 +1,22 @@
+{
+  "title": "The Names of the Hulls",
+  "tagline": "The Fair wants to hang a light for every ship in the Graveyard.",
+  "summary": "People lived on every ship in the Graveyard. The Fair wants to hang a light with each one's name, but the names have worn away. Go to the heart of the Graveyard and to its edge, read the hulls' plaques, and come back with the list. There are scrappers about.",
+  "objectives": {
+    "first": "Go to the heart of the Graveyard and read the hull's plaque",
+    "second": "Go to the edge of the Graveyard and read the other plaque, without the scrappers seeing you",
+    "home": "Go back to the Fair and land on the pad"
+  },
+  "actions": {
+    "first": "Vet cleans the plaque",
+    "second": "Vet cleans the plaque"
+  },
+  "radio": {
+    "fira-hn-call": "{callsign}, tomorrow's the night of the lights. One for every ship in the Graveyard. But there are two we can't put a name to.",
+    "fira-hn-hello": "Start with the heart. It's the oldest: my grandmother sold shoes there.",
+    "vet-hn-first": "It says... “Margarida of the Port”. And underneath, with a knife: “and the cats”. I'm writing it all down.",
+    "vet-hn-second": "“Third Hope”. What about the other two?",
+    "iri-hn-quiet": "The other two must be around here somewhere. Come on, let's take them the names.",
+    "fira-hn-done": "The “Margarida” and the “Third”. And the cats, too. Tomorrow they'll all have a light. Thank you, {callsign}."
+  }
+}

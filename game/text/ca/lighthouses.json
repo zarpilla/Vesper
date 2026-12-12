@@ -33,5 +33,6 @@
       "vet-hl-1": "El més vell de tots. Mira-te'l: encara té la placa de la Confraria, la primera.",
       "iri-hl-2": "Aquest el va encendre en Ramon, fa molts anys. Jo era petita. Gràcies, {callsign}."
     }
-  }
+  },
+  "graveyard-light": {"name": "El far del Cementiri", "radio": {"vet-gl-1": "S'ha encès! Feia anys que aquí no hi havia cap llum que no fos d'una nau morta.", "iri-gl-2": "Ara el Cementiri té camí. Qui vulgui anar a Aqua sense passar pel peatge, ja sap per on."}}
 }

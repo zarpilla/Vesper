@@ -45,8 +45,13 @@ export const Cond: z.ZodType<CondJson> = z.lazy(() =>
     o({ surface: id }),
     o({ landSurface: id, seconds: secs.optional() }),
     o({ hull: z.number().min(0).max(1) }),
+    o({ alarm: z.literal(true) }),
     o({ arrived: id }),
     o({ spotted: id }),
+    o({ near: id, distance: z.number().positive() }),
+    o({ faster: z.number().positive() }),
+    o({ radioQuiet: z.literal(true) }),
+    o({ cars: z.number().int().nonnegative() }),
     o({ lost: id, atLeast: z.number().int().positive() }),
     o({ all: z.array(Cond).min(1) }),
     o({ any: z.array(Cond).min(1) }),
@@ -57,15 +62,21 @@ export const Cond: z.ZodType<CondJson> = z.lazy(() =>
 export const Effect = z.union([
   o({ radio: ids }),
   o({ beaconLight: id, set: z.number().optional(), add: z.number().optional() }),
-  o({ give: o({ merit: z.number().int().optional(), module: id.optional() }) }),
+  o({ give: o({ merit: z.number().int().optional(), module: id.optional(), waterPerCar: z.number().positive().optional() }) }),
   o({ setState: State }),
   o({ hide: id }),
   o({ repair: z.number().min(0).max(1) }),
   o({ headlamp: z.boolean() }),
+  o({ cargo: z.record(z.string(), z.number().int().positive()) }),
+  o({ unload: z.record(z.string(), z.number().int().nonnegative()) }),
+  o({ tithe: z.number().int().min(2) }),
+  o({ board: id }),
+  o({ notoriety: z.number().int() }),
+  o({ train: z.number().int().positive() }),
 ]);
 const effects = z.array(Effect);
 
-const Mover = o({ id, ship: id, team: z.enum(['junta', 'draga']), route: id, throttle: z.number().min(0).max(1), pilot: id.optional() });
+const Mover = o({ id, ship: id, team: z.enum(['junta', 'draga']), route: id, throttle: z.number().min(0).max(1), pilot: id.optional(), watch: z.number().positive().optional(), gap: z.number().optional(), side: z.number().optional(), keep: z.boolean().optional() });
 
 const Wave = o({
   at: secs,
@@ -87,7 +98,7 @@ const Target = o({
 
 const Choice = o({ options: z.array(o({ setState: State.optional(), radio: ids.optional(), goTo: id.optional() })).min(2) });
 
-const MissionObject = o({ id, model: id, place: id, until: id.optional() });
+const MissionObject = o({ id, model: id, place: id, until: id.optional(), facing: id.optional() });
 
 const Parked = o({ ship: id, place: id, facing: id, near: id.optional(), flight: o({ speed: z.number(), radius: z.number() }).optional() });
 
@@ -111,6 +122,7 @@ export const Phase = o({
   scan: id.optional(),
   drift: o({ toward: id, speed: z.number() }).optional(),
   breakdown: o({ maxSpeed: z.number().positive() }).optional(),
+  disguise: z.number().positive().optional(),
   load: z.number().optional(),
   pieces: id.optional(),
   tow: id.optional(),
@@ -126,8 +138,10 @@ export const Phase = o({
   failWhen: Cond.optional(),
   respawn: id.optional(),
   retreatAll: z.boolean().optional(),
+  towCruise: z.number().positive().optional(),
+  cutTow: z.boolean().optional(),
   limit: o({ seconds: z.number().positive(), radio: ids.optional() }).optional(),
-  onFail: o({ radio: ids.optional(), effects: effects.optional(), backTo: id }).optional(),
+  onFail: o({ radio: ids.optional(), effects: effects.optional(), backTo: id, leave: id.optional() }).optional(),
   onEnd: effects.optional(),
 });
 
@@ -165,7 +179,7 @@ export const MissionSchema = o({
   slots: z.array(Slot).min(1),
   weapons: z.boolean().optional(),
   flight: z.enum(['assist', 'free']).optional(),
-  surface: o({ planet: id, weather: z.enum(['wet', 'dry']) }).optional(),
+  surface: o({ planet: id, weather: z.enum(['wet', 'dry']), arrive: o({ from: z.tuple([z.number(), z.number(), z.number()]), look: id }).optional() }).optional(),
   targets: z.array(Target).optional(),
   parked: z.array(Parked).optional(),
   objects: z.array(MissionObject).optional(),

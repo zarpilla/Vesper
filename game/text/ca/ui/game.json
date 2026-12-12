@@ -76,6 +76,7 @@
     "backToSeason": "Torna a la temporada",
     "sub": "Temporada 1 · «Respira»",
     "freshSub": "Temporada 1 · «Respira»",
+    "sub2": "Temporada 2 · «El peatge»",
     "start": "Comença",
     "continue": "Continua",
     "now": "Ara: {mission}",
@@ -165,7 +166,8 @@
     "stopCruise": "Control de la Kessel!",
     "banner": "Control de la Kessel",
     "captured": "La Kessel s'ha quedat {ship}, la teva nau (amb els mòduls). La Confraria t'ha portat {station}{gull}. La recuperes quan acabis una missió.",
-    "capturedGull": ", amb una Bessona"
+    "capturedGull": ", amb una Bessona",
+    "bounty": "Caçadors de recompenses!"
   },
   "cruise": {
     "notNow": "Ara no",
@@ -173,6 +175,7 @@
     "beam": "Dins el raig d'aproximació, no: aterra",
     "hose": "Primer deslliga't de la mànega",
     "guards": "Hi ha guardes a prop: amb el creuer, et veurien de lluny",
+    "disguise": "En creuer et descobririen: la gent de la Kessel no té mai pressa",
     "obstacle": "No: hi ha {obstacle} al davant (gira'l cap a l'espai buit)",
     "hit": "T'han tocat: creuer aturat",
     "stopObstacle": "Creuer aturat: {obstacle} al davant",
@@ -196,6 +199,7 @@
   },
   "hose": {
     "docked": "Acoblada: passa l'aire… {pct}%",
+    "dockedAction": "Acoblada: {action}… {pct}%",
     "approach": "Mànega: {m} m · velocitat {v}{relative} (cal menys de {vmax}) · {align}",
     "relative": " respecte a la Cantimplora",
     "aligned": "ben encarada",
@@ -209,7 +213,9 @@
   },
   "tow": {
     "attach": "{how} per enganxar {thing} al cable",
-    "near": "Acosta't a {thing} per enganxar-hi el cable"
+    "near": "Acosta't a {thing} per enganxar-hi el cable",
+    "cutting": "T'estan tallant el cable: {pct} %",
+    "cut": "T'han tallat el cable! Torna a enganxar-lo abans que hi tornin"
   },
   "capsule": {
     "captured": "Càpsula. Les guardes de la Kessel se t'enduen la nau…",
@@ -258,7 +264,8 @@
       "loanShip": "A la flota",
       "ship": "Nau",
       "season": "A la temporada",
-      "recovered": "Recuperada"
+      "recovered": "Recuperada",
+      "cars": "Contenidors"
     },
     "values": {
       "percent": "{n}%",
@@ -271,7 +278,8 @@
       "loanShip": "{ship}: ja no te la deixen, és teva (t'espera {to})",
       "module": "{module} (a l'inventari: es posa a l'hangar)",
       "season": "mèrit {merit}",
-      "recovered": "{ship}, al Moll 7"
+      "recovered": "{ship}, al Moll 7",
+      "cars": "{n} · +{water}"
     },
     "toHangar": "A l'hangar {station}",
     "continueTrip": "Continua el viatge",
@@ -363,5 +371,57 @@
     "hudAssist": "assistit",
     "hudFree": "lliure",
     "forced": "En aquesta lliçó es vola en mode {mode}"
+  },
+  "disguise": {
+    "notKessel": "Amb aquesta nau no passes per una de la Kessel: et descobriran",
+    "slow": "Massa de pressa! Els de la Kessel no corren: menys de {v} m/s, sense turbo",
+    "near": "A poc a poc, com els de la Kessel: menys de {v} m/s"
+  },
+  "carrier": {
+    "out": "{how} per sortir amb {ship} (la Cantimplora es queda aquí)",
+    "back": "La Cantimplora · {how} per tornar a bord amb {ship}",
+    "backBrake": "La Cantimplora · frena per tornar a bord (menys de 10)"
+  },
+  "corridor": {
+    "in": "Corredor de la Kessel",
+    "end": "Fi del corredor",
+    "left": "Has sortit del corredor",
+    "spotted": "T'han vist colar-te al corredor: et treuen del raig i et cacen",
+    "tithe": "Peatge: la Kessel es queda {n} de la bodega",
+    "nothing": "Peatge: la bodega és buida, no et prenen res",
+    "riding": "Corredor · {v} m/s · {how} per sortir-ne",
+    "ridingGate": "Corredor · {v} m/s · massa a prop de la barrera per sortir-ne",
+    "home": "La barrera et deixa passar: amb una nau de la Kessel, ets de casa",
+    "found": "Contraban a l'escàner: te'n prenen {n} · delme: {tithe} · notorietat amb la Kessel: {noto}",
+    "stopped": "La Kessel et coneix: t'aturen a la barrera. Fuig!",
+    "free": "La barrera és apagada: passes de franc"
+  },
+  "comet": {
+    "noHold": "La Cua · per recollir-ne el glaç, cal una nau amb bodega",
+    "empty": "La Cua · aquesta setmana ja no en queda, de glaç a l'abast",
+    "full": "La Cua · la bodega és plena",
+    "slow": "La Cua · a poc a poc (menys de 120) per recollir glaç",
+    "taking": "La Cua · recollint glaç: {n} caixes · {pct} %"
+  },
+  "fog": {
+    "in": "La Boira: el radar no hi veu res",
+    "out": "Fora de la Boira",
+    "radar": "sense senyal"
+  },
+  "routes": {
+    "corridor": "Corredor de la Kessel",
+    "fog": "La Boira",
+    "comet": "La Cua",
+    "tank": "Dipòsit d'Aqua"
+  },
+  "train": {
+    "cut": "La Kessel t'ha tallat un cable! Queden {n} contenidors al tren"
+  },
+  "leaveFirst": "T'han enxampat: allunya't ({place}), espera que es calmin i torna-hi",
+  "orbit": {
+    "small": "Dipòsit de l'òrbita: és per a les naus grosses. Tu pots baixar al port a omplir",
+    "slow": "Dipòsit d'Aqua: afluixa per carregar-hi aigua (menys de {v} m/s)",
+    "cantPay": "Dipòsit d'Aqua: a la reserva no hi ha prou aigua per pagar-ne més",
+    "filling": "Carregant aigua d'Aqua: {pct} % · a la reserva, {reserve}"
   }
 }

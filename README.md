@@ -174,6 +174,77 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   cinturó de roques (sis formes fetes amb soroll, que giren; fan mal si hi xoques). Les textures dels planetes les fa
   [models/planetes.py](models/planetes.py) (`npm run planetes -w vesper`, uns 20 segons): soroll 3D sobre l'esfera,
   cràters, bandes de gas i la tempesta d'Hèlix.
+- **Aqua** (temporada 2, en prova a la branca `temporada-2-aqua`; la proposta, a
+  [docs/temporada-2.html](docs/temporada-2.html)): el planeta del mar sec d'Aigua Verne, a ~52 km de Terra-2 (el sistema
+  passa a fer uns 65 × 70 km). Des de l'espai es baixa a la superfície com a la Tèbia (`E` a prop), però només després de
+  «La gola» (el pany `aqua-surface`, a [game/world/aqua.json](game/world/aqua.json)). La superfície
+  ([game/surfaces/aqua.json](game/surfaces/aqua.json)) és una regió de 30 × 30 km: la terra ferma al nord, el fons de
+  sal del mar vell al sud (`terrain.sea`: les costes en graons), vaixells encallats (`hulls`) i la Canonada (`pipes`).
+  S'hi aterra en tres llocs (`village`, la principal, i `pads`): el port d'Aqua, les salines i l'estació de bombament de
+  la Canonada. El port és una estació (`aqua-port`, amb hangar: fons de Blender, pla `aqua` a
+  [intro/blender/hangars.py](intro/blender/hangars.py)). **Tab** hi obre el **mapa de la superfície** (`Surface.mapImage`,
+  `drawSurfaceMap` a [mapa.ts](vol/src/mapa.ts)). Es prova sola amb `?surface=aqua`. El sol de l'espai segueix la
+  càmera (des de 60 km es veia desplaçat); sense origen flotant, a aquesta distància no cal (la precisió de la GPU és
+  d'uns mil·límetres).
+- **Les superfícies de Ferrum i Terra-2** (temporada 2): igual que la d'Aqua, amb els panys `ferrum-surface` i
+  `terra2-surface` (oberts després de «La gola», a [ferrum-belt.json](game/world/ferrum-belt.json) i
+  [terra2.json](game/world/terra2.json)). [game/surfaces/ferrum.json](game/surfaces/ferrum.json): les mines (l'estació
+  `ferrum-mines`), la fossa a cel obert (`terrain.pits`: graons fins al fons) i la foneria, amb la cinta (`pipes`).
+  [game/surfaces/terra2.json](game/surfaces/terra2.json): les granges (l'estació `terra2-farms`), els hivernacles i la
+  Bassa, amb camps rodons regats (`fields`, amb el braç de reg). Els pobles nous de cada plataforma (`mine`, `pit`,
+  `foundry`, `farm`, `greenhouse`) són a `buildIndustry` i `buildFarm` de [superficie.ts](vol/src/superficie.ts); els
+  fons d'hangar, plans `ferrum` i `terra2` de [hangars.py](intro/blender/hangars.py). Es proven amb `?surface=ferrum`
+  o `?surface=terra2`.
+- **La taula de canvi** (temporada 2, després de «La gola»): la pestanya **Canvi** de l'hangar, a les estacions que en
+  tenen ([game/comerc.json](game/comerc.json), [comerc.ts](vol/src/comerc.ts)). Set materials (gra, teixit, ferro,
+  peces, sal, vidre i gel); cada estació en fa uns (barats) i en vol uns altres. Es canvia el que portes a la bodega
+  (`OwnShip.cargo`, una caixa per contenidor de `hold`) pel que hi ha; tot es valora en aigua i la diferència la paga
+  la reserva, o hi va (l'aigua es queda com era). El que hi portes fa baixar el preu i el que t'emportes el fa pujar;
+  les existències tornen a poc a poc (`regen`, per hora de rellotge). La bodega plena pesa: gasta més aigua i la nau
+  és més feixuga (`cargoLoad`).
+- **La Cantimplora pilotable**: després de «La gola», al Moll 7, l'Iri te la deixa (la conversa `cantimplora-yours`;
+  l'opció fa `does: "ship:cantimplora"`, que l'afegeix a la flota). Setze contenidors, 60 t de dipòsit; amarra fora,
+  com la Tortuga.
+- **La Fira, el peatge i el Cementiri** (temporada 2, [game/world/fira.json](game/world/fira.json) i
+  [cementiri.json](game/world/cementiri.json)): es fan amb peces que ja hi ha ([fira.ts](vol/src/fira.ts), models
+  `fira`, `toll` i `graveyard`). La Fira és un port franc de bucs vells lligats, a mig camí de Terra-2 i Aqua, i una
+  estació (`fira`: hangar amb fons de Blender, pla `fira`, i taula de canvi). El peatge d'Aqua és la barrera de la
+  Kessel al corredor (un anell granat amb l'escàner). El Cementiri, entre Ferrum i Aqua: bucs morts entre roques, peces
+  i un far apagat (`graveyard-light`, tancat fins a «Sal per ferro»); d'allà surt la ruta franca cap a la Fira
+  (`convoy-run`).
+- **Les missions 1–5 de la temporada 2** (`season: "toll"`, números 11–15; al tauler, la 1–5: `storyNumber`):
+  «Avui portes tu la casa» (`house`: la Cantimplora, del Moll 7 a la Fira, i el delme al peatge), «Sal» (`salt`: baixar
+  a Aqua, el port i les salines), «Sal per ferro» (`salt-iron`: la sal a Rovell per la ruta llarga), «El far del
+  Cementiri» (`graveyard-light`) i «Comboi» (`convoy`: tres Mules de la Bru i el control de la Kessel). Efectes nous:
+  `cargo` (caixes a la bodega) i `tithe` (el delme, 1 de cada N; quantes, a l'estat `tithe`). `landSurface` ja accepta
+  qualsevol plataforma d'una superfície (`aqua-saltworks`), i el pilot automàtic hi va.
+- **La nau de bord, el corredor, la Boira i la Cua** (temporada 2): en sortir d'una estació amb la Cantimplora, s'hi
+  puja una nau petita teva d'allà (`at: "aboard"`); quieta i lluny de les estacions, G per sortir-ne (la Cantimplora es
+  queda a l'espai, `at: "adrift"` i `Season.mothership`), i G a tocar per tornar a bord. El corredor de la Kessel, la
+  Boira i la Cua són a [game/rutes.json](game/rutes.json) i [rutes.ts](vol/src/rutes.ts) (el que fan, a `updateRide`,
+  `fogNow` i `cometWarning` de main.ts): només en vol lliure, després de «La gola». Els fons d'hangar poden tenir
+  `backgroundWithout` (el del Moll 7, sense la Cantimplora quan és teva i no hi és).
+- **El Rorqual i el Tresorer** (temporada 2): «Un buc molt gros» (`big-hull`): remolcar amb la Cantimplora (cal
+  `strong-tow`) el buc del Rorqual del Cementiri a la Fira; amb una nau gran, el cable deixa anar en creuer, més a poc a
+  poc (`cruiseFactor`). Després, a l'hangar de la Fira, **A la drassana**: s'hi lliuren els materials de la bodega
+  (`builds` de [game/comerc.json](game/comerc.json), `deliverBuild` de comerc.ts) i, quan hi són tots, el Rorqual és teu.
+  El Rorqual arrossega un tren de contenidors ([tren.ts](vol/src/tren.ts): cada un, estirat pel cable de l'anterior,
+  sense empènyer; `train` a [game/fleet.json](game/fleet.json): cada contenidor és bodega, i la nau gira i corre menys).
+  «El ventre» (`belly`): la Comptadoria (`counting`, a `buildCounting` de fira.ts, i
+  [comptadoria.json](game/world/comptadoria.json)), on dorm el Tresorer. Amb una nau de la Kessel, a poc a poc i sense
+  turbo, les patrulles no et diuen res (`disguise` a la fase; la condició `alarm` diu si n'hi ha cap que et caça);
+  l'efecte `board` et fa pujar a la nau de la missió (`userData.ship`), que és teva, i la d'abans va a la Fira.
+- **La resta de missions de la temporada 2** (números 16–23; al tauler, 6–13): «L'ombra» (`shadow`: seguir una gavarra
+  de glaç, una xucladora amb `watch` a la llanterna que de tant en tant mira enrere, sense perdre-la, condició `near`),
+  «Doble fons» (`false-bottom`: el peatge de Terra-2 amb el Martell, `disguise`), «La barrera» (`barrier`: els tres
+  generadors del peatge de Ferrum, model `generator`; després, el corredor de Ferrum és franc: `free` a
+  [game/rutes.json](game/rutes.json); efecte `notoriety`), «Per sobre dels núvols» (`clouds`: escoltar la Draga des de
+  sota, amb el Trencalòs, que la Fira té des de «La barrera»), «El Rorqual» (`rorqual`: dotze contenidors fins a Aqua,
+  efecte `train` i condició `cars`; les guardes de la Kessel hi van amb `CutterBrain` i en tallen l'últim cable) i «La
+  ruta franca» (`free-route`, el final: encallar la Draga a la draga de sal d'Aqua, la plataforma `aqua-dredge`, i el
+  comboi per la ruta franca; després, cap peatge cobra). Des de «La gola», la Draga és a Aqua (l'etapa de
+  [gris.json](game/world/gris.json)). **Els caçadors de recompenses** (`updateBounty` de main.ts): de «La barrera» a «La
+  ruta franca», volant lluny de les estacions, de tant en tant et cacen dos o tres (com un control alarmat).
 
 ## Models 3D (Blender, fet per la IA)
 
@@ -192,6 +263,8 @@ RENDER=1 npm run models -w vesper     # i també un render de cada un (models/<n
 | Xucladora | [xucladora.py](models/blender/xucladora.py) | La nau grossa de la Draga, amb l'embut. En Sis (missió 4) és una de petita i grisa |
 | Les guardes | [guarda.py](models/blender/guarda.py), [guarda_escarabat.py](models/blender/guarda_escarabat.py), [guarda_martell.py](models/blender/guarda_martell.py), [guarda_ariet.py](models/blender/guarda_ariet.py) (peces a [guardes.py](models/blender/guardes.py)) | Les guardes de la Kessel (`GuardClass` a ships.ts): la Sentinella (la normal, un dron amb un ull), l'Escarabat (ràpid i fràgil, t'encalça), el Martell (cap de patrulla: veu de més lluny i aguanta més) i l'Ariet (pesant i lent, molta vida i canons forts; a la Draga i a la drassana). Un grup es barreja sol; a una missió, `guard-chaser`, `guard-leader`, `guard-ram` o `guard-sentry` en demana una de concreta. Les propostes, a [propostes/guardes/](models/blender/propostes/guardes/) |
 | Far | [far.py](models/blender/far.py) | El far de Ferrum, amb l'anell que gira i la plataforma d'aterrar (`pad`) |
+| El Rorqual i els contenidors | [rorqual.py](models/blender/rorqual.py), [contenidor.py](models/blender/contenidor.py) | El tren de càrrega de la temporada 2: la marca `enganx` (a la popa de la nau i a cada contenidor, i `enganx_davant`) és on va el cable. Avariat, és el buc del Cementiri (`rorqual-wreck`) |
+| El Tresorer | [tresorer.py](models/blender/tresorer.py) | El supercarguer de la Kessel (temporada 2), amb el supercontenidor al ventre (`supercontenidor`) i el logotip (`tresorer_logo`) |
 | La Cantimplora | [cantimplora.py](models/blender/cantimplora.py) | La nau de l'Iri i la Vet (les proporcions del model canònic d'Aigua Verne). A la missió 1, la guia; a les altres, la mànega de repostatge; i al hangar de Terra-2 |
 | Estació Rovell | [estacio.py](models/blender/estacio.py) | L'estació de la Confraria a l'òrbita de Ferrum (i el Moll 7 de Terra-2: el mateix model, amb el rètol `nom_moll7`): el pal, l'anell que gira i el moll amb tres plataformes (`pad1..3`, `boca_moll`) |
 | La flota | [falzia.py](models/blender/falzia.py), [llavor.py](models/blender/llavor.py), [mussol.py](models/blender/mussol.py), [mula.py](models/blender/mula.py), [cigonya.py](models/blender/cigonya.py), [escarabat.py](models/blender/escarabat.py), [vespa.py](models/blender/vespa.py), [tortuga.py](models/blender/tortuga.py), [corb.py](models/blender/corb.py), [trencalos.py](models/blender/trencalos.py) | Les naus de la Confraria que es poden pilotar (el Trencalòs, de la Kessel: granat, amb l'anell i els ventalls de palmes; avariat, el joc n'amaga `placa*` i `vidre*`) (vegeu «La flota»). Fetes amb les peces de [naus.py](models/blender/naus.py), a partir de les propostes de [propostes/](models/blender/propostes/) |

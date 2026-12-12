@@ -2,6 +2,9 @@
   "siphon": {
     "name": "Siphon"
   },
+  "barge": {
+    "name": "Barge"
+  },
   "guard": {
     "name": "Guard"
   },
@@ -10,6 +13,18 @@
     "role": "Tanker",
     "desc": "Iri and Vet's tanker: a hull as big as a tank, the refuelling hose and a hold that fits anything. Slow and heavy, no weapons. She doesn't land on pads: she moors outside.",
     "withArticle": "the Canteen"
+  },
+  "rorqual": {
+    "name": "Rorqual",
+    "role": "Cargo train",
+    "desc": "The big hull from the Graveyard, rebuilt by Vet: a tractor head hauling a train of containers tied on with cables. More containers, more hold, slower and harder to turn: in the bends, the train swings wide. No weapons. Moors outside.",
+    "withArticle": "the Rorqual"
+  },
+  "tresorer": {
+    "name": "Treasurer",
+    "role": "Super-freighter",
+    "desc": "The Kessel's super-freighter, stolen from the Counting House: the ship that carried the toll of half the system. One huge armoured piece with a hold that fits everything. Turns very slowly. No weapons. Moors outside.",
+    "withArticle": "the Treasurer"
   },
   "juana": {
     "name": "Juana"

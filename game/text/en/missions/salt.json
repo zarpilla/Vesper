@@ -1,0 +1,34 @@
+{
+  "title": "Salt",
+  "summary": "Your first trip to Aqua. Iri takes the Canteen into orbit and you go down in a small ship: through the white sky, land at the port and, from there, at the saltworks to load salt. Then climb back up and dock with the Canteen, with the Kessel sniffing around in orbit.",
+  "tagline": "A sea with no water, and the salt it left behind.",
+  "objectives": {
+    "descend": "Go down to Aqua's surface",
+    "port": "Land at Aqua port (Tab: the surface map)",
+    "saltworks": "Go to the saltworks and land there",
+    "load": "Stay on the saltworks pad while they load you",
+    "climb": "Climb back to space with the salt",
+    "dock": "Dock with the Canteen's hose without the Kessel patrol seeing you"
+  },
+  "actions": {
+    "dock": "passing the salt over"
+  },
+  "radio": {
+    "iri-sa-call": "{callsign}, I've taken the Canteen into orbit round Aqua. Come in a small ship: today we go down.",
+    "iri-sa-hello": "The Canteen doesn't land, least of all here. You go down. We'll circle and wait for you.",
+    "vet-sa-white": "Look at it. All white. Four years ago, that was sea.",
+    "vet-sa-sky": "The sky's as white as the salt. Careful, you can't see where the ground ends.",
+    "port-sa-hello": "Guild ship, this is Aqua port. We see you. Land on the quay, the big pad.",
+    "iri-sa-map": "If you get lost, Tab: there's the surface map. The port, the saltworks and the pump.",
+    "port-sa-landed": "Welcome to the port. It's been a while since anyone from the Guild came.",
+    "port-sa-saltworks": "The salt's at the saltworks, to the south. Land on the pad and we'll load you.",
+    "vet-sa-ships": "Stranded ships, real ones, with masts and all. Someone should make them a museum.",
+    "port-sa-load": "Hold still on the pad. Eight crates: one in the hold, the rest strapped underneath. Coming now.",
+    "port-sa-loaded": "Loaded. Tell the Fair there's plenty more salt.",
+    "iri-sa-up": "Climb carefully, {callsign}: with the salt, the ship's heavy.",
+    "vet-sa-out": "You're out! We're on your right, circling. Dock with the hose.",
+    "iri-sa-done": "Eight crates of Aqua salt on board. I'll take them to the Fair. The first of many, I hope.",
+    "vet-sa-done": "And you've landed on Aqua. Four years ago nobody would have said that.",
+    "iri-sa-patrol": "Careful: two Kessel ships, sniffing around in orbit. Come round behind us and dock while they're looking the other way."
+  }
+}

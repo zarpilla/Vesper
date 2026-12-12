@@ -38,11 +38,13 @@
     "restart": "Restart the season",
     "test": "Try a single mission",
     "missions": "Missions",
-    "language": "Language"
+    "language": "Language",
+    "final2": "Watch the season 2 ending"
   },
   "intro": {
     "skip": "Skip the intro ›",
-    "skipFinal": "Skip ›"
+    "skipFinal": "Skip ›",
+    "skipMessage": "Back to the Fair ›"
   },
   "choice": {
     "sub": "Your call",

@@ -1,0 +1,56 @@
+{
+  "_": "Temporada 2: el que hi ha a l'espai entre Terra-2 i Aqua, a més dels llocs (vegeu vol/src/rutes.ts). Els corredors de la Kessel: un raig entre el peatge (el primer punt) i l'altra punta, que t'estira a `speed` m/s; a la barrera et quiten 1 de cada `every` caixes (`tithe`: puja quan obres rutes franques, tasca 1197), i si t'hi coles a menys de `spotted` metres de la barrera, et veuen i et treuen. La Boira: un núvol de pols de glaç on el radar no hi veu res (ni el teu ni el de les guardes). La Cua: un estel que fa la volta en `period` setmanes (de veritat): cada setmana és en un altre lloc; a la cua s'hi recull glaç (`ice`, fins a `perWeek` caixes cada setmana, una cada `every` segons).",
+  "from": "maw",
+  "corridors": [
+    {
+      "id": "corridor-aqua",
+      "toll": "toll-aqua",
+      "path": [[-4220, 2200, 18380], [-15016, 1050, 26452], [-37579, -1067, 35704]],
+      "speed": 2500,
+      "every": 5,
+      "tithe": [{ "done": "graveyard-light", "every": 4 }, { "done": "barrier", "every": 3 }],
+      "spotted": 3000,
+      "free": ["free-route"]
+    },
+    {
+      "id": "corridor-ferrum",
+      "toll": "toll-ferrum",
+      "path": [[3426, 2589, 11616], [-1062, 282, 767]],
+      "speed": 2500,
+      "every": 5,
+      "tithe": [{ "done": "graveyard-light", "every": 4 }, { "done": "barrier", "every": 3 }],
+      "spotted": 3000,
+      "free": ["barrier", "free-route"]
+    },
+    {
+      "id": "corridor-rovell",
+      "toll": "toll-rovell",
+      "path": [[-4490, -281, 959], [-23959, 0, 16010], [-38443, -1384, 34488]],
+      "speed": 2500,
+      "every": 5,
+      "tithe": [{ "done": "graveyard-light", "every": 4 }, { "done": "barrier", "every": 3 }],
+      "spotted": 3000,
+      "free": ["free-route"]
+    }
+  ],
+  "fogs": [
+    { "id": "boira", "pos": [-29423, 300, 25271], "radius": 2800 }
+  ],
+  "comets": [
+    {
+      "id": "cua",
+      "centre": [-24000, 1500, 18000],
+      "a": 18000,
+      "b": 20000,
+      "lift": 3500,
+      "period": 8,
+      "radius": 140,
+      "tail": 3200,
+      "every": 3,
+      "perWeek": 12
+    }
+  ],
+  "_contraband": "El contraban (vegeu comerc.json `contraband`): a la barrera, l'escàner troba el que no amaga el doble fons (`hide` del mòdul), te'l pren i guanyes notorietat (`notoriety.found`). Amb `notoriety.stop` o més, a la barrera t'aturen: surten `notoriety.guards` guardes (`guardsAfter`, més, d'ençà que els prens el Tresorer) a caçar-te. Amb una nau de la Kessel (`kessel`) passes com si fossis de casa (ni delme ni escàner) mentre la notorietat no arribi a `stop`. La notorietat baixa un punt cada `decayDays` dies de rellotge.",
+  "notoriety": {"found": 1, "stop": 2, "guards": 2, "guardsAfter": {"done": "belly", "guards": 4}, "decayDays": 2},
+  "kessel": ["hammer", "lammergeier"]
+}

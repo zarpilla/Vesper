@@ -59,7 +59,19 @@
       "fallback": {"rocky": {"detail": 3, "amp": 0.03, "dark": "#b5854e", "light": "#e0bc80", "seed": 3}},
       "atmosphere": {"color": "#ffd9a0", "thickness": 1.05, "force": 1.1, "scatter": true},
       "mapColor": "#d2a466"
+    },
+    {
+      "id": "aqua",
+      "radius": 1300,
+      "pos": [-42000, -1500, 38000],
+      "rotation": [0.1, 0.8, 0.15],
+      "texture": "aqua",
+      "relief": 2,
+      "fallback": {"rocky": {"detail": 3, "amp": 0.02, "dark": "#8c8474", "light": "#ebe8e2", "seed": 9}},
+      "atmosphere": {"color": "#f4ead8", "thickness": 1.05, "force": 1.0, "scatter": true},
+      "turn": 0.002,
+      "mapColor": "#e8e4dc"
     }
   ],
-  "zones": ["ferrum-belt", "simulator", "tebia", "gris", "terra2", "helix"]
+  "zones": ["ferrum-belt", "simulator", "tebia", "gris", "terra2", "helix", "aqua", "fira", "cementiri", "peatges", "comptadoria"]
 }

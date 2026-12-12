@@ -8,7 +8,8 @@
     "moll7-rocks-guards": { "pos": [3420, 3260, 13400], "radius": 130 },
     "moll7-wait": { "pos": [5220, 3130, 13470], "radius": 70 },
     "moll7-buoy": { "pos": [4420, 3060, 13100], "radius": 60 },
-    "moll7-guards": { "pos": [4900, 3180, 12980], "radius": 130 }
+    "moll7-guards": { "pos": [4900, 3180, 12980], "radius": 130 },
+    "terra2": { "from": "terra2", "offset": [0, 0, 0], "radius": 1500 }
   },
   "models": [
     {
@@ -39,5 +40,8 @@
       "big": { "chance": 0.35, "min": 20, "range": 20 },
       "small": { "min": 6, "range": 12 }
     }
+  ],
+  "locks": [
+    {"id": "terra2-surface", "kind": "clouds", "planet": "terra2", "opens": {"done": "maw"}, "radio": {"near": ["iri-lk-terra2-1", "vet-lk-terra2-2"]}}
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "1": "The Dredge wanted the bottom of the sea. Now the bottom of the sea has the Dredge.",
+  "2": "The tolls go dark, one after another. They don't pay any more.",
+  "3": "Salt goes to Ferrum. Iron, to Aqua. The road belongs to whoever travels it.",
+  "4": "At the Fair, nobody takes anything from you.",
+  "5": "They ask what you're carrying, and what you need.",
+  "title": "Vesper",
+  "season": "End of season 2 · The Toll",
+  "credits": {
+    "game": [
+      "A game by",
+      "Mala Herba Soft"
+    ],
+    "world": [
+      "Flying with",
+      "Iri, Vet, Bru, Juana, Mar, Tomàs, Berta, Sis and you"
+    ],
+    "tools": [
+      "Made with",
+      "Three.js, Blender and an old radio"
+    ],
+    "thanks": [
+      "Thanks to",
+      "Everyone who went down the corridor with their lights off. You, for example."
+    ]
+  },
+  "helix": {
+    "1": "…this is Helix… to anyone who can hear us…",
+    "2": "…Helix… we need…",
+    "3": "…if the road is open… come…"
+  }
+}

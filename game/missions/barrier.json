@@ -1,0 +1,197 @@
+{
+  "id": "barrier",
+  "season": "toll",
+  "number": 19,
+  "type": "story",
+  "station": "moll7",
+  "family": "guns",
+  "meet": "moll7-rocks-far",
+  "call": [
+    "iri-br-call"
+  ],
+  "presentation": {
+    "place": "toll-ferrum",
+    "size": 600
+  },
+  "start": {
+    "place": "moll7-rocks-far",
+    "facing": "toll-ferrum",
+    "radio": [
+      "iri-br-hello",
+      "vet-br-three"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "needs": [
+      "cannons"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "weapons": true,
+  "targets": [
+    {
+      "id": "gen1",
+      "place": "toll-ferrum-gen1",
+      "hp": 230,
+      "radius": 13,
+      "model": "generator"
+    },
+    {
+      "id": "gen2",
+      "place": "toll-ferrum-gen2",
+      "hp": 230,
+      "radius": 13,
+      "model": "generator"
+    },
+    {
+      "id": "gen3",
+      "place": "toll-ferrum-gen3",
+      "hp": 230,
+      "radius": 13,
+      "model": "generator"
+    }
+  ],
+  "respawn": "moll7-rocks-far",
+  "difficulty": 4,
+  "phases": [
+    {
+      "id": "sabotage",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "toll-ferrum-guards",
+          "attitude": "patrol"
+        },
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "toll-ferrum-guards",
+          "attitude": "attack",
+          "when": {
+            "destroyed": "gen",
+            "atLeast": 1
+          }
+        }
+      ],
+      "during": [
+        {
+          "when": {
+            "destroyed": "gen",
+            "atLeast": 1
+          },
+          "radio": [
+            "toll-br-one",
+            "vet-br-one"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "destroyed": "gen",
+            "atLeast": 2
+          },
+          "radio": [
+            "toll-br-two"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "destroyed": "gen"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "toll-br-down",
+            "iri-br-go"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escape",
+      "doneWhen": {
+        "any": [
+          {
+            "all": [
+              {
+                "hidden": 8
+              },
+              {
+                "not": {
+                  "zone": "toll-ferrum-far",
+                  "who": "player"
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "wavesDone": true
+              },
+              {
+                "not": {
+                  "zone": "toll-ferrum-far",
+                  "who": "player"
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "time": 50
+              },
+              {
+                "not": {
+                  "zone": "toll-ferrum-far",
+                  "who": "player"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "end": true,
+      "waves": [
+        {
+          "at": 2,
+          "ships": {
+            "guard-chaser": 2
+          },
+          "from": "toll-ferrum-guards",
+          "attitude": "attack"
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "notoriety": 3
+    },
+    {
+      "radio": [
+        "kessel-br-bounty",
+        "vet-br-bounty",
+        "iri-br-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 4
+      }
+    }
+  ]
+}

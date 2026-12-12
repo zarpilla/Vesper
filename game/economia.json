@@ -11,8 +11,24 @@
     "beetle": 10,
     "cormorant": 14,
     "tortoise": 30,
-    "cantimplora": 60
+    "cantimplora": 60,
+    "hammer": 12,
+    "lammergeier": 14,
+    "rorqual": 45,
+    "tresorer": 50
   },
+  "_tankLater": "Després d'aquesta missió (la temporada 2, amb distàncies el triple de llargues), tots els dipòsits són més grans: la Vet els allarga (tasca 1190).",
+  "tankLater": { "after": "maw", "factor": 1.6 },
+  "_consequences": "El que deixen les decisions de la història (tasca 1197), mentre l'estat (`when`) valgui això: price, per quant es multiplica el preu de l'aigua en una estació («*», a totes les altres); homeFree, la part del dipòsit que a casa s'omple de franc; pay, l'aigua de més que dona una missió.",
+  "consequences": [
+    { "when": { "convoy": "seeds" }, "price": { "aqua-port": 0.7 } },
+    { "when": { "convoy": "filters" }, "homeFree": 0.7 },
+    { "when": { "treasurer": "share" }, "price": { "*": 0.8 } },
+    { "when": { "treasurer": "ice" }, "price": { "terra2-farms": 0.5 } },
+    { "when": { "treasurer": "sell" }, "pay": { "mission": "free-route", "water": 60 } }
+  ],
+  "_orbitFill": "El dipòsit de l'òrbita d'Aqua (world/aqua.json): només per a les naus grosses, que no poden baixar al port. Es paga al preu de «price», i s'omple en «seconds» si vas a menys de «maxSpeed» (m/s).",
+  "orbitFill": { "place": "aqua-tank", "price": "aqua-port", "ships": ["tortoise", "cantimplora", "rorqual", "tresorer"], "maxSpeed": 25, "seconds": 20 },
   "_burn": "Tones per quilòmetre volat. Amb càrrega (la fase té «load»), es multiplica per la càrrega. Amb el turbo es multiplica per «boost», i amb el creuer per «cruise» (tasca 1098: anar de pressa costa).",
   "burn": {
     "default": 0.22,
@@ -43,7 +59,11 @@
     "moll7": 1,
     "rovell": 1.2,
     "beacon": 1.3,
-    "village": { "value": 2, "after": { "kessel-tower": 1.4 } }
+    "village": { "value": 2, "after": { "kessel-tower": 1.4 } },
+    "aqua-port": 1.5,
+    "ferrum-mines": 1.6,
+    "terra2-farms": 1.8,
+    "fira": 1.3
   },
   "_jobs": "El que paga un encàrrec: base + per km de la ruta + si hi ha patrulles + si no t'han vist, i per l'escassetat de l'estació on es cobra (pay).",
   "jobs": {
@@ -61,7 +81,11 @@
       "moll7": 1,
       "rovell": 1.15,
       "beacon": 1.2,
-      "village": { "value": 1.6, "after": { "kessel-tower": 1.3 } }
+      "village": { "value": 1.6, "after": { "kessel-tower": 1.3 } },
+      "aqua-port": 1.4,
+      "ferrum-mines": 1.4,
+      "terra2-farms": 1.5,
+      "fira": 1.25
     }
   },
   "_dropWater": "Cada gota que trobes volant (descobertes.ts) dona aquesta aigua a la reserva, a més de servir per als pedaços de la Vet (tasca 1109: explorar també dona aigua).",
@@ -71,7 +95,8 @@
     "moll7": [{ "module": "tuned-engine", "cost": 18 }, { "module": "long-turbo", "cost": 22 }, { "module": "spare-cell", "cost": 20 }, { "module": "cargo-hooks", "cost": 15 }],
     "rovell": [{ "module": "rock-plating", "cost": 20 }, { "module": "new-ribs", "cost": 18 }, { "module": "quick-winch", "cost": 15 }, { "module": "fine-fins", "cost": 22 }],
     "beacon": [{ "module": "gyroscope", "cost": 22 }, { "module": "layered-shield", "cost": 28 }, { "module": "double-hook", "cost": 18 }, { "module": "lights-out", "cost": 30 }],
-    "village": [{ "module": "mint-shield", "cost": 35 }, { "module": "cold-turbo", "cost": 32 }]
+    "village": [{ "module": "mint-shield", "cost": 35 }, { "module": "cold-turbo", "cost": 32 }],
+    "fira": [{ "module": "false-bottom", "cost": 24 }]
   },
   "_paint": "Les pintures de les franges de cada nau teva: el que costa cada una (tornar a la de la Confraria, la primera, és de franc) i els colors (els noms, a ui.hangar.paint.names).",
   "paint": {

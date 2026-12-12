@@ -9,5 +9,7 @@
   "air": "The Stork is passing air to the pod",
   "observe": "The Owl is counting the guards",
   "fill": "They're filling your water tanks",
-  "pour": "Alena is unloading the water"
+  "pour": "Alena is unloading the water",
+  "board": "Boarding the ship",
+  "unplug": "Unplugging the Kessel's barrier"
 }

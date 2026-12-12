@@ -267,5 +267,207 @@
       "The crooked stick has character. And the Cormorant flies more with you than with me.",
       "Keep her, {callsign}. But if you touch the winch, I'll know."
     ]
+  },
+  "aqua-first": {
+    "lines": [
+      "Aqua port. Four years, and it still smells of salt.",
+      "Look at it: where the sea was, there are ships stranded. They dig the salt out by the tonne, and they make glass here too.",
+      "There's a trading table on the quay: salt and glass for grain, spare parts, whatever you bring. Not much fits in the Twin.",
+      "With the Canteen it is worth the trip: sixteen containers. But fill the tank first, it's a long way."
+    ]
+  },
+  "cantimplora-yours": {
+    "lines": [
+      "Listen. Now that the Dredge isn't blocking the maw, the Canteen doesn't need to circle Dock 7 all day.",
+      "I checked the hold: sixteen containers, and the hose still works. If someone with a good hand flies her, she's worth moving.",
+      "Today you fly the house. Salt, glass, grain: whatever's worth it. But the water in the hose goes to people first."
+    ],
+    "options": [
+      {
+        "text": "I'll look after her.",
+        "lines": [
+          "I know. That's why I'm lending her to you.",
+          "And mind the moorings: she doesn't brake like the Twin. At all."
+        ]
+      }
+    ]
+  },
+  "fira-first": {
+    "lines": [
+      "The Fair! Four years ago, this was four hulls and a barbecue. Look at it now: bunting.",
+      "Everyone comes here. The Guild, the miners, the Aqua port folk… and Kessel, who has to eat too.",
+      "They have everything, at a bad price. But they have everything. Check the trade table.",
+      "And check who's watching you. At the Fair, everyone's selling something. Information too."
+    ]
+  },
+  "corridors": {
+    "lines": [
+      "Listen to this. Without the maw, Kessel's changed trades: it's bought the corridors. The beams that pull ships from one port to the next.",
+      "Bought from whom? They didn't belong to anyone!",
+      "That's why they were cheap. Now there's a toll on every corridor, and whoever goes through leaves one crate in five. They call it a tithe.",
+      "And the long way round is thirty kilometres. So I've stretched the tanks on the whole fleet: they hold over half as much again.",
+      "And if you're in a big ship that can't land at Aqua port, there's an old tank in orbit that still runs. Come up to it slowly."
+    ],
+    "options": [
+      {
+        "text": "And nobody's stood up to them?",
+        "lines": [
+          "People are hungry, and paying one crate is easier than arguing. But at the Fair they've started talking about it."
+        ]
+      },
+      {
+        "text": "Then we'll go round.",
+        "lines": [
+          "Or straight through, without being seen. Let's start with a load of grain, and take it from there."
+        ]
+      }
+    ]
+  },
+  "salt-talk": {
+    "lines": [
+      "They say you got salt to Rust without paying the tithe. Nobody's talking about anything else at the trade table today.",
+      "If one ship gets through with salt, three Mules can. But not by sneaking: we need a road you can see from a distance.",
+      "There's a dead lighthouse at the Graveyard. Maybe it's time."
+    ]
+  },
+  "tithe-four": {
+    "lines": [
+      "News from the tolls: the tithe isn't one crate in five any more. It's one in four.",
+      "It's because of the lighthouse. What they lose on the free route, they take from whoever still uses the corridor.",
+      "Then let's have fewer people using it."
+    ]
+  },
+  "convoy-seeds": {
+    "lines": [
+      "The seeds are here! We've planted them in a stranded hold, in soil from Terra-2. Nothing grows in salt, but in the hold there's a broad bean poking its nose out.",
+      "From now on, water here is at house price for your ship."
+    ]
+  },
+  "convoy-filters": {
+    "lines": [
+      "New filters at Dock 7! We'd been breathing through the old ones for months, stitched up. Today I smelled bread, and there actually was some.",
+      "When you come home, we'll fill more of your tank for free. It's what we can do, and we're glad to."
+    ]
+  },
+  "yard": {
+    "lines": [
+      "Have you had a proper look at that hull? Ribs all there, and the train coupling's intact. We'll call it the Rorqual.",
+      "I'll do the work. You bring the materials: iron, glass and cloth. Deliver them here, in the Ships tab.",
+      "One more thing. Kessel sold us an old Hammer, no questions asked. If you ever need to get through where nobody's let through, it's here."
+    ],
+    "options": [
+      {
+        "text": "Why is the Fair helping us?",
+        "lines": [
+          "Because a fair with no roads is a warehouse. And we've got plenty of those."
+        ]
+      },
+      {
+        "text": "I'll bring things as I go.",
+        "lines": [
+          "No hurry. That hull's been waiting thirty years."
+        ]
+      }
+    ]
+  },
+  "barrier-moll": {
+    "lines": [
+      "Since you switched off the barrier, there's a queue to get in! Five ships from Rust this morning, and not one of them stopped at the toll.",
+      "I had to go and find the docking board. I hadn't used it in four years."
+    ]
+  },
+  "barrier-juana": {
+    "lines": [
+      "So you took out three generators. Everyone's told me about it, and there are more every time: they're up to seven.",
+      "With the Ferrum corridor free, we've got fruit here again. Here, an apple. And mind: they cost the same for everyone now."
+    ]
+  },
+  "wings": {
+    "lines": [
+      "I've finished the Lammergeier, the one from the Foam! It flies like a finger through butter, and it still has Kessel's colours: from a distance, nobody doubts it.",
+      "And we'll need it. For what you did to the barrier, there's a bounty on your ship. And the tithe's up to one crate in three.",
+      "When they do that, it means it hurts."
+    ],
+    "options": [
+      {
+        "text": "How much of a bounty?",
+        "lines": [
+          "Forty tonnes of water. Vet asked whether she could collect it herself.",
+          "I was only asking!"
+        ]
+      },
+      {
+        "text": "Then let's go where they least expect it.",
+        "lines": [
+          "Under the Dredge. Above the clouds. You know what I mean."
+        ]
+      }
+    ]
+  },
+  "treasurer-fira": {
+    "lines": [
+      "You've got Kessel's Treasurer moored at the Fair. We've hung bunting over it so it won't show.",
+      "It shows more than before.",
+      "True. But now it's pretty. Watch out at the tolls: they've doubled the guards, and they're not in the mood."
+    ]
+  },
+  "treasurer-juana": {
+    "lines": [
+      "There were thirteen crates of Rust spares in that ship's hold. They've come back to me with the labels still on.",
+      "Four years of collecting, and it was all in a drawer. They didn't even know what to do with it."
+    ]
+  },
+  "rorqual-built": {
+    "lines": [
+      "Finished. Come here, come here! Put your hand on this: that's the engine shaking. Not the hull. The hull isn't shaking at all.",
+      "Thirty years in the Graveyard, and now it'll do more work than all of us put together.",
+      "It pulls a row of containers behind it. Don't look back on the bends, it's scary."
+    ]
+  },
+  "free-moll": {
+    "lines": [
+      "The checkpoint outside has gone dark. I went out to look, just in case, and all I found was a cap.",
+      "I've hung it by the door. If anyone claims it, they can pay the tithe."
+    ]
+  },
+  "free-juana": {
+    "lines": [
+      "Salt, fruit and seeds, all in one morning, and nobody asked me for a single form. I had to sit down.",
+      "Now comes the hard part: getting along with each other."
+    ]
+  },
+  "free-port": {
+    "lines": [
+      "The Dredge is up there, stuck fast, with its head buried in the salt. At night you can see it from the quay, like a street lamp. The kids call it the Fly.",
+      "We lost a sea and got a street lamp. It's not fair, but it does give light."
+    ]
+  },
+  "ice-farms": {
+    "lines": [
+      "I bring the Treasurer's ice to the farms, and they walk me through three kitchens. In each one, they make me sit down.",
+      "They say water's half price for you here. And to come hungry."
+    ]
+  },
+  "helix-talk": {
+    "lines": [
+      "That radio call last night. It came from Helix, didn't it? Where they keep the Counting House.",
+      "It came from further down. And it wasn't a guard."
+    ],
+    "options": [
+      {
+        "text": "We have to go.",
+        "lines": [
+          "We will. But sleep first, and let Vet go over everything.",
+          "I've already gone over everything. Twice."
+        ]
+      },
+      {
+        "text": "What if it's a trap?",
+        "lines": [
+          "Then we'll go slowly.",
+          "When someone asks for help in that voice, it's not a trap. Or it's the best one I've ever heard."
+        ]
+      }
+    ]
   }
 }

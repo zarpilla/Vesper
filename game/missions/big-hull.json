@@ -1,0 +1,151 @@
+{
+  "id": "big-hull",
+  "season": "toll",
+  "number": 17,
+  "type": "story",
+  "station": "fira",
+  "meet": "graveyard-exit",
+  "call": [
+    "vet-bh-call"
+  ],
+  "presentation": {
+    "place": "rorqual-hull",
+    "size": 600
+  },
+  "start": {
+    "place": "graveyard-exit",
+    "facing": "rorqual-hull",
+    "radio": [
+      "vet-bh-hello",
+      "iri-bh-big"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "cantimplora"
+    ],
+    "needs": [
+      "strong-tow"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    },
+    {
+      "role": "helper",
+      "bot": "bru",
+      "joins": "tow",
+      "radio": [
+        "bru-bh-coming"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "hull",
+      "model": "rorqual-wreck",
+      "place": "rorqual-hull"
+    }
+  ],
+  "respawn": "graveyard-exit",
+  "difficulty": 4,
+  "phases": [
+    {
+      "id": "find",
+      "doneWhen": {
+        "zone": "rorqual-hull",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-bh-found",
+            "iri-bh-hook"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tow",
+      "tow": "hull",
+      "waves": [
+        {
+          "at": 14,
+          "ships": {
+            "guard-chaser": 2
+          },
+          "from": "graveyard-scavengers",
+          "attitude": "attack"
+        },
+        {
+          "at": 75,
+          "ships": {
+            "guard-chaser": 2
+          },
+          "from": "convoy-chase",
+          "attitude": "attack"
+        }
+      ],
+      "during": [
+        {
+          "at": 5,
+          "radio": [
+            "vet-bh-slow"
+          ],
+          "once": true
+        },
+        {
+          "at": 16,
+          "radio": [
+            "vet-bh-scavengers"
+          ],
+          "once": true
+        },
+        {
+          "at": 50,
+          "radio": [
+            "iri-bh-name"
+          ],
+          "once": true
+        },
+        {
+          "at": 77,
+          "radio": [
+            "bru-bh-more"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "fira-near",
+            "who": "player"
+          },
+          {
+            "towing": "hull"
+          }
+        ]
+      },
+      "end": true,
+      "towCruise": 130,
+      "cutTow": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-bh-welcome",
+        "vet-bh-build"
+      ]
+    },
+    {
+      "give": {
+        "merit": 4
+      }
+    }
+  ]
+}

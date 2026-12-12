@@ -6,6 +6,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { keepWeather, weather } from './desgast';
 import cantimploraUrl from '../../models/cantimplora.glb?url';
+import rorqualUrl from '../../models/rorqual.glb?url';
+import contenidorUrl from '../../models/contenidor.glb?url';
+import tresorerUrl from '../../models/tresorer.glb?url';
 import dragaUrl from '../../models/draga.glb?url';
 import estacioUrl from '../../models/estacio.glb?url';
 import farUrl from '../../models/far.glb?url';
@@ -32,7 +35,8 @@ import trencalosUrl from '../../models/trencalos.glb?url';
 
 const URLS = { gull: bessonaUrl, siphon: xucladoraUrl, siphonMother: xucladoraMareUrl, guard: guardaUrl, guardChaser: guardaEscarabatUrl, guardLeader: guardaMartellUrl, guardRam: guardaArietUrl,
   beacon: farUrl, cantimplora: cantimploraUrl, station: estacioUrl, draga: dragaUrl,
-  swift: falziaUrl, seed: llavorUrl, owl: mussolUrl, mule: mulaUrl, stork: cigonyaUrl, beetle: escarabatUrl, wasp: vespaUrl, tortoise: tortugaUrl, shipyard: drassanaUrl, tower: torreUrl, cormorant: corbUrl, rocks: roquesUrl, lammergeier: trencalosUrl };
+  swift: falziaUrl, seed: llavorUrl, owl: mussolUrl, mule: mulaUrl, stork: cigonyaUrl, beetle: escarabatUrl, wasp: vespaUrl, tortoise: tortugaUrl, shipyard: drassanaUrl, tower: torreUrl, cormorant: corbUrl, rocks: roquesUrl, lammergeier: trencalosUrl,
+  rorqual: rorqualUrl, container: contenidorUrl, tresorer: tresorerUrl };
 export type ModelName = keyof typeof URLS;
 
 const loaded = new Map<ModelName, THREE.Object3D>();
@@ -47,16 +51,26 @@ export function planetTex(name: string): THREE.Texture | null {
 }
 
 /**
- * Carrega els models i les textures. `progress` rep la part feta (de 0 a 1), pels bytes: cada fitxer compta el que pesa
+ * El que surt al menú: el far, les roques, la xucladora mare i els planetes que s'hi veuen. En una partida nova es
+ * carrega primer només això, i la resta mentre es llegeix el menú i es mira la intro (tasca 1094; vegeu `World.complete`).
+ */
+const FIRST: ModelName[] = ['rocks', 'beacon', 'siphonMother'];
+const FIRST_TEX = ['ferrum', 'ferrum-relleu', 'ferrum-llums', 'helix', 'lluna-tebia'];
+const texName = (path: string) => path.split('/').pop()!.replace(/\.(jpg|png)$/, '');
+
+/**
+ * Carrega els models i les textures que encara no hi són: tots, o (`first`) només els del menú. `progress` rep la part feta (de 0 a 1), pels bytes: cada fitxer compta el que pesa
  * quan se sap (els models ho diuen en començar a baixar; les textures, en acabar) i, fins llavors, `GUESS`.
  */
-export async function loadModels(progress?: (part: number) => void): Promise<void> {
+export async function loadModels(progress?: (part: number) => void, first = false): Promise<void> {
+  const texs = Object.entries(TEX_URLS).filter(([path]) => !textures.has(texName(path)) && (!first || FIRST_TEX.includes(texName(path))));
+  const names = (Object.keys(URLS) as ModelName[]).filter((n) => !loaded.has(n) && (!first || FIRST.includes(n)));
   // En compilar, els models es comprimeixen amb meshopt (build/comprimeix-glb.ts).
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const tl = new THREE.TextureLoader();
   const GUESS = 300_000;
   const parts = new Map<string, [number, number]>();
-  for (const url of [...Object.values(TEX_URLS), ...Object.values(URLS)]) parts.set(url, [0, GUESS]);
+  for (const url of [...texs.map(([, url]) => url), ...names.map((n) => URLS[n])]) parts.set(url, [0, GUESS]);
   const tell = (url: string, got: number, of: number) => {
     parts.set(url, [got, of]);
     let a = 0;
@@ -69,10 +83,10 @@ export async function loadModels(progress?: (part: number) => void): Promise<voi
     tell(url, of, of);
   };
   await Promise.all([
-    ...Object.entries(TEX_URLS).map(async ([path, url]) => {
+    ...texs.map(async ([path, url]) => {
       try {
         const t = await tl.loadAsync(url);
-        const name = path.split('/').pop()!.replace(/\.(jpg|png)$/, '');
+        const name = texName(path);
         if (!name.endsWith('-relleu')) t.colorSpace = THREE.SRGBColorSpace;
         t.anisotropy = Math.min(4, quality.startSpec.anisotropy);
         textures.set(name, t);
@@ -81,7 +95,7 @@ export async function loadModels(progress?: (part: number) => void): Promise<voi
       }
       done(url);
     }),
-    ...(Object.keys(URLS) as ModelName[]).map(async (name) => {
+    ...names.map(async (name) => {
       try {
         const gltf = await loader.loadAsync(URLS[name], (e) => e.total > 0 && tell(URLS[name], e.loaded, e.total));
         gltf.scene.traverse((o) => {
@@ -142,12 +156,15 @@ export function instance(name: ModelName, recolor: Record<string, THREE.ColorRep
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
     const m = mesh.material as THREE.MeshStandardMaterial;
-    const c = recolor[m.name];
+    // (`*`: tots els materials, enfosquits i tenyits d'aquest color: els bucs vells de la Fira)
+    const all = recolor['*'];
+    const c = recolor[m.name] ?? all;
     if (c === undefined) return;
     let copy = fresh.get(m) as THREE.MeshStandardMaterial | undefined;
     if (!copy) {
       copy = m.clone();
-      copy.color.set(c);
+      if (recolor[m.name] === undefined) copy.color.multiply(new THREE.Color(c)).multiplyScalar(1.6);
+      else copy.color.set(c);
       keepWeather(m, copy);
       fresh.set(m, copy);
     }

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vesper · Temporada 2, «El peatge» (esborrany)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#15112a;--bg2:#1d1838;--panel:#221c40;--ink:#ece8f6;--muted:#b3abcc;--line:#3a3264;--light:#7ef0d0;--draga:#e0564a;--lila:#a99cff;--or:#f2b36b;--sal:#e8e4f0;--ferro:#c8553d;--gra:#f2c94c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+.in{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px}
+em{color:var(--light);font-style:normal}
+.lead{font-size:19px;max-width:70ch}
+.note{color:var(--muted);font-size:15px}
+.kicker{font:600 13px/1 "IBM Plex Sans";letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px 8px}
+.card.rec{border-color:var(--light);box-shadow:0 0 0 1px var(--light) inset}
+.tag{display:inline-block;font:600 12px/1 "IBM Plex Sans";letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:4px;margin-bottom:10px;background:#2c2550;color:var(--muted)}
+.tag.si{background:#1f4a43;color:var(--light)}
+.tag.mig{background:#4a3a20;color:var(--or)}
+.tag.no{background:#4a2326;color:#ff8a7d}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Saira Condensed";font-size:17px;color:var(--muted);font-weight:500}
+td:first-child{font-weight:600}
+.map{background:#0b0918;border:1px solid var(--line);border-radius:10px;padding:8px}
+.map svg{display:block;width:100%;height:auto}
+.walk{border-left:2px solid var(--line);padding-left:20px;margin-left:6px}
+.walk .st{position:relative;margin-bottom:14px}
+.walk .st::before{content:"";position:absolute;left:-27px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--light)}
+.walk .st.gran::before{background:var(--draga);border-color:var(--draga)}
+.walk .st b{font-family:"Saira Condensed";font-size:18px;color:var(--light);margin-right:8px}
+.walk .st i{font-style:normal;color:var(--muted);font-size:14px}
+.q{background:var(--panel);border-left:3px solid var(--or);border-radius:6px;padding:12px 16px;margin-bottom:12px}
+.q b{color:var(--or)}
+code{font:14px "IBM Plex Mono",monospace;color:var(--lila)}
+@media (max-width:820px){.cols,.cols3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="band">
+<div class="in">
+<div class="kicker">Vesper · proposta · esborrany del 12 de desembre del 2026</div>
+<h1>Temporada 2 · «El peatge»</h1>
+<p class="lead" style="margin-top:16px">Sense la gola, la Draga ja no pot beure's l'aire de les llunes. La Kessel canvia de negoci: compra els
+<em>drets de pas</em> dels corredors de la Confraria i hi posa barreres. Qui vulgui portar sal d'Aqua, ferro de Ferrum o
+gra de Terra-2 ha de pagar-ne una part. La jugadora, l'Iri i la Vet obren rutes per on no n'hi ha, i fan córrer
+el comerç a la manera antiga: <em>una cosa per una altra</em>.</p>
+<p class="note">És el nom que ja tenia la temporada 2 a la <a href="idea-aire-kessel.html" style="color:var(--lila)">proposta
+original</a> («La Kessel tanca Vesper amb corredors de pagament. Cal obrir rutes per on no n'hi ha»). Aquí s'hi afegeixen
+el que has demanat: més mapa, Aqua, pilotar la Cantimplora i una nau encara més gran, economia d'intercanvi i missions
+d'escorta, transport, sabotatge i espionatge. Al final, el que ja hem decidit.</p>
+</div>
+</div>
+
+<div class="band alt">
+<div class="in">
+<div class="kicker">El món</div>
+<h2>Tres mons i el buit entremig</h2>
+<div class="cols">
+<div>
+<p>El mapa de la temporada 1 (Ferrum, la Tèbia, la Gris, Hèlix i Terra-2) fa uns <b>22 × 39 km</b>. La proposta és
+<b>no moure res</b> del que ja hi ha (totes les missions, els llocs i els circuits es queden on són) i afegir-hi
+<b>Aqua</b> molt lluny, a l'altra banda de Terra-2. El sistema passa a fer uns <b>65 × 70 km</b>: el triple de llarg i
+unes cinc vegades d'àrea. Si en vols més, Aqua es pot allunyar fins a 90 km sense canviar res més.</p>
+<p>Aqua és el planeta d'Aigua Verne: el mar que es va assecar, un desert de sal amb vaixells encallats, el port i la
+Canonada. Quatre anys després, el port d'Aqua viu de la sal i del vidre que en fan. <b>I sota la sal encara hi ha
+el glaç del mar vell.</b> Per això la Kessel hi porta la Draga, apedaçada: no a xuclar aire, sinó a <em>dragar</em>.
+<b>A Aqua s'hi aterra</b>, com a Alena, i no en un sol lloc: vegeu més avall.</p>
+<p>Entre els tres mons hi ha el buit, i el buit s'omple de llocs nous:</p>
+<ul>
+<li><b>La Fira</b>: un port franc fet amb buc vells lligats, a mig camí. Hi comercia tothom, la Kessel també. El
+centre de la temporada.</li>
+<li><b>El Cementiri</b>: el camp de naus mortes entre Ferrum i Aqua (de la guerra de preus d'abans). Peces, naus
+avariades per rescatar, i amagatalls.</li>
+<li><b>La Boira</b>: un núvol de pols de glaç a la ruta de Terra-2 a Aqua. El radar no hi veu res, ni el teu ni el
+seu. Ideal per a contraban i per perdre una patrulla.</li>
+<li><b>La Cua</b>: un estel que travessa el sistema amb la cua de glaç. Es mou: cada setmana de joc és en un altre
+lloc, i el seu glaç val molt.</li>
+<li><b>Els tres peatges</b>: les barreres de la Kessel als corredors (Terra-2–Ferrum, Terra-2–Aqua, Ferrum–Aqua).</li>
+<li><b>La Comptadoria</b>: l'estació de la Kessel prop d'Hèlix, on van a parar els peatges i on dorm el Tresorer, el
+seu supercarguer. Només s'hi entra un cop, a robar-lo (la temporada 3 ja és Hèlix).</li>
+</ul>
+</div>
+<div class="map">
+<svg viewBox="0 0 700 700" role="img" aria-label="Mapa del sistema de la temporada 2 vist des de dalt">
+<defs>
+<radialGradient id="boira"><stop offset="0" stop-color="#9fd8ff" stop-opacity=".35"/><stop offset="1" stop-color="#9fd8ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="cua" x1="0" x2="1"><stop offset="0" stop-color="#cfe9ff" stop-opacity="0"/><stop offset="1" stop-color="#cfe9ff" stop-opacity=".7"/></linearGradient>
+</defs>
+<rect width="700" height="700" fill="#0b0918"/>
+<!-- el mapa d'ara -->
+<rect x="444" y="40" width="216" height="390" fill="none" stroke="#7ef0d0" stroke-dasharray="5 5" stroke-opacity=".6"/>
+<text x="452" y="34" fill="#7ef0d0" font-size="12" font-family="IBM Plex Sans, sans-serif">el mapa de la temporada 1</text>
+<!-- corredors -->
+<g stroke-width="2" fill="none">
+<path d="M552 415 L468 208" stroke="#e0564a" stroke-opacity=".8"/>
+<path d="M552 415 Q330 470 80 630" stroke="#e0564a" stroke-opacity=".8"/>
+<path d="M468 208 Q230 330 80 630" stroke="#e0564a" stroke-opacity=".8"/>
+<path d="M552 415 L320 390 L80 630" stroke="#7ef0d0" stroke-dasharray="3 6"/>
+<path d="M468 208 L320 390" stroke="#7ef0d0" stroke-dasharray="3 6"/>
+</g>
+<!-- zones -->
+<circle cx="300" cy="575" r="70" fill="url(#boira)"/>
+<text x="268" y="580" fill="#9fd8ff" font-size="13" font-family="IBM Plex Sans, sans-serif">la Boira</text>
+<g fill="#8a8690">
+<circle cx="240" cy="320" r="2"/><circle cx="252" cy="333" r="1.5"/><circle cx="262" cy="318" r="2.5"/><circle cx="231" cy="338" r="1.5"/><circle cx="270" cy="340" r="2"/><circle cx="246" cy="350" r="1.5"/><circle cx="225" cy="324" r="1.5"/>
+</g>
+<text x="196" y="306" fill="#b3abcc" font-size="13" font-family="IBM Plex Sans, sans-serif">el Cementiri</text>
+<path d="M600 520 L655 560" stroke="url(#cua)" stroke-width="6"/>
+<circle cx="655" cy="560" r="4" fill="#fff"/>
+<text x="600" y="585" fill="#cfe9ff" font-size="13" font-family="IBM Plex Sans, sans-serif">la Cua (es mou)</text>
+<!-- planetes -->
+<circle cx="468" cy="208" r="24" fill="#b5653f"/><text x="400" y="200" fill="#ece8f6" font-size="14" font-family="IBM Plex Sans, sans-serif">Ferrum</text>
+<circle cx="519" cy="222" r="5" fill="#8a82b4"/>
+<circle cx="552" cy="164" r="4" fill="#7a7680"/>
+<circle cx="590" cy="110" r="36" fill="#d9705a"/><ellipse cx="590" cy="110" rx="70" ry="16" fill="none" stroke="#d9705a" stroke-opacity=".5"/><text x="606" y="70" fill="#ece8f6" font-size="14" font-family="IBM Plex Sans, sans-serif">Hèlix</text>
+<circle cx="552" cy="415" r="15" fill="#d2a466"/><text x="574" y="420" fill="#ece8f6" font-size="14" font-family="IBM Plex Sans, sans-serif">Terra-2</text>
+<circle cx="80" cy="630" r="22" fill="#e8e4f0"/><circle cx="80" cy="630" r="22" fill="none" stroke="#9fd8ff" stroke-opacity=".5" stroke-width="4"/><text x="40" y="676" fill="#ece8f6" font-size="14" font-family="IBM Plex Sans, sans-serif">Aqua</text>
+<!-- llocs -->
+<rect x="313" y="383" width="14" height="14" fill="#f2b36b" transform="rotate(45 320 390)"/><text x="336" y="380" fill="#f2b36b" font-size="14" font-family="IBM Plex Sans, sans-serif">la Fira</text>
+<circle cx="112" cy="604" r="6" fill="#e0564a"/><text x="122" y="598" fill="#e0564a" font-size="12" font-family="IBM Plex Sans, sans-serif">la Draga</text>
+<rect x="636" y="54" width="9" height="9" fill="#e0564a"/><text x="652" y="52" fill="#e0564a" font-size="12" font-family="IBM Plex Sans, sans-serif" text-anchor="end">la Comptadoria ▸</text>
+<g fill="#e0564a"><rect x="506" y="302" width="10" height="4"/><rect x="330" y="492" width="10" height="4"/><rect x="230" y="372" width="10" height="4"/></g>
+<text x="350" y="505" fill="#e0564a" font-size="12" font-family="IBM Plex Sans, sans-serif">peatge</text>
+<!-- escala -->
+<line x1="40" y1="40" x2="140" y2="40" stroke="#ece8f6"/><text x="40" y="58" fill="#b3abcc" font-size="12" font-family="IBM Plex Sans, sans-serif">10 km</text>
+<text x="40" y="96" fill="#e0564a" font-size="12" font-family="IBM Plex Sans, sans-serif">— corredor de la Kessel (ràpid, de pagament)</text>
+<text x="40" y="114" fill="#7ef0d0" font-size="12" font-family="IBM Plex Sans, sans-serif">··· ruta franca (lenta, cal obrir-la)</text>
+</svg>
+</div>
+</div>
+</div>
+</div>
+
+<div class="band">
+<div class="in">
+<div class="kicker">Aqua, de prop</div>
+<h2>Un planeta on s'aterra, amb el seu mapa</h2>
+<div class="cols">
+<div>
+<p>Com la superfície de la Tèbia (<code>game/surfaces/tebia.json</code>), però molt més gran: una regió d'uns
+<b>30 × 30 km</b> (la de la Tèbia en fa 4 de jugables) amb <b>diversos llocs on aterrar</b>. Es vola d'un a l'altre
+arran de la sal, i hi ha un <b>mapa de la superfície</b> (<code>Tab</code> a sota dels núvols): els llocs, les
+rutes, la Draga i les patrulles.</p>
+<ul>
+<li><b>El port d'Aqua</b>: el d'Aigua Verne, amb la grua, el panell del preu i els vaixells encallats. L'hangar i la
+taula de canvi d'Aqua.</li>
+<li><b>La Canonada</b>: la que surt a Aigua Verne, ara mig colgada. Una estació de bombament amb plataforma.</li>
+<li><b>Les salines</b>: on es fa la sal i el vidre. Feines de càrrega curtes, d'anar i tornar del port.</li>
+<li><b>El fons del mar</b>: el punt més baix, on la Draga draga la sal i treu el glaç. Gavarres que pugen a l'òrbita,
+guardes, i les torres de bombeig (com la torre de la Tèbia).</li>
+<li><b>El cementiri de vaixells</b>: els vaixells del mar vell, encallats a la sal. Amagatalls, peces i naus per
+rescatar, i un lloc per espiar la Draga de prop.</li>
+</ul>
+</div>
+<div>
+<p><b>Per què a Aqua primer.</b> La primera prova tècnica de la temporada pot ser aquí: Aqua a 65 km (l'origen
+flotant), baixar a la superfície gran (el terreny a trossos que es carreguen sols) i el mapa de la superfície. Si
+això funciona, la resta del mapa nou és «més del mateix».</p>
+<p><b>Ferrum i Terra-2 també</b>, amb el mateix sistema: a Ferrum, <b>les mines</b> (d'on surt el ferro), i a
+Terra-2, <b>les granges</b> (d'on surt el gra), cada un amb uns quants llocs on aterrar i el seu mapa. Només
+s'obren a la temporada 2: a la 1, aquests planetes es queden com ara, i no s'hi pot baixar.</p>
+<p class="note">El temps a la sal: cel blanc i baix, vent de sal (la visibilitat baixa, i les patrulles també hi
+veuen menys), i la nit, molt fosca, amb les llums de la Draga.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="band alt">
+<div class="in">
+<div class="kicker">Les distàncies</div>
+<h2>Que un viatge sigui un viatge (però no un tràmit)</h2>
+<div class="cols3">
+<div class="card"><h3>Ruta franca</h3><p>Volar a mà o amb el creuer (700 m/s; les naus grans, menys). De Terra-2 a Aqua, uns
+<b>90 s</b> amb una nau petita i <b>2–3 min</b> amb la Cantimplora. Passa per llocs (la Fira, la Boira, el
+Cementiri) i pot tenir topades. La primera vegada, cal obrir-la (missions dels fars).</p></div>
+<div class="card"><h3>Corredor de la Kessel</h3><p>Un raig de llum entre peatges que t'estira a <b>2.500 m/s</b>: el
+triple de ràpid. A la barrera et quiten una part de la càrrega (el <em>delme</em>, 1 de cada 5 caixes) i escanegen
+la bodega. Si portes contraban o tens notorietat, et paren.</p></div>
+<div class="card"><h3>Saltar-se'l</h3><p>Entrar al corredor després de la barrera, per les roques, o amb una nau de la
+Kessel (el Martell i el Trencalòs, que ja tens de la temporada 1) i fent veure que ets de casa. Si et descobreixen,
+control i persecució.</p></div>
+</div>
+</div>
+</div>
+
+<div class="band">
+<div class="in">
+<div class="kicker">L'economia</div>
+<h2>Una cosa per una altra</h2>
+<div class="cols">
+<div>
+<p><b>L'aigua es queda com ara</b>: és el combustible i la reserva amb què es millora (mòduls, pintures, pedaços,
+omplir el dipòsit), amb els mateixos preus per estació d'<code>economia.json</code>. El que hi afegim són els
+<b>materials</b>: cada lloc en produeix uns i en necessita uns altres, i a la <b>taula de canvi</b> de cada hangar
+es fa el tracte: «tres caixes de sal per una de ferro». Els materials també es poden canviar per aigua (i a
+l'inrevés), però l'intercanvi entre ells és on hi ha el negoci.</p>
+<ul>
+<li><b>Les proporcions es mouen.</b> Cada lloc té existències: el que hi portes en fa baixar el valor, i el que
+s'hi gasta el fa pujar. Cada dia de joc es refan una mica.</li>
+<li><b>Les notícies també.</b> Una tempesta a Ferrum, un peatge nou, una missió feta (si saboteges la Draga, el glaç
+d'Aqua torna a ser seu i el gra hi val menys)… La ràdio de l'estació ho explica.</li>
+<li><b>La càrrega pesa i es veu</b>: contenidors al ventre de la nau, més lenta i més cara de moure (com ara amb
+<code>load</code>). I es pot perdre: si et destrueixen, les caixes queden surant.</li>
+<li><b>Per a què serveix?</b> No per fer-se ric, sinó per <em>construir</em>: les peces del Rorqual (vegeu més
+avall), mòduls nous que només es fan amb materials, i sobretot tornar a fer viure el port d'Aqua i la Fira (els
+llocs creixen: més naus, més feines, més llum). I per aconseguir aigua on és cara.</li>
+</ul>
+</div>
+<div>
+<table>
+<tr><th>Lloc</th><th>Fa</th><th>Necessita</th></tr>
+<tr><td>Terra-2 (Moll 7 i les granges)</td><td>gra, llavors, teixit</td><td>ferro, vidre, aigua</td></tr>
+<tr><td>Ferrum (Rovell i les mines)</td><td>ferro, recanvis, coure</td><td>gra, sal (per conservar), aigua</td></tr>
+<tr><td>Aqua (el port)</td><td>sal, vidre, glaç del fons</td><td>gra, recanvis, teixit</td></tr>
+<tr><td>Alena i la Tèbia</td><td>aigua de núvol, molsa</td><td>vidre, recanvis</td></tr>
+<tr><td>La Fira</td><td>de tot una mica (a mal preu), naus de segona mà</td><td>glaç de la Cua, coses rares</td></tr>
+<tr><td>El Cementiri</td><td>peces, naus avariades</td><td>—</td></tr>
+<tr><td>Contraban</td><td colspan="2">filtres i cèl·lules de la Kessel: valen molt a tot arreu, però a la barrera t'ho
+prenen i guanyes notorietat. Es poden amagar amb el mòdul <b>doble fons</b>.</td></tr>
+</table>
+<p class="note" style="margin-top:12px">Set materials, no més: que es puguin recordar sense llibreta. El quadern té una
+pàgina amb el que has vist a cada lloc (i quan ho vas veure, perquè canvia).</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="band alt">
+<div class="in">
+<div class="kicker">Les naus grans</div>
+<h2>La Cantimplora, el Rorqual i el Tresorer</h2>
+<div class="cols">
+<div class="card rec">
+<span class="tag si">la Cantimplora</span>
+<h3>Pilotar la nau de l'Iri i la Vet</h3>
+<p>A la primera missió de la temporada, l'Iri et dona el pont: «Avui portes tu la casa». És lenta i pesant (gira a
+poc a poc, frena molt més tard, inèrcia de debò) i té <b>40 contenidors i 60 t d'aigua</b>.</p>
+<ul>
+<li><b>Porta una nau petita a sobre.</b> Pots aturar la Cantimplora, sortir amb la Bessona (o la que hi hagis
+amarrat), fer la feina i tornar a acoblar-te. És el cor de moltes missions: espiar o sabotejar amb la petita mentre
+la gran espera amagada a la Boira.</li>
+<li><b>La mànega</b>: ara ets tu qui la deixa anar i reposta les naus del comboi en vol (a l'inrevés de la
+temporada 1).</li>
+<li><b>No aterra</b>: s'amarra a fora de les estacions (com la Tortuga), i els remolcadors la desen.</li>
+<li>Càmera més lluny i una vista del pont (la cabina), amb l'Iri i la Vet al costat.</li>
+</ul>
+</div>
+<div class="card rec">
+<span class="tag mig">nau nova</span>
+<h3>El Rorqual</h3>
+<p>Una nau de càrrega enorme que <b>arrossega un tren de contenidors</b> (fins a dotze, de 10 caixes cada un),
+lligats amb cables. Més contenidors, més lenta i més difícil de girar: als revolts, el tren s'obre i cal
+pensar-hi.</p>
+<ul>
+<li><b>Es construeix</b>, no es troba: la Vet en troba el buc al Cementiri (missió 7), i cal portar-hi ferro de
+Ferrum, vidre d'Aqua i teixit de Terra-2. És l'objectiu de l'economia a mitja temporada.</li>
+<li>No cap enlloc: s'amarra a la Fira i a fora dels ports.</li>
+<li>És l'objectiu preferit de la Kessel: tallar-ne els cables (i quedar-se els contenidors). Defensar-lo és cosa del
+comboi.</li>
+</ul>
+<p class="note">El nom segueix el de la flota (animals): el rorqual és la balena més gran.</p>
+</div>
+</div>
+<div class="card rec" style="margin-top:20px">
+<span class="tag no">de la Kessel · robada</span>
+<h3>El Tresorer: el supercarguer de la Kessel</h3>
+<div class="cols">
+<div>
+<p>Una sola nau enorme, d'una peça: el carguer amb què la Kessel mou el que cobra als peatges. Al ventre hi porta
+el <b>supercontenidor</b>: un contenidor de la mida d'una estació petita, ple del delme de mig sistema.</p>
+<p>No es construeix ni es troba: <b>es roba</b>. A la missió «El ventre», entres a l'hangar de la Comptadoria amb una nau
+seva (el Martell o el Trencalòs), fent veure que ets de casa, i et n'emportes el Tresorer amb el supercontenidor
+dins. En sortir, el portes fins a la Fira amb tota la Kessel al darrere; allà es descarrega i
+<b>guanyem molts materials d'un cop</b> (el que ens havien pres, i més).</p>
+</div>
+<div>
+<ul>
+<li>És la nau més gran que es pilota: més que el Rorqual, i no s'articula (gira tota d'una peça, molt a poc a poc).</li>
+<li>És granat, amb el logo de la Kessel: la Vet el repinta (de franc) i des de llavors és nostre. Molta bodega,
+blindatge, cap arma.</li>
+<li>Després del robatori, la Kessel el vol recuperar: els caçadors de recompenses el busquen, i portar-lo per un
+corredor és demanar-ho.</li>
+</ul>
+<p class="note">Com la resta de la flota de la Kessel, no és un animal (Sentinella, Martell, Ariet…): és el que
+guarda els diners.</p>
+</div>
+</div>
+</div>
+<p class="note" style="margin-top:14px">I el <b>Trencalòs</b>, que a la temporada 1 es queda avariat a l'hangar «fins a la temporada 2»: la Vet
+l'acaba d'arreglar amb vidre d'Aqua (en falta el vidre!) i és la nau per espiar per sobre dels núvols d'Aqua i
+per passar els peatges fent veure que ets de la Kessel.</p>
+</div>
+</div>
+
+<div class="band">
+<div class="in">
+<div class="kicker">Les missions</div>
+<h2>Cinc oficis</h2>
+<div class="cols3">
+<div class="card"><h3>Transport</h3><p>Portar una càrrega d'un lloc a un altre: contra rellotge (el gra es fa malbé),
+fràgil (el vidre: cap xoc), grossa (amb el Rorqual) o de contraban (passar el peatge sense que l'escàner ho vegi).</p></div>
+<div class="card"><h3>Escorta</h3><p>Acompanyar un comboi que va pel seu compte (bots amb ruta). La Kessel no el
+destrueix: <b>el para</b> (raig paralitzant) i en talla els cables. Tu els treus els motors amb el fibló, els
+estires amb el remolc, els reposes l'escut amb la Cigonya o la mànega.</p></div>
+<div class="card"><h3>Sabotatge</h3><p>Apagar els generadors d'una barrera, canviar les balises perquè un comboi de la
+Kessel s'equivoqui de ruta, encallar la Draga al fons de sal, tallar l'antena de l'escàner. Com sempre: a les
+màquines.</p></div>
+<div class="card"><h3>Espionatge</h3><p>Nou. <b>Seguir</b> una nau de la Kessel sense que et vegi (prou a prop per no
+perdre-la, prou lluny per no entrar al seu con de visió); <b>escoltar</b> la ràdio d'una antena quedant-te a l'abast
+i amagat; <b>escanejar</b> una cosa uns segons; deixar-hi una <b>balisa</b>; o entrar a un peatge amb el Martell, a
+poc a poc i sense fer res estrany.</p></div>
+<div class="card"><h3>Rescat</h3><p>Naus avariades al Cementiri, tripulacions encallades a la sal d'Aqua, contenidors
+que la Kessel ha deixat surant. I tornar a encendre els fars de les rutes franques (cada far encès obre un tros
+de ruta).</p></div>
+<div class="card"><h3>I les de cada dia</h3><p>El generador d'encàrrecs (el dissenyador ja ho fa) treu feines de
+les rutes de comerç: «La Fira necessita 6 de sal abans de demà». Paguen en materials.</p></div>
+</div>
+<p style="margin-top:18px"><b>La Kessel continua molestant</b>, de tres maneres: <b>els peatges</b> (barreres,
+escàners, duaners que t'aturen i et miren la bodega), <b>la Draga</b> (ara a Aqua, dragant el fons de sal, amb les
+guardes i les xucladores reconvertides en gavarres de glaç) i <b>la notorietat</b>: com més els molestes, més
+controls a les rutes i, al final, una recompensa pel teu indicatiu, amb caçadors de la Fira que la volen cobrar.
+Els controls de la temporada 1 ja ho fan a petita escala.</p>
+<p><b>Mai disparem primer</b>, com sempre. Les de disparar (<code>armes</code>) són contra màquines: barreres,
+antenes, la Draga.</p>
+</div>
+</div>
+
+<div class="band alt">
+<div class="in">
+<div class="kicker">La història</div>
+<h2>Tretze missions (esbós)</h2>
+<div class="walk">
+<div class="st"><b>1 · Avui portes tu la casa</b>Pilotar la Cantimplora per primer cop, del Moll 7 a la Fira, amb la
+Bessona a sobre. A mig camí, el primer peatge acabat de posar: la Kessel us pren una caixa de cada cinc. <i>Nau gran,
+inèrcia, el peatge.</i></div>
+<div class="st"><b>2 · Sal</b>El primer viatge a Aqua. La Cantimplora es queda a l'òrbita i baixes amb la Bessona:
+travessar el cel blanc, aterrar al port i, d'allà, a les salines a carregar. <i>Aterrar a Aqua, el mapa de la
+superfície.</i></div>
+<div class="st"><b>3 · Sal per ferro</b>El primer tracte de la taula de canvi: la sal d'Aqua cap a Rovell, per la
+ruta llarga. <i>Comerç.</i></div>
+<div class="st"><b>4 · El far del Cementiri</b>Encendre el far apagat del Cementiri: la primera ruta franca.
+<i>Rescat, roques, obrir rutes.</i></div>
+<div class="st"><b>5 · Comboi</b>Escortar tres Mules de la Bru per la ruta nova. Els duaners les volen parar.
+<i>Escorta.</i></div>
+<div class="st"><b>6 · L'ombra</b>Al fons del mar d'Aqua, amagada entre els vaixells encallats, seguir una gavarra de
+glaç des de la Draga fins a on el porta. <i>Espionatge: seguir sense ser vista.</i> Ho descobreixes: el glaç d'Aqua
+el venen a Terra-2, al triple.</div>
+<div class="st"><b>7 · Un buc molt gros</b>La Vet troba el buc del Rorqual al Cementiri. Remolcar-lo amb la
+Cantimplora fins a la Fira. <i>Remolc gegant.</i> Comença la construcció (materials).</div>
+<div class="st"><b>8 · Doble fons</b>Passar filtres de contraban pel peatge de Terra-2, amb el Martell i fent veure
+que ets de la Kessel. <i>Infiltració.</i> Assaig del que vindrà.</div>
+<div class="st"><b>9 · La barrera</b>Apagar la barrera de Ferrum: tres generadors, amb canons. <i>Sabotatge, armes.</i>
+La Kessel respon: la teva notorietat salta i hi ha recompensa pel teu nom.</div>
+<div class="st"><b>10 · Per sobre dels núvols</b>Amb el Trencalòs arreglat, escoltar la ràdio de la Draga des de dalt
+dels núvols de sal d'Aqua. <i>Espionatge.</i> S'assabenten d'on guarden el delme: al ventre del Tresorer.</div>
+<div class="st gran"><b>11 · El ventre</b>Entrar a l'hangar de la Comptadoria amb una nau seva, aterrar al costat del
+Tresorer sense fer res estrany, pujar-hi i endur-te'l, amb el supercontenidor dins. Fugir fins a la Fira amb la Kessel
+al darrere (l'Iri i la Vet us cobreixen). <i>Infiltració, la nau més gran, fugida.</i> El botí: molts materials.</div>
+<div class="st"><b>12 · El Rorqual</b>Amb els materials del Tresorer s'acaba el Rorqual. El primer vol, amb dotze
+contenidors, de la Fira a Aqua. La Kessel li vol tallar els cables. <i>Nau gegant, comboi.</i></div>
+<div class="st gran"><b>13 · La ruta franca</b>Tothom alhora: la Cantimplora, el Rorqual, el Tresorer i el comboi
+passen per la ruta franca mentre tu, a la superfície d'Aqua, encalles la Draga a la sal. Sense el delme del Tresorer i
+amb la ruta oberta, els peatges ja no surten a compte. <i>El final de la temporada.</i> I a la ràdio, el primer
+missatge que ve d'Hèlix (temporada 3).</div>
+</div>
+<p class="note">Com a la temporada 1: és un viatge d'estació en estació (Moll 7 → la Fira → Aqua → …), amb encàrrecs a cada
+tauler i converses a la ràdio de l'estació. Els encàrrecs fets a mà (uns 12) presenten cada tipus de missió abans
+que el generador els repeteixi.</p>
+</div>
+</div>
+
+<div class="band">
+<div class="in">
+<div class="kicker">La part tècnica</div>
+<h2>Què cal tocar al motor</h2>
+<div class="cols">
+<div>
+<ul>
+<li><b>Origen flotant.</b> Ara la càmera veu fins a 80 km i tot va en coordenades absolutes. Amb Aqua a 60–70 km,
+cal moure el món perquè la nau sigui sempre a prop de (0,0,0) (si no, tremolors i ombres que ballen), i un
+<code>far</code> més llarg o profunditat logarítmica. <b>És el primer que caldria provar.</b></li>
+<li><b>Zones que es carreguen soles</b>: els models d'Aqua, la Fira i el Cementiri només quan t'hi acostes
+(<code>zones</code> de system.json ja ho separa).</li>
+<li><b>Física de nau gran</b> (inèrcia, temps de girar) i el tren de contenidors (cables, com el remolc d'ara).</li>
+<li><b>Nau dins de nau</b>: sortir i tornar a la Cantimplora en vol (la mànega ja és mig camí).</li>
+</ul>
+</div>
+<div>
+<ul>
+<li><b>Materials i taula de canvi</b>: un <code>game/comerc.json</code> (materials, què fa i què necessita cada lloc,
+com es refan) i una pestanya nova a l'hangar. L'aigua i <code>economia.json</code> es queden com són.</li>
+<li><b>Corredors</b>: un raig entre dos punts (com el raig d'aproximació, però llarg) i les barreres.</li>
+<li><b>Visió de les naus de la Kessel</b> per seguir-les: el con ja existeix (llanternes i guardes).</li>
+<li><b>La partida</b>: la temporada 2 continua la mateixa partida de la 1 (flota, llicències, mòduls, aigua,
+decisions com la d'en Sis). S'obre en acabar «La gola» i el final; no es pot començar directament.</li>
+<li><b>Superfícies grans</b>: el terreny de <code>superficie.ts</code> a trossos que es carreguen sols (30 × 30 km),
+diversos llocs d'aterrar per superfície, i un mapa de superfície.</li>
+<li>Models nous: Aqua (textura de sal i la superfície: el port, la Canonada, les salines, els vaixells
+encallats), la Fira, el Rorqual, el Tresorer i el supercontenidor, els peatges, les gavarres, la Comptadoria. Les superfícies de Ferrum (les mines) i
+Terra-2 (les granges). Fons d'hangar nous: la Fira, el port d'Aqua i l'hangar de la Comptadoria.</li>
+</ul>
+</div>
+</div>
+<p><b>Fet (branca <code>temporada-2-aqua</code>, 12 de desembre):</b> la prova a Aqua. Aqua és al sistema a 52 km de
+Terra-2, amb textura pròpia; s'hi baixa des de l'espai (només després de «La gola»), i la superfície de 30 × 30 km té
+el mar de sal en graons, vaixells encallats, la Canonada i tres llocs d'aterrar (el port, les salines i la bomba), amb
+el mapa de la superfície (Tab). L'origen flotant, a aquesta distància, no ha calgut: només el sol, que ara segueix la
+càmera. Després: el port d'Aqua és una estació amb hangar (fons de Blender); <b>la taula de canvi</b> (la pestanya Canvi:
+set materials, cada estació en fa uns i en vol uns altres, la diferència en aigua, i la bodega plena pesa); i <b>la
+Cantimplora pilotable</b> (l'Iri te la deixa al Moll 7 després de «La gola»). I les <b>missions 1–5</b> («Avui portes tu
+la casa», «Sal», «Sal per ferro», «El far del Cementiri» i «Comboi»), amb la Fira (estació amb hangar i taula de
+canvi), el primer peatge (el delme, 1 de cada 5 caixes) i el Cementiri amb el seu far: totes es fan senceres amb el
+pilot automàtic. Després: <b>la Bessona a bord de la Cantimplora</b> (la Cantimplora s'emporta una nau petita teva de
+l'estació; quieta a l'espai, G per sortir-ne, i hi tornes a poc a poc), <b>el corredor de la Kessel</b> (un raig del
+peatge fins a prop d'Aqua, a 2.500 m/s; el delme a la barrera, i colar-s'hi lluny de la barrera surt de franc),
+<b>la Boira</b> (el radar no hi veu, i les guardes et veuen de més a prop) i <b>la Cua</b> (un estel que fa la volta en 8
+setmanes de veritat; a la cua s'hi recull glaç). El fons del Moll 7, sense la Cantimplora quan és teva. Els altres
+dos corredors (Ferrum i Rovell, amb el seu peatge), <b>el contraban</b> (les cèl·lules de la Kessel: la Fira les ven,
+l'escàner del peatge les troba, el doble fons les amaga) i <b>la notorietat</b> (amb 2, els peatges t'aturen i envien
+les guardes; s'oblida en 2 dies). I <b>les superfícies de Ferrum i Terra-2</b>, obertes després de «La gola»: a
+Ferrum, les mines (l'estació, amb hangar), la fossa a cel obert (graons fins al fons) i la foneria, amb la cinta; a
+Terra-2, les granges (l'estació, amb hangar), els hivernacles i la Bassa, amb camps rodons regats i la canonada. Les
+dues estacions tenen taula de canvi (les mines fan ferro i recanvis; les granges, gra i teixit). I <b>el Rorqual i el
+Tresorer</b>: «Un buc molt gros» (remolcar el buc del Cementiri a la Fira), la drassana de la Fira (s'hi lliuren
+ferro, vidre i teixit i el Rorqual és teu, amb el tren de contenidors que estira el cable), la Comptadoria i «El
+ventre» (amb una nau de la Kessel, a poc a poc i sense turbo, les patrulles no et diuen res; pujar al Tresorer i fugir
+fins a la Fira). I <b>la resta de missions</b> (6, 8–10, 12 i 13): la Draga se'n va a Aqua després de «La gola»; seguir una gavarra
+que de tant en tant mira enrere; el peatge de Terra-2 amb el Martell; els generadors de la barrera de Ferrum (després,
+el corredor de Ferrum és franc, i surten <b>els caçadors de recompenses</b>, fins al final); escoltar la Draga des de
+sota; el primer vol del Rorqual, amb guardes que van a tallar l'últim cable; i el final: encallar la Draga a la draga de
+sal d'Aqua i el comboi per la ruta franca (després, cap peatge cobra; i el primer missatge d'Hèlix). Falta: un final
+de temporada com el de la 1 (la seqüència i els crèdits), veus (el joc
+encara no en té cap), models de Blender per al port i els vaixells, i trossos de terreny
+que es carreguin sols si les superfícies creixen més.</p>
+<p><b>Ordre proposat:</b> (1) <b>la prova, a Aqua</b>: origen flotant amb Aqua a 65 km, la superfície gran amb
+dos llocs d'aterrar i el mapa de superfície; (2) la Cantimplora pilotable; (3) materials i taula de canvi; (4) les
+missions 1–5; (5) la Fira, el Cementiri i les superfícies de Ferrum i Terra-2; (6) el Rorqual i el Tresorer; (7) la resta.</p>
+</div>
+</div>
+
+<div class="band alt">
+<div class="in">
+<div class="kicker">Decidit el 12 de desembre</div>
+<h2>El que ja està decidit</h2>
+<ul>
+<li><b>La mida</b>: la proposta (uns 65 × 70 km), sense moure res de la temporada 1.</li>
+<li><b>L'aigua</b>: com fins ara, combustible i reserva per millorar. Els materials s'hi afegeixen.</li>
+<li><b>La partida</b>: la temporada 2 continua la 1; no es pot començar directament.</li>
+<li><b>Aqua</b>: s'hi aterra, en diversos llocs, amb un mapa de la superfície. La primera prova es fa allà.</li>
+<li><b>Ferrum i Terra-2</b>: també tenen superfície (les mines i les granges), però només s'obren a la temporada 2.</li>
+<li><b>Verdant</b>: no surt a la temporada 2 (potser a la 3).</li>
+<li><b>Les naus grans</b>: el Rorqual (tren de contenidors) i una de sola enorme, de la Kessel, que es roba amb el
+supercontenidor: el Tresorer.</li>
+<li><b>La gent</b>: cap personatge nou, de moment.</li>
+</ul>
+</div>
+</div>
+
+</body>
+</html>

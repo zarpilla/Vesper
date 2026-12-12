@@ -150,7 +150,10 @@
   "places": {
     "moon-measure-1": "el punt de mesura 1",
     "moon-measure-2": "el punt de mesura 2",
-    "moon-measure-3": "el punt de mesura 3"
+    "moon-measure-3": "el punt de mesura 3",
+    "salt-patrol": "el punt de mesura d'Aqua",
+    "convoy-mid": "la ruta franca",
+    "graveyard-heart": "el cor del Cementiri"
   },
   "stations": {
     "moll7": {
@@ -233,6 +236,65 @@
           "Ja la tinc, la mesura. Paga la Confraria: l'aigua, a la reserva."
         ]
       }
+    },
+    "fira": {
+      "porta": {
+        "call": [
+          "La Fira a {callsign}: una caixa {to}. No és robada. Gairebé segur.",
+          "La Fira a {callsign}: un encàrrec {to}. Ja l'han regatejat tres vegades, a tu et toca portar-lo."
+        ],
+        "done": [
+          "La Fira: rebut, i sense regatejar. L'aigua, a la reserva."
+        ]
+      },
+      "aigua": {
+        "call": [
+          "La Fira a {callsign}: {carry} d'aigua {to}. Aquí en sobra, i allà no. Així funciona, una fira."
+        ],
+        "done": [
+          "La Fira: aigua rebuda. La teva part, a la reserva, {callsign}."
+        ]
+      },
+      "mesura": {
+        "call": [
+          "La Fira a {callsign}: volem penjar llums {aPlace}. Ens cal saber com està allò. Vas, mesures i tornes."
+        ],
+        "done": [
+          "La Fira: lectura rebuda. Hi penjarem els llums bons."
+        ]
+      }
+    },
+    "aqua-port": {
+      "porta": {
+        "call": [
+          "Port d'Aqua a {callsign}: un paquet {to}. Pesa poc, i fa olor de sal, com tot.",
+          "Port d'Aqua a {callsign}: vidre embolicat {to}. Si sona, malament."
+        ],
+        "done": [
+          "Port d'Aqua: rebut. L'aigua, a la reserva. Espolsa't la sal, en sortir."
+        ]
+      },
+      "aigua": {
+        "call": [
+          "Port d'Aqua a {callsign}: {carry} d'aigua {to}. Glaç fos d'aquí, abans que se l'endugui la Draga."
+        ],
+        "done": [
+          "Port d'Aqua: aigua descarregada. La teva part, a la reserva, {callsign}."
+        ]
+      },
+      "mesura": {
+        "call": [
+          "Port d'Aqua a {callsign}: des d'aquí baix només veiem blanc. Digues-nos com està {place}, i torna."
+        ],
+        "done": [
+          "Port d'Aqua: ja la tenim. Qui ho havia de dir, a dalt encara hi ha coses."
+        ]
+      }
     }
+  },
+  "surface": {
+    "leave": "Puja a l'espai",
+    "enter": "Baixa a la superfície: {planet}",
+    "land": "Aterra {station}"
   }
 }

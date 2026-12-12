@@ -1,0 +1,22 @@
+{
+  "title": "Els noms dels bucs",
+  "tagline": "La Fira vol penjar un llum per cada nau del Cementiri.",
+  "summary": "A cada nau del Cementiri hi vivia algú. La Fira vol penjar-hi un llum amb el seu nom, però els noms s'han esborrat. Vés al cor del Cementiri i a la vora, llegeix les plaques dels bucs, i torna amb la llista. Hi ha ferrallers.",
+  "objectives": {
+    "first": "Vés al cor del Cementiri i llegeix la placa del buc",
+    "second": "Vés a la vora del Cementiri i llegeix l'altra placa, sense que els ferrallers et vegin",
+    "home": "Torna a la Fira i aterra a la plataforma"
+  },
+  "actions": {
+    "first": "La Vet neteja la placa",
+    "second": "La Vet neteja la placa"
+  },
+  "radio": {
+    "fira-hn-call": "{callsign}, demà fem la nit dels llums. Un per cada nau del Cementiri. Però n'hi ha dues que no sabem com es deien.",
+    "fira-hn-hello": "Comença pel cor. És la més vella: la meva àvia hi venia sabates.",
+    "vet-hn-first": "Hi diu... «Margarida del Port». I a sota, amb ganivet: «i els gats». Ho apunto tot.",
+    "vet-hn-second": "«Tercera Esperança». I les altres dues?",
+    "iri-hn-quiet": "Les altres dues deuen ser per aquí. Va, portem-los els noms.",
+    "fira-hn-done": "La «Margarida» i la «Tercera». I els gats, també. Demà, tots tindran llum. Gràcies, {callsign}."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "_": "Temporada 2: la Comptadoria, l'estació de la Kessel prop d'Hèlix on van a parar els peatges i on dorm el Tresorer, el seu supercarguer. Un hangar enorme amb la boca cap al sistema (vegeu buildCounting a vol/src/fira.ts). Només s'hi entra un cop, a «El ventre».",
+  "places": {
+    "comptadoria-wide": {"pos": [2600, 1800, -8000], "radius": 900},
+    "comptadoria-interceptors": {"pos": [2752, 1900, -6207], "radius": 160}
+  },
+  "models": [{"type": "counting", "id": "comptadoria", "pos": [2600, 1800, -8000], "faces": [0, 1500, 0]}]
+}

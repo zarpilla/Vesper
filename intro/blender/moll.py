@@ -407,6 +407,10 @@ elif PLA == 'hangar':
     pv.posa((GX + 3.8, GY + 12.3, 0), math.radians(200))
     pv.rot('espatlla_e', (0.2, 0, 0.5)); pv.rot('colze_e', (-1.5, 0, 0))
     pp.arrel.location = (0, 500, 0)
+    # (temporada 2: si la Cantimplora la pilotes tu, el bressol és buit; només hi queden les potes)
+    if '--sense-cantimplora' in sys.argv:
+        for o in [cant] + list(cant.children_recursive):
+            o.hide_render = True
     CAM = [float(x) for x in sys.argv[sys.argv.index('--cam') + 1].split(',')] if '--cam' in sys.argv else [20, 26, 6.5, 15, 70, -5]
     mira(cam, tuple(CAM[:3]), tuple(CAM[3:6]))
     cam.data.lens = 24
@@ -424,7 +428,8 @@ if PLA == 'hangar':
         raise SystemExit
     d = os.path.join(C.OUT, 'hangar')
     os.makedirs(d, exist_ok=True)
-    scene.render.filepath = os.path.join(d, 'prova.png' if C.PROVA else 'moll7.png')
+    nom = 'moll7-sense' if '--sense-cantimplora' in sys.argv else 'moll7'
+    scene.render.filepath = os.path.join(d, f'prova_{nom}.png' if C.PROVA else f'{nom}.png')
     if not C.PROVA:
         scene.cycles.samples = 256
     scene.render.use_motion_blur = False

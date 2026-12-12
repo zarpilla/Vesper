@@ -24,9 +24,9 @@ export interface Problem {
 /** Les guardes i les naus de la Kessel que poden sortir en una onada (`Wave.ships`) o fer una ruta (`Mover.ship`). */
 export const KESSEL_SHIPS = ['guard', 'guard-sentry', 'guard-chaser', 'guard-leader', 'guard-ram', 'siphon'];
 /** Els models de les coses de la missió que el joc sap posar (`MissionObject.model`, `Target.model`). */
-export const OBJECT_MODELS = ['capsule', 'tank', 'depot', 'strongbox', 'sis', 'lammergeier-wreck'];
+export const OBJECT_MODELS = ['capsule', 'tank', 'depot', 'strongbox', 'sis', 'lammergeier-wreck', 'rorqual-wreck', 'tresorer', 'generator'];
 /** Les màquines de la Kessel que es poden destruir (`Target.model`): mai persones ni naus amb gent. */
-export const TARGET_MODELS = ['antenna', 'bomb'];
+export const TARGET_MODELS = ['antenna', 'bomb', 'generator'];
 
 // ─── Els textos ─────────────────────────────────────────────────────────────
 

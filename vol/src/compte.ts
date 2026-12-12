@@ -20,7 +20,7 @@ const ENDPOINT = import.meta.env.VITE_SAVE_URL || (import.meta.env.DEV ? 'http:/
  * El format de la partida: puja quan una versió d'abans ja no la sabria continuar sense perdre'n res (la temporada 2). Una
  * versió vella del joc no agafa ni trepitja una partida d'un format més nou.
  */
-const FORMAT = 1;
+const FORMAT = 2;
 /** Quant s'espera, després de desar al navegador, per pujar-la (diversos desats seguits, una pujada sola). */
 const WAIT_MS = 3000;
 /** En obrir la pàgina, quant s'espera el compte com a màxim: si triga més, es juga amb la d'aquí. */

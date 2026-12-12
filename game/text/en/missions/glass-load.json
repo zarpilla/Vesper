@@ -1,0 +1,18 @@
+{
+  "title": "Careful, Glass",
+  "tagline": "Windows for the Fair. In one piece, if possible.",
+  "summary": "Aqua port has made the Fair's windows: good glass, from salt sand. Take them along the free route and land at the Fair. The Kessel's about, and if your hull takes too many knocks, they'll arrive in bits.",
+  "objectives": {
+    "climb": "Climb into space with the glass",
+    "carry": "Take the glass to the free route, without taking too many hits",
+    "last": "Land at the Fair before they catch you"
+  },
+  "radio": {
+    "port-gl-call": "{callsign}, the Fair's windows are ready. Now they just have to get there. In one piece.",
+    "port-gl-hello": "They're wrapped in old cloth and good intentions. Climb gently.",
+    "port-gl-space": "You're up, and I didn't hear anything crack. Good sign.",
+    "vet-gl-broken": "Ouch. That sounded like a window. Let's try again: the port made a few spares.",
+    "vet-gl-hunters": "Two lanterns, coming in fast! Don't turn round: run for the bunting.",
+    "fira-gl-done": "All in one piece! Now we'll see who's coming. And they'll see us. The water's in your reserve."
+  }
+}

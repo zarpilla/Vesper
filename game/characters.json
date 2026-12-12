@@ -55,5 +55,20 @@
   },
   "gb": {
     "color": "#d99a8c"
+  },
+  "toll": {
+    "color": "#ff5a5a"
+  },
+  "fira": {
+    "color": "#ffb46b"
+  },
+  "port": {
+    "color": "#e8e4dc"
+  },
+  "hunter": {
+    "color": "#e0a03a"
+  },
+  "helix": {
+    "color": "#9ad0ff"
   }
 }

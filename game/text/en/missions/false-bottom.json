@@ -1,0 +1,30 @@
+{
+  "title": "False Bottom",
+  "summary": "Dock 7 is short of air filters, and the Fair has plenty: they're Kessel cells, and carrying them is contraband. At the Aqua toll, the scanner finds them. With a Hammer from the Fair, go through as if you were Kessel: slowly, no boost, and let them scan you.",
+  "tagline": "If you look like you belong, nobody checks the false bottom.",
+  "objectives": {
+    "go": "Fly to the Aqua toll, on the corridor",
+    "toll": "Go through the toll scanner pretending to be Kessel: slowly, no boost",
+    "deliver": "Take the filters to Dock 7"
+  },
+  "actions": {
+    "toll": "The scanner is checking the Hammer"
+  },
+  "radio": {
+    "iri-fb-call": "{callsign}, Dock 7 has run out of filters. The Fair has them, but they have to go through the toll. They'll lend you a Hammer. Are you up for it?",
+    "iri-fb-hello": "The filters are Kessel cells, and they're in the false bottom. The scanner would still see them: the trick is not to make it look too hard.",
+    "vet-fb-cells": "It's a rehearsal, right? If this works, one day we'll walk into their house.",
+    "iri-fb-kessel": "Remember: at the toll, you're Kessel. Kessel people are never in a hurry, and they don't wave.",
+    "vet-fb-slow": "Here we are. Ease off. Go through the ring, and while they scan you, don't even breathe.",
+    "toll-fb-hail": "Hammer, Aqua toll here. Go through the scanner. Manoeuvring speed.",
+    "toll-fb-scan": "Scanning... Hammer on duty. Cargo: company material.",
+    "toll-fb-pass": "All in order. Good service, Hammer.",
+    "vet-fb-breathe": "You can breathe now. On to Dock 7.",
+    "toll-fb-caught": "Hammer, you're not following protocol. Stop for inspection. Guards, intercept.",
+    "iri-fb-again": "They noticed. Get away, let them calm down, and go back more slowly.",
+    "moll-fb-welcome": "Dock 7 to Hammer... to a Hammer? Oh, it's you. Bring it in: everyone here's been coughing for days.",
+    "iri-fb-done": "Kessel filters, through their own toll, in one of their ships. Now we know we can get in.",
+    "vet-fb-lost": "They're the filters that got stopped at the checkpoint, you know? The very same. The Fair bought them off whoever took them.",
+    "vet-fb-saved": "The filters from Bru's Mule lasted ten days. There are a lot of people at Dock 7, and they all breathe."
+  }
+}

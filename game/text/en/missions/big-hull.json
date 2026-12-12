@@ -1,0 +1,29 @@
+{
+  "title": "A Very Big Hull",
+  "summary": "Vet has found an enormous hull in the Graveyard, from an old cargo ship: the head of a container train. She says she can rebuild it if we bring it to the Fair. Only the Canteen can haul it, and there are scrappers who want it too. Bru's coming to lend a hand.",
+  "tagline": "A dead whale in the Graveyard, and Vet sees a ship in it.",
+  "objectives": {
+    "find": "Go and find the big hull at the edge of the Graveyard",
+    "tow": "Haul the hull to the Fair ({how} to hook it). Scrappers will try to cut your cable: Bru puts them to sleep, and if it comes loose, hook it up again"
+  },
+  "objects": {
+    "hull": {
+      "name": "The big hull",
+      "phrase": "the hull"
+    }
+  },
+  "radio": {
+    "vet-bh-call": "{callsign}, bring the Canteen to the Graveyard. I've found something you won't believe.",
+    "vet-bh-hello": "Look at it: there, right by the exit. That's not a ship, it's a whale.",
+    "iri-bh-big": "That's the head of a cargo train. The kind that hauled twelve containers in one go.",
+    "vet-bh-found": "The hull's in one piece. The engines aren't, but the hull is. With iron, glass and cloth, I can rebuild it.",
+    "iri-bh-hook": "Hook it on the big cable, and take it slowly to the Fair.",
+    "vet-bh-slow": "Gentle on the bends: the hull weighs more than we do. The cruise still pulls, but slowly.",
+    "vet-bh-scavengers": "Scrappers! They're going for the cable: if they stay on it, they'll cut it. Swing wide, so they can't settle.",
+    "iri-bh-name": "If it ever flies, it needs a name. Rorqual: the biggest whale there is.",
+    "fira-bh-welcome": "Canteen, this is the Fair. What have you got back there? Leave it at the yard next door.",
+    "vet-bh-build": "It's at the Fair. Now, materials: iron from Ferrum, glass from Aqua and cloth from Terra-2. Bring them to me, and the Rorqual will fly.",
+    "bru-bh-coming": "Bru here, in the Beetle! You pull, I'll deal with the mosquitoes.",
+    "bru-bh-more": "Two more coming, from the Fair side! This hull must be worth more than the lot of us."
+  }
+}

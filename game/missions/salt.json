@@ -1,0 +1,194 @@
+{
+  "id": "salt",
+  "season": "toll",
+  "number": 12,
+  "type": "story",
+  "station": "fira",
+  "meet": "aqua-orbit",
+  "call": [
+    "iri-sa-call"
+  ],
+  "presentation": {
+    "place": "aqua",
+    "size": 3000
+  },
+  "start": {
+    "place": "aqua-orbit",
+    "facing": "aqua",
+    "radio": [
+      "iri-sa-hello",
+      "vet-sa-white"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "parked": [
+    {
+      "ship": "cantimplora",
+      "place": "aqua-orbit",
+      "facing": "aqua",
+      "near": "aqua-cantimplora",
+      "flight": {
+        "speed": 10,
+        "radius": 220
+      }
+    }
+  ],
+  "surface": {
+    "planet": "aqua",
+    "weather": "dry"
+  },
+  "respawn": "aqua-orbit",
+  "difficulty": 2,
+  "phases": [
+    {
+      "id": "descend",
+      "during": [
+        {
+          "when": {
+            "surface": "aqua"
+          },
+          "radio": [
+            "vet-sa-sky"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "surface": "aqua"
+      }
+    },
+    {
+      "id": "port",
+      "during": [
+        {
+          "at": 10,
+          "radio": [
+            "port-sa-hello"
+          ],
+          "once": true
+        },
+        {
+          "at": 50,
+          "radio": [
+            "iri-sa-map"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "village"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "port-sa-landed",
+            "port-sa-saltworks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saltworks",
+      "during": [
+        {
+          "at": 20,
+          "radio": [
+            "vet-sa-ships"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "aqua-saltworks"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "port-sa-load"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "action": "load",
+      "doneWhen": {
+        "landSurface": "aqua-saltworks",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "port-sa-loaded",
+            "iri-sa-up"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "climb",
+      "load": 1.3,
+      "doneWhen": {
+        "not": {
+          "surface": "aqua"
+        }
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-sa-out"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dock",
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 3
+      },
+      "end": true,
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "salt-patrol",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 7,
+          "radio": [
+            "iri-sa-patrol"
+          ],
+          "once": true
+        }
+      ],
+      "respawn": "aqua-cantimplora"
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "iri-sa-done",
+        "vet-sa-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3
+      }
+    }
+  ]
+}

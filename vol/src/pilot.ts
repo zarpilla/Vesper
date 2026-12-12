@@ -97,7 +97,8 @@ export class Pilot {
   aim: V3 | null = null;
   private hideSpot: { pos: V3; at: number } | null = null;
   private pulse = false;
-  private cruiseAsked = false;
+  /** Quan ha demanat el creuer per últim cop (si no l'hi han deixat posar, ho torna a provar al cap de 5 s). */
+  private cruiseAsked = -1e9;
 
   constructor(private readonly v: PilotView) {}
 
@@ -112,6 +113,9 @@ export class Pilot {
       return d ? { k: 'land', pos: d.pos, speed: 8 } : { k: 'wait' };
     }
     if (f.choice) return { k: 'wait' };
+    // (l'han enxampat: primer, sortir d'allà)
+    const out = m.mustLeave ? v.world.places[m.mustLeave] : undefined;
+    if (out) return { k: 'go', pos: v.player.pos.clone().add(v.player.pos.clone().sub(out.pos).setLength(out.radius * 1.5)) };
     // El remolc de la fase, si encara no és al cable: primer anar-lo a buscar.
     const o = v.tow && !v.tow.attached ? v.objects.get(v.tow.id) : undefined;
     if (o) return { k: 'attach', pos: o.obj.position };
@@ -221,6 +225,8 @@ export class Pilot {
     }
     if ('arrived' in c) {
       const s = v.mover(c.arrived);
+      // (una de la Kessel, la gavarra: seguir-la pel darrere, fora de la llanterna)
+      if (s && s.equip === 'draga') return { k: 'go', pos: s.pos.clone().addScaledVector(s.forward(), -900) };
       return s ? { k: 'escort', ship: s } : { k: 'wait' };
     }
     if ('surface' in c || 'landSurface' in c) {
@@ -331,6 +337,12 @@ export class Pilot {
     }
     // Les feines de sempre: tapar la xucladora que hi ha a l'abast, i disparar si es pot i hi ha un blanc davant.
     if (v.siphonInReach()) f.act = true;
+    const limit = this.limit();
+    if (limit !== null) {
+      f.boost = false;
+      f.cruise = p.cruising;
+      f.throttle = Math.min(f.throttle, this.gas(limit));
+    }
     this.fire(f);
     return f;
   }
@@ -404,6 +416,26 @@ export class Pilot {
       return null;
     }
     return { pos: d.path[0]!, speed: 20 };
+  }
+
+  /** El més ràpid que es pot anar aquí: disfressada davant d'una guarda, o en un lloc on córrer la delata (`faster`). */
+  private limit(): number | null {
+    const v = this.v, p = v.player.pos, f = v.mission && !v.mission.done ? v.mission.current : undefined;
+    if (!f) return null;
+    let n = Infinity;
+    if (f.disguise && this.enemies().some((s) => s.pos.distanceTo(p) < 600)) n = f.disguise - 4;
+    const walk = (c: Cond, place: string | null) => {
+      if ('any' in c) c.any.forEach((x) => walk(x, place));
+      else if ('all' in c) {
+        const z = c.all.find((x) => 'zone' in x);
+        c.all.forEach((x) => walk(x, z && 'zone' in z ? z.zone : place));
+      } else if ('faster' in c) {
+        const l = place ? v.world.places[place] : null;
+        if (!l || l.pos.distanceTo(p) < l.radius + 500) n = Math.min(n, c.faster * 0.8);
+      }
+    };
+    if (f.failWhen) walk(f.failWhen, null);
+    return n === Infinity ? null : n;
   }
 
   private free(a: V3, b: V3): boolean {
@@ -496,13 +528,12 @@ export class Pilot {
     const onRoute = !!route?.next && vmax > 1e5 && route.next.equals(to);
     f.boost = !onRoute ? s.dist > 700 && s.align > 0.985 && vmax > 1e5 : s.align > 0.985 && (route?.radius ?? 0) >= 12;
     if (onRoute) f.throttle = s.align > 0.9 ? 1 : Math.max(f.throttle, s.align > 0.5 ? 0.7 : 0);
-    // el creuer per anar lluny (un cop), i sortir-ne a prop
-    if (s.dist > 3000 && s.align > 0.95 && !p.cruising && !this.cruiseAsked) {
+    // el creuer per anar lluny (de tant en tant, per si no es pot: guardes a prop...), i sortir-ne a prop
+    if (s.dist > 3000 && s.align > 0.95 && !p.cruising && this.v.now - this.cruiseAsked > 5) {
       f.cruise = true;
-      this.cruiseAsked = true;
+      this.cruiseAsked = this.v.now;
     }
     if (p.cruising && s.dist < 1500) f.cruise = true;
-    if (s.dist < 1500) this.cruiseAsked = false;
   }
 
   /** Anar a un lloc i quedar-s'hi a dins, quieta (per a les mesures i les esperes). */

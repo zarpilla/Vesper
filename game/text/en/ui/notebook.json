@@ -67,5 +67,9 @@
   "wreckGot": "You rescued {ship} · it goes {station} for Vet to patch up · {n} of {total}",
   "wreckMark": "Wrecked ship",
   "wrecks": "Rescued ships · {n} of {total}",
-  "wrecksHint": "There are wrecked ships hidden around the world, often landed. Tow them to a station and they're yours."
+  "wrecksHint": "There are wrecked ships hidden around the world, often landed. Tow them to a station and they're yours.",
+  "storyAt": "On the board {station}.",
+  "storyHere": "You're in the right place: it's on the board here.",
+  "storyGo": "You've already accepted it: take off and go.",
+  "pending": "Still open"
 }
