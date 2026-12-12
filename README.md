@@ -401,3 +401,9 @@ minuts). Per això una missió que no s'acaba es torna a jugar un cop.
 4. Validar les missions amb un esquema, com fa `tools/validate.ts` amb els altres jocs.
 5. Més llocs on aterrar (la Lluna Tèbia, Hèlix); més sales de Blender.
 6. Que les decisions (en Sis, l'indicatiu, què t'endús) es notin a les missions següents.
+
+## Llicència
+
+© 2026 Mala Herba Soft. **Tots els drets reservats** ([LICENSE](LICENSE)): el codi es pot llegir, però no copiar,
+modificar ni redistribuir sense permís. Els components de tercers conserven la seva llicència
+([LLICENCIES.txt](vol/public/LLICENCIES.txt)).
