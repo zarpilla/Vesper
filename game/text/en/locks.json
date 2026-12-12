@@ -1,20 +1,20 @@
 {
   "draga": {
     "name": "The Dredge",
-    "why": "Kessel guards it closely: get near without a Brotherhood mission and they stop you and take your ship.",
-    "whyEnd": "Kessel says they've gone, but the Dredge is still guarded: get near and they stop you and take your ship.",
+    "why": "Kessel guards it closely: get near without a Guild mission and they stop you and take your ship.",
+    "whyEnd": "The Dredge is at Aqua now, patched up, and Kessel guards it: get near and they stop you and take your ship.",
     "how": "Story missions take you there, with a plan. To roam around it on your own you'd need a Kessel ship: nobody looks twice at theirs.",
-    "howEnd": "No mission takes you there now. To roam around it on your own you'd need a Kessel ship: nobody looks twice at theirs.",
-    "howAfter": "The Lammergeier is a Kessel ship, and it's yours now. Once Vet has fixed it (season 2), you'll roam around the Dredge unseen.",
+    "howEnd": "Story missions will take you there, with a plan. On your own, you need the Lammergeier.",
+    "howAfter": "The Lammergeier is a Kessel ship. Once Vet has fixed it, you'll roam around the Dredge unseen.",
     "prompt": "The Dredge · get closer and Kessel takes your ship",
     "promptEnd": "The Dredge · get closer and they take your ship",
     "passPrompt": "The Dredge · in the Lammergeier, they take you for one of theirs",
     "radio": {
       "vet-lk-draga-1": "Hey, that's the Dredge. Get close without a plan and Kessel takes the ship. And I fixed that ship myself.",
       "iri-lk-draga-2": "We'll come back, with a mission and a plan. To roam around it our own way we'd need a Kessel ship: nobody looks at theirs.",
-      "vet-lk-draga-end-1": "The Dredge. Kessel says they've gone, but someone's still guarding it. Keep away, or they'll take the ship.",
-      "iri-lk-draga-end-2": "Nothing left for us here. To roam around it we'd need a Kessel ship: nobody looks at theirs.",
-      "kessel-lk-draga": "Brotherhood vessel: you are inside the Dredge zone. Cut your engines. Your vessel now belongs to Kessel. Thank you for your cooperation.",
+      "vet-lk-draga-end-1": "The Dredge, patched up. Kessel's guarding it: keep away, or they'll take the ship.",
+      "iri-lk-draga-end-2": "We'll be back, but with a plan. To roam around it we'd need a Kessel ship: nobody looks at theirs.",
+      "kessel-lk-draga": "Guild vessel: you are inside the Dredge zone. Cut your engines. Your vessel now belongs to Kessel. Thank you for your cooperation.",
       "vet-lk-draga-pass": "In the Lammergeier they take us for one of theirs. Don't wave at anyone."
     },
     "open": "The Dredge is stuck fast, its head buried in Aqua's salt. Get as close as you like: it doesn't stop anyone any more."
@@ -24,7 +24,7 @@
     "state": "Guarded",
     "why": "Kessel has put patrols with lanterns there. If they see you, they call it in and hunt you; if they destroy you, they take your ship.",
     "how": "In the Owl (matte and dark) the lanterns barely see you: you tiptoe through. In any other ship, keep rocks between you; if they see you, run for a station.",
-    "howAfter": "After «The Pass» there are fewer patrols. In the Owl you still tiptoe through.",
+    "howAfter": "After “The Pass” there are fewer patrols. In the Owl you still tiptoe through.",
     "prompt": "Grey Moon reef · patrols with lanterns: hide among the rocks",
     "passPrompt": "Grey Moon reef · in the Owl, the lanterns barely see you",
     "radio": {
@@ -51,7 +51,7 @@
     "open": "You have the atmosphere shield: fit it in the hangar and Helix will let you through.",
     "radio": {
       "vet-lk-helix-1": "Feel that? Helix's atmosphere. It's so thick here it spits us out like a pip.",
-      "iri-lk-helix-2": "We won't get in without an atmosphere shield. The old Brotherhood made them: the Rubble corner, on the Tepid Moon, keeps one.",
+      "iri-lk-helix-2": "We won't get in without an atmosphere shield. The old Guild made them: the Rubble corner, on the Tepid Moon, keeps one.",
       "vet-lk-helix-pass": "Atmosphere shield ready. Helix lets us through now. Hold on, it still blows.",
       "vet-lk-helix-open": "That's an atmosphere shield! Fit it in the hangar and Helix won't spit us out any more."
     }
@@ -69,8 +69,8 @@
   "tebia-surface": {
     "name": "The Tepid Moon's surface",
     "why": "The Tepid Moon's clouds won't let you see where to land.",
-    "how": "The people of Alena can guide you down to the village. Do «Water for Alena», on the Rust Station board.",
-    "prompt": "The clouds won't let you see where to land · do «Water for Alena» (Rust Station)",
+    "how": "The people of Alena can guide you down to the village. Do “Water for Alena”, on the Rust Station board.",
+    "prompt": "The clouds won't let you see where to land · do “Water for Alena” (Rust Station)",
     "open": "The Tepid Moon is open: Alena will guide you through the clouds.",
     "radio": {
       "vet-lk-tebia-1": "I wouldn't go down blind. Under those clouds you don't know where the ground is until you hit it.",
@@ -91,8 +91,8 @@
   "aqua-surface": {
     "name": "The surface of Aqua",
     "why": "There's nothing for us on Aqua yet: the job is the Dredge.",
-    "how": "Finish season 1 («The Maw»).",
-    "prompt": "It's not time to land on Aqua yet · finish «The Maw»",
+    "how": "Finish season 1 (“The Maw”).",
+    "prompt": "It's not time to land on Aqua yet · finish “The Maw”",
     "open": "Aqua is open now: you can land whenever you like.",
     "radio": {
       "iri-lk-aqua-1": "Aqua. Four years since I saw it this close.",
@@ -102,24 +102,24 @@
   },
   "ferrum-surface": {
     "name": "The surface of Ferrum",
-    "why": "No outsider lands at the mines: the Kessel holds the permits, and while the Dredge drinks, they're in charge.",
-    "how": "Finish season 1 («The Maw»).",
-    "prompt": "It's not time to land on Ferrum yet · finish «The Maw»",
+    "why": "No outsider lands at the mines: Kessel holds the permits, and while the Dredge drinks, they're in charge.",
+    "how": "Finish season 1 (“The Maw”).",
+    "prompt": "It's not time to land on Ferrum yet · finish “The Maw”",
     "open": "Ferrum is open now: you can land at the mines whenever you like.",
     "radio": {
-      "iri-lk-ferrum-1": "The mines are down there. I've never been: the Kessel won't let anyone land.",
+      "iri-lk-ferrum-1": "The mines are down there. I've never been: Kessel won't let anyone land.",
       "vet-lk-ferrum-2": "Don't even try. The Dredge first; then we'll see who runs Ferrum."
     }
   },
   "terra2-surface": {
     "name": "The surface of Terra-2",
-    "why": "The farms buy their water from the Kessel and want no trouble: nobody from the Brotherhood lands there.",
-    "how": "Finish season 1 («The Maw»).",
-    "prompt": "It's not time to land on Terra-2 yet · finish «The Maw»",
+    "why": "The farms buy their water from Kessel and want no trouble: nobody from the Guild lands there.",
+    "how": "Finish season 1 (“The Maw”).",
+    "prompt": "It's not time to land on Terra-2 yet · finish “The Maw”",
     "open": "Terra-2 is open now: you can land at the farms whenever you like.",
     "radio": {
       "iri-lk-terra2-1": "The farms. We see them from Dock 7 every day, and I've never once been down.",
-      "vet-lk-terra2-2": "They pay the Kessel for water: they don't want to see anyone from the Brotherhood. The Dredge first."
+      "vet-lk-terra2-2": "They pay Kessel for water: they don't want to see anyone from the Guild. The Dredge first."
     }
   },
   "graveyard-light": {

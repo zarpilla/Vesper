@@ -36,7 +36,7 @@
   },
   "_models": "El dipòsit de l'òrbita: les naus grosses, que no poden baixar al port, hi carreguen aigua (economia.json, orbitFill; tasca 1190).",
   "models": [
-    {"type": "tank", "id": "aqua-tank", "from": "aqua", "offset": [2750, 420, -560], "faces": "aqua"}
+    {"type": "tank", "id": "aqua-tank", "after": "maw", "from": "aqua", "offset": [2750, 420, -560], "faces": "aqua"}
   ],
   "rocks": [
     {"type": "cluster", "count": 34, "place": "shadow-rocks", "flatten": 0.6, "seed": 6161, "avoid": [{"place": "shadow-hide", "r": 70}], "big": {"chance": 0.4, "min": 16, "range": 22}, "small": {"min": 6, "range": 10}}

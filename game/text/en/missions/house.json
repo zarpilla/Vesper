@@ -17,15 +17,15 @@
     "iri-ho-brake": "If you want to stop, start braking now. No, now. You'll see.",
     "vet-ho-cruise": "With cruise we'll get there sooner. And burn more water. Your call: it's your first house.",
     "vet-ho-what": "Iri… what's that red ring in the middle of the corridor?",
-    "toll-ho-stop": "Guild vessel, this is the Aqua corridor toll. Kessel S.A. Stop inside the ring for scanning.",
+    "toll-ho-stop": "Guild vessel, this is the Aqua corridor toll. Kessel Corp. Stop inside the ring for scanning.",
     "iri-ho-toll": "A toll. On our corridor. Stop inside the ring, {callsign}: no arguments today.",
-    "toll-ho-scan": "Scanning hold. Do not move. Thank you for choosing Kessel S.A.",
+    "toll-ho-scan": "Scanning hold. Do not move. Thank you for choosing Kessel Corp.",
     "toll-ho-tithe": "Hold: grain. Corridor tithe, one in five: {tithe} crates. Have a nice trip.",
-    "vet-ho-angry": "They've kept our grain! With a \"thank you\" and everything!",
+    "vet-ho-angry": "They've kept our grain! With a “thank you” and everything!",
     "iri-ho-later": "We'll talk about it. Now, to the Fair.",
     "vet-ho-fair": "Look, there: the lights. Four old hulls, tied with cables, and everyone selling something.",
     "fira-ho-welcome": "Canteen, this is the Fair. Moor outside, the tugs will stow you. Welcome.",
-    "iri-ho-done": "Well flown, {callsign}. The house in one piece, and the grain delivered: we've kept two crates back, for you.",
-    "vet-ho-done": "Now, the hangar: swap them at the trade table and see what you get. If the Kessel doesn't take them first, that is."
+    "iri-ho-done": "Well flown, {callsign}. The house in one piece, and six crates delivered: the Fair can ask Kessel for the other two. Yours are in the hold.",
+    "vet-ho-done": "Now, the hangar: swap them at the trade table and see what you get. If Kessel doesn't take them first, that is."
   }
 }

@@ -1,7 +1,7 @@
 {
   "title": "The West Way",
   "tagline": "Where nobody is looking.",
-  "summary": "The Guild is moving its water-pump workshop from Rust Station to the Lighthouse, in two Mule loads. The Kessel has put lanterns on the usual route: load up at pad 2 and take the first load the west way, past where Capsule 7 got lost and through the rocks.",
+  "summary": "The Guild is moving its water-pump workshop from Rust Station to the Lighthouse, in two Mule loads. Kessel has put lanterns on the usual route: load up at pad 2 and take the first load the west way, past where Capsule 7 got lost and through the rocks.",
   "objectives": {
     "load": "Land on Rust's pad 2 and wait while they load you",
     "west": "Head west to where Capsule 7 got lost. There are lanterns on the usual route",
@@ -20,7 +20,7 @@
   },
   "radio": {
     "bru-wp-call": "{callsign}, Bru here. We're moving the water-pump workshop to the Lighthouse, and my Mule's in dry dock. Rust will lend you one. You in?",
-    "bru-wp-hello": "Two loads. Tools, seals, the old press. Nothing that belongs to the Kessel, but that doesn't mean they won't keep it.",
+    "bru-wp-hello": "Two loads. Tools, seals, the old press. Nothing that belongs to Kessel, but that doesn't mean they won't keep it.",
     "control-wp-lanterns": "Rust to {callsign}: two Kessel lanterns are circling halfway to the Lighthouse. The usual route, the Mule route.",
     "bru-wp-loaded": "Loaded. So, not the usual route. Where Capsule 7 got lost, there's a passage through the rocks that runs all the way to the Lighthouse. Go west.",
     "vet-wp-wide": "The lanterns are on your right. If one finds you, they'll come for you, and the Mule doesn't run. Swing wide.",
@@ -34,7 +34,7 @@
     "bru-wp-reloaded": "Last one. Through the usual rings, and fast, before the lanterns notice the passage is empty: I'm counting 40 seconds from the first ring to the last.",
     "bru-wp-late": "Too slow: the lanterns are already heading back to the route. Finish the job anyway, but I can't pay you today; if you want paying, try again from the board.",
     "mar-wp-last": "You're here! Hold still beside the Lighthouse, we'll unload.",
-    "mar-wp-done": "The pump workshop, all of it, at the Lighthouse. And the Kessel's still searching the west passage.",
+    "mar-wp-done": "The pump workshop, all of it, at the Lighthouse. And Kessel's still searching the west passage.",
     "bru-wp-done": "Two routes, and they haven't closed either one. Not yet."
   }
 }

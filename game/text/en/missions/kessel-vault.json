@@ -16,7 +16,7 @@
     "wreck-back": "Go back to the Foam for the ship. Iri is coming to help",
     "wreck": "Hook the Lammergeier onto your cable. Iri will keep the guards off you",
     "wreck-flee": "Run with the Lammergeier and hide among the rocks until they lose you",
-    "wreck-home": "Take the Lammergeier to Rovell"
+    "wreck-home": "Take the Lammergeier to Rust"
   },
   "actions": {
     "count": "Vet is counting the boxes"
@@ -55,14 +55,14 @@
     "iri-kv-there": "I can see it. It's bigger than the box, but it's ours if we're quick.",
     "kessel-kv-ship": "Alarm! They're taking the Lammergeier! All guards to the Lammergeier!",
     "vet-kv-wreck-heavy": "It weighs twice what the box did. Don't stop: Iri has your tail.",
-    "iri-kv-lost": "They can't see us now. Off to Rovell, nice and slow. Juana is waiting.",
+    "iri-kv-lost": "They can't see us now. Off to Rust, nice and slow. Juana is waiting.",
     "juana-kv-ship": "Good grief. Get it into the hangar, and don't let anyone outside see it.",
     "vet-kv-ship-what": "Plates missing, the glass smashed, engines dead. But it's no cargo ship: look at that ring.",
     "iri-kv-clouds": "Kessel built it to climb above the clouds and drink them from the top. If we ever get it flying, we'll go where nobody else can.",
     "vet-kv-ship-back": "Back to the Foam for the ship."
   },
   "after": {
-    "summary": "Kessel has left the system, but the rain bonds the investors paid for the Dredge with are still in the Foam, its depot in the belt, and there are still guards. First, without being seen, check how many crates there are. Then take one on the cable to the Ferrum lighthouse.",
+    "summary": "Kessel has left the moons, but the rain bonds the investors paid for the Dredge with are still in the Foam, its depot in the belt, and there are still guards. First, without being seen, check how many crates there are. Then take one on the cable to the Ferrum lighthouse.",
     "tagline": "The rain bonds, still in the Foam."
   }
 }

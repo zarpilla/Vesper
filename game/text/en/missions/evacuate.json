@@ -32,7 +32,7 @@
   "radio": {
     "control-ev-call": "Rust to {callsign}: three miners' pods in the belt, right on our doorstep, and a Kessel patrol heading their way. I need the Stork, now.",
     "control-ev-hello": "They've got air to dig, not to come home. Eight seconds of air each and they're off. The patrol, in 100 seconds.",
-    "vet-ev-order": "If they're found without air, they get «rescued»: Kessel air and a debt for life. You pick the order: plan your route before you set off.",
+    "vet-ev-order": "If they're found without air, they get “rescued”: Kessel air and a debt for life. You pick the order: plan your route before you set off.",
     "miner-ev-cap3": "Air in Three! Engines on, but we don't leave alone: a pod on its own is a target. We go together.",
     "miner-ev-cap4": "Four's breathing. Says they'll wait for you.",
     "miner-ev-cap5": "Five, full! Well, full... enough.",
@@ -51,6 +51,6 @@
     "miner-ev-anselm": "Anselm! You wait till you get here, I'll tell you what I think.",
     "control-ev-gone": "The lanterns are heading for the mine. They won't find anyone. Come home.",
     "miner-ev-thanks": "All four inside, pick included. Dinner's at Rust tonight, and you're paying, Anselm.",
-    "control-ev-done": "Pods inside and counted. Let the Kessel count rocks."
+    "control-ev-done": "Pods inside and counted. Let Kessel count rocks."
   }
 }

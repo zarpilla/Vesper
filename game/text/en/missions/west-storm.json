@@ -1,7 +1,7 @@
 {
   "title": "The West Storm",
   "tagline": "A storm, and someone lost in it.",
-  "summary": "A storm has blown up on the west side of the Ferrum belt, and Tomàs was inside it in the Lammergeier. The radio can't get through, but the scanner can: take the Cormorant, follow the signal, get Tomàs aboard and tow the Lammergeier to the Lighthouse approach. Careful: the Kessel has lanterns out there.",
+  "summary": "A storm has blown up on the west side of the Ferrum belt, and Tomàs was inside it in the Lammergeier. The radio can't get through, but the scanner can: take the Cormorant, follow the signal, get Tomàs aboard and tow the Lammergeier to the Lighthouse approach. Careful: Kessel has lanterns out there.",
   "objectives": {
     "search": "Find Tomàs's Lammergeier with the scanner and stay alongside for 12 seconds while he climbs into your ship. There are Kessel lanterns about: if they see you, they raise the alarm",
     "choose": "There's a Kessel pilot lost in the storm. Decide what you do",
@@ -25,14 +25,14 @@
       "question": "The Kessel pilot: what do you do?",
       "options": [
         "Go and get him, and take him to the Lighthouse",
-        "Switch your light on and lead the Kessel to him"
+        "Switch your light on and lead Kessel to him"
       ]
     }
   },
   "actions": {
     "search": "Tomàs climbs into your ship",
     "rescue": "The pilot climbs into your ship",
-    "lead": "The Kessel picks up their pilot"
+    "lead": "Kessel picks up their pilot"
   },
   "radio": {
     "mar-ws-call": "{callsign}, a storm has blown up on the west side of the belt, and Tomàs was inside it in the Lammergeier. I haven't heard him for twenty minutes.",
@@ -56,7 +56,7 @@
     "p3-ws-found": "We've got him. Alive. ...Guild: we didn't see you today. Get out of here.",
     "tomas-ws-breathe": "Light off. Now, my Lammergeier.",
     "mar-ws-home": "I can see you from the Lighthouse. Bring her to the approach: the soup's hot.",
-    "mar-ws-done-b": "The Kessel has their pilot, and I have mine. The storm didn't keep a thing today.",
+    "mar-ws-done-b": "Kessel has their pilot, and I have mine. The storm didn't keep a thing today.",
     "tomas-ws-done": "I owe you my life. And the Lammergeier too."
   }
 }

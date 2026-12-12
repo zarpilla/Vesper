@@ -1,10 +1,10 @@
 {
   "title": "Salt",
-  "summary": "Your first trip to Aqua. Iri takes the Canteen into orbit and you go down in a small ship: through the white sky, land at the port and, from there, at the saltworks to load salt. Then climb back up and dock with the Canteen, with the Kessel sniffing around in orbit.",
+  "summary": "Your first trip to Aqua. Iri takes the Canteen into orbit and you go down in a small ship: through the white sky, land at the port and, from there, at the saltworks to load salt. Then climb back up and dock with the Canteen, with Kessel sniffing around in orbit.",
   "tagline": "A sea with no water, and the salt it left behind.",
   "objectives": {
     "descend": "Go down to Aqua's surface",
-    "port": "Land at Aqua port (Tab: the surface map)",
+    "port": "Land at Aqua port: it's on the surface map",
     "saltworks": "Go to the saltworks and land there",
     "load": "Stay on the saltworks pad while they load you",
     "climb": "Climb back to space with the salt",
@@ -19,7 +19,7 @@
     "vet-sa-white": "Look at it. All white. Four years ago, that was sea.",
     "vet-sa-sky": "The sky's as white as the salt. Careful, you can't see where the ground ends.",
     "port-sa-hello": "Guild ship, this is Aqua port. We see you. Land on the quay, the big pad.",
-    "iri-sa-map": "If you get lost, Tab: there's the surface map. The port, the saltworks and the pump.",
+    "iri-sa-map": "If you get lost, open the map: it shows the port, the saltworks and the pump.",
     "port-sa-landed": "Welcome to the port. It's been a while since anyone from the Guild came.",
     "port-sa-saltworks": "The salt's at the saltworks, to the south. Land on the pad and we'll load you.",
     "vet-sa-ships": "Stranded ships, real ones, with masts and all. Someone should make them a museum.",

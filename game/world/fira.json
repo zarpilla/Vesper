@@ -1,7 +1,7 @@
 {
   "_": "Temporada 2: la Fira (el port franc fet amb bucs vells, a mig camí de Terra-2 i Aqua) i el primer peatge de la Kessel, al corredor de Terra-2 a Aqua. Tots dos es fan amb peces que ja hi ha (vegeu vol/src/fira.ts): la Fira crea fira, fira-pad1, fira-outside i fira-near; el peatge, toll-aqua, toll-aqua-before, toll-aqua-after i toll-aqua-guards.",
   "models": [
-    {"type": "fira", "id": "fira", "pos": [-16030, 1050, 24500], "faces": [5220, null, 13470]},
-    {"type": "toll", "id": "toll-aqua", "pos": [-4220, 2200, 18380], "faces": [-16030, 1050, 24500]}
+    {"type": "fira", "id": "fira", "after": "maw", "pos": [-16030, 1050, 24500], "faces": [5220, null, 13470]},
+    {"type": "toll", "id": "toll-aqua", "after": "maw", "pos": [-4220, 2200, 18380], "faces": [-16030, 1050, 24500]}
   ]
 }

@@ -1,7 +1,7 @@
 {
   "title": "The Barrier",
-  "summary": "The Ferrum toll, just outside Dock 7, takes the most: everything going to Rust passes through it. Three generators power its barrier and scanner. In an armed ship, knock them out and the Ferrum corridor will be free. But the Kessel won't forgive you.",
-  "tagline": "Three generators, one barrier, and your name on the Kessel's list.",
+  "summary": "The Ferrum toll, just outside Dock 7, takes the most: everything going to Rust passes through it. Three generators power its barrier and scanner. In an armed ship, knock them out and the Ferrum corridor will be free. But Kessel won't forgive you.",
+  "tagline": "Three generators, one barrier, and your name on Kessel's list.",
   "objectives": {
     "sabotage": "Destroy the three generators of the Ferrum toll barrier",
     "escape": "Get away: lose the guards and put distance between you and the toll"
@@ -20,7 +20,7 @@
     "toll-br-two": "Generator two out of service. The barrier won't hold!",
     "toll-br-down": "Ferrum barrier out of service. Repeat: barrier out of service. All units, pursue.",
     "iri-br-go": "It's down! Now get away: don't let them see you, and get clear of the toll.",
-    "kessel-br-bounty": "To all ships at the Fair. The Kessel is paying a bounty for the ship with callsign {callsign}. Intact, with a full hold.",
+    "kessel-br-bounty": "To all ships at the Fair. Kessel is paying a bounty for the ship with callsign {callsign}. Intact, with a full hold.",
     "vet-br-bounty": "They've put a price on us! There are people at the Fair who'll do it for the money. Watch out when you fly alone.",
     "iri-br-done": "But the Ferrum corridor is free now. From Dock 7 to Rust, without paying a thing. It was worth it."
   }

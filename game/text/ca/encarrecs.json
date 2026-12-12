@@ -276,7 +276,7 @@
       },
       "aigua": {
         "call": [
-          "Port d'Aqua a {callsign}: {carry} d'aigua {to}. Glaç fos d'aquí, abans que se l'endugui la Draga."
+          "Port d'Aqua a {callsign}: {carry} d'aigua {to}. Glaç fos d'aquí."
         ],
         "done": [
           "Port d'Aqua: aigua descarregada. La teva part, a la reserva, {callsign}."

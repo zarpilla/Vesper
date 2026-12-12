@@ -273,12 +273,12 @@
       "Aqua port. Four years, and it still smells of salt.",
       "Look at it: where the sea was, there are ships stranded. They dig the salt out by the tonne, and they make glass here too.",
       "There's a trading table on the quay: salt and glass for grain, spare parts, whatever you bring. Not much fits in the Twin.",
-      "With the Canteen it is worth the trip: sixteen containers. But fill the tank first, it's a long way."
+      "With the Mule it is worth the trip: six containers. But fill the tank first, it's a long way."
     ]
   },
   "cantimplora-yours": {
     "lines": [
-      "Listen. Now that the Dredge isn't blocking the maw, the Canteen doesn't need to circle Dock 7 all day.",
+      "Listen. Now that the Dredge has lost its maw, the Canteen doesn't need to circle Dock 7 all day.",
       "I checked the hold: sixteen containers, and the hose still works. If someone with a good hand flies her, she's worth moving.",
       "Today you fly the house. Salt, glass, grain: whatever's worth it. But the water in the hose goes to people first."
     ],
@@ -302,7 +302,7 @@
   },
   "corridors": {
     "lines": [
-      "Listen to this. Without the maw, Kessel's changed trades: it's bought the corridors. The beams that pull ships from one port to the next.",
+      "So they were leaving? Not very far. Without the maw, Kessel's changed trades: it's bought the corridors. The beams that pull ships from one port to the next.",
       "Bought from whom? They didn't belong to anyone!",
       "That's why they were cheap. Now there's a toll on every corridor, and whoever goes through leaves one crate in five. They call it a tithe.",
       "And the long way round is thirty kilometres. So I've stretched the tanks on the whole fleet: they hold over half as much again.",
@@ -325,7 +325,7 @@
   },
   "salt-talk": {
     "lines": [
-      "They say you got salt to Rust without paying the tithe. Nobody's talking about anything else at the trade table today.",
+      "They say you got salt here without paying the tithe. Nobody at Rust is talking about anything else today.",
       "If one ship gets through with salt, three Mules can. But not by sneaking: we need a road you can see from a distance.",
       "There's a dead lighthouse at the Graveyard. Maybe it's time."
     ]
@@ -341,6 +341,12 @@
     "lines": [
       "The seeds are here! We've planted them in a stranded hold, in soil from Terra-2. Nothing grows in salt, but in the hold there's a broad bean poking its nose out.",
       "From now on, water here is at house price for your ship."
+    ]
+  },
+  "convoy-filters-late": {
+    "lines": [
+      "Between the Mule's filters and the Hammer's, nobody's coughing any more.",
+      "When you come home, we'll fill more of your tank for free. It's what we can do, and we're glad to."
     ]
   },
   "convoy-filters": {
@@ -384,7 +390,7 @@
   },
   "wings": {
     "lines": [
-      "I've finished the Lammergeier, the one from the Foam! It flies like a finger through butter, and it still has Kessel's colours: from a distance, nobody doubts it.",
+      "I've finished the Lammergeier, that Kessel ship from out in the Foam! It flies like a finger through butter, and it still has their colours: from a distance, nobody doubts it.",
       "And we'll need it. For what you did to the barrier, there's a bounty on your ship. And the tithe's up to one crate in three.",
       "When they do that, it means it hurts."
     ],
@@ -426,7 +432,7 @@
   },
   "free-moll": {
     "lines": [
-      "The checkpoint outside has gone dark. I went out to look, just in case, and all I found was a cap.",
+      "The Aqua toll's gone dark too. I went out to look, just in case, and all I found was a cap.",
       "I've hung it by the door. If anyone claims it, they can pay the tithe."
     ]
   },

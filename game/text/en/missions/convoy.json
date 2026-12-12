@@ -24,12 +24,12 @@
     "iri-cv-done": "A free route, open, and people using it. Kessel won't like that one bit.",
     "toll-cv-split": "Checkpoint to Mules: we have two of you on the list. One stops right now, nicely. The other, we'll find.",
     "bru-cv-split": "They've got the two at the back! You can only cover one, {callsign}. The other will have to turn back. Say which.",
-    "bru-cv-seeds": "The seeds are with us. And the filters... the Kessel's got them. Go, they're still looking for us.",
-    "bru-cv-filters": "The filters are with us. And the seeds... the Kessel's got them. Go, they're still looking for us."
+    "bru-cv-seeds": "The seeds are with us. And the filters... Kessel's got them. Go, they're still looking for us.",
+    "bru-cv-filters": "The filters are with us. And the seeds... Kessel's got them. Go, they're still looking for us."
   },
   "choices": {
     "split": {
-      "question": "The Kessel is taking one Mule. Which do you stay with?",
+      "question": "Kessel is taking one Mule. Which do you stay with?",
       "options": [
         "The seeds: Aqua will make a garden of them",
         "The filters: Dock 7 is breathing through old ones"

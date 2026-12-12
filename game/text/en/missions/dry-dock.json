@@ -1,9 +1,9 @@
 {
   "title": "Dry Dock",
   "tagline": "A lot of water, little time, and a ship that doesn't run.",
-  "summary": "At Dock 7 the reserve pipe has burst. Take the Tortoise and fill her at the hose of the Cantimplora, which is parked at the holding point. Then pour the water into three emergency tanks floating outside the dock, in whatever order you like. The Tortoise doesn't fit inside the dock. Full, she won't go past 35 m/s, and the dock's pumps only last 180 seconds. If they run dry first, there's no pay.",
+  "summary": "At Dock 7 the reserve pipe has burst. Take the Tortoise and fill her at the hose of the Canteen, which is parked at the holding point. Then pour the water into three emergency tanks floating outside the dock, in whatever order you like. The Tortoise doesn't fit inside the dock. Full, she won't go past 35 m/s, and the dock's pumps only last 180 seconds. If they run dry first, there's no pay.",
   "objectives": {
-    "fill": "Go to the holding point and dock with the Cantimplora's hose: 10 seconds while she fills your tanks",
+    "fill": "Go to the holding point and dock with the Canteen's hose: 10 seconds while she fills your tanks",
     "pour": "Pour the water into the three tanks outside the dock (6 seconds at each, any order) within 180 seconds",
     "plug": "Come in along the rock lane, passing every ring below 30 m/s, and cover the dock's mouth for 10 seconds"
   },
@@ -22,13 +22,13 @@
     }
   },
   "actions": {
-    "fill": "The Cantimplora is filling your tanks",
+    "fill": "The Canteen is filling your tanks",
     "pour": "Pouring water into the tank",
     "plug": "Welding the mouth's seal"
   },
   "radio": {
     "moll-dd-call": "{callsign}, Dock 7 here. The reserve pipe has burst and we're running out of water. I need the Tortoise, and I need her now.",
-    "moll-dd-hello": "The Cantimplora is parked at the holding point, full to the brim. Fill up at her hose. And keep away from the mouth: the burst cracked our seal.",
+    "moll-dd-hello": "The Canteen is parked at the holding point, full to the brim. Fill up at her hose. And keep away from the mouth: the burst cracked our seal.",
     "vet-dd-hose": "A hose is never in a hurry, even if you are. Dock and let her work.",
     "moll-dd-full": "Full! There are three empty tanks outside the dock. The pumps last 180 seconds: I'm counting from now.",
     "vet-dd-heavy": "Full, she won't pass 35 and the turbo's dead. Plan the order before you turn.",

@@ -135,6 +135,7 @@
     ]
   },
   "aqua-port": {
+    "after": "maw",
     "place": "aqua",
     "near": "aqua",
     "pads": [],
@@ -148,6 +149,7 @@
     ]
   },
   "ferrum-mines": {
+    "after": "maw",
     "place": "ferrum",
     "near": "ferrum",
     "pads": [],
@@ -157,6 +159,7 @@
     "pad": [0.25, 0.70, 0.36]
   },
   "terra2-farms": {
+    "after": "maw",
     "place": "terra2",
     "near": "terra2",
     "pads": [],
@@ -166,6 +169,7 @@
     "pad": [0.25, 0.67, 0.36]
   },
   "fira": {
+    "after": "maw",
     "place": "fira",
     "near": "fira-near",
     "pads": ["fira-pad1"],

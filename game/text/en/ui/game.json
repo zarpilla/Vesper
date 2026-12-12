@@ -351,15 +351,15 @@
   },
   "water": {
     "hud": "Water",
-    "empty": "Out of water: the reserve engine is running, slow and with no boost or cruise. From the pause menu you can ask the Cantimplora to come and get you.",
+    "empty": "Out of water: the reserve engine is running, slow and with no boost or cruise. From the pause menu you can ask the Canteen to come and get you.",
     "noCruise": "No cruise with an empty tank",
     "paid": "Water earned",
     "reserve": "In the reserve",
-    "rescue": "Ask the Cantimplora to come and get me",
-    "rescueWhy": "Out of water: the Cantimplora takes you to the nearest station, free. You lose the job you were doing (and its cargo).",
-    "rescued": "The Cantimplora brought you {station}. You owe nothing; the job you were doing is lost.",
+    "rescue": "Ask the Canteen to come and get me",
+    "rescueWhy": "Out of water: the Canteen takes you to the nearest station, free. You lose the job you were doing (and its cargo).",
+    "rescued": "The Canteen brought you {station}. You owe nothing; the job you were doing is lost.",
     "warnLast": "Nearly dry, {callsign}! The nearest station is {station}, {km} km away.",
-    "rescuedFree": "The Cantimplora brought you {station}. You owe nothing."
+    "rescuedFree": "The Canteen brought you {station}. You owe nothing."
   },
   "lock": {
     "capture": "Kessel has seen you · leave the Dredge or they'll take your ship · {s}",
@@ -375,7 +375,7 @@
   "disguise": {
     "notKessel": "In this ship you won't pass for Kessel: they'll find you out",
     "slow": "Too fast! Kessel crews never rush: under {v} m/s, no boost",
-    "near": "Slowly, like the Kessel: under {v} m/s"
+    "near": "Slowly, like Kessel: under {v} m/s"
   },
   "carrier": {
     "out": "{how} to fly out in {ship} (the Canteen stays here)",
@@ -415,7 +415,7 @@
     "tank": "Aqua tank"
   },
   "train": {
-    "cut": "The Kessel has cut a cable! {n} containers left on the train"
+    "cut": "Kessel has cut a cable! {n} containers left on the train"
   },
   "leaveFirst": "They've caught you: get clear ({place}), let them calm down and go back in",
   "orbit": {

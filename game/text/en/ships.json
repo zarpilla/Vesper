@@ -23,7 +23,7 @@
   "tresorer": {
     "name": "Treasurer",
     "role": "Super-freighter",
-    "desc": "The Kessel's super-freighter, stolen from the Counting House: the ship that carried the toll of half the system. One huge armoured piece with a hold that fits everything. Turns very slowly. No weapons. Moors outside.",
+    "desc": "Kessel's super-freighter, stolen from the Counting House: the ship that carried the tithe of half the system. One huge armoured piece with a hold that fits everything. Turns very slowly. No weapons. Moors outside.",
     "withArticle": "the Treasurer"
   },
   "juana": {
@@ -92,13 +92,13 @@
   "lammergeier": {
     "name": "Lammergeier",
     "role": "High-altitude",
-    "desc": "Kessel's ship that climbs above the clouds: a teardrop hull, a ring that drinks the clouds' water from above, and two fans of vanes like a lammergeier's open wings. You dragged it out of the Foam, wrecked.",
+    "desc": "Kessel's ship that climbs above the clouds: a teardrop hull, a ring that drinks the clouds' water from above, and two fans of vanes like a lammergeier's open wings. It came out of the Foam as a wreck.",
     "withArticle": "the Lammergeier"
   },
   "hammer": {
     "name": "Hammer",
     "role": "Kessel's",
-    "desc": "A Kessel patrol leader, rescued as a wreck. Vet put a seat where the sensors used to be: it sees far and takes a lot of punishment.",
+    "desc": "An old Kessel patrol leader. Vet put a seat where the sensors used to be: it sees far and takes a lot of punishment.",
     "withArticle": "the Hammer"
   }
 }

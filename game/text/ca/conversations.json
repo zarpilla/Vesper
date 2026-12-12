@@ -154,7 +154,7 @@
   },
   "beacon-first": {
     "lines": [
-      "Benvinguda al far de Ferrum. Sóc la Mar, la farera. Aquí no hi ha gaire espai, però hi ha cafè.",
+      "Benvinguda al far de Ferrum. Soc la Mar, la farera. Aquí no hi ha gaire espai, però hi ha cafè.",
       "Mentre el far fa llum, els miners del cinturó saben tornar a casa. Si s'apaga, no."
     ]
   },
@@ -256,7 +256,7 @@
   },
   "tabs": {
     "lines": [
-      "I ara que ja voles amb nosaltres: al Quadern hi ha les feines que et demana la gent, i al Diari, totes les missions, les fetes i les que vénen.",
+      "I ara que ja voles amb nosaltres: al Quadern hi ha les feines que et demana la gent, i al Diari, totes les missions, les fetes i les que venen.",
       "El Mapa també el tens aquí. En vol, amb el Tab."
     ]
   },
@@ -273,12 +273,12 @@
       "El port d'Aqua. Quatre anys, i encara fa olor de sal.",
       "Mira-te'l: on hi havia el mar, ara hi ha vaixells encallats. La sal la treuen a pes, i el vidre també el fan aquí.",
       "Al moll tenen taula de canvi: sal i vidre per gra, recanvis, el que portis. A la Bessona hi cap ben poc.",
-      "Amb la Cantimplora sí que val la pena venir-hi: setze contenidors. Però primer omple el dipòsit, que és lluny."
+      "Amb la Mula sí que val la pena venir-hi: sis contenidors. Però primer omple el dipòsit, que és lluny."
     ]
   },
   "cantimplora-yours": {
     "lines": [
-      "Escolta. Ara que la Draga ja no ens tapa la gola, la Cantimplora no ha de fer voltes al Moll 7 tot el dia.",
+      "Escolta. Ara que la Draga no té gola, la Cantimplora no ha de fer voltes al Moll 7 tot el dia.",
       "He mirat la bodega: setze contenidors, i la mànega encara va. Si la porta algú amb mà, val la pena moure-la.",
       "Avui portes tu la casa. Sal, vidre, gra: el que valgui. Però l'aigua de la mànega, primer per a la gent."
     ],
@@ -302,7 +302,7 @@
   },
   "corridors": {
     "lines": [
-      "Escolta això. Sense la gola, la Kessel ha canviat de negoci: ha comprat els corredors. Els raigs que estiren les naus d'un port a l'altre.",
+      "Se n'anaven, deien? Doncs no gaire lluny. Sense la gola, la Kessel ha canviat de negoci: ha comprat els corredors. Els raigs que estiren les naus d'un port a l'altre.",
       "Comprat a qui? Si no eren de ningú!",
       "Per això li han sortit barats. Ara, a cada corredor hi ha un peatge, i qui hi passa deixa una caixa de cada cinc. En diuen delme.",
       "I per fora són trenta quilòmetres. Per això he allargat els dipòsits de tota la flota: ara hi cap més de la meitat més.",
@@ -325,7 +325,7 @@
   },
   "salt-talk": {
     "lines": [
-      "Diuen que has portat sal a Rovell sense pagar delme. Avui, a la taula de canvi, no es parla de res més.",
+      "Diuen que has portat sal fins aquí sense pagar delme. Avui a Rovell no es parla de res més.",
       "Si hi passa una nau amb sal, hi passen tres Mules. Però no d'amagat: cal un camí que es vegi de lluny.",
       "Al Cementiri hi ha un far apagat. Potser ja va sent hora."
     ]
@@ -341,6 +341,12 @@
     "lines": [
       "Han arribat les llavors! Les hem plantat en una bodega encallada, amb terra de Terra-2. A la sal no hi creix res, però a la bodega ja treu el nas una fava.",
       "D'ara endavant, per a la teva nau, l'aigua d'aquí va a preu de la casa."
+    ]
+  },
+  "convoy-filters-late": {
+    "lines": [
+      "Entre els de la Mula i els del Martell, ja no tus ningú.",
+      "Quan passis per casa, t'omplim més dipòsit de franc. És el que podem, i ho fem de gust."
     ]
   },
   "convoy-filters": {
@@ -379,12 +385,12 @@
   "barrier-juana": {
     "lines": [
       "Així que t'has carregat tres generadors. M'ho ha explicat tothom, i cada cop n'hi havia més: ja van per set.",
-      "Amb el corredor de Ferrum franc, aquí tornem a tenir fruita. Té, una poma. Compta, que ara valen per a tothom el mateix."
+      "Amb el corredor de Ferrum franc, aquí tornem a tenir fruita. Té, una poma. I compte: ara valen per a tothom el mateix."
     ]
   },
   "wings": {
     "lines": [
-      "He acabat el Trencalòs, el de l'Escuma! Vola fi com un dit a la mantega, i porta els colors de la Kessel: de lluny, ningú no en dubta.",
+      "He acabat el Trencalòs, aquella nau de la Kessel que hi havia a l'Escuma! Vola fi com un dit a la mantega, i encara en porta els colors: de lluny, ningú no en dubta.",
       "I ens farà falta. Pel que has fet a la barrera, ofereixen recompensa per la teva nau. I el delme ja és una caixa de cada tres.",
       "Quan fan això és que els fa mal."
     ],
@@ -426,7 +432,7 @@
   },
   "free-moll": {
     "lines": [
-      "El control d'aquí fora s'ha quedat a les fosques. He sortit a mirar, per si de cas, i només hi havia una gorra.",
+      "El peatge d'Aqua també s'ha quedat a les fosques. Hi he anat a mirar, per si de cas, i només hi havia una gorra.",
       "L'he penjada a l'entrada. Si algú la reclama, que pagui el delme."
     ]
   },

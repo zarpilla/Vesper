@@ -1,6 +1,6 @@
 {
   "title": "The Belly",
-  "summary": "The toll money ends up at the Counting House, the Kessel's station near Helix, in the belly of the Treasurer, their super-freighter. In a Hammer, pretending you're one of theirs, fly into the hangar, land next to the Treasurer, board it and take it to the Fair.",
+  "summary": "The tithe ends up at the Counting House, Kessel's station near Helix, in the belly of the Treasurer, their super-freighter. In a Kessel ship, pretending you're one of theirs, fly into the hangar, land next to the Treasurer, board it and take it to the Fair.",
   "tagline": "Walk in like you belong there, and walk out with the house.",
   "objectives": {
     "approach": "Approach the Counting House's mouth pretending to be Kessel: slowly, no boost",
@@ -19,24 +19,24 @@
     }
   },
   "radio": {
-    "iri-bl-call": "{callsign}, we've got it all: where the toll goes, and how to get in. The Fair will lend you a Hammer. See you near Helix.",
+    "iri-bl-call": "{callsign}, we've got it all: where the tithe goes, and how to get in. Take the Hammer or the Lammergeier: over there, both look like family. See you near Helix.",
     "iri-bl-hello": "The Counting House. Everything they took from you at the tolls is in there, in the Treasurer's belly.",
     "vet-bl-slow": "You're Kessel now. Kessel people are never in a hurry: slowly, no boost, and don't turn round to look.",
-    "kessel-bl-hail": "Hammer, this is the Counting House. Enter by the main mouth. Manoeuvring speed.",
-    "vet-bl-quiet": "See? Not a word. Keep it like that.",
+    "kessel-bl-hail": "Service ship, this is the Counting House. Enter by the main mouth. Manoeuvring speed.",
+    "vet-bl-quiet": "See? Not one question. Keep it like that.",
     "kessel-bl-caught": "Unidentified vessel at the Counting House. All units, intercept.",
     "iri-bl-again": "They've seen you. Go back, lose them and try again, slower.",
     "vet-bl-inside": "You're in. Look at it: the Treasurer. There's nowhere at the Fair to moor a thing like that.",
-    "iri-bl-board": "There's a pad next to it. Once you're down, climb aboard. Nobody's on it: the Kessel don't sleep there.",
+    "iri-bl-board": "There's a pad next to it. Once you're down, climb aboard. Nobody's on it: Kessel people don't sleep there.",
     "vet-bl-aboard": "You're in! Start it up. It's Kessel: they always start with the same button.",
     "kessel-bl-alarm": "Alert at the Counting House. The Treasurer is moving. Close the mouth. Repeat: the Treasurer is moving.",
     "vet-bl-out": "They can't close anything: the mouth's too big. Straight out, no hurry: in this hull, they can't touch you.",
     "iri-bl-coming": "I'm here. You get it out; I'll deal with the Hammers.",
     "iri-bl-more": "More of them. Don't worry: this hull can take whatever they throw.",
     "iri-bl-clear": "None left. Now, to the Fair: on cruise, if you can.",
-    "vet-bl-home": "With a full belly. The toll of half the system, on its way to the Fair.",
+    "vet-bl-home": "With a full belly. The tithe of half the system, on its way to the Fair.",
     "fira-bl-welcome": "Fair to... what is that? A Kessel Treasurer? At the Fair? Oh, my. Come in, come in.",
-    "vet-bl-belly": "Iron, glass and cloth: just enough to finish the Rorqual. The rest, the Fair's giving back to whoever it was taken from. Deliver them in the hangar, in the Ships tab!",
-    "iri-bl-done": "And the Treasurer's ours. The Kessel will want it back: from now on, don't even look at the corridor."
+    "vet-bl-belly": "Iron, glass and cloth, plenty for the Rorqual! If it still needs anything, deliver it in the hangar, in the Ships tab. The rest, the Fair's giving back to whoever it was taken from.",
+    "iri-bl-done": "And the Treasurer's ours. Kessel will want it back: from now on, don't even look at the corridor."
   }
 }

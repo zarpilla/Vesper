@@ -4,7 +4,7 @@
   "tagline": "Un mar sense aigua, i la sal que en queda.",
   "objectives": {
     "descend": "Baixa a la superfície d'Aqua",
-    "port": "Aterra al port d'Aqua (Tab: el mapa de la superfície)",
+    "port": "Aterra al port d'Aqua: surt al mapa de la superfície",
     "saltworks": "Vés a les salines i aterra-hi",
     "load": "Queda't a la plataforma de les salines mentre et carreguen",
     "climb": "Puja a l'espai amb la sal",
@@ -19,7 +19,7 @@
     "vet-sa-white": "Mira-la. Tota blanca. Fa quatre anys, allò era mar.",
     "vet-sa-sky": "El cel és blanc com la sal. Vés amb compte, que no es veu on s'acaba el terra.",
     "port-sa-hello": "Nau de la Confraria, aquí el port d'Aqua. Us veiem. Aterreu al moll, a la plataforma gran.",
-    "iri-sa-map": "Si et perds, Tab: hi ha el mapa de la superfície. El port, les salines i la bomba.",
+    "iri-sa-map": "Si et perds, obre el mapa: hi surten el port, les salines i la bomba.",
     "port-sa-landed": "Benvinguts al port. Fa temps que no ve ningú de la Confraria.",
     "port-sa-saltworks": "La sal és a les salines, al sud. Aterreu a la plataforma i us la carreguem.",
     "vet-sa-ships": "Vaixells encallats, d'aquells de veritat, amb pal i tot. Algú els hauria de fer un museu.",

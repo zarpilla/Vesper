@@ -1,6 +1,6 @@
 {
   "title": "Sal per ferro",
-  "summary": "La primera prova de comerç: vuit caixes de sal d'Aqua cap a l'Estació Rovell, on en volen per conservar el menjar. Per la ruta llarga, que pel corredor hi ha el peatge. Cinc són per a la Juana; les altres tres, a la taula de canvi de l'hangar, te les canvien per ferro. L'Iri t'acompanya.",
+  "summary": "La primera prova de comerç: sis caixes de sal d'Aqua cap a l'Estació Rovell, on en volen per conservar el menjar. Per la ruta llarga, que pel corredor hi ha el peatge. Tres són per a la Juana; les altres tres són per a tu: a la taula de canvi de l'hangar, te les canvien per ferro. L'Iri t'acompanya.",
   "tagline": "Una cosa per una altra, a la manera antiga.",
   "objectives": {
     "wide": "Rodeja el peatge de Rovell per fora, lluny de les guardes, fins a la fita",
@@ -9,14 +9,14 @@
   },
   "radio": {
     "iri-si-call": "{callsign}, la sal ja és a la Fira. Ara cal portar-la a Rovell. Porta una nau amb bodega, que jo vinc amb tu.",
-    "iri-si-hello": "Vuit caixes de sal a la bodega, i jo al costat. A Rovell en volen per conservar el menjar, i tenen ferro de sobres.",
+    "iri-si-hello": "Sis caixes de sal a la bodega, i jo al costat. A Rovell en volen per conservar el menjar, i tenen ferro de sobres.",
     "vet-si-long": "Per la ruta llarga. Que al peatge ja ens han pres prou gra.",
     "vet-si-toll": "Si vas en creuer, gastes més aigua però hi arribes abans. Allà tu.",
     "vet-si-ring": "Allà, l'anell: el peatge de Rovell, a la boca del corredor. Les guardes fan la ronda. Passa-hi lluny, que en creuer et veurien de seguida.",
     "iri-si-why": "Això és el que la Kessel vol tallar: que la gent canviï coses sense passar per caixa.",
     "vet-si-far": "Quan era la Confraria qui portava els fars, hi havia rutes franques per tot arreu. Ara n'hi ha una: la llarga.",
     "control-si-hello": "Rovell a {callsign}: us esperàvem. La Juana diu que porteu una cosa per a ella.",
-    "juana-si-salt": "Sal! Feia setmanes. Cinc caixes, per a l'estació. Les altres tres, vine a l'hangar: a la taula de canvi te les bescanvio per ferro.",
+    "juana-si-salt": "Sal! Feia setmanes. Tres caixes, per a l'estació. Les teves tres, vine a l'hangar: a la taula de canvi te les bescanvio per ferro.",
     "iri-si-done": "La primera ruta de comerç des de la guerra de preus. Sense delme.",
     "iri-si-rocks": "Roques. I llanternes: la Kessel també ha pensat en la ruta llarga. Passa d'una roca a l'altra, i no els donis l'esquena.",
     "iri-si-hurt": "T'han tocat massa, i portes la sal de mig Rovell. Enrere: ens refem i hi tornem."

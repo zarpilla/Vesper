@@ -25,25 +25,25 @@
   },
   "aqua-port": {
     "name": "Aqua port",
-    "from": "from Aqua port",
+    "from": "at Aqua port",
     "to": "to Aqua port",
     "the": "Aqua port"
   },
   "ferrum-mines": {
     "name": "Ferrum mines",
-    "from": "from the Ferrum mines",
+    "from": "at the Ferrum mines",
     "to": "to the Ferrum mines",
     "the": "the Ferrum mines"
   },
   "terra2-farms": {
     "name": "The farms",
-    "from": "from the farms",
+    "from": "at the farms",
     "to": "to the farms",
     "the": "the farms"
   },
   "fira": {
     "name": "The Fair",
-    "from": "from the Fair",
+    "from": "at the Fair",
     "to": "to the Fair",
     "the": "the Fair"
   }

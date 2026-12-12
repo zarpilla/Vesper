@@ -86,6 +86,7 @@
     {
       "type": "graveyard",
       "id": "graveyard",
+      "after": "maw",
       "pos": [
         -21500,
         -900,

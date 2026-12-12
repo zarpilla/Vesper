@@ -19,10 +19,10 @@
   "radio": {
     "bru-cl-call": "{callsign}, Bru here. I've got the Mule full of water for the Lighthouse, and Kessel has dumped an empty tank in the middle of the road. You've got the Beetle, haven't you?",
     "bru-cl-hello": "I've got a 75-second window to leave. Hook the tank and drag it to Capsule 7's corner, where it's in nobody's way.",
-    "kessel-cl-own": "Notice from Kessel S.A.: tank DK-40 is company property. Moving it will be noted in a report.",
+    "kessel-cl-own": "Notice from Kessel Corp.: tank DK-40 is company property. Moving it will be noted in a report.",
     "bru-cl-report": "Let them come and get it. From the corner, that's plenty.",
     "bru-cl-late": "Too late: the window's closed and the Guild won't pay for the delivery. Finish it anyway, the water has to get there; if you want paying, try again from the board.",
-    "control-cl-loose": "Rust to {callsign}: the old Lammergeier wreck, the one by Sis's signal, has come loose. Someone cut its cable. It's drifting towards the road.",
+    "control-cl-loose": "Rust to {callsign}: the old Lammergeier wreck, the one by Six's signal, has come loose. Someone cut its cable. It's drifting towards the road.",
     "bru-cl-gone": "And I've already left! The Mule doesn't stop quickly, {callsign}: either you get it out of the way, or I hit it. Get ahead of me.",
     "bru-cl-behind": "I can see you, up ahead. The Mule's slow, but she's moving.",
     "bru-cl-close": "I can see the wreck from here! Hurry!",

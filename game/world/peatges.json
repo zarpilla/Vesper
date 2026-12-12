@@ -16,7 +16,7 @@
     {"type": "cluster", "count": 60, "place": "salt-iron-rocks", "flatten": 0.5, "seed": 7171, "avoid": [{"place": "salt-iron-through", "r": 160}], "big": {"chance": 0.4, "min": 18, "range": 26}, "small": {"min": 6, "range": 12}}
   ],
   "models": [
-    {"type": "toll", "id": "toll-ferrum", "pos": [3426, 2589, 11616], "faces": [-1062, 282, 767]},
-    {"type": "toll", "id": "toll-rovell", "pos": [-4490, -281, 959], "faces": [-23959, 0, 16010]}
+    {"type": "toll", "id": "toll-ferrum", "after": "maw", "pos": [3426, 2589, 11616], "faces": [-1062, 282, 767]},
+    {"type": "toll", "id": "toll-rovell", "after": "maw", "pos": [-4490, -281, 959], "faces": [-23959, 0, 16010]}
   ]
 }

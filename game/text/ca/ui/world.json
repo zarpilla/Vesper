@@ -24,9 +24,9 @@
     "entering": "Entrant a l'atmosfera…",
     "objective": {
       "tebia": "Lluna Tèbia · aterra a la plataforma d'Alena",
-      "aqua": "Aqua · aterra al port, a les salines o a la Canonada (Tab: el mapa)",
-      "ferrum": "Ferrum · aterra a les mines, a la fossa o a la foneria (Tab: el mapa)",
-      "terra2": "Terra-2 · aterra a les granges, als hivernacles o a la Bassa (Tab: el mapa)"
+      "aqua": "Aqua · aterra al port, a les salines o a la Canonada (surten al mapa)",
+      "ferrum": "Ferrum · aterra a les mines, a la fossa o a la foneria (surten al mapa)",
+      "terra2": "Terra-2 · aterra a les granges, als hivernacles o a la Bassa (surten al mapa)"
     },
     "tripObjective": {
       "tebia": "Lluna Tèbia · {place} és a l'espai: puja per sortir-hi",
@@ -40,15 +40,15 @@
   "surface": {
     "village": "Alena",
     "takingOff": "Enlairant…",
-    "onPad": "A la plataforma d'Alena · W per enlairar-te · per tornar a l'espai, puja per sobre dels núvols",
-    "onGround": "A terra · W per enlairar-te",
+    "onPad": "A la plataforma d'Alena · dona gas per enlairar-te · per tornar a l'espai, puja per sobre dels núvols",
+    "onGround": "A terra · dona gas per enlairar-te",
     "outside": "Més enllà no: gira, o puja per tornar a l'espai",
     "hover": "Suspensió · altura {alt} m · vertical {vs} m/s · amunt/avall per pujar i baixar",
     "hoverNearPad": " · toca la plataforma a poc a poc",
-    "landHint": "Altura {alt} m · per aterrar, frena (S) i baixa a poc a poc",
+    "landHint": "Altura {alt} m · per aterrar, frena i baixa a poc a poc",
     "tower": "Torre de la Kessel",
     "toSpace": "{m} m fins a l'espai",
-    "onPadAt": "Aterrada: {place} · W per enlairar-te · per tornar a l'espai, puja amunt de tot",
+    "onPadAt": "Aterrada: {place} · dona gas per enlairar-te · per tornar a l'espai, puja amunt de tot",
     "pads": {
       "village": "Alena",
       "aqua-port": "Port d'Aqua",

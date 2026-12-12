@@ -24,9 +24,9 @@
     "entering": "Entering the atmosphere…",
     "objective": {
       "tebia": "Tepid Moon · land on the Alena pad",
-      "aqua": "Aqua · land at the port, the saltworks or the Pipeline (Tab: map)",
-      "ferrum": "Ferrum · land at the mines, the pit or the foundry (Tab: map)",
-      "terra2": "Terra-2 · land at the farms, the greenhouses or the Reservoir (Tab: map)"
+      "aqua": "Aqua · land at the port, the saltworks or the Pipeline (they're on the map)",
+      "ferrum": "Ferrum · land at the mines, the pit or the foundry (they're on the map)",
+      "terra2": "Terra-2 · land at the farms, the greenhouses or the Reservoir (they're on the map)"
     },
     "tripObjective": {
       "tebia": "Tepid Moon · {place} is out in space: climb to leave",
@@ -40,15 +40,15 @@
   "surface": {
     "village": "Alena",
     "takingOff": "Taking off…",
-    "onPad": "On the Alena pad · W to take off · to get back to space, climb above the clouds",
-    "onGround": "On the ground · W to take off",
+    "onPad": "On the Alena pad · throttle up to take off · to get back to space, climb above the clouds",
+    "onGround": "On the ground · throttle up to take off",
     "outside": "No further: turn round, or climb to get back to space",
     "hover": "Hover · altitude {alt} m · vertical {vs} m/s · up/down to climb and descend",
     "hoverNearPad": " · touch down on the pad gently",
-    "landHint": "Altitude {alt} m · to land, brake (S) and come down slowly",
+    "landHint": "Altitude {alt} m · to land, brake and come down slowly",
     "tower": "Kessel tower",
     "toSpace": "{m} m to space",
-    "onPadAt": "Landed: {place} · W to take off · to get back to space, climb all the way up",
+    "onPadAt": "Landed: {place} · throttle up to take off · to get back to space, climb all the way up",
     "pads": {
       "village": "Alena",
       "aqua-port": "Aqua port",

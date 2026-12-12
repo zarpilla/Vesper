@@ -170,13 +170,17 @@
       "_": "La primera vegada a l'hangar de la Fira (temporada 2).",
       "id": "fira-first",
       "at": "fira",
+      "when": {
+        "done": "maw"
+      },
       "node": "fira-first"
     },
     {
       "id": "salt-talk",
-      "at": "fira",
+      "at": "rovell",
       "when": {
-        "done": "salt-iron"
+        "done": "salt-iron",
+        "before": "graveyard-light"
       },
       "node": "salt-talk"
     },
@@ -200,6 +204,7 @@
       "node": "convoy-seeds"
     },
     {
+      "_": "Després de «Doble fons» (`filtersBoth`), els filtres de la Mula ja s'han gastat: es diu d'una altra manera.",
       "id": "convoy-filters",
       "at": "moll7",
       "when": {
@@ -208,7 +213,17 @@
           "convoy": "filters"
         }
       },
-      "node": "convoy-filters"
+      "node": "convoy-filters",
+      "variants": [
+        {
+          "node": "convoy-filters",
+          "onlyIf": "!filtersBoth"
+        },
+        {
+          "node": "convoy-filters-late",
+          "onlyIf": "filtersBoth"
+        }
+      ]
     },
     {
       "_": "Presenta la construcció del Rorqual i el Martell (tasques 1192 i 1193).",
@@ -688,7 +703,7 @@
     },
     "salt-talk": {
       "lines": [
-        "fira",
+        "juana",
         "bru",
         "iri"
       ]
@@ -707,6 +722,12 @@
       ]
     },
     "convoy-filters": {
+      "lines": [
+        "moll",
+        "moll"
+      ]
+    },
+    "convoy-filters-late": {
       "lines": [
         "moll",
         "moll"

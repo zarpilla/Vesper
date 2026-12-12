@@ -1,6 +1,6 @@
 {
   "title": "Salt for Iron",
-  "summary": "The first trade run: eight crates of Aqua salt for Rust Station, where they need it to preserve food. By the long route, because the corridor has the toll. Five are for Juana; the other three you can swap for iron at the hangar's trade table. Iri's coming with you.",
+  "summary": "The first trade run: six crates of Aqua salt for Rust Station, where they need it to preserve food. By the long route, because the corridor has the toll. Three are for Juana; the other three are yours: you can swap for iron at the hangar's trade table. Iri's coming with you.",
   "tagline": "One thing for another, the old way.",
   "objectives": {
     "wide": "Skirt round the Rust toll, well away from the guards, to the marker",
@@ -9,16 +9,16 @@
   },
   "radio": {
     "iri-si-call": "{callsign}, the salt's at the Fair. Now it needs to get to Rust. Bring a ship with a hold: I'm coming with you.",
-    "iri-si-hello": "Eight crates of salt in the hold, and me alongside. Rust needs it to preserve food, and they've got iron to spare.",
+    "iri-si-hello": "Six crates of salt in the hold, and me alongside. Rust needs it to preserve food, and they've got iron to spare.",
     "vet-si-long": "By the long route. The toll's taken enough grain already.",
     "vet-si-toll": "Cruise burns more water but gets you there sooner. Your call.",
     "vet-si-ring": "There, the ring: the Rust toll, at the corridor mouth. The guards do the rounds. Keep well away: in cruise they'd spot you straight off.",
     "iri-si-why": "This is what Kessel wants to stop: people swapping things without paying them a cut.",
     "vet-si-far": "When the Guild ran the lighthouses, there were free routes everywhere. Now there's one: the long one.",
     "control-si-hello": "Rust to {callsign}: we were expecting you. Juana says you've brought something for her.",
-    "juana-si-salt": "Salt! It's been weeks. Five crates for the station. The other three, come to the hangar: I'll swap them for iron at the trade table.",
+    "juana-si-salt": "Salt! It's been weeks. Three crates for the station. Your three, come to the hangar: I'll swap them for iron at the trade table.",
     "iri-si-done": "The first trade route since the price war. No tithe.",
-    "iri-si-rocks": "Rocks. And lanterns: the Kessel has thought of the long route too. Go from rock to rock, and don't turn your back on them.",
+    "iri-si-rocks": "Rocks. And lanterns: Kessel has thought of the long route too. Go from rock to rock, and don't turn your back on them.",
     "iri-si-hurt": "You've taken too much, and you're carrying half of Rust's salt. Back: we patch up and try again."
   }
 }

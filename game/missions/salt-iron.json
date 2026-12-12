@@ -22,7 +22,7 @@
     "effects": [
       {
         "cargo": {
-          "salt": 8
+          "salt": 6
         }
       }
     ]

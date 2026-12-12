@@ -171,6 +171,11 @@
   ],
   "onEnd": [
     {
+      "setState": {
+        "filtersBoth": true
+      }
+    },
+    {
       "radio": [
         "moll-fb-welcome",
         "iri-fb-done"

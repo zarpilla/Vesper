@@ -1,6 +1,6 @@
 {
   "title": "La ruta franca",
-  "summary": "Tothom alhora. La Cantimplora, el Rorqual, el Tresorer i les Mules de la Bru passen per la ruta franca, carregats fins dalt. Però abans, cal que la Draga no pugui sortir a buscar-los: baixa a Aqua, a la draga de sal del fons del mar, i obre-li les comportes. Que s'encalli a la sal.",
+  "summary": "Tothom alhora. La Cantimplora, el Rorqual, el Tresorer i la Mula de la Bru passen per la ruta franca, carregats fins dalt. Però abans, cal que la Draga no pugui sortir a buscar-los: baixa a Aqua, a la draga de sal del fons del mar, i obre-li les comportes. Que s'encalli a la sal.",
   "tagline": "Tot el que hem guanyat, per la ruta que hem obert.",
   "objectives": {
     "descend": "Baixa a la superfície d'Aqua",
@@ -10,7 +10,7 @@
     "convoy": "Fes passar el comboi pel control. Que no en vegin cap: si cal, fes-te veure tu",
     "barrier": "La Kessel ha tancat la ruta amb una barrera portàtil: acosta't al generador i desendolla'l",
     "home": "Acompanya el comboi l'últim tros, fins a la Fira, sense que el vegin",
-    "share": "Decideix què se'n fa, del Tresorer"
+    "share": "Decideix què se'n fa, del glaç del Tresorer"
   },
   "radio": {
     "iri-fr-call": "{callsign}, ha arribat el dia. Tot el que tenim, per la ruta franca, alhora. Vine a Aqua: primer, la Draga.",
@@ -31,18 +31,18 @@
     "toll-fr-closed": "Comptadoria a tots els peatges. Sense el delme ni la Draga, les barreres no surten a compte. Apagueu-les.",
     "vet-fr-done": "Ho has sentit? Apaguen els peatges! Tots!",
     "iri-fr-done": "Primer ens van prendre l'aire. Després, el camí. I ara, res. Gràcies, {callsign}.",
-    "bru-fr-seeds": "La Mula del darrere és la de les llavors. Ha volgut venir: diu que a Aqua ja ha sortit la primera fulla.",
-    "bru-fr-filters": "La Mula del darrere és la dels filtres. Ha volgut venir: diu que al Moll 7 ja no tus ningú.",
+    "bru-fr-seeds": "La Mula que ve amb nosaltres és la de les llavors. Ha volgut venir: diu que a Aqua ja ha sortit la primera fulla.",
+    "bru-fr-filters": "La Mula que ve amb nosaltres és la dels filtres. Ha volgut venir: diu que al Moll 7 ja no tus ningú.",
     "toll-fr-barrier": "Control a comboi. Sense la Draga també sabem tancar un camí. Barrera portàtil, a la ruta franca. Ara.",
-    "vet-fr-generator": "Una barrera amb rodes! Però va endollada: hi ha un generador al costat. Nosaltres ens esperem. Ves-hi, i estira el cable.",
+    "vet-fr-generator": "Una barrera amb rodes! Però va endollada: hi ha un generador al costat. Nosaltres ens esperem. Vés-hi, i estira el cable.",
     "iri-fr-waiting": "Aquí som quatre naus ben grosses, quietes enmig del camí. Sense pressa, {callsign}. Però amb una mica, sí.",
     "toll-fr-dark": "Control? Qui ha apagat la...? Control! Que passen! Passen tots!",
     "fira-fr-out": "Aquí la Fira: us veiem els llums. Hem encès les garlandes, perquè no us perdeu. Vinga, que només falta un tros!",
     "toll-fr-last": "Tot el que ens queda, al comboi! Que no arribi!",
-    "vet-fr-ask": "{callsign}, queda una cosa. El Tresorer ha vingut amb la bodega plena, i el vas treure tu. Decideixes tu.",
+    "vet-fr-ask": "{callsign}, queda una cosa. Les caixes ja tenen amo, però al ventre del Tresorer encara hi ha glaç d'Aqua, molt, i el vas treure tu. Decideixes tu.",
     "fira-fr-share": "A cada estació, la seva part? Doncs que se sàpiga: a partir d'avui, a la teva nau, l'aigua, a preu d'amiga. A tot arreu.",
     "vet-fr-sell": "Venut. Seixanta tones d'aigua a la reserva. Amb això, la flota vola fins que siguem velles.",
-    "iri-fr-ice": "El glaç, a Terra-2, d'on no havia d'haver sortit mai a aquell preu. A les granges no ho oblidaran."
+    "iri-fr-ice": "El glaç, a Terra-2, on no s'havia d'haver venut mai a aquell preu. A les granges no ho oblidaran."
   },
   "objects": {
     "generator": {
@@ -52,11 +52,11 @@
   },
   "choices": {
     "share": {
-      "question": "El Tresorer i tot el que porta: què se'n fa?",
+      "question": "El glaç del Tresorer: què se'n fa?",
       "options": [
-        "Repartir-ho: a cada estació, la seva part",
-        "Vendre-ho: aigua per a la flota",
-        "Tornar el glaç a les granges de Terra-2"
+        "Repartir-lo: a cada estació, la seva part",
+        "Vendre'l: aigua per a la flota",
+        "Portar-lo a les granges de Terra-2, que s'han quedat sense"
       ]
     }
   }

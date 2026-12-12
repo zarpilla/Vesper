@@ -7,7 +7,7 @@
     "source": "Follow the pipe to the old cistern and open its outlet: 8 seconds alongside it",
     "decide": "Decide what to do with the water",
     "fill": "Go back to the Mute Lighthouse and fill the tank from the jet: 10 seconds alongside the valve",
-    "run": "Bring the water to the Cantimplora's hose (3 seconds docked) in under 120 seconds",
+    "run": "Bring the water to the Canteen's hose (3 seconds docked) in under 120 seconds",
     "seal": "Go back to the Mute Lighthouse and close the valve (8 seconds) without any lantern seeing you: if they do, you start again",
     "home": "Go back to the Ferrum Lighthouse and land on the pad"
   },
@@ -21,7 +21,7 @@
     "decide": {
       "question": "At the Mute Lighthouse the water comes out frozen, and the cloud can be seen from afar. What do you do?",
       "options": {
-        "0": "Go back, fill the tank and take it to the Cantimplora",
+        "0": "Go back, fill the tank and take it to the Canteen",
         "1": "Sneak back and close the valve: the pipe stays full and secret"
       }
     }
@@ -38,11 +38,11 @@
     "mar-mp-fill": "Fill up, then. But the Cormorant's tank is old and it leaks.",
     "vet-mp-watch": "A guard from Patrol 5 is coming. This one comes to look, not to shoot: you fill.",
     "p5-mp-water": "Guild! Water? Water's not Kessel's... but it's going in the report.",
-    "vet-mp-full": "Full to the brim! And dripping already. To the Cantimplora!",
+    "vet-mp-full": "Full to the brim! And dripping already. To the Canteen!",
     "mar-mp-run": "You've got 120 seconds to the hose. Go round the lantern at the Needle.",
-    "iri-mp-hose": "I'm on the Cantimplora, hose out. Put your nose in and hold.",
+    "iri-mp-hose": "I'm on the Canteen, hose out. Put your nose in and hold.",
     "mar-mp-late": "Too late: the tank's arriving half empty and I can't pay you for that. Finish anyway; if you want paying, try again from the board.",
-    "mar-mp-water": "Water in the Cantimplora! Kessel will weld the pipe tomorrow, for sure. But today the water's ours.",
+    "mar-mp-water": "Water in the Canteen! Kessel will weld the pipe tomorrow, for sure. But today the water's ours.",
     "mar-mp-close": "Close it, then, and don't be seen. A full pipe is a hidden cistern.",
     "vet-mp-needle": "A lantern's circling the Needle, halfway there, and another near the Mute Lighthouse. Put rocks between you and them.",
     "vet-mp-turn": "Turn, turn... Hardly anything coming out now.",

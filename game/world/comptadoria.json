@@ -4,5 +4,5 @@
     "comptadoria-wide": {"pos": [2600, 1800, -8000], "radius": 900},
     "comptadoria-interceptors": {"pos": [2752, 1900, -6207], "radius": 160}
   },
-  "models": [{"type": "counting", "id": "comptadoria", "pos": [2600, 1800, -8000], "faces": [0, 1500, 0]}]
+  "models": [{"type": "counting", "id": "comptadoria", "after": "maw", "pos": [2600, 1800, -8000], "faces": [0, 1500, 0]}]
 }

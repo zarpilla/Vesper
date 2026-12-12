@@ -139,7 +139,7 @@
     ]
   },
   "prepaid": "They fill your tank before you leave.",
-  "patrol": "Careful: the Kessel patrols the route.",
+  "patrol": "Careful: Kessel patrols the route.",
   "actions": {
     "pour": "They're unloading the water",
     "gauge": "You take the air reading"
@@ -276,7 +276,7 @@
       },
       "aigua": {
         "call": [
-          "Aqua port to {callsign}: {carry} of water {to}. Melted ice from here, before the Dredge takes it."
+          "Aqua port to {callsign}: {carry} of water {to}. Melted ice from here."
         ],
         "done": [
           "Aqua port: water unloaded. Your share's in the reserve, {callsign}."

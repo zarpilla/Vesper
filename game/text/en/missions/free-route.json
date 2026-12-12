@@ -1,6 +1,6 @@
 {
   "title": "The Free Route",
-  "summary": "Everyone at once. The Canteen, the Rorqual, the Treasurer and Bru's Mules go through the free route, loaded to the brim. But first, the Dredge mustn't be able to come out after them: go down to Aqua, to the salt dredge on the sea floor, and open its sluices. Let it get stuck in the salt.",
+  "summary": "Everyone at once. The Canteen, the Rorqual, the Treasurer and Bru's Mule go through the free route, loaded to the brim. But first, the Dredge mustn't be able to come out after them: go down to Aqua, to the salt dredge on the sea floor, and open its sluices. Let it get stuck in the salt.",
   "tagline": "Everything we've won, along the route we opened.",
   "objectives": {
     "descend": "Go down to Aqua's surface",
@@ -8,9 +8,9 @@
     "up": "Go back up to space",
     "meet": "Go to the Graveyard exit, where the convoy is waiting",
     "convoy": "Get the convoy past the checkpoint. Don't let any of them be seen: if need be, let them see you",
-    "barrier": "The Kessel has closed the route with a portable barrier: get to the generator and unplug it",
+    "barrier": "Kessel has closed the route with a portable barrier: get to the generator and unplug it",
     "home": "Stay with the convoy for the last stretch, to the Fair, without it being seen",
-    "share": "Decide what to do with the Treasurer"
+    "share": "Decide what to do with the Treasurer's ice"
   },
   "radio": {
     "iri-fr-call": "{callsign}, the day has come. Everything we have, along the free route, all at once. Come to Aqua: the Dredge first.",
@@ -27,19 +27,19 @@
     "bru-fr-slow": "The Treasurer is as slow as a procession. We'll get there, don't worry.",
     "toll-fr-stop": "Free route convoy, stop! Turn back!",
     "iri-fr-again": "They've seen us. We start again: distract them before we get there.",
-    "fira-fr-welcome": "The Fair to everyone: the convoy has arrived! Everything the Kessel took from us, and the route open!",
+    "fira-fr-welcome": "The Fair to everyone: the convoy has arrived! Everything Kessel took from us, and the route open!",
     "toll-fr-closed": "Counting House to all tolls. Without the tithe and the Dredge, the barriers don't pay. Switch them off.",
     "vet-fr-done": "Did you hear that? They're switching off the tolls! All of them!",
     "iri-fr-done": "First they took our air. Then the road. And now, nothing. Thank you, {callsign}.",
-    "bru-fr-seeds": "The Mule at the back is the one with the seeds. It asked to come: it says the first leaf's out on Aqua.",
-    "bru-fr-filters": "The Mule at the back is the one with the filters. It asked to come: it says nobody's coughing at Dock 7 any more.",
+    "bru-fr-seeds": "The Mule with us is the one with the seeds. It asked to come: it says the first leaf's out on Aqua.",
+    "bru-fr-filters": "The Mule with us is the one with the filters. It asked to come: it says nobody's coughing at Dock 7 any more.",
     "toll-fr-barrier": "Checkpoint to convoy. We can close a road without the Dredge, too. Portable barrier, on the free route. Now.",
     "vet-fr-generator": "A barrier on wheels! But it's plugged in: there's a generator next to it. We'll wait. Go and pull the cable.",
     "iri-fr-waiting": "We're four very big ships, sitting in the middle of the road. No hurry, {callsign}. Well, a bit of hurry.",
     "toll-fr-dark": "Checkpoint? Who switched off the...? Checkpoint! They're getting through! All of them!",
     "fira-fr-out": "This is the Fair: we can see your lights. We've lit the bunting so you don't get lost. Come on, just one more stretch!",
     "toll-fr-last": "Everything we have left, on the convoy! It mustn't arrive!",
-    "vet-fr-ask": "{callsign}, there's one thing left. The Treasurer came with a full hold, and you're the one who got it out. Your call.",
+    "vet-fr-ask": "{callsign}, there's one thing left. The crates have gone back to their owners, but the Treasurer's belly is still full of Aqua ice, and you're the one who got it out. Your call.",
     "fira-fr-share": "A part for each station? Then let it be known: from today, water for your ship at a friend's price. Everywhere.",
     "vet-fr-sell": "Sold. Sixty tonnes of water in the reserve. With that, the fleet flies until we're old.",
     "iri-fr-ice": "The ice, to Terra-2, where it should never have been sold at that price. The farms won't forget it."
@@ -52,11 +52,11 @@
   },
   "choices": {
     "share": {
-      "question": "The Treasurer and everything in it: what do we do with it?",
+      "question": "The Treasurer's ice: what do we do with it?",
       "options": [
         "Share it out: each station gets its part",
         "Sell it: water for the fleet",
-        "Give the ice back to the Terra-2 farms"
+        "Take it to the Terra-2 farms, which have run out"
       ]
     }
   }

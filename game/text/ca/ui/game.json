@@ -62,7 +62,7 @@
     "story": "La història continua al tauler {station}: aterra-hi (Tab per al mapa; C, el creuer).",
     "oneJob": "Hi ha {n} missió als taulers de les estacions: aterra en una i mira-la (Tab per al mapa).",
     "manyJobs": "Hi ha {n} missions als taulers de les estacions: aterra en una i mira-la (Tab per al mapa).",
-    "allDone": "Ja has fet totes les missions que hi ha. Vola lliure: les que vénen, aviat."
+    "allDone": "Ja has fet totes les missions que hi ha. Vola lliure: les que venen, aviat."
   },
   "return": {
     "banner": "Feina feta: torna a una estació",
