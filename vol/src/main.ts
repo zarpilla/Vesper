@@ -2839,6 +2839,7 @@ class Game {
     this.warnCancel();
     this.updateControl(dt);
     this.keepGuardsOutOfDocks();
+    this.shooMissionGuards();
     this.updateStorms(dt);
     this.updateRemind(dt);
     const lock = this.locks.update(dt);
@@ -3554,6 +3555,32 @@ class Game {
         if (s.beam) s.beam.visible = false;
       }
     }
+  }
+
+  /**
+   * Amb la feina feta (tornes a cobrar), a prop d'una estació les guardes que encara et persegueixen se'n van, com les
+   * d'un control (`shooControl`): a les estacions la Kessel no hi entra, i no et poden matar a la plataforma.
+   */
+  private shooMissionGuards() {
+    if (!this.returning || !this.player.alive) return;
+    const est = this.stationNear(CONTROL_STATION_D);
+    if (!est) return;
+    const p = this.player;
+    let any = false;
+    for (const s of this.ships) {
+      if (s.equip !== 'draga' || !s.alive || s.brain instanceof RetreatBrain || s.pos.distanceTo(p.pos) > CONTROL_STATION_D * 2) continue;
+      this.patrols.delete(s);
+      s.brain = new RetreatBrain(s.pos.clone().sub(p.pos).setY(0).normalize(), this.now);
+      s.draining = false;
+      if (s.beam) s.beam.visible = false;
+      if (s.lantern) s.lantern.visible = false;
+      any = true;
+    }
+    if (!any) return;
+    const voice = STATION_VOICE[est];
+    if (voice) this.radio.say([`${voice}-control-out`], true);
+    this.hud.banner(t('ui.game.control.station'));
+    this.bannerFins = this.now + 2.2;
   }
 
   /**
