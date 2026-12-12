@@ -104,7 +104,7 @@ const CAPSULE_BACK = 300;
 /** Fins on arriben les guardes a la boca d'un moll de la Confraria (vegeu `keepGuardsOutOfDocks`). */
 const DOCK_SAFE_D = 180;
 /** Qui parla per ràdio a cada estació (quan fa fora les guardes de la Kessel). */
-const STATION_VOICE: Record<string, string> = { moll7: 'moll', rovell: 'control', beacon: 'mar', village: 'berta' };
+const STATION_VOICE: Record<string, string> = { moll7: 'moll', rovell: 'control', beacon: 'mar', village: 'berta', fira: 'fira' };
 /** Els controls: a quina distància del lloc surten les guardes, quan les has vist (al mapa) i quan se'n tornen a amagar. */
 const CONTROL_NEAR = 1300;
 /** Els caçadors de recompenses (`updateBounty`): el «lloc» del control, i a quina distància de les estacions no hi van. */
@@ -3270,6 +3270,7 @@ class Game {
     this.warnCancel();
     this.updateControl(dt);
     this.keepGuardsOutOfDocks();
+    this.shooMissionGuards();
     this.updateStorms(dt);
     this.updateRemind(dt);
     const lock = this.locks.update(dt);
@@ -4061,6 +4062,32 @@ class Game {
         if (s.beam) s.beam.visible = false;
       }
     }
+  }
+
+  /**
+   * Amb la feina feta (tornes a cobrar), a prop d'una estació les guardes que encara et persegueixen se'n van, com les
+   * d'un control (`shooControl`): a les estacions la Kessel no hi entra, i no et poden matar a la plataforma.
+   */
+  private shooMissionGuards() {
+    if (!this.returning || !this.player.alive) return;
+    const est = this.stationNear(CONTROL_STATION_D);
+    if (!est) return;
+    const p = this.player;
+    let any = false;
+    for (const s of this.ships) {
+      if (s.equip !== 'draga' || !s.alive || s.brain instanceof RetreatBrain || s.pos.distanceTo(p.pos) > CONTROL_STATION_D * 2) continue;
+      this.patrols.delete(s);
+      s.brain = new RetreatBrain(s.pos.clone().sub(p.pos).setY(0).normalize(), this.now);
+      s.draining = false;
+      if (s.beam) s.beam.visible = false;
+      if (s.lantern) s.lantern.visible = false;
+      any = true;
+    }
+    if (!any) return;
+    const voice = STATION_VOICE[est];
+    if (voice) this.radio.say([`${voice}-control-out`], true);
+    this.hud.banner(t('ui.game.control.station'));
+    this.bannerFins = this.now + 2.2;
   }
 
   /**

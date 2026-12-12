@@ -21,6 +21,7 @@
   "control-control-out": "Aquí Control de Rovell. Naus de la Kessel: sou dins l'espai de l'estació. L'aigua us la paguem, però el moll és nostre. Fora.",
   "mar-control-out": "Aquí el far. Naus de la Kessel: us tinc a tots els focus, i tot el cinturó escoltant. Aneu-vos-en.",
   "berta-control-out": "Aquí el port d'Alena. Kessel: l'aire d'aquesta lluna és nostre, i el port també. Fora d'aquí.",
+  "fira-control-out": "Aquí la Fira. Naus de la Kessel: això és un mercat, no un peatge. Aquí no cobreu res. Mitja volta.",
   "moll-cancel": "Aquí el Moll 7. Vens amb una feina a mitges, {callsign}: si entres, la dono per anul·lada.",
   "control-cancel": "Aquí Control de Rovell. Consta una missió en curs. Si atraca aquí, quedarà anul·lada.",
   "mar-cancel": "Aquí el far. Encara tens feina a fora, {callsign}. Si aterres, l'anul·lo i la torno al tauler.",
