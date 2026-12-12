@@ -1895,6 +1895,8 @@ class Game {
       get canFire() { return g.canFire; },
       get cannons() { return g.cls.cannons > 0; },
       get abilities() { return g.cls.abilities; },
+      get hasRay() { return g.hasRay; },
+      mover: (id) => g.movers.get(id)?.ship ?? null,
       get rayLock() { return g.ray.held && g.ray.phase === 'lock'; },
       get landed() { return !!g.landed; },
       get choosing() { return g.state === 'choice'; },
@@ -5269,6 +5271,10 @@ class Game {
         returnTrip = shipName(n.cls);
       }
       season.pos = [this.player.pos.x, this.player.pos.y, this.player.pos.z];
+      // (aterrada a una estació, el resum porta a l'hangar: si es tanca aquí, en tornar s'hi entra, no a volar; p. ex.
+      // la primera missió, que acaba al far, on hi ha l'indicatiu i el regal de la Vet)
+      const at = this.landedStation();
+      if (at) season.station = at;
       saveSeasonFlag();
       rows.push([t('ui.game.end.rows.season'), t('ui.game.end.values.season', { merit: season.merit })]);
       if (water) rows.push([t('ui.game.water.reserve'), tones(waterOf(season).reserve, LANG)]);
