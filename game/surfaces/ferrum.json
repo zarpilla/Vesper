@@ -1,0 +1,35 @@
+{
+  "_": "La superfície de Ferrum (temporada 2): les mines, d'on surt el ferro. Una regió d'uns 30 × 30 km de pedra rovellada, amb una serralada al nord. Les mines (castellets, naus i escòria) són l'estació; la fossa a cel obert, a l'est, baixa en graons fins al fons, on carreguen el mineral; la cinta el porta a les mines. La foneria, al sud-oest, amb les xemeneies enceses. Sempre sec, amb el cel de pols. Vegeu vol/src/superficie.ts.",
+  "size": 34000,
+  "segments": 640,
+  "playable": 15000,
+  "ceiling": 2600,
+  "gravity": 3.6,
+  "water": -1000,
+  "clouds": {"low": 1700, "high": 2000},
+  "fixedWeather": "dry",
+  "weather": {
+    "wet": {"zenith": "#6a5a66", "horizon": "#e2b48e", "fog": [1400, 15000], "stars": 0, "sun": 2.9},
+    "dry": {"zenith": "#6a5a66", "horizon": "#e2b48e", "fog": [1400, 15000], "stars": 0.25, "sun": 2.9}
+  },
+  "sky": {"planet": "helix", "radius": 9000, "dir": [-0.6, 0.38, 0.7], "distance": 52000, "rotation": [0, 0, 0.25], "fallbackColor": "#d9705a"},
+  "terrain": {
+    "base": {"height": 240, "amp": 170, "scale": 2600, "offset": [-2.3, 4.1], "detail": {"amp": 18, "scale": 160}},
+    "edges": {"from": 14500, "to": 17000, "height": 300, "ridge": 650, "scale": 1400},
+    "ranges": [{"from": 5000, "to": 9000, "height": 850, "scale": 1100, "offset": 3, "edgeFade": 0.5}],
+    "pits": [{"pos": [3500, 2500], "r": 950, "depth": 230, "terraces": 7}]
+  },
+  "villageId": "ferrum-mines",
+  "villageKind": "mine",
+  "village": {"pos": [-1500, null, 500], "plateau": [70, 160], "padRadius": 24},
+  "pads": [
+    {"id": "ferrum-pit", "kind": "pit", "pos": [3500, 2500], "plateau": [50, 110], "padRadius": 20},
+    {"id": "ferrum-foundry", "kind": "foundry", "pos": [-4500, -3500], "plateau": [60, 150], "padRadius": 20}
+  ],
+  "pipes": [{"points": [[2620, 2150], [1200, 1500], [0, 1000], [-1320, 590]], "radius": 1.8}],
+  "arrive": [-1500, 2200, -8000],
+  "beyond": {"y": 420, "color": "#7a4a36"},
+  "colors": {"dust": "#9c5e40", "rock": "#6e3e2c", "dark": "#40261e", "bed": "#5a3a2e", "village": "#5a4a44"},
+  "light": {"sun": "#ffe6cc", "sky": "#e8b896", "ground": "#8a5a44", "hemi": 0.95},
+  "dustColor": "#d8a080"
+}

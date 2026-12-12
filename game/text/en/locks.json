@@ -99,6 +99,28 @@
       "iri-lk-aqua-open": "Now that the Dredge isn't drinking anymore, we could go and see how Aqua's doing."
     }
   },
+  "ferrum-surface": {
+    "name": "The surface of Ferrum",
+    "why": "No outsider lands at the mines: the Kessel holds the permits, and while the Dredge drinks, they're in charge.",
+    "how": "Finish season 1 («The Maw»).",
+    "prompt": "It's not time to land on Ferrum yet · finish «The Maw»",
+    "open": "Ferrum is open now: you can land at the mines whenever you like.",
+    "radio": {
+      "iri-lk-ferrum-1": "The mines are down there. I've never been: the Kessel won't let anyone land.",
+      "vet-lk-ferrum-2": "Don't even try. The Dredge first; then we'll see who runs Ferrum."
+    }
+  },
+  "terra2-surface": {
+    "name": "The surface of Terra-2",
+    "why": "The farms buy their water from the Kessel and want no trouble: nobody from the Brotherhood lands there.",
+    "how": "Finish season 1 («The Maw»).",
+    "prompt": "It's not time to land on Terra-2 yet · finish «The Maw»",
+    "open": "Terra-2 is open now: you can land at the farms whenever you like.",
+    "radio": {
+      "iri-lk-terra2-1": "The farms. We see them from Dock 7 every day, and I've never once been down.",
+      "vet-lk-terra2-2": "They pay the Kessel for water: they don't want to see anyone from the Brotherhood. The Dredge first."
+    }
+  },
   "graveyard-light": {
     "name": "The Graveyard lighthouse",
     "why": "An old Guild lighthouse, dead among the dead ships. Lighting it takes a whole lens, and the parts are scattered around the Graveyard.",

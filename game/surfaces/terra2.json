@@ -1,0 +1,40 @@
+{
+  "_": "La superfície de Terra-2 (temporada 2): les granges, d'on surt el gra. Una plana seca d'uns 30 × 30 km, ocre, amb camps rodons regats amb l'aigua que compren (verds o daurats, amb el braç de reg). Les granges (sitges, graners i cases) són l'estació; els hivernacles, a l'oest; la Bassa, el dipòsit d'on surt l'aigua dels camps, al nord-est, amb la canonada fins a les granges. Sempre sec. Vegeu vol/src/superficie.ts.",
+  "size": 34000,
+  "segments": 640,
+  "playable": 15000,
+  "ceiling": 2600,
+  "gravity": 3.4,
+  "water": -1000,
+  "clouds": {"low": 1700, "high": 2000},
+  "fixedWeather": "dry",
+  "weather": {
+    "wet": {"zenith": "#5f86b8", "horizon": "#f0dcb4", "fog": [1600, 17000], "stars": 0, "sun": 3.3},
+    "dry": {"zenith": "#5f86b8", "horizon": "#f0dcb4", "fog": [1600, 17000], "stars": 0.1, "sun": 3.3}
+  },
+  "sky": {"planet": "aqua", "radius": 2600, "dir": [0.5, 0.3, 0.81], "distance": 50000, "rotation": [0.2, 1.1, 0.1], "fallbackColor": "#c8d2d8"},
+  "terrain": {
+    "base": {"height": 130, "amp": 70, "scale": 3800, "offset": [1.7, -3.3], "detail": {"amp": 6, "scale": 220}},
+    "edges": {"from": 14500, "to": 17000, "height": 220, "ridge": 380, "scale": 1700},
+    "ranges": []
+  },
+  "fields": [
+    {"pos": [2200, -700], "r": 420}, {"pos": [2000, -1700], "r": 380, "ripe": true}, {"pos": [900, -1600], "r": 400},
+    {"pos": [-300, -1300], "r": 350, "ripe": true}, {"pos": [-500, 300], "r": 380}, {"pos": [-1500, 900], "r": 420, "ripe": true},
+    {"pos": [-1200, -400], "r": 300}, {"pos": [900, 900], "r": 380, "ripe": true}, {"pos": [-200, 1500], "r": 400},
+    {"pos": [3200, 400], "r": 420}, {"pos": [3400, -800], "r": 400, "ripe": true}, {"pos": [-2600, 1600], "r": 380}
+  ],
+  "villageId": "terra2-farms",
+  "villageKind": "farm",
+  "village": {"pos": [800, null, -400], "plateau": [70, 160], "padRadius": 24},
+  "pads": [
+    {"id": "terra2-greenhouses", "kind": "greenhouse", "pos": [-3500, 2500], "plateau": [60, 150], "padRadius": 20},
+    {"id": "terra2-well", "kind": "pump", "pos": [4500, 4800], "plateau": [60, 140], "padRadius": 20}
+  ],
+  "pipes": [{"points": [[4440, 4700], [3500, 3200], [2200, 1200], [1000, -250]], "radius": 1.6}],
+  "arrive": [800, 2200, -8500],
+  "beyond": {"y": 260, "color": "#b89a6c"},
+  "colors": {"dust": "#c8a470", "rock": "#8e6c4a", "dark": "#5a4632", "bed": "#a08a6a", "village": "#8a7a64", "field": "#5c7c36", "ripe": "#cfa64a"},
+  "light": {"sun": "#fff4e2", "sky": "#cfe0f2", "ground": "#c0a886", "hemi": 1.05},
+  "dustColor": "#e8d0a8"
+}

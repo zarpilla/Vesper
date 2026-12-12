@@ -16,16 +16,22 @@
     "enterPrompt": "{planet} · {how} per entrar a l'atmosfera",
     "cruiseStop": {
       "tebia": "Creuer aturat: la Lluna Tèbia és al davant",
-      "aqua": "Creuer aturat: Aqua és al davant"
+      "aqua": "Creuer aturat: Aqua és al davant",
+      "ferrum": "Creuer aturat: Ferrum és al davant",
+      "terra2": "Creuer aturat: Terra-2 és al davant"
     },
     "entering": "Entrant a l'atmosfera…",
     "objective": {
       "tebia": "Lluna Tèbia · aterra a la plataforma d'Alena",
-      "aqua": "Aqua · aterra al port, a les salines o a la Canonada (Tab: el mapa)"
+      "aqua": "Aqua · aterra al port, a les salines o a la Canonada (Tab: el mapa)",
+      "ferrum": "Ferrum · aterra a les mines, a la fossa o a la foneria (Tab: el mapa)",
+      "terra2": "Terra-2 · aterra a les granges, als hivernacles o a la Bassa (Tab: el mapa)"
     },
     "tripObjective": {
       "tebia": "Lluna Tèbia · {place} és a l'espai: puja per sortir-hi",
-      "aqua": "Aqua · {place} és a l'espai: puja per sortir-hi"
+      "aqua": "Aqua · {place} és a l'espai: puja per sortir-hi",
+      "ferrum": "Ferrum · {place} és a l'espai: puja per sortir-hi",
+      "terra2": "Terra-2 · {place} és a l'espai: puja per sortir-hi"
     },
     "crashed": "T'has estavellat: tornes a dalt",
     "leaving": "Sortint a l'espai…"
@@ -46,7 +52,13 @@
       "village": "Alena",
       "aqua-port": "Port d'Aqua",
       "aqua-saltworks": "Les salines",
-      "aqua-pump": "La Canonada"
+      "aqua-pump": "La Canonada",
+      "ferrum-mines": "Les mines",
+      "ferrum-pit": "La fossa",
+      "ferrum-foundry": "La foneria",
+      "terra2-farms": "Les granges",
+      "terra2-greenhouses": "Els hivernacles",
+      "terra2-well": "La Bassa"
     }
   },
   "map": {

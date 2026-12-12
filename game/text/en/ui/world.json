@@ -16,16 +16,22 @@
     "enterPrompt": "{planet} · {how} to enter the atmosphere",
     "cruiseStop": {
       "tebia": "Cruise stopped: the Tepid Moon is dead ahead",
-      "aqua": "Cruise stopped: Aqua is dead ahead"
+      "aqua": "Cruise stopped: Aqua is dead ahead",
+      "ferrum": "Cruise stopped: Ferrum is dead ahead",
+      "terra2": "Cruise stopped: Terra-2 is dead ahead"
     },
     "entering": "Entering the atmosphere…",
     "objective": {
       "tebia": "Tepid Moon · land on the Alena pad",
-      "aqua": "Aqua · land at the port, the saltworks or the Pipeline (Tab: map)"
+      "aqua": "Aqua · land at the port, the saltworks or the Pipeline (Tab: map)",
+      "ferrum": "Ferrum · land at the mines, the pit or the foundry (Tab: map)",
+      "terra2": "Terra-2 · land at the farms, the greenhouses or the Reservoir (Tab: map)"
     },
     "tripObjective": {
       "tebia": "Tepid Moon · {place} is out in space: climb to leave",
-      "aqua": "Aqua · {place} is out in space: climb to leave"
+      "aqua": "Aqua · {place} is out in space: climb to leave",
+      "ferrum": "Ferrum · {place} is out in space: climb to leave",
+      "terra2": "Terra-2 · {place} is out in space: climb to leave"
     },
     "crashed": "You crashed: back up you go",
     "leaving": "Heading out to space…"
@@ -46,7 +52,13 @@
       "village": "Alena",
       "aqua-port": "Aqua port",
       "aqua-saltworks": "The saltworks",
-      "aqua-pump": "The Pipeline"
+      "aqua-pump": "The Pipeline",
+      "ferrum-mines": "The mines",
+      "ferrum-pit": "The pit",
+      "ferrum-foundry": "The foundry",
+      "terra2-farms": "The farms",
+      "terra2-greenhouses": "The greenhouses",
+      "terra2-well": "The Reservoir"
     }
   },
   "map": {

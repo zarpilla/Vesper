@@ -29,6 +29,18 @@
     "to": "al port d'Aqua",
     "the": "el port d'Aqua"
   },
+  "ferrum-mines": {
+    "name": "Les mines de Ferrum",
+    "from": "de les mines de Ferrum",
+    "to": "a les mines de Ferrum",
+    "the": "les mines de Ferrum"
+  },
+  "terra2-farms": {
+    "name": "Les granges",
+    "from": "de les granges",
+    "to": "a les granges",
+    "the": "les granges"
+  },
   "fira": {
     "name": "La Fira",
     "from": "de la Fira",

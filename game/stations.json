@@ -147,6 +147,24 @@
       0.36
     ]
   },
+  "ferrum-mines": {
+    "place": "ferrum",
+    "near": "ferrum",
+    "pads": [],
+    "surface": "ferrum",
+    "ships": [],
+    "background": "ferrum.jpg",
+    "pad": [0.25, 0.70, 0.36]
+  },
+  "terra2-farms": {
+    "place": "terra2",
+    "near": "terra2",
+    "pads": [],
+    "surface": "terra2",
+    "ships": [],
+    "background": "terra2.jpg",
+    "pad": [0.25, 0.67, 0.36]
+  },
   "fira": {
     "place": "fira",
     "near": "fira-near",

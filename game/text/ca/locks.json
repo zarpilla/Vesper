@@ -99,6 +99,28 @@
       "iri-lk-aqua-open": "Ara que la Draga ja no beu, podríem anar a veure com està Aqua."
     }
   },
+  "ferrum-surface": {
+    "name": "La superfície de Ferrum",
+    "why": "A les mines no hi aterra ningú de fora: els permisos són de la Kessel, i mentre la Draga begui, hi manen ells.",
+    "how": "Acaba la temporada 1 («La gola»).",
+    "prompt": "Encara no és hora de baixar a Ferrum · acaba «La gola»",
+    "open": "Ferrum ja és oberta: es pot baixar a les mines quan vulguis.",
+    "radio": {
+      "iri-lk-ferrum-1": "Allà baix hi ha les mines. Mai no hi he baixat: la Kessel no hi deixa aterrar ningú.",
+      "vet-lk-ferrum-2": "Ni ho provis. Primer, la Draga; després ja veurem qui mana a Ferrum."
+    }
+  },
+  "terra2-surface": {
+    "name": "La superfície de Terra-2",
+    "why": "Les granges compren l'aigua a la Kessel i no volen problemes: no hi aterra ningú de la Confraria.",
+    "how": "Acaba la temporada 1 («La gola»).",
+    "prompt": "Encara no és hora de baixar a Terra-2 · acaba «La gola»",
+    "open": "Terra-2 ja és oberta: es pot baixar a les granges quan vulguis.",
+    "radio": {
+      "iri-lk-terra2-1": "Les granges. Des del Moll 7 les veiem cada dia, i encara no hi he baixat mai.",
+      "vet-lk-terra2-2": "Paguen l'aigua a la Kessel: no volen veure ningú de la Confraria. Primer, la Draga."
+    }
+  },
   "graveyard-light": {
     "name": "El far del Cementiri",
     "why": "Un far de la Confraria vella, mort enmig de les naus mortes. Per encendre'l cal la lent sencera, i les peces són pel Cementiri.",

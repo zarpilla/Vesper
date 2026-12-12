@@ -180,6 +180,15 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   `drawSurfaceMap` a [mapa.ts](vol/src/mapa.ts)). Es prova sola amb `?surface=aqua`. El sol de l'espai segueix la
   càmera (des de 60 km es veia desplaçat); sense origen flotant, a aquesta distància no cal (la precisió de la GPU és
   d'uns mil·límetres).
+- **Les superfícies de Ferrum i Terra-2** (temporada 2): igual que la d'Aqua, amb els panys `ferrum-surface` i
+  `terra2-surface` (oberts després de «La gola», a [ferrum-belt.json](game/world/ferrum-belt.json) i
+  [terra2.json](game/world/terra2.json)). [game/surfaces/ferrum.json](game/surfaces/ferrum.json): les mines (l'estació
+  `ferrum-mines`), la fossa a cel obert (`terrain.pits`: graons fins al fons) i la foneria, amb la cinta (`pipes`).
+  [game/surfaces/terra2.json](game/surfaces/terra2.json): les granges (l'estació `terra2-farms`), els hivernacles i la
+  Bassa, amb camps rodons regats (`fields`, amb el braç de reg). Els pobles nous de cada plataforma (`mine`, `pit`,
+  `foundry`, `farm`, `greenhouse`) són a `buildIndustry` i `buildFarm` de [superficie.ts](vol/src/superficie.ts); els
+  fons d'hangar, plans `ferrum` i `terra2` de [hangars.py](intro/blender/hangars.py). Es proven amb `?surface=ferrum`
+  o `?surface=terra2`.
 - **La taula de canvi** (temporada 2, després de «La gola»): la pestanya **Canvi** de l'hangar, a les estacions que en
   tenen ([game/comerc.json](game/comerc.json), [comerc.ts](vol/src/comerc.ts)). Set materials (gra, teixit, ferro,
   peces, sal, vidre i gel); cada estació en fa uns (barats) i en vol uns altres. Es canvia el que portes a la bodega

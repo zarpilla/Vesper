@@ -63,6 +63,25 @@
       "cloth": {"value": 5.5, "target": 6},
       "iron": {"value": 5, "target": 8},
       "cells": {"value": 13, "target": 2}
+    },
+    "ferrum-mines": {
+      "iron": {"value": 2, "target": 50, "make": true},
+      "parts": {"value": 2.5, "target": 35, "make": true},
+      "grain": {"value": 6, "target": 8},
+      "salt": {"value": 6, "target": 8},
+      "cloth": {"value": 5, "target": 6},
+      "glass": {"value": 6, "target": 6},
+      "cells": {"value": 12, "target": 2}
+    },
+    "terra2-farms": {
+      "grain": {"value": 1.5, "target": 50, "make": true},
+      "cloth": {"value": 2, "target": 35, "make": true},
+      "iron": {"value": 6, "target": 8},
+      "parts": {"value": 6, "target": 6},
+      "glass": {"value": 6.5, "target": 6},
+      "salt": {"value": 5, "target": 6},
+      "ice": {"value": 8, "target": 4},
+      "cells": {"value": 11, "target": 2}
     }
   }
 }

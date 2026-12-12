@@ -45,7 +45,11 @@ interface SurfaceJ {
      * fons (`floor`), en `terraces` graons (les costes de quan el mar baixava). Al fons, la sal: plana, amb ones fines.
      */
     sea?: { scale: number; offset: [number, number]; coast: [number, number]; floor: number; terraces: number };
+    /** Les fosses a cel obert (Ferrum): el terra baixa `depth` en `terraces` graons, del radi `r` cap al centre. */
+    pits?: { pos: [number, number]; r: number; depth: number; terraces: number }[];
   };
+  /** Els camps regats (Terra-2): cercles verds o daurats (`ripe`), amb el braç de reg que gira del centre. */
+  fields?: { pos: [number, number]; r: number; ripe?: boolean }[];
   /** La plataforma principal (la de l'estació: a la Tèbia, Alena). */
   village: { pos: [number, number | null, number]; plateau: [number, number]; padRadius: number };
   /** Els altres llocs on s'aterra (cada un amb la seva plataforma i el nom a `ui.world.surface.pads.<id>`). */
@@ -62,7 +66,7 @@ interface SurfaceJ {
   /** La plana de més enllà del terreny: l'altura i el color. */
   beyond?: { y: number; color: string };
   /** Els colors del terra (si no, els de la Tèbia). */
-  colors?: { dust: string; rock: string; dark: string; bed: string; village: string; salt?: string; saltDark?: string };
+  colors?: { dust: string; rock: string; dark: string; bed: string; village: string; salt?: string; saltDark?: string; field?: string; ripe?: string };
   /** La llum (si no, la de la Tèbia): el color del sol, el cel i el terra de la llum ambiental, i quanta n'hi ha. */
   light?: { sun: string; sky: string; ground: string; hemi: number };
   /** La pols que porta el vent (seca). */
@@ -89,7 +93,7 @@ let VILLAGE = new THREE.Vector3(), TOWER = new THREE.Vector3();
 let PAD_R = 0, TOWER_HP = 0, TOWER_H = 0, TOWER_R = 0;
 let WET: Weather, DRY: Weather;
 /** Com és el poble del voltant d'una plataforma. */
-export type PadKind = 'village' | 'port' | 'saltworks' | 'pump';
+export type PadKind = 'village' | 'port' | 'saltworks' | 'pump' | 'mine' | 'pit' | 'foundry' | 'farm' | 'greenhouse';
 /** Totes les plataformes de la superfície (la primera, la principal). */
 export interface Pad {
   id: string;
@@ -201,6 +205,13 @@ function baseHeight(x: number, z: number): number {
     const stepped = Math.min(1, (i + smooth(0.7, 1, q - i)) / sea.terraces);
     const floor = sea.floor + 1.5 * fbm(x / 70, z / 70, 2) + 4 * fbm(x / 900, z / 900, 2);
     h = h + (floor - h) * stepped;
+  }
+  // Les fosses de les mines: graons cap avall, fins al fons pla.
+  for (const f of S.terrain.pits ?? []) {
+    const d = Math.hypot(x - f.pos[0], z - f.pos[1]);
+    if (d >= f.r) continue;
+    const q = smooth(f.r, f.r * 0.3, d) * f.terraces, i = Math.floor(q);
+    h -= (f.depth * Math.min(f.terraces, i + smooth(0.6, 1, q - i))) / f.terraces;
   }
   return h;
 }
@@ -496,6 +507,7 @@ export class Surface {
     }
     for (const pipe of S.pipes ?? []) this.buildPipe(pipe.points, pipe.radius);
     for (const h of S.hulls ?? []) this.buildHull(...h);
+    for (const f of S.fields ?? []) this.buildPivot(f.pos[0], f.pos[1], f.r);
 
     // La torre de la Kessel, a la serralada: amb la lluna seca, envia l'aire cap amunt.
     const th = S.tower ? baseHeight(TOWER.x, TOWER.z) : -1e4;
@@ -659,6 +671,150 @@ export class Surface {
       const hut = new THREE.Mesh(new THREE.BoxGeometry(30, 10, 20), metal);
       hut.position.set(P.x - R - 30, ground(P.x - R - 30, P.z) + 5, P.z);
       s.add(hut);
+    } else if (q.kind === 'mine' || q.kind === 'pit' || q.kind === 'foundry') {
+      this.buildIndustry(q, metal);
+    } else if (q.kind === 'farm' || q.kind === 'greenhouse') {
+      this.buildFarm(q, metal);
+    }
+  }
+
+  /** Una caixa damunt del terra (amb el peu una mica enterrat): `rot`, el gir en y. */
+  private box(w: number, h: number, d: number, x: number, z: number, m: THREE.Material, rot = 0, lift = 0): THREE.Mesh {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+    b.position.set(x, this.height(x, z) + h / 2 - 0.5 + lift, z);
+    b.rotation.y = rot;
+    this.scene.add(b);
+    return b;
+  }
+
+  /** Ferrum: les mines (castellets, naus i escòria), el fons de la fossa (camions i mineral) o la foneria (xemeneies). */
+  private buildIndustry(q: Pad, metal: THREE.Material) {
+    const s = this.scene, P = q.pos, R = q.r, seed = q.id.length * 13;
+    const rust = new THREE.MeshStandardMaterial({ color: '#7a3a26', roughness: 0.75, metalness: 0.45 });
+    const slag = new THREE.MeshStandardMaterial({ color: '#2e2624', roughness: 1 });
+    const ore = new THREE.MeshStandardMaterial({ color: '#9a4a2e', roughness: 1 });
+    const warm = new THREE.MeshBasicMaterial({ color: '#ffcf8a' });
+    const heap = (x: number, z: number, r: number, h: number, m: THREE.Material) => {
+      const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 18), m);
+      c.position.set(x, this.height(x, z) + h / 2 - 1, z);
+      s.add(c);
+    };
+    if (q.kind === 'mine') {
+      // Dos castellets (la torre del pou, amb la roda a dalt) i la nau de les màquines.
+      for (let i = 0; i < 2; i++) {
+        const x = P.x + R + 45 + i * 70, z = P.z - 40 + i * 30, g = this.height(x, z);
+        for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
+          const leg = new THREE.Mesh(new THREE.BoxGeometry(1.4, 46, 1.4), rust);
+          leg.position.set(x + sx * 5, g + 22, z + sz * 5);
+          leg.rotation.set(sz * 0.1, 0, -sx * 0.1);
+          s.add(leg);
+        }
+        const wheel = new THREE.Mesh(new THREE.TorusGeometry(5, 0.6, 8, 24), metal);
+        wheel.position.set(x, g + 46, z);
+        s.add(wheel);
+        this.box(22, 12, 16, x, z + 22, rust);
+      }
+      for (let i = 0; i < 6; i++) {
+        const a = Math.PI * (0.7 + hash(seed, i) * 1.1), r = R + 40 + hash(i, seed) * 120;
+        const x = P.x + Math.cos(a) * r, z = P.z + Math.sin(a) * r;
+        const w = 16 + hash(i, 81) * 20, h = 6 + hash(i, 82) * 8;
+        this.box(w, h, 12, x, z, i % 2 ? metal : rust, hash(i, 83) * 0.5);
+        const l = new THREE.Mesh(new THREE.SphereGeometry(0.9, 8, 6), warm);
+        l.position.set(x, this.height(x, z) + h * 0.6, z + 6.2);
+        s.add(l);
+      }
+      for (let i = 0; i < 5; i++) heap(P.x - R - 60 - i * 34, P.z + 50 + hash(i, 84) * 60, 18 + hash(i, 85) * 10, 14 + hash(i, 86) * 10, slag);
+    } else if (q.kind === 'pit') {
+      // Al fons de la fossa: camions de mineral, munts de ferro i la caseta.
+      const yellow = new THREE.MeshStandardMaterial({ color: '#c8901e', roughness: 0.6, metalness: 0.3 });
+      for (let i = 0; i < 3; i++) {
+        const x = P.x + R + 25 + i * 18, z = P.z - 20 + hash(i, 91) * 40;
+        this.box(9, 6, 16, x, z, yellow, 0.3 * i, 1.4);
+        this.box(8, 3, 10, x, z, ore, 0.3 * i, 6);
+      }
+      for (let i = 0; i < 6; i++) heap(P.x - R - 30 - hash(i, 92) * 80, P.z - 70 + i * 28, 10 + hash(i, 93) * 8, 8 + hash(i, 94) * 6, ore);
+      this.box(18, 7, 12, P.x, P.z - R - 24, metal);
+    } else {
+      // La foneria: la nau llarga, tres xemeneies amb la boca encesa i lingots apilats.
+      this.box(90, 22, 34, P.x + R + 70, P.z, rust);
+      const glow = new THREE.MeshBasicMaterial({ color: '#ff8a3a' });
+      for (let i = 0; i < 3; i++) {
+        const x = P.x + R + 40 + i * 30, z = P.z - 24, g = this.height(x, z);
+        const ch = new THREE.Mesh(new THREE.CylinderGeometry(3, 4.2, 60, 16), metal);
+        ch.position.set(x, g + 30, z);
+        const mouth = new THREE.Mesh(new THREE.CylinderGeometry(3.05, 3.05, 1.2, 16), glow);
+        mouth.position.set(x, g + 60, z);
+        s.add(ch, mouth);
+      }
+      const door = new THREE.Mesh(new THREE.BoxGeometry(12, 10, 0.4), glow);
+      door.position.set(P.x + R + 70, this.height(P.x + R + 70, P.z + 17) + 5, P.z + 17.3);
+      s.add(door);
+      for (let i = 0; i < 8; i++) this.box(6, 2.2, 3, P.x - R - 20 - (i % 4) * 8, P.z - 20 + Math.floor(i / 4) * 10, rust, 0, (i % 2) * 2.2);
+      for (let i = 0; i < 3; i++) heap(P.x - 40 + i * 40, P.z - R - 60, 16, 12, slag);
+    }
+  }
+
+  /** Terra-2: les granges (graners, sitges i cases) o els hivernacles (túnels de plàstic en fileres). */
+  private buildFarm(q: Pad, metal: THREE.Material) {
+    const s = this.scene, P = q.pos, R = q.r, seed = q.id.length * 17;
+    const barn = new THREE.MeshStandardMaterial({ color: '#8a3e2e', roughness: 0.85 });
+    const wall = new THREE.MeshStandardMaterial({ color: '#d6c8a8', roughness: 0.9 });
+    const roof = new THREE.MeshStandardMaterial({ color: '#5a5450', roughness: 0.7, metalness: 0.3 });
+    const warm = new THREE.MeshBasicMaterial({ color: '#ffcf8a' });
+    const silo = new THREE.MeshStandardMaterial({ color: '#c4c2bc', roughness: 0.45, metalness: 0.6 });
+    if (q.kind === 'farm') {
+      // Tres sitges (amb la cúpula), dos graners amb el teulat a dues aigües i les cases.
+      for (let i = 0; i < 3; i++) {
+        const x = P.x + R + 30 + i * 22, z = P.z - 30, g = this.height(x, z);
+        const c = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 34, 24), silo);
+        c.position.set(x, g + 17, z);
+        const d = new THREE.Mesh(new THREE.SphereGeometry(8, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2), roof);
+        d.position.set(x, g + 34, z);
+        s.add(c, d);
+      }
+      for (let i = 0; i < 2; i++) {
+        const x = P.x + R + 40 + i * 50, z = P.z + 40, rot = i * 0.3;
+        const b = this.box(30, 12, 18, x, z, barn, rot);
+        const r = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 10.5, 31, 3), roof);
+        r.rotation.set(0, rot, Math.PI / 2);
+        r.position.set(x, b.position.y + 6 + 4.5, z);
+        r.scale.set(1, 1, 0.6);
+        s.add(r);
+      }
+      for (let i = 0; i < 9; i++) {
+        const a = Math.PI * (0.8 + hash(seed, i) * 1.3), r = R + 50 + hash(i, seed) * 130;
+        const x = P.x + Math.cos(a) * r, z = P.z + Math.sin(a) * r;
+        const w = 10 + hash(i, 101) * 8, h = 5 + hash(i, 102) * 3;
+        this.box(w, h, 9, x, z, wall, hash(i, 103) * 0.6);
+        const l = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 6), warm);
+        l.position.set(x, this.height(x, z) + h * 0.55, z + 4.7);
+        s.add(l);
+      }
+      // (el dipòsit d'aigua, alt, damunt de quatre potes: l'aigua comprada que rega els camps)
+      const tx = P.x - R - 40, tz = P.z - 20, tg = this.height(tx, tz);
+      for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.8, 22, 0.8), metal);
+        leg.position.set(tx + sx * 4, tg + 11, tz + sz * 4);
+        s.add(leg);
+      }
+      const tank = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 6.5, 9, 20), wall);
+      tank.position.set(tx, tg + 26, tz);
+      s.add(tank);
+    } else {
+      // Els hivernacles: túnels llargs i blanquinosos, en fileres, i la caseta de la bomba.
+      const film = new THREE.MeshStandardMaterial({ color: '#e8f0e8', roughness: 0.3, transparent: true, opacity: 0.75, side: THREE.DoubleSide });
+      for (let i = 0; i < 4; i++)
+        for (let j = 0; j < 3; j++) {
+          const x = P.x - 120 + i * 30, z = P.z + R + 70 + j * 75, g = this.height(x, z);
+          const tun = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, 60, 16, 1, true, Math.PI / 2, Math.PI), film);
+          tun.rotation.x = Math.PI / 2;
+          tun.position.set(x, g - 1, z);
+          s.add(tun);
+        }
+      this.box(14, 6, 10, P.x + R + 30, P.z, metal);
+      const l = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 6), warm);
+      l.position.set(P.x + R + 30, this.height(P.x + R + 30, P.z + 5.2) + 3.5, P.z + 5.2);
+      s.add(l);
     }
   }
 
@@ -688,6 +844,31 @@ export class Surface {
       m.position.set(q.x, (q.y + g) / 2, q.z);
       this.scene.add(m);
     }
+  }
+
+  /** El braç de reg d'un camp: una biga sobre torres amb rodes, del pivot del centre fins a la vora. */
+  private buildPivot(cx: number, cz: number, r: number) {
+    const mat = new THREE.MeshStandardMaterial({ color: '#b8b4aa', roughness: 0.5, metalness: 0.6 });
+    const a = hash(Math.round(cx), Math.round(cz)) * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a);
+    const n = Math.max(3, Math.round(r / 55));
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i <= n; i++) {
+      const d = ((r - 25) * i) / n, x = cx + dx * d, z = cz + dz * d, g = this.height(x, z);
+      pts.push(new THREE.Vector3(x, g + 6, z));
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(0.8, 6, 0.8), mat);
+      tower.position.set(x, g + 3, z);
+      this.scene.add(tower);
+    }
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[i]!, p1 = pts[i + 1]!, len = p0.distanceTo(p1);
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, len, 6), mat);
+      beam.position.copy(p0).add(p1).multiplyScalar(0.5);
+      beam.quaternion.setFromUnitVectors(UP, p1.clone().sub(p0).normalize());
+      this.scene.add(beam);
+    }
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.6, 8, 12), mat);
+    hub.position.set(cx, this.height(cx, cz) + 4, cz);
+    this.scene.add(hub);
   }
 
   /** Un vaixell encallat a la sal (del mar d'abans): el buc, ajagut, i la timoneria. */
@@ -806,6 +987,7 @@ export class Surface {
     const bed = new THREE.Color(cs?.bed ?? (wet ? '#4a4658' : '#ddd5da'));
     const village = new THREE.Color(cs?.village ?? '#77708a');
     const salt = new THREE.Color(cs?.salt ?? '#efece6'), saltDark = new THREE.Color(cs?.saltDark ?? '#c9c4bb');
+    const field = new THREE.Color(cs?.field ?? '#5f7a3a'), ripe = new THREE.Color(cs?.ripe ?? '#c9a24a');
     const c = new THREE.Color();
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), pend = 1 - nor.getY(i);
@@ -828,6 +1010,10 @@ export class Surface {
       if (bedK > 0) {
         const left = wet ? 1 : 0.82 + 0.18 * smooth(0.04, 0.1, Math.abs(fbm(x / 14, z / 14, 2)));
         c.lerp(bed, bedK).multiplyScalar(1 - bedK * (1 - left));
+      }
+      for (const [k, f] of (S.fields ?? []).entries()) {
+        const d = Math.hypot(x - f.pos[0], z - f.pos[1]);
+        if (d < f.r) c.lerp(f.ripe ? ripe : field, smooth(f.r, f.r - 40, d) * (0.85 + 0.15 * hash(k, Math.round(d / 60))));
       }
       for (const q of PADS) c.lerp(village, smooth(q.plateau[1], q.plateau[0], Math.hypot(x - q.pos.x, z - q.pos.z)) * 0.6);
       c.multiplyScalar(0.88 + 0.22 * (n * 0.5 + 0.5));

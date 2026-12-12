@@ -9,6 +9,8 @@ del Moll 7 és el pla `hangar` de moll.py; aquí, els altres dos (vegeu intro_co
            cinturó a fora i el raig del far que hi passa. Plantes, cafè i la Mar, la farera.
   aqua   — el port d'Aqua (temporada 2): el moll de pedra damunt del fons de sal del mar sec, amb grues, magatzems,
            la Canonada i vaixells encallats fins a l'horitzó, sota un cel blanc i baix.
+  ferrum — les mines de Ferrum (temporada 2): a l'aire lliure, castellets, la nau de les màquines i escòria.
+  terra2 — les granges de Terra-2 (temporada 2): la plana seca amb camps rodons regats, sitges i el graner.
   fira   — la Fira (temporada 2): una coberta de planxes damunt de bucs vells lligats, amb les parades del mercat, garlandes
            de llums, el costat d'un buc enorme al fons i l'espai a fora, amb Terra-2.
   vila   — Alena, a la superfície de la Lluna Tèbia (a l'aire lliure): la plataforma del port, les cúpules de
@@ -586,6 +588,205 @@ elif PLA == 'fira':
     PUNTS.update(plataforma=(PX, PY, 0.6), pad_e=(PX - 8.5, PY, 0.6), pad_d=(PX + 8.5, PY, 0.6))
     CAM = (12, -22, 11, 2, 60, -4)
 
+elif PLA == 'ferrum':
+    # Les mines de Ferrum (temporada 2): a l'aire lliure, sobre la pedra rovellada. La plataforma a l'esquerra; a la
+    # dreta, dos castellets (les torres dels pous, amb la roda), la nau de les màquines amb finestres càlides i la cinta
+    # que puja a la tremuja; al fons, munts d'escòria i la serralada, sota un cel de pols color préssec amb Hèlix.
+    TERRA = brut('terra', '#8a4e34', '#5e3222', 0.6, (0.6, 0.9), 0, 0.6)
+    ROCA = brut('roca', '#7a4430', '#4a2a1e', 0.9, (0.6, 0.9), 0, 0.5)
+    ESCORIA = brut('escoria', '#2e2624', '#1a1614', 2.0, (0.7, 0.95), 0, 0.4)
+    MINERAL = brut('mineral', '#9a4a2e', '#6a2e1c', 1.5, (0.7, 0.95), 0, 0.4)
+    METALL = brut('metall', '#6a6478', '#4a4458', 1.0, (0.3, 0.55), 0.7, 0.1)
+    ROVELL = brut('rovell', '#7a3a26', '#4e2216', 1.2, (0.5, 0.85), 0.5, 0.2)
+    NAU = panells('nau', '#6a5048', '#58423c', 2.0, '#241814', (0.5, 0.8), 0.4, 0.7)
+    GROC = brut('groc', '#b88a1c', '#7a5a14', 0.8, (0.5, 0.8), 0.0, 0.1)
+    MENTA = llum_mat('menta', '#7ef0d0', 6)
+    CALIDA = llum_mat('calida', '#ffcf8a', 5)
+    TERRA_P = panells('terra_p', '#4a4652', '#3e3a46', 1.0, '#141218', (0.45, 0.8), 0.5, 0.6)
+    random.seed(7)
+    # El terra: pla a prop i, més enllà, turons que pugen fins a la serralada (un pla gran desplaçat).
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=260, y_subdivisions=260, size=1, location=(0, 1200, 0))
+    t = bpy.context.object
+    t.name = 'terra'
+    t.scale = (5000, 2600, 1)
+    bpy.ops.object.transform_apply(scale=True)
+    tx = bpy.data.textures.new('terra_tx', 'CLOUDS')
+    tx.noise_scale = 420  # (en metres: la mida ja és aplicada)
+    tx.noise_depth = 3
+    vg = t.vertex_groups.new(name='lluny')
+    for v in t.data.vertices:
+        vg.add([v.index], min(1.0, max(0.0, (v.co.y - 160) / 900)) ** 1.6, 'REPLACE')
+    dm = t.modifiers.new('relleu', 'DISPLACE')
+    dm.texture = tx
+    dm.strength = 320
+    dm.mid_level = 0.35
+    dm.texture_coords = 'LOCAL'
+    dm.vertex_group = 'lluny'
+    t.data.materials.append(TERRA)
+    bpy.ops.object.shade_smooth()
+    caixa('esplanada', (30, 20, -0.25), (240, 120, 0.5), TERRA)
+    # La plataforma (buida, la del joc), a primer terme a l'esquerra.
+    PX, PY = -3, 6
+    cilindre('pad_base', (PX, PY, 0), (PX, PY, 1.2), 10.5, METALL, 64)
+    plataforma('pad', PX, PY, 9.0, GROC, TERRA_P, MENTA)
+    for o in ('pad', 'pad_dins'):
+        bpy.data.objects[o].location.z += 1.2
+    for k in range(24):
+        bpy.data.objects[f'pad_llum{k}'].location.z += 1.2
+    # Els castellets: quatre potes de biga que es tanquen cap amunt, travessers, la roda i la caseta del peu.
+    for i, (x, y, h) in enumerate(((44, 62, 34), (86, 96, 40))):
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                cilindre(f'cast{i}{sx}{sy}', (x + sx * 5, y + sy * 5, 0), (x + sx * 2, y + sy * 2, h), 0.45, ROVELL, 8, llis=False)
+        for k in range(1, 5):
+            z = h * k / 5
+            w = 5 - 3 * k / 5
+            caixa(f'cast_trav{i}_{k}', (x, y - w, z), (2 * w, 0.4, 0.4), ROVELL)
+            caixa(f'cast_trav{i}_{k}b', (x, y + w, z), (2 * w, 0.4, 0.4), ROVELL)
+        bpy.ops.mesh.primitive_torus_add(major_radius=3.2, minor_radius=0.3, location=(x, y, h + 2.4), rotation=(0, math.radians(90), 0))
+        r = bpy.context.object
+        r.name = f'roda{i}'
+        r.data.materials.append(METALL)
+        cilindre(f'cable{i}', (x, y, h + 2.4), (x - 14, y - 10, 6), 0.08, METALL, 6)
+        caixa(f'peu{i}', (x - 16, y - 12, 4), (14, 10, 8), NAU)
+    # La nau de les màquines, a la dreta, amb finestres càlides; i la cinta que puja a la tremuja.
+    caixa('nau_maq', (40, 18, 5), (30, 14, 10), NAU)
+    caixa('nau_maq_t', (40, 18, 10.4), (31, 15, 0.8), ROVELL)
+    for k in range(6):
+        caixa(f'nau_fin{k}', (28 + k * 4.6, 10.95, 6.4), (1.8, 0.15, 1.1), CALIDA)
+    caixa('nau_porta', (46, 10.95, 2.2), (4, 0.2, 4.4), CALIDA)
+    caixa('tremuja', (68, 30, 9), (8, 8, 6), ROVELL)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            cilindre(f'tremuja_pota{sx}{sy}', (68 + sx * 3.5, 30 + sy * 3.5, 0), (68 + sx * 3.5, 30 + sy * 3.5, 6), 0.25, METALL, 8)
+    cilindre('cinta', (100, 70, 2), (70, 32, 12), 0.9, METALL, 12)
+    esfera('munt_cinta', (102, 72, 0), 9, MINERAL, escala=(1, 1, 0.55), segs=24)
+    # Vagonetes de mineral, a la via, davant de la nau.
+    for k in range(4):
+        x = 22 + k * 6
+        caixa(f'vagoneta{k}', (x, 4, 1.1), (4.4, 2.6, 1.8), ROVELL)
+        esfera(f'vagoneta_min{k}', (x, 4, 2.0), 1.4, MINERAL, escala=(1.4, 0.8, 0.5), segs=12)
+    for sy in (-1, 1):
+        caixa(f'via{sy}', (46, 4 + sy * 0.9, 0.08), (56, 0.16, 0.16), METALL)
+    # Munts d'escòria i de mineral, al fons, i cases baixes.
+    for i in range(9):
+        x, y = random.uniform(-160, 40), random.uniform(120, 260)
+        r = random.uniform(10, 26)
+        cilindre(f'escoria{i}', (x, y, -1), (x, y, r * 0.7), r, ESCORIA if i % 3 else MINERAL, 24, r2=r * 0.12)
+    for i, (x, y, w, d, h) in enumerate(((-40, 60, 14, 10, 5), (-62, 74, 12, 9, 4), (-30, 90, 16, 10, 6), (120, 40, 18, 12, 7), (140, 70, 14, 10, 5))):
+        caixa(f'casa{i}', (x, y, h / 2), (w, d, h), NAU)
+        caixa(f'casa_fin{i}', (x, y - d / 2 - 0.05, h * 0.6), (1.6, 0.15, 1.0), CALIDA)
+    # Roques escampades a prop.
+    for i in range(18):
+        x, y = random.uniform(-60, 140), random.uniform(-10, 110)
+        if math.hypot(x - PX, y - PY) < 16 or (20 < x < 80 and -2 < y < 40):
+            continue
+        esfera(f'roca{i}', (x, y, 0), random.uniform(0.6, 2.2), ROCA, escala=(1, random.uniform(0.7, 1.3), random.uniform(0.5, 0.8)), segs=10)
+    # El cel: pols color préssec, calitja, i Hèlix.
+    cel_color('#e8b48e', 1.0)
+    caixa('calitja', (0, 1200, 60), (6000, 2200, 200), boira('calitja_v', 0.0007, '#e8b08a', 0.2))
+    planeta('helix', (-2600, 9000, 3600), 1500, 'helix', rot=(0.2, 0.3, 0.25))
+    sol = llum('sol', (0, 0, 0), 3.0, '#ffe2c4', 0.02, 'SUN')
+    sol.rotation_euler = Vector((0.5, -0.7, -0.5)).normalized().to_track_quat('-Z', 'Y').to_euler()
+    llum('pad_farcit', (PX + 4, PY - 6, 8), 4000, '#ffe0c8', 6, 'AREA', mira=(PX, PY, 0))
+    PUNTS.update(plataforma=(PX, PY, 1.2), pad_e=(PX - 9, PY, 1.2), pad_d=(PX + 9, PY, 1.2))
+    CAM = (12, -22, 11, 2, 60, -2)
+
+elif PLA == 'terra2':
+    # Les granges de Terra-2 (temporada 2): la plana ocre, seca, i els camps rodons regats (verds i daurats, amb el
+    # braç de reg). La plataforma a l'esquerra; a la dreta, tres sitges, el graner vermell, el dipòsit d'aigua i les
+    # cases; la canonada que porta l'aigua de la Bassa. Cel blau pàl·lid amb Aqua.
+    TERRA = brut('terra', '#c8a470', '#a08050', 0.5, (0.7, 0.95), 0, 0.5)
+    VERD = brut('verd', '#5c7c36', '#46602a', 0.3, (0.7, 0.95), 0, 0.6)
+    DAURAT = brut('daurat', '#d0a84c', '#a88430', 0.3, (0.7, 0.95), 0, 0.6)
+    METALL = brut('metall', '#6a6478', '#4a4458', 1.0, (0.3, 0.55), 0.7, 0.1)
+    SITJA = brut('sitja', '#c4c2bc', '#9a9892', 1.0, (0.25, 0.5), 0.7, 0.05)
+    GRANER = brut('graner', '#8a3e2e', '#6a2c20', 1.5, (0.6, 0.85), 0, 0.2)
+    TEULAT = brut('teulat', '#5a5450', '#3e3a38', 1.0, (0.4, 0.7), 0.4, 0.1)
+    PARET = brut('paret', '#d6c8a8', '#b0a284', 1.5, (0.7, 0.9), 0, 0.2)
+    GROC = brut('groc', '#b88a1c', '#7a5a14', 0.8, (0.5, 0.8), 0.0, 0.1)
+    MENTA = llum_mat('menta', '#7ef0d0', 6)
+    CALIDA = llum_mat('calida', '#ffcf8a', 5)
+    TERRA_P = panells('terra_p', '#4a4652', '#3e3a46', 1.0, '#141218', (0.45, 0.8), 0.5, 0.6)
+    random.seed(9)
+    # La plana, amb ondulacions suaus i turons baixos lluny.
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=240, y_subdivisions=240, size=1, location=(0, 1500, 0))
+    t = bpy.context.object
+    t.name = 'terra'
+    t.scale = (7000, 3200, 1)
+    bpy.ops.object.transform_apply(scale=True)
+    tx = bpy.data.textures.new('terra_tx', 'CLOUDS')
+    tx.noise_scale = 700  # (en metres)
+    vg = t.vertex_groups.new(name='lluny')
+    for v in t.data.vertices:
+        vg.add([v.index], min(1.0, max(0.0, (v.co.y + 100) / 1600)) ** 2, 'REPLACE')
+    dm = t.modifiers.new('relleu', 'DISPLACE')
+    dm.texture = tx
+    dm.strength = 160
+    dm.mid_level = 0.4
+    dm.texture_coords = 'LOCAL'
+    dm.vertex_group = 'lluny'
+    t.data.materials.append(TERRA)
+    bpy.ops.object.shade_smooth()
+    # Els camps: discos plans (una mica per sobre del terra), amb el braç de reg sobre torres.
+    for i, (x, y, r, madur) in enumerate(((-75, 85, 45, False), (30, 125, 50, True), (150, 115, 60, False), (-200, 200, 90, True), (90, 260, 100, False), (330, 260, 110, True), (-80, 420, 130, False), (300, 520, 140, True), (-400, 560, 150, False), (650, 480, 160, False))):
+        cilindre(f'camp{i}', (x, y, 0.0), (x, y, 1.1), r, DAURAT if madur else VERD, 64, llis=False)
+        a = random.uniform(0, 2 * math.pi)
+        n = max(3, int(r / 14))
+        cilindre(f'pivot{i}', (x, y, 0), (x, y, 5.5), 0.7, METALL, 10)
+        for k in range(1, n + 1):
+            px, py = x + math.cos(a) * r * 0.96 * k / n, y + math.sin(a) * r * 0.96 * k / n
+            cilindre(f'torre{i}_{k}', (px, py, 0), (px, py, 4.2), 0.18, METALL, 6)
+        cilindre(f'braç{i}', (x, y, 4.6), (x + math.cos(a) * r * 0.96, y + math.sin(a) * r * 0.96, 4.2), 0.16, METALL, 6)
+    # La plataforma (buida, la del joc), a primer terme a l'esquerra.
+    PX, PY = -3, 6
+    cilindre('pad_base', (PX, PY, 0), (PX, PY, 0.8), 10.5, METALL, 64)
+    plataforma('pad', PX, PY, 9.0, GROC, TERRA_P, MENTA)
+    for o in ('pad', 'pad_dins'):
+        bpy.data.objects[o].location.z += 0.8
+    for k in range(24):
+        bpy.data.objects[f'pad_llum{k}'].location.z += 0.8
+    # Tres sitges amb la cúpula, i la cinta que hi puja.
+    for i in range(3):
+        x, y = 36 + i * 9.5, 44
+        cilindre(f'sitja{i}', (x, y, 0), (x, y, 18), 4.2, SITJA, 32)
+        esfera(f'sitja_cup{i}', (x, y, 18), 4.2, TEULAT, escala=(1, 1, 0.45), segs=24)
+    cilindre('cinta', (30, 30, 0.5), (36, 44, 19), 0.5, METALL, 8)
+    # El graner: parets vermelles i el teulat a dues aigües (dues planxes inclinades).
+    GX, GY = 74, 34
+    caixa('graner', (GX, GY, 4), (12, 20, 8), GRANER)
+    for s in (-1, 1):
+        caixa(f'graner_teulat{s}', (GX + s * 3.1, GY, 9.6), (7.2, 21, 0.3), TEULAT, rot=(0, math.radians(-s * 32), 0))
+    caixa('graner_porta', (GX - 6.05, GY, 2.8), (0.2, 5, 5.6), PARET)
+    # El dipòsit d'aigua, alt, damunt de quatre potes.
+    TX, TY = 18, 70
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            cilindre(f'dip_pota{sx}{sy}', (TX + sx * 2.4, TY + sy * 2.4, 0), (TX + sx * 1.6, TY + sy * 1.6, 12), 0.18, METALL, 8)
+    cilindre('diposit', (TX, TY, 12), (TX, TY, 17), 3.4, PARET, 24)
+    esfera('diposit_cup', (TX, TY, 17), 3.4, TEULAT, escala=(1, 1, 0.35), segs=20)
+    # Les cases, amb finestres càlides.
+    for i, (x, y, w, d, h) in enumerate(((24, 14, 10, 8, 4.5), (52, 12, 12, 8, 5), (96, 18, 10, 8, 4), (110, 46, 12, 9, 5), (-34, 52, 10, 8, 4))):
+        caixa(f'casa{i}', (x, y, h / 2), (w, d, h), PARET)
+        caixa(f'casa_t{i}', (x, y, h + 0.2), (w + 0.6, d + 0.6, 0.4), TEULAT)
+        for k in range(2):
+            caixa(f'casa_fin{i}_{k}', (x - w / 4 + k * w / 2, y - d / 2 - 0.05, h * 0.6), (1.4, 0.15, 0.9), CALIDA)
+    # La canonada de la Bassa, que arriba del fons fins al dipòsit.
+    cilindre('canonada', (TX + 2, TY + 2, 1.2), (180, 600, 1.2), 0.8, METALL, 16)
+    # Sacs i caixes de gra, a punt de carregar.
+    for i in range(10):
+        x, y = random.uniform(18, 60), random.uniform(18, 30)
+        esfera(f'sac{i}', (x, y, 0.4), 0.5, DAURAT, escala=(1.2, 0.8, 0.8), segs=12)
+    # El cel: blau pàl·lid, calitja daurada a l'horitzó, i Aqua.
+    cel_color('#cfdcec', 1.15)
+    caixa('calitja', (0, 1500, 50), (8000, 2600, 160), boira('calitja_v', 0.00045, '#f0dcb4', 0.2))
+    planeta('aqua', (1500, 9000, 2200), 700, 'aqua', 'aqua-relleu', rot=(0.2, 1.1, 0.1))
+    sol = llum('sol', (0, 0, 0), 3.4, '#fff2dc', 0.02, 'SUN')
+    sol.rotation_euler = Vector((0.45, -0.75, -0.5)).normalized().to_track_quat('-Z', 'Y').to_euler()
+    llum('pad_farcit', (PX + 4, PY - 6, 8), 3500, '#ffeedd', 6, 'AREA', mira=(PX, PY, 0))
+    PUNTS.update(plataforma=(PX, PY, 0.8), pad_e=(PX - 9, PY, 0.8), pad_d=(PX + 9, PY, 0.8))
+    CAM = (12, -22, 10, 2, 60, -3)
+
 else:
     raise SystemExit(f'pla desconegut: {PLA}')
 
@@ -603,6 +804,6 @@ d = os.path.join(C.OUT, 'hangar')
 os.makedirs(d, exist_ok=True)
 scene.render.filepath = os.path.join(d, f'prova_{PLA}.png' if C.PROVA else f'{PLA}.png')
 if not C.PROVA:
-    scene.cycles.samples = 160 if PLA.startswith('vila') or PLA in ('aqua', 'fira') else 256
+    scene.cycles.samples = 160 if PLA.startswith('vila') or PLA in ('aqua', 'fira', 'ferrum', 'terra2') else 256
 bpy.ops.render.render(write_still=True)
 print('HANGAR ->', scene.render.filepath)
