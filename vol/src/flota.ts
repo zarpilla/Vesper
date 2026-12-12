@@ -83,6 +83,8 @@ export interface Module {
 }
 
 export interface StationDef {
+  /** No hi és fins que s'ha fet aquesta missió (les de la temporada 2). */
+  after?: string;
   /** El lloc del món (el centre de l'estació). */
   place: string;
   /** Les rodalies: on s'amarren les naus grosses. */
@@ -148,6 +150,8 @@ export interface OwnShip {
   paint?: string;
   /** El que porta a la bodega (temporada 2): caixes de cada material (vegeu comerc.ts). */
   cargo?: Record<string, number>;
+  /** Mentre dura una missió que t'ha carregat caixes: quantes en duies de teves, de cada material (vegeu `loadCargo`). */
+  own?: Record<string, number>;
   /** Els contenidors del tren (el Rorqual: vegeu `ShipClass.train`); sense, els de la classe. */
   cars?: number;
 }
@@ -302,14 +306,21 @@ export function licenseSims(cls: string): string[] {
   return [];
 }
 
+/** Si una estació ja hi és (`StationDef.after`). `done` null: totes (les proves). */
+export const stationOpen = (e: StationDef, done: string[] | null) => !e.after || !done || done.includes(e.after);
+
+/** Una classe que en algun lloc era tancada (el Trencalòs avariat de Rovell), però que una altra estació ja et deixa. */
+export const opened = (cls: string, done: string[]) =>
+  Object.values(STATIONS).some((e) => e.ships.some((x) => x.ship === cls && x.after && !x.closed && done.includes(x.after)));
+
 /** Si la llicència d'una classe és tancada: no es pot aconseguir (vegeu `StationDef.ships`). */
-export function licenseClosed(cls: string): boolean {
-  return Object.values(STATIONS).some((e) => e.ships.some((x) => x.ship === cls && x.closed));
+export function licenseClosed(cls: string, done: string[] = []): boolean {
+  return !opened(cls, done) && Object.values(STATIONS).some((e) => e.ships.some((x) => x.ship === cls && x.closed));
 }
 
 /** Si una classe es veu avariada a l'hangar (vegeu `StationDef.ships`). */
-export function isWreck(cls: string): boolean {
-  return Object.values(STATIONS).some((e) => e.ships.some((x) => x.ship === cls && x.wreck));
+export function isWreck(cls: string, done: string[] = []): boolean {
+  return !opened(cls, done) && Object.values(STATIONS).some((e) => e.ships.some((x) => x.ship === cls && x.wreck));
 }
 
 /** L'estació d'una plataforma (null si no és de cap estació). */

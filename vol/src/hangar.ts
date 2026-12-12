@@ -20,7 +20,7 @@ import { quality } from './quality';
 import { renderLocks } from './panys';
 import * as THREE from 'three';
 import type { Conversations } from './converses';
-import { ADRIFT, ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, isWreck, ofShip, newModule } from './flota';
+import { ADRIFT, ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, stationOpen, isWreck, ofShip, newModule } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
 import { hasCargo } from './mission';
@@ -35,7 +35,7 @@ import { character, LANG, t, missionKey } from './text';
 import { burnRate, burns, buyModule, buyPaint, buyUpgrade, capacity, donate, donatedAt, donationLevel, ECONOMY, PAINTS, paintColor, shopAt, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
 import { JOBS } from './encarrecs';
 import { corridorWay, notorietyOf } from './rutes';
-import { askOf, bidOf, boxes, buildMissing, buildsAt, builtOf, cargoLoad, COMERC, dealProblem, deliverBuild, holdOf, makes, marketOf, MATERIALS, trade, tradeOpen, valueOf, type Deal } from './comerc';
+import { askOf, bidOf, boxes, buildMissing, buildsAt, builtOf, cargoLoad, COMERC, dealProblem, deliverBuild, holdOf, makes, marketOf, MATERIALS, returnLent, trade, tradeOpen, valueOf, type Deal } from './comerc';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
 import { ALL_DROPS, ALL_RECORDINGS, ALL_WRECKS, CORNER_SPOTS, DROPS_PER_PATCH, dropsFound, dropsLeft, shown, wrecksFound } from './descobertes';
@@ -310,9 +310,11 @@ export function renderLog(box: HTMLElement, tp: Season, replay?: (m: Mission) =>
   const all = MISSIONS.filter((m) => !m.generated);
   const hist = all.filter((m) => !isJob(m));
   const done = all.filter((m) => tp.done.includes(m.id)).length;
+  // (a la temporada 1, sense comptar les de la 2: encara no se sap que n'hi ha)
+  const total = all.filter((m) => m.season !== 'toll' || tp.done.includes('maw')).length;
   const summary = el('div', 'hgsummary');
   summary.append(
-    el('span', '', t('ui.hangar.log.missionsDone', { done, total: all.length })),
+    el('span', '', t('ui.hangar.log.missionsDone', { done, total })),
     el('span', '', t('ui.hangar.log.merit', { n: tp.merit })),
     el('span', '', t(tp.fleet.length === 1 ? 'ui.hangar.log.oneShip' : 'ui.hangar.log.manyShips', { n: tp.fleet.length })),
   );
@@ -338,7 +340,7 @@ export function renderLog(box: HTMLElement, tp: Season, replay?: (m: Mission) =>
   if (left) box.append(el('p', 'hgmore', t(left === 1 ? 'ui.hangar.log.oneMore' : 'ui.hangar.log.more', { n: left })));
   list(hist.filter((m) => state(m) === 'done'), t('ui.hangar.log.done'));
   // Els encàrrecs de cada estació: els que pots fer, primer; els fets, al final.
-  for (const id of Object.keys(STATIONS)) {
+  for (const id of Object.keys(STATIONS).filter((k) => stationOpen(STATIONS[k]!, tp.done))) {
     const ms = all.filter((m) => isJob(m) && m.station === id).sort((a, b) => ORDER.indexOf(state(a)) - ORDER.indexOf(state(b)));
     if (!ms.length) continue;
     box.append(el('h4', '', t('ui.hangar.log.jobs', { station: stationName(id) })));
@@ -771,6 +773,7 @@ export class Hangar {
   close() {
     this.converses?.stop();
     this.isOpen = false;
+    this.post?.free();
     $('hangar').classList.add('hidden');
   }
 
@@ -826,7 +829,7 @@ export class Hangar {
     const tp = this.tp;
     const out = [activeShip(tp).cls, ...tp.fleet.filter((n) => n.at === this.station).map((n) => n.cls), ...(STATIONS[this.station]?.ships.map((x) => x.ship) ?? [])];
     // (les de llicència tancada, ni al simulador)
-    return [...new Set(out)].filter((c) => CLASSES[c] && (!licenseClosed(c) || hasLicense(tp, c)));
+    return [...new Set(out)].filter((c) => CLASSES[c] && (!licenseClosed(c, tp.done) || hasLicense(tp, c)));
   }
 
   /** L'estació et deixa una nau d'aquesta classe (i la pilotes). */
@@ -1181,7 +1184,7 @@ export class Hangar {
     const acc = sel.ship?.id === act.id ? MISSIONS.find((m) => m.id === this.tp.accepted) : undefined;
     const cargo = !!acc && hasCargo(acc.phases);
     // (una nau avariada que encara no és teva, el Trencalòs: es veu com és, sense plaques ni vidre)
-    const wreck = !sel.ship && isWreck(sel.shipCls) && !hasLicense(this.tp, sel.shipCls);
+    const wreck = !sel.ship && isWreck(sel.shipCls, this.tp.done) && !hasLicense(this.tp, sel.shipCls);
     // (la pintura que s'està provant es veu a la nau que pilotes abans de pagar-la)
     const tried = sel.ship && this.paintTry?.ship === sel.ship.id ? this.paintTry.paint : undefined;
     const paint = tried !== undefined ? (tried === PAINTS[0]![0] ? undefined : tried) : sel.ship?.paint;
@@ -1260,7 +1263,7 @@ export class Hangar {
       const sim = !STATIONS[this.station]?.surface;
       for (const x of lend) {
         const b = x.lock
-          ? sim && !licenseClosed(x.cls)
+          ? sim && !licenseClosed(x.cls, tp.done)
             ? button(t('ui.hangar.ships.trySim'), () => this.trySim(x.cls))
             : button(t('ui.hangar.ships.notYet'), () => {}, 'hgbtn', true)
           : button(t('ui.hangar.ships.takeIt'), () => this.request(x.cls));
@@ -1533,6 +1536,7 @@ export class Hangar {
       box.append(el('h4', '', t('ui.hangar.board.accepted')));
       box.append(missionCard(tp, acc, { actions: [button(t('ui.hangar.board.drop'), () => {
         tp.accepted = null;
+        returnLent(tp);
         this.host.lend();
         this.warning = null;
         this.save();

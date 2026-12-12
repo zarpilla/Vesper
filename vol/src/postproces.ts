@@ -300,6 +300,12 @@ export class PostProces implements Painter {
     this.quad.render(this.renderer);
   }
 
+  /** Allibera la memòria de la gràfica (uns centenars de MB en pantalles grosses); si torna a caldre, es refà sol. */
+  free() {
+    for (const t of [this.scene, this.ao, this.aoSoft, ...this.chain]) t.dispose();
+    this.was.set(0, 0);
+  }
+
   private resize() {
     const s = this.renderer.getDrawingBufferSize(this.size);
     if (s.equals(this.was)) return;

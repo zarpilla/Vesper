@@ -14,6 +14,7 @@ import * as THREE from 'three';
 import { quality } from './quality';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { instance, markers, materialsNamed, modelMesh, planetTex, release } from './models';
+import { compact, detailOf, Lamp, LampPool, showDetail } from './compacta';
 import { t } from './text';
 import systemJson from '../../game/world/system.json';
 import { forgetPlaces, buildCounting, buildFira, buildGraveyard, buildTank, buildToll, graveyardStep, tollStep } from './fira';
@@ -71,6 +72,8 @@ interface ModelJ {
   approach?: { route: string; along: number[] };
   /** Llocs davant de la boca del moll: `along` metres enfora, `up` amunt. */
   places?: Record<string, { along: number; up?: number; radius: number }>;
+  /** No hi és fins que s'ha fet aquesta missió (els llocs de la temporada 2, a la 1): vegeu `World.openPlaces`. */
+  after?: string;
 }
 
 /**
@@ -820,7 +823,7 @@ export class Far {
   /** Els materials que fan llum (la llum de dalt i les bombetes de l'anell): s'apaguen quan el far perd llum. */
   private readonly lit: (THREE.MeshBasicMaterial | THREE.MeshStandardMaterial)[] = [];
   private readonly glow: THREE.Sprite;
-  private readonly light: THREE.PointLight;
+  private readonly light: Lamp;
   /** L'anell que gira, i l'eix sobre el qual gira (el model de Blender el té dret; el de codi, ajagut). */
   private readonly ring: THREE.Object3D;
   private readonly ringAxis: 'y' | 'z';
@@ -847,7 +850,7 @@ export class Far {
     this.glow = glowSprite('#7ef0d0', 160, 0.9);
     this.glow.position.y = 56;
     this.group.add(this.glow);
-    this.light = new THREE.PointLight('#7ef0d0', 6000, 500, 2);
+    this.light = new Lamp('#7ef0d0', 6000, 500, 2);
     this.light.position.y = 56;
     this.group.add(this.light);
     this.group.position.copy(pos);
@@ -1410,6 +1413,7 @@ export class World {
         s.add(pieces.group);
         this.pieces[pieces.id] = pieces;
       }
+    this.lampPool = new LampPool(s);
     this.own = [...s.children];
   }
 
@@ -1429,6 +1433,7 @@ export class World {
     const { scene: _, ...rest } = w;
     Object.assign(this, rest);
     scene.add(...w.own);
+    this.lampPool.scene = scene;
   }
 
   /** On és un lloc del JSON: `pos`, o `offset` des d'un planeta o d'un altre lloc (`from`). */
@@ -1523,13 +1528,37 @@ export class World {
       this.scene.add(b.group);
       Object.assign(this.places, b.places);
       Object.assign(this.pads, b.pads);
-      this.solids.push(new Solid(mj.type === 'toll' ? 'toll' : mj.id, b.group));
+      this.bigPlace(mj, new Solid(mj.type === 'toll' ? 'toll' : mj.id, b.group), b.group, 450);
     } else if (mj.type === 'graveyard') {
       const avoid = (mj.avoid ?? []).map((a) => ({ pos: this.places[a.place]!.pos, r: a.r }));
       const b = buildGraveyard(mj.id, pos, mj.count ?? 30, mj.spread ?? 900, avoid);
       this.scene.add(b.group);
       Object.assign(this.places, b.places);
-      this.solids.push(new Solid('graveyard', b.group));
+      this.bigPlace(mj, new Solid('graveyard', b.group), b.group, mj.spread ?? 900);
+    }
+  }
+
+  /** Els llocs grossos de la temporada 2: la part de prop, i des de quina missió hi són. */
+  private readonly details: { group: THREE.Object3D; centre: THREE.Vector3; radius: number }[] = [];
+  private readonly later: { after: string; group: THREE.Object3D; solid: Solid }[] = [];
+  private readonly lampPool: LampPool;
+
+  /** Un lloc fet de moltes peces: es fonen (vegeu compacta.ts), i les llumetes i la gent només es dibuixen de prop. */
+  private bigPlace(mj: ModelJ, solid: Solid, group: THREE.Group, radius: number) {
+    this.solids.push(solid);
+    compact(group);
+    this.details.push({ group: detailOf(group), centre: group.position.clone(), radius });
+    if (mj.after) this.later.push({ after: mj.after, group, solid });
+  }
+
+  /** Els llocs que encara no hi són (`ModelJ.after`) no es veuen ni s'hi xoca. `done` null: hi són tots (les proves). */
+  openPlaces(done: string[] | null) {
+    for (const x of this.later) {
+      const open = !done || done.includes(x.after);
+      x.group.visible = open;
+      const k = this.solids.indexOf(x.solid);
+      if (open && k < 0) this.solids.push(x.solid);
+      else if (!open && k >= 0) this.solids.splice(k, 1);
     }
   }
 
@@ -1816,7 +1845,7 @@ export class World {
     this.places['draga-hangar'] = { pos: at('hangar'), radius: 40 };
     // (la boca de l'hangar és al flanc de babord, entre la plataforma i el punt de fora, `hangar`)
     this.entrances['draga'] = { mouth: at('pad_hangar').lerp(at('hangar'), 0.55), front: at('hangar') };
-    const lightH = new THREE.PointLight('#ffb09a', 600, 140, 1.6);
+    const lightH = new Lamp('#ffb09a', 600, 140, 1.6);
     lightH.position.copy(at('pad_hangar')).add(new THREE.Vector3(0, 14, 0));
     s.add(lightH);
     const mouth = at('boca');
@@ -1989,7 +2018,7 @@ export class World {
       this.modelTargets[id] = { objs: [o], solid, crash: nameText === 'compressor' ? 'col_compressor' : undefined };
     }
     for (const k of [1, 3]) {
-      const l = new THREE.PointLight('#ffc89a', 900, 320, 1.4);
+      const l = new Lamp('#ffc89a', 900, 320, 1.4);
       l.position.copy(at(`llum${k}`)).addScaledVector(fwd, -60);
       s.add(l);
     }
@@ -2062,12 +2091,12 @@ export class World {
     }
     // Les llums de dins del moll (les del model fan llum però no il·luminen).
     for (const k of [20, 62]) {
-      const l = new THREE.PointLight('#e8f2ff', 650, 170, 1.6);
+      const l = new Lamp('#e8f2ff', 650, 170, 1.6);
       l.position.copy(mouth).addScaledVector(fwd, -k).add(new THREE.Vector3(0, 12, 0));
       s.add(l);
     }
     // I una de freda a sota: si no, la panxa del moll es veu negra del tot (des de sota no hi toca el sol).
-    const under = new THREE.PointLight('#9a90d8', 900, 160, 1.4);
+    const under = new Lamp('#9a90d8', 900, 160, 1.4);
     under.position.copy(mouth).addScaledVector(fwd, -45).add(new THREE.Vector3(0, -60, 0));
     s.add(under);
     this.places[`${id}-near`] = { pos: mouth.clone().addScaledVector(fwd, 420), radius: 160 };
@@ -2100,6 +2129,8 @@ export class World {
 
   update(dt: number, t: number, camera: THREE.Camera) {
     this.stars.position.copy(camera.position);
+    this.lampPool.update(camera.position, dt);
+    for (const d of this.details) showDetail(d, camera.position);
     this.sunGroup.position.copy(camera.position);
     for (const f of Object.values(this.beacons)) f.update(dt, t);
     for (const r of Object.values(this.routes)) r.update(t);

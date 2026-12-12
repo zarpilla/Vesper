@@ -3,7 +3,7 @@
  * cada nau i quins mòduls porta), els mòduls de l'inventari, el mèrit i el diari. I els comptes de les
  * missions: quines surten al tauler de cada estació i per què n'hi ha que encara no.
  */
-import { ADRIFT, CLASSES, STATIONS, licenseClosed, licenseSims, whyNot } from './flota';
+import { ADRIFT, CLASSES, STATIONS, licenseClosed, licenseSims, opened, stationOpen, whyNot } from './flota';
 import type { OwnShip } from './flota';
 import { SEASON_KEY, desa } from './compte';
 import type { Mission } from './mission';
@@ -216,6 +216,8 @@ export interface Season {
   comet?: { week: number; taken: number };
   /** La notorietat amb la Kessel (contraban trobat a les barreres), i quan va canviar (ms): baixa sola (vegeu rutes.ts). */
   notoriety?: { n: number; at: number };
+  /** T'has enfilat a una altra nau a mitja missió (el Tresorer): la que hi duies, la nova, i si és nova de debò. */
+  boarded?: { from: string; ship: string; fresh: boolean } | null;
   /** El que s'ha lliurat per a cada nau que es construeix (el Rorqual: vegeu `deliverBuild` a comerc.ts). */
   built?: Record<string, Record<string, number>>;
 }
@@ -369,7 +371,7 @@ export function licenseDone(tp: Season, cls: string): string[] {
  * d'abans). Les tancades, només si ja en tens una.
  */
 export function hasLicense(tp: Season, cls: string): boolean {
-  if (licenseClosed(cls)) return tp.fleet.some((n) => n.cls === cls);
+  if (licenseClosed(cls, tp.done)) return tp.fleet.some((n) => n.cls === cls);
   return licenseDone(tp, cls).length >= licenseSims(cls).length || tp.fleet.some((n) => n.cls === cls);
 }
 
@@ -396,9 +398,10 @@ export function giftClass(tp: Season, station: string | null): string | null {
 
 export function stationShips(tp: Season, station: string): { cls: string; lock: string | null }[] {
   const e = STATIONS[station];
-  if (!e) return [];
+  if (!e || !stationOpen(e, tp.done)) return [];
   return e.ships
-    .filter((x) => CLASSES[x.ship] && !tp.fleet.some((n) => n.cls === x.ship && n.at !== 'draga') && (!x.after || tp.done.includes(x.after)))
+    // (la d'avariada ja no hi és, quan una altra estació la té arreglada)
+    .filter((x) => CLASSES[x.ship] && !(x.closed && opened(x.ship, tp.done)) && !tp.fleet.some((n) => n.cls === x.ship && n.at !== 'draga') && (!x.after || tp.done.includes(x.after)))
     .map((x) => ({
       cls: x.ship,
       lock: hasLicense(tp, x.ship) ? null : x.closed ? t(`ui.season.locked.${x.lock ?? 'closed'}`) : t('ui.season.locked.shipLicense', { have: licenseDone(tp, x.ship).length, need: licenseSims(x.ship).length }),
@@ -429,7 +432,7 @@ export function shipFor(
     (id) => id !== station && (tp.fleet.some((n) => n.at === id && !whyNot(n.cls, m.ship)) || stationShips(tp, id).some((x) => !x.lock && !whyNot(x.cls, m.ship))),
   );
   // Una nau d'aquí que hi serviria, però de la qual encara no tens la llicència.
-  const lock = stationShips(tp, station).find((x) => x.lock && !licenseClosed(x.cls) && !whyNot(x.cls, m.ship));
+  const lock = stationShips(tp, station).find((x) => x.lock && !licenseClosed(x.cls, tp.done) && !whyNot(x.cls, m.ship));
   const license = lock ? { cls: lock.cls, have: licenseDone(tp, lock.cls).length, need: licenseSims(lock.cls).length } : null;
   return { reason: whyNot(act.cls, m.ship)!, at, license };
 }

@@ -116,12 +116,35 @@ export function dealProblem(tp: Season, station: string, ship: OwnShip, deal: De
   return null;
 }
 
-/** Carrega la bodega amb almenys aquestes caixes de cada material (les que hi càpiguen). Una missió (`Effect.cargo`). */
+/**
+ * Carrega a la bodega les caixes d'una missió (`Effect.cargo`), les que hi càpiguen, a més de les que ja hi duies (`own`):
+ * en tornar a començar la missió no se n'hi afegeixen d'altres.
+ */
 export function loadCargo(ship: OwnShip, r: Record<string, number>) {
   const cargo = cargoOf(ship), hold = holdOf(ship);
+  const own = (ship.own ??= {});
   for (const [id, n] of Object.entries(r)) {
-    const add = Math.min(Math.max(0, n - (cargo[id] ?? 0)), hold - boxes(ship));
+    const mine = (own[id] ??= cargo[id] ?? 0);
+    const add = Math.min(Math.max(0, mine + n - (cargo[id] ?? 0)), hold - boxes(ship));
     if (add > 0) cargo[id] = (cargo[id] ?? 0) + add;
+  }
+}
+
+/** Lliura el que una missió t'havia carregat: et quedes el que ja era teu i, com a molt, `n` caixes més (`Effect.unload`). */
+export function unloadCargo(ship: OwnShip, r: Record<string, number>) {
+  const cargo = cargoOf(ship);
+  for (const [id, n] of Object.entries(r)) {
+    cargo[id] = Math.min(cargo[id] ?? 0, (ship.own?.[id] ?? 0) + n);
+    if (!cargo[id]) delete cargo[id];
+    if (ship.own) delete ship.own[id];
+  }
+}
+
+/** S'ha deixat la missió: el que t'havia carregat es torna. */
+export function returnLent(tp: Season) {
+  for (const n of tp.fleet) {
+    if (n.own) unloadCargo(n, Object.fromEntries(Object.keys(n.own).map((id) => [id, 0])));
+    delete n.own;
   }
 }
 

@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import type { Pad } from './world';
 import { glowSprite, rockGeometry, rockMaterial } from './world';
 import { modelMesh } from './models';
+import { Lamp } from './compacta';
 import { quality } from './quality';
 
 export interface LighthouseJ {
@@ -54,7 +55,7 @@ export class Lighthouse {
   private readonly edge: THREE.MeshBasicMaterial;
   private readonly glow: THREE.Sprite;
   private readonly blink: THREE.Sprite;
-  private readonly light: THREE.PointLight;
+  private readonly light: Lamp;
   /** Com d'encès és (0-1); s'acosta a `target` a poc a poc, amb pampallugues. */
   private k = 0;
   target = 0;
@@ -106,7 +107,7 @@ export class Lighthouse {
     this.glow = glowSprite('#7ef0d0', 60, 0);
     this.glow.position.y = 23;
     tower.add(this.glow);
-    this.light = new THREE.PointLight('#7ef0d0', 0, 420, 2);
+    this.light = new Lamp('#7ef0d0', 0, 420, 2);
     this.light.position.y = 23;
     tower.add(this.light);
     this.blink = glowSprite('#ff6a5a', 26, 0.9);

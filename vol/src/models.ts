@@ -63,6 +63,15 @@ const texName = (path: string) => path.split('/').pop()!.replace(/\.(jpg|png)$/,
  * quan se sap (els models ho diuen en començar a baixar; les textures, en acabar) i, fins llavors, `GUESS`.
  */
 export async function loadModels(progress?: (part: number) => void, first = false): Promise<void> {
+  // (si la xarxa ha fallat a mitges, es tornen a demanar els que falten, un parell de cops)
+  for (let k = 0; k < 3; k++) {
+    if (k) await new Promise((r) => setTimeout(r, 1500 * k));
+    if (await loadMissing(progress, first)) return;
+  }
+}
+
+/** Torna si ja hi són tots. */
+async function loadMissing(progress?: (part: number) => void, first = false): Promise<boolean> {
   const texs = Object.entries(TEX_URLS).filter(([path]) => !textures.has(texName(path)) && (!first || FIRST_TEX.includes(texName(path))));
   const names = (Object.keys(URLS) as ModelName[]).filter((n) => !loaded.has(n) && (!first || FIRST.includes(n)));
   // En compilar, els models es comprimeixen amb meshopt (build/comprimeix-glb.ts).
@@ -111,6 +120,7 @@ export async function loadModels(progress?: (part: number) => void, first = fals
       done(URLS[name]);
     }),
   ]);
+  return texs.every(([path]) => textures.has(texName(path))) && names.every((n) => loaded.has(n));
 }
 
 /** Les geometries i els materials d'un objecte (i dels seus fills) a `out`. */
@@ -147,6 +157,9 @@ export function release(objs: (THREE.Object3D | null | undefined)[], keep: THREE
  * Una còpia del model, o null si no s'ha carregat. Les còpies comparteixen materials; `recolor` en canvia uns quants
  * només per a aquesta còpia (p. ex. el corall de la Bessona pel color de cada pilot).
  */
+/** Els materials repintats per `instance`: de quin surten i de quin color són (per fondre'ls: vegeu compacta.ts). */
+export const tintOf = new WeakMap<THREE.Material, { src: THREE.Material; color: THREE.Color }>();
+
 export function instance(name: ModelName, recolor: Record<string, THREE.ColorRepresentation> = {}): THREE.Object3D | null {
   const src = loaded.get(name);
   if (!src) return null;
@@ -166,6 +179,7 @@ export function instance(name: ModelName, recolor: Record<string, THREE.ColorRep
       if (recolor[m.name] === undefined) copy.color.multiply(new THREE.Color(c)).multiplyScalar(1.6);
       else copy.color.set(c);
       keepWeather(m, copy);
+      tintOf.set(copy, { src: m, color: copy.color });
       fresh.set(m, copy);
     }
     mesh.material = copy;

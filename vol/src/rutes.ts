@@ -65,7 +65,7 @@ export const tollGuards = (done: string[]) => {
 export function notorietyOf(tp: { notoriety?: { n: number; at: number } }, now = Date.now()): number {
   const x = tp.notoriety;
   if (!x) return 0;
-  return Math.max(0, x.n - Math.floor((now - x.at) / (RUTES.notoriety.decayDays * 24 * 3600 * 1000)));
+  return Math.max(0, x.n - Math.floor(Math.max(0, now - x.at) / (RUTES.notoriety.decayDays * 24 * 3600 * 1000)));
 }
 
 /** Suma (o resta) notorietat: es compta des d'ara. */

@@ -16,6 +16,7 @@
 import * as THREE from 'three';
 import { instance, type ModelName } from './models';
 import { glowSprite } from './world';
+import { Lamp } from './compacta';
 
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const paint = (color: string, rough = 0.8, metal = 0.3) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, flatShading: true });
@@ -148,10 +149,10 @@ export function buildFira(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): B
     garland(g, v(-26, 88, -26), v(Math.cos(a) * 34, 5, Math.sin(a) * 34), FAIR_LIGHTS, 8);
   }
   // Llum perquè la plataforma es vegi (les de sprites no il·luminen).
-  const lamp = new THREE.PointLight('#ffe2b8', 2600, 420, 1.4);
+  const lamp = new Lamp('#ffe2b8', 2600, 420, 1.4);
   lamp.position.set(0, 80, 0);
   g.add(lamp);
-  const warm = new THREE.PointLight('#ff9a5a', 1800, 520, 1.5);
+  const warm = new Lamp('#ff9a5a', 1800, 520, 1.5);
   warm.position.set(0, -10, 120);
   g.add(warm);
   g.updateMatrixWorld(true);
@@ -232,6 +233,7 @@ export function buildToll(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): B
   const ring = new THREE.Mesh(new THREE.TorusGeometry(R, 5, 8, 48), kessel);
   g.add(ring);
   const innerMat = new THREE.MeshBasicMaterial({ color: '#ff4a4a' });
+  innerMat.userData.live = true;
   const inner = new THREE.Mesh(new THREE.TorusGeometry(R - 6, 1.2, 6, 48), innerMat);
   const beacons: THREE.Sprite[] = [];
   g.add(inner);
@@ -269,7 +271,7 @@ export function buildToll(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): B
     g.add(s);
     lights.push(s);
   }
-  const lamp = new THREE.PointLight('#ff6a5a', 1400, 300, 1.5);
+  const lamp = new Lamp('#ff6a5a', 1400, 300, 1.5);
   curtains.push({
     mesh: curtain,
     phase: curtains.length * 1.7,
@@ -382,7 +384,7 @@ export function buildCounting(id: string, pos: THREE.Vector3, fwd: THREE.Vector3
   g.add(red);
   // Dins: llums al sostre, i la plataforma del costat del Tresorer.
   for (let k = 0; k < 4; k++) {
-    const lamp = new THREE.PointLight('#ffd0b0', 2600, 260, 1.4);
+    const lamp = new Lamp('#ffd0b0', 2600, 260, 1.4);
     lamp.position.set(0, H / 2 - 16, -L / 2 + 50 + k * 75);
     g.add(lamp);
   }
@@ -499,6 +501,8 @@ function countingLife(g: THREE.Group, W: number, H: number, L: number, padAt: TH
     l.position.set(0, 2.9, -0.4);
     p.add(b, h, l);
     p.position.set(x, floor, z);
+    p.userData.person = true;
+    p.userData.live = walk > 0;
     if (walk) b.onBeforeRender = () => {
       const t = performance.now() / 1000;
       const k = (t * 1.6 + i * 9) % (walk * 2);

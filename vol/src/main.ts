@@ -7,7 +7,7 @@
  * Amb `?mission=<id>` es prova una missió sola, sense el viatge.
  */
 import { PostProces } from './postproces';
-import { boxes, cargoLoad, cargoOf, COMERC, holdOf, loadCargo, takeTithe } from './comerc';
+import { boxes, cargoLoad, cargoOf, COMERC, holdOf, loadCargo, returnLent, takeTithe, unloadCargo } from './comerc';
 import { setTollsOff } from './fira';
 import { addNotoriety, notorietyOf, RUTES, Rutes, titheOf, tollGuards, weeksNow, type Corridor } from './rutes';
 import './style.css';
@@ -19,8 +19,9 @@ import { prepareAccount } from './compte-ui';
 import { version } from '../package.json';
 import * as THREE from 'three';
 import { Effects, Weapons } from './combat';
-import { ABOARD, ADRIFT, CARRIER, riderOf, isWreck, CLASSES, STATIONS, stationOfPad, shipName, shipClassName, whyNot, shipSpec, licenseSims, newModule } from './flota';
-import type { Extras } from './flota';
+import { ABOARD, ADRIFT, CARRIER, riderOf, isWreck, CLASSES, STATIONS, stationOpen, stationOfPad, shipName, shipClassName, whyNot, shipSpec, licenseSims, newModule } from './flota';
+import type { Extras, StationDef } from './flota';
+import type { Season } from './partida';
 import { Hangar, renderLog } from './hangar';
 import { Hud } from './hud';
 import type { Marker } from './hud';
@@ -143,7 +144,12 @@ migrateLocks(season);
  * (game/daily), pel nom de la missió.
  */
 const statsId = (m: Mission) => (m.daily ? m.daily : m.generated ? `g-${m.generated}` : m.id);
-const saveSeasonFlag = () => saveSeason(season);
+/**
+ * Mentre es torna a jugar una missió des del diari: el que la missió pot canviar de la partida (la flota i la bodega, la
+ * notorietat), com era abans. És el que es desa, i el que es recupera en sortir.
+ */
+let kept: Pick<Season, 'fleet' | 'active' | 'notoriety' | 'boarded'> | null = null;
+const saveSeasonFlag = () => saveSeason(kept ? { ...season, ...kept } : season);
 
 /** La nau de l'última missió, si aquella missió no la demanava (la que et vas quedar: vegeu `When.flew`). */
 function lastFlew(): string | null {
@@ -333,6 +339,8 @@ const CAP_REACH = 34;
 /** Quants segons cal apuntar una xucladora (amb el clic o E premut) per tapar-la, i com de dreta (el cosinus de l'angle). */
 const CAP_AIM_S = 2;
 const CAP_AIM_DOT = 0.9;
+/** Quant s'esperen, com a màxim, els models que falten en començar una partida nova. */
+const REST_MAX_MS = 45_000;
 /** Quants segons apaga els motors d'una guarda la picada de l'Iri, i cada quant en pot fer una. */
 const IRI_STING_S = 7;
 const IRI_STING_EVERY = 5;
@@ -344,6 +352,8 @@ const ROLES: Record<string, string> = Object.fromEntries(['pilot', 'decoy', 'shi
 const CAP = ['vet-cap-1', 'iri-cap-2', 'vet-cap-3', 'iri-cap-4'];
 /** Els planetes on no es pot baixar, i qui diu per què (per ràdio, el primer cop que t'hi acostes). */
 const NO_LANDING: Record<string, string> = { helix: 'iri-no-land-helix', gris: 'vet-no-land-gris', ferrum: 'iri-no-land-ferrum', terra2: 'vet-no-land-terra2' };
+/** Els que a la temporada 2 sí que tenen on baixar. */
+const LANDS_LATER = ['ferrum', 'terra2'];
 
 const CONTROLS_HTML = t('ui.game.controls');
 
@@ -520,6 +530,7 @@ class Game {
     this.post.enabled = quality.spec.post;
     quality.onChange = () => {
       this.post.enabled = quality.spec.post;
+      if (!quality.spec.post) this.post.free();
       this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality.spec.pixelRatio));
       this.resize();
       this.paintQuality();
@@ -842,6 +853,7 @@ class Game {
     const est = season.station ?? 'moll7';
     this.sim = { station: est, pad: this.landed?.id ?? STATIONS[est]!.pads[0]!, cls, replay };
     this.stateBefore = replay ? { ...state } : null;
+    kept = replay ? structuredClone({ fleet: season.fleet, active: season.active, notoriety: season.notoriety, boarded: season.boarded }) : null;
     document.body.classList.toggle('replay', replay);
     this.equipShip();
     this.hangar.close();
@@ -869,6 +881,10 @@ class Game {
       for (const k of Object.keys(state)) delete state[k];
       Object.assign(state, this.stateBefore);
       this.stateBefore = null;
+    }
+    if (kept) {
+      Object.assign(season, kept);
+      kept = null;
     }
     this.equipShip();
     // (si la prova s'ha acabat perquè t'han deixat fora de combat, la nau torna a l'hangar sencera)
@@ -930,7 +946,7 @@ class Game {
   private boardRider() {
     const act = activeShip(season), st = season.station;
     if (act.cls !== CARRIER || !st || STATIONS[st]?.surface || riderOf(season.fleet)) return;
-    const small = season.fleet.filter((n) => n.at === st && CLASSES[n.cls]?.size === 'small' && !isWreck(n.cls));
+    const small = season.fleet.filter((n) => n.at === st && CLASSES[n.cls]?.size === 'small' && !isWreck(n.cls, season.done));
     const r = small.find((n) => n.cls === 'gull') ?? small[0];
     if (!r) return;
     r.at = ABOARD;
@@ -1162,7 +1178,7 @@ class Game {
   /** Dins del raig: a quina velocitat vas, i com en surts (no a tocar de la barrera, que et veurien). */
   private rideWarning(active: boolean): string | null {
     const r = this.ride!;
-    const near = r.s < r.c.def.spotted && !r.paid;
+    const near = r.s < r.c.def.spotted && !r.paid && !this.tollOff(r.c);
     if (active && !near) {
       this.leaveRide(t('ui.game.corridor.left'));
       return null;
@@ -1485,6 +1501,7 @@ class Game {
   private worldTargetsState(less?: Mission) {
     this.world.setStage(stageDone());
     this.rutes.group.visible = !TEST && season.done.includes(RUTES.from);
+    this.world.openPlaces(TEST ? null : season.done);
     // (els peatges que ja no cobren, a les fosques, i el seu corredor, de color de menta)
     const free = TEST ? [] : this.rutes.corridors.filter((c) => this.tollOff(c));
     setTollsOff(free.map((c) => c.def.toll));
@@ -1923,7 +1940,7 @@ class Game {
   private warnCancel() {
     if (!this.mission || !this.player.alive || this.atm.inside) return;
     const p = this.player;
-    for (const [id, e] of Object.entries(STATIONS)) {
+    for (const [id, e] of this.stationsNow()) {
       const l = e.surface ? undefined : this.world.places[e.place];
       if (!l) continue;
       const to = l.pos.clone().sub(p.pos), d = to.length();
@@ -1974,6 +1991,8 @@ class Game {
     const m = this.missionDef;
     if (!m) return;
     season.accepted = null;
+    this.unboard();
+    returnLent(season);
     this.radio.clear();
     this.startTrip(null);
     this.hud.banner(null);
@@ -2089,6 +2108,8 @@ class Game {
     this.returning = false;
     this.setMovers([]);
     this.headlamp(false);
+    // (feta i cobrada: les guardes que encara et caçaven se'n van, que la nau que surt volant no la matin de seguida)
+    this.retire(Infinity, true);
     this.completedAt = this.now;
     this.so.end();
   }
@@ -2102,7 +2123,7 @@ class Game {
   /** De tornada: la plataforma (o, amb una nau gran, l'estació) més propera. */
   private nearestBase(): { pos: THREE.Vector3; label: string } | null {
     let best: { pos: THREE.Vector3; label: string } | null = null, bd = Infinity;
-    for (const [id, e] of Object.entries(STATIONS)) {
+    for (const [id, e] of this.stationsNow()) {
       if (e.surface) continue;
       const pad = e.pads[0];
       const pos = this.cls.size === 'large' ? this.world.places[e.near]?.pos : pad ? this.world.pads[pad]?.pos : undefined;
@@ -2252,11 +2273,7 @@ class Game {
         saveSeasonFlag();
       },
       unload: (r) => {
-        const cargo = cargoOf(activeShip(season));
-        for (const [id, n] of Object.entries(r)) {
-          if ((cargo[id] ?? 0) > n) cargo[id] = n;
-          if (!cargo[id]) delete cargo[id];
-        }
+        unloadCargo(activeShip(season), r);
         saveSeasonFlag();
       },
       cars: () => this.train?.length ?? 0,
@@ -2367,7 +2384,6 @@ class Game {
     (s.lantern.material as THREE.MeshBasicMaterial).color.set('#ffe6a0');
   }
 
-  /** Comença una fase: les guardes de les fases d'abans se'n van (les patrulles i les que vigilen, no). */
   /** Les guardes de les fases d'abans se'n van; amb `all`, també les patrulles i les que vigilen. */
   private retire(run: number, all = false) {
     for (const s of this.ships) {
@@ -2840,7 +2856,8 @@ class Game {
     // (si encara falten models, s'espera amb la barra; la intro d'una partida nova no els necessita)
     if (this.rest && (this.introView || !this.newGame)) {
       document.body.classList.add('carregant');
-      void this.rest.then(() => {
+      // (amb la connexió penjada no s'espera per sempre: es vola amb formes simples, com si un model no hagués carregat)
+      void Promise.race([this.rest, new Promise((r) => setTimeout(r, REST_MAX_MS))]).then(() => {
         this.completeWorld();
         document.body.classList.remove('carregant');
         this.start();
@@ -2854,8 +2871,12 @@ class Game {
       return;
     }
     if (!TEST) statsJuga(this.newGame);
+    // (es va tancar la pàgina amb el Tresorer agafat a mitja missió: la missió es torna a començar, i la nau, també)
+    if (!TEST) this.unboard();
     if (!TEST && this.newGame) season.accepted = MISSIONS[0]!.id;
     this.worldTargetsState();
+    // (es va tancar la pàgina al resum de l'última missió, abans de veure el final de la temporada)
+    if (!TEST && this.finaleNow()) return this.continueTrip();
     const m = TEST ?? this.acceptedMission;
     // Una partida nova comença amb la intro (el vídeo), que acaba amb la Bessona sortint del Moll 7: i es continua
     // volant, a la primera missió. El primer hangar és el del far, en acabar-la (amb l'indicatiu i el regal de la Vet).
@@ -2908,6 +2929,7 @@ class Game {
 
   /** A volar: comença una missió a l'espai, al seu lloc d'inici. */
   fly(m: Mission, place: boolean) {
+    if (!this.sim || this.sim.replay) this.unboard();
     // A la prova d'una missió (?mission=), si la nau activa no la pot fer, se'n pren una que sí (p. ex. la Vespa per al Fibló).
     if (TEST === m && whyNot(activeShip(season).cls, m.ship)) {
       const ok = season.fleet.find((n) => !whyNot(n.cls, m.ship)) ?? newShip(season, m.ship?.classes?.[0] ?? Object.keys(CLASSES).find((k) => !whyNot(k, m.ship))!, null);
@@ -3600,8 +3622,17 @@ class Game {
     if (!o || !cls || !CLASSES[cls]) return;
     const prev = activeShip(season);
     prev.at = 'fira';
-    const n = newShip(season, cls, null);
+    // (si ja en tens un, és el mateix: refent la missió no en surten dos)
+    const own = season.fleet.find((x) => x.cls === cls && x.id !== prev.id);
+    const n = own ?? newShip(season, cls, null);
+    n.at = null;
     season.active = n.id;
+    if (this.sim) this.sim.cls = cls;
+    season.boarded = { from: prev.id, ship: n.id, fresh: !own };
+    // (la plataforma on havia aterrat la nau d'abans ja no hi té res a veure: si no, estiraria la nova cap allà)
+    this.landed = null;
+    this.exit = null;
+    this.approach = false;
     const q = new THREE.Quaternion();
     o.obj.getWorldQuaternion(q);
     p.obj.position.copy(o.obj.position);
@@ -3615,6 +3646,24 @@ class Game {
     delete this.world.places[id];
     this.equipShip();
     this.so.land();
+    saveSeasonFlag();
+  }
+
+  /**
+   * La missió on t'havies enfilat a una altra nau (`boardObject`) es deixa o es torna a començar: tornes a la d'abans, i
+   * l'altra encara no és teva.
+   */
+  private unboard() {
+    const b = season.boarded;
+    if (!b) return;
+    season.boarded = null;
+    const prev = season.fleet.find((n) => n.id === b.from), ship = season.fleet.find((n) => n.id === b.ship);
+    if (!prev || !ship || season.active !== ship.id) return saveSeasonFlag();
+    if (b.fresh) season.fleet = season.fleet.filter((n) => n !== ship);
+    else ship.at = 'fira';
+    prev.at = null;
+    season.active = prev.id;
+    this.equipShip();
     saveSeasonFlag();
   }
 
@@ -3770,7 +3819,7 @@ class Game {
   private mooring(active: boolean): string | null {
     const p = this.player;
     if ((TEST && !this.returning) || this.cls.size !== 'large' || !p.alive || this.state !== 'game') return null;
-    for (const [id, e] of Object.entries(STATIONS)) {
+    for (const [id, e] of this.stationsNow()) {
       const l = e.surface ? undefined : this.world.places[e.near];
       if (!l || p.pos.distanceTo(l.pos) > l.radius) continue;
       const cancels = !!this.mission && !this.returning;
@@ -3798,7 +3847,7 @@ class Game {
     // (i les dels fars apagats: s'hi atraca per encendre'ls)
     const cancels = !!this.mission && !this.returning;
     const lights = this.mission ? [] : this.lighthouses.filter((l) => !l.lit).map((l) => l.padId);
-    const stations = Object.entries(STATIONS).filter(([id]) => !cancels || this.cancelsAt(id)).map(([, e]) => e);
+    const stations = this.stationsNow().filter(([id]) => !cancels || this.cancelsAt(id)).map(([, e]) => e);
     for (const e of [...stations, { pads: lights }])
       for (const id of e.pads) {
         const pl = this.world.pads[id];
@@ -3975,7 +4024,7 @@ class Game {
     cable.visible = true;
     // On es lliura: les rodalies d'una estació de l'espai, o la plataforma de la vila (a la superfície).
     let station: string | null = null;
-    for (const [id, e] of Object.entries(STATIONS)) {
+    for (const [id, e] of this.stationsNow()) {
       if (sup) {
         if (e.surface === this.atm.planet && Math.hypot(p.pos.x - sup.pad.x, p.pos.z - sup.pad.z) < 260) station = id;
       } else if (!e.surface) {
@@ -4204,7 +4253,7 @@ class Game {
    * perseguint-te) dona mitja volta i se'n va.
    */
   private keepGuardsOutOfDocks() {
-    for (const e of Object.values(STATIONS)) {
+    for (const e of this.stationsNow().map(([, e]) => e)) {
       const ent = this.world.entrances[e.place];
       if (!ent) continue;
       for (const s of this.ships) {
@@ -4255,7 +4304,7 @@ class Game {
   /** L'estació que tens a menys de `d` metres (o null). */
   private stationNear(d: number): string | null {
     const p = this.player;
-    for (const [id, e] of Object.entries(STATIONS)) {
+    for (const [id, e] of this.stationsNow()) {
       const l = this.world.places[e.place];
       if (l && l.pos.distanceTo(p.pos) < d) return id;
     }
@@ -4491,7 +4540,7 @@ class Game {
   /** L'estació amb plataformes més propera (a l'espai), o null. */
   private nearestStation(): string | null {
     let best: string | null = null, d = Infinity;
-    for (const [id, st] of Object.entries(STATIONS)) {
+    for (const [id, st] of this.stationsNow()) {
       const pl = this.world.places[st.place];
       if (st.surface || !st.pads.length || !pl) continue;
       const x = pl.pos.distanceTo(this.player.pos);
@@ -5135,14 +5184,18 @@ class Game {
     return t(`ui.game.how.${this.input.device}`);
   }
 
+  /** Les missions que parlen de cada plataforma secreta (es mira a cada fotograma: es calcula un sol cop). */
+  private readonly padUses = new Map<string, Set<string>>();
+
   /**
    * Si una plataforma de la superfície es marca (al visor i al mapa): les secretes (la draga de sal d'Aqua), només si la
    * missió d'ara hi porta, si hi ets, o quan ja has fet la missió que hi porta.
    */
   surfacePadShown(q: Pad): boolean {
     if (!q.secret || this.atm.sup?.landedPad === q.id) return true;
-    const uses = (m: unknown) => JSON.stringify(m ?? {}).includes(`"${q.id}"`);
-    return uses(this.missionDef) || MISSIONS.some((m) => season.done.includes(m.id) && uses(m));
+    let uses = this.padUses.get(q.id);
+    if (!uses) this.padUses.set(q.id, (uses = new Set(MISSIONS.filter((m) => JSON.stringify(m).includes(`"${q.id}"`)).map((m) => m.id))));
+    return (!!this.missionDef && uses.has(this.missionDef.id)) || season.done.some((id) => uses.has(id));
   }
 
   /** El mateix, enmig d'una frase («frena i prem G»). */
@@ -5878,7 +5931,7 @@ class Game {
     if (!TEST) for (const m of season.marks ?? []) if (m.id !== season.markGo) points.push({ pos: new THREE.Vector3(m.x, p.pos.y, m.z), color: '#9fd8ff' });
     this.radar.draw(this.world, p, points, destination?.pos ?? null, this.fogNow > 0.5);
     const title = this.missionDef ? missionName(this.missionDef) : this.trip ? t('ui.game.map.trip', { mission: missionName(this.trip) }) : t('ui.game.map.free');
-    this.map.draw({ world: this.world, player: p, destination, zone: this.objectiveZone(), points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints()), ...this.routePoints()], title, time: this.now, stations: TEST ? [] : this.mapStations(null), marks: TEST ? [] : this.mapMarks(), ...(TEST ? {} : this.mapFinds()) });
+    if (this.map.open) this.map.draw({ world: this.world, player: p, destination, zone: this.objectiveZone(), points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints()), ...this.routePoints()], title, time: this.now, stations: TEST ? [] : this.mapStations(null), marks: TEST ? [] : this.mapMarks(), ...(TEST ? {} : this.mapFinds()) });
   }
 
   /**
@@ -5892,9 +5945,11 @@ class Game {
       const line = NO_LANDING[pl.id];
       const k = `noLanding.${pl.id}`;
       if (!line || state[k] || p.pos.distanceTo(pl.pos) > pl.r * 1.3) continue;
+      if (LANDS_LATER.includes(pl.id) && season.done.includes('maw')) continue;
       state[k] = true;
       saveState();
-      this.radio.say([line]);
+      // (a la Gris, quan la Draga ja se n'ha anat, no es diu que se la beu)
+      this.radio.say([pl.id === 'gris' && season.done.includes('draga') ? 'vet-no-land-gris-after' : line]);
     }
   }
 
@@ -5926,9 +5981,17 @@ class Game {
     return s > 0 ? t('ui.game.prompt.measuring', { action: t(f.actionText), pct: Math.min(100, Math.round((s / c.seconds) * 100)) }) : null;
   }
 
+  /** Les estacions que ja hi són (les de la temporada 2, després de «La gola»: vegeu `StationDef.after`). */
+  private stationsNow(): [string, StationDef][] {
+    const n = TEST ? -1 : season.done.length;
+    if (this.openStations?.n !== n) this.openStations = { n, list: Object.entries(STATIONS).filter(([, e]) => stationOpen(e, TEST ? null : season.done)) };
+    return this.openStations.list;
+  }
+  private openStations: { n: number; list: [string, StationDef][] } | null = null;
+
   /** Les estacions, per al mapa del sistema: amb les missions del tauler i les naus teves que hi són aparcades. */
   private mapStations(here: string | null): MapStation[] {
-    return Object.entries(STATIONS).flatMap(([id, e]) => {
+    return this.stationsNow().flatMap(([id, e]) => {
       const l = this.world.places[e.place];
       if (!l) return [];
       const ships = season.fleet.filter((n) => n.at === id).map((n) => shipClassName(n.cls));
@@ -6116,6 +6179,9 @@ class Game {
       }
       if (!late) season.log.push({ id: m.id, station: this.landedStation(), ship: activeShip(season).cls, time, when: Date.now() });
       if (season.accepted === m.id) season.accepted = null;
+      // (el que la missió t'ha donat pel camí, ara sí que és teu)
+      season.boarded = null;
+      for (const n of season.fleet) delete n.own;
       if (!late && season.progress) delete season.progress[m.id];
       if (!isJob(m)) season.next = m.number + 1;
       // Les naus que tenia la Kessel tornen (la Confraria les ha recuperat): al Moll 7.
@@ -6247,7 +6313,8 @@ class Game {
     $('endtitle').textContent = t(missionKey(m.id, 'title'));
     $('end').querySelector('.sub')!.textContent = t('ui.game.replay.sub');
     const time = (this.completedAt ?? this.now) - this.missionT0;
-    const cls = this.sim!.cls;
+    // (la nau amb què has sortit, encara que a mitja missió t'hagis enfilat a una altra)
+    const cls = kept?.fleet.find((n) => n.id === kept!.active)?.cls ?? this.sim!.cls;
     const before = bestTimes(season, m)[cls];
     const best = before === undefined || time < before;
     const rows: [string, string][] = [[t('ui.game.end.rows.time'), mmss(time)], [t('ui.game.end.rows.ship'), shipClassName(cls)]];
@@ -6300,6 +6367,7 @@ class Game {
         const pad = STATIONS[home]?.pads[0];
         this.startTrip(this.acceptedMission);
         if (pad && this.world.pads[pad]) {
+          this.atm.quit();
           this.landAt(pad);
           this.openHangar(home);
         } else $('hud').classList.remove('hidden');
