@@ -1,0 +1,226 @@
+{
+  "request": "Design one job for the board of station «beacon», flown with the swift.\nNo request: surprise me.\n\nOther drafts already made (they are candidates for the game too: do not repeat their idea, title, place or main verb):\n- close-shot (beacon): La foto de prop — A stealth photography job: three photos at shrinking distances (1 km, 300 m, the cistern itself), each one held still under circling lanterns, with an optional final shot that trades safety for the perfect proof.\n- quiet-relay (beacon): El repetidor callat — A blind scanner search and a repair that turns into an unplanned escape: switching the relay on draws lantern patrols across the open way home, and the only way back is threading the Seed through the Needle's gaps, out of their sight.\n- relay (beacon): El relleu — The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.\n\nWorn out (used in many missions and drafts; avoid them unless the request asks for them): place beacon-pad (8), docking with the Cantimplora hose (7), phase.tow (6), a Cantimplora flying in circles that you must dock with on the move (5), place station-near (4)",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:32:19.206Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The verb flips halfway: first the job is to be seen, staying in the guards' sight at a dead lighthouse, then the twist turns the short trip home into a stealth detour through the eastern rocks to the Lighthouse's back door, because being seen would give the decoy away.",
+  "mission": {
+    "id": "decoy",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "length": "short",
+    "minutes": [
+      2,
+      4
+    ],
+    "difficulty": 3,
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-fm-call"
+    ],
+    "presentation": {
+      "place": "limp-drop",
+      "size": 400
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "limp-drop",
+      "radio": [
+        "mar-fm-hello",
+        "iri-fm-ready"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "swift"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "show",
+        "action": "measure",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "helix",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 25,
+            "radio": [
+              "mar-fm-closer"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "measure": "limp-drop",
+              "seconds": 10
+            },
+            {
+              "zone": "limp-drop",
+              "who": "player"
+            },
+            {
+              "not": {
+                "hidden": 2
+              }
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "ga-fm-seen",
+              "gb-fm-chat",
+              "iri-fm-out",
+              "kessel-fm-order",
+              "mar-fm-twist"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "retreatAll": true,
+        "respawn": "limp-drop",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "ferrum-beacon",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 15,
+            "radio": [
+              "mar-fm-hint"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "all": [
+            {
+              "time": 6
+            },
+            {
+              "not": {
+                "hidden": 2
+              }
+            }
+          ]
+        },
+        "onFail": {
+          "radio": [
+            "p3-fm-light",
+            "mar-fm-hide"
+          ],
+          "backTo": "home"
+        },
+        "doneWhen": {
+          "zone": "ferrum-approach",
+          "who": "player"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "iri-fm-done",
+              "mar-fm-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "L'esquer",
+      "tagline": "Que et vegin. Després, que no.",
+      "summary": "La Kessel vigila tot el que surt del far. Avui la Mar vol que miri on no toca: ves al far mut, fes veure que l'encens i deixa't veure per les guardes que hi ha a prop. Mentrestant, l'Iri surt per ponent amb una bombona d'aire per als miners.",
+      "objectives": {
+        "show": "Ves al far mut i atura-t'hi 10 segons fent veure que l'encens. Al final, les guardes t'han d'estar veient",
+        "home": "Torna al far de Ferrum per l'aproximació del darrere, sense que cap llanterna et vegi"
+      },
+      "actions": {
+        "show": "Fas veure que encens el far"
+      },
+      "radio": {
+        "mar-fm-call": "{callsign}, la Kessel vigila tot el que surt del far. Avui vull que vigili el que no toca.",
+        "mar-fm-hello": "Ves al far mut i fes veure que l'engegues. Hi ha dues guardes a prop: vigilen i no disparen. Que et vegin bé.",
+        "iri-fm-ready": "Jo ja tinc la bombona a bord. Quan tothom miri cap al far mut, surto per ponent cap a les càpsules.",
+        "mar-fm-closer": "Si no et veuen, acosta-t'hi tu, que et vegin, i torna al far mut. Les vull mirant-te quan acabis.",
+        "ga-fm-seen": "Pont: una Falzia de la Confraria toca el far mut. Sembla que el volen tornar a encendre.",
+        "gb-fm-chat": "El far mut? Si fa anys que no fa llum.",
+        "iri-fm-out": "Surto. Ningú no em mira.",
+        "kessel-fm-order": "Totes les llanternes, al far de Ferrum. Volem veure per on torna aquesta nau, i què hi porta.",
+        "mar-fm-twist": "Ara posen llanternes a casa. Si et veuen tornar tan aviat i amb les mans buides, sabran que era un engany. Torna sense que et vegin: entra pel darrere, per l'aproximació del far.",
+        "mar-fm-hint": "Per llevant hi ha roques fins gairebé a casa. Les llanternes miren endavant: passa-hi per darrere, o espera que girin.",
+        "p3-fm-light": "Llum! Una Falzia, camí del far!",
+        "mar-fm-hide": "T'han vist. Allunya't, amaga't entre les roques i torna-ho a provar.",
+        "iri-fm-done": "Bombona lliurada a les càpsules de ponent. Cap llanterna no m'ha mirat.",
+        "mar-fm-done": "I demà la Kessel farà guàrdia a un far que no fa llum. Bona feina, {callsign}."
+      }
+    },
+    "en": {
+      "title": "The Decoy",
+      "tagline": "Let them see you. Then don't.",
+      "summary": "Kessel watches everything that leaves the Lighthouse. Today Mar wants them looking the wrong way: go to the mute lighthouse, pretend to relight it and let the guards nearby see you. Meanwhile Iri slips out to the west with a canister of air for the miners.",
+      "objectives": {
+        "show": "Go to the mute lighthouse and stop there for 10 seconds pretending to relight it. At the end, the guards must be watching you",
+        "home": "Get back to the Ferrum Lighthouse by the rear approach, without any lantern seeing you"
+      },
+      "actions": {
+        "show": "Pretending to relight the lighthouse"
+      },
+      "radio": {
+        "mar-fm-call": "{callsign}, Kessel watches everything that leaves the Lighthouse. Today I want them watching the wrong thing.",
+        "mar-fm-hello": "Go to the mute lighthouse and pretend to switch it on. There are two guards close by: they watch and don't shoot. Make sure they see you.",
+        "iri-fm-ready": "I've got the canister aboard. When everyone's looking at the mute lighthouse, I'm out the west side to the pods.",
+        "mar-fm-closer": "If they can't see you, go closer, let them see you, and come back to the mute lighthouse. I want them watching when you finish.",
+        "ga-fm-seen": "Bridge: a Guild Swift is at the mute lighthouse. Looks like they want to light it again.",
+        "gb-fm-chat": "The mute lighthouse? It hasn't shone in years.",
+        "iri-fm-out": "I'm out. Nobody's looking.",
+        "kessel-fm-order": "All lanterns to the Ferrum Lighthouse. We want to see which way that ship comes home, and what it's carrying.",
+        "mar-fm-twist": "Now they're putting lanterns round our home. If they see you come back this soon and empty-handed, they'll know it was a trick. Come home unseen: in by the back, the Lighthouse's rear approach.",
+        "mar-fm-hint": "There are rocks along the east side almost all the way home. Lanterns look forward: pass behind them, or wait for them to turn.",
+        "p3-fm-light": "Light! A Swift, heading for the Lighthouse!",
+        "mar-fm-hide": "They saw you. Get clear, hide in the rocks and try again.",
+        "iri-fm-done": "Canister delivered to the western pods. Not one lantern looked my way.",
+        "mar-fm-done": "And tomorrow Kessel will stand guard over a lighthouse that doesn't shine. Good work, {callsign}."
+      }
+    }
+  }
+}

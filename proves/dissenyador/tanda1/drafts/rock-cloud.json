@@ -1,0 +1,257 @@
+{
+  "request": "Design one job for the board of station «beacon».\nNo request: surprise me.",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:19:29.118Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The second half is the twist: a Kessel tail that only watches and never shoots, which you shake off by putting rocks between you and them before you're allowed home, after first docking with a Cantimplora that never stops circling.",
+  "mission": {
+    "id": "rock-cloud",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "length": "medium",
+    "minutes": [
+      3,
+      5
+    ],
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-mh-call"
+    ],
+    "presentation": {
+      "place": "cantimplora",
+      "size": 300
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "cantimplora",
+      "radio": [
+        "mar-mh-hello",
+        "iri-mh-circling"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "cormorant"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "cantimplora",
+        "facing": "ferrum-beacon",
+        "flight": {
+          "speed": 25,
+          "radius": 220
+        }
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "catch",
+        "during": [
+          {
+            "at": 20,
+            "radio": [
+              "vet-mh-match"
+            ],
+            "once": true
+          },
+          {
+            "at": 60,
+            "radio": [
+              "iri-mh-slower"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-mh-hooked"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fill",
+        "action": "fill",
+        "during": [
+          {
+            "at": 5,
+            "radio": [
+              "vet-mh-lights"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 10
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "kessel-mh-tail",
+              "mar-mh-notHere"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shake",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "ferrum-belt",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 12,
+            "radio": [
+              "vet-mh-rocks"
+            ],
+            "once": true
+          },
+          {
+            "at": 30,
+            "radio": [
+              "ga-mh-chat",
+              "gb-mh-chat"
+            ],
+            "once": true
+          },
+          {
+            "at": 70,
+            "radio": [
+              "mar-mh-hint"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "hidden": 10
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "ga-mh-lost",
+              "vet-mh-clean"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "retreatAll": true,
+        "doneWhen": {
+          "land": "beacon-pad"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-mh-done",
+              "iri-mh-bye"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Núvol de roca",
+      "summary": "La Cantimplora no pot parar a prop del cinturó: si s'atura, la Kessel diu que «estaciona en zona d'extracció» i li cobra l'aire. Així que fa voltes. Agafa el Corb marí, iguala-li la velocitat, fica el morro a la mànega i aguanta-hi 10 segons mentre t'omplen. Després, la Kessel et vindrà a mirar on portes l'aigua: perd-los entre les roques (10 segons sense que et vegin) i aterra al far.",
+      "tagline": "Una cisterna que no pot parar, i uns ulls que no paren de mirar.",
+      "objectives": {
+        "catch": "Atrapa la Cantimplora, que fa voltes, i fica el morro a la seva mànega",
+        "fill": "Aguanta acoblat a la mànega 10 segons mentre t'omplen els dipòsits",
+        "shake": "Dues guardes et segueixen per veure on portes l'aigua: perd-les entre les roques (10 segons sense que et vegin)",
+        "home": "Ja no et segueix ningú: aterra a la plataforma del far"
+      },
+      "actions": {
+        "fill": "La Iri t'omple els dipòsits"
+      },
+      "radio": {
+        "mar-mh-call": "{callsign}, la Cantimplora ha arribat plena d'aigua, però no pot aturar-se. T'agafes el Corb marí i me'n portes una mica?",
+        "mar-mh-hello": "Si s'atura vora el cinturó, la Kessel li cobra l'aire per «estacionar en zona d'extracció». En marxa, és de pas. Així que no para.",
+        "iri-mh-circling": "Aquí la Iri, a la Cantimplora. Faig voltes com un peix dins una gerra. Vine per darrere i la mànega és teva.",
+        "vet-mh-match": "No l'empaitis pel costat: posa't darrere seu, iguala la velocitat i després, només després, fica-hi el morro.",
+        "iri-mh-slower": "No puc anar més a poc a poc: si baixo més, ja compta com a aturada. Ja ho sé. Ja ho sé.",
+        "iri-mh-hooked": "Acoblat! No et moguis, que obro la clau.",
+        "vet-mh-lights": "Llums cap al cinturó. Dues naus de la Kessel. No disparen... de moment només miren.",
+        "kessel-mh-tail": "Kessel S.A. a la nau de la Confraria: no s'alarmi. Només volem saber on descarrega l'aigua. Mirar és gratis. De moment.",
+        "mar-mh-notHere": "Ni se t'acudeixi portar-me-les al far. Si saben on la deixem, l'any que ve ens la cobren. Perd-les abans.",
+        "vet-mh-rocks": "No volen disparar, volen mirar. Doncs que no hi vegin: roques grosses, i posa-n'hi una entre tu i elles. Les de l'Escuma, a llevant, són ben grosses.",
+        "ga-mh-chat": "Guarda del control. On va? On va? ...M'agradaria saber per què em paguen per això.",
+        "gb-mh-chat": "Per mirar. Ens paguen per mirar. Mira, doncs.",
+        "mar-mh-hint": "Les roques et tapen si hi passes per darrere, no per sobre. Dona-hi la volta i queda't quieta.",
+        "ga-mh-lost": "L'hem perdut. Apunta-ho com a... núvol de roca. Sí. Núvol de roca.",
+        "vet-mh-clean": "Ja no hi són. Ara sí: cap a casa, i sense pressa, que vas carregada.",
+        "mar-mh-done": "Aigua al far, i ningú no sap d'on ha vingut. Ni tan sols jo, si m'ho pregunten.",
+        "iri-mh-bye": "La Cantimplora continua fent voltes. Si algú en vol més, ja sap on trobar-me: aquí, i aquí, i aquí."
+      }
+    },
+    "en": {
+      "title": "Rock Cloud",
+      "summary": "The Cantimplora can't stop near the belt: if she does, Kessel says she's \"parked in an extraction zone\" and bills her for the air. So she circles. Take the Cormorant, match her speed, nose into the hose and hold it there 10 seconds while they fill you up. Then Kessel will come and watch where you take the water: lose them among the rocks (10 seconds unseen) and land at the Lighthouse.",
+      "tagline": "A tanker that can't stop, and eyes that won't stop watching.",
+      "objectives": {
+        "catch": "Catch the circling Cantimplora and nose into her hose",
+        "fill": "Stay docked to the hose 10 seconds while your tanks are filled",
+        "shake": "Two guards are tailing you to see where the water goes: lose them in the rocks (10 seconds unseen)",
+        "home": "Nobody's following you now: land on the Lighthouse pad"
+      },
+      "actions": {
+        "fill": "Iri is filling your tanks"
+      },
+      "radio": {
+        "mar-mh-call": "{callsign}, the Cantimplora's in, full of water, but she can't stop. Will you take the Cormorant and bring me some?",
+        "mar-mh-hello": "If she stops near the belt, Kessel bills her for the air for \"parking in an extraction zone\". Moving, she's just passing through. So she doesn't stop.",
+        "iri-mh-circling": "Iri here, on the Cantimplora. I'm going round like a fish in a jug. Come up from behind and the hose is yours.",
+        "vet-mh-match": "Don't chase her from the side: get behind her, match her speed, and then, only then, put your nose in.",
+        "iri-mh-slower": "I can't go any slower: any slower and it counts as stopped. I know. I know.",
+        "iri-mh-hooked": "Docked! Don't move, I'm opening the valve.",
+        "vet-mh-lights": "Lights out by the belt. Two Kessel ships. They're not shooting... just watching, for now.",
+        "kessel-mh-tail": "Kessel S.A. to the Guild ship: no cause for alarm. We'd simply like to know where you unload the water. Watching is free. For now.",
+        "mar-mh-notHere": "Don't you dare bring them to the Lighthouse. If they learn where we drop it, they'll bill us for it next year. Lose them first.",
+        "vet-mh-rocks": "They don't want to shoot, they want to look. So don't let them see: big rocks, and put one between you and them. The ones at the Foam, to the east, are big enough.",
+        "ga-mh-chat": "Checkpoint guard. Where's she going? Where's she going? ...I'd love to know why they pay me for this.",
+        "gb-mh-chat": "For looking. They pay us for looking. So look.",
+        "mar-mh-hint": "Rocks hide you if you go behind them, not over them. Go round and keep still.",
+        "ga-mh-lost": "Lost her. Log it as... rock cloud. Yes. Rock cloud.",
+        "vet-mh-clean": "They're gone. Now, home, and no hurry: you're loaded.",
+        "mar-mh-done": "Water at the Lighthouse, and nobody knows where it came from. Not even me, if anyone asks.",
+        "iri-mh-bye": "The Cantimplora keeps circling. If anyone wants more, they know where to find me: here, and here, and here."
+      }
+    }
+  }
+}

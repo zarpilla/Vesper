@@ -27,13 +27,14 @@
     {
       "role": "measure",
       "bot": "juana",
-      "follow": "fase"
+      "follow": "phase"
     },
     {
       "role": "helper",
       "bot": "iri"
     }
   ],
+  "difficulty": 2,
   "phases": [
     {
       "id": "go",

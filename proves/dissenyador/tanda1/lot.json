@@ -1,0 +1,371 @@
+[
+  {
+    "id": "hand-off",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/hand-off.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "beacon",
+      "swift",
+      "un relleu: has d’agafar una cosa en marxa d’una nau que no pot parar"
+    ],
+    "ms": 55738
+  },
+  {
+    "id": "whistle",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/whistle.json",
+    "ok": true,
+    "problems": [],
+    "tries": 2,
+    "cost": 0,
+    "brief": [
+      "beacon",
+      "seed",
+      ""
+    ],
+    "ms": 93785
+  },
+  {
+    "id": "draga-photo",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/draga-photo.json",
+    "ok": true,
+    "problems": [],
+    "tries": 2,
+    "cost": 0,
+    "brief": [
+      "beacon",
+      "owl",
+      "fotografiar sense ser vista; com més a prop, millor la foto"
+    ],
+    "ms": 152066
+  },
+  {
+    "id": "stream-fishing",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/stream-fishing.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "beacon",
+      "cormorant",
+      "pescar: recollir peces que la Draga s’endú abans que hi arribin"
+    ],
+    "ms": 107032
+  },
+  {
+    "id": "leaky-cistern",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/leaky-cistern.json",
+    "ok": true,
+    "problems": [],
+    "tries": 2,
+    "cost": 0,
+    "brief": [
+      "beacon",
+      null,
+      "una decisió a mig camí que canvia com acaba"
+    ],
+    "ms": 116251
+  },
+  {
+    "id": "storm-pod",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/storm-pod.json",
+    "ok": false,
+    "problems": [
+      {
+        "level": "error",
+        "text": "la forma no és la d'una missió:\n✖ Unrecognized key: \"question\"\n  → at phases[1].choice\n✖ Unrecognized key: \"text\"\n  → at phases[1].choice.options[0]\n✖ Unrecognized key: \"text\"\n  → at phases[1].choice.options[1]"
+      }
+    ],
+    "tries": 3,
+    "cost": 0,
+    "brief": [
+      "beacon",
+      null,
+      "una tempesta, i algú que s’hi ha perdut"
+    ],
+    "ms": 186073
+  },
+  {
+    "id": "storm-eye",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/storm-eye.json",
+    "ok": true,
+    "problems": [],
+    "tries": 2,
+    "cost": 0,
+    "brief": [
+      "beacon",
+      "swift",
+      ""
+    ],
+    "ms": 141845
+  },
+  {
+    "id": "moving-hose",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/moving-hose.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "beacon",
+      "cormorant",
+      "la mànega de la Cantimplora, però la Cantimplora no para quieta"
+    ],
+    "ms": 61208
+  },
+  {
+    "id": "rock-cloud",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/rock-cloud.json",
+    "ok": true,
+    "problems": [],
+    "tries": 2,
+    "cost": 0,
+    "brief": [
+      "beacon",
+      null,
+      ""
+    ],
+    "ms": 110723
+  },
+  {
+    "id": "mute-way",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/mute-way.json",
+    "ok": true,
+    "problems": [],
+    "tries": 3,
+    "cost": 0,
+    "brief": [
+      "rovell",
+      "mule",
+      "un trasllat on la Kessel vigila el camí de sempre i n’has de trobar un altre"
+    ],
+    "ms": 119090
+  },
+  {
+    "id": "unwanted-air",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/unwanted-air.json",
+    "ok": true,
+    "problems": [],
+    "tries": 2,
+    "cost": 0,
+    "brief": [
+      "rovell",
+      "stork",
+      "curar algú que no vol ser curat"
+    ],
+    "ms": 125408
+  },
+  {
+    "id": "open-lane",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/open-lane.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "rovell",
+      "beetle",
+      "obrir pas a un comboi de la Confraria"
+    ],
+    "ms": 134529
+  },
+  {
+    "id": "salvage",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/salvage.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "rovell",
+      "beetle",
+      ""
+    ],
+    "ms": 117504
+  },
+  {
+    "id": "evacuation",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/evacuation.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "rovell",
+      "stork",
+      "una evacuació: les naus de la mina han de sortir abans que arribi una patrulla"
+    ],
+    "ms": 107605
+  },
+  {
+    "id": "three-readings",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/three-readings.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "rovell",
+      null,
+      "una mesura que s’ha de fer en tres llocs, però cada lloc et delata una mica més"
+    ],
+    "ms": 76780
+  },
+  {
+    "id": "empty-mule",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/empty-mule.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "rovell",
+      "mule",
+      ""
+    ],
+    "ms": 92649
+  },
+  {
+    "id": "water-on-wing",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/water-on-wing.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "rovell",
+      null,
+      ""
+    ],
+    "ms": 72032
+  },
+  {
+    "id": "ghost-beacon",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/ghost-beacon.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "rovell",
+      null,
+      "una broma de la Bru que acaba sent una feina de debò"
+    ],
+    "ms": 123729
+  },
+  {
+    "id": "first-flight",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/first-flight.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "moll7",
+      "gull",
+      "el primer vol d’un pilot nou que segueixes per ràdio"
+    ],
+    "ms": 80674
+  },
+  {
+    "id": "sleeping-checkpoint",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/sleeping-checkpoint.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "moll7",
+      "wasp",
+      "deixar sense motors un control de la Kessel perquè passi una nau, sense fer mal a ningú"
+    ],
+    "ms": 94167
+  },
+  {
+    "id": "slow-hurry",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/slow-hurry.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "moll7",
+      "tortoise",
+      "una entrega d’aigua enorme i lenta, amb pressa"
+    ],
+    "ms": 93583
+  },
+  {
+    "id": "running-hose",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/running-hose.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "moll7",
+      "gull",
+      ""
+    ],
+    "ms": 121179
+  },
+  {
+    "id": "dark-tow",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/dark-tow.json",
+    "ok": true,
+    "problems": [],
+    "tries": 2,
+    "cost": 0,
+    "brief": [
+      "moll7",
+      null,
+      "una nau avariada que s’ha de remolcar a casa mentre les guardes la busquen"
+    ],
+    "ms": 156018
+  },
+  {
+    "id": "tail",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/tail.json",
+    "ok": true,
+    "problems": [],
+    "tries": 1,
+    "cost": 0,
+    "brief": [
+      "moll7",
+      null,
+      "seguir una nau de la Kessel de lluny per saber on va"
+    ],
+    "ms": 165928
+  },
+  {
+    "id": "wasp-filter",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/wasp-filter.json",
+    "ok": true,
+    "problems": [],
+    "tries": 2,
+    "cost": 0,
+    "brief": [
+      "moll7",
+      "wasp",
+      ""
+    ],
+    "ms": 184560
+  },
+  {
+    "id": "circling-hose",
+    "file": "/home/jordi/Documents/work/malaherbasoft/vesper/game/drafts/circling-hose.json",
+    "ok": true,
+    "problems": [],
+    "tries": 3,
+    "cost": 0,
+    "brief": [
+      "moll7",
+      null,
+      ""
+    ],
+    "ms": 166773
+  }
+]

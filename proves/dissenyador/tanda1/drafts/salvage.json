@@ -1,0 +1,285 @@
+{
+  "request": "Design one job for the board of station «rovell», flown with the beetle.\nNo request: surprise me.",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:21:49.053Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A tow job where the escort is the enemy: two non-shooting Kessel guards politely tail you, and the twist is that you must shake them off among the rocks while hauling a heavy wreck that turns like a door, then slip it past lantern patrols into the dock.",
+  "mission": {
+    "id": "salvage",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      3,
+      6
+    ],
+    "meet": "station",
+    "call": [
+      "control-sv-call"
+    ],
+    "presentation": {
+      "place": "wreck",
+      "size": 30
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "old-valve-zone",
+      "radio": [
+        "control-sv-hello",
+        "vet-sv-beetle"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "beetle"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "wreck",
+        "model": "lammergeier-wreck",
+        "place": "old-valve"
+      }
+    ],
+    "respawn": "station-near",
+    "phases": [
+      {
+        "id": "find",
+        "doneWhen": {
+          "zone": "wreck",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-sv-found"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hook",
+        "tow": "wreck",
+        "doneWhen": {
+          "towing": "wreck"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "kessel-sv-claim",
+              "vet-sv-polite"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shake",
+        "tow": "wreck",
+        "waves": [
+          {
+            "at": 2,
+            "ships": {
+              "guard": 2
+            },
+            "from": "old-valve-zone",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 6,
+            "radio": [
+              "ga-sv-follow",
+              "gb-sv-follow"
+            ],
+            "once": true
+          },
+          {
+            "at": 20,
+            "radio": [
+              "vet-sv-rocks"
+            ],
+            "once": true
+          },
+          {
+            "at": 70,
+            "radio": [
+              "control-sv-hint"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "hidden": 20
+            },
+            {
+              "towing": "wreck"
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-sv-lost",
+              "control-sv-lanterns"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "tow": "wreck",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "rovell-path",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 25,
+            "radio": [
+              "p3-sv-chat"
+            ],
+            "once": true
+          },
+          {
+            "at": 50,
+            "radio": [
+              "vet-sv-slow"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "station-near",
+              "who": "player"
+            },
+            {
+              "towing": "wreck"
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "hide": "wreck"
+          },
+          {
+            "radio": [
+              "control-sv-done",
+              "kessel-sv-protest",
+              "vet-sv-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Dret de rescat",
+      "tagline": "El que arriba al moll és de la Confraria.",
+      "summary": "Un Trencalòs de la Confraria, perdut fa anys, ha sortit d'entre les roques del cinturó de Ferrum. Ves-lo a buscar amb l'Escarabat i enganxa'l al cable. La Kessel diu que és seu, i dues guardes t'acompanyaran sense disparar: perd-les entre les roques amb el buc al cable, i després porta'l a Rovell passant per l'ombra de les llanternes.",
+      "objectives": {
+        "find": "Ves on és el Trencalòs vell: entre les roques del cinturó, a ponent del far",
+        "hook": "Enganxa el Trencalòs al cable (E)",
+        "shake": "Perd les dues guardes entre les roques: 20 segons sense que ningú et vegi, amb el Trencalòs al cable",
+        "home": "Porta el Trencalòs a l'Estació Rovell sense que et vegin les llanternes"
+      },
+      "objects": {
+        "wreck": {
+          "name": "El Trencalòs vell",
+          "phrase": "el Trencalòs"
+        }
+      },
+      "radio": {
+        "control-sv-call": "Rovell a {callsign}: un miner ha vist un Trencalòs nostre al cinturó, de quan encara en teníem. L'Escarabat és l'única nau que el pot arrossegar.",
+        "control-sv-hello": "Un Trencalòs vola per sobre dels núvols. La Confraria en té dos. Amb aquest, tres.",
+        "vet-sv-beetle": "L'Escarabat és lent, però té braços. Si el cable aguanta un dipòsit, aguanta un Trencalòs.",
+        "vet-sv-found": "És aquí, mig colgat de pols. Les ales, senceres! Enganxa'l a poc a poc.",
+        "kessel-sv-claim": "Kessel S.A. a la nau de la Confraria: aquest buc flota en aire de la Kessel. És propietat de la Kessel. Us acompanyem.",
+        "vet-sv-polite": "No dispararan: volen ser testimonis. El que entra a un moll de la Confraria és de la Confraria, però si ens hi veuen entrar amb ells al darrere, el reclamaran.",
+        "ga-sv-follow": "Guarda del control. Seguim la nau del remolc. Distància curta, com diu el contracte.",
+        "gb-sv-follow": "Aquest buc pesa més que nosaltres dues juntes. On vol anar, tan a poc a poc?",
+        "vet-sv-rocks": "Cap a les roques grosses, entre el far i Rovell. Fes-hi voltes fins que no et vegin: 20 segons sense ningú a sobre.",
+        "control-sv-hint": "Les roques tapen. Posa'n una entre tu i les guardes, i espera.",
+        "vet-sv-lost": "Les hem perdut. Ara cap a casa, i sense fer soroll.",
+        "control-sv-lanterns": "Rovell a {callsign}: una patrulla amb llanterna fa voltes al camí del moll. Passa per l'ombra.",
+        "p3-sv-chat": "Patrulla 3. Diuen que algú s'emporta ferralla. Ferralla! Ara som drapaires.",
+        "vet-sv-slow": "Amb el Trencalòs al cable gires com una porta. Calcula les voltes abans.",
+        "control-sv-done": "Al moll. Ja és de la Confraria: ho diu la llei, i ho diu la porta tancada.",
+        "kessel-sv-protest": "Kessel S.A. presentarà una reclamació formal. ...Per escrit.",
+        "vet-sv-done": "Que l'escriguin. Jo, mentrestant, li canvio l'oli."
+      }
+    },
+    "en": {
+      "title": "Salvage Rights",
+      "tagline": "Whatever reaches the dock belongs to the Guild.",
+      "summary": "A Guild Lammergeier, lost years ago, has turned up among the rocks of the Ferrum belt. Go and get it with the Beetle and hook it to your cable. Kessel says it's theirs, and two guards will tag along without shooting: lose them among the rocks with the wreck on the cable, then bring it to Rust, keeping to the shadows of the lanterns.",
+      "objectives": {
+        "find": "Go to the old Lammergeier: among the belt rocks, west of the Lighthouse",
+        "hook": "Hook the Lammergeier to your cable (E)",
+        "shake": "Lose the two guards among the rocks: 20 seconds with nobody seeing you, the Lammergeier still on the cable",
+        "home": "Bring the Lammergeier to Rust Station without the lanterns seeing you"
+      },
+      "objects": {
+        "wreck": {
+          "name": "The old Lammergeier",
+          "phrase": "the Lammergeier"
+        }
+      },
+      "radio": {
+        "control-sv-call": "Rust to {callsign}: a miner has spotted one of our Lammergeiers in the belt, from back when we still had them. The Beetle's the only ship that can haul it.",
+        "control-sv-hello": "A Lammergeier flies above the clouds. The Guild has two. With this one, three.",
+        "vet-sv-beetle": "The Beetle's slow, but it's got arms. If the cable holds a tank, it'll hold a Lammergeier.",
+        "vet-sv-found": "Here it is, half buried in dust. Wings in one piece! Hook it, gently.",
+        "kessel-sv-claim": "Kessel S.A. to the Guild ship: that hull is floating in Kessel air. It is Kessel property. We will accompany you.",
+        "vet-sv-polite": "They won't shoot: they want to be witnesses. Whatever enters a Guild dock belongs to the Guild, but if they see us go in with them on our tail, they'll claim it.",
+        "ga-sv-follow": "Checkpoint guard. Following the towing ship. Close distance, as the contract says.",
+        "gb-sv-follow": "That hull weighs more than the two of us put together. Where's it going, so slowly?",
+        "vet-sv-rocks": "Into the big rocks, between the Lighthouse and Rust. Weave around until they lose sight of you: 20 seconds with nobody on you.",
+        "control-sv-hint": "The rocks block their view. Put one between you and the guards, and wait.",
+        "vet-sv-lost": "We've lost them. Now home, and quietly.",
+        "control-sv-lanterns": "Rust to {callsign}: a patrol with lanterns is circling on the way to the dock. Keep to the shadows.",
+        "p3-sv-chat": "Patrol 3. They say someone's carting off scrap. Scrap! We're rag-and-bone men now.",
+        "vet-sv-slow": "With the Lammergeier on the cable you turn like a door. Plan your turns early.",
+        "control-sv-done": "Docked. It belongs to the Guild now: the law says so, and so does the closed door.",
+        "kessel-sv-protest": "Kessel S.A. will file a formal complaint. ...In writing.",
+        "vet-sv-done": "Let them write. Meanwhile, I'll change its oil."
+      }
+    }
+  }
+}

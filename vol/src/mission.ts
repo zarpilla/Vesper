@@ -359,6 +359,11 @@ export interface Mission {
   water?: number;
   length?: 'short' | 'medium' | 'long';
   minutes?: [number, number];
+  /**
+   * Com n'és de difícil, d'1 (un passeig) a 5 (per a qui en vol més): surt a la fitxa del tauler. Un encàrrec curt sol
+   * ser 1–3.
+   */
+  difficulty?: 1 | 2 | 3 | 4 | 5;
   /** Les missions llargues, per actes (vegeu `Act`). */
   acts?: Act[];
   /**
@@ -519,7 +524,10 @@ export class MissionRunner {
 
   /** La feina en marxa (mesura) de la fase: on, quant s'hi ha fet i quant cal, per a la barra del HUD. */
   get measure(): { place: string; done: number; needs: number } | null {
-    const c = this.current?.doneWhen && !this.done ? findMeasure(this.current.doneWhen) : null;
+    const all = this.current?.doneWhen && !this.done ? findMeasures(this.current.doneWhen) : [];
+    // (si n'hi ha més d'una: la que es fa ara, o la primera que falta)
+    const open = all.filter((x) => (this.measures.get(x.measure) ?? 0) < x.seconds);
+    const c = open.find((x) => this.host.inZone(x.measure, 'player')) ?? open[0] ?? all[0];
     return c ? { place: c.measure, done: this.measures.get(c.measure) ?? 0, needs: c.seconds } : null;
   }
 
@@ -693,9 +701,8 @@ export class MissionRunner {
         if (f.limit.radio) this.host.radio(f.limit.radio);
       }
     }
-    // La feina (mesura) avança mentre la jugadora és al lloc.
-    const m = f.doneWhen ? findMeasure(f.doneWhen) : null;
-    if (m && this.host.inZone(m.measure, 'player')) this.measures.set(m.measure, (this.measures.get(m.measure) ?? 0) + dt);
+    // La feina (mesura) avança mentre la jugadora és al lloc (cada una de les de la fase, si n'hi ha més d'una).
+    for (const m of f.doneWhen ? findMeasures(f.doneWhen) : []) if (this.host.inZone(m.measure, 'player')) this.measures.set(m.measure, (this.measures.get(m.measure) ?? 0) + dt);
 
     let next: string | undefined = f.next;
     if (f.choice) {
@@ -732,13 +739,9 @@ export function findCond<K extends string>(c: Cond | undefined, k: K): Extract<C
   return null;
 }
 
-function findMeasure(c: Cond): { measure: string; seconds: number } | null {
-  if ('measure' in c) return c;
-  for (const x of 'all' in c ? c.all : 'any' in c ? c.any : []) {
-    const r = findMeasure(x);
-    if (r) return r;
-  }
-  return null;
+function findMeasures(c: Cond): { measure: string; seconds: number }[] {
+  if ('measure' in c) return [c];
+  return ('all' in c ? c.all : 'any' in c ? c.any : []).flatMap(findMeasures);
 }
 
 function findInteractions(c: Cond): string[] {

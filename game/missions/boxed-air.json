@@ -30,6 +30,7 @@
     }
   ],
   "respawn": "station-near",
+  "difficulty": 4,
   "phases": [
     {
       "id": "carry",

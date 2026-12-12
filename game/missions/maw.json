@@ -84,6 +84,7 @@
     }
   ],
   "respawn": "tebia-reef-entrance",
+  "difficulty": 5,
   "phases": [
     {
       "id": "reef",

@@ -1,0 +1,305 @@
+{
+  "request": "Design one job for the board of station «rovell», flown with the beetle.\nRequest: obrir pas a un comboi de la Confraria",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:21:43.647Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "You sweep the convoy's lane slowly ahead of it, drag a Kessel blockade wreck home with the Beetle's strong tow, then after the escort the Kessel comes looking for whoever opened the lane, so the slow Beetle has to sneak back through the rocks.",
+  "mission": {
+    "id": "open-lane",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "station",
+    "call": [
+      "control-ol-call"
+    ],
+    "presentation": {
+      "place": "rovell-path",
+      "size": 400
+    },
+    "start": {
+      "place": "mule-start",
+      "facing": "mule-guards",
+      "radio": [
+        "bru-ol-hello",
+        "vet-ol-pace"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "beetle"
+      ],
+      "needs": [
+        "strong-tow"
+      ],
+      "maxSize": "medium"
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "wreck",
+        "model": "lammergeier-wreck",
+        "place": "rovell-path"
+      }
+    ],
+    "respawn": "station-near",
+    "phases": [
+      {
+        "id": "sound",
+        "rings": "mule-run",
+        "maxSpeed": 45,
+        "doneWhen": {
+          "rings": "mule-run",
+          "atLeast": 3
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-ol-wreck",
+              "bru-ol-wreck",
+              "vet-ol-hook"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "haul",
+        "tow": "wreck",
+        "during": [
+          {
+            "at": 20,
+            "radio": [
+              "vet-ol-heavy"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "station-near",
+              "who": "player"
+            },
+            {
+              "towing": "wreck"
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "hide": "wreck"
+          },
+          {
+            "radio": [
+              "control-ol-scrap",
+              "bru-ol-go"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "convoy",
+        "respawn": "mule-start",
+        "movers": [
+          {
+            "id": "mule",
+            "ship": "mule",
+            "team": "junta",
+            "route": "mule-run",
+            "throttle": 0.45,
+            "pilot": "bru"
+          }
+        ],
+        "during": [
+          {
+            "at": 15,
+            "radio": [
+              "bru-ol-clean"
+            ],
+            "once": true
+          },
+          {
+            "at": 40,
+            "radio": [
+              "ga-ol-gone",
+              "gb-ol-look",
+              "vet-ol-heard"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "arrived": "mule"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "bru-ol-done",
+              "vet-ol-back"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "respawn": "mule-end",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "rovell-path",
+            "attitude": "patrol"
+          },
+          {
+            "at": 10,
+            "ships": {
+              "guard": 1
+            },
+            "from": "mule-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 8,
+            "radio": [
+              "ga-ol-search"
+            ],
+            "once": true
+          },
+          {
+            "at": 25,
+            "radio": [
+              "vet-ol-rocks"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "station-near",
+              "who": "player"
+            },
+            {
+              "hidden": 5
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "control-ol-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Carril obert",
+      "tagline": "La Mula surt igualment. El carril, ja veurem.",
+      "summary": "La Bru surt de Rovell cap al far amb la Mula plena d'aigua, i ningú no ha mirat el carril fa dies. Vola'l tu primer al pas de la Mula, treu del mig el que hi trobis amb el cable de l'Escarabat i acompanya el comboi. Després torna a casa: algú voldrà saber qui ha obert el pas.",
+      "objectives": {
+        "sound": "Vola el carril del comboi per davant, al pas de la Mula: passa els 3 primers anells a menys de 45 m/s",
+        "haul": "Enganxa el buc (E) i arrossega'l fora del carril, fins a l'Estació Rovell",
+        "convoy": "Acompanya la Mula de la Bru pel carril fins al far",
+        "home": "Torna a Rovell sense que les llanternes et vegin: arriba-hi amb 5 segons sense ningú a sobre"
+      },
+      "objects": {
+        "wreck": {
+          "name": "Buc de Trencalòs",
+          "phrase": "el buc"
+        }
+      },
+      "radio": {
+        "control-ol-call": "Rovell a {callsign}: la Bru surt cap al far amb aigua, i fa dies que ningú no mira el carril. Necessitem l'Escarabat al davant.",
+        "bru-ol-hello": "La Mula no gira, {callsign}. Si hi ha alguna cosa al carril, me la menjo. Vola'l tu primer, al meu pas.",
+        "vet-ol-pace": "Al pas de la Mula vol dir a poc a poc: si passes un anell a més de 45, no compta.",
+        "vet-ol-wreck": "Para! Hi ha un buc travessat al carril. Un Trencalòs vell, de punta a punta. Això no hi ha arribat sol.",
+        "bru-ol-wreck": "Doncs jo no hi passo. Ni per sobre ni per sota.",
+        "vet-ol-hook": "Pesa com una muntanya, però l'Escarabat l'arrossega. Enganxa'l i porta'l a Rovell: en farem peces.",
+        "vet-ol-heavy": "No tibis de cop, que el cable es queixa. Constant, i ja hi arribarem.",
+        "control-ol-scrap": "Buc rebut. Deixa'l a fora, que el desballestem nosaltres. Bru, tens el carril net.",
+        "bru-ol-go": "Surto! Vine amb mi, que sola m'avorreixo.",
+        "bru-ol-clean": "Veus? Ni una pedra. Així sí que es pot portar aigua.",
+        "ga-ol-gone": "Control, el tap del carril de Rovell no hi és. Algú l'ha mogut.",
+        "gb-ol-look": "Mogut? Pesava vint tones. Aneu-hi a mirar.",
+        "vet-ol-heard": "Ho has sentit? El tap era seu. Ara vindran a buscar qui l'ha tret.",
+        "bru-ol-done": "Al far! L'aigua és a lloc, i la Mula sense una esgarrapada.",
+        "vet-ol-back": "Ara, cap a casa. Pel carril no: hi haurà llanternes. Per les roques, i a poc a poc.",
+        "ga-ol-search": "Res al carril. Mireu pels costats: un Escarabat no s'amaga gaire.",
+        "vet-ol-rocks": "Si una llanterna gira cap aquí, posa una roca al mig. La roca tapa la llum.",
+        "control-ol-done": "Ets a dins. El buc ja és xatarra i l'aigua ja és al far. El carril, per uns dies, és nostre."
+      }
+    },
+    "en": {
+      "title": "An Open Lane",
+      "tagline": "The Mule's leaving anyway. The lane, we'll see.",
+      "summary": "Bru is leaving Rust for the Lighthouse with the Mule full of water, and nobody has checked the lane for days. Fly it first at the Mule's pace, drag whatever's in the way clear with the Beetle's cable, and escort the convoy. Then get home: someone will want to know who opened the way.",
+      "objectives": {
+        "sound": "Fly the convoy lane ahead, at the Mule's pace: pass the first 3 rings under 45 m/s",
+        "haul": "Hook the wreck (E) and drag it out of the lane, all the way to Rust Station",
+        "convoy": "Escort Bru's Mule along the lane to the Lighthouse",
+        "home": "Get back to Rust without the lanterns seeing you: arrive with 5 seconds clear of anyone"
+      },
+      "objects": {
+        "wreck": {
+          "name": "Lammergeier wreck",
+          "phrase": "the wreck"
+        }
+      },
+      "radio": {
+        "control-ol-call": "Rust to {callsign}: Bru's heading for the Lighthouse with water, and nobody's checked the lane for days. We need the Beetle out in front.",
+        "bru-ol-hello": "The Mule doesn't turn, {callsign}. If there's anything in the lane, I eat it. You fly it first, at my pace.",
+        "vet-ol-pace": "The Mule's pace means slow: if you go through a ring faster than 45, it doesn't count.",
+        "vet-ol-wreck": "Stop! There's a wreck across the lane. An old Lammergeier, end to end. That didn't get there by itself.",
+        "bru-ol-wreck": "Well, I'm not getting past. Not over it, not under it.",
+        "vet-ol-hook": "Weighs like a mountain, but the Beetle can drag it. Hook it and take it to Rust: we'll strip it for parts.",
+        "vet-ol-heavy": "Don't yank it, the cable's complaining. Steady, and we'll get there.",
+        "control-ol-scrap": "Wreck received. Leave it outside, we'll break it up. Bru, your lane's clear.",
+        "bru-ol-go": "I'm off! Come with me, I get bored on my own.",
+        "bru-ol-clean": "See? Not a pebble. That's how you haul water.",
+        "ga-ol-gone": "Control, the plug in the Rust lane is gone. Someone's moved it.",
+        "gb-ol-look": "Moved it? It weighed twenty tonnes. Go and look.",
+        "vet-ol-heard": "Hear that? The plug was theirs. Now they'll come looking for whoever pulled it.",
+        "bru-ol-done": "Lighthouse! The water's here, and the Mule hasn't got a scratch.",
+        "vet-ol-back": "Now, home. Not down the lane: there'll be lanterns. Through the rocks, and slowly.",
+        "ga-ol-search": "Nothing in the lane. Check the sides: a Beetle can't hide much.",
+        "vet-ol-rocks": "If a lantern swings this way, put a rock between you. Rock blocks the light.",
+        "control-ol-done": "You're in. The wreck's scrap and the water's at the Lighthouse. The lane's ours, for a few days."
+      }
+    }
+  }
+}

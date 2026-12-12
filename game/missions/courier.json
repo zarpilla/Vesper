@@ -25,6 +25,7 @@
       "bot": null
     }
   ],
+  "difficulty": 2,
   "phases": [
     {
       "id": "exit",

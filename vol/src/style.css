@@ -418,7 +418,7 @@ body.mapopen #hud { visibility: hidden; }
 .medal.silver { color: #d8dce8; }
 .medal.bronze { color: #e0965a; }
 .hgsim.gold { border-color: rgba(255, 209, 102, 0.6); }
-/* El botó sempre a baix, alineat entre targetes de la mateixa fila. */
+/* El botó (amb la nau) sempre a baix, alineat entre targetes de la mateixa fila. */
 .hgsim { display: flex; flex-direction: column; }
 .hgsim .hgactions { margin-top: auto; padding-top: 8px; }
 /* La medalla, al costat de l'etiqueta sense fer més alta la línia (la lletra de títols és més alta). */

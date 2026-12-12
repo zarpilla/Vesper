@@ -1,0 +1,255 @@
+{
+  "request": "Design one job for the board of station «beacon», flown with the cormorant.\nRequest: pescar: recollir peces que la Draga s’endú abans que hi arribin\n\nOther drafts already made (they are candidates for the game too: do not repeat their idea, title, place or main verb):\n- relay (beacon): El relleu — The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.\n\nWorn out (used in many missions and drafts; avoid them unless the request asks for them): docking with the Cantimplora hose (7), place beacon-pad (6), phase.tow (6), a Cantimplora flying in circles that you must dock with on the move (5), place station-near (4)",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:27:07.530Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A chase in reverse across the belt: you scoop drifting lenses against a pull that doubles halfway, so the second catch happens downstream, under patrol lanterns circling the very magnet you're racing to beat.",
+  "mission": {
+    "id": "magnet",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "length": "medium",
+    "minutes": [
+      3,
+      5
+    ],
+    "difficulty": 3,
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-im-call"
+    ],
+    "presentation": {
+      "place": "ferrum-belt",
+      "size": 700
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "ferrum-belt",
+      "radio": [
+        "mar-im-hello",
+        "vet-im-magnet",
+        "vet-im-there"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "cormorant"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "net",
+        "pieces": "ferrum-belt",
+        "drift": {
+          "toward": "ctl-ferrum-2",
+          "speed": 9
+        },
+        "during": [
+          {
+            "when": {
+              "pieces": "ferrum-belt",
+              "atLeast": 1
+            },
+            "radio": [
+              "vet-im-first"
+            ],
+            "once": true
+          },
+          {
+            "at": 30,
+            "radio": [
+              "mar-im-ahead"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "lost": "ferrum-belt",
+          "atLeast": 2
+        },
+        "onFail": {
+          "radio": [
+            "vet-im-lost-net"
+          ],
+          "backTo": "net"
+        },
+        "doneWhen": {
+          "pieces": "ferrum-belt",
+          "atLeast": 3
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "kessel-im-power",
+              "vet-im-faster"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hook",
+        "pieces": "ferrum-belt",
+        "drift": {
+          "toward": "ctl-ferrum-2",
+          "speed": 18
+        },
+        "respawn": "ferrum-beacon-respawn",
+        "waves": [
+          {
+            "at": 4,
+            "ships": {
+              "guard": 2
+            },
+            "from": "ctl-ferrum-2",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 10,
+            "radio": [
+              "vet-im-rocks"
+            ],
+            "once": true
+          },
+          {
+            "at": 22,
+            "radio": [
+              "ga-im-chat",
+              "gb-im-chat"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "lost": "ferrum-belt",
+          "atLeast": 2
+        },
+        "onFail": {
+          "radio": [
+            "mar-im-lost"
+          ],
+          "backTo": "hook"
+        },
+        "doneWhen": {
+          "pieces": "ferrum-belt",
+          "atLeast": 5
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-im-five"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "retreatAll": true,
+        "respawn": "ferrum-beacon-respawn",
+        "during": [
+          {
+            "at": 3,
+            "radio": [
+              "kessel-im-off"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "zone": "ferrum-beacon",
+          "who": "player"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-im-done",
+              "vet-im-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "L'imant",
+      "tagline": "Les lents del far se'n van cap a llevant.",
+      "summary": "Una caixa de lents de recanvi del far s'ha esberlat al cinturó de Ferrum, davant mateix del far, i un imant de la Kessel, a la banda de llevant, les estira totes. Agafa el Corb marí i pesca-les abans que hi arribin. Després, torna al far.",
+      "objectives": {
+        "net": "Pesca almenys tres lents abans que l'imant se n'endugui dues: passa-hi per sobre",
+        "hook": "Pesca les lents que queden fins a tenir-ne cinc: si l'imant se n'endú dues, tornes a començar. Al control hi ha llanternes",
+        "home": "Torna al far de Ferrum amb les lents"
+      },
+      "radio": {
+        "mar-im-call": "{callsign}, se m'ha esberlat una caixa de lents al cinturó. Són els vidres del far, i se'n van cap a llevant. Agafa el Corb marí.",
+        "mar-im-hello": "Sis lents de recanvi. Sense elles, el primer vidre que es trenqui deixa el far a les fosques.",
+        "vet-im-magnet": "La Kessel té un imant al control de llevant. Diu que hi pesca ferralla. Avui hi pesca les nostres lents.",
+        "vet-im-there": "Les veig, aquí davant! Brillen. Passa-hi per sobre i les agafes: el Corb marí té bona panxa.",
+        "vet-im-first": "Una a dins. No t'adormis, que les altres no s'esperen.",
+        "mar-im-ahead": "Comença per les que van més avançades. Les del darrere encara tenen camí.",
+        "vet-im-lost-net": "Dues a l'imant. Així no fem res: tornem-hi des del principi.",
+        "kessel-im-power": "Kessel S.A. informa: tot el que va a la deriva pel cinturó és ferralla, i la ferralla és nostra. Pugem la potència de l'imant.",
+        "vet-im-faster": "Ho has sentit? Ara van el doble de ràpid. I al control hi surten patrulles.",
+        "vet-im-rocks": "Les patrulles fan voltes a l'imant amb la llanterna. Pesca abans que hi arribin, i posa roca entre tu i la llum.",
+        "ga-im-chat": "Control de llevant. Avui arriba ferralla bonica. Brilla.",
+        "gb-im-chat": "Doncs no la toquis, que tot és de la casa.",
+        "mar-im-lost": "Dues lents a l'imant: ara són de la Kessel. Torna-hi, que encara hi som a temps.",
+        "vet-im-five": "Cinc! Les tenim. Sortim d'aquí abans que les llanternes ens trobin.",
+        "kessel-im-off": "Kessel S.A. informa: l'imant s'atura per manteniment. No hi ha res a veure.",
+        "mar-im-done": "Les lents, a casa. El far passarà l'hivern amb llum.",
+        "vet-im-done": "Hem pescat a l'esquena d'un imant. Ho explicaré al port i no s'ho creurà ningú."
+      }
+    },
+    "en": {
+      "title": "The Magnet",
+      "tagline": "The lighthouse lenses are drifting east.",
+      "summary": "A crate of spare lighthouse lenses has split open in the Ferrum belt, right in front of the lighthouse, and a Kessel magnet on the eastern edge is pulling them all in. Take the Cormorant and fish them out before they get there. Then head back to the lighthouse.",
+      "objectives": {
+        "net": "Fish out at least three lenses before the magnet takes two: fly right over them",
+        "hook": "Fish out the remaining lenses until you have five: if the magnet takes two, you start over. There are lanterns at the checkpoint",
+        "home": "Bring the lenses back to the Ferrum Lighthouse"
+      },
+      "radio": {
+        "mar-im-call": "{callsign}, a crate of lenses has split open in the belt. They're the lighthouse glass, and they're drifting east. Take the Cormorant.",
+        "mar-im-hello": "Six spare lenses. Without them, the first pane that cracks leaves the lighthouse in the dark.",
+        "vet-im-magnet": "Kessel has a magnet at the eastern checkpoint. They say they fish scrap with it. Today they're fishing our lenses.",
+        "vet-im-there": "I see them, just ahead! They're shining. Fly over them and you'll scoop them up: the Cormorant has a big belly.",
+        "vet-im-first": "One in. Don't nod off, the others aren't waiting.",
+        "mar-im-ahead": "Start with the ones furthest along. The ones at the back still have a way to go.",
+        "vet-im-lost-net": "Two to the magnet. That's no good: let's start again from the top.",
+        "kessel-im-power": "Kessel S.A. announces: anything drifting in the belt is scrap, and scrap is ours. Magnet power is going up.",
+        "vet-im-faster": "Did you hear that? They're moving twice as fast now. And patrols are coming out at the checkpoint.",
+        "vet-im-rocks": "The patrols are circling the magnet with lanterns. Catch the lenses before they get there, and keep rock between you and the light.",
+        "ga-im-chat": "Eastern checkpoint. Pretty scrap coming in today. Shiny.",
+        "gb-im-chat": "Then don't touch it. It all belongs to the company.",
+        "mar-im-lost": "Two lenses to the magnet: they're Kessel's now. Go again, there's still time.",
+        "vet-im-five": "Five! We've got them. Let's get out before the lanterns find us.",
+        "kessel-im-off": "Kessel S.A. announces: the magnet is stopping for maintenance. Nothing to see here.",
+        "mar-im-done": "The lenses are home. The lighthouse will have light all winter.",
+        "vet-im-done": "We went fishing right under a magnet. I'll tell them at the docks and nobody will believe it."
+      }
+    }
+  }
+}

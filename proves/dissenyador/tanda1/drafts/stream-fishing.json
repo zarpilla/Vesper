@@ -1,0 +1,303 @@
+{
+  "request": "Design one job for the board of station «beacon», flown with the cormorant.\nRequest: pescar: recollir peces que la Draga s’endú abans que hi arribin",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:15:41.323Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The parts run downstream from the belt towards Tebia, and the hold only takes three, so halfway through you have to dock on the move with the circling Cantimplora; then the stream speeds up and runs past a Kessel patrol, so you fish the second catch under the lanterns.",
+  "mission": {
+    "id": "stream-fishing",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "requires": {
+      "missions": [
+        "just-in-case"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-sf-call"
+    ],
+    "presentation": {
+      "place": "ferrum-belt",
+      "size": 700
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "ferrum-belt",
+      "radio": [
+        "mar-sf-hello",
+        "vet-sf-hold"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "cormorant"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "cantimplora",
+        "facing": "ferrum-beacon",
+        "flight": {
+          "speed": 18,
+          "radius": 150
+        }
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "net",
+        "pieces": "ferrum-belt",
+        "drift": {
+          "toward": "draga-tebia",
+          "speed": 25
+        },
+        "during": [
+          {
+            "when": {
+              "pieces": "ferrum-belt",
+              "atLeast": 1
+            },
+            "radio": [
+              "vet-sf-first"
+            ],
+            "once": true
+          },
+          {
+            "at": 45,
+            "radio": [
+              "mar-sf-hint"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "lost": "ferrum-belt",
+          "atLeast": 4
+        },
+        "onFail": {
+          "radio": [
+            "mar-sf-lost",
+            "vet-sf-again"
+          ],
+          "backTo": "net"
+        },
+        "doneWhen": {
+          "pieces": "ferrum-belt",
+          "atLeast": 3
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-sf-full",
+              "iri-sf-hose"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "unload",
+        "pieces": "ferrum-belt",
+        "drift": {
+          "toward": "draga-tebia",
+          "speed": 25
+        },
+        "during": [
+          {
+            "at": 20,
+            "radio": [
+              "vet-sf-hurry"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "lost": "ferrum-belt",
+          "atLeast": 2
+        },
+        "onFail": {
+          "radio": [
+            "mar-sf-lost",
+            "vet-sf-again"
+          ],
+          "backTo": "net"
+        },
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 5
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-sf-got",
+              "mar-sf-pull"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rapids",
+        "pieces": "ferrum-belt",
+        "drift": {
+          "toward": "draga-tebia",
+          "speed": 40
+        },
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "ctl-tebia-3",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 4,
+            "radio": [
+              "vet-sf-lanterns"
+            ],
+            "once": true
+          },
+          {
+            "at": 30,
+            "radio": [
+              "p3-sf-chat",
+              "p5-sf-chat"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "lost": "ferrum-belt",
+          "atLeast": 2
+        },
+        "onFail": {
+          "radio": [
+            "mar-sf-lost",
+            "vet-sf-again"
+          ],
+          "backTo": "net"
+        },
+        "doneWhen": {
+          "pieces": "ferrum-belt",
+          "atLeast": 5
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-sf-enough",
+              "mar-sf-home"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "retreatAll": true,
+        "doneWhen": {
+          "land": "beacon-pad"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-sf-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Pescar al riu",
+      "tagline": "La Draga estira, i les peces hi van.",
+      "summary": "La Draga estira tan fort que les peces que la Confraria va amagar al cinturó de Ferrum se'n van, en filera, cap a la Tèbia. Amb el Corb marí, pesca'n tres, buida la bodega a la Cantimplora (que no s'atura: 5 segons a la mànega) i torna riu avall a buscar-ne més abans que la Draga s'ho begui tot. Al final, aterra al far.",
+      "objectives": {
+        "net": "Pesca tres peces abans que se les endugui la Draga",
+        "unload": "Buida la bodega: fica el morro a la mànega de la Cantimplora 5 segons (no s'atura)",
+        "rapids": "Torna riu avall i pesca'n dues més. Hi ha llanternes de la Kessel: no t'hi posis a sota",
+        "home": "Torna al far i aterra a la plataforma"
+      },
+      "radio": {
+        "mar-sf-call": "{callsign}, les peces que vam amagar al cinturó «per si de cas»... se'n van. La Draga les estira. Necessito el Corb marí al riu.",
+        "mar-sf-hello": "Mira-les: totes en filera, cap a la Tèbia, com fulles en un rec. Pesca-les abans que arribin a la boca.",
+        "vet-sf-hold": "La bodega del Corb marí en porta tres. Ni una més. Després, a la Cantimplora, i tornes.",
+        "vet-sf-first": "Una! Posa't al seu costat i a la seva velocitat: és com agafar una poma de l'aigua.",
+        "mar-sf-hint": "No persegueixis la del davant. Comença per les de la cua: són les que tens més a prop.",
+        "vet-sf-full": "Bodega plena. Ara a buidar, i de pressa, que les altres no s'esperen.",
+        "iri-sf-hose": "Aquí la Iri, a la Cantimplora. No paro el motor: ja saps on és la mànega. Segueix-me el cercle.",
+        "vet-sf-hurry": "Mira enrere: s'allunyen. Acobla't bé a la primera.",
+        "iri-sf-got": "Tres peces a dins. Ves, que la Cantimplora no sap pescar.",
+        "mar-sf-pull": "Compte: la Draga ha obert més la gola. Ara baixen més de pressa. I passen pel control de la Kessel.",
+        "vet-sf-lanterns": "Dues llanternes al pas del riu. Espera que girin, entra, agafa la peça i surt.",
+        "p3-sf-chat": "Patrulla 3. Passen trossos de ferro. Ho anoto?",
+        "p5-sf-chat": "No ho anotis. Si ho anotes, ens faran anar a buscar-los.",
+        "mar-sf-lost": "Massa peces a la gola. Torna a començar: n'he trobat més d'amagades al cinturó.",
+        "vet-sf-again": "Aquest cop, primer les de la cua. Les del davant ja les atraparàs.",
+        "vet-sf-enough": "Cinc! La que queda, que se l'empassi. Que se li encalli.",
+        "mar-sf-home": "Prou riu per avui. Torna al far.",
+        "mar-sf-done": "Les guardo a l'Iri fins que en tinguem un altre amagatall. Aquest cop, lluny del rec."
+      }
+    },
+    "en": {
+      "title": "Fishing the Stream",
+      "tagline": "The Draga pulls, and the parts go with it.",
+      "summary": "The Draga pulls so hard that the parts the Guild hid in the Ferrum belt are drifting away in a line towards Tebia. In the Cormorant, catch three, empty the hold at the Cantimplora (it doesn't stop: 5 seconds on the hose) and head back downstream for more before the Draga swallows the lot. Then land at the Lighthouse.",
+      "objectives": {
+        "net": "Catch three parts before the Draga takes them",
+        "unload": "Empty the hold: keep your nose in the Cantimplora's hose for 5 seconds (it won't stop)",
+        "rapids": "Go back downstream and catch two more. There are Kessel lanterns: stay out from under them",
+        "home": "Go back to the Lighthouse and land on the pad"
+      },
+      "radio": {
+        "mar-sf-call": "{callsign}, the parts we hid in the belt \"just in case\"... they're leaving. The Draga's pulling them. I need the Cormorant on the stream.",
+        "mar-sf-hello": "Look at them: all in a line, heading for Tebia, like leaves in a ditch. Catch them before they reach the mouth.",
+        "vet-sf-hold": "The Cormorant's hold takes three. Not one more. Then to the Cantimplora, and back.",
+        "vet-sf-first": "One! Get alongside and match its speed: like picking an apple out of the water.",
+        "mar-sf-hint": "Don't chase the one in front. Start with the tail: those are the closest.",
+        "vet-sf-full": "Hold's full. Empty it, and quick, the others won't wait.",
+        "iri-sf-hose": "Iri here, on the Cantimplora. I'm not stopping the engine: you know where the hose is. Follow my circle.",
+        "vet-sf-hurry": "Look back: they're getting away. Dock right first time.",
+        "iri-sf-got": "Three parts aboard. Go, the Cantimplora can't fish.",
+        "mar-sf-pull": "Careful: the Draga's opened its mouth wider. They're moving faster now. And they're passing the Kessel checkpoint.",
+        "vet-sf-lanterns": "Two lanterns where the stream goes through. Wait for them to turn, go in, grab the part, get out.",
+        "p3-sf-chat": "Patrol 3. Bits of metal going by. Do I log it?",
+        "p5-sf-chat": "Don't log it. If you log it, they'll make us go and fetch them.",
+        "mar-sf-lost": "Too many parts down the mouth. Start again: I've found more hidden in the belt.",
+        "vet-sf-again": "This time, the tail first. You'll catch the front ones later.",
+        "vet-sf-enough": "Five! Let it swallow the last one. Hope it chokes on it.",
+        "mar-sf-home": "Enough stream for today. Back to the Lighthouse.",
+        "mar-sf-done": "Iri will keep them for me until we've got another hiding place. Far from the ditch this time."
+      }
+    }
+  }
+}

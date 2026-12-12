@@ -1,0 +1,264 @@
+{
+  "request": "Design one job for the board of station «moll7», flown with the gull.\nRequest: el primer vol d’un pilot nou que segueixes per ràdio",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:24:36.972Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "You shepherd a rookie AI pilot through the corridor by radio, then your overheated Gull breaks down and the roles flip: the rookie, now on the pad, talks you in for a slow, careful landing.",
+  "mission": {
+    "id": "first-flight",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "moll7",
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "moll7",
+    "call": [
+      "moll-fv-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "moll7-outside",
+      "facing": "ferrum-corridor",
+      "radio": [
+        "moll-fv-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "gull"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "out",
+        "respawn": "moll7-near",
+        "during": [
+          {
+            "at": 30,
+            "radio": [
+              "tomas-fv-wait"
+            ],
+            "once": true
+          },
+          {
+            "at": 60,
+            "radio": [
+              "vet-fv-tip"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "zone": "ferrum-corridor",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-fv-see"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "follow",
+        "rings": "ferrum-corridor",
+        "movers": [
+          {
+            "id": "tomas-gull",
+            "ship": "gull",
+            "team": "junta",
+            "route": "ferrum-corridor",
+            "throttle": 0.45,
+            "pilot": "tomas"
+          }
+        ],
+        "during": [
+          {
+            "at": 4,
+            "radio": [
+              "tomas-fv-first"
+            ],
+            "once": true
+          },
+          {
+            "at": 15,
+            "radio": [
+              "tomas-fv-drift"
+            ],
+            "once": true
+          },
+          {
+            "at": 22,
+            "radio": [
+              "tomas-fv-ok"
+            ],
+            "once": true
+          },
+          {
+            "at": 32,
+            "radio": [
+              "tomas-fv-half"
+            ],
+            "once": true
+          },
+          {
+            "at": 44,
+            "radio": [
+              "tomas-fv-close"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "rings": "ferrum-corridor"
+            },
+            {
+              "arrived": "tomas-gull"
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-fv-arrived",
+              "mar-fv-welcome",
+              "vet-fv-engine"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "limp",
+        "breakdown": {
+          "maxSpeed": 30
+        },
+        "respawn": "ferrum-beacon-respawn",
+        "during": [
+          {
+            "at": 4,
+            "radio": [
+              "tomas-fv-turn"
+            ],
+            "once": true
+          },
+          {
+            "at": 22,
+            "radio": [
+              "tomas-fv-slow"
+            ],
+            "once": true
+          },
+          {
+            "at": 45,
+            "radio": [
+              "tomas-fv-almost"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "land": "beacon-pad",
+          "speed": 6
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-fv-done",
+              "mar-fv-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "El primer vol",
+      "tagline": "Ell vola. Tu l'escoltes.",
+      "summary": "En Tomàs fa avui el seu primer vol sol: del Moll 7 al far de Ferrum, pel corredor. Agafa la Bessona, troba'l a l'inici del corredor i vola al seu costat, anell per anell, mentre et parla per ràdio. Quan arribi al far, la feina encara no s'haurà acabat.",
+      "objectives": {
+        "out": "Ves a l'inici del corredor de la Confraria: en Tomàs t'hi espera",
+        "follow": "Passa el corredor al costat d'en Tomàs fins que arribi al far",
+        "limp": "La Bessona no tira: arriba al far a poc a poc i aterra a la plataforma"
+      },
+      "radio": {
+        "moll-fv-call": "{callsign}, aquí Moll 7. En Tomàs fa avui el primer vol sol, fins al far. Ha demanat que algú de la Confraria li parli a l'orella. Tu tens la Bessona.",
+        "moll-fv-hello": "Ha sortit fa una estona i s'ha aturat a l'inici del corredor. Diu que t'espera. Jo crec que tremola.",
+        "tomas-fv-wait": "Tomàs a... a qui m'escolti. Sóc a l'inici del corredor. No m'he mogut. No sé si això és bo.",
+        "vet-fv-tip": "Quan hi arribis, no li diguis que és fàcil. Digues-li que tu també el vas fer amb les mans suades.",
+        "tomas-fv-see": "Et veig! Et veig. D'acord. Anells. Només anells.",
+        "tomas-fv-first": "El primer! He passat el primer! ...És normal que el cor em faci això?",
+        "tomas-fv-drift": "Me'n vaig cap a la dreta. Per què me'n vaig cap a la dreta?",
+        "tomas-fv-ok": "Que miri l'anell següent, no la palanca. D'acord. D'acord. Ja va.",
+        "tomas-fv-half": "Mig corredor. Ja veig el far! És molt més gran que als dibuixos de l'escola.",
+        "tomas-fv-close": "No corris gaire, eh? Si em passes, m'espanto.",
+        "tomas-fv-arrived": "L'últim! Sóc al far. Aterro... aterrat. Sense rascades!",
+        "mar-fv-welcome": "Far de Ferrum a Tomàs: benvingut a casa de tots. Hi ha cafè.",
+        "vet-fv-engine": "{callsign}, la teva Bessona fa un soroll que no m'agrada. Tot el turbo des del Moll 7: ha bullit. Ara només va a poc a poc.",
+        "tomas-fv-turn": "Ara em toca a mi? D'acord. Sóc a la plataforma i et veig el llum. Vine recte, cap a mi.",
+        "tomas-fv-slow": "A poc a poc. Ho has dit tu: mira el lloc, no la palanca.",
+        "tomas-fv-almost": "Ja hi ets gairebé. Frena abans. Abans encara. Així!",
+        "tomas-fv-done": "Aterrada! Has vist? T'he portat jo.",
+        "mar-fv-done": "Dues Bessones a la plataforma i cap rascada. Avui el cafè el pago jo."
+      }
+    },
+    "en": {
+      "title": "First Flight",
+      "tagline": "He flies. You listen.",
+      "summary": "Tomàs is flying solo for the first time today: from Dock 7 to the Ferrum Lighthouse, through the corridor. Take the Gull, find him at the start of the corridor and fly beside him, ring by ring, while he talks to you on the radio. When he reaches the lighthouse, the job won't be over yet.",
+      "objectives": {
+        "out": "Go to the start of the Guild corridor: Tomàs is waiting for you there",
+        "follow": "Fly the corridor beside Tomàs until he reaches the lighthouse",
+        "limp": "The Gull won't pull: reach the lighthouse slowly and land on the pad"
+      },
+      "radio": {
+        "moll-fv-call": "{callsign}, Dock 7 here. Tomàs is flying solo for the first time today, out to the lighthouse. He's asked for someone from the Guild to talk in his ear. You've got the Gull.",
+        "moll-fv-hello": "He left a while ago and stopped at the start of the corridor. Says he's waiting for you. I think he's shaking.",
+        "tomas-fv-wait": "Tomàs to... to whoever's listening. I'm at the start of the corridor. I haven't moved. Not sure if that's good.",
+        "vet-fv-tip": "When you get there, don't tell him it's easy. Tell him your hands were sweating too.",
+        "tomas-fv-see": "I see you! I see you. Right. Rings. Just rings.",
+        "tomas-fv-first": "The first one! I made the first one! ...Is it normal for my heart to do that?",
+        "tomas-fv-drift": "I'm drifting right. Why am I drifting right?",
+        "tomas-fv-ok": "Look at the next ring, not the stick. Right. Right. Got it.",
+        "tomas-fv-half": "Halfway. I can see the lighthouse! It's much bigger than the drawings at school.",
+        "tomas-fv-close": "Don't go too fast, okay? If you pass me, I'll panic.",
+        "tomas-fv-arrived": "Last one! I'm at the lighthouse. Landing... landed. Not a scratch!",
+        "mar-fv-welcome": "Ferrum Lighthouse to Tomàs: welcome to everyone's home. There's coffee.",
+        "vet-fv-engine": "{callsign}, your Gull's making a noise I don't like. All that turbo from Dock 7: she's boiled over. She'll only go slow now.",
+        "tomas-fv-turn": "My turn now? Okay. I'm on the pad and I can see your light. Come straight, towards me.",
+        "tomas-fv-slow": "Slowly. You said it yourself: look at the place, not the stick.",
+        "tomas-fv-almost": "Nearly there. Brake earlier. Earlier still. That's it!",
+        "tomas-fv-done": "Landed! See? I brought you in.",
+        "mar-fv-done": "Two Gulls on the pad and not a scratch. Coffee's on me today."
+      }
+    }
+  }
+}

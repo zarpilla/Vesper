@@ -1,0 +1,317 @@
+{
+  "request": "Design one job for the board of station «beacon», flown with the owl.\nRequest: fotografiar sense ser vista; com més a prop, millor la foto",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:26:09.815Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [
+    "[warn] phases.lookout: «hidden» sense cap onada a la fase: es compleix sol (si les guardes són d'una fase d'abans, potser ja no hi són)",
+    "[warn] phases.closest: «hidden» sense cap onada a la fase: es compleix sol (si les guardes són d'una fase d'abans, potser ja no hi són)"
+  ],
+  "notes": "A stealth photography job: three photos at shrinking distances (1 km, 300 m, the cistern itself), each one held still under circling lanterns, with an optional final shot that trades safety for the perfect proof.",
+  "mission": {
+    "id": "close-shot",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "length": "medium",
+    "minutes": [
+      2,
+      5
+    ],
+    "difficulty": 3,
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-cs-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "vault-entry",
+      "radio": [
+        "mar-cs-hello",
+        "vet-cs-lens"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "owl"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "pump",
+        "model": "depot",
+        "place": "old-cistern"
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "wide",
+        "action": "observe",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "storm-east",
+            "attitude": "patrol"
+          }
+        ],
+        "doneWhen": {
+          "measure": "vault-entry",
+          "seconds": 4
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-cs-blur"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lookout",
+        "action": "observe",
+        "respawn": "vault-entry",
+        "during": [
+          {
+            "at": 3,
+            "radio": [
+              "vet-cs-rocks"
+            ],
+            "once": true
+          },
+          {
+            "at": 20,
+            "radio": [
+              "gb-cs-chat"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "all": [
+            {
+              "time": 3
+            },
+            {
+              "not": {
+                "hidden": 2
+              }
+            }
+          ]
+        },
+        "onFail": {
+          "radio": [
+            "vet-cs-seen"
+          ],
+          "backTo": "lookout"
+        },
+        "doneWhen": {
+          "measure": "vault-lookout",
+          "seconds": 8
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-cs-pump",
+              "mar-cs-proof"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "decide",
+        "choice": {
+          "options": [
+            {
+              "setState": {
+                "photo": "lookout"
+              },
+              "radio": [
+                "mar-cs-enough"
+              ],
+              "goTo": "home"
+            },
+            {
+              "setState": {
+                "photo": "cistern"
+              },
+              "radio": [
+                "vet-cs-closer"
+              ],
+              "goTo": "closest"
+            }
+          ]
+        }
+      },
+      {
+        "id": "closest",
+        "action": "observe",
+        "respawn": "vault-entry",
+        "failWhen": {
+          "all": [
+            {
+              "time": 3
+            },
+            {
+              "not": {
+                "hidden": 2
+              }
+            }
+          ]
+        },
+        "onFail": {
+          "radio": [
+            "vet-cs-seen2"
+          ],
+          "backTo": "closest"
+        },
+        "doneWhen": {
+          "measure": "old-cistern",
+          "seconds": 6
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-cs-number"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "doneWhen": {
+          "land": "beacon-pad"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-cs-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "La foto de prop",
+      "tagline": "Com més a prop, millor la foto.",
+      "summary": "La Mar fa tres nits que veu llanternes de la Kessel a la cisterna vella, la de l'aigua de la Confraria, i vol saber què hi fan. Agafa el Mussol i fes-ne fotos: primer de lluny, des de la banda de llevant del cinturó, i després des del mirador de l'Escuma, sense que cap patrulla et vegi. Després, porta-les al far.",
+      "objectives": {
+        "wide": "Fes la primera foto: queda't 4 segons a la banda de llevant del cinturó",
+        "lookout": "Fes la segona foto: 8 segons al mirador de l'Escuma, sense que cap patrulla et vegi",
+        "decide": "Decideix: tornar amb aquesta foto o acostar-te fins a la cisterna",
+        "closest": "Fes la foto de prop: 6 segons a tocar de la cisterna, sense que cap patrulla et vegi",
+        "home": "Porta les fotos al far: aterra a la plataforma"
+      },
+      "actions": {
+        "wide": "El Mussol enfoca la cisterna",
+        "lookout": "El Mussol fotografia les llanternes",
+        "closest": "El Mussol fotografia la bomba"
+      },
+      "objects": {
+        "pump": {
+          "name": "La bomba de la Kessel",
+          "phrase": "la bomba"
+        }
+      },
+      "choices": {
+        "decide": {
+          "question": "La foto del mirador ja serveix. Tornes al far o t'acostes a la cisterna?",
+          "options": {
+            "0": "Tornar al far amb aquesta foto",
+            "1": "Acostar-me a la cisterna"
+          }
+        }
+      },
+      "radio": {
+        "mar-cs-call": "{callsign}, aquí la Mar. Fa tres nits que veig llanternes de la Kessel a la cisterna vella. Aquella aigua és nostra. Vull saber què hi fan, i ho vull en foto.",
+        "mar-cs-hello": "El Mussol no fa soroll i té bona lent. Comença de lluny: des de la banda de llevant del cinturó.",
+        "vet-cs-lens": "La lent vol que estiguis quieta uns segons. I ja ho saps: com més a prop, millor la foto. I més llanternes.",
+        "mar-cs-blur": "La tinc. És una taca amb dos llums. Amb això, la Kessel em dirà que són estrelles. Més a prop: ves al mirador de l'Escuma.",
+        "vet-cs-rocks": "Les patrulles fan voltes entre les roques de la cisterna. Espera que la llanterna passi i entra per darrere d'una roca.",
+        "gb-cs-chat": "Una altra volta. Qui vol vigilar una cisterna d'aigua vella? ...Ja, ja. El que digui el pont.",
+        "vet-cs-seen": "T'han vist! Una foto feta amb una llanterna a sobre no serveix. Torna-hi, i aquest cop per darrere de les roques.",
+        "vet-cs-pump": "Mira això. No vigilen la cisterna: hi han enganxat una bomba. S'estan bevent la nostra aigua.",
+        "mar-cs-proof": "La Kessel va comprar l'aire, no l'aigua. Amb aquesta foto ja em puc queixar a Rovell. Però de la cisterna estant es llegiria el número de la bomba...",
+        "mar-cs-enough": "Prou. Amb aquesta n'hi ha per obrir una queixa. Torna al far.",
+        "vet-cs-closer": "D'acord. Entre volta i volta de les llanternes hi ha uns segons. Aprofita'ls.",
+        "vet-cs-seen2": "Llanterna a sobre! Aquesta no val. Surt-ne, espera que passi i torna-hi.",
+        "mar-cs-number": "Es llegeix tot: la bomba, el número i el logotip de la Kessel. Això no ho podran dir estrelles. Torna al far.",
+        "mar-cs-done": "Ja és al far. Demà la Kessel rep una carta de la Confraria, amb foto i tot. L'aigua no la van comprar."
+      }
+    },
+    "en": {
+      "title": "The Close Shot",
+      "tagline": "The closer, the better the picture.",
+      "summary": "For three nights Mar has seen Kessel lanterns at the old cistern, the one holding the Guild's water, and she wants to know what they're doing. Take the Owl and photograph it: first from afar, from the eastern edge of the belt, then from the Foam lookout, without any patrol seeing you. Then bring the pictures to the Lighthouse.",
+      "objectives": {
+        "wide": "Take the first picture: stay 4 seconds at the eastern edge of the belt",
+        "lookout": "Take the second picture: 8 seconds at the Foam lookout, without any patrol seeing you",
+        "decide": "Decide: go back with this picture or get close to the cistern",
+        "closest": "Take the close shot: 6 seconds right by the cistern, without any patrol seeing you",
+        "home": "Bring the pictures to the Lighthouse: land on the pad"
+      },
+      "actions": {
+        "wide": "The Owl focuses on the cistern",
+        "lookout": "The Owl photographs the lanterns",
+        "closest": "The Owl photographs the pump"
+      },
+      "objects": {
+        "pump": {
+          "name": "The Kessel pump",
+          "phrase": "the pump"
+        }
+      },
+      "choices": {
+        "decide": {
+          "question": "The lookout picture will do. Back to the Lighthouse, or closer to the cistern?",
+          "options": {
+            "0": "Back to the Lighthouse with this picture",
+            "1": "Get close to the cistern"
+          }
+        }
+      },
+      "radio": {
+        "mar-cs-call": "{callsign}, Mar here. For three nights I've seen Kessel lanterns at the old cistern. That water is ours. I want to know what they're doing, and I want it on film.",
+        "mar-cs-hello": "The Owl makes no noise and has a good lens. Start from afar: from the eastern edge of the belt.",
+        "vet-cs-lens": "The lens needs you to hold still for a few seconds. And you know it: the closer, the better the picture. And the more lanterns.",
+        "mar-cs-blur": "Got it. It's a smudge with two lights. With this, Kessel will tell me they're stars. Closer: go to the Foam lookout.",
+        "vet-cs-rocks": "The patrols are circling among the rocks round the cistern. Wait for the lantern to pass and slip in behind a rock.",
+        "gb-cs-chat": "Another lap. Who wants to guard a cistern of old water? ...Yes, yes. Whatever the bridge says.",
+        "vet-cs-seen": "They saw you! A picture taken with a lantern on you is no use. Go again, and this time behind the rocks.",
+        "vet-cs-pump": "Look at that. They're not guarding the cistern: they've hooked a pump to it. They're drinking our water.",
+        "mar-cs-proof": "Kessel bought the air, not the water. With this picture I can already complain to Rust. But from the cistern itself you could read the pump's number...",
+        "mar-cs-enough": "That's enough. This will do to open a complaint. Come back to the Lighthouse.",
+        "vet-cs-closer": "All right. Between one lap of the lanterns and the next there are a few seconds. Use them.",
+        "vet-cs-seen2": "Lantern on you! That one doesn't count. Get out, wait for it to pass and go back in.",
+        "mar-cs-number": "You can read everything: the pump, the number and the Kessel logo. They can't call that stars. Come back to the Lighthouse.",
+        "mar-cs-done": "It's at the Lighthouse. Tomorrow Kessel gets a letter from the Guild, picture and all. They never bought the water."
+      }
+    }
+  }
+}

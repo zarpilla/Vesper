@@ -1,0 +1,287 @@
+{
+  "request": "Design one job for the board of station «rovell».\nRequest: una broma de la Bru que acaba sent una feina de debò",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:24:35.526Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The tow runs backwards from usual: instead of rescuing something and bringing it home, you sneak a prank radio into a Kessel patrol zone and leave it there as a listening post, after a measure phase where the joke turns serious.",
+  "mission": {
+    "id": "ghost-beacon",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "station",
+    "call": [
+      "bru-gb-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "limp-drop",
+      "radio": [
+        "control-gb-hello",
+        "vet-gb-hmm"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "needs": [
+        "tow"
+      ],
+      "maxSize": "medium"
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "strongbox",
+        "model": "strongbox",
+        "place": "limp-drop"
+      }
+    ],
+    "respawn": "station-near",
+    "phases": [
+      {
+        "id": "haunt",
+        "doneWhen": {
+          "zone": "limp-drop",
+          "who": "player"
+        },
+        "during": [
+          {
+            "at": 20,
+            "radio": [
+              "bru-gb-scared"
+            ],
+            "once": true
+          }
+        ],
+        "onEnd": [
+          {
+            "radio": [
+              "bru-gb-boo",
+              "bru-gb-laugh",
+              "vet-gb-wait"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "listen",
+        "action": "measure",
+        "doneWhen": {
+          "measure": "limp-drop",
+          "seconds": 10
+        },
+        "during": [
+          {
+            "at": 3,
+            "radio": [
+              "p3-gb-rec"
+            ],
+            "once": true
+          },
+          {
+            "at": 7,
+            "radio": [
+              "p5-gb-rec"
+            ],
+            "once": true
+          }
+        ],
+        "onEnd": [
+          {
+            "radio": [
+              "bru-gb-serious",
+              "vet-gb-plan"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plant",
+        "tow": "strongbox",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "vault-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 6,
+            "radio": [
+              "vet-gb-rocks"
+            ],
+            "once": true
+          },
+          {
+            "at": 45,
+            "radio": [
+              "bru-gb-quiet"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "vault-lookout",
+              "who": "player"
+            },
+            {
+              "towing": "strongbox"
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "hide": "strongbox"
+          },
+          {
+            "radio": [
+              "vet-gb-planted"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "during": [
+          {
+            "at": 15,
+            "radio": [
+              "p5-gb-live",
+              "bru-gb-live"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "land": "station-pad2"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "control-gb-done",
+              "bru-gb-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "El far mut",
+      "summary": "La Bru diu que el far mut, mort fa vint anys, parla de nit. És una broma: hi ha deixat la seva ràdio vella dins una caixa. Però la caixa ha estat gravant, i ha sentit la Kessel. Escolta la gravació, enganxa la caixa i planta-la al mirador de l'Escuma, sobre les patrulles, sense que et vegin. Després, torna a Rovell.",
+      "tagline": "Una broma de la Bru que escolta massa.",
+      "objectives": {
+        "haunt": "Ves al far mut i mira què hi parla",
+        "listen": "Queda't al costat de la caixa 10 segons mentre la Vet escolta la gravació",
+        "plant": "Enganxa la caixa (E) i porta-la al mirador de l'Escuma. Dues patrulles fan voltes: entra per les roques",
+        "home": "Torna a l'Estació Rovell i aterra a la plataforma 2"
+      },
+      "actions": {
+        "listen": "La Vet escolta la gravació"
+      },
+      "objects": {
+        "strongbox": {
+          "name": "La ràdio de la Bru",
+          "phrase": "la caixa de la Bru"
+        }
+      },
+      "radio": {
+        "bru-gb-call": "{callsign}, aquí la Bru. Saps el far mut, el que fa vint anys que no fa llum? Diuen que de nit parla. Hi vas a mirar? Jo no hi vaig ni boja.",
+        "control-gb-hello": "Rovell a {callsign}: el far mut és mort i ben mort. Però vés-hi, si la Bru t'ho demana. Ja saps com és la Bru.",
+        "vet-gb-hmm": "La Bru riu massa per ser una història de fantasmes.",
+        "bru-gb-scared": "Ja hi ets? Jo d'aquí no em moc. Si sents res, no contestis.",
+        "bru-gb-boo": "Uuuuuh... soc el far mut... torna-te'n a Rovell...",
+        "bru-gb-laugh": "Ha! T'ho has cregut! És la meva ràdio vella, dins una caixa. La vaig deixar aquí la setmana passada per espantar els nous.",
+        "vet-gb-wait": "Espera. La caixa té el llum de gravar encès. Fa una setmana que escolta. Deixa'm sentir què ha gravat.",
+        "p3-gb-rec": "...Patrulla 3. Canvi de torn al mirador de l'Escuma a les quatre. El pont diu que no ho apuntem enlloc...",
+        "p5-gb-rec": "...Patrulla 5. Les caixes de l'Escuma surten quan el pont ho digui. Ni abans ni després...",
+        "bru-gb-serious": "...Això ja no fa gràcia. La meva caixa ha sentit la Kessel des de tan lluny?",
+        "vet-gb-plan": "Si ho sent des d'aquí, imagina-te-la al mirador de l'Escuma, just a sobre de les guardes. Enganxa-la, {callsign}. Fem-la parlar de debò.",
+        "vet-gb-rocks": "Dues llanternes fan voltes a l'Escuma. Entra per les roques, a poc a poc, i avança quan una llanterna et doni l'esquena. Si et veuen, s'enduran la caixa i tot.",
+        "bru-gb-quiet": "Ara no faig cap broma. Promès. Ni respiro.",
+        "vet-gb-planted": "Aquí. Deixa-la anar entre dues roques. Ja no la veu ningú, i ella ho sent tot.",
+        "p5-gb-live": "...Patrulla 5. Ha passat res? ...No. Res de res. Com sempre.",
+        "bru-gb-live": "La sento! La sento des d'aquí! Té la mateixa veu avorrida que a la gravació!",
+        "control-gb-done": "Rovell a {callsign}: el far mut torna a parlar. I ara diu coses que a la Confraria li interessen molt.",
+        "bru-gb-done": "La meva millor broma. I al final no l'he feta jo."
+      }
+    },
+    "en": {
+      "title": "The Mute Lighthouse",
+      "summary": "Bru says the mute lighthouse, dead for twenty years, talks at night. It's a prank: she left her old radio there in a box. But the box has been recording, and it heard Kessel. Listen to the recording, hook the box and plant it at the Foam lookout, above the patrols, without being seen. Then go back to Rust.",
+      "tagline": "One of Bru's pranks that hears too much.",
+      "objectives": {
+        "haunt": "Go to the mute lighthouse and see what's talking",
+        "listen": "Stay by the box for 10 seconds while Vet listens to the recording",
+        "plant": "Hook the box (E) and take it to the Foam lookout. Two patrols are circling: go in through the rocks",
+        "home": "Go back to Rust Station and land on pad 2"
+      },
+      "actions": {
+        "listen": "Vet listens to the recording"
+      },
+      "objects": {
+        "strongbox": {
+          "name": "Bru's radio",
+          "phrase": "Bru's box"
+        }
+      },
+      "radio": {
+        "bru-gb-call": "{callsign}, Bru here. You know the mute lighthouse, the one that hasn't shone in twenty years? They say it talks at night. Will you go and look? I'm not going, no way.",
+        "control-gb-hello": "Rust to {callsign}: the mute lighthouse is dead and buried. But go, if Bru's asking. You know what Bru's like.",
+        "vet-gb-hmm": "Bru's laughing too much for a ghost story.",
+        "bru-gb-scared": "Are you there yet? I'm not moving from here. If you hear anything, don't answer.",
+        "bru-gb-boo": "Ooooooh... I am the mute lighthouse... go back to Rust...",
+        "bru-gb-laugh": "Ha! You fell for it! It's my old radio, in a box. I left it there last week to scare the new ones.",
+        "vet-gb-wait": "Wait. The box has its record light on. It's been listening for a week. Let me hear what it's got.",
+        "p3-gb-rec": "...Patrol 3. Shift change at the Foam lookout at four. The bridge says we don't write that down anywhere...",
+        "p5-gb-rec": "...Patrol 5. The Foam crates go out when the bridge says. Not before, not after...",
+        "bru-gb-serious": "...That's not funny any more. My box heard Kessel from that far away?",
+        "vet-gb-plan": "If it hears them from here, imagine it at the Foam lookout, right above the guards. Hook it, {callsign}. Let's make it talk for real.",
+        "vet-gb-rocks": "Two lanterns circling the Foam. Go in through the rocks, slowly, and move when a lantern turns its back. If they see you, they'll take the box and all.",
+        "bru-gb-quiet": "No jokes now. Promise. I'm not even breathing.",
+        "vet-gb-planted": "Here. Let it go between two rocks. Nobody can see it now, and it hears everything.",
+        "p5-gb-live": "...Patrol 5. Anything happen? ...No. Nothing at all. Same as always.",
+        "bru-gb-live": "I can hear it! I can hear it from here! Same bored voice as on the recording!",
+        "control-gb-done": "Rust to {callsign}: the mute lighthouse is talking again. And now it's saying things the Guild very much wants to hear.",
+        "bru-gb-done": "My best prank ever. And in the end it wasn't even mine."
+      }
+    }
+  }
+}

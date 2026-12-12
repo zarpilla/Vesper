@@ -71,6 +71,7 @@
     }
   ],
   "respawn": "reef-entrance",
+  "difficulty": 3,
   "phases": [
     {
       "id": "antennas",

@@ -167,6 +167,12 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   // Quant dura (les llargues, en taronja, amb els actes); i si és a mitges, on es reprèn.
   if (m.minutes && st.state !== 'done' && !later)
     cap.append(el('span', `len${long ? ' long' : ''}`, half ? t('ui.hangar.card.halfway', { act: actName(m, half) }) : t(m.acts ? 'ui.hangar.card.minutesActs' : 'ui.hangar.card.minutes', { min: m.minutes[0], max: m.minutes[1] })));
+  // Com n'és de difícil (d'1 a 5): punts plens i buits, i el número a la bafarada.
+  if (m.difficulty && st.state !== 'done' && !later) {
+    const d = el('span', 'diff', '●'.repeat(m.difficulty) + '○'.repeat(5 - m.difficulty));
+    d.title = t('ui.hangar.card.difficulty', { n: m.difficulty });
+    cap.append(d);
+  }
   cap.append(el('span', `state ${st.state}`, t(`ui.hangar.card.state.${st.state}`)));
   c.append(cap, el('h3', '', t(missionKey(m.id, 'title'))));
   // (els actes, quan és a mitges: on la vas deixar; abans, els títols només avançarien què hi passa)

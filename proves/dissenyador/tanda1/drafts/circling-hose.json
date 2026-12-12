@@ -1,0 +1,282 @@
+{
+  "request": "Design one job for the board of station «moll7».\nNo request: surprise me.",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:31:14.833Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "You refuel in flight from a Cantimplora that can't stop circling: first in a crippled, nearly dry Gull, then again while dragging an empty tank on your cable as a Kessel guard watches without shooting.",
+  "mission": {
+    "id": "circling-hose",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "moll7",
+    "requires": {
+      "missions": [
+        "four-years"
+      ]
+    },
+    "length": "short",
+    "minutes": [
+      2,
+      4
+    ],
+    "meet": "moll7",
+    "call": [
+      "moll-mh-call"
+    ],
+    "presentation": {
+      "place": "moll7-outside",
+      "size": 600
+    },
+    "start": {
+      "place": "moll7-near",
+      "facing": "moll7-outside",
+      "radio": [
+        "moll-mh-hello",
+        "kessel-mh-rule",
+        "iri-mh-circle"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "gull"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "moll7-outside",
+        "facing": "moll7",
+        "flight": {
+          "speed": 30,
+          "radius": 260
+        }
+      }
+    ],
+    "objects": [
+      {
+        "id": "tank",
+        "model": "tank",
+        "place": "moll7-near"
+      }
+    ],
+    "respawn": "moll7-near",
+    "phases": [
+      {
+        "id": "dregs",
+        "breakdown": {
+          "maxSpeed": 40
+        },
+        "during": [
+          {
+            "at": 6,
+            "radio": [
+              "vet-mh-cut"
+            ],
+            "once": true
+          },
+          {
+            "at": 45,
+            "radio": [
+              "iri-mh-slow"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 6
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-mh-plugged",
+              "vet-mh-tank"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "grab",
+        "tow": "tank",
+        "doneWhen": {
+          "towing": "tank"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-mh-hooked"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fill",
+        "tow": "tank",
+        "waves": [
+          {
+            "at": 4,
+            "ships": {
+              "guard": 1
+            },
+            "from": "moll7-outside",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 5,
+            "radio": [
+              "ga-mh-watch",
+              "kessel-mh-note"
+            ],
+            "once": true
+          },
+          {
+            "at": 25,
+            "radio": [
+              "iri-mh-steady"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "dock": "cantimplora",
+              "seconds": 10
+            },
+            {
+              "towing": "tank"
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-mh-full",
+              "ga-mh-shrug"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "tow": "tank",
+        "retreatAll": true,
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "moll7-near",
+              "who": "player"
+            },
+            {
+              "towing": "tank"
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "hide": "tank"
+          },
+          {
+            "radio": [
+              "moll-mh-done",
+              "vet-mh-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Mànega en marxa",
+      "tagline": "Mentre es mogui, no ha atracat.",
+      "summary": "La Kessel diu que el Moll 7 li deu el peatge de l'aire i no deixa atracar la Cantimplora. Però una nau que es mou no ha atracat, i per això l'Iri fa voltes davant del moll sense parar. La teva Bessona surt gairebé seca. Atrapa la mànega en marxa i omple't. Després hi tornes arrossegant el dipòsit buit del moll, perquè també l'omplin.",
+      "objectives": {
+        "dregs": "Amb quatre gotes (40 m/s com a molt), atrapa la Cantimplora i fica el morro a la mànega: 6 segons",
+        "grab": "Enganxa al cable (E) el dipòsit de reserva del moll",
+        "fill": "Amb el dipòsit enganxat, torna a la mànega de la Cantimplora i aguanta-hi 10 segons",
+        "home": "Porta el dipòsit ple al Moll 7"
+      },
+      "objects": {
+        "tank": {
+          "name": "Dipòsit de reserva",
+          "phrase": "el dipòsit"
+        }
+      },
+      "radio": {
+        "moll-mh-call": "{callsign}, aquí el Moll 7. Tenim els dipòsits secs i la Cantimplora a la porta, i la Kessel no la deixa entrar. Necessitem una Bessona i algú amb pols.",
+        "moll-mh-hello": "La Bessona porta quatre gotes. No passaràs de 40. No forcis el motor.",
+        "kessel-mh-rule": "Kessel S.A. informa: el Moll 7 deu el peatge de l'aire. Cap nau de la Confraria hi pot atracar fins que pagui.",
+        "iri-mh-circle": "I no atraco. Faig voltes. Mentre em mogui no he atracat: ho diu el seu reglament.",
+        "vet-mh-cut": "No la persegueixis per darrere, que no l'atraparàs. Talla el cercle i espera-la on ha de passar.",
+        "iri-mh-slow": "No puc anar més a poc a poc, o diran que m'he aturat. Has de venir tu cap a mi.",
+        "iri-mh-plugged": "Ja et tinc! Raja. Ara ja pots córrer.",
+        "vet-mh-tank": "El moll ha tret el dipòsit de reserva a fora, i és buit. Si l'arrosseguem fins a la mànega, també l'omplim.",
+        "vet-mh-hooked": "Enganxat. Ara pesa poc. Ja pesarà.",
+        "ga-mh-watch": "Guarda del control. M'han enviat a mirar. Només a mirar.",
+        "kessel-mh-note": "Recordem que qualsevol nau aturada davant del Moll 7 es considerarà atracada.",
+        "iri-mh-steady": "No m'aturo, no m'aturo. Tu aguanta el morro, i que el dipòsit no s'enredi amb la mànega.",
+        "iri-mh-full": "Ple fins a dalt. Me'n vaig abans que em comptin les voltes.",
+        "ga-mh-shrug": "No s'ha aturat. Ho he vist. Ho anotaré així.",
+        "moll-mh-done": "Dipòsit a casa! Avui el moll beu. I a la Kessel li enviarem el reglament emmarcat.",
+        "vet-mh-done": "Avui la mànega has estat tu. Bona feina."
+      }
+    },
+    "en": {
+      "title": "Hose on the Move",
+      "tagline": "As long as she moves, she hasn't docked.",
+      "summary": "Kessel says Moll 7 owes the air toll, and won't let the Cantimplora dock. But a ship that's moving hasn't docked, so Iri keeps circling in front of the moll. Your Gull leaves almost dry. Catch the hose on the move and fill up. Then go back to the tanker towing the moll's empty tank, so it can be filled too.",
+      "objectives": {
+        "dregs": "On the last drops (40 m/s at most), catch the Cantimplora and put your nose in the hose: 6 seconds",
+        "grab": "Hook the moll's reserve tank to your cable (E)",
+        "fill": "With the tank in tow, get back into the Cantimplora's hose and hold it for 10 seconds",
+        "home": "Bring the full tank back to Moll 7"
+      },
+      "objects": {
+        "tank": {
+          "name": "Reserve tank",
+          "phrase": "the tank"
+        }
+      },
+      "radio": {
+        "moll-mh-call": "{callsign}, Moll 7 here. Our tanks are dry, the Cantimplora's at the door, and Kessel won't let her in. We need a Gull and someone with a steady hand.",
+        "moll-mh-hello": "The Gull's got a few drops in her. You won't go past 40. Don't push the engine.",
+        "kessel-mh-rule": "Kessel S.A. announces: Moll 7 owes the air toll. No Guild ship may dock there until it pays.",
+        "iri-mh-circle": "So I'm not docking. I'm going round in circles. While I'm moving, I haven't docked: their own rules say so.",
+        "vet-mh-cut": "Don't chase her from behind, you'll never catch her. Cut across the circle and wait where she's going to pass.",
+        "iri-mh-slow": "I can't go any slower or they'll say I've stopped. You have to come to me.",
+        "iri-mh-plugged": "Got you! It's flowing. Now you can run.",
+        "vet-mh-tank": "The moll has put its reserve tank outside, and it's empty. If we drag it to the hose, we fill that one too.",
+        "vet-mh-hooked": "Hooked. It's light now. It won't be later.",
+        "ga-mh-watch": "Checkpoint guard. They sent me to watch. Only to watch.",
+        "kessel-mh-note": "Reminder: any ship that stops in front of Moll 7 will be considered docked.",
+        "iri-mh-steady": "I'm not stopping, I'm not stopping. Keep your nose in, and don't let the tank tangle with the hose.",
+        "iri-mh-full": "Full to the brim. I'm leaving before they start counting my laps.",
+        "ga-mh-shrug": "She didn't stop. I saw it. That's what I'll write down.",
+        "moll-mh-done": "Tank's home! The moll drinks today. And we'll send Kessel their rulebook, framed.",
+        "vet-mh-done": "Today the hose was you. Nice work."
+      }
+    }
+  }
+}

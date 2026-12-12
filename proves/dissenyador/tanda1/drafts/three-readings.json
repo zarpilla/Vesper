@@ -1,0 +1,310 @@
+{
+  "request": "Design one job for the board of station «rovell».\nRequest: una mesura que s’ha de fer en tres llocs, però cada lloc et delata una mica més",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:23:05.843Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A measuring job where the measuring itself is the noise: each stop is longer and draws more Kessel attention (nothing, then patrol lanterns circling the spot so you measure in bits, then a watcher on top of you), and the twist is that the last reading blows your cover and you have to vanish into the rocks instead of just flying home.",
+  "mission": {
+    "id": "three-readings",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "station",
+    "call": [
+      "juana-tr-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "limp-drop",
+      "radio": [
+        "juana-tr-hello",
+        "vet-tr-probe"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "maxSize": "medium"
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "respawn": "station-near",
+    "phases": [
+      {
+        "id": "first",
+        "action": "measure",
+        "during": [
+          {
+            "at": 4,
+            "radio": [
+              "vet-tr-whistle"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "limp-drop",
+          "seconds": 8
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "juana-tr-one",
+              "p3-tr-heard",
+              "p5-tr-noise"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "second",
+        "action": "measure",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "old-cistern",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 3,
+            "radio": [
+              "control-tr-lanterns"
+            ],
+            "once": true
+          },
+          {
+            "at": 30,
+            "radio": [
+              "vet-tr-pieces"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "old-cistern",
+          "seconds": 12
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "juana-tr-two",
+              "p3-tr-again"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "third",
+        "action": "measure",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "vault-guards",
+            "attitude": "patrol"
+          },
+          {
+            "at": 6,
+            "ships": {
+              "guard-sentry": 1
+            },
+            "from": "vault-lookout",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 2,
+            "radio": [
+              "vet-tr-last"
+            ],
+            "once": true
+          },
+          {
+            "at": 8,
+            "radio": [
+              "p5-tr-watching",
+              "vet-tr-dont"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "vault-lookout",
+          "seconds": 15
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "juana-tr-three",
+              "kessel-tr-found"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hide",
+        "waves": [
+          {
+            "at": 2,
+            "ships": {
+              "guard-chaser": 2
+            },
+            "from": "vault-guards",
+            "attitude": "attack"
+          }
+        ],
+        "during": [
+          {
+            "at": 0,
+            "radio": [
+              "vet-tr-rocks"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "hidden": 10
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "p3-tr-lost"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "retreatAll": true,
+        "doneWhen": {
+          "zone": "station-near",
+          "who": "player"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "juana-tr-done",
+              "vet-tr-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Tres lectures",
+      "summary": "La Juana vol saber si la Draga també xucla l'aire del cinturó de Ferrum. Cal mesurar-lo en tres llocs: el far mut (8 segons), la cisterna vella (12 segons) i el mirador de l'Escuma (15 segons). Però la sonda xiula a totes les ràdios, i cada lectura et delata una mica més. Després de l'última, amaga't entre les roques 10 segons i torna a Rovell.",
+      "tagline": "Cada lectura et delata una mica més.",
+      "objectives": {
+        "first": "Mesura l'aire al far mut: queda't-hi 8 segons",
+        "second": "Mesura l'aire a la cisterna vella: 12 segons en total. Hi ha llanternes: entra i surt quan no et mirin",
+        "third": "Mesura l'aire al mirador de l'Escuma: 15 segons en total, amb guardes a sobre",
+        "hide": "T'han trobat: amaga't entre les roques fins que fa 10 segons que cap guarda et veu",
+        "home": "Torna a l'Estació Rovell amb les lectures"
+      },
+      "actions": {
+        "first": "La sonda mesura l'aire",
+        "second": "La sonda mesura l'aire",
+        "third": "La sonda mesura l'aire"
+      },
+      "radio": {
+        "juana-tr-call": "{callsign}, sóc la Juana. Diuen que la Draga només xucla les llunes. Jo crec que també s'emporta el cinturó. Em cal saber-ho amb números.",
+        "juana-tr-hello": "Tres lectures: el far mut, la cisterna vella i el mirador de l'Escuma. Si l'aire baixa a mesura que t'acostes a la Kessel, ja ho tenim.",
+        "vet-tr-probe": "La sonda és vella. Quan mesura, xiula. I el xiulet se sent a totes les ràdios del cinturó.",
+        "vet-tr-whistle": "Sents? Això és la sonda. Aquí encara no hi ha ningú que escolti. Espero.",
+        "juana-tr-one": "Primera lectura: l'aire és prim, però hi és. Ara la cisterna.",
+        "p3-tr-heard": "Patrulla 3. Algú més ha sentit un xiulet?",
+        "p5-tr-noise": "Serà la roca. Les roques xiulen. ...No, oi?",
+        "control-tr-lanterns": "Rovell a {callsign}: la Kessel ha enviat dues llanternes a la cisterna vella. Busquen el xiulet.",
+        "vet-tr-pieces": "La sonda no oblida: si surts, el que has mesurat es queda. Mesura a trossos, entre llanterna i llanterna.",
+        "juana-tr-two": "Segona: més prima que la primera. Ho veus? Baixa. Em falta la de l'Escuma.",
+        "p3-tr-again": "Un altre xiulet! Ara a la cisterna. Va cap a l'Escuma, aquest.",
+        "vet-tr-last": "L'Escuma és casa seva. Aquí el xiulet ja no serà un misteri.",
+        "p5-tr-watching": "Hi ha algú al mirador. El tinc a la vista. El pont diu que mirem, i miro.",
+        "vet-tr-dont": "Aquella no dispara: només mira. Acaba la lectura, que l'altra la porta ella.",
+        "juana-tr-three": "Tercera! Gairebé no n'hi ha. La Draga s'ho beu tot, també aquí. Ja ho tinc.",
+        "kessel-tr-found": "Kessel S.A. a la nau de la Confraria: mesurar l'aire de la Kessel és un ús no autoritzat. Atureu motors.",
+        "vet-tr-rocks": "Ni parlar-ne. Cap a les roques, que hi ha prou pedra per amagar-nos-hi. No disparis: amaga't.",
+        "p3-tr-lost": "L'hem perdut. Entre tanta pedra... Tornem, que el pont ja té prou feina.",
+        "juana-tr-done": "Tres números i una línia que baixa. Això ja no ho poden dir que és un rumor. Gràcies, {callsign}.",
+        "vet-tr-done": "La propera sonda, que no xiuli. Ho apunto."
+      }
+    },
+    "en": {
+      "title": "Three Readings",
+      "summary": "Juana wants to know whether the Draga is also sucking the air out of the Ferrum belt. It has to be measured in three places: the mute lighthouse (8 seconds), the old cistern (12 seconds) and the Foam lookout (15 seconds). But the probe whistles on every radio, and each reading gives you away a little more. After the last one, hide in the rocks for 10 seconds and go back to Rust.",
+      "tagline": "Each reading gives you away a little more.",
+      "objectives": {
+        "first": "Measure the air at the mute lighthouse: stay there 8 seconds",
+        "second": "Measure the air at the old cistern: 12 seconds in total. There are lanterns: go in and out when they're not looking",
+        "third": "Measure the air at the Foam lookout: 15 seconds in total, with guards on top of you",
+        "hide": "They've found you: hide in the rocks until no guard has seen you for 10 seconds",
+        "home": "Go back to Rust Station with the readings"
+      },
+      "actions": {
+        "first": "The probe measures the air",
+        "second": "The probe measures the air",
+        "third": "The probe measures the air"
+      },
+      "radio": {
+        "juana-tr-call": "{callsign}, it's Juana. They say the Draga only sucks the moons. I think it's taking the belt too. I need it in numbers.",
+        "juana-tr-hello": "Three readings: the mute lighthouse, the old cistern and the Foam lookout. If the air drops as you get closer to Kessel, we've got them.",
+        "vet-tr-probe": "The probe's old. When it measures, it whistles. And the whistle comes through on every radio in the belt.",
+        "vet-tr-whistle": "Hear that? That's the probe. Nobody's listening out here yet. I hope.",
+        "juana-tr-one": "First reading: the air's thin, but it's there. Now the cistern.",
+        "p3-tr-heard": "Patrol 3. Anyone else hear a whistle?",
+        "p5-tr-noise": "Must be the rock. Rocks whistle. ...Don't they?",
+        "control-tr-lanterns": "Rust to {callsign}: Kessel has sent two lanterns to the old cistern. They're looking for the whistle.",
+        "vet-tr-pieces": "The probe doesn't forget: if you leave, what you've measured stays. Measure in bits, between one lantern and the next.",
+        "juana-tr-two": "Second: thinner than the first. See? It's dropping. I still need the Foam.",
+        "p3-tr-again": "Another whistle! At the cistern now. It's heading for the Foam, this one.",
+        "vet-tr-last": "The Foam is their home. Here the whistle won't be a mystery any more.",
+        "p5-tr-watching": "There's someone at the lookout. I've got eyes on them. The bridge says watch, so I'm watching.",
+        "vet-tr-dont": "That one doesn't shoot: it only watches. Finish the reading, it's the others that worry me.",
+        "juana-tr-three": "Third! There's hardly any left. The Draga drinks it all, here too. Got it.",
+        "kessel-tr-found": "Kessel S.A. to the Guild ship: measuring Kessel air is unauthorised use. Cut your engines.",
+        "vet-tr-rocks": "Not a chance. Into the rocks, there's plenty of stone to hide behind. Don't shoot: hide.",
+        "p3-tr-lost": "Lost them. With all this stone... We're heading back, the bridge has enough on its plate.",
+        "juana-tr-done": "Three numbers and a line going down. They can't call that a rumour any more. Thank you, {callsign}.",
+        "vet-tr-done": "Next probe doesn't whistle. I'm writing that down."
+      }
+    }
+  }
+}

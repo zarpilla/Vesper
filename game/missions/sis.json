@@ -48,6 +48,7 @@
     }
   ],
   "respawn": "cantimplora-exit",
+  "difficulty": 3,
   "phases": [
     {
       "id": "find",

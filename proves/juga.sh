@@ -1,7 +1,7 @@
 #!/bin/bash
 # juga.sh <missio> [segons max]: obre la missió sola i la juga amb el pilot automàtic.
 # Exemple: ./juga.sh just-in-case 420  → una línia amb la missió i el JSON de AP.estat() (completed, temps, buc mínim, morts, ajudes).
-# El pilot automàtic (autopilot.js) vola cap al destí, esquiva roques, dispara als blancs, fa servir el fibló, prem E, s'acobla a la mànega;
+# El pilot (vol/src/pilot.ts, engegat per autopilot.js) llegeix què demana cada fase i en fa la maniobra: hi va, aterra, s'acobla, s'amaga...
 # si s'encalla 4 s contra un sòlid fa una «ajuda» (el teletransporta) i l'apunta a `ajudes`.
 M=$1; MAX=${2:-420}
 cd "$(dirname "$0")"

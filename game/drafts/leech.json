@@ -1,0 +1,236 @@
+{
+  "request": "Design one job for the board of station «moll7».\nNo request: surprise me.\n\nOther drafts already made (they are candidates for the game too: do not repeat their idea, title, place or main verb):\n- bad-patient (rovell): Mal pacient — The patient only accepts help once you've done his chore: a free-order stealth round of three miners' caches under circling lanterns, using the rock plug as cover, before the healing itself.\n- checkpoint (moll7): Pas franc — A non-lethal door-keeping job: you sting a watching checkpoint quiet, then hold Dock 7's door for 40 seconds while the huge, slow Tortoise squeezes out, and the twist is an armed relief guard you can only face by using the Tortoise herself as a shield before you sting it.\n- clear-line (rovell): Camí net — The Beetle clears a convoy's road by dragging obstacles aside instead of shooting rocks, and the twist turns the second clearance into a race against the slow Guild Mule closing in from behind, with no guards: the danger is your own convoy.\n- close-shot (beacon): La foto de prop — A stealth photography job: three photos at shrinking distances (1 km, 300 m, the cistern itself), each one held still under circling lanterns, with an optional final shot that trades safety for the perfect proof.\n- cold-water (beacon): Aigua freda — The second docking with the circling tanker happens with an engine capped just above her pace, so chasing her tail barely works: you have to read her circle and cut across it to meet her head on.\n- count-one (rovell): Comptar fins a u — A swap, not a delivery: the Beetle hauls a look-alike empty tank out through an empty pass so Kessel keeps counting one, then the way home turns into a slow, heavy sneak because the lanterns have moved into that same pass, and you can only dock once you've been out of their sight for 10 seconds.\n- cracked-tank (rovell): L'esquerda — A guard-free Mule shuttle where the twist widens the crack and starts a hidden clock, so how fast you refill sets how many tonnes the end screen says you saved, while Kessel's siphons and their 'vapour is air' claim are the comedy rather than the threat.\n- decoy (beacon): L'esquer — The verb flips halfway: first the job is to be seen, staying in the guards' sight at a dead lighthouse, then the twist turns the short trip home into a stealth detour through the eastern rocks to the Lighthouse's back door, because being seen would give the decoy away.\n- dock-shadow (moll7): A l'ombra del moll — A rescue tow that turns into a lights-out hide-and-seek with a dead ship on the cable, where Dock 7's own hull is the only rock to hide behind, ending in a slow, heavy landing on the pad.\n- dry-dock (moll7): Set al moll — The Tortoise's bulk is the whole game: first it's a heavy, turbo-less tanker hovering over three pads in free order against a 120-second clock (failing sends you back to refill), and then, emptied and fast again, its size turns it into a cork that seals the dock's cracked entrance for 20 seconds.\n- evacuate (rovell): Cent segons — A free-order race against a 100-second clock where the Stork's air-giving is the verb, with a second half that sends you back to fill one forgotten pod under circling lanterns, where you can only finish once they've lost sight of you.\n- first-solo (moll7): Primer vol — A gentle mentoring job around Moll 7 where you teach a rookie by example (waiting still, a soft landing), and the twist reverses the roles: your injectors choke, and the rookie goes ahead to talk your crippled, turbo-less Gull down to an even softer landing.\n- magnet (beacon): L'imant — A chase in reverse across the belt: you scoop drifting lenses against a pull that doubles halfway, so the second catch happens downstream, under patrol lanterns circling the very magnet you're racing to beat.\n- moss (beacon): Molsa — A gentle-carry job where speed is the enemy: the Seed waters live moss by crawling through the Wheel's rings under 25 m/s, any knock breaks the trays, and the twist turns the soaked, turbo-less trip home into a hide-in-the-rocks detour around a patrol you can't outrun.\n- mute-pipe (beacon): La canonada del far mut — A quiet valve job at the Mute Lighthouse splits into two different endings: close the valve and then break line of sight from two circling lanterns for 15 seconds (the pipe stays secret, no water today), or fill the tank under a watching guard and race home in 30 seconds with a leaking tank (water today, pipe lost).\n- no-tail (moll7): Sense cua — The verb is shaking off watchers who don't shoot, using the station and the parked tanker's own bulk as walls instead of rocks while you hold still on her hose. The twist sends an armed guard after you for the trip home, and you can only land once you're out of everyone's sight.\n- quiet-relay (beacon): El repetidor callat — A blind scanner search and a repair that turns into an unplanned escape: switching the relay on draws lantern patrols across the open way home, and the only way back is threading the Seed through the Needle's gaps, out of their sight.\n- readings (rovell): Tres lectures — The same measuring act gets riskier at each stop, from a quiet spot by the station, to one past circling lanterns, to one where a guard openly watches you work, and then the readings themselves become what Kessel sends chasers for, so the job ends hiding in the Foam's rocks.\n- relay (beacon): El relleu — The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.\n- shift-change (rovell): Canvi de torn — The main verb is timing rather than flying: you sit still in the dock mouth through a Kessel shift change, slip out in the gap it leaves to unload at a miners' pod, and the twist puts the new shift on the way home, so the landing itself has to be unseen.\n- vacuum-key (rovell): La clau del buit — A fool's errand that turns real at the halfway point: the made-up 'vacuum key' is actually there in a box nobody ever looked for, and opening it sends you past circling lanterns to turn a forgotten water valve by hand.\n- west-storm (beacon): La tempesta de ponent — A storm rescue that turns into a dilemma about a second lost pilot from the Kessel: either you fetch him and sneak both home past armed guards, or you switch your light on and hold still for 20 seconds while Kessel guards inspect you up close, the opposite of hiding.\n- west-way (rovell): El camí de ponent — The two roads swap roles halfway: the first load sneaks past the guarded usual route through the western rocks, and once the lanterns move to the secret passage, the second load must race down the now-empty usual route on a 40-second clock.\n\nWorn out (used in many missions and drafts; avoid them unless the request asks for them): docking with the Cantimplora hose (11), phase.tow (9), place beacon-pad (8), a Cantimplora flying in circles that you must dock with on the move (6), phase.limit (5), place ferrum-beacon (5), place station-pad1 (5), phase.movers (4), place deaf-capsule (4), phase.scan (4), place station-near (4), place limp-drop (4), place station-pad2 (4), phase.choice (4), place mule-end (4), place moll7-near (4), place mule-start (4)",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:55:06.373Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The only Dock 7 job where you get to shoot: you take out a Kessel machine at your own home, then a second one swinging on an arm makes you wait for its pass instead of chasing it, and the twist flips the verb to acting innocent with a slow landing under the gaze of inspectors who don't shoot.",
+  "mission": {
+    "id": "leech",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "moll7",
+    "length": "short",
+    "minutes": [
+      2,
+      4
+    ],
+    "difficulty": 2,
+    "meet": "moll7",
+    "call": [
+      "moll-lc-call"
+    ],
+    "presentation": {
+      "place": "moll7-outside",
+      "size": 80
+    },
+    "start": {
+      "place": "moll7-mouth",
+      "facing": "moll7-outside",
+      "radio": [
+        "moll-lc-hello",
+        "kessel-lc-claim",
+        "vet-lc-machine"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "gull"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "weapons": true,
+    "targets": [
+      {
+        "id": "leech-1",
+        "place": "moll7-outside",
+        "hp": 8,
+        "model": "bomb",
+        "facing": "moll7"
+      },
+      {
+        "id": "leech-2",
+        "place": "moll7-pad3",
+        "hp": 8,
+        "model": "bomb",
+        "facing": "moll7",
+        "move": {
+          "amp": [
+            14,
+            4,
+            14
+          ],
+          "period": 11
+        }
+      }
+    ],
+    "respawn": "moll7-mouth",
+    "phases": [
+      {
+        "id": "outer",
+        "during": [
+          {
+            "at": 30,
+            "radio": [
+              "vet-lc-closer"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "destroyed": "leech-1"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "moll-lc-more",
+              "vet-lc-arm"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "swing",
+        "during": [
+          {
+            "at": 25,
+            "radio": [
+              "vet-lc-wait"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "destroyed": "leech-2"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "kessel-lc-damage",
+              "moll-lc-innocent"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "calm",
+        "respawn": "moll7-mouth",
+        "waves": [
+          {
+            "at": 2,
+            "ships": {
+              "guard": 2
+            },
+            "from": "moll7-outside",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 8,
+            "radio": [
+              "ga-lc-look"
+            ]
+          },
+          {
+            "at": 18,
+            "radio": [
+              "gb-lc-bored"
+            ]
+          }
+        ],
+        "doneWhen": {
+          "land": "moll7-pad2",
+          "speed": 4
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "ga-lc-nothing",
+              "moll-lc-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "La sangonera",
+      "tagline": "Alguna cosa xucla l'aire del moll.",
+      "summary": "Moll 7 perd aire, i no és cap esquerda: la Kessel ha enganxat una bomba de xuclar a fora del moll, de cara als respiradors. Diu que l'aire que s'escapa és seu. Agafa la Bessona i rebenta-la amb els canons: és una màquina, no hi ha ningú a dins.",
+      "objectives": {
+        "outer": "Rebenta la bomba de la Kessel que hi ha a fora del moll",
+        "swing": "Rebenta la segona bomba, la de sota la plataforma 3: gira penjada d'un braç",
+        "calm": "Aterra a la plataforma 2 a menys de 4 m/s, com si tornessis d'una volta"
+      },
+      "targets": {
+        "leech-1": "Bomba de xuclar",
+        "leech-2": "Bomba del braç"
+      },
+      "radio": {
+        "moll-lc-call": "{callsign}, aquí Moll 7. Perdem aire des d'ahir, i no és cap esquerda: alguna cosa ens xucla. Pots venir amb la Bessona?",
+        "moll-lc-hello": "Mira a fora del moll, de cara als nostres respiradors. Una bomba de la Kessel, de les de la Draga.",
+        "kessel-lc-claim": "Kessel S.A. informa: l'aire que surt d'una estació és aire lliure, i l'aire lliure és de la Kessel. La bomba només recull el que és nostre.",
+        "vet-lc-machine": "És una màquina, no hi ha ningú a dins. Avui sí que pots disparar. Apunta a la boca.",
+        "vet-lc-closer": "Si falles, acosta-t'hi una mica. No et mossegarà.",
+        "moll-lc-more": "Rebentada! ...Però l'aire encara baixa. Hi ha una altra cosa xuclant, a sota de la plataforma 3.",
+        "vet-lc-arm": "La veig. Penja d'un braç que gira: no s'està quieta.",
+        "vet-lc-wait": "No l'encalcis, que fa voltes. Queda't quieta i dispara quan torni a passar.",
+        "kessel-lc-damage": "Kessel S.A. ha detectat danys en dos equips de recollida. Enviem inspectors a Moll 7.",
+        "moll-lc-innocent": "{callsign}, aterra a la plataforma 2. A poc a poc, a menys de 4, com cada dia. Tornaves d'una volta i no has vist res.",
+        "ga-lc-look": "Inspecció de la Kessel. Qui ha rebentat les bombes? ...Tu, la de la Bessona, d'on véns?",
+        "gb-lc-bored": "Aquesta? Va més a poc a poc que la meva àvia. No ha estat ella.",
+        "ga-lc-nothing": "Res. Ho apuntarem com a meteorits. Molts meteorits, avui.",
+        "moll-lc-done": "Ja respirem sencers. La Kessel diu que han estat els meteorits. Nosaltres també."
+      }
+    },
+    "en": {
+      "title": "The Leech",
+      "tagline": "Something is sucking the air out of the dock.",
+      "summary": "Dock 7 is losing air, and it isn't a crack: Kessel has clamped a suction pump outside the dock, facing the vents. They say air that escapes belongs to them. Take the Gull and blow it apart with the cannons: it's a machine, nobody's inside.",
+      "objectives": {
+        "outer": "Blow up the Kessel pump outside the dock",
+        "swing": "Blow up the second pump, under pad 3: it swings on an arm",
+        "calm": "Land on pad 2 below 4 m/s, as if you were just back from a spin"
+      },
+      "targets": {
+        "leech-1": "Suction pump",
+        "leech-2": "Pump on the arm"
+      },
+      "radio": {
+        "moll-lc-call": "{callsign}, Dock 7 here. We've been losing air since yesterday, and it isn't a crack: something's sucking it out. Can you come with the Gull?",
+        "moll-lc-hello": "Look outside the dock, facing our vents. A Kessel pump, one of the Draga's.",
+        "kessel-lc-claim": "Kessel S.A. informs: air leaving a station is free air, and free air belongs to Kessel. The pump only collects what is ours.",
+        "vet-lc-machine": "It's a machine, nobody's inside. Today you can shoot. Aim at the mouth.",
+        "vet-lc-closer": "If you keep missing, get a bit closer. It won't bite.",
+        "moll-lc-more": "Got it! ...But the air's still dropping. Something else is sucking, under pad 3.",
+        "vet-lc-arm": "I see it. It hangs from a spinning arm: it won't keep still.",
+        "vet-lc-wait": "Don't chase it, it goes round. Stay still and shoot when it comes past again.",
+        "kessel-lc-damage": "Kessel S.A. has detected damage to two collection units. Sending inspectors to Dock 7.",
+        "moll-lc-innocent": "{callsign}, land on pad 2. Slowly, below 4, like any other day. You were out for a spin and you saw nothing.",
+        "ga-lc-look": "Kessel inspection. Who blew up the pumps? ...You, in the Gull, where are you coming from?",
+        "gb-lc-bored": "Her? She's slower than my grandmother. Wasn't her.",
+        "ga-lc-nothing": "Nothing. We'll log it as meteorites. Lots of meteorites today.",
+        "moll-lc-done": "We're breathing properly again. Kessel says it was meteorites. So do we."
+      }
+    }
+  }
+}

@@ -1,0 +1,2038 @@
+{
+  "circling-hose": {
+    "originalitat": 2,
+    "dificultat": 4,
+    "dificultatAdequada": false,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "La trampa del reglament («mentre es mogui no ha atracat») és la millor justificació que ha sortit a la tanda per a la Cantimplora que fa voltes. Però la primera fase, tal com està afinada, no es pot acabar: el pilot automàtic hi ha passat set minuts sense endollar-se mai. A més, la premissa és gairebé la mateixa que la de running-hose: mateixa estació, mateixa nau i mateix cercle davant del moll.",
+    "puntsForts": [
+      "La justificació legal és enginyosa i molt del to del joc: la Confraria guanya llegint el reglament de la Kessel, no a trets.",
+      "La guarda que només mira i acaba dient «No s'ha aturat. Ho he vist. Ho anotaré així» fa la Kessel humana i no monstruosa.",
+      "Té una progressió clara: primer t'omples tu, coixa i sense velocitat; després hi tornes amb el dipòsit al cable, que fa la segona endollada diferent de la primera.",
+      "La ràdio té gràcia i ritme («Ja et tinc! Raja.», «Ara pesa poc. Ja pesarà.», el reglament emmarcat).",
+      "El consell de la Vet («talla el cercle i espera-la on ha de passar») ensenya com s'ha de jugar la fase sense dir-ho com un tutorial."
+    ],
+    "problemes": [
+      "La fase «dregs» és pràcticament impossible. La jugadora va a 40 m/s com a molt i la Cantimplora a 30 en un cercle de 260 m. Per aguantar-se 6 segons al morro de la mànega cal igualar velocitat i gir alhora, amb molt poc marge. El pilot no ho ha aconseguit en 416 s, i la durada prevista és de 2 a 4 minuts.",
+      "La fase «fill» encara és més difícil: endollar-se en un cercle amb un dipòsit penjant del cable, que pot fregar la Cantimplora, i aguantar-hi 10 s. Si la primera fase ja falla, aquesta fallarà més.",
+      "Repeteix massa la idea de running-hose: Moll 7, Bessona, la Cantimplora fent voltes davant del moll, fica-hi el morro. A la tanda hi ha set o vuit missions més amb la Cantimplora que no s'atura. Al joc només n'hi pot entrar una.",
+      "La classe de nau és «gull», però el text parla de la Bessona. Cal comprovar que la Bessona sigui la classe gull; si no, el text i les dades no coincideixen.",
+      "No queda clar què porta la Cantimplora ni de què va «seca» la Bessona: aigua, aire o combustible. «Tenim els dipòsits secs» i «omple't» no lliguen amb el peatge de l'aire.",
+      "«Avui la mànega has estat tu» no té sentit: la mànega era la de la Cantimplora. La jugadora ha fet de dipòsit, o de mula.",
+      "«Algú amb pols» és ambigu en un món on «la pols de la Draga» surt a cada missió."
+    ],
+    "retocs": [
+      "A «dregs», baixar la Cantimplora a 20–22 m/s i obrir el radi a 320–350 m, o pujar el maxSpeed a 50–55. També es pot reduir el temps d'endollada a 4 s. Cal tornar-ho a provar amb el pilot automàtic fins que l'acabi en menys de 2 minuts.",
+      "A «fill», o bé deixar de demanar que s'aguanti endollat en cercle amb el dipòsit, o bé baixar-ho a 6 s i alentir la Cantimplora en aquesta fase. També es podria fer que el que s'endolla a la mànega sigui el dipòsit (zona de proximitat) i no el morro de la nau.",
+      "Si entra aquesta, descartar running-hose (o fusionar-les), perquè no surtin dues missions de Moll 7 amb la mateixa escena.",
+      "Dir explícitament què es carrega. Per exemple, al resum: «La Cantimplora porta aigua per al moll, i la teva Bessona també en va curta». A «moll-mh-call»: «Tenim els dipòsits d'aigua secs».",
+      "Canviar «algú amb pols» per «algú amb bon pols».",
+      "Canviar «vet-mh-done» per «Avui has fet de mula i de mànega alhora. Bona feina.» o «El moll beu gràcies a tu. Bona feina.»",
+      "Comprovar que la classe «gull» correspon a la Bessona. Si no, canviar el text a «la teva Gavina» o la classe a la de la Bessona."
+    ],
+    "semblaA": [
+      "running-hose",
+      "moving-hose",
+      "wasp-filter",
+      "water-on-wing",
+      "empty-mule",
+      "hand-off",
+      "rock-cloud"
+    ],
+    "partida": {
+      "missio": "circling-hose",
+      "fase": "dregs",
+      "t": 415.9,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 100,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "dregs",
+          0,
+          100
+        ]
+      ],
+      "ajudes": [],
+      "obj": "On the last drops (40 m/s at most), catch the Cantimplora and put your nose in the hose: 6",
+      "prompt": null
+    }
+  },
+  "draga-photo": {
+    "originalitat": 2,
+    "dificultat": 4,
+    "dificultatAdequada": false,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 3,
+    "veredicte": "retocar",
+    "resum": "La idea final és bona i és seva: escollir entre tornar amb una foto prudent o entrar a la gola, sabent que el flaix et delatarà. Però dues terceres parts repeteixen «Ulls a l'escull» (el Mussol, el mirador, mirar la Draga sense que et vegin), i el pilot automàtic s'ha quedat encallat gairebé sis minuts a la primera foto sense poder-la fer.",
+    "puntsForts": [
+      "La decisió del final es pren volant, no en un menú: anar-te'n o entrar 4 segons a la gola. Té conseqüències (el flaix, les perseguidores) i canvia la ràdio de l'arribada.",
+      "La raó per no deixar-se veure té sentit dins el món: la llanterna enlluerna l'objectiu i la foto surt blanca. No cal parlar de perill per justificar l'amagatall.",
+      "La ràdio té veu: la Patrulla 3 («Ho diu el pont, i ho dic jo»), la «patata amb llums» de la Mar i la Vet demanant paciència. És un to amable i de gent que treballa.",
+      "No es dispara: és una missió de sigil pura i respecta la norma.",
+      "L'estat «photo» es veu a la pantalla i fa de fil per a les tres fotos."
+    ],
+    "problemes": [
+      "El pilot no ha passat de la fase «far»: hi ha estat 348 s, sense mal ni ajudes, amb l'avís «Go back to the point». Amb «all» de measure 6 s i hidden 3 s, sembla que el punt del mirador no és prou amagat de les dues guardes. Quan s'amaga, surt del punt i la mesura s'atura; quan torna, el veuen. L'error és del lloc o de la condició, no només de la poca traça del pilot.",
+      "Massa semblant a «reef-eyes»: la mateixa nau, el mateix lloc (draga-lookout) i la mateixa acció (mirar la Draga quiet sense que et vegin). La fase «far» n'és pràcticament una còpia.",
+      "Hi ha una drecera a «escape». La Vet diu que a dins de la gola no hi mira ningú, i el comptador hidden 8 comença amb la fase. Si et quedes 8 s a dins de la gola, les perseguidores no t'han vist mai i la fuga s'acaba sola.",
+      "El flaix salta als 3 s (during) però la fase s'acaba als 4 s, i el text diu 4 s. Pot sortir la ràdio «Flaix!» abans d'acabar, o una foto «maw» sense fase acabada si la jugadora surt al segon 3,5.",
+      "Entrar a la gola de la Draga és el moment fort de la història a «maw», i aquest encàrrec ha de passar abans («before: maw»). Avança l'escena i en treu l'efecte. A més, a «maw» la gola és a la Tèbia, i aquí la Draga és a la Gris: cal comprovar que draga-maw existeix i té sentit en aquesta posició.",
+      "Per a un encàrrec, és llarg i exigent: tres fases de sigil i una fugida opcional, amb un rang de 4 a 7 minuts que el pilot ja ha superat de molt a la primera foto.",
+      "No queda clar si les dues guardes de «far» segueixen al seu lloc durant «near». Si s'hi sumen a la sentinella, la segona foto és molt més difícil del que diu el text («una llanterna més»)."
+    ],
+    "retocs": [
+      "Fase «far»: canviar el doneWhen per una mesura que només compti mentre no et vegin (o fer primer hidden i després measure, en seqüència). Moure el punt de mesura darrere d'una roca amb vista a la Draga, o deixar una sola guarda de patrulla. Tornar-la a provar amb el pilot.",
+      "Diferenciar-la de «reef-eyes»: treure la foto de lluny i començar directament a la boca, o fer la primera foto des d'un altre lloc que no sigui draga-lookout (per exemple, des de sota la Draga o des d'una roca del costat).",
+      "Fase «escape»: posar-hi com a condició hidden 8 i, a més, haver sortit de la gola (zone fora de draga-maw, o zone reef-entrance). Així no es pot acabar la fuga quedant-se a dins.",
+      "Igualar els temps: posar el during de la foto de la gola a 4 s (el mateix que el doneWhen), o el doneWhen a 3 s i el text a «3 segons».",
+      "Per no avançar «maw»: que la foto perfecta sigui des de la vora de la gola (una zona a la boca, sense entrar-hi), o que l'encàrrec requereixi haver fet «maw». Revisar si la Draga és a la Gris o a la Tèbia en aquest punt de la història.",
+      "Treure les guardes de «far» a l'inici de «near», o dir a la ràdio que també hi són.",
+      "Text: «Es veu l'aire sortint pel tub» → «Es veu com surt l'aire pel tub».",
+      "Text: «Al Consell els bastarà» → «Al Consell n'hi haurà prou».",
+      "Text: «Una foto de lluny no convencerà ningú» xoca amb el «L'he rebuda» de després. Millor «Una foto de lluny no n'hi haurà prou: caldrà acostar-s'hi»."
+    ],
+    "semblaA": [
+      "reef-eyes"
+    ],
+    "partida": {
+      "missio": "draga-photo",
+      "fase": "far",
+      "t": 415.8,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 80,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "fly",
+          0,
+          80
+        ],
+        [
+          "far",
+          67.2,
+          80
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Photograph the Draga from the reef lookout: 6 seconds still, without being seen",
+      "prompt": "Go back to the point: the work stops if you move away"
+    }
+  },
+  "dark-tow": {
+    "originalitat": 3,
+    "dificultat": 4,
+    "dificultatAdequada": false,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "La segona meitat és bona: la tria entre apagar el llum i quedar-se quiets o fugir amb el remolc sota el foc. Però abans hi ha una travessa buida de més de dos minuts i una cerca on el pilot automàtic ha mort cinc vegades sense trobar mai el senyal.",
+    "puntsForts": [
+      "La decisió a mig remolc canvia de debò la segona meitat: amagar-se amb el llum apagat i a poc a poc, o córrer sota el foc posant roques entremig.",
+      "Apagar el far de la nau durant la fase «still» és un detall de joc petit i molt ben trobat.",
+      "En Tomàs té veu pròpia i té gràcia: «No tinc pressa. Bé, una mica.», «jo només faig de pes», «Ens han tingut a dos metres i no ens han vist».",
+      "La ràdio de la Kessel és burocràtica, no malvada («Material recuperable»), i les patrulles avorrides («Roca i més roca») hi encaixen bé.",
+      "El final de la Mar («entra, que tinc sopa») té el to de gent que treballa."
+    ],
+    "problemes": [
+      "La partida no es pot acabar tal com és. El pilot automàtic ha estat 270 s a «search» amb l'escàner sempre buit («▯▯▯▯▯▯▯▯ · steady») i 5 morts. O el senyal de «old-valve» no arriba des del far (tot i que «moll-dt-hello» promet que sí), o les guardes de les 20 s el maten abans que s'hi acosti.",
+      "La travessa «cross» dura 144 s i només té una línia de ràdio. Per a un encàrrec de 4–7 minuts és massa temps mort, i fa impossible complir els minuts que declara la missió.",
+      "El respawn de la missió és «ferrum-beacon-respawn», i cap fase de la segona meitat en té un de propi. Si mors a «search» tornes al far, lluny del lloc de cerca. Si mors a «dash» apareixes just a la meta però sense el Trencalòs al cable: és confús i pot trencar la fase.",
+      "A «still», les dues guardes surten de «old-valve-zone», que és just on la jugadora s'està amagant. Hi ha risc que apareguin a sobre seu i la vegin sense que hagi pogut fer res.",
+      "«hidden:25» comença a comptar abans que arribin les guardes (surten als 5 s). Part del temps d'amagar-se no té cap tensió.",
+      "«dash» amb dues «guard-chaser» en mode atac contra una Bessona que remolca a poc a poc és massa dur per a un encàrrec curt.",
+      "S'assembla molt a «salvage» (un Trencalòs perdut, remolcat amb la Kessel volent-se'l quedar). La cerca amb escàner repeteix la de «deaf-capsule», i remolcar per fugir d'una patrulla ja és a «evacuation».",
+      "Detalls de text: «vés» ha de ser «ves», com a la resta del joc. «et tapen dels trets» és poc natural. «Ets de la Confraria?» sona estrany si en Tomàs sap que l'ha enviat Moll 7."
+    ],
+    "retocs": [
+      "Treure la fase «cross» i començar al far de Ferrum («start.place» al far, amb «moll-dt-hello» i «mar-dt-belt» seguides). Si s'ha de mantenir la sortida de Moll 7, posar-hi anells pel corredor i treure els 40 s d'espera de la ràdio de Tomàs.",
+      "Comprovar l'abast de l'escàner cap a «old-valve» des del far. Si no hi arriba, fer que «mar-dt-belt» enviï la jugadora a la vora de ponent del cinturó abans de cercar.",
+      "A «search», afegir «respawn» a prop de la vora de ponent del cinturó. Endarrerir l'onada a «at»:45 i deixar-la en una sola guarda, o fer-la passar per una ruta que no creui «old-valve».",
+      "Afegir «respawn» a prop de «old-valve» per a «decide», «still» i «dash», amb el Trencalòs ja enganxat al cable.",
+      "A «still», fer sortir l'onada des de «tank-path» (no des de «old-valve-zone») perquè les llanternes s'acostin i passin de llarg. Fer començar el compte d'amagar-se quan arriben (per exemple, «doneWhen» amb «hidden»:20 després d'un «at»:15), o bé baixar a «hidden»:20.",
+      "A «dash», baixar a una «guard-chaser» (o dues «guard» en patrulla que ataquen si et veuen), amb «at»:10, perquè la fugida sigui tensa però factible remolcant.",
+      "Diferenciar-la de «salvage»: que el que es remolca sigui una altra nau (o que en Tomàs hi sigui a dins, el que ja fa), i que la Kessel no reclami la nau com a «dret de rescat», sinó que simplement la vulgui.",
+      "mar-dt-belt: «Les llanternes també el busquen: vés per davant.» → «Les llanternes també el busquen: arriba-hi abans que elles.»",
+      "dash (objectiu): «Les roques et tapen dels trets» → «Les roques et protegeixen dels trets».",
+      "tomas-dt-found: «Ets de la Confraria? Enganxa'm…» → «Ets la de Moll 7? Enganxa'm, que el Trencalòs no pesa tant com sembla.»"
+    ],
+    "semblaA": [
+      "salvage",
+      "deaf-capsule",
+      "evacuation",
+      "tank"
+    ],
+    "partida": {
+      "missio": "dark-tow",
+      "fase": "search",
+      "t": 416.1,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 0,
+      "minHull": 0.2,
+      "morts": 5,
+      "log": [
+        [
+          "cross",
+          0,
+          100
+        ],
+        [
+          "search",
+          143.7,
+          100
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Find the Lammergeier with the scanner: its beacon is off. The patrols are looking for it t",
+      "prompt": "Scanner ▯▯▯▯▯▯▯▯ · steady"
+    }
+  },
+  "empty-mule": {
+    "originalitat": 2,
+    "dificultat": 3,
+    "dificultatAdequada": true,
+    "jugabilitat": 3,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "La part nova és el final: tornes buida a Rovell davant de les guardes de la Kessel, que no hi troben res, i fa gràcia. La resta repeteix la mànega en marxa i la cisterna vella, que aquesta tanda ja fa servir moltes vegades, i la història no explica què passa amb l'aigua que Rovell necessitava.",
+    "puntsForts": [
+      "El gir de l'aigua desviada, amb la tornada buida sota la vigilància de la Kessel, és un final enginyós i té el to amable del joc.",
+      "La ràdio és bona: «beu en marxa», «Plena fins al tap», la patrulla que no veu la Mula, «Turisme. Té molt bon gust per a les vistes».",
+      "Respecta les normes del món: no es dispara, amagar-se a les roques funciona i la Kessel fa nosa però no fa por.",
+      "La Vet avisa que la cisterna guarda el compte si has de marxar a amagar-te, i això fa la fase justa.",
+      "El pilot automàtic l'acaba (258 s, dins dels 4–7 min) sense cap ajuda."
+    ],
+    "problemes": [
+      "Massa semblant a altres missions de la tanda. Enganxar-se a la mànega de la Cantimplora en marxa ja ho fan water-on-wing, moving-hose, running-hose, circling-hose, hand-off i rock-cloud. Abocar o mesurar a la cisterna vella ja ho fan leaky-cistern, old-cistern i whistle.",
+      "Forat a la història: Rovell demana la Mula plena d'aigua i al final no en rep ni una gota. «La cisterna, plena» no diu per a què li servia l'aigua a Rovell ni quan la tindrà.",
+      "La fase «hose» s'emporta 129 s dels 258. Igualar la velocitat a la Cantimplora (radi 320, velocitat 22) costa més del que toca en un primer pas.",
+      "Buc mínim 0,01 i una mort, segurament a «pour»: les dues guardes de patrulla surten als 8 s, a tocar de la cisterna, i potser no dones temps d'arribar a les roques.",
+      "La fase «home» només és volar i aterrar: les guardes amb actitud «watch» no fan res. El gag queda a la ràdio i no al joc.",
+      "La fase «home» no té «respawn» propi i depèn del global.",
+      "Incoherència: la Kessel cobra «drets d'aire» per l'aigua que entra.",
+      "Ortografia: «Vés-hi» i «Vés amb compte» han de ser «Ves-hi» i «Ves amb compte» (sense accent diacrític)."
+    ],
+    "retocs": [
+      "A «control-em-call», explica per què volen l'aigua: per exemple, «Necessitem aigua per a la reserva de Rovell». A «vet-em-poured» o «control-em-done», afegeix que la Llavor la pujarà de la cisterna a poc a poc, quan la Kessel no miri.",
+      "Canvia «drets d'aire per l'aigua que entra» per una excusa de la Kessel mateixa, per exemple: «una taxa d'extracció: diuen que tota l'aigua del sistema ve de l'aire que és seu».",
+      "A la fase «pour», passa l'onada de guardes de «at»:8 a «at»:15, o fes-les sortir més lluny de la cisterna, perquè la jugadora hi arribi i vegi les roques abans que les llanternes.",
+      "A la fase «hose», baixa la velocitat de la Cantimplora (de 22 a 16–18) o els segons a la mànega (de 15 a 12). Avança el consell «iri-em-match» de 50 a 30 s.",
+      "Dona joc a la tornada: abans d'aterrar, fes que la jugadora hagi de quedar-se uns segons quieta mentre les guardes la miren (doneWhen land station-pad2 i després measure de 6 s al pad). Així la inspecció es juga i no només es diu.",
+      "Afegeix «respawn»:\"station-near\" a la fase «home».",
+      "Corregeix «Vés-hi» → «Ves-hi» i «Vés amb compte» → «Ves amb compte».",
+      "Perquè no sigui una més de la tanda, fes que el primer pas no sigui la mànega en marxa. Per exemple, que la Mula ja surti plena de Rovell i que el gir comenci de seguida."
+    ],
+    "semblaA": [
+      "water-on-wing",
+      "moving-hose",
+      "running-hose",
+      "circling-hose",
+      "leaky-cistern"
+    ],
+    "partida": {
+      "missio": "empty-mule",
+      "fase": "home",
+      "t": 258.6,
+      "done": true,
+      "completed": true,
+      "state": "game",
+      "hull": 220,
+      "minHull": 0.01,
+      "morts": 1,
+      "log": [
+        [
+          "hose",
+          0,
+          220
+        ],
+        [
+          "pour",
+          129.5,
+          220
+        ],
+        [
+          "home",
+          181.5,
+          220
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Go back to Rust and land on Pad 2. Empty, and let them see it",
+      "prompt": "On the pad"
+    }
+  },
+  "first-flight": {
+    "originalitat": 3,
+    "dificultat": 2,
+    "dificultatAdequada": true,
+    "jugabilitat": 3,
+    "textos": 4,
+    "encaix": 5,
+    "veredicte": "retocar",
+    "resum": "Un encàrrec amable i ben escrit: en Tomàs és nerviós i entranyable, i la inversió de papers (ara és ell qui et fa aterrar) té encant. En joc, però, és poca cosa més que el corredor de «Quatre anys després» a poc gas i l'avaria de «Tornar coixa», amb dos minuts de vol buit a l'inici.",
+    "puntsForts": [
+      "La veu d'en Tomàs és viva i creïble («És molt més gran que als dibuixos de l'escola», «Si em passes, m'espanto»), i té un arc complet en tres fases.",
+      "El gir final està ben trobat: el novell retorna el consell («mira el lloc, no la palanca»). Acaba amb el cafè de la Mar, un tancament càlid.",
+      "Encaixa perfectament amb el to: gent que treballa i es cuida, sense cap enemic.",
+      "El pilot automàtic l'acaba sense ajudes ni danys. Les fases s'encadenen bé i les condicions són clares (anells, arribada del mover, aterratge a velocitat 6)."
+    ],
+    "problemes": [
+      "La fase «out» dura 122 s en la partida del pilot: és més de la meitat de la missió i només es vola cap a un punt, amb dues frases de ràdio. És el tram més avorrit, i és el primer.",
+      "Mecànicament repeteix massa coses: el corredor des del Moll 7 (four-years, courier) i la nau avariada que torna a poc a poc (limp-home). La part nova (escortar a ritme lent i ser guiada) no té cap verb propi.",
+      "«Vola al seu costat» no es comprova: la condició només demana els anells i que en Tomàs arribi. Si la jugadora l'avança, no passa res, i la frase «Si em passes, m'espanto» queda sense efecte.",
+      "La fase «follow» no té respawn propi i hereta el del far. Si la jugadora mor al corredor, reapareix al final, lluny d'en Tomàs i dels anells que li falten.",
+      "«Tot el turbo des del Moll 7: ha bullit» culpa la jugadora de l'avaria encara que no hagi fet servir el turbo.",
+      "El salt a «Ara em toca a mi?» és brusc: ningú no li ha demanat a en Tomàs que guiï.",
+      "Català: «Sóc» (dues vegades) s'escriu «Soc» segons la normativa vigent."
+    ],
+    "retocs": [
+      "Començar més a prop de l'inici del corredor (o canviar «start.place»), perquè la fase «out» duri uns 30–40 s. Una altra opció és posar-hi un tram d'anells o de mesura curt perquè no sigui vol buit.",
+      "Afegir a «follow» una condició de proximitat, per exemple {\"near\":\"tomas-gull\",\"dist\":…} sostinguda, o un avís per ràdio si la jugadora l'avança o s'allunya massa. Així «vola al seu costat» tindrà pes.",
+      "Afegir \"respawn\" a la fase «follow» a l'inici del corredor (o just darrere del mover).",
+      "Reescriure «vet-fv-engine» perquè no culpi la jugadora: «{callsign}, la teva Bessona fa un soroll que no m'agrada. És vella i avui ha anat a pas de novell tot el corredor: s'ha escalfat. Ara només va a poc a poc.»",
+      "Afegir abans de «tomas-fv-turn» una línia de la Vet que faci el relleu, per exemple: «Tomàs, tu ja ets a terra. Porta-la tu.» Així «Ara em toca a mi?» respon a algú.",
+      "Canviar «Sóc a l'inici del corredor» per «Soc a l'inici del corredor», i «Sóc al far» per «Soc al far».",
+      "Revisar que l'equip «junta» del mover sigui el dels aliats de la Confraria, i no un equip que les guardes o el radar tractin com a neutral o hostil."
+    ],
+    "semblaA": [
+      "four-years",
+      "limp-home"
+    ],
+    "partida": {
+      "missio": "first-flight",
+      "fase": "limp",
+      "t": 215.8,
+      "done": true,
+      "completed": true,
+      "state": "game",
+      "hull": 100,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "out",
+          0,
+          100
+        ],
+        [
+          "follow",
+          122.5,
+          100
+        ],
+        [
+          "limp",
+          173.2,
+          100
+        ]
+      ],
+      "ajudes": [],
+      "obj": "The Gull won't pull: reach the lighthouse slowly and land on the pad",
+      "prompt": "On the pad"
+    }
+  },
+  "evacuation": {
+    "originalitat": 2,
+    "dificultat": 2,
+    "dificultatAdequada": false,
+    "jugabilitat": 3,
+    "textos": 3,
+    "encaix": 3,
+    "veredicte": "retocar",
+    "resum": "Dos remolcs, el segon amb aire i una tornada d'amagat: l'estructura en dues meitats és bona, però repeteix gairebé del tot «respirators» (Cigonya, càpsula, passar aire, remolcar) i la pressió no apareix. El pilot l'acaba en 115 s sense perdre ni un punt de buc: el compte enrere de 45 s sobra (ell en fa servir 18) i les llanternes de la tornada no l'arriben a veure.",
+    "puntsForts": [
+      "El gir de la segona meitat està ben pensat: primer cursa, i després tornada lenta, remolcant i amb llanternes.",
+      "La xerrada de les patrulles («Menys papers. Fem una volta i tornem») dona a la Kessel un to humà, de gent que també treballa.",
+      "Les fases s'encadenen netament i el pilot no ha necessitat cap ajuda: els llocs i els remolcs funcionen.",
+      "La línia de control-ev-update («Tens temps per a una. Per a dues, just.») és clara i té ritme."
+    ],
+    "problemes": [
+      "S'assembla massa a «respirators», que n'és el requisit: mateixa nau, mateixa acció de passar aire a una càpsula de miners i mateix remolc fins a Rovell.",
+      "Incoherència de personatges: a «unwanted-air» l'Anselm és de la Càpsula 3 i no vol res de la Confraria. Aquí és a la 9 i agraeix l'ajuda.",
+      "El límit de 45 s a «back» no pressiona: el pilot hi arriba en 18,5 s.",
+      "A «sneak» les guardes surten de tank-path i no tallen el camí de tornada. El buc es queda a 110 tota l'estona, i amagar-se, que és el cor de la segona meitat, no passa.",
+      "La durada declarada [4,7] minuts no lliga amb els 2 minuts reals.",
+      "vet-ev-calm diu «No t'aturis» just a la fase en què t'has de quedar quiet mesurant.",
+      "No s'explica què faria la Kessel a les càpsules. «No deixa ningú a la mina quan arriben les llanternes» fa pensar en un perill que el to del món no vol, i que els xats de patrulla desmenteixen.",
+      "Detalls de lloc i de lògica. control-ev-lanterns parla del «camí de la cisterna» i de «dues patrulles», però la càpsula és a old-valve i són dues guardes d'una patrulla. control-ev-late diu que una càpsula «sense motor» «ha apagat el motor»."
+    ],
+    "retocs": [
+      "Abaixar el límit de «back» de 45 a 25–28 s, i canviar «45 segons» a control-ev-call/control-ev-now i a l'objectiu.",
+      "Fer sortir l'onada de guardes d'un lloc al mig del camí directe entre old-valve i Rovell (o afegir una segona onada a «sneak» at:0 en aquest punt), perquè la tornada directa quedi tallada i calgui fer la volta per les roques.",
+      "Assegurar que old-valve té una roca gran al costat, perquè «La roca et tapa» sigui cert durant els 8 s de «air». Si no n'hi ha, endarrerir l'onada a at:6 amb una ruta que no hi passi a tocar.",
+      "Canviar \"minutes\":[4,7] per [2,4], o \"length\" a \"short\".",
+      "Canviar el nom del miner de la 9 (per exemple, «la Neus»), o fer que la Càpsula 3 sigui la de l'Anselm i que, a contracor, accepti l'aire, i lligar-ho amb «unwanted-air».",
+      "vet-ev-calm: «No et moguis. La roca et tapa. Acaba de passar-los aire.»",
+      "Donar un motiu amable a control-ev-hello: «Si la Kessel troba una càpsula sense motor, la declara ferralla i se la queda. No els hi deixarem.»",
+      "control-ev-lanterns: «Llanternes entre tu i Rovell! Dues guardes, fent la ronda.»",
+      "control-ev-late: «…La Càpsula 9 ha apagat els llums i s'amaga entre les roques…»",
+      "control-ev-done: «Les dues, al moll.» en lloc de «Les dues a fora del moll.»",
+      "Perquè no sigui un calc de «respirators», en comptes de mesurar 8 s al costat, la segona càpsula podria demanar primer anar a buscar-la amb l'escàner entre les roques, amb els llums apagats per por de la patrulla."
+    ],
+    "semblaA": [
+      "respirators",
+      "unwanted-air",
+      "dark-tow",
+      "salvage"
+    ],
+    "partida": {
+      "missio": "evacuation",
+      "fase": "sneak",
+      "t": 114.9,
+      "done": true,
+      "completed": true,
+      "state": "game",
+      "hull": 110,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "reach",
+          0,
+          110
+        ],
+        [
+          "first",
+          17.6,
+          110
+        ],
+        [
+          "back",
+          40.4,
+          110
+        ],
+        [
+          "air",
+          58.9,
+          110
+        ],
+        [
+          "sneak",
+          66.9,
+          110
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Job done. Head back to a station and land on the pad to get paid. Tab for the map; C to cr",
+      "prompt": "On the pad"
+    }
+  },
+  "ghost-beacon": {
+    "originalitat": 4,
+    "dificultat": 2,
+    "dificultatAdequada": false,
+    "jugabilitat": 3,
+    "textos": 4,
+    "encaix": 5,
+    "veredicte": "retocar",
+    "resum": "La idea funciona: una broma de la Bru que es torna seriosa, i un remolc a l'inrevés, en què deixes una cosa a terreny de la Kessel en lloc de recuperar-la. El tram d'amagar-se, però, no té conseqüències definides i el pilot l'ha fet en 28 s, i el resum del tauler revela la sorpresa abans d'hora.",
+    "puntsForts": [
+      "Gir de to molt ben portat: «Uuuuuh... soc el far mut» i després la gravació de les patrulles, amb una ràdio que va de la broma a la feina.",
+      "Remolc invers (plantar una escolta en lloc de rescatar), que no és cap missió del joc ni de la tanda.",
+      "La Kessel surt com a gent avorrida que fa torns («Res de res. Com sempre»): és el to del món.",
+      "Ritme de fases clar (anar, escoltar, plantar, tornar), sense cap ajuda ni cap mort."
+    ],
+    "problemes": [
+      "La fase plant no diu què passa si les guardes et veuen. La Vet ho anuncia («s'enduran la caixa i tot»), però les dades no tenen cap condició de no ser vista ni cap conseqüència.",
+      "El pilot automàtic, que s'amaga malament, ha plantat la caixa en 28 s sense problemes. O el mirador queda massa a prop del far mut, o les patrulles de vault-guards no cobreixen el camí.",
+      "Durada: minutes [4,7] i length medium, però la partida ha durat 124 s. La ràdio bru-gb-quiet (at 45) no ha sonat mai.",
+      "El resum del tauler explica que és una broma i que la caixa ha gravat la Kessel: espatlla la sorpresa de les fases haunt i listen.",
+      "«vés-hi» (control-gb-hello) no lliga amb «Ves al far mut» de l'objectiu ni amb la resta del joc.",
+      "El mirador de l'Escuma i l'entrada d'amagat ja hi són a kessel-vault: el tram de plantar s'hi assembla força."
+    ],
+    "retocs": [
+      "A la fase plant, afegir la condició de no ser vista que fan servir kessel-vault i reef-eyes. Si salta, la caixa torna a limp-drop i la fase es reinicia, o es perd el remolc: que sigui el que promet la Vet.",
+      "Allunyar vault-lookout de limp-drop o posar una de les dues guardes de vault-guards amb la ruta sobre el camí directe, perquè calgui fer servir les roques de debò.",
+      "Ajustar minutes a [2,4] i length a short, o allargar el camí del plant fins que arribi als 4 minuts.",
+      "Avançar bru-gb-quiet a at 15 perquè soni mentre la jugadora encara és entre les roques.",
+      "Reescriure el resum sense revelar el gir, per exemple: «La Bru diu que el far mut, mort fa vint anys, parla de nit. Ella no hi va ni boja. Agafa una nau amb cable, per si de cas, i ves a mirar què hi parla.»",
+      "«vés-hi» → «ves-hi» a control-gb-hello.",
+      "A l'objectiu listen, «Queda't al costat de la caixa 10 segons: la Vet n'escolta la gravació» es llegeix millor que amb «mentre»."
+    ],
+    "semblaA": [
+      "kessel-vault"
+    ],
+    "partida": {
+      "missio": "ghost-beacon",
+      "fase": "home",
+      "t": 124,
+      "done": true,
+      "completed": true,
+      "state": "game",
+      "hull": 100,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "haunt",
+          0,
+          100
+        ],
+        [
+          "listen",
+          23.5,
+          100
+        ],
+        [
+          "plant",
+          33.6,
+          100
+        ],
+        [
+          "home",
+          61.9,
+          100
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Go back to Rust Station and land on pad 2",
+      "prompt": "On the pad"
+    }
+  },
+  "hand-off": {
+    "originalitat": 2,
+    "dificultat": 2,
+    "dificultatAdequada": false,
+    "jugabilitat": 2,
+    "textos": 3,
+    "encaix": 3,
+    "veredicte": "retocar",
+    "resum": "La primera meitat, acoblar-se a la Cantimplora mentre fa voltes, funciona: el pilot automàtic hi ha estat uns 62 s, sense ajudes. La segona meitat, que és el que la fa diferent (la cursa amb el far que s'apaga), no existeix a la pràctica: el pilot ha aterrat 7 segons després de desacoblar-se, perquè la Cantimplora volta a 300 m del far, i a la tanda ja hi ha almenys quatre missions de mànega en marxa i una altra de la lent esquerdada.",
+    "puntsForts": [
+      "Bona idea de ritme: primer una feina fina i pacient (igualar velocitat i aguantar a la mànega) i després una cursa curta amb pressió.",
+      "L'efecte del far a un terç que torna a brillar en acabar és un tancament visual molt bo i lligat a la feina de la Confraria.",
+      "Els consells de l'Iri («Mira el seu morro, no la mànega: gira quan ella gira») ensenyen de debò la mecànica d'acoblar-se en moviment.",
+      "El fracàs per temps és amable i coherent amb el to: la Mar munta la lent igualment, però avui no paga."
+    ],
+    "problemes": [
+      "La fase «run» dura 7,4 s (62,6 → 70) de 50 possibles. Amb la Cantimplora volant amb radi 300 al voltant del far, la plataforma és a tocar: el límit de 50 s no pressiona i les llanternes ni es troben.",
+      "La Vet diu que les llanternes són «just a la línia recta», però les guardes surten de «ferrum-belt» en patrulla i no hi ha res que les posi entre la Cantimplora i la plataforma. Aquest avís de ràdio pot ser fals.",
+      "El buc mínim ha baixat a 0,31 sense cap mort. Amb una fase de cursa tan curta, sembla que el mal ve de cops contra la Cantimplora o d'unes guardes que apareixen massa a prop. Pot ser injust per a una feina de mèrit 1.",
+      "Hi ha incoherències del món. El Tomàs diu que va «cap a la Gris» però fa voltes al far. «Si freno, me la bec» o «crema l'aigua que porta» no s'acaba d'entendre per què passa. A la tanda (first-flight) el Tomàs fa el seu primer vol sol, i aquí pilota la Cantimplora, que al joc és la nau de l'Iri i la Vet.",
+      "L'originalitat és baixa dins la tanda: moving-hose, circling-hose, running-hose, water-on-wing i wasp-filter també fan acoblar-se a una Cantimplora que no s'atura. «lens» té la mateixa premissa (lent del far de Ferrum esquerdada).",
+      "Hi ha calcs i expressions estranyes: «Ensuma la mànega» (ensumar és olorar), «fins que t'hi deixin lliscar la caixa» (feixuc) i «encara li queda corda per tornar»."
+    ],
+    "retocs": [
+      "Allunya la volta de la Cantimplora perquè la cursa existeixi: fes-la voltar més enllà del cinturó (radi 900–1200 m, o centrada en un punt del cinturó de llevant), de manera que tornar al far costi uns 30–40 s amb la Falzia i el límit de 50 s apreti.",
+      "Posa les guardes al camí de veritat: un «from» o una ruta de patrulla entre la volta de la Cantimplora i «beacon-pad», o dues patrulles en creu al pas més directe. Així el «just a la línia recta» de la Vet serà cert i hi haurà la tria entre volar recte i arriscar-se o fer marrada per les roques.",
+      "Fes que les guardes no apareguin a l'instant 0 de «run» (per exemple «at»:4) i lluny del jugador, per evitar mal gratuït just en desacoblar-se.",
+      "Canvia el pilot de la Cantimplora per l'Iri o la Vet (la Cantimplora és la seva nau), o per algú nou que no sigui el Tomàs de first-flight. Treu el «cap a la Gris»: que vagi carregada cap a Alena o la Tèbia i passi pel far sense aturar-se, com diu el resum.",
+      "Justifica el no frenar amb una raó del món ja establerta a la tanda (la Kessel cobra l'aire a les naus que s'aturen a la zona) en lloc de «si frena, crema l'aigua». O bé deixa clar que va tan carregada que, si s'atura, no tornarà a arrencar.",
+      "Textos: «Ensuma la mànega i no la deixis anar» → «Enganxa't a la mànega i no la deixis anar». «fins que t'hi deixin lliscar la caixa» → «fins que et passin la caixa per la mànega». «encara li queda corda per tornar» → «i després encara pot tornar de pressa».",
+      "Si entren altres missions de mànega en marxa de la tanda, aquesta s'hauria de quedar només si és l'única amb cursa de tornada. Si «lens» també entra, cal canviar l'objecte (per exemple, una peça del far que no sigui la lent)."
+    ],
+    "semblaA": [
+      "moving-hose",
+      "circling-hose",
+      "running-hose",
+      "water-on-wing",
+      "lens"
+    ],
+    "partida": {
+      "missio": "hand-off",
+      "fase": "run",
+      "t": 106,
+      "done": true,
+      "completed": true,
+      "state": "game",
+      "hull": 22,
+      "minHull": 0.31,
+      "morts": 0,
+      "log": [
+        [
+          "catch",
+          0,
+          70
+        ],
+        [
+          "run",
+          62.6,
+          70
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Take the lens to the lighthouse and land on the pad: 50 seconds. Avoid the lanterns in the",
+      "prompt": "On the pad"
+    }
+  },
+  "leaky-cistern": {
+    "originalitat": 2,
+    "dificultat": 4,
+    "dificultatAdequada": false,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "La bifurcació és la part bona de la missió: un camí curt i d'amagat o un de llarg contra rellotge, tots dos amb la cisterna al cable. El pilot automàtic, però, s'ha quedat gairebé 400 segons al camí del far sense rebre cap tret i sense acabar-lo, i la idea de base (cisterna vella, remolc, patrulla, mànega) es repeteix massa en el joc i en aquesta tanda.",
+    "puntsForts": [
+      "La decisió en vol porta a dos finals que es juguen de manera diferent: sigil amb remolc o cursa contra el temps. No és només una tria de text.",
+      "La fase de mesurar és un començament tranquil i dona context abans de la tria.",
+      "La ràdio té veu pròpia: «Rovellada com una olla de la meva àvia», «sona plena quan hi pica el sol», i la Patrulla 5 amb «Aquí tot es mou a poc a poc».",
+      "Respecta les normes: no hi ha armes, la Cantimplora només es fa servir per la mànega i la Kessel hi surt com a gent que fa la ronda, no com a monstres.",
+      "Els dos finals tanquen bé: l'aigua es queda a Ferrum o se la porta la Cantimplora."
+    ],
+    "problemes": [
+      "Camí del far: el pilot hi entra al segon 39 i encara hi és al 421. No ha perdut buc ni ha mort, i no ha necessitat ajudes. Per tant no l'han enxampat, però no arriba a complir la condició final. Exigir {\"hidden\":8} a la zona del far quan la mateixa ràdio diu que la patrulla «va cap al far» converteix la destinació en el lloc més vigilat del recorregut.",
+      "Al camí del far la fuga d'aigua no hi compta: no té límit de temps i el final diu «plena i sencera», tot i que la cisterna «perd». La pregunta de la tria només diu «perd aigua» a l'opció de la Cantimplora, com si al far no en perdés.",
+      "La branca de la Cantimplora no s'ha provat. No sabem si 100 segons remolcant amb el Corb marí des de la cisterna vella fins a la Cantimplora són justos o impossibles.",
+      "Per a un encàrrec curt, la branca del far és massa difícil: cal amagar-se remolcant (lent i sense poder fer servir bé les roques) i després quedar-se quiet 8 segons al lloc on va la patrulla.",
+      "Repeticions: la cisterna vella ja és el centre de water-route (al joc) i de old-cistern, whistle, storm-pod i three-readings (tanda). Remolcar amb una patrulla al mig ja hi és a tank i salvage, i acoblar-se a la mànega de la Cantimplora, a just-in-case.",
+      "L'objectiu de beacon-way és llarg i sona traduït: «que faci 8 segons que ningú et té a la llanterna»."
+    ],
+    "retocs": [
+      "A beacon-way, canviar el {\"hidden\":8} final per {\"hidden\":3}, o millor, fer que el far sigui un refugi: la patrulla ha de vigilar el camí entre el cinturó i el far, no la zona del far. Es pot fer canviant el \"from\" de l'onada o fent-ne una ruta pel mig. Corregir aleshores mar-lc-ask i la pregunta («la patrulla talla el camí del far»).",
+      "Donar coherència a la fuga: posar a beacon-way un límit generós (per exemple 200 s, amb mar-lc-dry) o explicar per ràdio que la fuga només és greu quan s'estira fort («si vas a poc a poc, gairebé no en perd») i fer que la branca de la Cantimplora sigui la del camí llarg i ràpid.",
+      "Provar la branca hose-way amb el pilot automàtic i ajustar els 100 s a la distància real entre old-cistern i el lloc cantimplora, deixant un 30% de marge sobre el temps del pilot.",
+      "Per desmarcar-la de la tanda, treure-la de old-cistern: un dipòsit de gel en una altra roca del cinturó, o una cisterna diferent («la cisterna de les Mules»).",
+      "Text de l'objectiu beacon-way: «Enganxa la cisterna (E) i porta-la al far sense que les patrulles et vegin. Un cop hi siguis, espera-hi 3 segons fora de les llanternes».",
+      "vet-lc-full: «Plena a tres quarts!» → «Encara hi queden tres quarts!».",
+      "Opcions de la tria: «Al far: a prop, però amb la patrulla pel mig» / «A la Cantimplora: lluny i sense guardes, però l'esquerda no espera»."
+    ],
+    "semblaA": [
+      "water-route",
+      "tank",
+      "old-cistern",
+      "whistle",
+      "salvage",
+      "three-readings"
+    ],
+    "partida": {
+      "missio": "leaky-cistern",
+      "fase": "beacon-way",
+      "t": 421.7,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 140,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "reach",
+          0,
+          140
+        ],
+        [
+          "check",
+          12,
+          140
+        ],
+        [
+          "decide",
+          22,
+          140
+        ],
+        [
+          "beacon-way",
+          39.3,
+          140
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Hook the cistern (E) and bring it to the Lighthouse without the patrols seeing you: get th",
+      "prompt": null
+    }
+  },
+  "lens": {
+    "originalitat": 3,
+    "dificultat": 3,
+    "dificultatAdequada": true,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "La idea de la càrrega fràgil té gràcia: límit de velocitat als anells, cap cop i un aterratge suau amb una guarda que només mira i fa la guitza amb bones paraules. Però el pilot automàtic no ha passat de la fase «run», la segona meitat té poca tensió de joc, i els textos de fallada es contradiuen amb la premissa.",
+    "puntsForts": [
+      "El to és molt de la casa: la lent que «canta», «baixa com si portessis un nen adormit», i la guarda de la Kessel que no dispara i només recorda amb bones maneres que és «zona de pas».",
+      "La xerrada de les patrulles 3 i 5 humanitza la Kessel sense fer-la amable de més.",
+      "Capgira el joc habitual: aquí córrer no serveix i cal esperar darrere les roques, i això lliga bé amb la norma de no disparar mai primer.",
+      "La durada (3–6 min) i la paga (1 mèrit) són les d'un encàrrec."
+    ],
+    "problemes": [
+      "La partida no s'ha acabat: el pilot ha entrat a «run» al segon 23,6 i al 418 encara era a la Plataforma 2 amb «W per enlairar-te», sense cap cop i sense ajudes. No s'ha enlairat després de carregar. Cal mirar si el pas de «load» (aterrar + mesurar) a una fase d'anells amb maxSpeed i respawn «mule-start» deixa la nau en un estat estrany, o si «mule-run» té el primer anell lluny o mal definit.",
+      "Si la Mula ja vola per sota de 30 m/s sense turbo, el límit no és un repte: només vol dir «no facis servir el turbo». Cal comprovar la velocitat de creuer de la Mula.",
+      "La fase «set-down» és prima: la guarda és en mode «watch» i no fa res, i el «test de nervis» són dues línies de ràdio. Aterrar una Mula a 3 m/s, sense res més, és trivial.",
+      "A «set-down» costa veure com es pot fallar: la guarda no dispara i aterrar de pressa no treu buc per sota de 0,7. Llavors vet-ln-broken2 i mar-ln-again gairebé no sortiran, o sortiran per una topada estranya.",
+      "Els textos de fallada no casen amb la premissa. Primer «S'ha esquerdat» i tot seguit «Està feta miques». A control-ln-spare, «l'última que ens queda» «te la carreguem al camí»: qui la carrega, al camí? I si tornes a fallar, apareix una altra lent. A vet-ln-broken2 i mar-ln-again, la lent trencada «potser encara serveix»: llavors la fragilitat no importa.",
+      "El resum diu «no et deixis tocar: ni roques ni trets», però la fallada arriba a 0,7 de buc i no al primer cop. vet-ln-crack (0,9) avisa, però l'objectiu hauria de dir que hi ha marge.",
+      "Se sembla molt a altres missions de la Mula de Rovell al far: boxed-air, mute-way, open-lane. La lent com a càrrega ja surt a hand-off, de la mateixa tanda."
+    ],
+    "retocs": [
+      "Investigar per què el pilot automàtic no s'enlaira després de «load». Si cal, donar a «run» un destí clar (el primer anell de «mule-run» a prop de Rovell) i un respawn coherent amb on acaba «load».",
+      "Al primer onFail, fer «backTo»: «load» en lloc de «run», perquè la nova lent es carregui a la Plataforma 2. Canviar control-ln-spare per «En tenim una altra, però és l'última de debò. Torna a la Plataforma 2.»",
+      "A vet-ln-broken, triar una sola cosa: «S'ha trencat. Ho sento, {callsign}.»",
+      "Donar a «set-down» una manera clara de fallar i de reintentar: si toques la plataforma a més de 3 m/s, ràdio de la Vet («Massa fort. Puja i torna-hi, que encara aguanta») i tornar a enlairar-se, sense la idea que la lent trencada «encara serveix». Esborrar o reescriure vet-ln-broken2 i mar-ln-again.",
+      "Donar feina a la guarda de «set-down»: que es mogui a poc a poc a prop de la plataforma, de manera que el seu rebuf o la seva posició obliguin a triar quan baixar. També hi poden anar dues o tres frases més de la Kessel, cada cop més insistents, sempre educades.",
+      "Si la Mula ja va per sota de 30 m/s, baixar el límit (per exemple, 20 m/s) o posar anells en trams amb roques on calgui frenar de debò.",
+      "Afegir a l'objectiu «run»: «La caixa aguanta un cop, no dos.»",
+      "Petit retoc de català: a vet-ln-ignore, «No li donis aquest gust»."
+    ],
+    "semblaA": [
+      "boxed-air",
+      "mute-way",
+      "open-lane",
+      "hand-off"
+    ],
+    "partida": {
+      "missio": "lens",
+      "fase": "run",
+      "t": 418.2,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 220,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "load",
+          0,
+          220
+        ],
+        [
+          "run",
+          23.6,
+          220
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Fly through every ring on the lighthouse road below 30 m/s. Don't get hit: hide from the l",
+      "prompt": "On the pad · W to take off"
+    }
+  },
+  "moving-hose": {
+    "originalitat": 2,
+    "dificultat": 4,
+    "dificultatAdequada": false,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "El gir del motor que s'ofega, que converteix el segon acoblament en una intercepció, és la millor idea d'un grapat de missions de la tanda sobre acoblar-se a una Cantimplora que no para. Ara com ara, però, la fase «choke» no es pot acabar: el pilot automàtic s'hi ha estat 370 segons sense aconseguir-ho, i el que diuen els textos («queda't quiet al meu camí») no casa amb un acoblament que demana igualar la velocitat.",
+    "puntsForts": [
+      "La segona fase fa servir la mateixa mecànica que la primera, però la sensació és oposada: primer perseguir, després tallar el cercle i esperar. És un bon ús de la geometria d'un objectiu que gira.",
+      "La ràdio té veu i humor de gent que treballa: «com un gos que es busca la cua», «Bé: venir, ve. Però no para.», «algú amb una clau anglesa».",
+      "El català és natural i ben viu («el motor tus», «amb prou feines», «fica el morro»).",
+      "No hi ha armes ni Kessel. És una missió amable i respecta que a la Cantimplora només s'hi entra per la mànega.",
+      "Les dues primeres fases funcionen bé: arribar al segon 24,8 i acoblar-se en 25 segons, sense ajudes i sense mal al buc."
+    ],
+    "problemes": [
+      "La fase «choke» no s'acaba: el pilot automàtic hi entra al segon 49,8 i encara hi és al 420,7. No hi ha cap ajuda, o sigui que no s'encalla: simplement no hi arriba. Amb maxSpeed 34 contra 24 de la Cantimplora i un radi de 220, el marge per acostar-se, posar-se a la popa i igualar la velocitat durant 6 segons és massa estret.",
+      "La intercepció és contradictòria. Si t'esperes quiet al seu camí, la Cantimplora et passa pel davant, amb la mànega a la popa, i encara has de girar, accelerar i igualar-li la velocitat. Esperar no t'estalvia la persecució, només hi afegeix un gir, i a més hi ha risc de topar de cara.",
+      "«Tu queda't quiet al meu camí. Jo ja hi passo» li diu a la jugadora que l'acoblament passarà sol, i el motor no ho fa així.",
+      "No hi ha cap marca que indiqui on s'ha d'esperar: l'objectiu diu «talla-li el cercle», però no hi ha cap zona de destí. Una jugadora nova no sabrà on posar-se.",
+      "El títol és idèntic al de «running-hose» («La mànega que no para»). A més, «circling-hose» i «wasp-filter» es diuen «Mànega en marxa» i «La mànega en marxa».",
+      "La premissa (una Cantimplora que fa voltes i s'hi ha d'acoblar en marxa) es repeteix a sis o set missions de la tanda. Només la salva el gir de l'avaria.",
+      "El resum avança la sorpresa («la mànega no sempre dona només aigua»).",
+      "Netejar l'injector amb la mateixa mànega que l'ha embrutat és un recurs una mica forçat, i «abans que se'ns refredi l'aigua» no té gaire sentit si és aigua per al far."
+    ],
+    "retocs": [
+      "A la fase «choke», fer que la Cantimplora alenteixi (flight.speed 16–18) o pujar breakdown.maxSpeed a 40. També es pot afegir un rescat: als 60 segons, el Tomàs afluixa.",
+      "Afegir una zona marcada al cercle, uns 90° per davant de la Cantimplora en començar la fase (per exemple «cantimplora-cut»), com a objectiu intermedi. Que l'acoblament es pugui començar en sortir d'aquesta zona just quan ella hi passa.",
+      "Rebaixar «choke» a dock seconds 4, o ampliar-hi la tolerància de velocitat.",
+      "Canviar «tomas-mh-wait» per alguna cosa que casi amb el motor: «Posa't al meu camí, mirant cap on vaig. Quan et passi, enganxa't a la popa: jo no corro.»",
+      "Canviar l'objectiu «choke» per una frase més curta i clara: «Sense turbo. Ves a la marca, espera-la i, quan et passi, acobla't 6 segons.»",
+      "Canviar el títol, per exemple per «Timó encallat» o «Talla el cercle».",
+      "Treure la frase «Compte: la mànega no sempre dona només aigua» del resum.",
+      "Justificar la neteja a «tomas-mh-cant» («T'envio aire a pressió per la mateixa mànega: escupirà l'aigua de l'injector») i canviar «abans que se'ns refredi l'aigua» per «abans que el far s'hi quedi sec».",
+      "Comprovar que el motor admet «breakdown» com a propietat de fase i que la Cantimplora no surt del cercle mentre la nau va coixa."
+    ],
+    "semblaA": [
+      "running-hose",
+      "circling-hose",
+      "water-on-wing",
+      "hand-off",
+      "rock-cloud",
+      "empty-mule",
+      "wasp-filter"
+    ],
+    "partida": {
+      "missio": "moving-hose",
+      "fase": "choke",
+      "t": 420.7,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 140,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "reach",
+          0,
+          140
+        ],
+        [
+          "dock",
+          24.8,
+          140
+        ],
+        [
+          "choke",
+          49.8,
+          140
+        ]
+      ],
+      "ajudes": [],
+      "obj": "No turbo, limping: don't chase her. Cut across her circle, wait for her and dock for 6 sec",
+      "prompt": null
+    }
+  },
+  "mute-way": {
+    "originalitat": 2,
+    "dificultat": 3,
+    "dificultatAdequada": true,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 3,
+    "veredicte": "retocar",
+    "resum": "La idea de buscar un camí vell per esquivar un control i acabar fent de presa amb una Mula lenta té força, però xoca amb el món: el far mut ja surt a limp-home, ghost-beacon i three-readings, i la jugadora ja hi ha anat. A més, la partida s'encalla a la fase de l'escàner: més de sis minuts amb el senyal buit i «estable», sense arribar mai a l'amagatall.",
+    "puntsForts": [
+      "La Mula, lenta i carregada, passa de transportista a presa, i això canvia el ritme de la missió a mig camí.",
+      "La ràdio de les guardes («Aquí només hi ha ferralla i un far mort») és amable i fa que la Kessel sembli gent que treballa.",
+      "Les fases s'encadenen bé (carregar, buscar, amagar-se, córrer) i el català és natural, amb expressions com «Arrapa't a les roques».",
+      "No hi ha armes: el perill es resol amagant-se, com demanen les normes."
+    ],
+    "problemes": [
+      "El pilot automàtic no passa de «detour»: hi entra al segon 21,7 i als 415 s encara hi és, amb l'escàner a zero i «steady». O bé limp-drop queda fora de l'abast de l'escàner, o bé el senyal no orienta des d'on surt la Mula. Supera de llarg els 4–7 minuts previstos.",
+      "Incoherència amb el món: el far mut és un lloc conegut. A limp-home s'hi porta un recanvi, a ghost-beacon la Bru hi deixa una ràdio i a three-readings s'hi mesura. Dir que «només el trobaràs amb l'escàner» i que és un camí «que la Kessel no coneix» no lliga.",
+      "mar-mw-done diu que la Kessel no coneix el camí just després que el pont de la Draga hi hagi enviat una patrulla perquè ha vist l'estela.",
+      "«No passis per les llanternes» no té cap conseqüència a les dades: no hi ha cap condició de fracàs ni de detecció a «detour» ni a «run».",
+      "La fase «run» és només aterrar a beacon-pad. Res no obliga a fer servir el «camí vell», que és el motiu de tota la missió.",
+      "Amagar una Mula 25 s amb dues guardes és llarg per a un encàrrec curt, sobretot després d'una cerca que ja pot fer-se llarga.",
+      "S'assembla massa a boxed-air (contenidors d'aire de Rovell al far amb la Mula, amb patrulles) i fa servir el mateix lloc que limp-home i ghost-beacon."
+    ],
+    "retocs": [
+      "Comprovar que limp-drop es detecta amb l'escàner des de station-outside o des de la sortida del moll. Si no, posar l'objectiu de l'escàner a un lloc dins d'abast o afegir una primera fase curta fins a un punt intermedi des d'on el senyal ja es noti.",
+      "Avançar mar-mw-hint del segon 55 al 25 i fer-lo més concret, amb una direcció clara respecte de Rovell.",
+      "Canviar la ficció: que el far mut sigui conegut i que el que no coneix ningú sigui el camí de miners que en surt. Per exemple: «Des del far mut, els miners baixaven per sota de la roca gran fins a Ferrum. El traç és perdut: segueix les balises velles amb l'escàner.» Llavors l'escàner busca una balisa vella prop del far mut, no el far.",
+      "A «run», afegir dos o tres anells o punts de pas al llarg del camí vell abans de beacon-pad, perquè el camí sigui real i no només un aterratge.",
+      "Donar conseqüència a les llanternes: si una guarda de «mule-guards» et veu a «detour» o «run», fracàs o tornada al punt de respawn, amb una línia de ràdio que ho expliqui.",
+      "Rebaixar doneWhen.hidden de 25 a 15 segons i ajustar l'objectiu de «sweep» («15 segons sense que cap guarda et vegi»).",
+      "Reescriure mar-mw-done perquè no contradigui la patrulla. Per exemple: «Aire al far. I un camí vell que torna a servir: la Kessel ha vist una estela, però no sap per on passa.»",
+      "Ajustar el summary i mar-mw-old al nou plantejament: el far mut com a punt de partida conegut, no com a lloc perdut."
+    ],
+    "semblaA": [
+      "boxed-air",
+      "limp-home",
+      "ghost-beacon",
+      "mule-escort"
+    ],
+    "partida": {
+      "missio": "mute-way",
+      "fase": "detour",
+      "t": 415.8,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 220,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "load",
+          0,
+          220
+        ],
+        [
+          "detour",
+          21.7,
+          220
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Find the mute light with the scanner. Keep clear of the lanterns on the usual route",
+      "prompt": "Scanner ▯▯▯▯▯▯▯▯ · steady"
+    }
+  },
+  "old-cistern": {
+    "originalitat": 3,
+    "dificultat": 4,
+    "dificultatAdequada": false,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 5,
+    "veredicte": "retocar",
+    "resum": "La primera meitat (l'Agulla, la cisterna i l'escolta) és curta, clara i té molt bon to, i el gir final de «no portis cua a casa» és la millor idea de la missió. Tal com està, però, el pilot ha passat més de sis minuts a la fase fosca sense poder aterrar: la condició d'aterrar i alhora estar 10 segons amagat, sense límit ni ajuda, la converteix en un encàrrec massa llarg i encallador.",
+    "puntsForts": [
+      "El gir final és original: el repte no és fugir, és no ensenyar el camí del far. Dona sentit al sigil sense armes.",
+      "La Llavor té personalitat («on hi passa un puny, hi passa ella») i les tres primeres fases s'encadenen bé: l'Agulla en 22 s, l'arribada en 19 s i l'escolta en 12 s, sense ajudes.",
+      "La ràdio té veu pròpia i amable: el «glup», «Ara ets una roca més. Les roques no tenen pressa», i la Mar que prefereix que facis voltes abans que portar la Kessel al far.",
+      "Respecta les normes: no es dispara, amagar-se darrere de roques funciona i la Kessel només patrulla i mira."
+    ],
+    "problemes": [
+      "La fase «dark» no s'ha acabat: hi ha entrat al segon 52,9 i a 421 s encara hi era, amb el missatge «They can see you». Supera de molt els 2–4 minuts previstos. El pilot és maldestre amagant-se, però és un senyal clar.",
+      "La condició {land + hidden:10} demana estar aterrat a la plataforma i alhora fer 10 s que no et veuen. Si les guardes patrullen a prop del far, la plataforma és un lloc exposat i potser no es pot complir mai.",
+      "El respawn de la fase fosca és ferrum-beacon-respawn, que és just el destí: morir és una drecera cap a la plataforma i deixa sense sentit tot el retorn d'amagat.",
+      "Les guardes surten de «vault-guards» (l'Escuma) i de «storm-east». No queda clar que siguin al camí de tornada ni que llevant estigui vigilat, tot i que la Mar diu que les llanternes són a llevant. Tres guardes, a més, són moltes per a un encàrrec curt.",
+      "Apagar el llum no sembla canviar la detecció. Si només és cosmètic, l'objectiu el presenta com si fos la clau.",
+      "No hi ha cap sortida si et van veient: ni límit de temps, ni pista nova, ni guardes que es retirin. Es pot allargar indefinidament.",
+      "La cisterna vella està molt gastada a la tanda: «whistle» hi va amb la Llavor i l'escàner, «leaky-cistern» la mesura 10 s, «three-readings» la mesura 12 s i «storm-pod» passa pel costat. A més, cada missió en diu una cosa diferent (fuga d'aire, aigua que perd, tapada amb roca).",
+      "Petits calcs i encaixos al text: «Confia en el buc, no en el gas» («gas» per accelerador sona a castellanisme), i l'objectiu «Cap guarda t'ha d'haver vist» és poc natural."
+    ],
+    "retocs": [
+      "Partir «dark» en dues fases. Primer «shake», amb doneWhen {hidden:10} lluny del far (o en sortir d'una zona). Després «home», amb doneWhen {land:beacon-pad}, i guardes que no s'acostin al far, o que es retirin (attitude leave) quan es compleix «shake».",
+      "Canviar el respawn de la fase fosca per un punt a la sortida de l'Agulla o a prop de la cisterna, no el far.",
+      "Reduir les guardes a 2 i fer-les sortir totes de la banda de llevant (storm-east o un punt nou entre la cisterna i el far), amb una ruta que deixi roques grosses a la vista.",
+      "Afegir una ajuda per temps: als 90 s de «dark», que la Mar indiqui una roca o un camí («La roca grossa al nord del far: posa-t'hi darrere»). O bé fer que les patrulles tornin cap a la Draga passats 120 s.",
+      "Si el motor ho permet, que el llum apagat redueixi l'abast de detecció de les guardes. Si no, treure del text la idea que el llum és el que t'amaga.",
+      "Unificar la cisterna vella amb la resta de la tanda (o triar un altre lloc), de manera que només una missió la «descobreixi» i les altres hi tornin.",
+      "Text: «Confia en el buc, no en el motor.» Objectiu de «dark»: «Torna al far amb el llum apagat. Abans d'aterrar, que cap guarda no t'hagi vist en els últims 10 segons.»",
+      "Retocar «vet-oc-through»: «Ja hi som» arriba quan encara falta trobar la cisterna. Millor «Som a dins. Mira quin silenci…»."
+    ],
+    "semblaA": [
+      "whistle",
+      "leaky-cistern",
+      "three-readings",
+      "reef-eyes"
+    ],
+    "partida": {
+      "missio": "old-cistern",
+      "fase": "dark",
+      "t": 421.4,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 20,
+      "minHull": 0.4,
+      "morts": 0,
+      "log": [
+        [
+          "needle",
+          0,
+          50
+        ],
+        [
+          "cistern",
+          22.3,
+          50
+        ],
+        [
+          "listen",
+          40.9,
+          50
+        ],
+        [
+          "dark",
+          52.9,
+          50
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Fly back to the Lighthouse with your lights off and land on the pad. No guard can have see",
+      "prompt": "They can see you: put some rocks in between"
+    }
+  },
+  "rock-cloud": {
+    "originalitat": 2,
+    "dificultat": 2,
+    "dificultatAdequada": true,
+    "jugabilitat": 3,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "La primera meitat, acoblar-se a la mànega de la Cantimplora en marxa, repeteix el que fan almenys sis missions de la tanda. La segona meitat té la idea bona, unes guardes que només miren i que has de despistar entre roques, però a la partida s'ha resolt en 10 segons justos: segurament la jugadora ja estava amagada abans que les guardes la veiessin, i aleshores el gir no existeix.",
+    "puntsForts": [
+      "Les guardes que no disparen i només volen saber on va l'aigua són un antagonista nou i molt del to del joc: la Kessel fa nosa, però no fa por.",
+      "La ràdio té gràcia i veu pròpia: «com un peix dins una gerra», «Ja ho sé. Ja ho sé.», les dues guardes que no entenen per què les paguen, «núvol de roca» com a excusa de l'informe.",
+      "La raó de les voltes («estacionar en zona d'extracció») és clara i fa que la mecànica tingui sentit dins del món.",
+      "Respecta les normes: s'entra a la Cantimplora per la mànega, ningú no dispara, i la tensió ve de mirar, no de matar.",
+      "Té una tornada amb sentit: la Mar no vol que la Kessel sàpiga on deixen l'aigua, i això lliga la persecució amb el final."
+    ],
+    "problemes": [
+      "La fase «shake» ha durat 10,1 s (de 110,3 a 120,4): «hidden:10» s'ha complert de seguida, abans que les guardes, que surten del cinturó, arribessin a veure la nau. No s'han sentit les ràdios dels segons 12, 30 i 70, i el gir de la missió ha passat sense que la jugadora se n'adonés.",
+      "La fase «catch» ha durat 87 s, massa per a una primera fase d'un encàrrec curt. A més, «iri-mh-slower» surt al segon 60, quan la jugadora ja deu estar farta.",
+      "«fill» ha trigat 23 s per complir-ne 10: es desacobla amb facilitat, i no hi ha cap avís que el comptador s'ha reiniciat.",
+      "«vet-mh-lights» (segon 5 de «fill») anuncia les dues naus de la Kessel, però no apareixen fins a «shake».",
+      "La pista «Les de l'Escuma, a llevant» envia la jugadora a amagar-se a tocar d'un dipòsit de la Kessel, cosa estranya. Tampoc no hi ha cap destí marcat on hi hagi roques bones per amagar-se.",
+      "«La Iri» i «Aquí la Iri»: en tot el joc és «l'Iri».",
+      "Té massa coses en comú amb la tanda: circling-hose, moving-hose, running-hose, water-on-wing, hand-off i wasp-filter també fan d'una manera o altra «iguala la velocitat de la Cantimplora i acobla't»."
+    ],
+    "retocs": [
+      "Fer que «shake» comenci quan les guardes ja t'han vist: posar-hi abans una fase curta amb «doneWhen: seen», o fer que l'onada surti de «cantimplora» o de «ferrum-beacon», a prop de la jugadora, en lloc de «ferrum-belt». Així el comptador de 10 s només corre després d'haver estat vista.",
+      "Escurçar «catch»: abaixar «radius» de 220 a uns 160, o fer començar la jugadora més a prop de la trajectòria. Avançar «iri-mh-slower» al segon 35.",
+      "Fer que «fill» no reiniciï el comptador del tot quan et desacobles un instant, o afegir-hi una ràdio de l'Iri quan passi («T'has deixat anar! Torna-hi, que la clau és oberta.»).",
+      "Fer sortir les guardes durant «fill» (amb «attitude: watch»), o canviar «vet-mh-lights» perquè no les anunciï abans d'hora.",
+      "Canviar la pista de la Vet: «Les roques grosses de llevant, cap a la cisterna vella, et taparan bé», i marcar-hi un punt de referència.",
+      "Canviar «La Iri t'omple els dipòsits» per «L'Iri t'omple els dipòsits», i «Aquí la Iri» per «Aquí l'Iri».",
+      "Per decidir quina missió de la Cantimplora en marxa entra al joc, quedar-se'n només una. Si es queda aquesta, que l'acoblament sigui breu i la persecució sigui el cor de la missió."
+    ],
+    "semblaA": [
+      "circling-hose",
+      "moving-hose",
+      "running-hose",
+      "water-on-wing",
+      "hand-off",
+      "wasp-filter",
+      "empty-mule"
+    ],
+    "partida": {
+      "missio": "rock-cloud",
+      "fase": "home",
+      "t": 174.4,
+      "done": true,
+      "completed": true,
+      "state": "game",
+      "hull": 140,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "catch",
+          0,
+          140
+        ],
+        [
+          "fill",
+          86.9,
+          140
+        ],
+        [
+          "shake",
+          110.3,
+          140
+        ],
+        [
+          "home",
+          120.4,
+          140
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Nobody's following you now: land on the Lighthouse pad",
+      "prompt": "On the pad"
+    }
+  },
+  "open-lane": {
+    "originalitat": 2,
+    "dificultat": 4,
+    "dificultatAdequada": false,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "Encadena tres coses: obrir el carril a poc a poc, arrossegar el tap de la Kessel i tornar d'amagat. El conjunt té una lògica bonica (la Kessel ve a buscar qui li ha tret el tap), però les tres primeres fases ja es fan en altres missions i l'última s'encalla: el pilot automàtic hi ha estat més de cinc minuts sense acabar-la, i les guardes surten just de la zona on cal arribar.",
+    "puntsForts": [
+      "Té causa i efecte: treus el tap, la Kessel se n'adona per ràdio («Mogut? Pesava vint tones») i la tornada canvia de to.",
+      "Fa servir bé l'Escarabat: el cable fort per al buc i la lentitud com a problema a l'hora d'amagar-se.",
+      "La ràdio té veu: la Bru («sola m'avorreixo», «Ni per sobre ni per sota»), la Vet pràctica, les guardes amb to de feina i sense maldat.",
+      "Les tres primeres fases flueixen bé a la partida: anells a 31 s, remolc en 16 s, comboi en 62 s, sense danys ni ajudes."
+    ],
+    "problemes": [
+      "La fase «home» és pràcticament bloquejada. La primera onada surt de «rovell-path», que és a tocar de Rovell (el remolc fins a «station-near» només ha durat 16 s). Les guardes patrullen la zona on has d'estar 5 s sense que et vegin. El pilot ha passat 306 s a la fase sense rebre cap dany i no l'ha acabada.",
+      "El buc és a «rovell-path», el lloc de presentació, i hi és visible des del principi. La Vet crida «Para! Hi ha un buc» quan ja has passat tres anells, i després l'arrossegues enrere fins a l'estació: el tap no sembla ser al carril que obres.",
+      "El remolc dura 16 s, i la ràdio «vet-ol-heavy» (at 20) no sona mai.",
+      "La fase del comboi és passiva: només cal seguir la Mula durant un minut, sense res a fer ni cap condició de quedar-s'hi a prop.",
+      "Repeteix massa elements coneguts: la Mula de la Bru cap al far amb la Kessel al mig, remolcar amb l'Escarabat fins a Rovell, i un Trencalòs vell al cinturó (igual que «salvage», de la mateixa tanda).",
+      "Amb la tornada d'amagat, l'encàrrec supera els 4–7 minuts previstos. Una tornada sigil·losa i llarga amb una nau lenta és massa per a un encàrrec curt."
+    ],
+    "retocs": [
+      "A «home», canvia la sortida de la primera onada de «rovell-path» a un punt del mig del camí (per exemple «mule-guards» o un lloc de roques entre el far i Rovell). Que les guardes vigilin el carril i els seus costats, no l'entrada de l'estació.",
+      "Afluixa la condició final: doneWhen {zone: station-near} més «hidden: 3», o comprova l'amagatall en un punt de pas a mig camí en lloc de fer-ho a l'arribada.",
+      "Posa el buc en un lloc del carril «mule-run» entre el tercer i el quart anell, no a «rovell-path». Així el «Para!» de la Vet té sentit i el remolc fins a Rovell és prou llarg perquè l'esforç es noti.",
+      "Mou la ràdio «vet-ol-heavy» a at: 8, o fes-la dependre de la distància.",
+      "Dona feina a la fase del comboi: per exemple, que doneWhen exigeixi quedar-se a prop de la Mula, o que surti una peça solta al carril que s'hagi de recollir abans que hi arribi la Bru.",
+      "Perquè no es confongui amb «salvage», canvia el buc per una cosa clarament de la Kessel (una barcassa o un tap de roca amb balisa), o explica a la ràdio per què hi ha un Trencalòs.",
+      "Objectiu «sound»: «Vola el carril…» sona a calc. Millor: «Recorre el carril per davant de la Mula, al seu pas: passa els tres primers anells a menys de 45 m/s».",
+      "Objectiu «home»: més clar així: «Torna a Rovell per les roques, sense que les llanternes et vegin. Quan hi siguis, aguanta 5 segons sense que ningú et miri».",
+      "Escurça la tornada o fes que surti des d'un punt intermedi, perquè l'encàrrec quedi dins dels 7 minuts."
+    ],
+    "semblaA": [
+      "mule-escort",
+      "tank",
+      "salvage",
+      "mute-way"
+    ],
+    "partida": {
+      "missio": "open-lane",
+      "fase": "home",
+      "t": 416,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 200,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "sound",
+          0,
+          200
+        ],
+        [
+          "haul",
+          31.1,
+          200
+        ],
+        [
+          "convoy",
+          47.1,
+          200
+        ],
+        [
+          "home",
+          109.6,
+          200
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Get back to Rust without the lanterns seeing you: arrive with 5 seconds clear of anyone",
+      "prompt": null
+    }
+  },
+  "salvage": {
+    "originalitat": 3,
+    "dificultat": 2,
+    "dificultatAdequada": false,
+    "jugabilitat": 3,
+    "textos": 4,
+    "encaix": 5,
+    "veredicte": "retocar",
+    "resum": "La idea de dues guardes educades que t'enganxen com a testimonis i que has de perdre amb un buc que gira com una porta és bona i molt del to del joc. A la partida, però, el gir central no ha funcionat: el pilot automàtic, que s'amaga malament, ha complert els 20 segons amagat al segon 22 de la fase, i la missió s'ha acabat en 96 segons quan n'ha de durar entre 3 i 6 minuts.",
+    "puntsForts": [
+      "El gir és fresc: una escorta enemiga que no dispara i vol ser testimoni, en lloc d'una patrulla que caça.",
+      "Encaixa molt bé amb el món: la Kessel és burocràtica i no malvada («aquest buc flota en aire de la Kessel», «...Per escrit.»), i ningú dispara primer.",
+      "Les fases s'encadenen netament, amb un buc al cable que condiciona tot el vol (perdre guardes i passar llanternes remolcant).",
+      "La ràdio té gràcia i veu de gent que treballa: «Ara som drapaires», «ho diu la porta tancada», «li canvio l'oli»."
+    ],
+    "problemes": [
+      "La fase «shake» no fa el que promet. Ha durat 22 segons, just 2 de l'onada més 20 amagat: sembla que el comptador «hidden» corre abans que les guardes t'hagin vist, o que l'actitud «watch» no les fa seguir de debò. No s'ha hagut de perdre ningú.",
+      "És massa curta: 96 segons en total, lluny dels 3–6 minuts declarats, i amb el buc mínim al 100%. En la pràctica és un remolc fàcil.",
+      "Les fases «find» i «hook» s'acaben al mateix instant (25,2 s). Sembla que l'enganxada és automàtica i l'objectiu «Enganxa… (E)» no es veu mai.",
+      "S'assembla molt a «tank»: remolc amb l'Escarabat fins a Rovell amb la Kessel patrullant. També s'assembla a «dark-tow» de la mateixa tanda, que remolca un altre Trencalòs que la Kessel vol per a ella. Totes dues no poden entrar.",
+      "Els llocs no lliguen. El buc és a «old-valve», a ponent del far, però la Vet diu que les roques per amagar-se són «entre el far i Rovell», sense cap zona marcada. A més, les guardes surten d'«old-valve-zone», on ja és la jugadora.",
+      "«control-sv-hello» no sona a control d'estació (és més aviat una frase d'introducció), i «Guarda del control» confon: quin control?"
+    ],
+    "retocs": [
+      "Fes que el comptador de «hidden» només comenci quan les guardes ja t'han vist i et segueixen. Si el motor ho permet, afegeix una condició de distància mínima a les guardes (per exemple, més de 300 m). Fes servir una actitud de seguiment («follow»/«tail») en lloc de «watch».",
+      "Fes sortir les guardes a «at»:0, al costat del buc, i deixa «hidden» a 20 només si el comptador es reinicia quan et tornen a veure. Afegeix una zona de roques grosses com a destí suggerit de la fase «shake».",
+      "Revisa que «hook» demani E de debò, i no que s'enganxi en entrar a la zona.",
+      "Ajusta «minutes» a [2,4] o allarga el camí de tornada (més passos de llanterna a «home», o el buc més lluny), perquè el temps real quadri.",
+      "Canvia «vet-sv-rocks» perquè digui on són les roques respecte del buc, per exemple: «Les roques grosses són aquí mateix, a ponent del far. Fes-hi voltes fins que ningú et vegi: 20 segons».",
+      "Canvia «ga-sv-follow» per «Guarda de la Kessel. Seguim la nau del remolc. Distància curta, com diu el contracte.»",
+      "Passa «control-sv-hello» a la Vet o reescriu-lo com a control: «Rovell a {callsign}: la Confraria té dos Trencalossos que volen. Porta'ns el tercer.»",
+      "Tria entre «salvage» i «dark-tow». Si queden totes dues, canvia el buc d'aquesta (per exemple, una Bessona vella o una grua de miners) perquè no repeteixin el Trencalòs."
+    ],
+    "semblaA": [
+      "tank",
+      "dark-tow"
+    ],
+    "partida": {
+      "missio": "salvage",
+      "fase": "home",
+      "t": 95.8,
+      "done": true,
+      "completed": true,
+      "state": "game",
+      "hull": 200,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "find",
+          0,
+          200
+        ],
+        [
+          "hook",
+          25.2,
+          200
+        ],
+        [
+          "shake",
+          25.2,
+          200
+        ],
+        [
+          "home",
+          47.2,
+          200
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Job done. Head back to a station and land on the pad to get paid. Tab for the map; C to cr",
+      "prompt": "On the pad"
+    }
+  },
+  "running-hose": {
+    "originalitat": 2,
+    "dificultat": 2,
+    "dificultatAdequada": true,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "La llançadora entre la Cantimplora que gira i les plataformes del moll té una bona lliçó: tallar-li l'arc en lloc de perseguir-la. Però el pilot automàtic s'ha quedat 370 s aturat a la plataforma 1 sense tornar a la mànega, l'últim viatge no té gens de tensió, i la tanda ja va plena de «Cantimplora que no s'atura»: fins i tot n'hi ha una altra amb el mateix títol.",
+    "puntsForts": [
+      "El consell de la Vet («talla-li el cercle i espera-la») converteix el moviment de la nau en una habilitat que s'aprèn i que es nota en el segon i el tercer acoblament.",
+      "El canvi de ritme del final és una bona idea: bodega plena, sense turbo i aterratge suau (speed 6) amb un rellotge en marxa.",
+      "Ràdio amb veu pròpia i amable: la Iri marejada de tant girar, «sembla una sínia», els tomàquets, la Vet que diu que no el saludi. És molt de gent que treballa.",
+      "La Kessel apareix com a burocràcia (segell, inspector que pren nota) i no com a monstre, que és el to que toca."
+    ],
+    "problemes": [
+      "El pilot automàtic ha fet el primer cicle en 46 s i després s'ha quedat aterrat a moll7-pad1 fins al segon 415, amb el missatge «W to take off». Cal comprovar que la fase dock que ve just després d'un land funciona: si la nau es queda enganxada a la plataforma o el destí de la Cantimplora no s'activa, la missió queda tallada.",
+      "Els tres viatges són gairebé el mateix cicle: acobla't i aterra, dues vegades iguals. El segon no afegeix res de nou.",
+      "El límit de 90 s amb maxSpeed 30 és molt generós si la Cantimplora gira a 180 m del moll: el trajecte dura uns 10–20 s. L'avís dels 45 s arriba quan ja fa estona que has aterrat, i la pressa del títol no es nota mai.",
+      "La guarda «watch» és decorativa: no canvia res del que fa la jugadora. A més, una guard-sentry que veu i no dispara contradiu la norma del món (les guardes disparen si et veuen), encara que la Vet ho expliqui.",
+      "Hi ha una contradicció a moll-rh-late: diu «aterra igualment… avui no et puc pagar», però l'únic mèrit es dona a l'onEnd general. No queda clar si passar-se del límit fa fallar la missió o només et treu la paga.",
+      "El títol «La mànega que no para» és idèntic al de moving-hose de la mateixa tanda, i la premissa (la Cantimplora no es pot aturar i fa voltes) es repeteix a circling-hose, moving-hose, water-on-wing, wasp-filter, empty-mule, hand-off i rock-cloud.",
+      "La nau del JSON és classes:[\"gull\"], però el text parla de la Bessona. Cal comprovar que són la mateixa nau."
+    ],
+    "retocs": [
+      "Arreglar o verificar la transició de first-drop a second-fill. Si cal, afegir un pas explícit d'enlairament o un destí visible a la Cantimplora en començar la fase, i tornar-la a passar pel pilot automàtic.",
+      "Fer que cada viatge sigui diferent. Per exemple: al segon, la Cantimplora obre el radi a 260 o va a speed 14, perquè tallar l'arc costi més. O eliminar el segon viatge i deixar-ne dos.",
+      "Ajustar el límit de last-drop al temps real del trajecte, entre 30 i 40 s amb maxSpeed 30, i moure moll-rh-hurry a la meitat amb el text corresponent («tanca d'aquí a 15 segons!»).",
+      "Canviar la guard-sentry per una nau d'inspecció de la Kessel sense armes (o un dron de registre). Encara millor si té pes de joc: si et veu acoblada més de X segons, la Kessel «en pren nota» i la paga baixa, o amagar-se darrere la Cantimplora mentre omples.",
+      "Aclarir el fracàs: o el límit fa fallar la missió (i moll-rh-late diu «torna-hi»), o la paga es condiciona a l'èxit dins del temps i el text ho diu igual.",
+      "Canviar el títol. Per exemple: «Tres cisternes», «La sínia» o «Aigua per als tomàquets».",
+      "Cal posar el nom de la nau igual al JSON i al text, i escriure «soc» en lloc de «Sóc» a iri-rh-hello (normativa actual).",
+      "Si entra al joc, triar només una o dues missions de la família «Cantimplora que gira» i descartar o reconvertir les altres."
+    ],
+    "semblaA": [
+      "moving-hose",
+      "circling-hose",
+      "water-on-wing",
+      "wasp-filter",
+      "empty-mule",
+      "hand-off",
+      "rock-cloud"
+    ],
+    "partida": {
+      "missio": "running-hose",
+      "fase": "second-fill",
+      "t": 415.8,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 100,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "first-fill",
+          0,
+          100
+        ],
+        [
+          "first-drop",
+          26.4,
+          100
+        ],
+        [
+          "second-fill",
+          45.8,
+          100
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Back to the Cantimplora's hose: 6 more seconds",
+      "prompt": "On the pad · W to take off"
+    }
+  },
+  "sleeping-checkpoint": {
+    "originalitat": 2,
+    "dificultat": 4,
+    "dificultatAdequada": false,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 3,
+    "veredicte": "retocar",
+    "resum": "La idea és simpàtica: adormir un control amb el fibló perquè la Mula passi i després caçar el relleu abans que la vegi. Però repeteix «sting» i «mule-escort», els textos diuen que les guardes no disparen quan el motor les fa disparar (10 morts i encallat a la fase del fibló), i el viatge inicial és massa llarg per a un encàrrec.",
+    "puntsForts": [
+      "La veu és bona: les guardes enfadades però inofensives («Algú ha vist passar una vespa?», «res a declarar. Res de res.») i la Bru amb la Mula («dues velocitats: a poc a poc i parada») tenen el to amable i de feina del joc.",
+      "Respecta la norma de no matar: el fibló només apaga motors i ningú no surt ferit.",
+      "El gir del relleu que arriba d'hora canvia l'objectiu a mitja missió i obliga a triar entre picar-lo o fer-se veure."
+    ],
+    "problemes": [
+      "Contradicció greu amb el motor i amb les normes del món: l'objectiu («No disparen»), la Vet («si en tens una al morro... només mira») i Rovell («no disparen si no els en dones motiu») diuen que les guardes no disparen. A la partida, el pilot ha mort 10 vegades a la fase «sting» i no l'ha passada en 300 s. Les guardes disparen si et veuen, i el text porta la jugadora a anar-hi de cara.",
+      "El fibló apaga els motors només uns segons (ho diu «sting»). Si «stunned:3» vol dir les tres alhora, la fase és molt exigent. A més, a la fase «pass» les guardes del control es desperten mentre la Mula hi passa a throttle 0.45 i la poden «veure», cosa que fa fallar la missió injustament.",
+      "onFail torna a «pass», però no és clar que les tres guardes del control tornin a estar adormides: en un reintent, la Mula pot ser vista per guardes que el text dona per neutralitzades.",
+      "El viatge de Moll 7 al far ja ocupa 123 s, i encara venen el fibló, l'escorta lenta i el retorn a Rovell. Els «minutes» [4,7] no són realistes, i és massa llarg per a un encàrrec d'un mèrit.",
+      "El relleu surt de «limp-guards», un punt d'una altra missió. Cal comprovar que sigui a la ruta «mule-back», entre el control i Rovell. Si no, l'avís de la Vet («per la banda de Rovell») no quadra amb el que es veu.",
+      "«Fes-te veure tu i allunya'l» depèn que el motor faci que el relleu persegueixi la jugadora en lloc de seguir cap a la Mula. Si no, és una promesa falsa.",
+      "S'assembla massa a «sting» (Vespa i fibló contra guardes al far) i a «mule-escort» (la Mula de la Bru passa una patrulla sense que la vegin). A la tanda, «open-lane» i «mute-way» també porten la Mula de la Bru entre Rovell i el far evitant la Kessel."
+    ],
+    "retocs": [
+      "Canviar els textos sobre les guardes. A l'objectiu de «sting»: «Deixa sense motors les tres guardes del control amb el fibló. Si et veuen de cara, disparen: entra-hi per l'esquena, des de darrere de les roques». A «vet-cp-close»: «Una per una, i per l'esquena. Si una et mira, amaga't darrere d'una roca i torna-hi». Treure «no disparen si no els en dones motiu» de «control-cp-ctl».",
+      "Fer el fibló compatible amb la durada del motor. O bé «doneWhen» compta guardes picades almenys un cop i no les tres alhora, o bé la fase «pass» comença amb un avís curt («Tens poca estona abans que tornin a engegar, Bru, ara!»). Les tres guardes del control no han de poder fer fallar la Mula mentre siguin «a la deriva».",
+      "Al reintent («backTo»), tornar a «sting» o garantir que les guardes del control queden aturades. Si no, l'«onFail» de «pass» castiga dues vegades.",
+      "Escurçar el viatge: començar ja al costat del far (start a «ferrum-beacon» o a prop de «mule-end») i treure la fase «travel», o almenys apujar els «minutes» a [7,11] i baixar «length» a «medium» de debò traient la fase «home». Es pot acabar quan la Mula arriba a Rovell.",
+      "Fer sortir el relleu d'un punt a la ruta «mule-back», entre el control i Rovell, en lloc de «limp-guards». Comprovar que hi hagi roques on amagar-se per poder-lo picar per l'esquena.",
+      "Si el motor no fa que el relleu persegueixi qui veu, treure «o fes-te veure tu i allunya'l» de l'objectiu i «I si no hi arribes, que et vegin a tu» de «vet-cp-relief».",
+      "«ga-cp-engine»: canviar «m'he quedat a les fosques» per «m'he quedat sense motor». «A les fosques» vol dir sense llum.",
+      "Per allunyar-la de «sting» i «mule-escort», donar més pes al que és propi: per exemple, que la Bru hagi de passar entre les guardes adormides (anells o un pas estret entre elles) mentre la jugadora vigila que no es despertin, i no repetir l'esquema «adorm guardes i escorta»."
+    ],
+    "semblaA": [
+      "sting",
+      "mule-escort",
+      "open-lane",
+      "mute-way"
+    ],
+    "partida": {
+      "missio": "sleeping-checkpoint",
+      "fase": "sting",
+      "t": 420.4,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 0,
+      "minHull": 0.13,
+      "morts": 10,
+      "log": [
+        [
+          "travel",
+          0,
+          80
+        ],
+        [
+          "sting",
+          122.9,
+          80
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Cut the engines of the three checkpoint guards with the sting. They won't shoot: get close",
+      "prompt": null
+    }
+  },
+  "slow-hurry": {
+    "originalitat": 2,
+    "dificultat": 3,
+    "dificultatAdequada": true,
+    "jugabilitat": 3,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "El far que s'apaga a cada minut és un rellotge visible i bonic, i acoblar una Tortuga lenta a una Cantimplora que gira és un gir ben pensat. Però la Cantimplora que fa voltes per no pagar multa ja surt en mitja tanda, el trajecte és llarg i sense res a fer, i no s'explica per què la Tortuga no porta l'aigua directament al far.",
+    "puntsForts": [
+      "El far que perd llum a cada minut fa de rellotge dins del món, sense haver de mirar el comptador. Les voltes de clau de la Mar tenen molta veu.",
+      "El final contrasta bé amb la resta: després de córrer amb una nau pesada, cal anar a poc a poc per encertar la mànega. El consell de la Vet («deixa que la mànega vingui a tu») ensenya a fer-ho sense trencar el to.",
+      "El pilot l'ha acabada sense morts, amb el buc intacte i en 254 s, dins dels 4–7 minuts previstos. Les fases s'encadenen bé.",
+      "La ràdio és amable i té humor: «Una Tortuga quieta, sí, existeix», la Vet tapant la Mar amb les càpsules. La Kessel hi surt burocràtica, no malvada."
+    ],
+    "problemes": [
+      "La Cantimplora que fa voltes perquè la Kessel multa qui s'atura és el recurs més repetit de la tanda (circling-hose, moving-hose, running-hose, water-on-wing, empty-mule, hand-off, rock-cloud). Aquí és el gir final i ja no sorprèn.",
+      "No s'explica per què la Tortuga passa l'aigua a la Cantimplora en lloc de portar-la al far. A més, en altres missions la Cantimplora ja va plena d'aigua per al far.",
+      "El límit de 300 s és massa generós: el pilot ha arribat en uns 155 s i només ha vist dues de les quatre baixades de llum. El rellotge, que és la gràcia, gairebé no pressiona.",
+      "El trajecte són més de dos minuts de vol recte sense res a fer, a part del turbo.",
+      "Al principi de l'acoblament hi ha hagut una ajuda (s. 185, 5 s després d'entrar a la fase). Segurament la Tortuga arriba a la zona en mal angle o topa amb la Cantimplora.",
+      "mar-sh-late diu «Porta l'aigua igualment», però la missió falla i envia al tauler. Les dues coses es contradiuen.",
+      "Errors de català: «Sóc» (ara «Soc»), «tot dues coses» (és «totes dues») i «Ho porto al far», que és confús."
+    ],
+    "retocs": [
+      "Escurçar el límit de «haul» a 210–220 s i passar les baixades de llum a s. 45, 90, 135 i 180, perquè el far s'apagui de debò mentre la jugadora encara vola. Moure mar-sh-dim4 al darrer tram i canviar-ne el text perquè digui el temps real que queda.",
+      "Justificar el relleu amb la norma del món. Per exemple, afegir a mar-sh-hurry o al resum: «La Tortuga no cap a la plataforma del far: la Cantimplora farà de pont i me la portarà a dins.»",
+      "Treure la repetició de la multa, o almenys canviar-ne el motiu. Per exemple: la Cantimplora va tan plena que, si frena, no torna a arrencar. Si es manté kessel-sh-fine, situar-la «al cinturó» i no «al costat del far».",
+      "Posar la Cantimplora en una òrbita més oberta (radius 180–200) o fer que la fase «dock» comenci en una zona que no doni ni a la mànega ni al buc, per evitar l'encallada inicial.",
+      "Afegir algun element al trajecte, com dos o tres anells de corredor o un tram de roques on calgui frenar la Tortuga, perquè no siguin dos minuts plans.",
+      "mar-sh-late: «Massa tard: he hagut d'apagar-lo. El tornarem a encendre, però avui no et puc pagar. Torna-ho a provar des del tauler.»",
+      "Al resum i als objectius, escriure «cinc minuts» i «dos minuts» en lloc de «300 segons» i «120 segons», que sona més natural.",
+      "iri-sh-here: «Soc» en lloc de «Sóc». iri-sh-full: «Ara la porto al far» en lloc de «Ho porto al far».",
+      "vet-sh-done: «A poc a poc i de pressa. I totes dues coses, ben fetes.»",
+      "iri-sh-steady: canviar «no tiris!» per «no acceleris!» o «no empenyis!», perquè s'entengui que parla de la palanca."
+    ],
+    "semblaA": [
+      "tortoise-air",
+      "running-hose",
+      "moving-hose",
+      "circling-hose",
+      "water-on-wing",
+      "empty-mule",
+      "hand-off",
+      "rock-cloud"
+    ],
+    "partida": {
+      "missio": "slow-hurry",
+      "fase": "dock",
+      "t": 254.1,
+      "done": true,
+      "completed": true,
+      "state": "game",
+      "hull": 520,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "fill",
+          0,
+          520
+        ],
+        [
+          "haul",
+          25,
+          520
+        ],
+        [
+          "dock",
+          179.6,
+          520
+        ]
+      ],
+      "ajudes": [
+        [
+          "dock",
+          185
+        ]
+      ],
+      "obj": "The Cantimplora is circling: get your nose into the hose and hold it for 20 seconds (you h",
+      "prompt": null
+    }
+  },
+  "storm-eye": {
+    "originalitat": 2,
+    "dificultat": 3,
+    "dificultatAdequada": true,
+    "jugabilitat": 3,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "Una feina de reconeixement ben lligada: dues mesures, una amb patrulla, i un acoblament en vol que obliga la nau més ràpida a anar a poc a poc. La idea de la Falzia que ha d'aprendre a frenar és bona, però el rellotge de 90 segons no s'ha complert a la partida, l'acoblament no té cap motiu sòlid i les peces es repeteixen molt amb la resta de la tanda.",
+    "puntsForts": [
+      "El contrast de la nau més ràpida que ha d'aguantar quieta i després igualar la velocitat dona un fil d'aprenentatge clar, i la ràdio de la Vet el fa explícit sense sermonejar.",
+      "La patrulla humanitzada («Aquí dins no s'hi veu ni la meva llanterna») encaixa amb el to: la Kessel és gent que treballa, i també es queixa.",
+      "Fases que s'encadenen bé: llevant, ponent, mànega i casa. El retreatAll a la mànega evita que les guardes embrutin l'acoblament.",
+      "Durada de 212 s, dins de [3,5] minuts. El pilot no ha mort, no ha perdut buc i no ha necessitat cap ajuda."
+    ],
+    "problemes": [
+      "La fase «hose» va del segon 39 al 171,5: són 132 s, amb un límit de 90. O el límit no s'aplica o no fa fallar la missió, i aleshores la ràdio «iri-ue-late» («Me'n vaig… torna-hi des del tauler») menteix. Cal comprovar-ho al motor abans que entri al joc.",
+      "El motiu de l'acoblament no s'aguanta. La Mar ja sap el resultat («La de ponent es mou») i el pot dir per ràdio, així que no queda clar per què l'Iri «necessita les lectures» per la mànega. Omplir el dipòsit és una excusa: el combustible no és cap mecànica del joc.",
+      "No hi ha cap nuvolada de pols entre les coses que el motor sap fer. La mesura és quedar-se en un punt, i textos com «encara que no hi vegis ni el morro» o «la pols no avisa de les roques» prometen una cosa que potser no es veu.",
+      "La wave surt «from deaf-capsule», el mateix punt on s'ha de mesurar. La jugadora hi arriba i troba les guardes a sobre, en lloc de veure-les fer voltes i triar el moment com diu la Mar. El pilot l'ha fet en 22 s, cosa que fa pensar que la patrulla gairebé no compta.",
+      "«Sóc la Iri»: al joc és «l'Iri». Posar l'Iri dins la Cantimplora tampoc lliga amb que l'Iri i la Vet volen amb la jugadora.",
+      "El locutor «gb» («El pont») no s'identifica, i la frase «Doncs a nosaltres també» queda coixa.",
+      "Repetició forta: la Cantimplora que fa voltes i no pot parar surt en vuit missions de la tanda, la tempesta de pols prop de la cisterna vella ja és a storm-pod, i les mesures a la cisterna vella i al far mut ja són a three-readings."
+    ],
+    "retocs": [
+      "Arreglar o verificar el límit: si passen els 90 s sense acoblar-se, la missió ha de fallar (o tornar a començar la fase) i ha de sonar «iri-ue-late». Com que el període de la Cantimplora és d'uns 77 s (radi 220, velocitat 18), un límit de 100–110 s seria més just si l'aproximació és des de lluny.",
+      "Donar a l'acoblament un motiu físic. Per exemple: els instruments de la Falzia omplen un filtre de mostra de pols que s'ha de passar per la mànega perquè la Vet o la Juana l'analitzin a la Cantimplora, i la Mar no pot saber el resultat fins aleshores. Canviar «mar-ue-west» perquè digui que les mostres s'han d'analitzar, i treure «vet-ue-tank» o tornar-lo a escriure sense parlar de dipòsit.",
+      "Moure el «from» de la wave a un punt proper, no al mateix lloc de mesura, o retardar-la uns segons (at: 0 → after arrival), perquè les guardes ja facin voltes quan s'hi arriba i amagar-se tingui sentit.",
+      "Si el motor no fa pols, rebaixar els textos visuals: «la pols no avisa de les roques» → «a dins, a poc a poc: hi ha roques que no surten al mapa», i treure «encara que no hi vegis ni el morro».",
+      "«sóc la Iri» → «sóc l'Iri». Si es vol coherència, posar-hi una altra veu a la Cantimplora (la Juana) i deixar l'Iri volant amb la jugadora.",
+      "«gb-ue-chat»: identificar-lo («Patrulla 4.») i fer més clara la frase: «El pont diu que la pols amaga coses. Doncs que vingui el pont a buscar-les.»",
+      "Objectiu «hose»: «abans de 90 segons» → «en menys de 90 segons».",
+      "Per diferenciar-la de storm-pod i three-readings, canviar un dels dos llocs de mesura (que no sigui la cisterna vella) o fer que la segona nuvolada es mogui de debò, amb un punt de mesura que es desplaça."
+    ],
+    "semblaA": [
+      "storm-pod",
+      "three-readings",
+      "hand-off",
+      "moving-hose",
+      "water-on-wing",
+      "circling-hose"
+    ],
+    "partida": {
+      "missio": "storm-eye",
+      "fase": "home",
+      "t": 212.5,
+      "done": true,
+      "completed": true,
+      "state": "game",
+      "hull": 70,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "east",
+          0,
+          70
+        ],
+        [
+          "west",
+          17.1,
+          70
+        ],
+        [
+          "hose",
+          39,
+          70
+        ],
+        [
+          "home",
+          171.5,
+          70
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Return to the Lighthouse and land on the pad",
+      "prompt": "On the pad"
+    }
+  },
+  "storm-pod": {
+    "originalitat": 3,
+    "dificultat": 2,
+    "dificultatAdequada": true,
+    "jugabilitat": 3,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "La idea és bona: una cerca a cegues dins la tempesta que acaba en un dilema amb un pilot de la Kessel perdut. És humana i encaixa amb el to del joc. El problema és que la decisió està desequilibrada i el camí jugat ha estat massa curt perquè l'amagatall pesi; a més, repeteix la tempesta, la cisterna vella i l'escàner, que la tanda ja fa servir molt.",
+    "puntsForts": [
+      "El gir és bonic: la crida és d'un pilot de la Kessel. Ajudar-lo i tornar-lo a casa dona una Kessel amb cara (la patrulla 5 que pregunta «I si no torna?», el «avui no t'hem vist»), i no un monstre.",
+      "Ni disparem ni destruïm res. Els dos camins són d'ajudar, i cadascun té un final diferent i una ràdio pròpia.",
+      "El joc del llum està ben pensat: encès per veure-hi a la tempesta, apagat per amagar-se de les llanternes. Al camí de l'entrega, Mar tanca la missió amb el llum que encara has d'apagar.",
+      "Les veus són vives i sonen naturals: «Tant me fa: respira.», «No veig ni el morro», «No ho diré al pont. Però me'n recordaré.»",
+      "El pilot automàtic l'ha acabada sense ajudes ni danys, i les fases s'encadenen bé."
+    ],
+    "problemes": [
+      "La decisió no està equilibrada. L'entrega és segura (la patrulla té actitud «watch» i promet no disparar) i torna el guarda als seus, que el busquen. L'opció «Al far» és més difícil i moralment més tèrbola: te l'endús sense que ell ho hagi demanat, i ell mateix diu que semblarà un segrest. Res no explica per què l'hauries de triar.",
+      "El camí «home» ha durat uns 26 s (83,7 → 110). La segona onada surt als 25 s, quan ja gairebé ets al far, i la tercera ràdio (als 35 s) no arriba a sonar. Amb el turbo que torna i el remolc sense límit, l'amagatall gairebé no existeix.",
+      "El camí «handover» no s'ha provat. A més, el «No corris» de la Vet no té cap efecte al motor: ni hi ha límit de velocitat ni passa res si vas de pressa.",
+      "La cerca és poc cega. La presentació i l'orientació d'inici apunten a la cisterna vella, i als 75 s la Mar diu exactament on és la càpsula. L'escàner gairebé no fa falta.",
+      "La tanda ja va carregada de cisterna vella, de tempesta a llevant (storm-eye) i de càpsula trobada amb escàner (deaf-capsule). La part de demanar ajuda i decidir què fas amb algú de la Kessel recorda molt «Sis».",
+      "«Martell dotze» presenta una nau tripulada de la Kessel amb un nom nou. Cal comprovar que no xoca amb la idea que les guardes són màquines.",
+      "Al resum, «troba-la amb l'escàner i enganxa-la» es refereix a «la crida» i no a la càpsula. A més, «a cegues amb el llum de la Vet» es contradiu.",
+      "«Porto el llum de mà» no s'entén en una nau: un llum de mà no il·lumina la tempesta. La ràdio d'inici (vet-sp-ready) i la primera de la cerca (vet-sp-storm) diuen el mateix una darrere l'altra.",
+      "«Logo de la Kessel» és col·loquial i trenca una mica el registre."
+    ],
+    "retocs": [
+      "Donar un motiu real a l'opció del far. Per exemple, que el guarda digui que si torna sense el Martell li treuen el contracte o el sou d'aire («Si torno sense la nau, m'ho cobraran en aire»), o que demani ell mateix no tornar. Així «Al far» és triar-lo a ell, i no endur-se'l.",
+      "Al camí «home», mantenir un límit de velocitat mentre remolques (breakdown maxSpeed ~60, «el cable no aguanta el turbo») o avançar les onades (at 3 i at 12, amb «from» sobre el camí de tornada). Així les patrulles es creuen de debò amb la ruta i calen les roques.",
+      "Al camí «handover», afegir breakdown maxSpeed ~40 («No corris») o fer que la patrulla passi a «patrol» si superes una velocitat. Provar aquest camí amb el pilot automàtic.",
+      "Moure la càpsula fora de la cisterna vella, a un punt del cor de la tempesta (p. ex. «storm-east»). Treure «facing»/«presentation» de la cisterna, i fer que la pista de la Mar sigui més vaga («ve de llevant, endins de la pols») o que arribi més tard (at 100).",
+      "Al resum: «Entra-hi a poc a poc, amb el llum de la Vet encès, troba la càpsula amb l'escàner i enganxa-la.»",
+      "vet-sp-ready: «Engego el llum gros de proa: amb aquesta pols, no veurem res.» I a vet-sp-storm treure la repetició: «No veig ni el morro. El que veus, ho veus pel llum.»",
+      "vet-sp-found: «…amb l'emblema de la Kessel.»",
+      "Afegir textos a «show» per als valors de l'estat (lighthouse: «Ha sopat al far»; patrol: «Ha tornat amb la seva patrulla»)."
+    ],
+    "semblaA": [
+      "storm-eye",
+      "deaf-capsule",
+      "sis"
+    ],
+    "partida": {
+      "missio": "storm-pod",
+      "fase": "home",
+      "t": 110,
+      "done": true,
+      "completed": true,
+      "state": "game",
+      "hull": 100,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "search",
+          0,
+          100
+        ],
+        [
+          "decide",
+          66,
+          100
+        ],
+        [
+          "home",
+          83.7,
+          100
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Job done. Head back to a station and land on the pad to get paid. Tab for the map; C to cr",
+      "prompt": "On the pad"
+    }
+  },
+  "stream-fishing": {
+    "originalitat": 2,
+    "dificultat": 4,
+    "dificultatAdequada": false,
+    "jugabilitat": 2,
+    "textos": 3,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "La imatge del riu de peces que la Draga s'endú en filera és bonica i nova, però el nucli de la missió (recollir peces amb el Corb marí i buidar-les a la mànega d'una Cantimplora que fa voltes) repeteix just-in-case i mitja tanda. A més, el pilot automàtic va trigar gairebé set minuts només a pescar les tres primeres peces i no la va acabar: tal com està, és massa llarga i massa dura per a un encàrrec.",
+    "puntsForts": [
+      "La idea del «riu» és clara i visual: peces que van en filera cap a la boca, «com fulles en un rec».",
+      "Tres fases que pugen de manera natural: pescar, buidar en marxa i pescar més de pressa sota les llanternes.",
+      "La xerrada de la patrulla 3 i la 5 («No ho anotis. Si ho anotes, ens faran anar a buscar-los») és molt bona. La Kessel hi queda com a gent cansada, no com a monstres.",
+      "El consell de la Mar (començar per les de la cua) ensenya a jugar sense trencar la veu.",
+      "Respecta les normes: no s'hi dispara, les guardes es poden evitar i paga un mèrit."
+    ],
+    "problemes": [
+      "Partida del pilot: 412,6 s a la fase «net» per agafar tres peces, i encallat a «unload» quan s'acaba el temps. Amb deriva a 25 i el Corb marí a nivell 1, atrapar les peces costa massa. A 40, a «rapids», serà pitjor.",
+      "Durada: el rang previst és de 4 a 7 minuts i la primera fase sola ja se'ls menja.",
+      "Qualsevol fallada fa «backTo: net», també a «unload» i a «rapids». Perdre dues peces a la darrera fase t'obliga a refer-ho tot, i això és molt punitiu.",
+      "«lost» no queda clar: a «net» falla amb 4 i a «unload» amb 2. Si el comptador és acumulat, es pot fallar «unload» només d'entrar-hi. Si és per fase, a «unload» es perden peces sense poder fer res, perquè tens la bodega plena.",
+      "Acoblar-se a la mànega d'una Cantimplora en marxa ja surt a just-in-case, rock-cloud, moving-hose, running-hose, circling-hose, water-on-wing, empty-mule i hand-off. És la part menys original.",
+      "Peces que una xucladora estira cap a una boca: s'assembla molt a siphon-crates.",
+      "«vet-sf-first» salta quan ja n'has agafat una, però dona el consell de com agafar-la. Arriba tard.",
+      "«Aquí la Iri»: a la resta del joc és «l'Iri».",
+      "«Les guardo a l'Iri fins que en tinguem un altre amagatall» no s'entén: qui guarda què, i on? A més, les peces són a la Cantimplora, no al far amb la Mar.",
+      "Que la Draga, des de la Tèbia, estiri peces de ferro del cinturó de Ferrum és una mica forçat respecte del que fa als altres llocs (xuclar aire). Caldria una frase que ho justifiqués."
+    ],
+    "retocs": [
+      "Baixar la deriva de «net» i «unload» de 25 a 12–15 i la de «rapids» de 40 a 20–22. Tornar-la a provar amb el pilot automàtic, amb l'objectiu que «net» duri menys de 2 minuts.",
+      "Fer que les peces de «ferrum-belt» apareguin a prop de «ferrum-beacon-respawn», o dir explícitament on comença el riu.",
+      "Canviar els «backTo»: a «unload» → «unload», a «rapids» → «rapids». Només «net» ha de tornar a «net».",
+      "Treure «failWhen» de «unload», perquè no pots pescar amb la bodega plena, o deixar clar que «lost» compta per fase i pujar-lo a 3.",
+      "Pujar la tolerància de «net» a «lost» ≥ 5.",
+      "Per diferenciar-la de la tanda, substituir l'acoblament en marxa per una altra manera de buidar. Per exemple, aterrar a «beacon-pad», on la Mar descarrega, o deixar les peces dins un anell o xarxa fixa al costat del far. Una altra opció és fer-la ancorada: la Cantimplora quieta i la gràcia, al riu.",
+      "Posar «vet-sf-first» a «at»: 5, amb el text «Posa't al costat d'una i a la seva velocitat: és com agafar una poma de l'aigua.» Després del primer «pieces ≥ 1», un «Una! Ara la següent.»",
+      "«iri-sf-hose»: canviar «Aquí la Iri» per «Soc l'Iri», o per «L'Iri, des de la Cantimplora».",
+      "«mar-sf-done»: «Les guardarem a la Cantimplora fins que trobem un altre amagatall. Aquest cop, lluny del rec.»",
+      "Afegir a «mar-sf-call» una justificació del corrent, per exemple: «La Draga xucla tan fort que fa corrent al cinturó, i les peces van amb l'aire.»",
+      "Afegir a «net» una ràdio que avisi quan una peça arriba a la boca (per exemple, «N'ha caigut una. Que no en caiguin més.»), perquè la jugadora entengui el comptador de perdudes."
+    ],
+    "semblaA": [
+      "just-in-case",
+      "siphon-crates",
+      "rock-cloud",
+      "moving-hose",
+      "running-hose"
+    ],
+    "partida": {
+      "missio": "stream-fishing",
+      "fase": "unload",
+      "t": 420,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 140,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "net",
+          0,
+          140
+        ],
+        [
+          "unload",
+          412.6,
+          140
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Empty the hold: keep your nose in the Cantimplora's hose for 5 seconds (it won't stop)",
+      "prompt": null
+    }
+  },
+  "tail": {
+    "originalitat": 3,
+    "dificultat": 3,
+    "dificultatAdequada": true,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "La idea de seguir una xucladora sense saber on va i descobrir un dipòsit amagat a tocar de Rovell és bona i té gir, però el motor no fa complir el «seguir de lluny»: la fase acaba quan arriba la xucladora, faci el que faci la jugadora, i el remolc final és de tres-cents metres. La partida del pilot ha donat error, o sigui que no sabem si la missió es pot fer.",
+    "puntsForts": [
+      "El gir és bo: no saps el destí, i l'aire robat era a tocar de l'estació que el compra. Fa que la segona meitat canviï de to.",
+      "Seguir algú de lluny és un verb que encara no hi ha al joc. Reef-eyes és mirar quiet, i first-flight és volar al costat.",
+      "La ràdio té veu. La Vet («Ho fèiem al mercat, de petites… però amb canons») i les patrulles («ni saluda», «Prefereixo no saber-ho») són humanes i amables, i la Kessel no hi surt com un monstre.",
+      "Respecta les normes: no hi ha armes, cal amagar-se de les guardes i la feina paga un mèrit."
+    ],
+    "problemes": [
+      "La partida del pilot automàtic retorna {\"error\":\"ERR\"}. És probable que alguna referència de dades no existeixi o no es pugui fer servir: la ruta «mule-back», la condició «arrived», la zona «tank» com a objecte mòbil, el respawn «station-near» o la classe «gull».",
+      "La fase «tail» acaba amb {\"arrived\":\"siphon\"}, que no depèn de la jugadora. Es pot quedar quieta al far fins que la fase s'acabi sola. Tampoc no hi ha cap condició de «massa a prop» ni de «l'has perduda», així que el que dona sentit a la missió no s'avalua.",
+      "El dipòsit és a «mule-start» des del principi. Es veu al costat de Rovell abans de la descoberta, i qui vagi per davant l'espatlla.",
+      "El remolc final va de «mule-start» a «station-near», uns tres-cents metres segons la mateixa ràdio. La «segona meitat pesada i lenta» que promet el dissenyador són pocs segons.",
+      "Les guardes del remolc surten de «sis-guards», que és un altre lloc. La ràdio diu que «surten de darrere l'estació», i no lliga.",
+      "La ràdio «vet-tl-rovell» surt al segon 75 per temps fix. Si la xucladora (throttle 0.45) arriba abans o després, pot sonar fora de lloc.",
+      "La classe és «gull», però els textos parlen de la Bessona. Cal comprovar que la nau sigui la mateixa.",
+      "«moll-tl-hello» diu «La Bessona té cable, per si de cas» i avança el remolc. «Acaba de buidar el far de reserva» sona estrany: vol dir la reserva del far.",
+      "El remolc d'un dipòsit d'aire fins a Rovell amb patrulles de la Kessel és quasi la mateixa missió que «tank», i s'assembla a «salvage» i «dark-tow» de la tanda."
+    ],
+    "retocs": [
+      "A la fase «tail», canviar doneWhen per {\"all\":[{\"arrived\":\"siphon\"},{\"zone\":\"mule-start\",\"who\":\"player\"}]}. Si el motor ho permet, afegir un failWhen de distància (massa a prop, per exemple menys de 150 m, «t'ha vist»; massa lluny, «l'has perduda»). Si no ho permet, fer servir l'escàner sobre la xucladora perquè el senyal guiï el seguiment.",
+      "Amagar el dipòsit fins al final de «tail»: crear-lo a l'onEnd de la fase («show»:«tank») o posar-lo en un lloc nou, ocult entre roques, que no sigui «mule-start».",
+      "Allargar el remolc. El dipòsit podria ser en un racó de roques a mig cinturó, on la xucladora s'atura, i el remolc, de tornada cap a Rovell, passaria pel camí de les patrulles. O bé portar-lo a la Cantimplora en lloc de Rovell, perquè es distingeixi de «tank».",
+      "Posar les guardes del remolc en un punt de sortida a prop del dipòsit i de l'estació, en lloc de «sis-guards», perquè quadri amb «control-tl-lanterns».",
+      "Lligar «vet-tl-rovell» a una zona de la ruta (per exemple, quan la xucladora passa el far mut) en lloc del segon 75.",
+      "«moll-tl-hello»: «No la toquis i no t'hi acostis. Només mira on va.» Treure la frase del cable.",
+      "«moll-tl-there»: «És aquí. La xucladora acaba de buidar la reserva del far. Quan surti, deixa-la anar al davant.»",
+      "«vet-tl-caught»: canviar «t'han pelat» per «t'han ben fregit», o una cosa més suau, perquè no s'hi mor ningú.",
+      "Comprovar que «gull» sigui la Bessona i tornar a passar el pilot automàtic quan l'error estigui resolt."
+    ],
+    "semblaA": [
+      "tank",
+      "salvage",
+      "dark-tow",
+      "reef-eyes"
+    ],
+    "partida": {
+      "error": "ERR"
+    }
+  },
+  "three-readings": {
+    "originalitat": 3,
+    "dificultat": 4,
+    "dificultatAdequada": false,
+    "jugabilitat": 3,
+    "textos": 4,
+    "encaix": 5,
+    "veredicte": "retocar",
+    "resum": "La idea és bona: tres mesures que cada vegada fan més soroll (ningú, després llanternes que obliguen a mesurar a trossos, després una sentinella al damunt) i que acaben amb una fugida, no amb un simple «torna a casa». El final castiga massa per a un encàrrec d'un mèrit: el pilot arriba a l'amagatall amb l'11 % de buc i hi mor dues vegades.",
+    "puntsForts": [
+      "L'escalada és clara i es nota: mesurar sol, mesurar entre llanternes i mesurar amb algú que et mira. Cada parada demana una habilitat diferent.",
+      "El gir final té sentit dins la història: és el xiulet de la sonda el que et delata, no un atzar.",
+      "La ràdio de les patrulles és molt bona: «Les roques xiulen. ...No, oi?», «El pont diu que mirem, i miro», «Tornem, que el pont ja té prou feina». La Kessel hi surt humana.",
+      "La línia de la Vet «La sonda no oblida: si surts, el que has mesurat es queda» explica la mecànica de mesurar a trossos dins la ficció.",
+      "Respecta les normes: no es dispara en cap moment («No disparis: amaga't») i la Kessel no fa de monstre.",
+      "La durada (2,8 min el pilot, 4–7 previstos) és bona per a un encàrrec mitjà, i les fases s'encadenen bé."
+    ],
+    "problemes": [
+      "Duresa: el buc passa del 100 % a l'11 % durant la tercera lectura, i a la fase d'amagar-se hi ha 2 morts i 52 s de fase. Dues «guard-chaser» en atac 2 s després d'haver estat 15 s exposat al mirador és massa per a un encàrrec.",
+      "Amb «respawn: station-near», si mors a la fase d'amagar-te reapareixes al costat de Rovell, lluny de les guardes. Això fa que l'amagatall sigui trivial: morir hi surt a compte.",
+      "A la tercera fase, les dues guardes patrullen just al costat del punt de mesura i disparen. En canvi, la ràdio («Aquella no dispara: només mira») fa pensar que el perill és la sentinella, quan el que fa mal són les altres.",
+      "La línia «Acaba la lectura, que l'altra la porta ella» no s'entén.",
+      "S'assembla a «reef-eyes»: tots dos són 15 s al mirador sense que et vegin, i tots dos són a l'Escuma, com «kessel-vault». També s'assembla a «leaky-cistern» (mesurar a la cisterna vella). Dins la tanda, «whistle» fa servir el mateix recurs del xiulet a la ràdio, també a la cisterna vella.",
+      "Calcs i frases forçades: «Espero.» sol (calc de «I hope»), «Això ja no ho poden dir que és un rumor» (el «ho» sobra), i «fins que fa 10 segons que cap guarda et veu», que és enrevessat."
+    ],
+    "retocs": [
+      "Fase «hide»: una sola «guard-chaser» en comptes de dues, i que surti a «at»: 5 en comptes de 2, perquè hi hagi temps d'arribar a les roques. També es pot posar la segona amb «attitude»: «patrol», que busca però no persegueix.",
+      "Fase «third»: allunyar l'onada de «vault-guards» del mirador o fer-la arribar més tard («at»: 8), perquè la tercera lectura sigui tensa per la sentinella i no un desgast del buc.",
+      "Canviar el «respawn» per un punt entre les roques de l'Escuma, o fer que morir durant «hide» reiniciï la fase al mirador, perquè morir no sigui una drecera.",
+      "vet-tr-dont → «Aquella no dispara: només mira i avisa. Acaba la lectura abans que avisi les altres.»",
+      "vet-tr-whistle → «Sents? Això és la sonda. Aquí encara no l'escolta ningú. Tant de bo.»",
+      "juana-tr-done → «Tres números i una línia que baixa. Això ja no poden dir que és un rumor. Gràcies, {callsign}.»",
+      "Objectiu «hide» → «T'han trobat: amaga't entre les roques fins que cap guarda no et vegi durant 10 segons».",
+      "juana-tr-call: «Em cal saber-ho amb números» → «Ho he de saber amb números».",
+      "Si «whistle» també entra al joc, treure el xiulet a una de les dues. Aquí la sonda podria «encendre una llum» o «fer soroll a la ràdio», o bé que la tercera lectura no sigui al mirador, per allunyar-la de «reef-eyes»."
+    ],
+    "semblaA": [
+      "reef-eyes",
+      "leaky-cistern",
+      "whistle"
+    ],
+    "partida": {
+      "missio": "three-readings",
+      "fase": "home",
+      "t": 165.7,
+      "done": true,
+      "completed": true,
+      "state": "end",
+      "hull": 100,
+      "minHull": 0.01,
+      "morts": 2,
+      "log": [
+        [
+          "first",
+          0,
+          100
+        ],
+        [
+          "second",
+          31.5,
+          100
+        ],
+        [
+          "third",
+          59.6,
+          100
+        ],
+        [
+          "hide",
+          81,
+          11
+        ],
+        [
+          "home",
+          133.3,
+          100
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Job done. Head back to a station and land on the pad to get paid. Tab for the map; C to cr",
+      "prompt": "On the pad"
+    }
+  },
+  "unwanted-air": {
+    "originalitat": 3,
+    "dificultat": 3,
+    "dificultatAdequada": true,
+    "jugabilitat": 2,
+    "textos": 4,
+    "encaix": 5,
+    "veredicte": "retocar",
+    "resum": "La idea és bona: passar aire a un miner de la Kessel que no en vol, d'amagat de les seves pròpies guardes, i després decidir si respectes el seu orgull o te l'emportes. El pilot automàtic no ha passat de la cerca: en 423 s l'escàner ha marcat sempre buit i estable, així que la missió ara mateix no es pot jugar, i el «24 segons en total» del text segurament no és el que fa el motor quan falles.",
+    "puntsForts": [
+      "El conflicte moral és amable i creïble: l'Anselm no és dolent, té por de perdre el contracte, i la Kessel no fa de monstre.",
+      "El gir d'amagar-se per protegir l'altre i no per protegir-se és nou dins del sigil i lliga bé amb la norma de les guardes.",
+      "Les dues branques es tanquen bé: «...No ho diré a la Kessel», «sóc un ase», i a la branca de respectar-lo, la crida final demanant remolc «només que vingui la de la Cigonya» paga la decisió sense castigar-la.",
+      "La veu de la Vet funciona («Té més orgull que aire», «per enfadar-se també cal aire»)."
+    ],
+    "problemes": [
+      "Bloquejant: la fase search no s'acaba mai. L'escàner marca buit i estable durant 7 minuts, o sigui que el senyal no apunta enlloc. Pot ser que «old-valve» no sigui un objectiu d'escàner vàlid, que quedi fora d'abast des de station-outside o que la càpsula i el punt d'escaneig no coincideixin amb la zona «capsule».",
+      "El text diu «24 segons en total» i la Vet diu «a estones», però onFail fa backTo:'air', que probablement reinicia la mesura i torna a llançar l'onada de dues guardes. Si és així, el temps no és acumulatiu i les guardes es poden anar sumant.",
+      "La condició de fallada depèn de {hidden:1} mentre ets al costat de la càpsula. Si la càpsula és a camp obert, no queda clar com pots ser alhora «a la zona» i «amagada». El jugador necessita saber on hi ha la roca bona, a tocar de la càpsula.",
+      "Les guardes disparen si et veuen. Amb la Cigonya, que cura i no té defensa, una fallada pot acabar en mort a més del reinici, i això encareix massa l'error per a un encàrrec.",
+      "Massa a prop de 'respirators': mateixa nau, càpsula de miners sense aire, quedar-se al costat i remolcar. També s'assembla a 'deaf-capsule' (trobar una càpsula amb l'escàner) i a 'evacuation' (remolcar càpsules amb patrulla).",
+      "Català: «sóc» s'escriu ara «soc», «vés-te'n» s'escriu «ves-te'n», i «el sopar segueix en peu» és un calc."
+    ],
+    "retocs": [
+      "A search, fes que l'escàner apunti a l'objecte: «scan»:'capsule' en lloc de la plaça. Comprova que la distància des de station-outside entra dins l'abast de l'escàner. Avança el hint de la Vet a at:15.",
+      "Fes la mesura acumulativa de debò: en lloc de backTo:'air', que onFail pausi la mesura (o resti uns segons, per exemple 6) sense reiniciar la fase ni tornar a llançar l'onada. Si el motor no ho permet, canvia el text a «24 segons seguits» i baixa'l a 12–15.",
+      "Posa una roca o una zona d'amagatall marcada a tocar de la càpsula (radi de mesura que hi arribi), i que la Vet ho digui: «Darrere la roca gran també li arriba la mànega».",
+      "Que les guardes d'aquesta fase només donin l'alerta (l'Anselm tanca la vàlvula) i no disparin, o baixa-les a una: el càstig ja és perdre l'aire.",
+      "Per diferenciar-la de 'respirators', treu el remolc de la branca principal o canvia la nau (per exemple la Mula amb contenidors que deixes a la vora). Així el centre de la missió és el sigil i la decisió.",
+      "Textos: «sóc un ase» → «soc un ase»; «Ara vés-te'n» → «Ara ves-te'n»; «el sopar segueix en peu» → «el sopar encara va»; objectiu air més curt: «Passa-li aire 24 segons. Si una llanterna s'acosta, amaga't»."
+    ],
+    "semblaA": [
+      "respirators",
+      "deaf-capsule",
+      "evacuation"
+    ],
+    "partida": {
+      "missio": "unwanted-air",
+      "fase": "search",
+      "t": 423.3,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 110,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "search",
+          0,
+          110
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Find Pod 3 with the scanner, on the west side of the belt",
+      "prompt": "Scanner ▯▯▯▯▯▯▯▯ · steady"
+    }
+  },
+  "wasp-filter": {
+    "originalitat": 2,
+    "dificultat": 4,
+    "dificultatAdequada": false,
+    "jugabilitat": 2,
+    "textos": 3,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "La idea de portar el filtre al morro de la Vespa i acoblar-se a una Cantimplora que no pot parar, i després fugir sense portar la cua al far, té gràcia. Però la tanda ja té cinc o sis «mànegues en marxa», el títol és gairebé el mateix que el de circling-hose, i la fase de fugida, tal com està lligada, no s'acaba: el pilot hi passa 280 segons i no se'n surt.",
+    "puntsForts": [
+      "El gir a meitat d'encàrrec funciona: primer has de ser dòcil i anar enganxada a la Cantimplora, i després has de desaparèixer.",
+      "Justifica bé per què va la Vespa: el filtre hi va al morro, «ni un entrepà».",
+      "La ràdio té bona veu: la Patrulla 5 avorrida («Ho apunto. No sé on, però ho apunto»), l'Iri («És com ballar amb algú molt gran») i la Kessel, burocràtica però no malvada.",
+      "Respecta la norma de no disparar primer: el fibló només és l'alternativa si les guardes t'ataquen, i no destrueix res."
+    ],
+    "problemes": [
+      "És massa semblant a circling-hose, running-hose, moving-hose, hand-off, water-on-wing i empty-mule. «La mànega en marxa» i «Mànega en marxa» (circling-hose) no poden conviure al joc.",
+      "La fase shake demana alhora ser a la zona del far i 10 segons sense que et vegin. Al far no hi ha roques, i les perseguidores hi van de dret, així que la condició és gairebé impossible. El pilot no l'acaba en 282 s, amb el buc intacte (no l'han tocat): no és que sigui difícil, és que no es pot fer.",
+      "Contradicció de text i mecànica: la Mar diu «si me les portes fins aquí, em pararan a mi», però l'alternativa del fibló obliga a aturar les dues guardes dins de la zona del far, és a dir, a portar-les-hi.",
+      "Les perseguidores surten als 8 s. Si el comptador d'amagada comença abans que existeixin, la jugadora podria complir sense haver-se amagat mai. Cal fixar quan comença a comptar.",
+      "Les guardes aturades amb el fibló es tornen a engegar, i la fase land no té retreatAll: la jugadora pot haver d'aterrar amb la cua al darrere.",
+      "El primer vol, del Moll 7 a Ferrum, dura uns 100 s sense res a fer. Amb l'acoblament i la fugida, l'encàrrec passa de llarg dels 4–7 minuts.",
+      "Res no impedeix fiblar les guardes de vigilància durant l'acoblament, que en aquell moment no han fet res. Seria disparar primer.",
+      "El resum és feixuc i té una frase mal construïda: «Has d'arribar-hi amb 10 segons sense que cap guarda et vegi, o havent deixat sense motors les 2…»."
+    ],
+    "retocs": [
+      "Canviar el títol, per exemple «El filtre de la Cantimplora» o «Ni un entrepà».",
+      "Partir shake en dues fases. «lose»: doneWhen any[{hidden:10},{stunned:2}], amb les perseguidores sortint a at:0 i el comptador d'amagada començant quan apareixen. «home»: doneWhen zone ferrum-beacon, amb retreatAll:true i una ràdio de la Kessel que es dona per vençuda («Unitats de seguiment, torneu al control. No consta res.»).",
+      "Si es manté el fibló, que compti només a les perseguidores que han obert foc, i fora de la zona del far. Així no es contradiu la Mar.",
+      "Afegir retreatAll:true a la fase land, o a la nova fase home.",
+      "Escurçar el primer vol: començar a ferrum-approach (amb meet a moll7 només per a la trucada) o abaixar el radi de la Cantimplora perquè la trobada sigui més ràpida.",
+      "Desactivar el fibló, o que no tingui efecte, sobre les guardes de vigilància durant la fase dock.",
+      "Reescriure el final del resum: «Després, perd la cua entre les roques del cinturó (10 segons sense que cap guarda et vegi) o, si et disparen, deixa-les quietes amb el fibló. Torna al far i aterra a la plataforma.»",
+      "Objectiu shake: «Perd la cua entre les roques: 10 segons sense que et vegin (o, si et disparen, atura'n 2 amb el fibló)».",
+      "Decidir quina de les mànegues mòbils de la tanda entra al joc. Si és aquesta, que la fugida en sigui el tret diferencial, i descartar o fondre circling-hose i running-hose."
+    ],
+    "semblaA": [
+      "circling-hose",
+      "running-hose",
+      "moving-hose",
+      "hand-off",
+      "water-on-wing",
+      "empty-mule",
+      "sting"
+    ],
+    "partida": {
+      "missio": "wasp-filter",
+      "fase": "shake",
+      "t": 420.8,
+      "done": false,
+      "completed": false,
+      "state": "game",
+      "hull": 80,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "fly",
+          0,
+          80
+        ],
+        [
+          "dock",
+          98.1,
+          80
+        ],
+        [
+          "shake",
+          138.5,
+          80
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Get back to the Ferrum Lighthouse with no tail: 10 seconds without any guard seeing you (o",
+      "prompt": null
+    }
+  },
+  "whistle": {
+    "originalitat": 3,
+    "dificultat": 2,
+    "dificultatAdequada": true,
+    "jugabilitat": 3,
+    "textos": 4,
+    "encaix": 4,
+    "veredicte": "retocar",
+    "resum": "La missió segueix un fil clar: escoltar, trobar, començar el pegat, amagar-se i acabar-lo mentre les patrulles encara hi són. La ràdio té gràcia i el final és rodó, però repeteix nau i lloc de la tanda (la Llavor a la cisterna vella), diu que la cisterna guarda aire quan a la resta és d'aigua, i l'amagatall pot quedar sense tensió.",
+    "puntsForts": [
+      "L'arc de tensió s'entén sense explicacions: feina a mitges, la Kessel que ho sent, amagar-se i tornar a acabar sota el seu nas.",
+      "La ràdio de les patrulles fa riure sense fer-les dolentes («Patrulla 3: el xiulet ha parat. Deu ser el vent.» / «Al cinturó no fa vent.»), i encaixa amb el to del joc.",
+      "El tancament de la Mar («Això, de moment, ho sabem tu, jo i la Vet») dona sentit a la feina i és molt de Confraria.",
+      "La Llavor és la nau adequada: sense canons ni cable, només pot amagar-se, i ho respecta.",
+      "El pilot automàtic l'acaba en 116 s, sense morts, sense ajudes i amb el buc intacte. Les fases s'encadenen bé i els destins són clars."
+    ],
+    "problemes": [
+      "Massa semblant a «old-cistern» de la mateixa tanda: la mateixa nau (Llavor), el mateix lloc (la cisterna vella), una missió curta i un mesurar. Amb «leaky-cistern» (mesurar a la cisterna vella) i «deaf-capsule» (seguir el senyal de l'escàner) també comparteix molt. La cisterna vella ja apareix en massa encàrrecs de la tanda.",
+      "Contradicció amb el món: aquí la cisterna vella guarda aire, i a «old-cistern», «leaky-cistern» i «storm-pod» és d'aigua. Si totes entren al joc, xoquen.",
+      "La fase «seal» es completa sencera (8 s) abans que la Kessel ho senti. El text diu «deixa-ho a mitges», però el motor no interromp res: la jugadora acaba el pegat i després li diuen que no l'ha acabat.",
+      "«hide» amb «hidden:12» des del segon 0: si el comptador corre abans que les guardes arribin, la jugadora pot complir-la quieta al costat de la cisterna sense haver-se amagat de ningú. Al pilot automàtic, la fase només li ha durat 18 s.",
+      "A «finish» no hi ha cap condició de sigil. Que les patrulles «encara hi són» depèn només que les guardes la vegin i disparin. Si s'han allunyat, la fase és un segon mesurar idèntic al primer.",
+      "L'objectiu «com més ple, més a prop» no diu què s'omple (el senyal de l'escàner)."
+    ],
+    "retocs": [
+      "Canviar el lloc i desmarcar-la d'«old-cistern»: fer servir un dipòsit d'aire propi (p. ex. «dipòsit vell de la Confraria» en una zona nova o a «storm-east»), en lloc de la cisterna vella. Si no es pot, decidir quina de les dues entra al joc.",
+      "Si es manté la cisterna, fer-la d'aigua i canviar els textos: «és aigua que s'escapa i bull al buit» a «mar-wh-call», i «guardava aigua pel cinturó» a «mar-wh-hello».",
+      "Partir el pegat de veritat: «seal» de 4 s i «finish» de 6–8 s, i canviar el text de «seal» per «comença el pegat (4 segons)», perquè la interrupció sigui creïble.",
+      "A «hide», fer que el comptador d'amagar-se comenci quan hi hagi una guarda a prop. Si el motor no ho permet, posar abans una espera curta (p. ex. «doneWhen» combinat amb que les patrulles hagin arribat) o allargar-lo a 15 s.",
+      "A «finish», mantenir una guarda en patrulla al voltant de la cisterna (una ona a «at:0» que hi faci la ruta), perquè la jugadora hagi de triar el moment per sortir de les roques.",
+      "Objectiu «listen»: «Busca la cisterna vella amb l'escàner: com més fort el senyal, més a prop».",
+      "«O sóc jo» → «O soc jo» (normativa actual)."
+    ],
+    "semblaA": [
+      "old-cistern",
+      "leaky-cistern",
+      "deaf-capsule"
+    ],
+    "partida": {
+      "missio": "whistle",
+      "fase": "home",
+      "t": 115.7,
+      "done": true,
+      "completed": true,
+      "state": "game",
+      "hull": 50,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "listen",
+          0,
+          50
+        ],
+        [
+          "seal",
+          38.1,
+          50
+        ],
+        [
+          "hide",
+          46.1,
+          50
+        ],
+        [
+          "finish",
+          64.1,
+          50
+        ],
+        [
+          "home",
+          84.2,
+          50
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Go back to the Lighthouse and land on the pad",
+      "prompt": "On the pad"
+    }
+  },
+  "water-on-wing": {
+    "originalitat": 2,
+    "dificultat": 2,
+    "dificultatAdequada": true,
+    "jugabilitat": 3,
+    "textos": 4,
+    "encaix": 3,
+    "veredicte": "retocar",
+    "resum": "La segona meitat té una idea pròpia: la Mula plena, sense llums, ha d'entrar d'amagat al seu propi moll sota les llanternes. La primera meitat, en canvi, és la mateixa feina d'acoblar-se a la Cantimplora mentre fa voltes que ja fan mitja dotzena de missions de la tanda, i amb empty-mule coincideix fins i tot en l'estació i la nau.",
+    "puntsForts": [
+      "El gir de la segona fase és bo: després del vol en formació, ara la nau lenta i carregada és la que s'ha d'amagar, i ho ha de fer amb els llums apagats a casa seva.",
+      "La ràdio té veu i humor de gent que treballa: «no em toquis l'ala, que és nova», «la Vet et posa cinta», «et passo cafè».",
+      "La Patrulla 3 («Una Mula? No. Roca. Sempre és roca.») presenta la Kessel com a gent avorrida, no com a monstres, que és el to que toca.",
+      "El pilot automàtic l'ha acabada sense ajudes ni morts, amb fases que s'encadenen netes (64 s per acoblar-se, 85 s per entrar)."
+    ],
+    "problemes": [
+      "Repeteix massa la mecànica d'acoblar-se a la Cantimplora quan no pot aturar-se. Amb empty-mule comparteix estació (Rovell), nau (Mula) i excusa (la Kessel castiga qui s'atura). De tota aquesta família, al joc només n'hi cap una, com a molt dues.",
+      "L'objectiu diu «sense que cap llanterna et vegi», però el que fa fallar la fase és el buc al 35 %, no que et vegin. La jugadora es pensarà que ser vista vol dir tornar a començar, i no és així.",
+      "La motivació de la segona fase és fluixa. La Kessel multa qui s'atura al moll, però la jugadora s'hi atura 10 segons. I «diran que l'aigua és seva» no lliga amb el món, perquè la Kessel ha comprat els drets de l'aire, no els de l'aigua.",
+      "Les dues guardes surten de «station-outside», que és el mateix lloc on comença la jugadora i per on tornarà cap al moll. Pot ser que se les trobi de cara just quan s'apaguen els llums, sense marge per amagar-se.",
+      "«Apago els llums», dit per la Vet, és ambigu: no queda clar si va a bord o si apaga els de la Mula a distància.",
+      "Hi ha una petita incoherència entre «apunta qui s'atura» (trucada) i «multa qui s'hi atura» (resum).",
+      "El pilot ha trigat 2,5 minuts, per sota dels [3,6] declarats. La part d'amagar-se ha sortit a la primera, cosa que suggereix que és més fàcil del que vol semblar."
+    ],
+    "retocs": [
+      "Fes que ser vista compti. Una opció és afegir a «slip» un failWhen de detecció (p. ex. {\"seen\":true}) amb backTo \"slip\" i una ràdio pròpia del tipus «T'han vist: surt i torna-hi». L'altra és canviar l'objectiu a «…sense que et toquin massa».",
+      "Canvia l'origen de la wave a un punt entre el moll i la Plataforma 3 (p. ex. \"station-pad3-near\" o una ruta de patrulla pròpia), i comprova que hi hagi roques o estructura per amagar-se a prop de la plataforma.",
+      "Reescriu control-rf-patrol en clau d'aire i peatge: «Si et veuen entrar plena, voldran pesar-te i cobrar-te el peatge de l'aire de la mànega.»",
+      "Treu la contradicció de l'aturada. Al resum o a la trucada, aclareix que la multa és per a les naus de fora i que la Mula és de casa: «La Kessel multa les naus de fora que s'aturen al moll.»",
+      "vet-rf-dark: «Apaga els llums. Ves per on no mirin, aterra a la Plataforma 3 i queda't quieta 10 segons. No respiris gaire.»",
+      "Unifica el verb: fes servir «multa» o «apunta» a tot arreu.",
+      "Ajusta \"minutes\" a [2,5] o fes més exigent la segona fase, per exemple amb tres guardes o amb una llanterna que escombri la Plataforma 3.",
+      "Si entra empty-mule, o una altra de la família de la mànega en marxa, substitueix la primera fase per una altra manera d'omplir la Mula (p. ex. recollir contenidors que la Cantimplora deixa anar en passar). Conserva la fase d'entrar a les fosques, que és el que aquesta missió aporta de nou."
+    ],
+    "semblaA": [
+      "empty-mule",
+      "running-hose",
+      "circling-hose",
+      "moving-hose",
+      "hand-off",
+      "rock-cloud",
+      "wasp-filter"
+    ],
+    "partida": {
+      "missio": "water-on-wing",
+      "fase": "slip",
+      "t": 149.2,
+      "done": true,
+      "completed": true,
+      "state": "game",
+      "hull": 220,
+      "minHull": 1,
+      "morts": 0,
+      "log": [
+        [
+          "dock",
+          0,
+          220
+        ],
+        [
+          "slip",
+          64,
+          220
+        ]
+      ],
+      "ajudes": [],
+      "obj": "Lights off: land on Pad 3 without any lantern seeing you, and stay still for 10 seconds",
+      "prompt": "On the pad"
+    }
+  }
+}

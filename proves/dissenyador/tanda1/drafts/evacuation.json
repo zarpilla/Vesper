@@ -1,0 +1,312 @@
+{
+  "request": "Design one job for the board of station «rovell», flown with the stork.\nRequest: una evacuació: les naus de la mina han de sortir abans que arribi una patrulla",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:22:31.797Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A two-trip tow against the clock where the patrol arrives anyway in the second half, right while you're stuck giving air, so the way home becomes a slow towed sneak around the lanterns instead of a race.",
+  "mission": {
+    "id": "evacuation",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "respirators"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "station",
+    "call": [
+      "control-ev-call"
+    ],
+    "presentation": {
+      "place": "pod-a",
+      "size": 15
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "tank-path",
+      "radio": [
+        "control-ev-hello",
+        "vet-ev-plan"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "stork"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "pod-a",
+        "model": "capsule",
+        "place": "deaf-capsule"
+      },
+      {
+        "id": "pod-b",
+        "model": "capsule",
+        "place": "old-valve"
+      }
+    ],
+    "respawn": "station-near",
+    "phases": [
+      {
+        "id": "reach",
+        "doneWhen": {
+          "zone": "pod-a",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "miner-ev-hello"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "first",
+        "tow": "pod-a",
+        "during": [
+          {
+            "at": 20,
+            "radio": [
+              "control-ev-update"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "station-near",
+              "who": "player"
+            },
+            {
+              "towing": "pod-a"
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "hide": "pod-a"
+          },
+          {
+            "radio": [
+              "miner-ev-other",
+              "control-ev-now"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "back",
+        "doneWhen": {
+          "zone": "pod-b",
+          "who": "player"
+        },
+        "limit": {
+          "seconds": 45,
+          "radio": [
+            "control-ev-late"
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-ev-frost"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "air",
+        "action": "air",
+        "waves": [
+          {
+            "at": 4,
+            "ships": {
+              "guard": 2
+            },
+            "from": "tank-path",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 5,
+            "radio": [
+              "control-ev-lanterns",
+              "vet-ev-calm"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "pod-b",
+          "seconds": 8
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "miner-ev-breathe",
+              "vet-ev-around"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sneak",
+        "tow": "pod-b",
+        "during": [
+          {
+            "at": 12,
+            "radio": [
+              "p3-ev-chat",
+              "p5-ev-chat"
+            ],
+            "once": true
+          },
+          {
+            "at": 40,
+            "radio": [
+              "vet-ev-rocks"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "station-near",
+              "who": "player"
+            },
+            {
+              "towing": "pod-b"
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "hide": "pod-b"
+          },
+          {
+            "radio": [
+              "control-ev-done",
+              "miner-ev-thanks"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Desallotjament",
+      "summary": "Una patrulla de la Kessel va cap a la mina de ponent, i dues càpsules de miners hi són encallades sense motor. Remolca la primera fins a Rovell, torna a buscar la segona en menys de 45 segons, passa-li aire i porta-la a casa sense que les llanternes et vegin.",
+      "tagline": "Dues càpsules sense motor i una patrulla que s'acosta.",
+      "objectives": {
+        "reach": "Ves a la mina de ponent: la Càpsula 3 t'espera",
+        "first": "Enganxa la Càpsula 3 (E) i porta-la a l'Estació Rovell",
+        "back": "Torna a la Càpsula 9 abans que la patrulla: 45 segons",
+        "air": "Queda't al costat de la Càpsula 9 mentre la Cigonya els passa aire",
+        "sneak": "Enganxa la Càpsula 9 i porta-la a Rovell. Fes la volta per les roques: que les llanternes no et vegin"
+      },
+      "objects": {
+        "pod-a": {
+          "name": "Càpsula 3",
+          "phrase": "la Càpsula 3"
+        },
+        "pod-b": {
+          "name": "Càpsula 9",
+          "phrase": "la Càpsula 9"
+        }
+      },
+      "radio": {
+        "control-ev-call": "Rovell a {callsign}: una patrulla de la Draga baixa cap a la mina de ponent. Hi ha dues càpsules sense motor. Agafa la Cigonya.",
+        "control-ev-hello": "Les càpsules no poden fugir soles. La Confraria no deixa ningú a la mina quan arriben les llanternes.",
+        "vet-ev-plan": "Una cada vegada: el cable només n'aguanta una. La primera, de pressa. La segona, ja veurem.",
+        "miner-ev-hello": "La Confraria, una altra vegada! Som la Càpsula 3. Enganxa'ns, i després ves per l'Anselm, que és a la 9.",
+        "control-ev-update": "La patrulla ha passat el cinturó alt. Tens temps per a una. Per a dues, just.",
+        "miner-ev-other": "L'Anselm encara és a dins de la 9! No el deixis allà, que la calefacció li va fallar ahir.",
+        "control-ev-now": "Ara compta. 45 segons i la patrulla és a la mina. Vola.",
+        "control-ev-late": "La patrulla hi ha arribat abans que tu. La Càpsula 9 ha apagat el motor i s'amaga entre les roques; la traurem quan marxin. Avui no hi ha paga.",
+        "vet-ev-frost": "Hi ha gel per dins del vidre. Passa'ls aire abans d'estirar, o no aguantaran el viatge.",
+        "control-ev-lanterns": "Llanternes al camí de la cisterna! Dues patrulles, entre tu i Rovell.",
+        "vet-ev-calm": "No t'aturis. La roca et tapa. Acaba d'omplir-los l'aire.",
+        "miner-ev-breathe": "Aquí l'Anselm. Ja noto els dits. Ja em pots estirar, però a poc a poc, eh?",
+        "vet-ev-around": "Pel dret no, que hi ha les llanternes. Fes la volta per les roques grosses, i si una es gira, atura't.",
+        "p3-ev-chat": "Patrulla 3. La mina, buida. Algú ha fet net abans que nosaltres.",
+        "p5-ev-chat": "Doncs millor. Menys papers. Fem una volta i tornem.",
+        "vet-ev-rocks": "Si et veuen, no corris: amaga't darrere la roca i espera que la llanterna passi.",
+        "control-ev-done": "Les dues a fora del moll. La mina, buida; la patrulla, amb les mans buides. Bona feina.",
+        "miner-ev-thanks": "Dues vegades que ens treus d'un forat. A la tercera, sopes amb nosaltres sí o sí."
+      }
+    },
+    "en": {
+      "title": "Evacuation",
+      "summary": "A Kessel patrol is heading for the west mine, and two miners' pods are stuck there without engines. Tow the first to Rust, go back for the second in under 45 seconds, give them air and bring them home without the lanterns seeing you.",
+      "tagline": "Two pods without engines and a patrol on its way.",
+      "objectives": {
+        "reach": "Go to the west mine: Pod 3 is waiting for you",
+        "first": "Hook Pod 3 (E) and take it to Rust Station",
+        "back": "Get back to Pod 9 before the patrol: 45 seconds",
+        "air": "Stay alongside Pod 9 while the Stork passes them air",
+        "sneak": "Hook Pod 9 and take it to Rust. Go round through the rocks: don't let the lanterns see you"
+      },
+      "objects": {
+        "pod-a": {
+          "name": "Pod 3",
+          "phrase": "Pod 3"
+        },
+        "pod-b": {
+          "name": "Pod 9",
+          "phrase": "Pod 9"
+        }
+      },
+      "radio": {
+        "control-ev-call": "Rust to {callsign}: a Draga patrol is coming down on the west mine. There are two pods with no engines. Take the Stork.",
+        "control-ev-hello": "The pods can't run on their own. The Guild doesn't leave anyone at the mine when the lanterns come.",
+        "vet-ev-plan": "One at a time: the cable only holds one. The first, fast. The second, we'll see.",
+        "miner-ev-hello": "The Guild, again! This is Pod 3. Hook us, then go for Anselm, he's in 9.",
+        "control-ev-update": "The patrol's past the upper belt. You've got time for one. For two, only just.",
+        "miner-ev-other": "Anselm's still inside 9! Don't leave him there, his heating gave out yesterday.",
+        "control-ev-now": "Now it counts. 45 seconds and the patrol's at the mine. Fly.",
+        "control-ev-late": "The patrol got there before you. Pod 9 has shut its engine down and is hiding in the rocks; we'll get it out when they leave. No pay today.",
+        "vet-ev-frost": "There's ice on the inside of the glass. Give them air before you pull, or they won't last the trip.",
+        "control-ev-lanterns": "Lanterns on the cistern path! Two patrols, between you and Rust.",
+        "vet-ev-calm": "Don't stop. The rock covers you. Finish filling their air.",
+        "miner-ev-breathe": "Anselm here. I can feel my fingers. You can pull me now, but gently, eh?",
+        "vet-ev-around": "Not straight through, the lanterns are there. Go round by the big rocks, and if one turns, stop.",
+        "p3-ev-chat": "Patrol 3. Mine's empty. Someone cleared it out before us.",
+        "p5-ev-chat": "Good. Less paperwork. One lap and we head back.",
+        "vet-ev-rocks": "If they see you, don't run: get behind a rock and wait for the lantern to pass.",
+        "control-ev-done": "Both outside the dock. Mine empty; patrol empty-handed. Good work.",
+        "miner-ev-thanks": "That's twice you've pulled us out of a hole. Third time, you're having dinner with us, no excuses."
+      }
+    }
+  }
+}

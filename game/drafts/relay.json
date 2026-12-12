@@ -1,0 +1,220 @@
+{
+  "request": "Design one job for the board of station «beacon», flown with the swift.\nRequest: un relleu: has d’agafar una cosa en marxa d’una nau que no pot parar",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:24:13.388Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.",
+  "mission": {
+    "id": "relay",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "length": "short",
+    "minutes": [
+      2,
+      3
+    ],
+    "difficulty": 3,
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-rl-call"
+    ],
+    "presentation": {
+      "place": "cantimplora",
+      "size": 450
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "cantimplora",
+      "radio": [
+        "tomas-rl-hello",
+        "vet-rl-tip"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "swift"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "cantimplora",
+        "facing": "ferrum-beacon",
+        "flight": {
+          "speed": 30,
+          "radius": 220
+        }
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "catch",
+        "during": [
+          {
+            "at": 45,
+            "radio": [
+              "tomas-rl-wait"
+            ],
+            "once": true
+          },
+          {
+            "at": 75,
+            "radio": [
+              "vet-rl-brake"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 6
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-rl-passed"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "deliver",
+        "doneWhen": {
+          "land": "beacon-pad"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-rl-open",
+              "mar-rl-reply",
+              "tomas-rl-lap"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "answer",
+        "respawn": "ferrum-beacon-respawn",
+        "limit": {
+          "seconds": 70,
+          "radio": [
+            "tomas-rl-late"
+          ]
+        },
+        "waves": [
+          {
+            "at": 5,
+            "ships": {
+              "guard": 2
+            },
+            "from": "lost-tank",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 7,
+            "radio": [
+              "vet-rl-watch"
+            ],
+            "once": true
+          },
+          {
+            "at": 20,
+            "radio": [
+              "ga-rl-look"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 6
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-rl-done",
+              "mar-rl-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "El relleu",
+      "tagline": "Una nau que no para, i un estoig que ha de canviar de mans.",
+      "summary": "La Cantimplora passa pel cinturó de Ferrum camí de la Tèbia i, plena com va, no pot frenar: fa voltes davant del far. Porta un estoig per a la Mar. Agafa la Falzia, atrapa-la mentre gira, fica el morro a la mànega (6 segons sense desenganxar-te) i porta l'estoig a la plataforma del far.",
+      "objectives": {
+        "catch": "Atrapa la Cantimplora mentre fa voltes i fica el morro a la mànega: 6 segons sense desenganxar-te",
+        "deliver": "Porta l'estoig a la Mar: aterra a la plataforma del far",
+        "answer": "Torna a la Cantimplora abans que surti del cercle (70 segons) i passa-li la resposta per la mànega: 6 segons"
+      },
+      "radio": {
+        "mar-rl-call": "{callsign}, la Cantimplora passa per Ferrum i em porta una cosa. No pararà: plena com va, si frena li costa mitja hora tornar a arrencar. L'hauràs d'agafar al vol.",
+        "tomas-rl-hello": "Aquí el Tomàs, des de la Cantimplora. Faig voltes davant del far i no freno. Vine pel costat, iguala'm la velocitat i fica el morro a la mànega.",
+        "vet-rl-tip": "No hi entris de cara: posa't darrere seu i gira amb ella, per la banda de dins del cercle. La Falzia corre massa; frena tu, que ella no ho farà.",
+        "tomas-rl-wait": "Encara soc aquí, eh. Fent voltes com un peix dins d'un bol.",
+        "vet-rl-brake": "Si t'avances, la mànega se te'n va. Poc gas, i deixa que la corba vingui a tu.",
+        "tomas-rl-passed": "Ja el tens! Un estoig per a la Mar. No l'obris pel camí, que és seu.",
+        "mar-rl-open": "Vidres nous per a la llanterna. I una nota del Tomàs: em demana a quina hora passen les llanternes de la Kessel pel camí de la Tèbia.",
+        "mar-rl-reply": "Les tinc apuntades. {callsign}, porta-li-les abans que surti del cercle: li queda una volta.",
+        "tomas-rl-lap": "Setanta segons i me'n vaig. Si no hi arribes, passaré a cegues, i a tu no et podrem pagar.",
+        "vet-rl-watch": "Dues guardes de la Kessel venen a xafardejar. No disparen: només miren. Tu, a la mànega.",
+        "ga-rl-look": "Una Falzia de la Confraria fent pessigolles a un camió d'aigua. Apunta-ho, que el pont ho voldrà saber.",
+        "tomas-rl-late": "Ja he sortit del cercle. Passa-m'ho igualment, que t'espero a la mànega, però aquest relleu no compta i no cobraràs. Si vols, torna-hi des del tauler.",
+        "tomas-rl-done": "Rebut! Ara sé per on no passar. La Tèbia tindrà l'aigua a l'hora.",
+        "mar-rl-done": "Un estoig cap aquí, una nota cap allà, i la Cantimplora sense frenar ni un moment. Això és un relleu."
+      }
+    },
+    "en": {
+      "title": "The Relay",
+      "tagline": "A ship that won't stop, and a case that has to change hands.",
+      "summary": "The Cantimplora is passing through the Ferrum belt on her way to Tèbia and, as full as she is, she can't brake: she's circling in front of the Lighthouse. She carries a case for Mar. Take the Swift, catch her as she turns, put your nose in the hose (6 seconds without letting go) and bring the case to the Lighthouse pad.",
+      "objectives": {
+        "catch": "Catch the Cantimplora as she circles and put your nose in the hose: 6 seconds without letting go",
+        "deliver": "Bring the case to Mar: land on the Lighthouse pad",
+        "answer": "Get back to the Cantimplora before she leaves the circle (70 seconds) and pass her the answer through the hose: 6 seconds"
+      },
+      "radio": {
+        "mar-rl-call": "{callsign}, the Cantimplora is passing Ferrum with something for me. She won't stop: as full as she is, if she brakes it takes her half an hour to get going again. You'll have to catch it on the fly.",
+        "tomas-rl-hello": "Tomàs here, on the Cantimplora. I'm circling in front of the Lighthouse and I'm not braking. Come alongside, match my speed and put your nose in the hose.",
+        "vet-rl-tip": "Don't come at her head-on: get behind her and turn with her, on the inside of the circle. The Swift's too fast; you brake, because she won't.",
+        "tomas-rl-wait": "Still here, you know. Going round like a fish in a bowl.",
+        "vet-rl-brake": "If you overtake her, the hose slips away. Ease off, and let the curve come to you.",
+        "tomas-rl-passed": "Got it! A case for Mar. Don't open it on the way, it's hers.",
+        "mar-rl-open": "New glass for the lantern. And a note from Tomàs: he's asking when Kessel's lanterns pass along the Tèbia route.",
+        "mar-rl-reply": "I've got them written down. {callsign}, take them to him before he leaves the circle: he has one lap left.",
+        "tomas-rl-lap": "Seventy seconds and I'm gone. If you don't make it, I'll fly blind, and we won't be able to pay you.",
+        "vet-rl-watch": "Two Kessel guards are coming to have a nose around. They don't shoot: they just look. You, get to the hose.",
+        "ga-rl-look": "A Guild Swift tickling a water truck. Write it down, the bridge will want to know.",
+        "tomas-rl-late": "I've left the circle. Pass it over anyway, I'll wait at the hose, but this relay doesn't count and you won't get paid. Try again from the board if you like.",
+        "tomas-rl-done": "Got it! Now I know where not to go. Tèbia will get its water on time.",
+        "mar-rl-done": "A case one way, a note the other, and the Cantimplora never braked once. That's a relay."
+      }
+    }
+  }
+}

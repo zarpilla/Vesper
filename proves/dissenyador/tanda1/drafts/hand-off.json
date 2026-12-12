@@ -1,0 +1,215 @@
+{
+  "request": "Design one job for the board of station «beacon», flown with the swift.\nRequest: un relleu: has d’agafar una cosa en marxa d’una nau que no pot parar",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:13:54.289Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The pickup happens on the move: the player has to match pace with a circling Cantimplora and hold the docking hose in flight. The second half turns into a timed dash home through a belt with patrol lanterns while the lighthouse dims.",
+  "mission": {
+    "id": "hand-off",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "length": "short",
+    "minutes": [
+      2,
+      4
+    ],
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-ho-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "cantimplora",
+      "radio": [
+        "mar-ho-hello",
+        "tomas-ho-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "swift"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "cantimplora",
+        "facing": "ferrum-beacon",
+        "near": "cantimplora-flying",
+        "flight": {
+          "speed": 45,
+          "radius": 300
+        }
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "catch",
+        "during": [
+          {
+            "at": 15,
+            "radio": [
+              "iri-ho-tip"
+            ],
+            "once": true
+          },
+          {
+            "at": 45,
+            "radio": [
+              "tomas-ho-steady"
+            ],
+            "once": true
+          },
+          {
+            "at": 90,
+            "radio": [
+              "iri-ho-again"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 6
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-ho-got",
+              "mar-ho-go"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "run",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "ferrum-belt",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 0,
+            "effects": [
+              {
+                "beaconLight": "ferrum-beacon",
+                "set": 0.3
+              }
+            ],
+            "radio": [
+              "mar-ho-dim"
+            ]
+          },
+          {
+            "at": 6,
+            "radio": [
+              "vet-ho-lanterns"
+            ],
+            "once": true
+          }
+        ],
+        "limit": {
+          "seconds": 50,
+          "radio": [
+            "mar-ho-late"
+          ]
+        },
+        "doneWhen": {
+          "land": "beacon-pad"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "beaconLight": "ferrum-beacon",
+            "set": 1
+          },
+          {
+            "radio": [
+              "mar-ho-done",
+              "tomas-ho-bye"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Relleu",
+      "tagline": "Una nau que no pot frenar, i una cosa que no pot esperar.",
+      "summary": "La lent del far s'ha esquerdat, i la de recanvi la porta la Cantimplora, que passa per Ferrum fent voltes sense frenar: si frena, crema l'aigua que porta. Agafa la Falzia, posa't al seu ritme i acobla't a la mànega en marxa fins que t'hi deixin lliscar la caixa. Després, cap al far: tens 50 segons per aterrar a la plataforma abans que el llum s'apagui. Al cinturó hi ha llanternes de la Kessel.",
+      "objectives": {
+        "catch": "Atrapa la Cantimplora i acobla't a la mànega mentre vola: aguanta-hi 6 segons",
+        "run": "Porta la lent al far i aterra a la plataforma: 50 segons. Evita les llanternes del cinturó"
+      },
+      "radio": {
+        "mar-ho-call": "{callsign}, se m'ha esquerdat la lent del far. La de recanvi és a la Cantimplora, i la Cantimplora no s'atura per ningú.",
+        "mar-ho-hello": "La Falzia és l'única que l'atrapa i encara li queda corda per tornar. Ves-hi.",
+        "tomas-ho-hello": "Aquí el Tomàs, a la Cantimplora. Vaig carregat d'aigua cap a la Gris: si freno, me la bec. Faig voltes a prop del far; vine tu.",
+        "iri-ho-tip": "No hi vagis de cara. Posa't darrere seu, a la mateixa direcció, i acosta't de mica en mica. Si vas massa de pressa, la mànega et rebota.",
+        "tomas-ho-steady": "No et puc esperar, però tampoc no em moc de la volta. Ensuma la mànega i no la deixis anar.",
+        "iri-ho-again": "Mira el seu morro, no la mànega: gira quan ella gira. Ja hi ets gairebé.",
+        "tomas-ho-got": "Et tinc! La caixa baixa per la mànega... ja és teva. Ara desenganxa't, que jo segueixo.",
+        "mar-ho-go": "Ara corre. El llum ja fa pampallugues.",
+        "mar-ho-dim": "La lent vella ha cedit: el far va a un terç. Tens 50 segons abans que s'apagui del tot.",
+        "vet-ho-lanterns": "Compte: dues llanternes de la Kessel fan voltes pel cinturó, just a la línia recta. Passa per sobre o per les roques.",
+        "mar-ho-late": "S'ha apagat. Porta-me-la igualment, que la muntaré a les fosques, però avui no et puc pagar. Torna a provar-ho des del tauler.",
+        "mar-ho-done": "Lent a lloc. Mira'l: torna a brillar com ha de brillar.",
+        "tomas-ho-bye": "Jo ja soc a mig camí de la Gris. Bon relleu, {callsign}: ni he tocat el fre."
+      }
+    },
+    "en": {
+      "title": "The Hand-off",
+      "tagline": "A ship that can't brake, and something that can't wait.",
+      "summary": "The lighthouse lens has cracked, and the spare is aboard the Cantimplora, circling past Ferrum without braking: if she brakes, she burns the water she's carrying. Take the Swift, match her pace and dock with her hose on the move until they slide the case down to you. Then head for the lighthouse: you've got 50 seconds to land on the pad before the light goes out. There are Kessel lanterns in the belt.",
+      "objectives": {
+        "catch": "Catch the Cantimplora and dock with her hose while she flies: hold it for 6 seconds",
+        "run": "Take the lens to the lighthouse and land on the pad: 50 seconds. Avoid the lanterns in the belt"
+      },
+      "radio": {
+        "mar-ho-call": "{callsign}, the lighthouse lens has cracked. The spare is on the Cantimplora, and the Cantimplora doesn't stop for anyone.",
+        "mar-ho-hello": "The Swift is the only ship that can catch her and still have legs to come back. Go.",
+        "tomas-ho-hello": "Tomàs here, on the Cantimplora. I'm loaded with water for Gris: if I brake, I drink it. I'm circling near the lighthouse; you come to me.",
+        "iri-ho-tip": "Don't come at her head-on. Get behind her, same direction, and close in bit by bit. Too fast and the hose will bounce you off.",
+        "tomas-ho-steady": "I can't wait for you, but I won't leave the circle either. Nose into the hose and don't let go.",
+        "iri-ho-again": "Watch her nose, not the hose: turn when she turns. You're nearly there.",
+        "tomas-ho-got": "Got you! The case is sliding down the hose... it's yours. Now unhook, I'm carrying on.",
+        "mar-ho-go": "Now run. The light's already flickering.",
+        "mar-ho-dim": "The old lens has given out: the lighthouse is down to a third. You've got 50 seconds before it goes dark.",
+        "vet-ho-lanterns": "Careful: two Kessel lanterns are circling in the belt, right on the straight line. Go over the top or through the rocks.",
+        "mar-ho-late": "It's gone dark. Bring it anyway, I'll fit it blind, but I can't pay you today. Try again from the board.",
+        "mar-ho-done": "Lens in. Look at it: shining the way it should.",
+        "tomas-ho-bye": "I'm halfway to Gris already. Nice hand-off, {callsign}: I never touched the brake."
+      }
+    }
+  }
+}

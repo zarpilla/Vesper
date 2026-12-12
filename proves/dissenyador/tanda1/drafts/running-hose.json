@@ -1,0 +1,270 @@
+{
+  "request": "Design one job for the board of station «moll7», flown with the gull.\nNo request: surprise me.",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:26:38.151Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "It's a shuttle at home, with no rings or rocks: you dock three times with a tanker that never stops circling, so you learn to cut across its arc, and the last trip takes away your turbo and puts a 90-second limit on you while a Kessel inspector watches.",
+  "mission": {
+    "id": "running-hose",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "moll7",
+    "length": "medium",
+    "minutes": [
+      3,
+      6
+    ],
+    "meet": "moll7",
+    "call": [
+      "moll-rh-call"
+    ],
+    "presentation": {
+      "place": "moll7-outside",
+      "size": 450
+    },
+    "start": {
+      "place": "moll7-near",
+      "facing": "moll7-outside",
+      "radio": [
+        "iri-rh-hello",
+        "moll-rh-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "gull"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "moll7-outside",
+        "facing": "moll7",
+        "flight": {
+          "speed": 10,
+          "radius": 180
+        }
+      }
+    ],
+    "respawn": "moll7-near",
+    "phases": [
+      {
+        "id": "first-fill",
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 6
+        },
+        "during": [
+          {
+            "at": 20,
+            "radio": [
+              "vet-rh-hose"
+            ],
+            "once": true
+          }
+        ],
+        "onEnd": [
+          {
+            "radio": [
+              "iri-rh-full"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "first-drop",
+        "doneWhen": {
+          "land": "moll7-pad1"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "moll-rh-drop1",
+              "iri-rh-again"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "second-fill",
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 6
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-rh-full2"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "second-drop",
+        "doneWhen": {
+          "land": "moll7-pad2"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "moll-rh-drop2",
+              "kessel-rh-seal"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "last-fill",
+        "waves": [
+          {
+            "at": 3,
+            "ships": {
+              "guard-sentry": 1
+            },
+            "from": "moll7-outside",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 6,
+            "radio": [
+              "vet-rh-ignore"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 10
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-rh-dregs",
+              "vet-rh-heavy"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "last-drop",
+        "breakdown": {
+          "maxSpeed": 30
+        },
+        "limit": {
+          "seconds": 90,
+          "radio": [
+            "moll-rh-late"
+          ]
+        },
+        "during": [
+          {
+            "at": 45,
+            "radio": [
+              "moll-rh-hurry"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "land": "moll7-pad3",
+          "speed": 6
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "moll-rh-done",
+              "iri-rh-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "La mànega que no para",
+      "tagline": "La Cantimplora no pot parar. Tu sí.",
+      "summary": "La Cantimplora ha arribat a Moll 7 amb aigua per als hivernacles, però si s'atura ja no arrencarà: fa voltes davant del moll. Amb la Bessona, fica el morro a la seva mànega mentre gira, omple la bodega i descarrega-la a les plataformes del moll. Són tres viatges. L'últim va ple fins dalt: sense turbo, i amb 90 segons per aterrar a la plataforma 3 abans que la cisterna tanqui.",
+      "objectives": {
+        "first-fill": "Acobla't a la mànega de la Cantimplora mentre fa voltes: 6 segons amb el morro a dins",
+        "first-drop": "Aterra a la plataforma 1 de Moll 7 per descarregar l'aigua",
+        "second-fill": "Torna a la mànega de la Cantimplora: 6 segons més",
+        "second-drop": "Aterra a la plataforma 2 de Moll 7",
+        "last-fill": "L'última càrrega: 10 segons a la mànega, encara que la Kessel miri",
+        "last-drop": "Aterra a poc a poc a la plataforma 3 en menys de 90 segons: la bodega pesa i no hi ha turbo"
+      },
+      "radio": {
+        "moll-rh-call": "{callsign}, aquí Moll 7. La Cantimplora ha arribat amb aigua per als hivernacles, però no pot entrar al moll. Agafa la Bessona i surt.",
+        "iri-rh-hello": "Hola, {callsign}! Sóc a la Cantimplora. Si l'aturo, el motor no torna a arrencar fins que arribi la peça de Rovell. Així que faig voltes.",
+        "moll-rh-hello": "La mànega va al darrere. Omple la bodega de la Bessona i porta l'aigua a les plataformes: cadascuna dona a una cisterna.",
+        "vet-rh-hose": "No la persegueixis per darrere: talla-li el cercle i espera-la. Que vingui ella a tu.",
+        "iri-rh-full": "Plena! Vés, vés, que jo segueixo girant. Ja em marejo una mica.",
+        "moll-rh-drop1": "Cisterna 1, aigua dins. Els tomàquets t'ho agraeixen.",
+        "iri-rh-again": "Torno a ser aquí en mitja volta. Et guardo la mànega calenta.",
+        "iri-rh-full2": "Una altra! Això ja sembla una sínia.",
+        "moll-rh-drop2": "Cisterna 2, plena. Queda la 3, i la Cantimplora encara en porta.",
+        "kessel-rh-seal": "Kessel S.A. a Moll 7: tot traspàs d'aigua fora d'un moll necessita el segell de la Kessel. Un inspector en prendrà nota.",
+        "vet-rh-ignore": "Que en prengui nota. No dispara, només mira. Tu fes la feina i no el saludis.",
+        "iri-rh-dregs": "T'he buidat el fons del dipòsit, tot de cop. La Cantimplora ja és lleugera. Tu no.",
+        "vet-rh-heavy": "Amb aquest pes, el turbo no hi pot fer res. Vola a poc a poc i frena d'hora.",
+        "moll-rh-hurry": "La pressió baixa: la cisterna 3 tanca d'aquí a 45 segons!",
+        "moll-rh-late": "Massa tard: la cisterna 3 s'ha tancat. Aterra igualment, que la buidarem a mà, però avui no et puc pagar.",
+        "moll-rh-done": "Tres cisternes plenes. Moll 7 tindrà verd tot l'hivern.",
+        "iri-rh-done": "I jo, a voltar fins que arribi la peça. Si m'enyores, ja saps on sóc: davant del moll, girant."
+      }
+    },
+    "en": {
+      "title": "The Hose That Won't Stop",
+      "tagline": "The Cantimplora can't stop. You can.",
+      "summary": "The Cantimplora has reached Moll 7 with water for the greenhouses, but if she stops she won't start again, so she's circling in front of the dock. In the Gull, get your nose into her hose while she turns, fill your hold and unload it on the dock's pads. Three trips. The last one is full to the brim: no turbo, and 90 seconds to land on pad 3 before the cistern closes.",
+      "objectives": {
+        "first-fill": "Dock with the Cantimplora's hose while she circles: 6 seconds with your nose in",
+        "first-drop": "Land on Moll 7 pad 1 to unload the water",
+        "second-fill": "Back to the Cantimplora's hose: 6 more seconds",
+        "second-drop": "Land on Moll 7 pad 2",
+        "last-fill": "The last load: 10 seconds on the hose, even with Kessel watching",
+        "last-drop": "Land slowly on pad 3 in under 90 seconds: the hold is heavy and there's no turbo"
+      },
+      "radio": {
+        "moll-rh-call": "{callsign}, Moll 7 here. The Cantimplora has brought water for the greenhouses, but she can't come into the dock. Take the Gull and head out.",
+        "iri-rh-hello": "Hi, {callsign}! I'm on the Cantimplora. If I stop her, the engine won't start again until the part comes from Rust. So I'm going round in circles.",
+        "moll-rh-hello": "The hose is at the back. Fill the Gull's hold and bring the water to the pads: each one feeds a cistern.",
+        "vet-rh-hose": "Don't chase her from behind: cut across her circle and wait. Let her come to you.",
+        "iri-rh-full": "Full! Go, go, I'll keep turning. I'm getting a bit dizzy.",
+        "moll-rh-drop1": "Cistern 1, water in. The tomatoes thank you.",
+        "iri-rh-again": "I'll be back round in half a lap. I'll keep the hose warm for you.",
+        "iri-rh-full2": "Another one! This is turning into a waterwheel.",
+        "moll-rh-drop2": "Cistern 2, full. Just number 3 left, and the Cantimplora's still carrying.",
+        "kessel-rh-seal": "Kessel S.A. to Moll 7: any water transfer outside a dock requires a Kessel seal. An inspector will take note.",
+        "vet-rh-ignore": "Let him take note. He doesn't shoot, he just watches. Do the job and don't wave at him.",
+        "iri-rh-dregs": "I've emptied the bottom of the tank into you, all at once. The Cantimplora's light now. You're not.",
+        "vet-rh-heavy": "With that weight the turbo's no use. Fly slowly and brake early.",
+        "moll-rh-hurry": "Pressure's dropping: cistern 3 closes in 45 seconds!",
+        "moll-rh-late": "Too late: cistern 3 has closed. Land anyway, we'll empty you by hand, but I can't pay you today.",
+        "moll-rh-done": "Three cisterns full. Moll 7 will be green all winter.",
+        "iri-rh-done": "And I'll keep circling until the part comes. If you miss me, you know where I am: in front of the dock, going round."
+      }
+    }
+  }
+}

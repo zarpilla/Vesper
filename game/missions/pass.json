@@ -47,6 +47,7 @@
     }
   ],
   "respawn": "reef-entrance",
+  "difficulty": 4,
   "phases": [
     {
       "id": "patrol",

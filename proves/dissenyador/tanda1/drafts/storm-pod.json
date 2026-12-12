@@ -1,0 +1,414 @@
+{
+  "request": "Design one job for the board of station «beacon».\nRequest: una tempesta, i algú que s’hi ha perdut",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:34:08.440Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A slow, blind scanner search in a storm (lamp on, turbo choked) turns into a moral choice when the one lost is a Kessel guard: sneak him home past his own lantern patrols with the lamp off, or tow him calmly into the watching guns of a patrol that holds its fire at the silent lighthouse.",
+  "mission": {
+    "id": "storm-pod",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "requires": {
+      "missions": [
+        "just-in-case"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      3,
+      6
+    ],
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-sp-call"
+    ],
+    "presentation": {
+      "place": "old-cistern",
+      "size": 1000
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "old-cistern",
+      "radio": [
+        "mar-sp-hello",
+        "vet-sp-ready"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "needs": [
+        "tow"
+      ],
+      "maxSize": "medium"
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "pod",
+        "model": "capsule",
+        "place": "old-cistern"
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "search",
+        "scan": "old-cistern",
+        "breakdown": {
+          "maxSpeed": 45
+        },
+        "during": [
+          {
+            "at": 0,
+            "radio": [
+              "vet-sp-storm"
+            ],
+            "effects": [
+              {
+                "headlamp": true
+              }
+            ]
+          },
+          {
+            "at": 12,
+            "radio": [
+              "gb-sp-faint"
+            ],
+            "once": true
+          },
+          {
+            "at": 30,
+            "radio": [
+              "vet-sp-scanner"
+            ],
+            "once": true
+          },
+          {
+            "at": 75,
+            "radio": [
+              "mar-sp-hint"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "zone": "old-cistern",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-sp-found",
+              "gb-sp-dont",
+              "gb-sp-who"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "decide",
+        "choice": {
+          "options": [
+            {
+              "setState": {
+                "guard": "lighthouse"
+              },
+              "radio": [
+                "vet-sp-ours"
+              ],
+              "goTo": "home"
+            },
+            {
+              "setState": {
+                "guard": "patrol"
+              },
+              "radio": [
+                "vet-sp-theirs"
+              ],
+              "goTo": "handover"
+            }
+          ]
+        }
+      },
+      {
+        "id": "home",
+        "tow": "pod",
+        "waves": [
+          {
+            "at": 8,
+            "ships": {
+              "guard": 2
+            },
+            "from": "storm-east",
+            "attitude": "patrol"
+          },
+          {
+            "at": 25,
+            "ships": {
+              "guard": 1
+            },
+            "from": "ferrum-belt",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 0,
+            "radio": [
+              "vet-sp-lamp"
+            ],
+            "effects": [
+              {
+                "headlamp": false
+              }
+            ],
+            "once": true
+          },
+          {
+            "at": 12,
+            "radio": [
+              "gb-sp-kidnap"
+            ],
+            "once": true
+          },
+          {
+            "at": 35,
+            "radio": [
+              "p3-sp-call",
+              "p5-sp-call"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "ferrum-beacon",
+              "who": "player"
+            },
+            {
+              "towing": "pod"
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "hide": "pod"
+          },
+          {
+            "radio": [
+              "mar-sp-home",
+              "gb-sp-thanks"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "handover",
+        "tow": "pod",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "limp-drop",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 3,
+            "radio": [
+              "p3-sp-wait"
+            ],
+            "once": true
+          },
+          {
+            "at": 20,
+            "radio": [
+              "vet-sp-calm"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "limp-drop",
+              "who": "player"
+            },
+            {
+              "towing": "pod"
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "hide": "pod"
+          },
+          {
+            "radio": [
+              "p3-sp-taken",
+              "gb-sp-bye"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "back",
+        "retreatAll": true,
+        "doneWhen": {
+          "zone": "ferrum-beacon",
+          "who": "player"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "headlamp": false
+          },
+          {
+            "radio": [
+              "mar-sp-back"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ],
+    "show": [
+      {
+        "state": "guard"
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Algú a la tempesta",
+      "tagline": "Una tempesta de gel, i algú que s'hi ha perdut.",
+      "summary": "Una tempesta de pols de gel tapa la banda de llevant del cinturó de Ferrum, i des de dins, prop de la cisterna vella, hi arriba una crida d'auxili. Entra-hi a cegues amb el llum de la Vet, troba-la amb l'escàner i enganxa-la. Qui hi ha a dins no és de la Confraria, i decidir on el portes et canviarà el camí de tornada.",
+      "objectives": {
+        "search": "Busca la crida amb l'escàner dins la tempesta: la pols t'ofega el turbo, ves a poc a poc",
+        "decide": "Decideix què en fas, del guarda de la Kessel",
+        "home": "Remolca la càpsula fins al far sense que les patrulles et vegin: amaga't darrere les roques",
+        "handover": "Remolca la càpsula fins al far mut, on l'espera la seva patrulla",
+        "back": "Torna al far de Ferrum"
+      },
+      "objects": {
+        "pod": {
+          "name": "Càpsula de salvament",
+          "phrase": "la càpsula"
+        }
+      },
+      "choices": {
+        "decide": {
+          "question": "És un guarda de la Kessel. On el portes?",
+          "options": {
+            "0": "Al far, amb nosaltres",
+            "1": "A la seva patrulla"
+          }
+        }
+      },
+      "show": {
+        "guard": "El guarda perdut"
+      },
+      "radio": {
+        "mar-sp-call": "{callsign}, hi ha tempesta a llevant i algú hi demana auxili. No sé qui és. Tant me fa: respira.",
+        "mar-sp-hello": "La pols de gel encega l'escàner i ofega els motors. Hi aniràs a poc a poc.",
+        "vet-sp-ready": "Porto el llum de mà. L'encenc ara: amb aquesta pols, no veurem res.",
+        "vet-sp-storm": "No veig ni el morro. Llum encès: el que veus, ho veus per mi.",
+        "gb-sp-faint": "...Martell dotze... algú? Tinc gel al vidre... algú?",
+        "vet-sp-scanner": "El turbo no tira, amb aquesta pols. Mira l'escàner: si puja, endavant; si baixa, gira.",
+        "mar-sp-hint": "La crida ve de llevant, de la banda de la cisterna vella.",
+        "vet-sp-found": "És aquí. Una càpsula de salvament... amb el logo de la Kessel.",
+        "gb-sp-dont": "No dispareu! No porto res. Només jo.",
+        "gb-sp-who": "El meu Martell s'ha esberlat contra una roca. La patrulla em busca, però amb aquesta pols no em troben.",
+        "vet-sp-ours": "Al far, doncs. Però si la seva patrulla ens veu amb ell enganxat, no ens ho preguntaran.",
+        "vet-sp-theirs": "Tornem-lo als seus. La seva patrulla l'espera al far mut: anem-hi de cara, a poc a poc.",
+        "vet-sp-lamp": "Apago el llum: les llanternes de la Kessel ens veurien de lluny. El turbo torna a tirar. Les roques són teves.",
+        "gb-sp-kidnap": "Si em veuen amb vosaltres, diran que m'heu segrestat. I us dispararan a vosaltres.",
+        "p3-sp-call": "Patrulla 3. Martell dotze, contesta. Si veus res, avisa.",
+        "p5-sp-call": "I si no torna? ...Res. Que torni.",
+        "mar-sp-home": "Ja sou aquí. Tinc sopa, i una manta, i una ràdio perquè parli amb qui vulgui.",
+        "gb-sp-thanks": "Em deien que la Confraria disparava a tot el que es mou. Gràcies per no fer-ho.",
+        "p3-sp-wait": "Confraria, et veiem. No disparem. Porta-ns-el al far mut.",
+        "vet-sp-calm": "No corris. Que vegin que portem el seu, i res més.",
+        "p3-sp-taken": "Martell dotze, a casa. ...Confraria: avui no t'hem vist.",
+        "gb-sp-bye": "No ho diré al pont. Però me'n recordaré.",
+        "mar-sp-back": "Ja l'han tornat, el seu. La tempesta s'esvaeix. Torna a casa, que tens el llum per apagar."
+      }
+    },
+    "en": {
+      "title": "Someone in the Storm",
+      "tagline": "An ice storm, and someone lost in it.",
+      "summary": "An ice-dust storm covers the eastern side of the Ferrum belt, and a distress call is coming from inside it, near the old cistern. Go in blind with Vet's lamp, find it with the scanner and hook it. Whoever's inside isn't Guild, and where you take him will change the way home.",
+      "objectives": {
+        "search": "Find the call with the scanner inside the storm: the dust chokes your turbo, go slowly",
+        "decide": "Decide what to do with the Kessel guard",
+        "home": "Tow the pod to the Lighthouse without the patrols seeing you: hide behind the rocks",
+        "handover": "Tow the pod to the silent lighthouse, where his patrol is waiting",
+        "back": "Go back to the Ferrum Lighthouse"
+      },
+      "objects": {
+        "pod": {
+          "name": "Escape pod",
+          "phrase": "the pod"
+        }
+      },
+      "choices": {
+        "decide": {
+          "question": "He's a Kessel guard. Where do you take him?",
+          "options": {
+            "0": "To the Lighthouse, with us",
+            "1": "Back to his patrol"
+          }
+        }
+      },
+      "show": {
+        "guard": "The lost guard"
+      },
+      "radio": {
+        "mar-sp-call": "{callsign}, there's a storm out east and someone's calling for help in it. I don't know who. Doesn't matter: they're breathing.",
+        "mar-sp-hello": "The ice dust blinds the scanner and chokes the engines. You'll be going slowly.",
+        "vet-sp-ready": "I've got the hand lamp. Switching it on now: in this dust we won't see a thing.",
+        "vet-sp-storm": "I can't even see the nose. Lamp on: what you see, you see through me.",
+        "gb-sp-faint": "...Hammer twelve... anyone? There's ice on the glass... anyone?",
+        "vet-sp-scanner": "The turbo won't pull in this dust. Watch the scanner: if it rises, keep on; if it drops, turn.",
+        "mar-sp-hint": "The call's coming from the east, over by the old cistern.",
+        "vet-sp-found": "Here. An escape pod... with the Kessel logo on it.",
+        "gb-sp-dont": "Don't shoot! I'm not carrying anything. Just me.",
+        "gb-sp-who": "My Hammer split open on a rock. My patrol's looking for me, but they can't find me in this dust.",
+        "vet-sp-ours": "The Lighthouse, then. But if his patrol sees us with him on the cable, they won't ask questions.",
+        "vet-sp-theirs": "Let's give him back. His patrol's waiting at the silent lighthouse: we go straight at them, slowly.",
+        "vet-sp-lamp": "Lamp off: Kessel lanterns would see us from miles away. The turbo's pulling again. The rocks are yours.",
+        "gb-sp-kidnap": "If they see me with you, they'll say you kidnapped me. And they'll shoot you.",
+        "p3-sp-call": "Patrol 3. Hammer twelve, answer. If you see anything, report.",
+        "p5-sp-call": "What if he doesn't come back? ...Nothing. Let him come back.",
+        "mar-sp-home": "You're here. I've got soup, a blanket, and a radio so he can talk to whoever he likes.",
+        "gb-sp-thanks": "They told me the Guild shoots at anything that moves. Thanks for not doing it.",
+        "p3-sp-wait": "Guild, we see you. We're not shooting. Bring him to the silent lighthouse.",
+        "vet-sp-calm": "Don't rush. Let them see we're carrying their man, and nothing else.",
+        "p3-sp-taken": "Hammer twelve, home. ...Guild: we didn't see you today.",
+        "gb-sp-bye": "I won't tell the bridge. But I'll remember.",
+        "mar-sp-back": "They've got their man back. The storm's thinning. Come home: you've got a lamp to switch off."
+      }
+    }
+  }
+}

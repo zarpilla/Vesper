@@ -78,6 +78,7 @@
     "minutes": "◷ {min}–{max} min",
     "minutesActs": "◷ {min}–{max} min · you can stop halfway",
     "halfway": "In progress · {act}",
+    "difficulty": "Difficulty: {n} out of 5",
     "longNote": "Long: it saves at the end of each act. If you leave it (from the pause menu), it picks up where you left off.",
     "untilValue": "“{mission}”: after that, it can't be done",
     "rate": "Your rating",

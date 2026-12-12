@@ -1,0 +1,225 @@
+{
+  "request": "Design one job for the board of station «beacon», flown with the cormorant.\nRequest: la mànega de la Cantimplora, però la Cantimplora no para quieta",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:18:38.783Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The docking target is always moving: first you chase and match a circling tanker, then a breakdown leaves you barely faster than her, so the second docking becomes an interception (cut the circle and wait in her path) instead of a chase.",
+  "mission": {
+    "id": "moving-hose",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "length": "medium",
+    "minutes": [
+      3,
+      5
+    ],
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-mh-call"
+    ],
+    "presentation": {
+      "place": "cantimplora",
+      "size": 400
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "cantimplora",
+      "radio": [
+        "mar-mh-hello",
+        "tomas-mh-stuck"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "cormorant"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "cantimplora",
+        "facing": "ferrum-beacon",
+        "near": "cantimplora-near",
+        "flight": {
+          "speed": 24,
+          "radius": 220
+        }
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "reach",
+        "doneWhen": {
+          "zone": "cantimplora-near",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-mh-hose",
+              "vet-mh-match"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dock",
+        "during": [
+          {
+            "at": 30,
+            "radio": [
+              "vet-mh-behind"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 8
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-mh-full",
+              "vet-mh-choke"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "choke",
+        "breakdown": {
+          "maxSpeed": 34
+        },
+        "during": [
+          {
+            "at": 4,
+            "radio": [
+              "tomas-mh-cant"
+            ],
+            "once": true
+          },
+          {
+            "at": 20,
+            "radio": [
+              "vet-mh-cut"
+            ],
+            "once": true
+          },
+          {
+            "at": 60,
+            "radio": [
+              "tomas-mh-wait"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 6
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-mh-clean",
+              "vet-mh-free"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "doneWhen": {
+          "land": "beacon-pad"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-mh-done",
+              "tomas-mh-bye"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "La mànega que no para",
+      "summary": "La Cantimplora ha fregat una roca i se li ha encallat el timó: fa voltes a poc a poc més enllà del cinturó i no es pot aturar. Va plena d'aigua per al far. Agafa el Corb marí, acobla't a la mànega mentre vola (8 segons) i porta l'aigua a la plataforma del far. Compte: la mànega no sempre dona només aigua.",
+      "tagline": "La mànega de la Cantimplora, però la Cantimplora no para quieta.",
+      "objectives": {
+        "reach": "Ves fins a la Cantimplora, que fa voltes més enllà del cinturó",
+        "dock": "Iguala-li la velocitat i fica el morro a la mànega: 8 segons acoblat",
+        "choke": "Sense turbo i coix: no la persegueixis. Talla-li el cercle, espera-la i acobla't 6 segons per netejar el motor",
+        "home": "Porta l'aigua al far: aterra a la plataforma"
+      },
+      "radio": {
+        "mar-mh-call": "{callsign}, la Cantimplora porta l'aigua del far i no pot venir. Bé: venir, ve. Però no para.",
+        "mar-mh-hello": "Agafa el Corb marí, que té dipòsits grossos. Omple'ls a la mànega i torna.",
+        "tomas-mh-stuck": "Aquí el Tomàs, a la Cantimplora. El timó s'ha encallat girant a la dreta. Faig voltes com un gos que es busca la cua. Ho arreglo, però no avui.",
+        "tomas-mh-hose": "Ja et veig. La mànega és a la popa, i va on vaig jo. No et puc esperar.",
+        "vet-mh-match": "No t'hi llancis: posa't al seu costat, iguala la velocitat, i llavors fica el morro. A poc a poc.",
+        "vet-mh-behind": "Entra-hi per darrere i per la banda de dins del cercle: així gires menys que ella.",
+        "tomas-mh-full": "Ple! Ja pots desenganxar.",
+        "vet-mh-choke": "Ui. Ui, ui. El motor tus. La mànega ens ha ficat aigua a l'injector. Sense turbo, i amb prou feines anem més de pressa que ella.",
+        "tomas-mh-cant": "Ho sento! L'última tirada sempre surt bruta. Torna a la mànega: la de neteja és la mateixa.",
+        "vet-mh-cut": "Si la segueixes per darrere no l'atraparàs mai. Fa un cercle: travessa'l pel mig i espera-la on passarà.",
+        "tomas-mh-wait": "Tu queda't quiet al meu camí. Jo ja hi passo. És l'únic que sé fer avui.",
+        "tomas-mh-clean": "Neteja feta. Hauries de sentir el motor content.",
+        "vet-mh-free": "Turbo! Tornem a tenir turbo. Cap al far, abans que se'ns refredi l'aigua.",
+        "mar-mh-done": "Aigua al far, i el Corb marí sencer. Al Tomàs ja li enviarem algú amb una clau anglesa.",
+        "tomas-mh-bye": "Jo continuo aquí, fent voltes. Si passeu, saludeu."
+      }
+    },
+    "en": {
+      "title": "The Hose That Won't Stop",
+      "summary": "The Cantimplora scraped a rock and her rudder jammed: she's circling slowly beyond the belt and can't stop. She's full of water for the Lighthouse. Take the Cormorant, dock with her hose while she flies (8 seconds) and bring the water to the Lighthouse pad. Careful: the hose doesn't always give just water.",
+      "tagline": "The Cantimplora's hose, but the Cantimplora won't sit still.",
+      "objectives": {
+        "reach": "Go to the Cantimplora, circling beyond the belt",
+        "dock": "Match her speed and put your nose in the hose: 8 seconds docked",
+        "choke": "No turbo, limping: don't chase her. Cut across her circle, wait for her and dock for 6 seconds to flush the engine",
+        "home": "Bring the water to the Lighthouse: land on the pad"
+      },
+      "radio": {
+        "mar-mh-call": "{callsign}, the Cantimplora has the Lighthouse's water and can't come. Well: she's coming. She just won't stop.",
+        "mar-mh-hello": "Take the Cormorant, she has big tanks. Fill them at the hose and come back.",
+        "tomas-mh-stuck": "Tomàs here, on the Cantimplora. The rudder's jammed turning right. I'm going round like a dog chasing its tail. I'll fix it, but not today.",
+        "tomas-mh-hose": "I see you. The hose is at the stern, and it goes where I go. I can't wait for you.",
+        "vet-mh-match": "Don't lunge at it: come alongside, match her speed, then nose in. Gently.",
+        "vet-mh-behind": "Come in from behind and on the inside of the circle: that way you turn less than she does.",
+        "tomas-mh-full": "Full! You can unhook.",
+        "vet-mh-choke": "Uh. Uh-oh. The engine's coughing. The hose put water in our injector. No turbo, and we're barely faster than her.",
+        "tomas-mh-cant": "Sorry! The last draw always comes out dirty. Back to the hose: the flush comes through the same one.",
+        "vet-mh-cut": "If you follow her from behind you'll never catch her. She flies a circle: cut across the middle and wait where she'll pass.",
+        "tomas-mh-wait": "You just sit still in my path. I'll come by. It's the only thing I can do today.",
+        "tomas-mh-clean": "Flush done. Your engine should sound happy now.",
+        "vet-mh-free": "Turbo! We've got turbo again. To the Lighthouse, before the water gets cold.",
+        "mar-mh-done": "Water at the Lighthouse, and the Cormorant in one piece. We'll send Tomàs someone with a spanner.",
+        "tomas-mh-bye": "I'll stay out here, going round. Wave if you pass."
+      }
+    }
+  }
+}

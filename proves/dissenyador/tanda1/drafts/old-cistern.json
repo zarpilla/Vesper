@@ -1,0 +1,262 @@
+{
+  "request": "Design one job for the board of station «beacon».\nRequest: una feina amb la Llavor, la càpsula petita que passa per escletxes",
+  "model": "claude-opus-5-5",
+  "createdAt": "2026-12-11T15:09:21.733Z",
+  "cost": 0.35,
+  "valid": true,
+  "problems": [],
+  "notes": "The Seed squeezes through the Needle's gaps to listen at a hidden cistern, then flies home with the headlamp off, and can only land once no guard has seen it for 10 seconds, so the real goal is not leading Kessel back to the Lighthouse.",
+  "mission": {
+    "id": "old-cistern",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "requires": {
+      "missions": [
+        "just-in-case"
+      ]
+    },
+    "length": "short",
+    "minutes": [
+      2,
+      4
+    ],
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-oc-call"
+    ],
+    "presentation": {
+      "place": "old-cistern",
+      "size": 260
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "old-cistern",
+      "radio": [
+        "mar-oc-hello",
+        "vet-oc-seed",
+        "mar-oc-needle"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "seed"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "needle",
+        "rings": "corner-needle",
+        "during": [
+          {
+            "at": 25,
+            "radio": [
+              "vet-oc-tight"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "rings": "corner-needle"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-oc-through"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cistern",
+        "doneWhen": {
+          "zone": "old-cistern",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-oc-there"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "listen",
+        "action": "measure",
+        "during": [
+          {
+            "at": 5,
+            "radio": [
+              "vet-oc-listen"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "old-cistern",
+          "seconds": 12
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-oc-full",
+              "mar-oc-lanterns"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dark",
+        "respawn": "ferrum-beacon-respawn",
+        "waves": [
+          {
+            "at": 3,
+            "ships": {
+              "guard": 2
+            },
+            "from": "vault-guards",
+            "attitude": "patrol"
+          },
+          {
+            "at": 3,
+            "ships": {
+              "guard": 1
+            },
+            "from": "storm-east",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 0,
+            "radio": [
+              "vet-oc-lamp"
+            ],
+            "effects": [
+              {
+                "headlamp": false
+              }
+            ]
+          },
+          {
+            "at": 20,
+            "radio": [
+              "vet-oc-rocks"
+            ],
+            "once": true
+          },
+          {
+            "at": 50,
+            "radio": [
+              "mar-oc-tail"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "land": "beacon-pad"
+            },
+            {
+              "hidden": 10
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "headlamp": true
+          },
+          {
+            "radio": [
+              "mar-oc-done",
+              "vet-oc-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "La cisterna vella",
+      "tagline": "Una escletxa, una cisterna i el llum apagat.",
+      "summary": "Abans de la Kessel, la Confraria guardava aigua en una cisterna entre les roques de llevant. Ara està tapada: només la Llavor hi passa. Travessa l'Agulla, queda't 12 segons a la cisterna per escoltar si hi queda aigua i torna al far amb el llum apagat. Aterra només quan faci 10 segons que cap guarda et veu: no portis cua a casa.",
+      "objectives": {
+        "needle": "Segueix els anells de l'Agulla, l'escletxa entre les roques de llevant: només la Llavor hi cap",
+        "cistern": "Arriba a la cisterna vella",
+        "listen": "Queda't 12 segons a la cisterna mentre la Llavor l'escolta",
+        "dark": "Torna al far amb el llum apagat i aterra a la plataforma. Cap guarda t'ha d'haver vist en els últims 10 segons"
+      },
+      "actions": {
+        "listen": "La Llavor escolta la cisterna"
+      },
+      "radio": {
+        "mar-oc-call": "{callsign}, tinc una feina per a la nau més petita del far. La Llavor. Sí, aquella.",
+        "mar-oc-hello": "Fa quatre anys vam tapar la cisterna vella amb roca perquè la Kessel no la trobés. La vam tapar massa bé: ara no hi entra ningú.",
+        "vet-oc-seed": "La Llavor no corre ni dispara. Però on hi passa un puny, hi passa ella. Confia en el buc, no en el gas.",
+        "mar-oc-needle": "L'únic camí és l'Agulla, a llevant del far. Segueix els anells i entra a poc a poc: les roques no es mouen, però tu sí.",
+        "vet-oc-tight": "Si frega, no frenis de cop. Redreça i deixa-te portar.",
+        "vet-oc-through": "Ja hi som. Mira quin silenci. Aquí dins no hi ha arribat ni la Draga.",
+        "mar-oc-there": "La cisterna és aquí davant. Acosta-t'hi i no et moguis: vull saber si encara sona plena.",
+        "vet-oc-listen": "Sents això? Fa glup. Les cisternes buides no fan glup.",
+        "mar-oc-full": "Plena. Plena fins a dalt. Aigua de quan encara plovia a la Tèbia.",
+        "mar-oc-lanterns": "Mala notícia: llanternes de la Kessel a la banda de llevant. Han vist alguna cosa. No els ensenyis el camí.",
+        "vet-oc-lamp": "T'apago el llum. Ara ets una roca més. Les roques no tenen pressa.",
+        "vet-oc-rocks": "Quan una llanterna giri cap a tu, posa't darrere una roca grossa i espera que passi de llarg.",
+        "mar-oc-tail": "Si et segueixen, no vinguis al far. Fes voltes fins que et perdin. El far pot esperar; la cisterna no es pot tornar a amagar.",
+        "mar-oc-done": "Ningú darrere teu. La cisterna continua sent nostra, i ara sabem que és plena.",
+        "vet-oc-done": "Et torno el llum. Ha estat el vol més petit i més important de la setmana."
+      }
+    },
+    "en": {
+      "title": "The Old Cistern",
+      "tagline": "A crack, a cistern and the lights off.",
+      "summary": "Before Kessel, the Guild kept water in a cistern among the eastern rocks. Now it's sealed off: only the Seed can get through. Fly the Needle, stay 12 seconds at the cistern to listen for water, and fly back to the Lighthouse with your lights off. Land only once no guard has seen you for 10 seconds: don't lead anyone home.",
+      "objectives": {
+        "needle": "Follow the rings of the Needle, the crack between the eastern rocks: only the Seed fits",
+        "cistern": "Reach the old cistern",
+        "listen": "Stay at the cistern for 12 seconds while the Seed listens to it",
+        "dark": "Fly back to the Lighthouse with your lights off and land on the pad. No guard can have seen you in the last 10 seconds"
+      },
+      "actions": {
+        "listen": "The Seed is listening to the cistern"
+      },
+      "radio": {
+        "mar-oc-call": "{callsign}, I've got a job for the smallest ship at the Lighthouse. The Seed. Yes, that one.",
+        "mar-oc-hello": "Four years ago we sealed the old cistern with rock so Kessel wouldn't find it. We sealed it too well: now nobody can get in.",
+        "vet-oc-seed": "The Seed doesn't race and doesn't shoot. But where a fist fits, she fits. Trust the hull, not the throttle.",
+        "mar-oc-needle": "The only way in is the Needle, east of the Lighthouse. Follow the rings and go in slowly: the rocks don't move, but you do.",
+        "vet-oc-tight": "If you scrape, don't brake hard. Straighten up and let her carry you.",
+        "vet-oc-through": "We're in. Listen to that quiet. Not even the Draga has reached in here.",
+        "mar-oc-there": "The cistern's right ahead. Get close and keep still: I want to know if it still sounds full.",
+        "vet-oc-listen": "Hear that? It goes glug. Empty cisterns don't go glug.",
+        "mar-oc-full": "Full. Full to the top. Water from when it still rained on Tebia.",
+        "mar-oc-lanterns": "Bad news: Kessel lanterns on the eastern side. They've seen something. Don't show them the way.",
+        "vet-oc-lamp": "I'm turning your light off. You're just another rock now. Rocks are never in a hurry.",
+        "vet-oc-rocks": "When a lantern swings your way, get behind a big rock and wait for it to pass.",
+        "mar-oc-tail": "If they're following you, don't come to the Lighthouse. Fly around until they lose you. The Lighthouse can wait; the cistern can't be hidden twice.",
+        "mar-oc-done": "Nobody behind you. The cistern is still ours, and now we know it's full.",
+        "vet-oc-done": "Here's your light back. Smallest flight of the week, and the most important one."
+      }
+    }
+  }
+}

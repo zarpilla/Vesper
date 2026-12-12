@@ -1,0 +1,259 @@
+{
+  "request": "Design one job for the board of station «beacon», flown with the swift.\nNo request: surprise me.",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:17:52.465Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The fastest ship has to hold still at the heart of two dust storms (the second one circled by lanterns, so she must wait behind rocks and dart in), and then, against a fair 90-second clock, learn to slow down and match speed to dock with a Cantimplora that is circling in flight.",
+  "mission": {
+    "id": "storm-eye",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "length": "medium",
+    "minutes": [
+      3,
+      5
+    ],
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-ue-call"
+    ],
+    "presentation": {
+      "place": "old-cistern",
+      "size": 1100
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "old-cistern",
+      "radio": [
+        "mar-ue-hello",
+        "vet-ue-turbo"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "swift"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "cantimplora",
+        "facing": "ferrum-beacon",
+        "flight": {
+          "speed": 18,
+          "radius": 220
+        }
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "east",
+        "action": "measure",
+        "during": [
+          {
+            "at": 6,
+            "radio": [
+              "vet-ue-hold"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "old-cistern",
+          "seconds": 8
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-ue-east"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "west",
+        "action": "measure",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "deaf-capsule",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 2,
+            "radio": [
+              "mar-ue-lanterns"
+            ],
+            "once": true
+          },
+          {
+            "at": 18,
+            "radio": [
+              "p3-ue-chat",
+              "gb-ue-chat"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "deaf-capsule",
+          "seconds": 8
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-ue-west",
+              "iri-ue-hose"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hose",
+        "retreatAll": true,
+        "respawn": "cantimplora-exit",
+        "during": [
+          {
+            "at": 3,
+            "radio": [
+              "vet-ue-tank"
+            ],
+            "once": true
+          },
+          {
+            "at": 45,
+            "radio": [
+              "vet-ue-match"
+            ],
+            "once": true
+          }
+        ],
+        "limit": {
+          "seconds": 90,
+          "radio": [
+            "iri-ue-late"
+          ]
+        },
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 4
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-ue-docked",
+              "mar-ue-home"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "doneWhen": {
+          "land": "beacon-pad"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-ue-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Ull de tempesta",
+      "tagline": "Dues nuvolades de pols. Quina es mou?",
+      "summary": "Hi ha dues nuvolades de pols al cinturó de Ferrum, i demà hi passen les Mules. Amb la Falzia, entra al cor de cada una (la de llevant, a la cisterna vella; la de ponent, on es va encallar la Càpsula 7) i queda-t'hi 8 segons perquè els instruments llegeixin la pols. A la de ponent hi ha llanternes de la Kessel: amaga't entre les roques i entra quan passin. Després, acobla't a la mànega de la Cantimplora en ple vol abans de 90 segons, i torna al far.",
+      "objectives": {
+        "east": "Entra a la nuvolada de llevant, fins a la cisterna vella, i queda-t'hi 8 segons",
+        "west": "Entra a la nuvolada de ponent, fins on es va encallar la Càpsula 7, i queda-t'hi 8 segons. Hi ha patrulles: que no et vegin",
+        "hose": "Acobla't a la mànega de la Cantimplora mentre vola: 4 segons de morro a dins, abans de 90 segons",
+        "home": "Torna al far i aterra a la plataforma"
+      },
+      "actions": {
+        "east": "La Falzia llegeix la pols",
+        "west": "La Falzia llegeix la pols"
+      },
+      "radio": {
+        "mar-ue-call": "{callsign}, hi ha dues nuvolades de pols al cinturó i no sé quina es mou. Demà hi passen les Mules. Necessito la nau més ràpida que tinc.",
+        "mar-ue-hello": "Els instruments de la Falzia llegeixen la pols, però només des del cor de la nuvolada. 8 segons a cada una. Primer la de llevant: el cor és a la cisterna vella.",
+        "vet-ue-turbo": "Fes servir el turbo entre una i l'altra. A dins, a poc a poc: la pols no avisa de les roques.",
+        "vet-ue-hold": "No en surtis encara. 8 segons a dins, encara que no hi vegis ni el morro.",
+        "mar-ue-east": "La de llevant és quieta. Bé. Ara la de ponent, a l'altra banda del far: el cor és on es va encallar la Càpsula 7. Encara hi ha la meva boia.",
+        "mar-ue-lanterns": "Compte: al voltant de la boia hi veig dues llanternes de la Kessel. Fan voltes. Posa't darrere les roques quan passin, i entra quan s'allunyin.",
+        "p3-ue-chat": "Patrulla 3. Aquí dins no s'hi veu ni la meva llanterna. Qui ha tingut aquesta idea?",
+        "gb-ue-chat": "El pont. Diu que la pols amaga coses. Doncs a nosaltres també.",
+        "mar-ue-west": "La de ponent es mou, i va cap al corredor. Això la Cantimplora ho ha de saber abans de triar camí.",
+        "iri-ue-hose": "{callsign}, sóc la Iri, a la Cantimplora. No puc parar: si m'aturo, la pols se'm fica als filtres. Trec la mànega: acobla't en marxa. Tens 90 segons; després me n'he d'anar.",
+        "vet-ue-tank": "I de pas, omple: amb tant de turbo t'has begut mig dipòsit.",
+        "vet-ue-match": "No hi entris de cara. Posa't darrere, iguala-li la velocitat i fica-hi el morro a poc a poc. La Falzia corre; ara li toca saber anar a pas.",
+        "iri-ue-late": "Me'n vaig, {callsign}. Sense les lectures, triaré el camí a ulls clucs. Torna al far; si vols cobrar, torna-hi des del tauler.",
+        "iri-ue-docked": "Ja les tinc! I el teu dipòsit, ple. Agafo el camí de llevant.",
+        "mar-ue-home": "Torna al far, {callsign}. Vull veure aterrar aquesta Falzia.",
+        "mar-ue-done": "Demà les Mules passaran per llevant. Si algú pregunta com ho sabíem, digues que ho va ensumar la Falzia."
+      }
+    },
+    "en": {
+      "title": "Eye of the Storm",
+      "tagline": "Two dust storms. Which one is moving?",
+      "summary": "There are two dust storms in the Ferrum belt, and the Mules come through tomorrow. In the Swift, fly into the heart of each (the eastern one at the old cistern; the western one where Capsule 7 got stuck) and stay there for 8 seconds so the instruments can read the dust. There are Kessel lanterns in the western one: hide among the rocks and slip in when they pass. Then dock with the Cantimplora's hose in mid-flight within 90 seconds, and return to the Lighthouse.",
+      "objectives": {
+        "east": "Fly into the eastern storm, to the old cistern, and stay there for 8 seconds",
+        "west": "Fly into the western storm, to where Capsule 7 got stuck, and stay there for 8 seconds. There are patrols: don't let them see you",
+        "hose": "Dock with the Cantimplora's hose while she flies: 4 seconds nose-in, within 90 seconds",
+        "home": "Return to the Lighthouse and land on the pad"
+      },
+      "actions": {
+        "east": "The Swift is reading the dust",
+        "west": "The Swift is reading the dust"
+      },
+      "radio": {
+        "mar-ue-call": "{callsign}, there are two dust storms in the belt and I don't know which one is moving. The Mules come through tomorrow. I need the fastest ship I've got.",
+        "mar-ue-hello": "The Swift's instruments can read the dust, but only from the heart of the storm. 8 seconds in each. The eastern one first: its heart is at the old cistern.",
+        "vet-ue-turbo": "Use the turbo between them. Inside, go slow: the dust doesn't warn you about rocks.",
+        "vet-ue-hold": "Don't come out yet. 8 seconds inside, even if you can't see your own nose.",
+        "mar-ue-east": "The eastern one's still. Good. Now the western one, on the other side of the Lighthouse: its heart is where Capsule 7 got stuck. My buoy's still there.",
+        "mar-ue-lanterns": "Careful: I can see two Kessel lanterns around the buoy. They're circling. Get behind the rocks when they pass, and go in when they move off.",
+        "p3-ue-chat": "Patrol 3. Can't even see my own lantern in here. Whose idea was this?",
+        "gb-ue-chat": "The bridge's. Says the dust hides things. Well, it hides us too.",
+        "mar-ue-west": "The western one is moving, and it's heading for the corridor. The Cantimplora has to know before she picks her route.",
+        "iri-ue-hose": "{callsign}, it's Iri, on the Cantimplora. I can't stop: if I do, the dust gets into my filters. Hose is out: dock on the move. You've got 90 seconds; then I have to go.",
+        "vet-ue-tank": "And fill up while you're there: all that turbo has drunk half your tank.",
+        "vet-ue-match": "Don't go in head-on. Get behind her, match her speed and ease your nose in. The Swift can run; now she has to learn to walk.",
+        "iri-ue-late": "I'm off, {callsign}. Without the readings I'll pick my route blind. Head back to the Lighthouse; if you want paying, try again from the board.",
+        "iri-ue-docked": "Got them! And your tank's full. I'm taking the eastern route.",
+        "mar-ue-home": "Come home, {callsign}. I want to see that Swift land.",
+        "mar-ue-done": "Tomorrow the Mules go east. If anyone asks how we knew, say the Swift sniffed it out."
+      }
+    }
+  }
+}

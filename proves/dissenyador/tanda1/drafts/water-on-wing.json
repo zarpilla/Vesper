@@ -1,0 +1,229 @@
+{
+  "request": "Design one job for the board of station «rovell».\nNo request: surprise me.",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:24:17.875Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "Docking with a Cantimplora that never stops circling turns refuelling into formation flying, and the second half flips it: the slow, full Mule has to land dark and stay unseen under patrol lanterns at its own home dock.",
+  "mission": {
+    "id": "water-on-wing",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      3,
+      6
+    ],
+    "meet": "station",
+    "call": [
+      "control-rf-call"
+    ],
+    "presentation": {
+      "place": "rovell-cantimplora",
+      "size": 160
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "rovell-cantimplora",
+      "radio": [
+        "control-rf-hello",
+        "iri-rf-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "mule"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "rovell-cantimplora",
+        "facing": "station",
+        "flight": {
+          "speed": 18,
+          "radius": 140
+        }
+      }
+    ],
+    "respawn": "station-near",
+    "phases": [
+      {
+        "id": "dock",
+        "during": [
+          {
+            "at": 6,
+            "radio": [
+              "vet-rf-match"
+            ],
+            "once": true
+          },
+          {
+            "at": 50,
+            "radio": [
+              "iri-rf-steady"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 10
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-rf-full",
+              "control-rf-patrol"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "slip",
+        "respawn": "rovell-plug-near",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "station-outside",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 0,
+            "radio": [
+              "vet-rf-dark"
+            ],
+            "effects": [
+              {
+                "headlamp": false
+              }
+            ],
+            "once": true
+          },
+          {
+            "at": 25,
+            "radio": [
+              "p3-rf-chat"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "hull": 0.35
+        },
+        "onFail": {
+          "radio": [
+            "control-rf-hurt",
+            "vet-rf-again"
+          ],
+          "effects": [
+            {
+              "repair": 0.5
+            }
+          ],
+          "backTo": "slip"
+        },
+        "doneWhen": {
+          "all": [
+            {
+              "land": "station-pad3"
+            },
+            {
+              "hidden": 10
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "headlamp": true
+          },
+          {
+            "radio": [
+              "control-rf-done",
+              "iri-rf-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Aigua al vol",
+      "tagline": "La Cantimplora no pot parar. Tu, sí.",
+      "summary": "A Rovell li queda aigua per a dos dies. La Cantimplora passa pel davant del moll, però no pot aturar-s'hi: la Kessel multa qui s'hi atura. Agafa la Mula, segueix-la mentre fa voltes i fica el morro a la mànega 10 segons. Després, entra plena sense que les llanternes et vegin: aterra a la Plataforma 3 i queda't quieta 10 segons.",
+      "objectives": {
+        "dock": "La Cantimplora fa voltes davant del moll: iguala-li la velocitat i queda't a la mànega 10 segons",
+        "slip": "Llums apagats: aterra a la Plataforma 3 sense que cap llanterna et vegi, i queda't 10 segons quieta"
+      },
+      "radio": {
+        "control-rf-call": "Rovell a {callsign}: ens queda aigua per a dos dies. La Cantimplora passa per aquí, però no pot parar: la Kessel apunta qui s'atura al moll.",
+        "control-rf-hello": "La Mula és a punt i buida. L'Iri farà voltes davant del moll. Tu, a la mànega.",
+        "iri-rf-hello": "No freno, eh? Si freno, algú al pont de la Kessel escriu una multa. Vine per darrere i posa't a la meva velocitat.",
+        "vet-rf-match": "No hi vagis de cara: segueix-la, iguala-li la velocitat i, quan no us mogueu l'una respecte de l'altra, fica-hi el morro. A poc a poc.",
+        "iri-rf-steady": "Faig la volta sempre igual, cap a la dreta. Si em perds, espera't: torno a passar.",
+        "iri-rf-full": "Plena! Desenganxa't, i no em toquis l'ala, que és nova.",
+        "control-rf-patrol": "Rovell a {callsign}: compte. Dues llanternes de la Kessel fan voltes davant del moll. Si et veuen entrar plena, diran que l'aigua és seva.",
+        "vet-rf-dark": "Apago els llums. Ves per on no mirin, aterra a la Plataforma 3 i queda't quieta 10 segons. No respiris gaire.",
+        "p3-rf-chat": "Patrulla 3. Una Mula? No. Roca. Sempre és roca.",
+        "control-rf-hurt": "T'han tocat massa. Allunya't, que la Vet et posa cinta, i torna-hi per un altre costat.",
+        "vet-rf-again": "Espera que et girin l'esquena. La llanterna només mira endavant.",
+        "control-rf-done": "Ja descarreguem. Dos dies més d'aigua, i ningú no ha vist res.",
+        "iri-rf-done": "La propera vegada, pel mateix tub, et passo cafè."
+      }
+    },
+    "en": {
+      "title": "Water on the Wing",
+      "tagline": "The Cantimplora can't stop. You can.",
+      "summary": "Rust has two days of water left. The Cantimplora is passing the dock, but she can't stop there: Kessel fines anyone who does. Take the Mule, follow her as she circles and keep your nose in her hose for 10 seconds. Then get home full without the lanterns seeing you: land on Pad 3 and stay still for 10 seconds.",
+      "objectives": {
+        "dock": "The Cantimplora is circling in front of the dock: match her speed and stay in the hose for 10 seconds",
+        "slip": "Lights off: land on Pad 3 without any lantern seeing you, and stay still for 10 seconds"
+      },
+      "radio": {
+        "control-rf-call": "Rust to {callsign}: we've got two days of water left. The Cantimplora's passing by, but she can't stop: Kessel writes down anyone who stops at the dock.",
+        "control-rf-hello": "The Mule's ready and empty. Iri will circle in front of the dock. You go for the hose.",
+        "iri-rf-hello": "I'm not braking, all right? If I brake, someone on Kessel's bridge writes a fine. Come up from behind and match my speed.",
+        "vet-rf-match": "Don't go at her head-on: follow her, match her speed and, once neither of you is moving against the other, nose in. Slowly.",
+        "iri-rf-steady": "I'm flying the same circle every time, to the right. If you lose me, wait: I'll come round again.",
+        "iri-rf-full": "Full! Unhook, and don't touch my wing, it's new.",
+        "control-rf-patrol": "Rust to {callsign}: careful. Two Kessel lanterns are circling in front of the dock. If they see you come in full, they'll say the water's theirs.",
+        "vet-rf-dark": "Lights off. Go where they're not looking, land on Pad 3 and stay still for 10 seconds. Don't breathe too much.",
+        "p3-rf-chat": "Patrol 3. A Mule? No. Rock. It's always rock.",
+        "control-rf-hurt": "You've taken too many hits. Pull back so Vet can tape you up, and try again from another side.",
+        "vet-rf-again": "Wait till they turn their backs. A lantern only looks forward.",
+        "control-rf-done": "Unloading now. Two more days of water, and nobody saw a thing.",
+        "iri-rf-done": "Next time I'll send you coffee down the same pipe."
+      }
+    }
+  }
+}

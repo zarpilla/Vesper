@@ -1,0 +1,259 @@
+{
+  "request": "Design one job for the board of station «rovell», flown with the mule.\nNo request: surprise me.",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:23:16.297Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "You refuel a slow cargo ship from a tanker that keeps flying in circles, then a mid-mission twist makes you hide the cargo in pieces under patrol lanterns, and you finish by flying home empty while Kessel guards escort you in and find nothing.",
+  "mission": {
+    "id": "empty-mule",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "station",
+    "call": [
+      "control-em-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "ferrum-beacon",
+      "radio": [
+        "control-em-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "mule"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "cantimplora",
+        "facing": "ferrum-beacon",
+        "flight": {
+          "speed": 22,
+          "radius": 320
+        }
+      }
+    ],
+    "respawn": "station-near",
+    "phases": [
+      {
+        "id": "hose",
+        "respawn": "ferrum-beacon-respawn",
+        "during": [
+          {
+            "at": 8,
+            "radio": [
+              "iri-em-hose"
+            ],
+            "once": true
+          },
+          {
+            "at": 50,
+            "radio": [
+              "iri-em-match"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 15
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-em-full",
+              "control-em-inspect",
+              "vet-em-cistern"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pour",
+        "respawn": "ferrum-beacon-respawn",
+        "action": "pour",
+        "waves": [
+          {
+            "at": 8,
+            "ships": {
+              "guard": 2
+            },
+            "from": "vault-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 2,
+            "radio": [
+              "vet-em-rocks"
+            ],
+            "once": true
+          },
+          {
+            "at": 24,
+            "radio": [
+              "p3-em-chat",
+              "p5-em-chat"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "old-cistern",
+          "seconds": 25
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-em-poured"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "station-near",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 3,
+            "radio": [
+              "ga-em-open"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "zone": "station-near",
+              "who": "player"
+            },
+            "radio": [
+              "ga-em-empty",
+              "gb-em-why",
+              "control-em-tourism"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "land": "station-pad2"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "control-em-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "La Mula buida",
+      "tagline": "Omple-la a la Cantimplora. Torna-la buida.",
+      "summary": "La Cantimplora passa pel far i no pot aturar-se: la Kessel apunta les naus que s'aturen. Vola amb la Mula fins a ella, iguala-li la velocitat i aguanta 15 segons a la mànega. Després, l'aigua no anirà on et pensaves: aboca-la a la cisterna vella del cinturó (25 segons al costat, amagant-te de les llanternes si cal) i torna a Rovell buida, davant dels ulls de la Kessel.",
+      "objectives": {
+        "hose": "Troba la Cantimplora, que fa voltes més enllà del far. Posa't a la seva cua i aguanta 15 segons amb el morro a la mànega",
+        "pour": "Aboca l'aigua a la cisterna vella: 25 segons al costat. Si s'acosta una llanterna, amaga't a les roques i torna-hi",
+        "home": "Torna a Rovell i aterra a la plataforma 2. Buida, i que ho vegin"
+      },
+      "actions": {
+        "pour": "Aboques l'aigua a la cisterna vella"
+      },
+      "radio": {
+        "control-em-call": "Rovell a {callsign}: la Cantimplora passa pel far i no s'aturarà. Necessitem la Mula plena d'aigua. Vés-hi i beu en marxa.",
+        "control-em-hello": "Ella fa voltes, tu t'hi enganxes. Quinze segons a la mànega i la Mula és plena.",
+        "iri-em-hose": "Aquí l'Iri, a la Cantimplora. No paro, ho sento: la Kessel apunta les naus que s'aturen. Vine per darrere i iguala'm la velocitat.",
+        "iri-em-match": "No m'empaitis de cara. Posa't a la meva cua, baixa el gas i deixa que la mànega vingui a tu.",
+        "iri-em-full": "Plena fins al tap. Vés amb compte, que ara pesa.",
+        "control-em-inspect": "Rovell a {callsign}: canvi de plans. Hi ha guardes de la Kessel a la boca del moll cobrant «drets d'aire» per l'aigua que entra. Si arribes plena, se la queden.",
+        "vet-em-cistern": "Doncs que no arribi plena. La cisterna vella del cinturó és de la Confraria, encara que la Kessel hi tingui la caixa forta al costat. L'abocarem allà.",
+        "vet-em-rocks": "La cisterna compta l'aigua que hi entra: si has de marxar una estona, no es perd. Les roques de l'Escuma són a tocar.",
+        "p3-em-chat": "Patrulla 3. Algú ha vist una Mula? ...No, oi? Doncs res.",
+        "p5-em-chat": "Les mules no venen fins aquí. Són massa lentes per tenir idees.",
+        "vet-em-poured": "Ni una gota a la Mula. Ara, a casa, i amb cara d'innocent.",
+        "ga-em-open": "Mula de la Confraria: t'acompanyem fins al moll. Drets d'aire. Prepara els dipòsits.",
+        "ga-em-empty": "...Buits. Ni una gota.",
+        "gb-em-why": "I per què ve de tan lluny una Mula buida?",
+        "control-em-tourism": "Turisme. Té molt bon gust per a les vistes.",
+        "control-em-done": "Aterrada i buida. La cisterna, plena. Ningú ha pagat drets de res. Bona feina."
+      }
+    },
+    "en": {
+      "title": "The Empty Mule",
+      "tagline": "Fill her at the Cantimplora. Bring her back empty.",
+      "summary": "The Cantimplora is passing the Lighthouse and can't stop: Kessel logs every ship that stops. Fly the Mule out to her, match her speed and hold the hose for 15 seconds. Then the water won't go where you thought: pour it into the old cistern in the belt (25 seconds alongside, hiding from the lanterns if you must) and fly back to Rust empty, right under Kessel's eyes.",
+      "objectives": {
+        "hose": "Find the Cantimplora, circling beyond the Lighthouse. Get on her tail and hold your nose in the hose for 15 seconds",
+        "pour": "Pour the water into the old cistern: 25 seconds alongside. If a lantern comes near, hide in the rocks and come back",
+        "home": "Go back to Rust and land on Pad 2. Empty, and let them see it"
+      },
+      "actions": {
+        "pour": "Pouring the water into the old cistern"
+      },
+      "radio": {
+        "control-em-call": "Rust to {callsign}: the Cantimplora is passing the Lighthouse and won't stop. We need the Mule full of water. Go and drink on the move.",
+        "control-em-hello": "She flies circles, you latch on. Fifteen seconds on the hose and the Mule is full.",
+        "iri-em-hose": "Iri here, on the Cantimplora. I'm not stopping, sorry: Kessel logs every ship that stops. Come in from behind and match my speed.",
+        "iri-em-match": "Don't chase me head-on. Get on my tail, ease off the throttle and let the hose come to you.",
+        "iri-em-full": "Full to the cap. Careful, she's heavy now.",
+        "control-em-inspect": "Rust to {callsign}: change of plans. There are Kessel guards at the dock mouth charging 'air duties' on any water coming in. Arrive full and they'll keep it.",
+        "vet-em-cistern": "Then don't arrive full. The old cistern in the belt belongs to the Guild, even if Kessel has its strongroom next door. We'll pour it there.",
+        "vet-em-rocks": "The cistern counts what goes in: if you have to leave for a bit, nothing's lost. The rocks around the Foam are right there.",
+        "p3-em-chat": "Patrol 3. Anyone seen a Mule? ...No? Right then.",
+        "p5-em-chat": "Mules don't come out this far. Too slow to have ideas.",
+        "vet-em-poured": "Not a drop left in the Mule. Now home, and look innocent.",
+        "ga-em-open": "Guild Mule: we're escorting you to the dock. Air duties. Get your tanks ready.",
+        "ga-em-empty": "...Empty. Not a drop.",
+        "gb-em-why": "So why does an empty Mule come all this way?",
+        "control-em-tourism": "Sightseeing. She has excellent taste in views.",
+        "control-em-done": "Landed and empty. The cistern's full. Nobody paid any duties on anything. Nice work."
+      }
+    }
+  }
+}

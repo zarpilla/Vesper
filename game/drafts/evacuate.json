@@ -1,0 +1,379 @@
+{
+  "request": "Design one job for the board of station «rovell», flown with the stork.\nRequest: una evacuació: les naus de la mina han de sortir abans que arribi una patrulla\n\nOther drafts already made (they are candidates for the game too: do not repeat their idea, title, place or main verb):\n- bad-patient (rovell): Mal pacient — The patient only accepts help once you've done his chore: a free-order stealth round of three miners' caches under circling lanterns, using the rock plug as cover, before the healing itself.\n- close-shot (beacon): La foto de prop — A stealth photography job: three photos at shrinking distances (1 km, 300 m, the cistern itself), each one held still under circling lanterns, with an optional final shot that trades safety for the perfect proof.\n- cold-water (beacon): Aigua freda — The second docking with the circling tanker happens with an engine capped just above her pace, so chasing her tail barely works: you have to read her circle and cut across it to meet her head on.\n- decoy (beacon): L'esquer — The verb flips halfway: first the job is to be seen, staying in the guards' sight at a dead lighthouse, then the twist turns the short trip home into a stealth detour through the eastern rocks to the Lighthouse's back door, because being seen would give the decoy away.\n- magnet (beacon): L'imant — A chase in reverse across the belt: you scoop drifting lenses against a pull that doubles halfway, so the second catch happens downstream, under patrol lanterns circling the very magnet you're racing to beat.\n- moss (beacon): Molsa — A gentle-carry job where speed is the enemy: the Seed waters live moss by crawling through the Wheel's rings under 25 m/s, any knock breaks the trays, and the twist turns the soaked, turbo-less trip home into a hide-in-the-rocks detour around a patrol you can't outrun.\n- mute-pipe (beacon): La canonada del far mut — A quiet valve job at the Mute Lighthouse splits into two different endings: close the valve and then break line of sight from two circling lanterns for 15 seconds (the pipe stays secret, no water today), or fill the tank under a watching guard and race home in 30 seconds with a leaking tank (water today, pipe lost).\n- quiet-relay (beacon): El repetidor callat — A blind scanner search and a repair that turns into an unplanned escape: switching the relay on draws lantern patrols across the open way home, and the only way back is threading the Seed through the Needle's gaps, out of their sight.\n- relay (beacon): El relleu — The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.\n- west-storm (beacon): La tempesta de ponent — A storm rescue that turns into a dilemma about a second lost pilot from the Kessel: either you fetch him and sneak both home past armed guards, or you switch your light on and hold still for 20 seconds while Kessel guards inspect you up close, the opposite of hiding.\n- west-way (rovell): El camí de ponent — The two roads swap roles halfway: the first load sneaks past the guarded usual route through the western rocks, and once the lanterns move to the secret passage, the second load must race down the now-empty usual route on a 40-second clock.\n\nWorn out (used in many missions and drafts; avoid them unless the request asks for them): place beacon-pad (8), docking with the Cantimplora hose (8), phase.tow (6), a Cantimplora flying in circles that you must dock with on the move (6), place ferrum-beacon (5), phase.limit (4), phase.scan (4), place station-near (4), place station-pad2 (4), phase.choice (4), place mule-end (4)",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:40:48.466Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A free-order race against a 100-second clock where the Stork's air-giving is the verb, with a second half that sends you back to fill one forgotten pod under circling lanterns, where you can only finish once they've lost sight of you.",
+  "mission": {
+    "id": "evacuate",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      3,
+      5
+    ],
+    "difficulty": 3,
+    "meet": "station",
+    "call": [
+      "control-ev-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "sis-guards",
+      "radio": [
+        "control-ev-hello",
+        "vet-ev-order"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "stork"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "cap3",
+        "model": "capsule",
+        "place": "mule-start",
+        "until": "last"
+      },
+      {
+        "id": "cap4",
+        "model": "capsule",
+        "place": "sis-guards",
+        "until": "last"
+      },
+      {
+        "id": "cap5",
+        "model": "capsule",
+        "place": "limp-guards",
+        "until": "last"
+      },
+      {
+        "id": "anselm-pod",
+        "model": "capsule",
+        "place": "sis-signal",
+        "until": "home"
+      }
+    ],
+    "respawn": "station-outside",
+    "phases": [
+      {
+        "id": "fill",
+        "action": "air",
+        "during": [
+          {
+            "at": 40,
+            "radio": [
+              "control-ev-60"
+            ]
+          },
+          {
+            "at": 70,
+            "radio": [
+              "control-ev-30"
+            ]
+          },
+          {
+            "at": 90,
+            "radio": [
+              "control-ev-10"
+            ]
+          },
+          {
+            "when": {
+              "measure": "cap3",
+              "seconds": 8
+            },
+            "radio": [
+              "miner-ev-cap3"
+            ]
+          },
+          {
+            "when": {
+              "measure": "cap4",
+              "seconds": 8
+            },
+            "radio": [
+              "miner-ev-cap4"
+            ]
+          },
+          {
+            "when": {
+              "measure": "cap5",
+              "seconds": 8
+            },
+            "radio": [
+              "miner-ev-cap5"
+            ]
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "measure": "cap3",
+              "seconds": 8
+            },
+            {
+              "measure": "cap4",
+              "seconds": 8
+            },
+            {
+              "measure": "cap5",
+              "seconds": 8
+            }
+          ]
+        },
+        "failWhen": {
+          "time": 100
+        },
+        "onFail": {
+          "radio": [
+            "control-ev-late",
+            "vet-ev-again"
+          ],
+          "backTo": "fill"
+        },
+        "onEnd": [
+          {
+            "hide": "cap3"
+          },
+          {
+            "hide": "cap4"
+          },
+          {
+            "hide": "cap5"
+          },
+          {
+            "radio": [
+              "miner-ev-go",
+              "miner-ev-missing",
+              "control-ev-here"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "last",
+        "action": "air",
+        "respawn": "limp-guards",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "mule-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 6,
+            "radio": [
+              "p3-ev-chat",
+              "p5-ev-chat"
+            ],
+            "once": true
+          },
+          {
+            "at": 20,
+            "radio": [
+              "vet-ev-hint"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "measure": "anselm-pod",
+              "seconds": 8
+            },
+            {
+              "hidden": 10
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "hide": "anselm-pod"
+          },
+          {
+            "radio": [
+              "vet-ev-found",
+              "miner-ev-anselm"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "retreatAll": true,
+        "during": [
+          {
+            "at": 2,
+            "radio": [
+              "control-ev-gone"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "land": "station-pad1"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "miner-ev-thanks",
+              "control-ev-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Cent segons",
+      "tagline": "Tres càpsules, poc aire i una patrulla que ve.",
+      "summary": "Tres càpsules de miners treballen al cinturó, a tocar de Rovell, i una patrulla de la Kessel hi arriba d'aquí a 100 segons. Els queda aire per picar, però no per tornar. Agafa la Cigonya i passa aire a totes tres (8 segons a cada una, en l'ordre que vulguis) perquè surtin abans que arribin les llanternes.",
+      "objectives": {
+        "fill": "Passa aire a les tres càpsules, 8 segons a cada una, en l'ordre que vulguis. La patrulla arriba als 100 segons",
+        "last": "Ves a buscar l'Anselm al pou vell i passa-li aire 8 segons. Si les llanternes et veuen, amaga't fins que et perdin de vista 10 segons",
+        "home": "Torna a Rovell i aterra a la plataforma 1"
+      },
+      "objects": {
+        "cap3": {
+          "name": "Càpsula 3",
+          "phrase": "la Càpsula 3"
+        },
+        "cap4": {
+          "name": "Càpsula 4",
+          "phrase": "la Càpsula 4"
+        },
+        "cap5": {
+          "name": "Càpsula 5",
+          "phrase": "la Càpsula 5"
+        },
+        "anselm-pod": {
+          "name": "La càpsula de l'Anselm",
+          "phrase": "la càpsula de l'Anselm"
+        }
+      },
+      "actions": {
+        "fill": "La Cigonya passa aire a la càpsula",
+        "last": "La Cigonya passa aire a l'Anselm"
+      },
+      "radio": {
+        "control-ev-call": "Rovell a {callsign}: tres càpsules de miners al cinturó, aquí mateix, i una patrulla de la Kessel que ve cap aquí. Necessito la Cigonya, ja.",
+        "control-ev-hello": "Els queda aire per picar, no per tornar. Vuit segons d'aire a cada una i surten. La patrulla, d'aquí a 100 segons.",
+        "vet-ev-order": "Si les troben sense aire, les «rescaten»: aire de la Kessel i un deute per a tota la vida. L'ordre el tries tu: fes-te el camí al cap abans de sortir.",
+        "miner-ev-cap3": "Aire a la Tres! Engeguem, però no sortim sols: una càpsula sola és un blanc. Sortim totes juntes.",
+        "miner-ev-cap4": "La Quatre ja respira. Diu que t'esperen.",
+        "miner-ev-cap5": "La Cinc, plena! Bé, plena... prou.",
+        "control-ev-60": "Seixanta segons.",
+        "control-ev-30": "Trenta.",
+        "control-ev-10": "Deu! Ja es veuen les llanternes.",
+        "control-ev-late": "Massa tard: la patrulla els ha passat per sobre i els miners han tornat a baixar al pou, amb el poc aire que els quedava. Ha passat de llarg; la següent ve d'aquí a 100 segons.",
+        "vet-ev-again": "Torna-hi. Abans de començar, mira on és cada una i no facis marxa enrere.",
+        "miner-ev-go": "Totes tres a punt. Cap a Rovell, en fila, i sense llums!",
+        "miner-ev-missing": "Espera. On és l'Anselm? ...Ha tornat al pou vell a buscar el pic del seu pare. I la seva càpsula no té aire ni per a la ràdio.",
+        "control-ev-here": "Rovell a {callsign}: la patrulla ja és aquí. Dues llanternes fan voltes entre tu i el pou vell.",
+        "p3-ev-chat": "Patrulla 3. Ens van dir que aquí hi havia miners. Aquí no hi ha ningú.",
+        "p5-ev-chat": "Doncs fem voltes fins que n'hi hagi. El pont vol aire, i els miners en porten.",
+        "vet-ev-hint": "Mira cap on apunten les llanternes i passa per on no miren. Les roques tapen.",
+        "vet-ev-found": "Ja respira. Picava el vidre amb el pic, el molt tossut. Ja pot volar: se'n va cap a casa darrere els altres.",
+        "miner-ev-anselm": "Anselm! Ja et diré jo, quan arribis, què et dic.",
+        "control-ev-gone": "Les llanternes se'n van cap a la mina. No hi trobaran ningú. Torna a casa.",
+        "miner-ev-thanks": "Tots quatre a dins, i amb pic. Avui el sopar el fem a Rovell, i pagues tu, Anselm.",
+        "control-ev-done": "Càpsules a dins i comptades. La Kessel, que compti roques."
+      }
+    },
+    "en": {
+      "title": "A Hundred Seconds",
+      "tagline": "Three pods, little air and a patrol on its way.",
+      "summary": "Three miners' pods are working the belt, right next to Rust, and a Kessel patrol gets there in 100 seconds. They have air enough to dig, but not to come back. Take the Stork and pass air to all three (8 seconds each, in any order) so they leave before the lanterns arrive.",
+      "objectives": {
+        "fill": "Pass air to the three pods, 8 seconds each, in any order. The patrol arrives at 100 seconds",
+        "last": "Go and find Anselm at the old shaft and pass him air for 8 seconds. If the lanterns see you, hide until they've lost sight of you for 10 seconds",
+        "home": "Go back to Rust and land on pad 1"
+      },
+      "objects": {
+        "cap3": {
+          "name": "Pod 3",
+          "phrase": "Pod 3"
+        },
+        "cap4": {
+          "name": "Pod 4",
+          "phrase": "Pod 4"
+        },
+        "cap5": {
+          "name": "Pod 5",
+          "phrase": "Pod 5"
+        },
+        "anselm-pod": {
+          "name": "Anselm's pod",
+          "phrase": "Anselm's pod"
+        }
+      },
+      "actions": {
+        "fill": "The Stork passes air to the pod",
+        "last": "The Stork passes air to Anselm"
+      },
+      "radio": {
+        "control-ev-call": "Rust to {callsign}: three miners' pods in the belt, right on our doorstep, and a Kessel patrol heading their way. I need the Stork, now.",
+        "control-ev-hello": "They've got air to dig, not to come home. Eight seconds of air each and they're off. The patrol, in 100 seconds.",
+        "vet-ev-order": "If they're found without air, they get «rescued»: Kessel air and a debt for life. You pick the order: plan your route before you set off.",
+        "miner-ev-cap3": "Air in Three! Engines on, but we don't leave alone: a pod on its own is a target. We go together.",
+        "miner-ev-cap4": "Four's breathing. Says they'll wait for you.",
+        "miner-ev-cap5": "Five, full! Well, full... enough.",
+        "control-ev-60": "Sixty seconds.",
+        "control-ev-30": "Thirty.",
+        "control-ev-10": "Ten! I can see the lanterns.",
+        "control-ev-late": "Too late: the patrol went right over them and the miners went back down the shaft, on what little air they had. It's moved on; the next one comes in 100 seconds.",
+        "vet-ev-again": "Again. Before you start, look where each one is and don't double back.",
+        "miner-ev-go": "All three ready. To Rust, single file, lights off!",
+        "miner-ev-missing": "Wait. Where's Anselm? ...He went back to the old shaft for his father's pick. And his pod hasn't got air even for the radio.",
+        "control-ev-here": "Rust to {callsign}: the patrol's here. Two lanterns circling between you and the old shaft.",
+        "p3-ev-chat": "Patrol 3. They told us there were miners here. There's nobody here.",
+        "p5-ev-chat": "Then we circle till there are. The bridge wants air, and miners carry it.",
+        "vet-ev-hint": "Watch where the lanterns point and go where they don't. Rocks block them.",
+        "vet-ev-found": "He's breathing. He was knocking on the glass with the pick, stubborn old thing. He can fly now: he's heading home after the others.",
+        "miner-ev-anselm": "Anselm! You wait till you get here, I'll tell you what I think.",
+        "control-ev-gone": "The lanterns are heading for the mine. They won't find anyone. Come home.",
+        "miner-ev-thanks": "All four inside, pick included. Dinner's at Rust tonight, and you're paying, Anselm.",
+        "control-ev-done": "Pods inside and counted. Let the Kessel count rocks."
+      }
+    }
+  }
+}

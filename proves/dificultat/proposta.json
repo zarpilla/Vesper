@@ -1,0 +1,144 @@
+{
+  "missions": [
+    {
+      "id": "four-years",
+      "difficulty": 1,
+      "motiu": "Un passeig: seguir la Cantimplora pels anells i aterrar, sense perill ni rellotge."
+    },
+    {
+      "id": "corridor-race",
+      "difficulty": 2,
+      "motiu": "Només cal passar els anells, però la cursa contra el correu fa de rellotge."
+    },
+    {
+      "id": "courier",
+      "difficulty": 2,
+      "motiu": "Anells i aterratge amb un límit de 32 segons que té marge, sense perill."
+    },
+    {
+      "id": "village-water",
+      "difficulty": 2,
+      "motiu": "Sense perill, però la Mula carregada cau de pressa i costa aterrar-la a la superfície."
+    },
+    {
+      "id": "respirators",
+      "difficulty": 2,
+      "motiu": "Feina senzilla: trobar la càpsula, passar-li aire i remolcar-la, sense perill."
+    },
+    {
+      "id": "deaf-capsule",
+      "difficulty": 2,
+      "motiu": "Cal paciència per buscar amb l'escàner i després remolcar, però no hi ha perill."
+    },
+    {
+      "id": "just-in-case",
+      "difficulty": 2,
+      "motiu": "Recollir peces entre roques i acoblar-se a poc a poc, sense perill."
+    },
+    {
+      "id": "rovell",
+      "difficulty": 2,
+      "motiu": "Entrada lenta, aterratge i acoblament en ple vol: precisió sense perill."
+    },
+    {
+      "id": "canisters",
+      "difficulty": 2,
+      "motiu": "Diverses mesures seguides amb guardes que només miren, sense perill real."
+    },
+    {
+      "id": "kessel-tower",
+      "difficulty": 2,
+      "motiu": "Baixar a la lluna i fer caure una torre sense guardes: feina senzilla."
+    },
+    {
+      "id": "antennas",
+      "difficulty": 3,
+      "motiu": "Destruir cinc antenes vigilades i sortir-ne sense que et vegin."
+    },
+    {
+      "id": "ferrum-beacon",
+      "difficulty": 3,
+      "motiu": "Tapar xucladores sota la pressió de les guardes, però amb l'Iri, la Vet i en Tomàs ajudant."
+    },
+    {
+      "id": "tank",
+      "difficulty": 3,
+      "motiu": "Remolcar el dipòsit mentre les patrulles i els reforços et disparen."
+    },
+    {
+      "id": "siphon-crates",
+      "difficulty": 3,
+      "motiu": "Cursa contra la xucladora per recollir les caixes mentre les guardes miren."
+    },
+    {
+      "id": "tortoise-air",
+      "difficulty": 3,
+      "motiu": "Nau enorme i lenta en un trajecte llarg, amb guardes que vigilen."
+    },
+    {
+      "id": "reef-eyes",
+      "difficulty": 3,
+      "motiu": "Travessar l'escull entre patrulles i tornar amagada, amb el Mussol a favor."
+    },
+    {
+      "id": "sis",
+      "difficulty": 3,
+      "motiu": "Remolcar en Sis i amagar-te de les guardes amb ell al cable."
+    },
+    {
+      "id": "blocked-pass",
+      "difficulty": 4,
+      "motiu": "Combat amb canons contra guardes que no paren d'arribar, mentre trenques les roques del tap."
+    },
+    {
+      "id": "sting",
+      "difficulty": 4,
+      "motiu": "Com el far de Ferrum, però amb més guardes i n'has d'aturar quatre amb el fibló."
+    },
+    {
+      "id": "boxed-air",
+      "difficulty": 4,
+      "motiu": "La Mula és lenta i no té raig, i ha de passar per davant d'una patrulla."
+    },
+    {
+      "id": "limp-home",
+      "difficulty": 4,
+      "motiu": "Nau avariada i lenta que ha de passar d'amagat per una patrulla."
+    },
+    {
+      "id": "mule-escort",
+      "difficulty": 4,
+      "motiu": "Has de despistar les patrulles perquè no vegin la Mula durant tot el camí."
+    },
+    {
+      "id": "water-route",
+      "difficulty": 4,
+      "motiu": "Llarga: buscar, remolcar i acabar escortant la Mula entre patrulles."
+    },
+    {
+      "id": "pass",
+      "difficulty": 4,
+      "motiu": "Atacar tres guardes per l'esquena sense que et vegin, i tornar amb guardes al darrere."
+    },
+    {
+      "id": "kessel-vault",
+      "difficulty": 5,
+      "motiu": "Llarga: infiltració, dues fugides remolcant càrrega pesada i guardes que tornen."
+    },
+    {
+      "id": "shipyard",
+      "difficulty": 5,
+      "motiu": "Llarga: túnel estret, hangars i compressor a canonades i fugida perseguida."
+    },
+    {
+      "id": "draga",
+      "difficulty": 5,
+      "motiu": "Infiltració llarga: vuit vàlvules entre patrulles, l'hangar i una fugida perseguida."
+    },
+    {
+      "id": "maw",
+      "difficulty": 5,
+      "motiu": "El final: escull, bombes i gola a canonades, i fugida amb cinc guardes al darrere."
+    }
+  ]
+}

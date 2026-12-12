@@ -29,10 +29,12 @@ import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Mover, Choice, Slot } from './mission';
 import { loadModels, release } from './models';
+import { Pilot } from './pilot';
 import { MISSIONS, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, theStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass, bestTimes } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import type { Medal } from './partida';
+import { draft } from './esborranys';
 import { mmss } from './hangar';
 import { flight, paintFlight, showControlsFor } from './vol-mode';
 import type { FlightMode } from './vol-mode';
@@ -69,7 +71,9 @@ const FREE_BURN = 0.85;
 
 /** Les roques que tapen un pas i que una missió obre: [missió, lloc]. Un cop feta, el pas queda obert. */
 const OPENED_ROCKS: [string, string][] = [['blocked-pass', 'rovell-plug']];
-const TEST = [...MISSIONS, ...SIMS, ...CORNERS].find((m) => m.id === new URLSearchParams(location.search).get('mission')) ?? null;
+const TEST_ID = new URLSearchParams(location.search).get('mission');
+// (i, en desenvolupament, els esborranys del dissenyador: game/drafts, vegeu esborranys.ts)
+const TEST = [...MISSIONS, ...SIMS, ...CORNERS].find((m) => m.id === TEST_ID) ?? draft(TEST_ID);
 /** A la prova d'una missió llarga, `?act=2` la comença a l'acte II (com si es reprengués). */
 /**
  * Les missions fetes, per a on és la Draga (`World.setStage`). En una prova, les d'història d'abans de la que es prova (o,
@@ -1757,12 +1761,49 @@ class Game {
   }
 
   /** On ha d'anar la guia de fase (la Juana): el lloc de la fase d'ara. */
+  /**
+   * El pilot automàtic (pilot.ts): si hi és, vola la nau de la jugadora en comptes de les tecles. Només el fa servir el
+   * bot de les proves (proves/autopilot.js: `__vesper.autopilot = __vesper.makePilot()`).
+   */
+  autopilot: Pilot | null = null;
+
+  /** Un pilot que vola la nau de la jugadora (la vista del joc que necessita). */
+  makePilot(): Pilot {
+    // eslint-disable-next-line @typescript-eslint/no-this-alias
+    const g = this;
+    return new Pilot({
+      get now() { return g.now; },
+      get player() { return g.player; },
+      get ships() { return g.ships; },
+      get world() { return g.world; },
+      get mission() { return g.mission; },
+      get routeId() { return g.route; },
+      get piecesId() { return g.pieces; },
+      get hoses() { return g.hoses; },
+      get objects() { return g.objects; },
+      get tow() { return g.tow; },
+      get targets() { return g.targets; },
+      get canFire() { return g.canFire; },
+      get cannons() { return g.cls.cannons > 0; },
+      get abilities() { return g.cls.abilities; },
+      get rayLock() { return g.ray.held && g.ray.phase === 'lock'; },
+      get landed() { return !!g.landed; },
+      get choosing() { return g.state === 'choice'; },
+      destination: () => g.currentDestination(),
+      siphonInReach: () => !!g.siphonInReach(),
+      surface: () => {
+        const s = g.atm.inside ? g.atm.sup : null;
+        return s ? { grounded: s.onPad > 0 || s.groundedAt !== null, pad: s.pad, towerCentre: s.towerCentre, towerDown: s.towerDown, rayLock: g.atm.rayLock } : null;
+      },
+    });
+  }
+
   private phaseTarget(): THREE.Vector3 | null {
     const c = this.mission?.current?.doneWhen;
     // (si cal aterrar, la guia s'espera per sobre de la plataforma, no a sobre)
     const pl = findCond(c, 'land') ? this.world.pads[findCond(c, 'land')!.land] : undefined;
     if (pl) return pl.pos.clone().addScaledVector(pl.up, 40);
-    const id = findCond(c, 'measure')?.measure ?? findCond(c, 'zone')?.zone ?? findCond(c, 'land')?.land;
+    const id = this.mission?.measure?.place ?? findCond(c, 'zone')?.zone ?? findCond(c, 'land')?.land;
     return id ? (this.world.places[id]?.pos ?? null) : null;
   }
 
@@ -1803,7 +1844,7 @@ class Game {
   }
 
   private stepChoice() {
-    const f = this.input.read(0);
+    const f = this.autopilot ? this.autopilot.frame() : this.input.read(0);
     const n = $('choiceops').children.length;
     const now = performance.now() / 1000;
     if (Math.abs(f.pitch) > 0.5 && now > this.choiceNext) {
@@ -2364,7 +2405,7 @@ class Game {
       this.present(tm, () => {});
       if (this.state !== 'game') return;
     }
-    const f = this.input.read(dt);
+    const f = this.autopilot ? this.autopilot.frame() : this.input.read(dt);
     if (f.pause) {
       this.togglePause();
       return;
@@ -4116,7 +4157,8 @@ class Game {
       const rs = this.world.rocksListIn(cr.clearRocks).sort((a, b) => a.pos.distanceTo(p) - b.pos.distanceTo(p));
       if (rs[0]) return { pos: rs[0].pos, label: t('ui.game.dest.plugRocks', { n: rs.length }) };
     }
-    const id = findCond(fq, 'land')?.land ?? findCond(fq, 'measure')?.measure ?? (findCond(fq, 'zone')?.who === 'player' ? findCond(fq, 'zone')?.zone : undefined);
+    // (la mesura que falta: amb més d'una, en acabar-ne una la marca passa a la següent)
+    const id = findCond(fq, 'land')?.land ?? this.mission?.measure?.place ?? (findCond(fq, 'zone')?.who === 'player' ? findCond(fq, 'zone')?.zone : undefined);
     if (id && this.world.places[id] && !this.objects.has(id)) return { pos: this.world.places[id]!.pos, label: t(`places.${id}`) };
     if (id && this.objects.has(id)) return { pos: this.objects.get(id)!.obj.position, label: this.objects.get(id)!.name };
     return null;

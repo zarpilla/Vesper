@@ -1,0 +1,288 @@
+{
+  "request": "Design one job for the board of station «moll7», flown with the wasp.\nRequest: deixar sense motors un control de la Kessel perquè passi una nau, sense fer mal a ningú",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:25:52.042Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The sting turns a Kessel checkpoint into floating, harmless hulks for the Mule to pass, and then the relief patrol arrives early, so the player has to hunt it with the sting before it spots the Mule.",
+  "mission": {
+    "id": "sleeping-checkpoint",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "moll7",
+    "requires": {
+      "missions": [
+        "sting"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "moll7",
+    "call": [
+      "moll-cp-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "moll7-outside",
+      "facing": "ferrum-beacon",
+      "radio": [
+        "moll-cp-hello",
+        "vet-cp-rule"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "wasp"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "travel",
+        "respawn": "moll7-near",
+        "doneWhen": {
+          "zone": "mule-end",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "bru-cp-wait",
+              "control-cp-ctl"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sting",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 3
+            },
+            "from": "mule-guards",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 4,
+            "radio": [
+              "vet-cp-close"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "stunned": 1
+            },
+            "radio": [
+              "ga-cp-engine"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "stunned": 2
+            },
+            "radio": [
+              "gb-cp-two"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "stunned": 3
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-cp-quiet",
+              "bru-cp-go"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pass",
+        "movers": [
+          {
+            "id": "mule",
+            "ship": "mule",
+            "team": "junta",
+            "route": "mule-back",
+            "throttle": 0.45,
+            "pilot": "bru"
+          }
+        ],
+        "waves": [
+          {
+            "at": 25,
+            "ships": {
+              "guard": 2
+            },
+            "from": "limp-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 10,
+            "radio": [
+              "bru-cp-floating"
+            ],
+            "once": true
+          },
+          {
+            "at": 22,
+            "radio": [
+              "p5-cp-relief"
+            ],
+            "once": true
+          },
+          {
+            "at": 27,
+            "radio": [
+              "vet-cp-relief"
+            ],
+            "once": true
+          },
+          {
+            "at": 50,
+            "radio": [
+              "bru-cp-slow"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "spotted": "mule"
+        },
+        "onFail": {
+          "radio": [
+            "bru-cp-seen",
+            "vet-cp-again"
+          ],
+          "backTo": "pass"
+        },
+        "doneWhen": {
+          "arrived": "mule"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "bru-cp-through",
+              "ga-cp-wake"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "doneWhen": {
+          "land": "station-pad2"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "control-cp-done",
+              "moll-cp-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Un control adormit",
+      "tagline": "Tres guardes, cap motor, cap ferit.",
+      "summary": "La Kessel ha posat un control al camí del far a Rovell i cobra peatge en aire. La Bru hi ha de passar amb la Mula plena de filtres. Ves al far amb la Vespa, deixa sense motors les tres guardes del control amb el fibló i acompanya la Mula. Però el relleu arriba d'hora: que no vegi la Mula. Després, aterra a Rovell.",
+      "objectives": {
+        "travel": "Ves al far de Ferrum: la Bru t'espera amb la Mula al costat del far",
+        "sting": "Deixa sense motors les tres guardes del control amb el fibló. No disparen: acosta't i pica",
+        "pass": "Acompanya la Mula fins a Rovell. Que el relleu no la vegi: pica'l, o fes-te veure tu i allunya'l",
+        "home": "Aterra a la plataforma 2 de l'Estació Rovell"
+      },
+      "radio": {
+        "moll-cp-call": "Moll 7 a {callsign}: la Kessel ha posat un control entre el far i Rovell. Cobra peatge en aire. La Bru hi ha de passar i no pensa pagar ni un glop.",
+        "moll-cp-hello": "La Vespa és a punt. El fibló no trenca res: només apaga motors. Ves fins al far, la Bru t'hi espera.",
+        "vet-cp-rule": "I recorda: nosaltres no disparem. Piques, el motor s'apaga i la guarda queda surant, sencera i molt enfadada.",
+        "bru-cp-wait": "Ja et veig! Porto la Mula plena de filtres per a Rovell, i tres guardes al mig del camí amb ganes de cobrar.",
+        "control-cp-ctl": "Rovell a {callsign}: el control són tres guardes, a mig camí. Vigilen de prop, però no disparen si no els en dones motiu.",
+        "vet-cp-close": "Acosta't i pica, una per una. Si en tens una al morro, no t'espantis: només mira.",
+        "ga-cp-engine": "Eh? El motor... Pont, aquí el control: m'he quedat a les fosques.",
+        "gb-cp-two": "A mi també! Algú ha vist passar una vespa?",
+        "vet-cp-quiet": "Tres a la deriva i cap rascada. Bru, ara és el moment.",
+        "bru-cp-go": "Hi vaig. A poc a poc, que és com sé anar.",
+        "bru-cp-floating": "Bona tarda, senyores. No, no porto res. Bé, filtres. No ho apunteu.",
+        "p5-cp-relief": "Patrulla 5 al control: venim a fer el relleu. Arribem d'hora, que el pont s'enfada.",
+        "vet-cp-relief": "El relleu! Dues llanternes per la banda de Rovell. Pica-les abans que vegin la Mula. I si no hi arribes, que et vegin a tu.",
+        "bru-cp-slow": "La Mula té dues velocitats: a poc a poc i parada. Avui, a poc a poc.",
+        "bru-cp-seen": "M'han vist! Torno enrere, que amb una llanterna a sobre no passo.",
+        "vet-cp-again": "Una altra vegada. Ves a buscar el relleu abans que hi arribi la Bru.",
+        "bru-cp-through": "Passat! I sense pagar ni un glop d'aire.",
+        "ga-cp-wake": "...Ja engega. Pont, aquí el control: res a declarar. Res de res.",
+        "control-cp-done": "Rovell a {callsign}: plataforma 2, benvinguda. Els filtres de la Bru ja són a dins.",
+        "moll-cp-done": "Moll 7: ni un forat, ni un ferit. La Vespa, torna-la quan vulguis."
+      }
+    },
+    "en": {
+      "title": "A Sleeping Checkpoint",
+      "tagline": "Three guards, no engines, nobody hurt.",
+      "summary": "Kessel has set up a checkpoint on the route from the Lighthouse to Rust and charges a toll in air. Bru has to get through with the Mule full of filters. Fly the Wasp to the Lighthouse, use the sting to cut the engines of the three checkpoint guards, and escort the Mule. But the relief shift comes early: it mustn't see the Mule. Then land at Rust.",
+      "objectives": {
+        "travel": "Go to the Ferrum Lighthouse: Bru is waiting with the Mule beside it",
+        "sting": "Cut the engines of the three checkpoint guards with the sting. They won't shoot: get close and sting",
+        "pass": "Escort the Mule to Rust. Don't let the relief shift see her: sting them, or show yourself and lead them away",
+        "home": "Land on pad 2 at Rust Station"
+      },
+      "radio": {
+        "moll-cp-call": "Dock 7 to {callsign}: Kessel has put a checkpoint between the Lighthouse and Rust. They charge a toll in air. Bru has to get through and won't pay a single breath.",
+        "moll-cp-hello": "The Wasp is ready. The sting breaks nothing: it only kills engines. Go to the Lighthouse, Bru's waiting.",
+        "vet-cp-rule": "And remember: we don't shoot. You sting, the engine dies, and the guard floats there, in one piece and very cross.",
+        "bru-cp-wait": "I see you! The Mule's full of filters for Rust, and there are three guards halfway along keen to collect.",
+        "control-cp-ctl": "Rust to {callsign}: the checkpoint is three guards, halfway along. They watch up close, but they won't shoot unless you give them a reason.",
+        "vet-cp-close": "Get close and sting, one at a time. If one's right on your nose, don't panic: it's only looking.",
+        "ga-cp-engine": "Huh? My engine... Bridge, checkpoint here: I've gone dark.",
+        "gb-cp-two": "Me too! Did anyone see a wasp go by?",
+        "vet-cp-quiet": "Three adrift and not a scratch. Bru, now's your moment.",
+        "bru-cp-go": "Coming. Slowly, which is the only way I know.",
+        "bru-cp-floating": "Good afternoon, ladies. No, I'm not carrying anything. Well, filters. Don't write it down.",
+        "p5-cp-relief": "Patrol 5 to checkpoint: coming to relieve you. We're early, the bridge gets cross.",
+        "vet-cp-relief": "The relief! Two lanterns on the Rust side. Sting them before they see the Mule. And if you can't make it, let them see you instead.",
+        "bru-cp-slow": "The Mule has two speeds: slow and stopped. Today, slow.",
+        "bru-cp-seen": "They've seen me! I'm turning back, I won't get through with a lantern on me.",
+        "vet-cp-again": "Again. Go and find the relief before Bru gets there.",
+        "bru-cp-through": "Through! And without paying a breath of air.",
+        "ga-cp-wake": "...It's starting. Bridge, checkpoint here: nothing to report. Nothing at all.",
+        "control-cp-done": "Rust to {callsign}: pad 2, welcome. Bru's filters are already inside.",
+        "moll-cp-done": "Dock 7: no holes, nobody hurt. Bring the Wasp back whenever you like."
+      }
+    }
+  }
+}

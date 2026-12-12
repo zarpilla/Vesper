@@ -4,6 +4,7 @@
   "number": 9,
   "type": "story",
   "length": "long",
+  "difficulty": 5,
   "minutes": [
     6,
     12

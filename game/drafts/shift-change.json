@@ -1,0 +1,254 @@
+{
+  "request": "Design one job for the board of station «rovell», flown with the mule.\nNo request: surprise me.\n\nOther drafts already made (they are candidates for the game too: do not repeat their idea, title, place or main verb):\n- bad-patient (rovell): Mal pacient — The patient only accepts help once you've done his chore: a free-order stealth round of three miners' caches under circling lanterns, using the rock plug as cover, before the healing itself.\n- clear-line (rovell): Camí net — The Beetle clears a convoy's road by dragging obstacles aside instead of shooting rocks, and the twist turns the second clearance into a race against the slow Guild Mule closing in from behind, with no guards: the danger is your own convoy.\n- close-shot (beacon): La foto de prop — A stealth photography job: three photos at shrinking distances (1 km, 300 m, the cistern itself), each one held still under circling lanterns, with an optional final shot that trades safety for the perfect proof.\n- cold-water (beacon): Aigua freda — The second docking with the circling tanker happens with an engine capped just above her pace, so chasing her tail barely works: you have to read her circle and cut across it to meet her head on.\n- decoy (beacon): L'esquer — The verb flips halfway: first the job is to be seen, staying in the guards' sight at a dead lighthouse, then the twist turns the short trip home into a stealth detour through the eastern rocks to the Lighthouse's back door, because being seen would give the decoy away.\n- magnet (beacon): L'imant — A chase in reverse across the belt: you scoop drifting lenses against a pull that doubles halfway, so the second catch happens downstream, under patrol lanterns circling the very magnet you're racing to beat.\n- moss (beacon): Molsa — A gentle-carry job where speed is the enemy: the Seed waters live moss by crawling through the Wheel's rings under 25 m/s, any knock breaks the trays, and the twist turns the soaked, turbo-less trip home into a hide-in-the-rocks detour around a patrol you can't outrun.\n- mute-pipe (beacon): La canonada del far mut — A quiet valve job at the Mute Lighthouse splits into two different endings: close the valve and then break line of sight from two circling lanterns for 15 seconds (the pipe stays secret, no water today), or fill the tank under a watching guard and race home in 30 seconds with a leaking tank (water today, pipe lost).\n- quiet-relay (beacon): El repetidor callat — A blind scanner search and a repair that turns into an unplanned escape: switching the relay on draws lantern patrols across the open way home, and the only way back is threading the Seed through the Needle's gaps, out of their sight.\n- relay (beacon): El relleu — The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.\n- west-storm (beacon): La tempesta de ponent — A storm rescue that turns into a dilemma about a second lost pilot from the Kessel: either you fetch him and sneak both home past armed guards, or you switch your light on and hold still for 20 seconds while Kessel guards inspect you up close, the opposite of hiding.\n- west-way (rovell): El camí de ponent — The two roads swap roles halfway: the first load sneaks past the guarded usual route through the western rocks, and once the lanterns move to the secret passage, the second load must race down the now-empty usual route on a 40-second clock.\n\nWorn out (used in many missions and drafts; avoid them unless the request asks for them): place beacon-pad (8), docking with the Cantimplora hose (8), phase.tow (7), a Cantimplora flying in circles that you must dock with on the move (6), phase.limit (5), place ferrum-beacon (5), phase.movers (4), place deaf-capsule (4), phase.scan (4), place station-near (4), place station-pad2 (4), phase.choice (4), place mule-end (4)",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:42:28.979Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The main verb is timing rather than flying: you sit still in the dock mouth through a Kessel shift change, slip out in the gap it leaves to unload at a miners' pod, and the twist puts the new shift on the way home, so the landing itself has to be unseen.",
+  "mission": {
+    "id": "shift-change",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "short",
+    "minutes": [
+      2,
+      4
+    ],
+    "difficulty": 2,
+    "meet": "station",
+    "call": [
+      "control-sc-call"
+    ],
+    "presentation": {
+      "place": "sis-guards",
+      "size": 400
+    },
+    "start": {
+      "place": "station-mouth",
+      "facing": "sis-guards",
+      "radio": [
+        "control-sc-hello",
+        "vet-sc-wait"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "mule"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "pod",
+        "model": "capsule",
+        "place": "tank-path"
+      }
+    ],
+    "respawn": "station-outside",
+    "phases": [
+      {
+        "id": "wait",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "sis-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 10,
+            "radio": [
+              "p3-sc-shift"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "hidden": 20
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "control-sc-go"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "drop",
+        "retreatAll": true,
+        "action": "unload",
+        "during": [
+          {
+            "when": {
+              "zone": "pod",
+              "who": "player"
+            },
+            "radio": [
+              "miner-sc-hello"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "pod",
+          "seconds": 12
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "miner-sc-thanks",
+              "control-sc-new"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "back",
+        "respawn": "tank-path",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "sis-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 6,
+            "radio": [
+              "ga-sc-chat",
+              "gb-sc-chat"
+            ],
+            "once": true
+          },
+          {
+            "at": 18,
+            "radio": [
+              "vet-sc-around"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "land": "station-pad3"
+            },
+            {
+              "hidden": 8
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "control-sc-done",
+              "vet-sc-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Canvi de torn",
+      "tagline": "La Kessel també canvia de torn.",
+      "summary": "Els miners de la Càpsula 3 treballen al cinturó i s'han quedat sense aire. La Mula ja duu les bombones, però dues patrulles de la Kessel vigilen la sortida de Rovell. Espera el canvi de torn (20 segons sense que et vegin), vola fins a la càpsula, queda't al costat mentre et descarreguen i torna a aterrar a la plataforma 3.",
+      "objectives": {
+        "wait": "Espera el canvi de torn a la boca del moll: 20 segons sense que cap llanterna et vegi",
+        "drop": "Vola fins a la Càpsula 3 i queda't al costat mentre els miners descarreguen les bombones",
+        "back": "Torna a Rovell i aterra a la plataforma 3, amb 8 segons seguits sense que cap llanterna et vegi"
+      },
+      "actions": {
+        "drop": "Els miners descarreguen les bombones"
+      },
+      "objects": {
+        "pod": {
+          "name": "Càpsula 3",
+          "phrase": "la Càpsula 3"
+        }
+      },
+      "radio": {
+        "control-sc-call": "Rovell a {callsign}: els de la Càpsula 3 demanen aire, i la Mula ja és carregada. Però tenim llanternes de la Kessel davant de casa.",
+        "control-sc-hello": "Dues patrulles fan voltes davant de la boca. Diuen que l'aire és seu, també el que va en bombones. Canvien de torn d'aquí a poc: quan marxin, surts.",
+        "vet-sc-wait": "Quieta a la boca. Si et veuen ara, no marxaran pas.",
+        "p3-sc-shift": "Patrulla 3. S'ha acabat el torn. Que vingui la 5, que jo ja no hi veig.",
+        "control-sc-go": "Ja se'n van. Ara, {callsign}: tens el camí lliure fins a la càpsula.",
+        "miner-sc-hello": "Mula a la vista! Arrima't, que ja obrim la comporta.",
+        "miner-sc-thanks": "Totes a dins. L'Anselm ja canta, i això vol dir que respira.",
+        "control-sc-new": "Compte, {callsign}: el torn nou ja és fora, i no s'ha posat a la boca. Fa voltes al camí de tornada. Si et veuen entrar, donaran l'alarma: no aterris fins que faci 8 segons que ningú no et veu.",
+        "ga-sc-chat": "Guarda del control. Torn de nit. Res a la vista.",
+        "gb-sc-chat": "Diuen que n'ha sortit una Mula. Si la veus, avisa.",
+        "vet-sc-around": "No vagis recte cap a casa: fes la volta per fora, lluny de les llanternes, i entra quan et donin l'esquena.",
+        "control-sc-done": "Plataforma 3: Mula a casa, i sense llanternes al darrere.",
+        "vet-sc-done": "Has esperat quan calia i has corregut quan tocava. Això no t'ho ensenya cap simulador."
+      }
+    },
+    "en": {
+      "title": "Shift Change",
+      "tagline": "Even the Kessel changes shifts.",
+      "summary": "The Pod 3 miners are working out in the belt and have run out of air. The Mule is already loaded with canisters, but two Kessel patrols are watching Rust's exit. Wait for the shift change (20 seconds without being seen), fly to the pod, stay alongside while they unload you, and come back to land on pad 3.",
+      "objectives": {
+        "wait": "Wait for the shift change at the dock mouth: 20 seconds without any lantern seeing you",
+        "drop": "Fly to Pod 3 and stay alongside while the miners unload the canisters",
+        "back": "Go back to Rust and land on pad 3, with 8 seconds in a row without any lantern seeing you"
+      },
+      "actions": {
+        "drop": "The miners are unloading the canisters"
+      },
+      "objects": {
+        "pod": {
+          "name": "Pod 3",
+          "phrase": "Pod 3"
+        }
+      },
+      "radio": {
+        "control-sc-call": "Rust to {callsign}: the Pod 3 crew are asking for air, and the Mule's already loaded. But we've got Kessel lanterns right outside the door.",
+        "control-sc-hello": "Two patrols are circling in front of the mouth. They say the air is theirs, canisters included. Their shift ends soon: when they leave, you go.",
+        "vet-sc-wait": "Hold still in the mouth. If they see you now, they won't be going anywhere.",
+        "p3-sc-shift": "Patrol 3. Shift's over. Send in 5, I can't see a thing any more.",
+        "control-sc-go": "They're leaving. Now, {callsign}: the way to the pod is clear.",
+        "miner-sc-hello": "Mule in sight! Come alongside, we're opening the hatch.",
+        "miner-sc-thanks": "All in. Anselm's singing already, which means he's breathing.",
+        "control-sc-new": "Careful, {callsign}: the new shift is already out, and they haven't taken the mouth. They're circling your way home. If they see you come in, they'll raise the alarm: don't land until nobody's seen you for 8 seconds.",
+        "ga-sc-chat": "Checkpoint guard. Night shift. Nothing in sight.",
+        "gb-sc-chat": "They say a Mule went out. If you see it, call it in.",
+        "vet-sc-around": "Don't fly straight home: swing wide, far from the lanterns, and go in when their backs are turned.",
+        "control-sc-done": "Pad 3: the Mule's home, and no lanterns behind her.",
+        "vet-sc-done": "You waited when you had to and ran when it was time. No simulator teaches you that."
+      }
+    }
+  }
+}

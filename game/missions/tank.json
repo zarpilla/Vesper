@@ -33,6 +33,7 @@
     }
   ],
   "respawn": "station-near",
+  "difficulty": 3,
   "phases": [
     {
       "id": "find",

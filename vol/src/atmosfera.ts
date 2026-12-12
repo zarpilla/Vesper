@@ -107,6 +107,11 @@ export class Atmosphere {
   }
 
   /** A la superfície (també mentre se'n surt): main.ts hi delega el pas sencer. */
+  /** El raig ja ha fixat la torre (el pilot automàtic deixa anar el clic). */
+  get rayLock(): boolean {
+    return this.ray.held && this.ray.phase === 'lock';
+  }
+
   get inside(): boolean {
     return this.state === 'inside' || this.state === 'leaving';
   }

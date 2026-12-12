@@ -1,0 +1,244 @@
+{
+  "request": "Design one job for the board of station «rovell», flown with the mule.\nRequest: un trasllat on la Kessel vigila el camí de sempre i n’has de trobar un altre",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:19:51.557Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "Instead of escorting or slipping past the watched corridor, the slow, loaded Mule has to scan for an unlit landmark that opens a new route, and halfway there it becomes the hunted one and must go dark among the rocks before finishing the delivery.",
+  "mission": {
+    "id": "mute-way",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "station",
+    "call": [
+      "control-mw-call"
+    ],
+    "presentation": {
+      "place": "mule-guards",
+      "size": 500
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "station-mouth",
+      "radio": [
+        "control-mw-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "mule"
+      ],
+      "maxSize": "medium"
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "respawn": "station-near",
+    "phases": [
+      {
+        "id": "load",
+        "action": "load",
+        "doneWhen": {
+          "measure": "station-pad1",
+          "seconds": 8
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "control-mw-patrol",
+              "mar-mw-old"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "detour",
+        "scan": "limp-drop",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "mule-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 20,
+            "radio": [
+              "bru-mw-turn"
+            ],
+            "once": true
+          },
+          {
+            "at": 55,
+            "radio": [
+              "mar-mw-hint"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "zone": "limp-drop",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-mw-found",
+              "control-mw-sweep"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sweep",
+        "respawn": "limp-drop",
+        "waves": [
+          {
+            "at": 4,
+            "ships": {
+              "guard": 2
+            },
+            "from": "ctl-ferrum-1",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 10,
+            "radio": [
+              "p3-mw-chat"
+            ],
+            "once": true
+          },
+          {
+            "at": 18,
+            "radio": [
+              "p5-mw-chat"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "hidden": 25
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-mw-go"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "run",
+        "respawn": "limp-drop",
+        "during": [
+          {
+            "at": 30,
+            "radio": [
+              "control-mw-watch"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "land": "beacon-pad"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-mw-done",
+              "control-mw-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "El camí del far mut",
+      "tagline": "El camí de sempre és vigilat. N'hi ha un de vell.",
+      "summary": "Rovell ha d'enviar contenidors d'aire al far amb la Mula, però la Kessel ha plantat llanternes al mig del camí de sempre. La Mar recorda un camí vell de miners, marcat per un far apagat: el far mut. Carrega a la Plataforma 1, busca el far mut amb l'escàner, amaga't si cal i porta l'aire al far de Ferrum per aquest camí.",
+      "objectives": {
+        "load": "Entra al moll i queda't a la Plataforma 1 mentre et carreguen els contenidors",
+        "detour": "Busca el far mut amb l'escàner. No passis per les llanternes del camí de sempre",
+        "sweep": "Una patrulla ve cap aquí: amaga't entre les roques, 25 segons sense que cap guarda et vegi",
+        "run": "Porta l'aire al far de Ferrum pel camí vell i aterra a la plataforma del far"
+      },
+      "radio": {
+        "control-mw-call": "Rovell a {callsign}: tenim contenidors d'aire per al far i la Mula a punt. Però el camí de sempre no és lliure.",
+        "control-mw-hello": "Entra al moll i posa't a la Plataforma 1. Et carreguem en un moment.",
+        "control-mw-patrol": "Carregada. Mala notícia: la Kessel té dues llanternes fent voltes al mig del camí de sempre, i aquest cop no se'n van.",
+        "mar-mw-old": "Hi ha un camí vell, el dels miners. El marcava un far petit que ja no s'encén: el far mut. Sense llum, només el trobaràs amb l'escàner.",
+        "bru-mw-turn": "Si veus una llanterna, gira. La Mula no corre prou per escapar de res.",
+        "mar-mw-hint": "No el busquis cap al camí de sempre: el far mut queda més avall, entre Rovell i la banda de llevant.",
+        "mar-mw-found": "Aquest és! Encara hi ha la marca de la Confraria pintada a la torre.",
+        "control-mw-sweep": "Compte: el pont de la Draga ha vist l'estela de la Mula i envia una patrulla cap al far mut. Arrapa't a les roques.",
+        "p3-mw-chat": "Patrulla 3. Una estela per aquí, diu el pont. Jo no hi veig res.",
+        "p5-mw-chat": "Aquí només hi ha ferralla i un far mort. Fem una volta més i tornem.",
+        "mar-mw-go": "Ja se'n van. Ara, pel camí vell, fins al far de Ferrum. Aterra a la plataforma.",
+        "control-mw-watch": "Les llanternes del camí de sempre encara hi són. No t'hi acostis.",
+        "mar-mw-done": "Aire al far. I un camí per a la Confraria: el vell, que la Kessel no coneix.",
+        "control-mw-done": "Rovell apunta el camí del far mut al quadern. Gràcies, {callsign}."
+      }
+    },
+    "en": {
+      "title": "The Mute Light Way",
+      "tagline": "The usual route is watched. There's an old one.",
+      "summary": "Rust has to send air canisters to the Lighthouse in the Mule, but Kessel has put lanterns right across the usual route. Mar remembers an old miners' path, marked by a dark lighthouse: the mute light. Load up at Pad 1, find the mute light with the scanner, hide if you must and take the air to the Ferrum Lighthouse along that path.",
+      "objectives": {
+        "load": "Enter the dock and stay on Pad 1 while they load the canisters",
+        "detour": "Find the mute light with the scanner. Keep clear of the lanterns on the usual route",
+        "sweep": "A patrol is coming: hide among the rocks, 25 seconds without any guard seeing you",
+        "run": "Take the air to the Ferrum Lighthouse along the old path and land on the Lighthouse pad"
+      },
+      "radio": {
+        "control-mw-call": "Rust to {callsign}: we've got air canisters for the Lighthouse and the Mule's ready. But the usual route isn't clear.",
+        "control-mw-hello": "Come into the dock and set down on Pad 1. We'll load you in a moment.",
+        "control-mw-patrol": "Loaded. Bad news: Kessel has two lanterns circling halfway along the usual route, and this time they're not leaving.",
+        "mar-mw-old": "There's an old path, the miners' one. A little lighthouse that doesn't light up any more marked it: the mute light. No light, so only the scanner will find it.",
+        "bru-mw-turn": "If you see a lantern, turn. The Mule isn't fast enough to outrun anything.",
+        "mar-mw-hint": "Don't look for it near the usual route: the mute light is lower down, between Rust and the eastern band.",
+        "mar-mw-found": "That's it! The Guild mark is still painted on the tower.",
+        "control-mw-sweep": "Careful: the Dredge's bridge saw the Mule's wake and is sending a patrol to the mute light. Get in close to the rocks.",
+        "p3-mw-chat": "Patrol 3. A wake around here, the bridge says. I don't see a thing.",
+        "p5-mw-chat": "Nothing here but scrap and a dead light. One more loop and we head back.",
+        "mar-mw-go": "They're going. Now, along the old path, on to the Ferrum Lighthouse. Land on the pad.",
+        "control-mw-watch": "The lanterns on the usual route are still there. Keep away from them.",
+        "mar-mw-done": "Air at the Lighthouse. And a route for the Guild: the old one, which Kessel doesn't know.",
+        "control-mw-done": "Rust is writing the mute light way in the logbook. Thanks, {callsign}."
+      }
+    }
+  }
+}

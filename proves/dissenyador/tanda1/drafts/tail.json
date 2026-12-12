@@ -1,0 +1,322 @@
+{
+  "request": "Design one job for the board of station «moll7».\nRequest: seguir una nau de la Kessel de lluny per saber on va",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:33:49.253Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The player never knows the destination: she shadows a Kessel siphon from afar from the lighthouse along the belt (hiding from midway patrols), and only at the end discovers the stolen-air tank hidden next to Rust, which turns the second half into a heavy, slow tow under lanterns.",
+  "mission": {
+    "id": "tail",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "moll7",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      5,
+      8
+    ],
+    "meet": "moll7-near",
+    "call": [
+      "moll-tl-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "moll7-outside",
+      "facing": "ferrum-beacon",
+      "radio": [
+        "moll-tl-hello",
+        "vet-tl-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "gull"
+      ],
+      "needs": [
+        "tow"
+      ],
+      "maxSize": "small"
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "tank",
+        "model": "tank",
+        "place": "mule-start"
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "travel",
+        "doneWhen": {
+          "zone": "mule-end",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "moll-tl-there",
+              "vet-tl-wait"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tail",
+        "movers": [
+          {
+            "id": "siphon",
+            "ship": "siphon",
+            "team": "draga",
+            "route": "mule-back",
+            "throttle": 0.45
+          }
+        ],
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "mule-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 3,
+            "radio": [
+              "vet-tl-go"
+            ],
+            "once": true
+          },
+          {
+            "at": 25,
+            "radio": [
+              "vet-tl-lanterns"
+            ],
+            "once": true
+          },
+          {
+            "at": 50,
+            "radio": [
+              "p3-tl-chat",
+              "p5-tl-chat"
+            ],
+            "once": true
+          },
+          {
+            "at": 75,
+            "radio": [
+              "vet-tl-rovell"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "hull": 0.4
+        },
+        "onFail": {
+          "radio": [
+            "vet-tl-caught"
+          ],
+          "backTo": "tail"
+        },
+        "doneWhen": {
+          "arrived": "siphon"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-tl-stopped",
+              "moll-tl-where"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "find",
+        "respawn": "station-near",
+        "doneWhen": {
+          "zone": "tank",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-tl-tank",
+              "moll-tl-sells"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tow",
+        "tow": "tank",
+        "respawn": "station-near",
+        "waves": [
+          {
+            "at": 10,
+            "ships": {
+              "guard-sentry": 2
+            },
+            "from": "sis-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 10,
+            "radio": [
+              "control-tl-lanterns"
+            ],
+            "once": true
+          },
+          {
+            "at": 14,
+            "radio": [
+              "vet-tl-rocks"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "hull": 0.4
+        },
+        "onFail": {
+          "radio": [
+            "vet-tl-again"
+          ],
+          "backTo": "tow"
+        },
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "station-near",
+              "who": "player"
+            },
+            {
+              "towing": "tank"
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "hide": "tank"
+          },
+          {
+            "radio": [
+              "control-tl-received",
+              "moll-tl-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "La cua de la xucladora",
+      "tagline": "Seguir-la de lluny, i veure on deixa l'aire.",
+      "summary": "Cada setmana una xucladora de la Kessel passa pel far de Ferrum i se'n va, plena. Al Moll 7 volen saber on porta l'aire. Ves al costat del far, espera que surti i segueix-la de lluny, sense que les patrulles del camí et vegin. On s'aturi, mira què hi ha. Amb la Bessona, que té cable.",
+      "objectives": {
+        "travel": "Ves al costat del far de Ferrum i espera que surti la xucladora",
+        "tail": "Segueix la xucladora de lluny fins on s'aturi. Que les patrulles del camí no et vegin",
+        "find": "Acosta't on s'ha aturat la xucladora i mira què hi ha deixat",
+        "tow": "Enganxa el dipòsit (E) i porta'l a l'Estació Rovell. Si surten llanternes, amaga't a les roques"
+      },
+      "objects": {
+        "tank": {
+          "name": "Dipòsit sense marca",
+          "phrase": "el dipòsit"
+        }
+      },
+      "radio": {
+        "moll-tl-call": "Moll 7 a {callsign}: hi ha una xucladora que surt plena del far cada setmana. On va? Ningú no ho sap. Volem que ho sàpigues tu.",
+        "moll-tl-hello": "No la toquis i no t'hi posis a prop. Només mira on va. La Bessona té cable, per si de cas.",
+        "vet-tl-hello": "Seguir algú sense que et vegi. Ho fèiem al mercat, de petites. Aquí és igual, però amb canons.",
+        "moll-tl-there": "És aquí. La xucladora acaba de buidar el far de reserva. Quan surti, deixa-la anar davant.",
+        "vet-tl-wait": "Espera. Que agafi distància. Les xucladores no miren enrere, però les patrulles sí.",
+        "vet-tl-go": "Ja surt. Deixa-la, deixa-la... Ara. De lluny, que no som pas amigues.",
+        "vet-tl-lanterns": "Llanternes a mig camí: dues patrulles. Passa per darrere de les roques, la xucladora ja la tornaràs a trobar.",
+        "p3-tl-chat": "Patrulla 3. Passa la de cada setmana. Com sempre, ni saluda.",
+        "p5-tl-chat": "Doncs on va? ...No m'ho diguis. Prefereixo no saber-ho.",
+        "vet-tl-rovell": "Espera. Aquest camí... va cap a Rovell. Per què una xucladora va cap a Rovell?",
+        "vet-tl-caught": "T'han vist i t'han pelat. Tornem a començar: aquest cop, més lluny i per les roques.",
+        "vet-tl-stopped": "S'ha aturat. A tocar de Rovell. Ha deixat alguna cosa i ja se'n va, buida.",
+        "moll-tl-where": "A Rovell? Ves a mirar què ha deixat. A poc a poc.",
+        "vet-tl-tank": "És un dipòsit. Sense marca. Ple d'aire. L'aire que han xuclat, guardat a tres-cents metres de l'estació.",
+        "moll-tl-sells": "La Kessel ven l'aire a Rovell cada mes... i el tenia aquí al costat. Doncs ja no. Enganxa'l i porta'l a Rovell. És seu.",
+        "control-tl-lanterns": "Rovell a {callsign}: dues llanternes surten de darrere l'estació. Vigilaven el dipòsit.",
+        "vet-tl-rocks": "Amb el dipòsit al cable no correràs. Amaga't a les roques i deixa que passin.",
+        "vet-tl-again": "T'han caçat, i el dipòsit pesa. Torna-hi, i aquest cop espera que passin.",
+        "control-tl-received": "Un dipòsit ple, a la porta. Això és aire de tres setmanes, {callsign}. Gratis.",
+        "moll-tl-done": "Ara ja sabem on va. I la Kessel sabrà que ho sabem. Bona feina."
+      }
+    },
+    "en": {
+      "title": "Tailing the Siphon",
+      "tagline": "Follow her from far, and see where she leaves the air.",
+      "summary": "Every week a Kessel siphon passes the Ferrum lighthouse and leaves, full. Moll 7 wants to know where the air goes. Go next to the lighthouse, wait for her to leave and follow her from a distance, without the patrols on the way seeing you. Where she stops, look at what's there. In the Gull, which has a cable.",
+      "objectives": {
+        "travel": "Go next to the Ferrum lighthouse and wait for the siphon to leave",
+        "tail": "Follow the siphon from a distance until she stops. Don't let the patrols on the way see you",
+        "find": "Get close to where the siphon stopped and see what she left",
+        "tow": "Hook the tank (E) and take it to Rust Station. If lanterns come out, hide in the rocks"
+      },
+      "objects": {
+        "tank": {
+          "name": "Unmarked tank",
+          "phrase": "the tank"
+        }
+      },
+      "radio": {
+        "moll-tl-call": "Moll 7 to {callsign}: a siphon leaves the lighthouse full every week. Where does she go? Nobody knows. We want you to find out.",
+        "moll-tl-hello": "Don't touch her and don't get close. Just watch where she goes. The Gull has a cable, just in case.",
+        "vet-tl-hello": "Following someone without being seen. We used to do it at the market as kids. Same here, but with cannons.",
+        "moll-tl-there": "This is it. The siphon has just emptied the lighthouse's reserve. When she leaves, let her get ahead.",
+        "vet-tl-wait": "Wait. Let her get some distance. Siphons don't look back, but patrols do.",
+        "vet-tl-go": "She's leaving. Let her go, let her go... Now. From far: we're not friends.",
+        "vet-tl-lanterns": "Lanterns halfway: two patrols. Go behind the rocks, you'll find the siphon again.",
+        "p3-tl-chat": "Patrol 3. Here's the weekly one. As always, doesn't even wave.",
+        "p5-tl-chat": "So where does she go? ...Don't tell me. I'd rather not know.",
+        "vet-tl-rovell": "Wait. This route... it heads to Rust. Why would a siphon head to Rust?",
+        "vet-tl-caught": "They saw you and they skinned you. Again: this time further back, and through the rocks.",
+        "vet-tl-stopped": "She's stopped. Right next to Rust. She's left something and she's going, empty.",
+        "moll-tl-where": "At Rust? Go and see what she left. Slowly.",
+        "vet-tl-tank": "It's a tank. No markings. Full of air. The air they sucked out, stored three hundred metres from the station.",
+        "moll-tl-sells": "Kessel sells air to Rust every month... and they had it right next door. Not any more. Hook it and take it to Rust. It's theirs.",
+        "control-tl-lanterns": "Rust to {callsign}: two lanterns coming out from behind the station. They were guarding the tank.",
+        "vet-tl-rocks": "With the tank on the cable you won't outrun them. Hide in the rocks and let them pass.",
+        "vet-tl-again": "They caught you, and the tank is heavy. Try again, and this time wait for them to pass.",
+        "control-tl-received": "A full tank, at the door. That's three weeks of air, {callsign}. Free.",
+        "moll-tl-done": "Now we know where she goes. And Kessel will know we know. Good work."
+      }
+    }
+  }
+}

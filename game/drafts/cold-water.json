@@ -1,0 +1,206 @@
+{
+  "request": "Design one job for the board of station «beacon», flown with the cormorant.\nRequest: la mànega de la Cantimplora, però la Cantimplora no para quieta\n\nOther drafts already made (they are candidates for the game too: do not repeat their idea, title, place or main verb):\n- close-shot (beacon): La foto de prop — A stealth photography job: three photos at shrinking distances (1 km, 300 m, the cistern itself), each one held still under circling lanterns, with an optional final shot that trades safety for the perfect proof.\n- magnet (beacon): L'imant — A chase in reverse across the belt: you scoop drifting lenses against a pull that doubles halfway, so the second catch happens downstream, under patrol lanterns circling the very magnet you're racing to beat.\n- mute-pipe (beacon): La canonada del far mut — A quiet valve job at the Mute Lighthouse splits into two different endings: close the valve and then break line of sight from two circling lanterns for 15 seconds (the pipe stays secret, no water today), or fill the tank under a watching guard and race home in 30 seconds with a leaking tank (water today, pipe lost).\n- quiet-relay (beacon): El repetidor callat — A blind scanner search and a repair that turns into an unplanned escape: switching the relay on draws lantern patrols across the open way home, and the only way back is threading the Seed through the Needle's gaps, out of their sight.\n- relay (beacon): El relleu — The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.\n\nWorn out (used in many missions and drafts; avoid them unless the request asks for them): place beacon-pad (8), docking with the Cantimplora hose (7), phase.tow (6), a Cantimplora flying in circles that you must dock with on the move (5), place ferrum-beacon (4), place station-near (4)",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:34:19.910Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The second docking with the circling tanker happens with an engine capped just above her pace, so chasing her tail barely works: you have to read her circle and cut across it to meet her head on.",
+  "mission": {
+    "id": "cold-water",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "length": "short",
+    "minutes": [
+      2,
+      4
+    ],
+    "difficulty": 3,
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-cw-call"
+    ],
+    "presentation": {
+      "place": "ferrum-approach",
+      "size": 500
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "ferrum-approach",
+      "radio": [
+        "iri-cw-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "cormorant"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "ferrum-approach",
+        "facing": "ferrum-beacon",
+        "flight": {
+          "speed": 30,
+          "radius": 220
+        }
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "catch",
+        "action": "fill",
+        "during": [
+          {
+            "at": 20,
+            "radio": [
+              "vet-cw-tip"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 8
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-cw-full",
+              "vet-cw-ice",
+              "iri-cw-steam"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "thaw",
+        "action": "fill",
+        "breakdown": {
+          "maxSpeed": 38
+        },
+        "during": [
+          {
+            "at": 12,
+            "radio": [
+              "vet-cw-cut"
+            ],
+            "once": true
+          },
+          {
+            "at": 50,
+            "radio": [
+              "iri-cw-lap"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 6
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-cw-thawed",
+              "iri-cw-bye"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pour",
+        "action": "pour",
+        "doneWhen": {
+          "measure": "mule-end",
+          "seconds": 8
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-cw-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Aigua freda",
+      "tagline": "La Cantimplora no s'atura mai.",
+      "summary": "La Mar necessita aigua al far, i la Cantimplora no pot parar: si s'atura, se li glacen els dipòsits. Agafa el Corb marí, atrapa-la mentre fa voltes a l'entrada del far, posa el morro a la mànega i aguanta-hi 8 segons. Després, porta l'aigua al costat del far.",
+      "objectives": {
+        "catch": "Atrapa la Cantimplora mentre fa voltes i aguanta 8 segons amb el morro a la mànega",
+        "thaw": "Injectors glaçats (com a molt 38 m/s): torna a la mànega de la Cantimplora i aguanta-hi 6 segons",
+        "pour": "Porta l'aigua al costat del far i queda-t'hi 8 segons mentre la descarreguen"
+      },
+      "actions": {
+        "catch": "La Cantimplora t'omple les bodegues",
+        "thaw": "L'Iri et desglaça els injectors",
+        "pour": "La Mar descarrega l'aigua al far"
+      },
+      "radio": {
+        "mar-cw-call": "{callsign}, aquí la Mar. El far té set, i la Cantimplora és a l'entrada. Però no t'esperarà: no pot.",
+        "iri-cw-hello": "Soc l'Iri, a la Cantimplora. Si paro els motors, paro les bombes, i l'aigua es glaça als dipòsits. Faig voltes. Agafa'm al vol.",
+        "vet-cw-tip": "No la persegueixis per la cua: mira cap on gira i espera-la allà, amb el morro a punt.",
+        "iri-cw-full": "Plena! Tres bodegues d'aigua de la bona.",
+        "vet-cw-ice": "Ep. Alguna cosa no va. L'aigua és massa freda: se t'ha escolat als injectors i s'han glaçat. No passaràs de 38.",
+        "iri-cw-steam": "Torna a la mànega: et passo vapor calent pel retorn i et desglaço. Però jo no puc anar més a poc a poc, eh.",
+        "vet-cw-cut": "Amb 38, per darrere hi passaràs la tarda. Talla pel mig del cercle i surt-li al davant.",
+        "iri-cw-lap": "Una altra volta. Soc aquí, al mateix cercle de sempre. Tu, quan vulguis.",
+        "vet-cw-thawed": "Ja bufa! Els injectors, calents. Ara sí, cap al far.",
+        "iri-cw-bye": "I la propera vegada, digues a la Mar que em porti un termo.",
+        "mar-cw-done": "Aigua al far. Freda com un riu de muntanya, però aigua. Gràcies, {callsign}."
+      }
+    },
+    "en": {
+      "title": "Cold Water",
+      "tagline": "The Cantimplora never stops.",
+      "summary": "Mar needs water at the Lighthouse, and the Cantimplora can't stop: if she does, her tanks freeze. Take the Cormorant, catch her while she circles at the Lighthouse approach, put your nose in her hose and hold it for 8 seconds. Then take the water to the Lighthouse.",
+      "objectives": {
+        "catch": "Catch the Cantimplora as she circles and hold your nose in her hose for 8 seconds",
+        "thaw": "Frozen injectors (38 m/s at most): get back to the Cantimplora's hose and hold for 6 seconds",
+        "pour": "Take the water next to the Lighthouse and stay there 8 seconds while they unload it"
+      },
+      "actions": {
+        "catch": "The Cantimplora fills your holds",
+        "thaw": "Iri thaws your injectors",
+        "pour": "Mar unloads the water at the Lighthouse"
+      },
+      "radio": {
+        "mar-cw-call": "{callsign}, Mar here. The Lighthouse is thirsty, and the Cantimplora is at the approach. But she won't wait for you: she can't.",
+        "iri-cw-hello": "Iri here, on the Cantimplora. If I cut the engines I cut the pumps, and the water freezes in the tanks. So I fly in circles. Catch me on the move.",
+        "vet-cw-tip": "Don't chase her tail: see where she's turning and wait for her there, nose ready.",
+        "iri-cw-full": "Full! Three holds of the good stuff.",
+        "vet-cw-ice": "Hey. Something's wrong. The water's too cold: it leaked into your injectors and they've frozen. You won't get past 38.",
+        "iri-cw-steam": "Come back to the hose: I'll push hot steam through the return line and thaw you out. But I can't go any slower, mind.",
+        "vet-cw-cut": "At 38, chasing her from behind will take all afternoon. Cut across the middle of the circle and meet her head on.",
+        "iri-cw-lap": "Another lap. I'm right here, same circle as always. Whenever you're ready.",
+        "vet-cw-thawed": "She's breathing! Injectors warm. Now, the Lighthouse.",
+        "iri-cw-bye": "And next time, tell Mar to send me a flask.",
+        "mar-cw-done": "Water at the Lighthouse. Cold as a mountain stream, but water. Thank you, {callsign}."
+      }
+    }
+  }
+}

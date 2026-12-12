@@ -1,0 +1,343 @@
+{
+  "request": "Design one job for the board of station «beacon».\nRequest: una decisió a mig camí que canvia com acaba",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:17:37.575Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "After a calm measuring job, a mid-flight choice splits the tow home into two different endings: a short stealth haul past patrols that must finish unseen at the Lighthouse, or a long, leaking race against the clock that ends docked to the Cantimplora's hose with the cistern still on the cable.",
+  "mission": {
+    "id": "leaky-cistern",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "requires": {
+      "missions": [
+        "just-in-case"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      3,
+      6
+    ],
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-lc-call"
+    ],
+    "presentation": {
+      "place": "old-cistern",
+      "size": 120
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "old-cistern",
+      "radio": [
+        "mar-lc-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "cormorant"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "cistern",
+        "model": "tank",
+        "place": "old-cistern"
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "cantimplora",
+        "facing": "ferrum-beacon"
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "reach",
+        "doneWhen": {
+          "zone": "cistern",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-lc-there"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "check",
+        "action": "measure",
+        "during": [
+          {
+            "at": 2,
+            "radio": [
+              "vet-lc-measure"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "cistern",
+          "seconds": 10
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-lc-full",
+              "p3-lc-chat",
+              "mar-lc-ask"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "decide",
+        "choice": {
+          "options": [
+            {
+              "setState": {
+                "cistern": "beacon"
+              },
+              "radio": [
+                "mar-lc-beacon"
+              ],
+              "goTo": "beacon-way"
+            },
+            {
+              "setState": {
+                "cistern": "cantimplora"
+              },
+              "radio": [
+                "mar-lc-hose"
+              ],
+              "goTo": "hose-way"
+            }
+          ]
+        }
+      },
+      {
+        "id": "beacon-way",
+        "tow": "cistern",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "ferrum-belt",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 6,
+            "radio": [
+              "vet-lc-rocks"
+            ],
+            "once": true
+          },
+          {
+            "at": 30,
+            "radio": [
+              "p5-lc-chat"
+            ],
+            "once": true
+          }
+        ],
+        "respawn": "ferrum-beacon-respawn",
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "ferrum-beacon",
+              "who": "player"
+            },
+            {
+              "towing": "cistern"
+            },
+            {
+              "hidden": 8
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "hide": "cistern"
+          },
+          {
+            "radio": [
+              "mar-lc-beacon-done",
+              "vet-lc-beacon-done"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hose-way",
+        "tow": "cistern",
+        "limit": {
+          "seconds": 100,
+          "radio": [
+            "mar-lc-dry"
+          ]
+        },
+        "during": [
+          {
+            "at": 50,
+            "radio": [
+              "vet-lc-half"
+            ],
+            "once": true
+          }
+        ],
+        "respawn": "cantimplora-exit",
+        "doneWhen": {
+          "all": [
+            {
+              "dock": "cantimplora",
+              "seconds": 6
+            },
+            {
+              "towing": "cistern"
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "hide": "cistern"
+          },
+          {
+            "radio": [
+              "mar-lc-hose-done",
+              "vet-lc-hose-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "La cisterna que perd",
+      "summary": "La Mar diu que a la cisterna vella del cinturó encara hi queda aigua. Agafa el Corb marí, ves-hi i queda't 10 segons al costat mentre la Vet la mesura. Després, tu decideixes: portar-la al far, a prop però amb una patrulla al mig, o a la Cantimplora, lluny i sense guardes, en menys de 100 segons abans que es buidi.",
+      "tagline": "Aigua vella, una esquerda, i dos camins.",
+      "objectives": {
+        "reach": "Ves a la cisterna vella del cinturó de Ferrum",
+        "check": "Queda't al costat de la cisterna 10 segons mentre la Vet la mesura",
+        "decide": "Tria on portes la cisterna",
+        "beacon-way": "Enganxa la cisterna (E) i porta-la al far sense que les patrulles et vegin: arriba-hi i que faci 8 segons que ningú et té a la llanterna",
+        "hose-way": "Enganxa la cisterna (E), porta-la a la Cantimplora i fica el morro a la mànega 6 segons: tens 100 segons"
+      },
+      "actions": {
+        "check": "La Vet mesura la cisterna"
+      },
+      "choices": {
+        "decide": {
+          "question": "La cisterna perd i la patrulla va cap al far. On la portes?",
+          "options": [
+            "Al far: a prop, però amb la patrulla al mig",
+            "A la Cantimplora: lluny, sense guardes, però perd aigua"
+          ]
+        }
+      },
+      "objects": {
+        "cistern": {
+          "name": "La cisterna vella",
+          "phrase": "la cisterna"
+        }
+      },
+      "radio": {
+        "mar-lc-call": "{callsign}, la cisterna vella del cinturó encara sona plena quan hi pica el sol. Si hi queda aigua, la vull abans que la Kessel.",
+        "mar-lc-hello": "El Corb marí té cable i estira fort. Primer mira què hi ha a dins; després en parlem.",
+        "vet-lc-there": "Aquí és. Rovellada com una olla de la meva àvia.",
+        "vet-lc-measure": "Queda't quieta al costat. Compto el que hi ha a dins: 10 segons.",
+        "vet-lc-full": "Plena a tres quarts! Però té una esquerda a la soldadura: si l'estirem, perdrà aigua.",
+        "p3-lc-chat": "Patrulla 3 al pont: anem a fer una volta pel cinturó, a la banda del far.",
+        "mar-lc-ask": "Ho he sentit. Tu hi ets, tu decideixes.",
+        "mar-lc-beacon": "Al far, doncs. Ves de roca en roca. Quan arribis, que ningú et tingui a la llanterna.",
+        "mar-lc-hose": "La Cantimplora és a l'altra banda, i allà no hi ha guardes. Però l'esquerda no espera: tens 100 segons.",
+        "vet-lc-rocks": "Les roques tapen les llanternes. Amaga't darrere les grosses i espera que girin.",
+        "p5-lc-chat": "Patrulla 5. Si veus res que es mogui a poc a poc, avisa. Aquí tot es mou a poc a poc.",
+        "vet-lc-half": "Ja n'ha perdut la meitat. Encara en queda prou: estira!",
+        "mar-lc-dry": "S'ha buidat. Ja no hi ha res a portar. Si ho vols tornar a provar, torna-hi des del tauler.",
+        "mar-lc-beacon-done": "La cisterna és al far, plena i sencera. Aquesta aigua es queda a Ferrum tot l'hivern.",
+        "vet-lc-beacon-done": "Ni una llanterna. Jo encara tremolo.",
+        "mar-lc-hose-done": "La Cantimplora se l'ha empassada tota. Anirà on faci més falta: la Cantimplora no es queda res.",
+        "vet-lc-hose-done": "Una mica més seca, però a temps. Bona feina."
+      }
+    },
+    "en": {
+      "title": "The Leaking Cistern",
+      "summary": "Mar says there's still water in the old cistern in the belt. Take the Cormorant, fly out and stay alongside for 10 seconds while Vet measures it. Then it's your call: take it to the Lighthouse, close but with a patrol in the way, or to the Cantimplora, far and unguarded, in under 100 seconds before it runs dry.",
+      "tagline": "Old water, a crack, and two ways home.",
+      "objectives": {
+        "reach": "Go to the old cistern in the Ferrum belt",
+        "check": "Stay alongside the cistern for 10 seconds while Vet measures it",
+        "decide": "Choose where to take the cistern",
+        "beacon-way": "Hook the cistern (E) and bring it to the Lighthouse without the patrols seeing you: get there with 8 seconds out of every lantern",
+        "hose-way": "Hook the cistern (E), take it to the Cantimplora and put your nose in the hose for 6 seconds: you have 100 seconds"
+      },
+      "actions": {
+        "check": "Vet is measuring the cistern"
+      },
+      "choices": {
+        "decide": {
+          "question": "The cistern is leaking and the patrol is heading for the Lighthouse. Where do you take it?",
+          "options": [
+            "To the Lighthouse: close, but with the patrol in the way",
+            "To the Cantimplora: far, unguarded, but it's leaking"
+          ]
+        }
+      },
+      "objects": {
+        "cistern": {
+          "name": "The old cistern",
+          "phrase": "the cistern"
+        }
+      },
+      "radio": {
+        "mar-lc-call": "{callsign}, the old cistern in the belt still sounds full when the sun hits it. If there's water left, I want it before Kessel does.",
+        "mar-lc-hello": "The Cormorant has a cable and pulls hard. First see what's inside; then we'll talk.",
+        "vet-lc-there": "This is it. Rusty as my gran's stewpot.",
+        "vet-lc-measure": "Stay still alongside. I'm counting what's inside: 10 seconds.",
+        "vet-lc-full": "Three-quarters full! But there's a crack in the weld: if we tow it, it'll leak.",
+        "p3-lc-chat": "Patrol 3 to the bridge: going for a lap of the belt, on the Lighthouse side.",
+        "mar-lc-ask": "I heard. You're there, you decide.",
+        "mar-lc-beacon": "The Lighthouse, then. Go rock to rock. When you get here, nobody should have you in their lantern.",
+        "mar-lc-hose": "The Cantimplora's on the far side, and there are no guards there. But the crack won't wait: you have 100 seconds.",
+        "vet-lc-rocks": "The rocks block the lanterns. Hide behind the big ones and wait for them to turn.",
+        "p5-lc-chat": "Patrol 5. If you see anything moving slowly, shout. Everything out here moves slowly.",
+        "vet-lc-half": "Half of it's gone already. Still enough left: pull!",
+        "mar-lc-dry": "It's run dry. Nothing left to bring. If you want another go, try again from the board.",
+        "mar-lc-beacon-done": "The cistern's at the Lighthouse, full and whole. This water stays in Ferrum all winter.",
+        "vet-lc-beacon-done": "Not a single lantern. I'm still shaking.",
+        "mar-lc-hose-done": "The Cantimplora drank it all. It'll go where it's needed most: the Cantimplora keeps nothing for itself.",
+        "vet-lc-hose-done": "A bit drier, but in time. Nice work."
+      }
+    }
+  }
+}

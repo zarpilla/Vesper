@@ -1,0 +1,291 @@
+{
+  "request": "Design one job for the board of station «moll7», flown with the wasp.\nNo request: surprise me.",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:29:42.711Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "You dock with the Cantimplora while she flies in circles, matching her speed and turn as Kessel watchers shadow you, and then the job flips: you have to reach the lighthouse with no tail, either by losing the chasers in the belt rocks or by stinging them only once they attack.",
+  "mission": {
+    "id": "wasp-filter",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "moll7",
+    "requires": {
+      "missions": [
+        "sting"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "moll7",
+    "call": [
+      "moll-wf-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "moll7-outside",
+      "facing": "cantimplora",
+      "radio": [
+        "moll-wf-hello",
+        "vet-wf-plan"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "wasp"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "cantimplora",
+        "facing": "ferrum-beacon",
+        "flight": {
+          "speed": 20,
+          "radius": 260
+        }
+      }
+    ],
+    "respawn": "ferrum-approach",
+    "phases": [
+      {
+        "id": "fly",
+        "during": [
+          {
+            "at": 40,
+            "radio": [
+              "iri-wf-circling"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "zone": "cantimplora",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-wf-hello",
+              "p3-wf-watch"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dock",
+        "respawn": "ferrum-approach",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "cantimplora",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 3,
+            "radio": [
+              "vet-wf-match"
+            ],
+            "once": true
+          },
+          {
+            "at": 25,
+            "radio": [
+              "p5-wf-bored"
+            ],
+            "once": true
+          },
+          {
+            "at": 50,
+            "radio": [
+              "iri-wf-steady"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 6
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-wf-got",
+              "kessel-wf-notice"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shake",
+        "respawn": "ferrum-approach",
+        "retreatAll": true,
+        "waves": [
+          {
+            "at": 8,
+            "ships": {
+              "guard-chaser": 2
+            },
+            "from": "ctl-ferrum-2",
+            "attitude": "attack"
+          }
+        ],
+        "during": [
+          {
+            "at": 0,
+            "radio": [
+              "mar-wf-tails",
+              "vet-wf-rocks"
+            ],
+            "once": true
+          },
+          {
+            "at": 8,
+            "radio": [
+              "kessel-wf-chasers"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "any": [
+            {
+              "all": [
+                {
+                  "zone": "ferrum-beacon",
+                  "who": "player"
+                },
+                {
+                  "hidden": 10
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "zone": "ferrum-beacon",
+                  "who": "player"
+                },
+                {
+                  "stunned": 2
+                }
+              ]
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-wf-clear"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "land",
+        "respawn": "ferrum-beacon-respawn",
+        "doneWhen": {
+          "land": "beacon-pad"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-wf-done",
+              "iri-wf-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "La mànega en marxa",
+      "tagline": "La Cantimplora no pot parar. Tu tampoc.",
+      "summary": "La Cantimplora porta aire cap a la Lluna Tèbia, però la pols de la Draga li ha tapat el filtre de la bomba. No es pot aturar: dues guardes de la Kessel la vigilen i esperen que pari per pujar a «comptar» l'aire. Agafa la Vespa, vola fins a Ferrum i acobla't a la mànega mentre la Cantimplora fa voltes: 6 segons amb el morro a dins. Després torna al far sense cua. Has d'arribar-hi amb 10 segons sense que cap guarda et vegi, o havent deixat sense motors les 2 que et persegueixin si t'ataquen. Per acabar, aterra a la plataforma.",
+      "objectives": {
+        "fly": "Vola fins a Ferrum: la Cantimplora fa voltes a prop del cinturó",
+        "dock": "Acobla't a la mànega de la Cantimplora mentre vola: 6 segons amb el morro a dins",
+        "shake": "Torna al far de Ferrum sense cua: 10 segons sense que cap guarda et vegi (o, si t'ataquen, atura'n 2 amb el fibló)",
+        "land": "Aterra a la plataforma del far"
+      },
+      "radio": {
+        "moll-wf-call": "{callsign}, aquí el Moll 7. Tenim un filtre nou per a la Cantimplora i cap nau que l'hi pugui portar. Bé, una: la Vespa.",
+        "moll-wf-hello": "El filtre va al morro de la Vespa. No hi cap res més, ni un entrepà.",
+        "vet-wf-plan": "La Cantimplora no s'aturarà per nosaltres. Li haurem d'entrar a la mànega mentre vola. No m'agrada, però ho he vist fer.",
+        "iri-wf-circling": "Iri des de la Cantimplora: faig voltes a prop del cinturó. Si paro, la Kessel em puja a bord. Vine quan vulguis, que jo no em moc. Bé, sí que em moc.",
+        "iri-wf-hello": "Ja et veig! No t'espantis per les dues guardes: vigilen, però no disparen. Fins que algú faci una bestiesa.",
+        "p3-wf-watch": "Patrulla 3. La cisterna segueix fent voltes. Nosaltres també. Algú em pot dir per què?",
+        "vet-wf-match": "No persegueixis la mànega: posa't darrere la Cantimplora i gira amb ella. Quan aneu igual de pressa, entra a poc a poc. 6 segons.",
+        "p5-wf-bored": "Una Vespa? Què hi fa, una Vespa, enganxada a una cisterna? ...Ho apunto. No sé on, però ho apunto.",
+        "iri-wf-steady": "Tranquil·la. Jo no frenaré i tu no corris. És com ballar amb algú molt gran.",
+        "iri-wf-got": "Filtre a dins! La bomba torna a xiular. Ara vés-te'n, que aquests ja estan trucant.",
+        "kessel-wf-notice": "Kessel S.A. a la nau de la Confraria: heu fet un transvasament sense autorització. Una unitat de seguiment va cap a vosaltres.",
+        "mar-wf-tails": "{callsign}, aquí la Mar. Vine al far, però sense cua. Si me les portes fins aquí, em pararan a mi.",
+        "vet-wf-rocks": "Les roques del cinturó tapen la vista. Passa-hi pel mig i fes que et perdin. Si et disparen, el fibló les deixa quietes.",
+        "kessel-wf-chasers": "Unitats de seguiment, sortiu del control de llevant. La Vespa va cap al far.",
+        "mar-wf-clear": "No et segueix ningú. Ara sí: entra.",
+        "mar-wf-done": "Aterrada i sense cua. La Cantimplora ja torna cap a la Tèbia amb l'aire.",
+        "iri-wf-done": "He volat amb una Vespa enganxada al nas. Ho explicaré a tothom, i no em creurà ningú."
+      }
+    },
+    "en": {
+      "title": "The Moving Hose",
+      "tagline": "The Cantimplora can't stop. Neither can you.",
+      "summary": "The Cantimplora is carrying air to Tebia Moon, but dust from the Draga has clogged her pump filter. She can't stop: two Kessel guards are shadowing her, waiting for her to halt so they can board and \"count\" the air. Take the Wasp, fly to Ferrum and dock with the hose while the Cantimplora flies in circles: 6 seconds with your nose inside. Then get back to the lighthouse with no tail. You have to arrive after 10 seconds without any guard seeing you, or after knocking out the engines of the 2 that chase you if they attack. To finish, land on the pad.",
+      "objectives": {
+        "fly": "Fly to Ferrum: the Cantimplora is circling near the belt",
+        "dock": "Dock with the Cantimplora's hose while she flies: 6 seconds with your nose inside",
+        "shake": "Get back to the Ferrum Lighthouse with no tail: 10 seconds without any guard seeing you (or, if they attack, stop 2 with the sting)",
+        "land": "Land on the lighthouse pad"
+      },
+      "radio": {
+        "moll-wf-call": "{callsign}, Moll 7 here. We've got a new filter for the Cantimplora and no ship that can deliver it. Well, one: the Wasp.",
+        "moll-wf-hello": "The filter goes in the Wasp's nose. Nothing else fits in there, not even a sandwich.",
+        "vet-wf-plan": "The Cantimplora won't stop for us. We'll have to get into her hose while she's flying. I don't like it, but I've seen it done.",
+        "iri-wf-circling": "Iri on the Cantimplora: I'm circling near the belt. If I stop, Kessel boards me. Come whenever you like, I'm not going anywhere. Well, I am.",
+        "iri-wf-hello": "I see you! Don't worry about the two guards: they watch, they don't shoot. Not until somebody does something stupid.",
+        "p3-wf-watch": "Patrol 3. The tanker's still going round in circles. So are we. Can anyone tell me why?",
+        "vet-wf-match": "Don't chase the hose: get behind the Cantimplora and turn with her. Once you're both at the same speed, ease in. 6 seconds.",
+        "p5-wf-bored": "A Wasp? What's a Wasp doing stuck to a tanker? ...I'm writing it down. Don't know where, but I'm writing it down.",
+        "iri-wf-steady": "Easy. I won't brake and you don't rush. It's like dancing with someone very big.",
+        "iri-wf-got": "Filter's in! The pump's whistling again. Now go, they're already making calls.",
+        "kessel-wf-notice": "Kessel S.A. to the Guild ship: you've made an unauthorised transfer. A tracking unit is on its way to you.",
+        "mar-wf-tails": "{callsign}, Mar here. Come to the lighthouse, but don't bring a tail. If you lead them here, they'll stop me instead.",
+        "vet-wf-rocks": "The belt rocks block their view. Fly through the middle and make them lose you. If they shoot, the sting will stop them cold.",
+        "kessel-wf-chasers": "Tracking units, leave the east checkpoint. The Wasp is heading for the lighthouse.",
+        "mar-wf-clear": "Nobody's following you. Now you can come in.",
+        "mar-wf-done": "Landed, and no tail. The Cantimplora's already heading back to Tebia with the air.",
+        "iri-wf-done": "I flew with a Wasp stuck to my nose. I'll tell everyone, and nobody will believe me."
+      }
+    }
+  }
+}

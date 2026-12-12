@@ -43,6 +43,7 @@
     }
   ],
   "respawn": "station-near",
+  "difficulty": 2,
   "phases": [
     {
       "id": "passage",

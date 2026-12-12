@@ -37,6 +37,7 @@
       "bot": "tomas"
     }
   ],
+  "difficulty": 3,
   "phases": [
     {
       "id": "arrive",

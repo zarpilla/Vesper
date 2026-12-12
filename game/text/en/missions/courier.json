@@ -1,10 +1,10 @@
 {
   "title": "Urgent Post",
-  "summary": "A Guild parcel has to reach the lighthouse right away. Take the Swift, go to the start of the corridor and fly the whole of it in under 45 seconds (first ring to last). Then land at the lighthouse. Any slower and there's no pay.",
+  "summary": "A Guild parcel has to reach the lighthouse right away. Take the Swift, go to the start of the corridor and fly the whole of it in under 32 seconds (first ring to last). Then land at the lighthouse. Any slower and there's no pay.",
   "tagline": "A parcel that can't wait.",
   "objectives": {
     "exit": "Go to the start of the Guild corridor (the first ring, far from the lighthouse)",
-    "corridor": "Fly through every ring in the corridor: 45 seconds from first to last",
+    "corridor": "Fly through every ring in the corridor: 32 seconds from first to last",
     "deliver": "Deliver the parcel: land on the lighthouse pad"
   },
   "radio": {

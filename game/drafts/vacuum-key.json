@@ -1,0 +1,289 @@
+{
+  "request": "Design one job for the board of station «rovell».\nRequest: una broma de la Bru que acaba sent una feina de debò\n\nOther drafts already made (they are candidates for the game too: do not repeat their idea, title, place or main verb):\n- bad-patient (rovell): Mal pacient — The patient only accepts help once you've done his chore: a free-order stealth round of three miners' caches under circling lanterns, using the rock plug as cover, before the healing itself.\n- clear-line (rovell): Camí net — The Beetle clears a convoy's road by dragging obstacles aside instead of shooting rocks, and the twist turns the second clearance into a race against the slow Guild Mule closing in from behind, with no guards: the danger is your own convoy.\n- close-shot (beacon): La foto de prop — A stealth photography job: three photos at shrinking distances (1 km, 300 m, the cistern itself), each one held still under circling lanterns, with an optional final shot that trades safety for the perfect proof.\n- cold-water (beacon): Aigua freda — The second docking with the circling tanker happens with an engine capped just above her pace, so chasing her tail barely works: you have to read her circle and cut across it to meet her head on.\n- count-one (rovell): Comptar fins a u — A swap, not a delivery: the Beetle hauls a look-alike empty tank out through an empty pass so Kessel keeps counting one, then the way home turns into a slow, heavy sneak because the lanterns have moved into that same pass, and you can only dock once you've been out of their sight for 10 seconds.\n- decoy (beacon): L'esquer — The verb flips halfway: first the job is to be seen, staying in the guards' sight at a dead lighthouse, then the twist turns the short trip home into a stealth detour through the eastern rocks to the Lighthouse's back door, because being seen would give the decoy away.\n- evacuate (rovell): Cent segons — A free-order race against a 100-second clock where the Stork's air-giving is the verb, with a second half that sends you back to fill one forgotten pod under circling lanterns, where you can only finish once they've lost sight of you.\n- magnet (beacon): L'imant — A chase in reverse across the belt: you scoop drifting lenses against a pull that doubles halfway, so the second catch happens downstream, under patrol lanterns circling the very magnet you're racing to beat.\n- moss (beacon): Molsa — A gentle-carry job where speed is the enemy: the Seed waters live moss by crawling through the Wheel's rings under 25 m/s, any knock breaks the trays, and the twist turns the soaked, turbo-less trip home into a hide-in-the-rocks detour around a patrol you can't outrun.\n- mute-pipe (beacon): La canonada del far mut — A quiet valve job at the Mute Lighthouse splits into two different endings: close the valve and then break line of sight from two circling lanterns for 15 seconds (the pipe stays secret, no water today), or fill the tank under a watching guard and race home in 30 seconds with a leaking tank (water today, pipe lost).\n- quiet-relay (beacon): El repetidor callat — A blind scanner search and a repair that turns into an unplanned escape: switching the relay on draws lantern patrols across the open way home, and the only way back is threading the Seed through the Needle's gaps, out of their sight.\n- relay (beacon): El relleu — The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.\n- west-storm (beacon): La tempesta de ponent — A storm rescue that turns into a dilemma about a second lost pilot from the Kessel: either you fetch him and sneak both home past armed guards, or you switch your light on and hold still for 20 seconds while Kessel guards inspect you up close, the opposite of hiding.\n- west-way (rovell): El camí de ponent — The two roads swap roles halfway: the first load sneaks past the guarded usual route through the western rocks, and once the lanterns move to the secret passage, the second load must race down the now-empty usual route on a 40-second clock.\n\nWorn out (used in many missions and drafts; avoid them unless the request asks for them): place beacon-pad (8), phase.tow (8), docking with the Cantimplora hose (8), a Cantimplora flying in circles that you must dock with on the move (6), phase.limit (5), place ferrum-beacon (5), phase.movers (4), place deaf-capsule (4), phase.scan (4), place station-near (4), place station-pad2 (4), phase.choice (4), place mule-end (4)",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:43:58.856Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A fool's errand that turns real at the halfway point: the made-up 'vacuum key' is actually there in a box nobody ever looked for, and opening it sends you past circling lanterns to turn a forgotten water valve by hand.",
+  "mission": {
+    "id": "vacuum-key",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "short",
+    "minutes": [
+      2,
+      3
+    ],
+    "difficulty": 2,
+    "meet": "station",
+    "call": [
+      "bru-vk-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "pass-beacon3",
+      "radio": [
+        "control-vk-hello",
+        "vet-vk-key"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "maxSize": "medium"
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "strongbox",
+        "model": "strongbox",
+        "place": "pass-beacon3"
+      },
+      {
+        "id": "valve",
+        "model": "tank",
+        "place": "old-valve"
+      }
+    ],
+    "respawn": "rovell-plug-near",
+    "phases": [
+      {
+        "id": "key",
+        "during": [
+          {
+            "at": 15,
+            "radio": [
+              "bru-vk-hurry"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "zone": "strongbox",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "bru-vk-joke",
+              "vet-vk-box",
+              "bru-vk-what"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "open",
+        "action": "open",
+        "doneWhen": {
+          "measure": "strongbox",
+          "seconds": 6
+        },
+        "onEnd": [
+          {
+            "hide": "strongbox"
+          },
+          {
+            "radio": [
+              "vet-vk-inside",
+              "control-vk-tanks",
+              "bru-vk-sorry"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "turn",
+        "action": "valve",
+        "respawn": "rovell-plug-near",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "tank-path",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 3,
+            "radio": [
+              "control-vk-patrol"
+            ],
+            "once": true
+          },
+          {
+            "at": 9,
+            "radio": [
+              "vet-vk-rocks"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "measure": "valve",
+              "seconds": 6
+            },
+            "radio": [
+              "vet-vk-stuck"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "valve",
+          "seconds": 12
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-vk-open",
+              "control-vk-flow"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "during": [
+          {
+            "at": 12,
+            "radio": [
+              "bru-vk-wait"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "land": "station-pad1"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "bru-vk-done",
+              "vet-vk-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "La clau del buit",
+      "tagline": "La Bru necessita la clau del buit.",
+      "summary": "La Bru diu que necessita la clau del buit, i que és urgent. És penjada a la tercera balisa del pas de Rovell, la més baixa, a tocar del tap de la Kessel. Ves-la a buscar i porta-li. (A l'estació, tothom somriu.)",
+      "objectives": {
+        "key": "Ves a la tercera balisa del pas de Rovell, a tocar del tap de la Kessel, i busca-hi la clau del buit",
+        "open": "Queda't al costat de la caixa 6 segons mentre la Vet l'obre",
+        "turn": "Porta la clau a la vàlvula vella i queda-t'hi 12 segons mentre la Vet la gira. A mig camí hi ha llanternes de la Kessel",
+        "home": "Torna a Rovell i aterra a la plataforma 1: la Bru t'hi espera"
+      },
+      "actions": {
+        "open": "La Vet obre la caixa",
+        "turn": "La Vet gira la vàlvula vella"
+      },
+      "objects": {
+        "strongbox": {
+          "name": "Caixa de la balisa",
+          "phrase": "la caixa"
+        },
+        "valve": {
+          "name": "La vàlvula vella",
+          "phrase": "la vàlvula vella"
+        }
+      },
+      "radio": {
+        "bru-vk-call": "{callsign}, aquí la Bru. Necessito la clau del buit, i de pressa. És penjada a la tercera balisa del pas. Me la portes?",
+        "control-vk-hello": "Rovell a {callsign}: la tercera balisa és la més baixa, a tocar del tap. Ves-hi, ves-hi.",
+        "vet-vk-key": "La clau del buit? No n'havia sentit a parlar mai. I a la ràdio de Control algú s'aguanta el riure.",
+        "bru-vk-hurry": "Vola, {callsign}, que el buit s'escapa!",
+        "bru-vk-joke": "Ha, ha, ha! La clau del buit! Tots els pilots nous de Rovell hi han anat el primer dia. No existeix, {callsign}: el buit no es tanca amb clau.",
+        "vet-vk-box": "Doncs aquí hi ha una caixa lligada sota el braç de la balisa. Rovellada, i amb cadenat.",
+        "bru-vk-what": "...Una caixa? Jo hi vaig anar fa vint anys i només vaig mirar la balisa. Obre-la.",
+        "vet-vk-inside": "Hi ha una clau de vàlvula, de les antigues, i un paper: «Vàlvula vella del cinturó. Si a Rovell falta aigua, gira-la. No ho diguis a la Kessel.»",
+        "control-vk-tanks": "Rovell a {callsign}: prou riure. Els dipòsits de l'estació són a un terç. Si aquesta vàlvula encara va, la necessitem.",
+        "bru-vk-sorry": "Vint anys fent la broma, i la clau era allà. Ves-hi, {callsign}. Ara va de debò.",
+        "control-vk-patrol": "Rovell a {callsign}: dues llanternes de la Kessel fan voltes a mig camí de la vàlvula.",
+        "vet-vk-rocks": "A llevant de les llanternes hi ha roques grosses. Si vas per allà, la llum no et troba.",
+        "vet-vk-stuck": "Està encallada... Hi poso les dues mans. Va, va, gira...",
+        "vet-vk-open": "Ha girat! Sento l'aigua córrer per la canonada.",
+        "control-vk-flow": "Rovell: els dipòsits pugen! No m'ho crec. Torna, {callsign}.",
+        "bru-vk-wait": "Soc a la plataforma 1. No et faré cap més broma. Avui.",
+        "bru-vk-done": "La clau del buit existia. A partir d'ara, quan arribi un pilot nou, l'enviaré a girar la vàlvula de debò.",
+        "vet-vk-done": "La Bru diu que ens convida a sopar. Diu que aquest cop no és broma."
+      }
+    },
+    "en": {
+      "title": "The Vacuum Key",
+      "tagline": "Bru needs the vacuum key.",
+      "summary": "Bru says she needs the vacuum key, and it's urgent. It hangs on the third marker of the Rust pass, the lowest one, right by the Kessel plug. Go and fetch it for her. (At the station, everyone is smiling.)",
+      "objectives": {
+        "key": "Go to the third marker of the Rust pass, by the Kessel plug, and look for the vacuum key",
+        "open": "Stay by the box for 6 seconds while Vet opens it",
+        "turn": "Take the key to the old valve and stay there 12 seconds while Vet turns it. There are Kessel lanterns halfway",
+        "home": "Go back to Rust and land on pad 1: Bru is waiting for you"
+      },
+      "actions": {
+        "open": "Vet opens the box",
+        "turn": "Vet turns the old valve"
+      },
+      "objects": {
+        "strongbox": {
+          "name": "The marker's box",
+          "phrase": "the box"
+        },
+        "valve": {
+          "name": "The old valve",
+          "phrase": "the old valve"
+        }
+      },
+      "radio": {
+        "bru-vk-call": "{callsign}, Bru here. I need the vacuum key, and fast. It's hanging on the third marker of the pass. Will you bring it to me?",
+        "control-vk-hello": "Rust to {callsign}: the third marker is the lowest one, right by the plug. Off you go, off you go.",
+        "vet-vk-key": "The vacuum key? Never heard of it. And someone on the Control channel is trying not to laugh.",
+        "bru-vk-hurry": "Fly, {callsign}, the vacuum's getting out!",
+        "bru-vk-joke": "Ha, ha, ha! The vacuum key! Every new pilot at Rust goes looking for it on their first day. It doesn't exist, {callsign}: you can't lock a vacuum.",
+        "vet-vk-box": "Well, there's a box tied under the marker's arm. Rusty, with a padlock.",
+        "bru-vk-what": "...A box? I went out there twenty years ago and only looked at the marker. Open it.",
+        "vet-vk-inside": "There's a valve key, an old one, and a note: \"Old valve in the belt. If Rust runs short of water, turn it. Don't tell Kessel.\"",
+        "control-vk-tanks": "Rust to {callsign}: no more laughing. The station's tanks are at a third. If that valve still works, we need it.",
+        "bru-vk-sorry": "Twenty years telling that joke, and the key was right there. Go, {callsign}. This one's for real.",
+        "control-vk-patrol": "Rust to {callsign}: two Kessel lanterns are circling halfway to the valve.",
+        "vet-vk-rocks": "East of the lanterns there are big rocks. Go that way and the light won't find you.",
+        "vet-vk-stuck": "It's stuck... Both hands on it. Come on, come on, turn...",
+        "vet-vk-open": "It turned! I can hear water running down the pipe.",
+        "control-vk-flow": "Rust: the tanks are rising! I don't believe it. Come home, {callsign}.",
+        "bru-vk-wait": "I'm on pad 1. No more jokes, I promise. Not today.",
+        "bru-vk-done": "So the vacuum key was real. From now on, when a new pilot shows up, I'll send them to turn the valve for real.",
+        "vet-vk-done": "Bru says dinner's on her. She says this time it's not a joke."
+      }
+    }
+  }
+}

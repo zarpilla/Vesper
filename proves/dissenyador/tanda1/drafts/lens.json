@@ -1,0 +1,297 @@
+{
+  "request": "Design one job for the board of station «rovell», flown with the mule.\nRequest: càrrega delicada: si vas massa de pressa es fa malbé",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:12:11.886Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "Speed is the enemy here: every ring has a 30 m/s ceiling and any hit breaks the cargo, so the patrol can't be outrun and must be waited out behind rocks. The second half turns it into a nerve test: a 3 m/s landing while a Kessel guard hovers close and goads you over the radio but never shoots.",
+  "mission": {
+    "id": "lens",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      3,
+      6
+    ],
+    "meet": "station",
+    "call": [
+      "control-ln-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "station-mouth",
+      "radio": [
+        "control-ln-hello",
+        "vet-ln-glass"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "mule"
+      ],
+      "maxSize": "medium"
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "respawn": "station-near",
+    "phases": [
+      {
+        "id": "load",
+        "action": "load",
+        "doneWhen": {
+          "all": [
+            {
+              "land": "station-pad2",
+              "speed": 5
+            },
+            {
+              "measure": "station-pad2",
+              "seconds": 6
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "control-ln-loaded",
+              "vet-ln-rings"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "run",
+        "rings": "mule-run",
+        "maxSpeed": 30,
+        "respawn": "mule-start",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "mule-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 4,
+            "radio": [
+              "vet-ln-slow"
+            ],
+            "once": true
+          },
+          {
+            "at": 25,
+            "radio": [
+              "p3-ln-chat",
+              "p5-ln-chat"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "hull": 0.9
+            },
+            "radio": [
+              "vet-ln-crack"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "rings": "mule-run",
+              "atLeast": 5
+            },
+            "radio": [
+              "mar-ln-waiting"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "hull": 0.7
+        },
+        "onFail": {
+          "radio": [
+            "vet-ln-broken",
+            "control-ln-spare"
+          ],
+          "effects": [
+            {
+              "repair": 1
+            }
+          ],
+          "backTo": "run"
+        },
+        "doneWhen": {
+          "rings": "mule-run"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-ln-pad",
+              "kessel-ln-watch"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set-down",
+        "respawn": "ferrum-beacon-respawn",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 1
+            },
+            "from": "ferrum-beacon",
+            "attitude": "watch"
+          }
+        ],
+        "during": [
+          {
+            "at": 10,
+            "radio": [
+              "vet-ln-ignore"
+            ],
+            "once": true
+          },
+          {
+            "at": 30,
+            "radio": [
+              "kessel-ln-push"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "hull": 0.7
+        },
+        "onFail": {
+          "radio": [
+            "vet-ln-broken2",
+            "mar-ln-again"
+          ],
+          "effects": [
+            {
+              "repair": 1
+            }
+          ],
+          "backTo": "set-down"
+        },
+        "doneWhen": {
+          "land": "beacon-pad",
+          "speed": 3
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-ln-done",
+              "vet-ln-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "La lent",
+      "summary": "El far de Ferrum té la lent esquerdada, i a Rovell n'han tallat una de nova: vidre gruixut, i fràgil com un ou. Carrega-la a la Mula, passa tots els anells del camí del far a menys de 30 m/s (si hi passes més de pressa, no compta) i no et deixis tocar: ni roques ni trets. Al final, aterra a la plataforma del far a menys de 3 m/s, amb una guarda de la Kessel mirant-te el clatell.",
+      "tagline": "Vidre nou per al far. Amb compte.",
+      "objectives": {
+        "load": "Aterra a la Plataforma 2 de Rovell i espera que et carreguin la lent",
+        "run": "Passa tots els anells del camí del far a menys de 30 m/s. Que no et toquin: amaga't de les llanternes",
+        "set-down": "Aterra a la plataforma del far a menys de 3 m/s. La guarda només mira: no li facis cas"
+      },
+      "actions": {
+        "load": "Et carreguen la lent del far"
+      },
+      "radio": {
+        "control-ln-call": "Rovell a {callsign}: tenim la lent nova del far de Ferrum. Necessitem una Mula i algú que no tingui pressa.",
+        "control-ln-hello": "Plataforma 2. La lent va dins una caixa amb palla, però la palla no fa miracles.",
+        "vet-ln-glass": "Si la Mula tremola, la lent canta. I si canta massa, es trenca.",
+        "control-ln-loaded": "Lligada. Ara, a poc a poc fins al far. Ni un cop.",
+        "vet-ln-rings": "Els anells només compten si hi passes a menys de 30. Si en passes un massa de pressa, torna-hi.",
+        "vet-ln-slow": "Calma. La Mula ja és lenta: deixa-la ser lenta.",
+        "p3-ln-chat": "Patrulla 3. Diuen que el far de Ferrum fa pampallugues. Ja era hora.",
+        "p5-ln-chat": "Si s'apaga del tot, ens donen festa? ...No, oi.",
+        "vet-ln-crack": "Has sentit això? Un cruixit. No en vull sentir cap més.",
+        "vet-ln-broken": "S'ha esquerdat. Està feta miques. Ho sento, {callsign}.",
+        "control-ln-spare": "Tenim l'última que ens queda. Te la carreguem al camí. Aquest cop, sense tocs.",
+        "mar-ln-waiting": "Mar a {callsign}: et veig els llums. El far aguanta. Tu no corris.",
+        "mar-ln-pad": "La plataforma és teva. Baixa com si portessis un nen adormit.",
+        "kessel-ln-watch": "Kessel S.A.: una unitat de seguretat supervisarà el lliurament. Per la seguretat de tothom.",
+        "vet-ln-ignore": "Només mira. Vol que t'enfadis i baixis de pressa. No li donis el gust.",
+        "kessel-ln-push": "Kessel S.A. recorda que l'espai al voltant del far és una zona de pas. Si us plau, no s'entretingui.",
+        "vet-ln-broken2": "Un cop a la plataforma... Torna-hi a pujar: a la caixa n'hi ha un tros sencer, potser encara serveix.",
+        "mar-ln-again": "Ens n'apanyarem amb el que quedi. Torna a baixar, més a poc a poc.",
+        "mar-ln-done": "Ja és a terra. Sense una ratlla. Aquesta nit el far es veurà des de Terra-2.",
+        "vet-ln-done": "La guarda se'n va avorrida. Això també és guanyar."
+      }
+    },
+    "en": {
+      "title": "The Lens",
+      "summary": "The Ferrum lighthouse has a cracked lens, and Rust Station has cut a new one: thick glass, fragile as an egg. Load it on the Mule, fly through every ring on the road to the lighthouse below 30 m/s (any faster and the ring doesn't count) and don't get hit: not by rocks, not by shots. At the end, land on the lighthouse pad below 3 m/s, with a Kessel guard breathing down your neck.",
+      "tagline": "New glass for the lighthouse. Gently.",
+      "objectives": {
+        "load": "Land on Pad 2 at Rust and wait while they load the lens",
+        "run": "Fly through every ring on the lighthouse road below 30 m/s. Don't get hit: hide from the lanterns",
+        "set-down": "Land on the lighthouse pad below 3 m/s. The guard only watches: ignore it"
+      },
+      "actions": {
+        "load": "They're loading the lighthouse lens"
+      },
+      "radio": {
+        "control-ln-call": "Rust to {callsign}: we've got the new lens for the Ferrum lighthouse. We need a Mule and someone who isn't in a hurry.",
+        "control-ln-hello": "Pad 2. The lens is in a crate full of straw, but straw doesn't work miracles.",
+        "vet-ln-glass": "If the Mule shakes, the lens sings. And if it sings too much, it breaks.",
+        "control-ln-loaded": "Strapped in. Now, slowly to the lighthouse. Not one knock.",
+        "vet-ln-rings": "The rings only count if you go through below 30. If you take one too fast, go back for it.",
+        "vet-ln-slow": "Easy. The Mule's already slow: let her be slow.",
+        "p3-ln-chat": "Patrol 3. They say the Ferrum lighthouse is flickering. About time.",
+        "p5-ln-chat": "If it goes out for good, do we get a day off? ...No, right.",
+        "vet-ln-crack": "Did you hear that? A creak. I don't want to hear another.",
+        "vet-ln-broken": "It's cracked. It's in pieces. I'm sorry, {callsign}.",
+        "control-ln-spare": "We've got the last one left. We'll load it on the road. This time, no knocks.",
+        "mar-ln-waiting": "Mar to {callsign}: I can see your lights. The lighthouse is holding. Don't you rush.",
+        "mar-ln-pad": "The pad's yours. Set down like you're carrying a sleeping child.",
+        "kessel-ln-watch": "Kessel S.A.: a security unit will supervise the delivery. For everyone's safety.",
+        "vet-ln-ignore": "It's only watching. It wants you to get angry and come down fast. Don't give it the pleasure.",
+        "kessel-ln-push": "Kessel S.A. reminds you that the space around the lighthouse is a transit zone. Please do not linger.",
+        "vet-ln-broken2": "A knock on the pad... Lift off again: there's a whole piece left in the crate, it might still do.",
+        "mar-ln-again": "We'll make do with what's left. Come down again, slower.",
+        "mar-ln-done": "It's down. Not a scratch. Tonight the lighthouse will be seen from Terra-2.",
+        "vet-ln-done": "The guard's leaving, bored. That counts as winning too."
+      }
+    }
+  }
+}

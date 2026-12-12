@@ -40,6 +40,7 @@
       "bot": "tomas"
     }
   ],
+  "difficulty": 4,
   "phases": [
     {
       "id": "defense",

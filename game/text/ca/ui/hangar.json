@@ -78,6 +78,7 @@
     "minutes": "◷ {min}–{max} min",
     "minutesActs": "◷ {min}–{max} min · es pot deixar a mitges",
     "halfway": "A mitges · {act}",
+    "difficulty": "Dificultat: {n} de 5",
     "longNote": "Llarga: es desa en acabar cada acte. Si la deixes (a la pausa), es reprèn on l'havies deixada.",
     "untilValue": "«{mission}»: després, ja no es podrà fer",
     "rate": "La teva valoració",

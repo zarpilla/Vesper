@@ -1,0 +1,398 @@
+{
+  "request": "Design one job for the board of station «beacon», flown with the owl.\nRequest: fotografiar sense ser vista; com més a prop, millor la foto",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:15:30.620Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A stealth photo shoot at three distances, each shot counting only if no lantern sees you, ending in a choice made by flying: go home safe, or enter the Draga's maw for the perfect photo and escape the guards the flash wakes up.",
+  "mission": {
+    "id": "draga-photo",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "requires": {
+      "missions": [
+        "pass"
+      ],
+      "before": [
+        "maw"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-ph-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "reef-entrance",
+      "radio": [
+        "mar-ph-hello",
+        "vet-ph-owl"
+      ],
+      "effects": [
+        {
+          "setState": {
+            "photo": "none"
+          }
+        }
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "owl"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "respawn": "reef-entrance",
+    "phases": [
+      {
+        "id": "fly",
+        "doneWhen": {
+          "zone": "reef-entrance",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-ph-reef"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "far",
+        "action": "observe",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "draga-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 20,
+            "radio": [
+              "p3-ph-chat"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "measure": "draga-lookout",
+              "seconds": 6
+            },
+            {
+              "hidden": 3
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "setState": {
+              "photo": "far"
+            }
+          },
+          {
+            "radio": [
+              "mar-ph-far"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "near",
+        "action": "observe",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard-sentry": 1
+            },
+            "from": "draga-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 0,
+            "radio": [
+              "vet-ph-near"
+            ],
+            "once": true
+          },
+          {
+            "at": 40,
+            "radio": [
+              "vet-ph-rocks"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "measure": "draga-front",
+              "seconds": 5
+            },
+            {
+              "hidden": 5
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "setState": {
+              "photo": "near"
+            }
+          },
+          {
+            "radio": [
+              "mar-ph-near",
+              "vet-ph-maw"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "maw",
+        "action": "observe",
+        "during": [
+          {
+            "when": {
+              "measure": "draga-maw",
+              "seconds": 3
+            },
+            "effects": [
+              {
+                "setState": {
+                  "photo": "maw"
+                }
+              }
+            ],
+            "radio": [
+              "vet-ph-flash"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "any": [
+            {
+              "measure": "draga-maw",
+              "seconds": 4
+            },
+            {
+              "zone": "reef-entrance",
+              "who": "player"
+            }
+          ]
+        }
+      },
+      {
+        "id": "escape",
+        "respawn": "reef-entrance",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard-chaser": 2
+            },
+            "from": "draga-front",
+            "attitude": "attack",
+            "when": {
+              "state": "photo",
+              "is": "maw"
+            }
+          }
+        ],
+        "during": [
+          {
+            "at": 1,
+            "when": {
+              "state": "photo",
+              "is": "maw"
+            },
+            "radio": [
+              "p5-ph-alarm",
+              "vet-ph-hide"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "any": [
+            {
+              "not": {
+                "state": "photo",
+                "is": "maw"
+              }
+            },
+            {
+              "hidden": 8
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-ph-home"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "during": [
+          {
+            "when": {
+              "state": "photo",
+              "is": "maw"
+            },
+            "radio": [
+              "mar-ph-wow"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "state": "photo",
+              "is": "near"
+            },
+            "radio": [
+              "mar-ph-enough"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "land": "beacon-pad"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-ph-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ],
+    "show": [
+      {
+        "state": "photo"
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "La foto",
+      "summary": "La Kessel jura davant del Consell que la Draga està aturada. La Mar vol una foto que digui el contrari. Agafa el Mussol, ves a l'escull de la Gris i fotografia la Draga sense que et vegin: primer des del mirador, després davant de la boca. Si vols la foto perfecta, entra a la gola... però el flaix et delatarà.",
+      "tagline": "Com més a prop, més s'hi veu.",
+      "objectives": {
+        "fly": "Ves a l'entrada de l'escull de la Gris",
+        "far": "Fotografia la Draga des del mirador de l'escull: 6 segons quieta, sense que et vegin",
+        "near": "Fotografia-la davant de la boca: 5 segons sense que cap llanterna et vegi",
+        "maw": "Tria: entra a la gola de la Draga (4 segons) per a la foto perfecta, o torna a l'entrada de l'escull",
+        "escape": "Perd les guardes entre les roques: 8 segons sense que et vegin",
+        "home": "Porta la foto al far: aterra a la plataforma"
+      },
+      "actions": {
+        "far": "El Mussol fa la foto",
+        "near": "El Mussol fa la foto",
+        "maw": "El Mussol fa la foto de la gola"
+      },
+      "show": {
+        "photo": "La foto"
+      },
+      "radio": {
+        "mar-ph-call": "{callsign}, la Kessel jura davant del Consell que la Draga està aturada. Necessito una foto que digui el contrari.",
+        "mar-ph-hello": "Agafa el Mussol i ves a l'escull de la Gris. Una foto de lluny no convencerà ningú. Una de prop, sí.",
+        "vet-ph-owl": "I si et veuen, la llanterna enlluerna l'objectiu i la foto surt blanca. Fes servir les roques: darrere d'una roca no et veu ningú.",
+        "mar-ph-reef": "Ja hi ets. Primer, des del mirador: el Mussol necessita 6 segons quiet per a la foto.",
+        "p3-ph-chat": "Patrulla 3. La Draga no fa res. Ho diu el pont, i ho dic jo.",
+        "mar-ph-far": "L'he rebuda. Sembla una patata amb llums. Més a prop: davant de la boca.",
+        "vet-ph-near": "Davant de la boca hi ha una llanterna més. 5 segons sense que et miri ningú. Si et veuen, perd-les i torna-hi.",
+        "vet-ph-rocks": "No t'hi llancis: espera que la llanterna giri. El Mussol té paciència, i tu també.",
+        "mar-ph-near": "Aquesta sí! Es veu l'aire sortint pel tub. Amb això n'hi ha prou: torna a l'entrada de l'escull.",
+        "vet-ph-maw": "...O entres a la gola. Allà dins no hi mira ningú, però el flaix es veurà des de fora. 4 segons a dins. Tu tries.",
+        "vet-ph-flash": "Flaix! Quina foto. I ara sí que t'han vist: surt d'aquí!",
+        "p5-ph-alarm": "Patrulla 5! Llum a dins de la gola! Tothom a la boca!",
+        "vet-ph-hide": "No corris en línia recta: posa roques entre tu i elles. 8 segons sense que et vegin.",
+        "vet-ph-home": "Ja no et busca ningú. Cap al far, a poc a poc.",
+        "mar-ph-wow": "Des de dins de la gola?! Es veu el filtre, el número de sèrie i tot. Ara que neguin això.",
+        "mar-ph-enough": "Bona foto, i sense que ningú et vegi. Al Consell els bastarà.",
+        "mar-ph-done": "La foto ja és al Consell. Que la Kessel ho torni a jurar, ara."
+      }
+    },
+    "en": {
+      "title": "The Photo",
+      "summary": "Kessel swears before the Council that the Draga is switched off. Mar wants a photo that says otherwise. Take the Owl, go to the Grey reef and photograph the Draga without being seen: first from the lookout, then in front of the mouth. If you want the perfect shot, go into the maw... but the flash will give you away.",
+      "tagline": "The closer, the more you see.",
+      "objectives": {
+        "fly": "Go to the entrance of the Grey reef",
+        "far": "Photograph the Draga from the reef lookout: 6 seconds still, without being seen",
+        "near": "Photograph it in front of the mouth: 5 seconds without any lantern seeing you",
+        "maw": "Choose: go into the Draga's maw (4 seconds) for the perfect shot, or go back to the reef entrance",
+        "escape": "Lose the guards among the rocks: 8 seconds without being seen",
+        "home": "Take the photo to the Lighthouse: land on the pad"
+      },
+      "actions": {
+        "far": "The Owl takes the photo",
+        "near": "The Owl takes the photo",
+        "maw": "The Owl photographs the maw"
+      },
+      "show": {
+        "photo": "The photo"
+      },
+      "radio": {
+        "mar-ph-call": "{callsign}, Kessel is swearing before the Council that the Draga is switched off. I need a photo that says otherwise.",
+        "mar-ph-hello": "Take the Owl and go to the Grey reef. A photo from far away won't convince anyone. A close one will.",
+        "vet-ph-owl": "And if they see you, the lantern blinds the lens and the photo comes out white. Use the rocks: behind a rock, nobody sees you.",
+        "mar-ph-reef": "You're there. First, from the lookout: the Owl needs 6 seconds still for the photo.",
+        "p3-ph-chat": "Patrol 3. The Draga's doing nothing. The bridge says so, and so do I.",
+        "mar-ph-far": "Got it. Looks like a potato with lights. Closer: in front of the mouth.",
+        "vet-ph-near": "There's another lantern in front of the mouth. 5 seconds without anyone looking at you. If they see you, lose them and go back.",
+        "vet-ph-rocks": "Don't rush in: wait for the lantern to turn. The Owl is patient, and so are you.",
+        "mar-ph-near": "That's the one! You can see the air going out through the pipe. That's enough: go back to the reef entrance.",
+        "vet-ph-maw": "...Or you go into the maw. Nobody looks inside, but the flash will show from outside. 4 seconds in there. Your call.",
+        "vet-ph-flash": "Flash! What a shot. And now they've definitely seen you: get out of there!",
+        "p5-ph-alarm": "Patrol 5! Light inside the maw! Everyone to the mouth!",
+        "vet-ph-hide": "Don't fly in a straight line: put rocks between you and them. 8 seconds without being seen.",
+        "vet-ph-home": "Nobody's looking for you now. Back to the Lighthouse, nice and slow.",
+        "mar-ph-wow": "From inside the maw?! You can see the filter, the serial number, everything. Let them deny that now.",
+        "mar-ph-enough": "Good photo, and nobody saw you. It'll do for the Council.",
+        "mar-ph-done": "The photo's with the Council now. Let Kessel swear it again."
+      }
+    }
+  }
+}

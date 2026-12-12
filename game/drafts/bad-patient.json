@@ -1,0 +1,364 @@
+{
+  "request": "Design one job for the board of station «rovell», flown with the stork.\nRequest: curar algú que no vol ser curat\n\nOther drafts already made (they are candidates for the game too: do not repeat their idea, title, place or main verb):\n- close-shot (beacon): La foto de prop — A stealth photography job: three photos at shrinking distances (1 km, 300 m, the cistern itself), each one held still under circling lanterns, with an optional final shot that trades safety for the perfect proof.\n- cold-water (beacon): Aigua freda — The second docking with the circling tanker happens with an engine capped just above her pace, so chasing her tail barely works: you have to read her circle and cut across it to meet her head on.\n- decoy (beacon): L'esquer — The verb flips halfway: first the job is to be seen, staying in the guards' sight at a dead lighthouse, then the twist turns the short trip home into a stealth detour through the eastern rocks to the Lighthouse's back door, because being seen would give the decoy away.\n- magnet (beacon): L'imant — A chase in reverse across the belt: you scoop drifting lenses against a pull that doubles halfway, so the second catch happens downstream, under patrol lanterns circling the very magnet you're racing to beat.\n- mute-pipe (beacon): La canonada del far mut — A quiet valve job at the Mute Lighthouse splits into two different endings: close the valve and then break line of sight from two circling lanterns for 15 seconds (the pipe stays secret, no water today), or fill the tank under a watching guard and race home in 30 seconds with a leaking tank (water today, pipe lost).\n- quiet-relay (beacon): El repetidor callat — A blind scanner search and a repair that turns into an unplanned escape: switching the relay on draws lantern patrols across the open way home, and the only way back is threading the Seed through the Needle's gaps, out of their sight.\n- relay (beacon): El relleu — The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.\n- west-storm (beacon): La tempesta de ponent — A storm rescue that turns into a dilemma about a second lost pilot from the Kessel: either you fetch him and sneak both home past armed guards, or you switch your light on and hold still for 20 seconds while Kessel guards inspect you up close, the opposite of hiding.\n\nWorn out (used in many missions and drafts; avoid them unless the request asks for them): place beacon-pad (8), docking with the Cantimplora hose (8), phase.tow (6), a Cantimplora flying in circles that you must dock with on the move (6), place ferrum-beacon (5), phase.scan (4), place station-near (4), phase.choice (4)",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:37:32.148Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The patient only accepts help once you've done his chore: a free-order stealth round of three miners' caches under circling lanterns, using the rock plug as cover, before the healing itself.",
+  "mission": {
+    "id": "bad-patient",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "short",
+    "minutes": [
+      2,
+      4
+    ],
+    "difficulty": 2,
+    "meet": "station",
+    "call": [
+      "control-pac-call"
+    ],
+    "presentation": {
+      "place": "rovell-plug",
+      "size": 500
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "rovell-plug-near",
+      "radio": [
+        "control-pac-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "stork"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "pod",
+        "model": "capsule",
+        "place": "rovell-plug-near"
+      },
+      {
+        "id": "cache1",
+        "model": "depot",
+        "place": "pass-beacon1"
+      },
+      {
+        "id": "cache2",
+        "model": "depot",
+        "place": "pass-beacon2"
+      },
+      {
+        "id": "cache3",
+        "model": "depot",
+        "place": "pass-beacon3"
+      }
+    ],
+    "respawn": "station-outside",
+    "phases": [
+      {
+        "id": "reach",
+        "doneWhen": {
+          "zone": "pod",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-pac-no",
+              "vet-pac-slow",
+              "tomas-pac-deal"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "round",
+        "action": "measure",
+        "respawn": "mule-start",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "limp-guards",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 4,
+            "radio": [
+              "tomas-pac-lanterns"
+            ],
+            "once": true
+          },
+          {
+            "at": 15,
+            "radio": [
+              "vet-pac-rock"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "measure": "cache1",
+              "seconds": 3
+            },
+            "radio": [
+              "tomas-pac-c1"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "measure": "cache2",
+              "seconds": 3
+            },
+            "radio": [
+              "tomas-pac-c2"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "measure": "cache3",
+              "seconds": 3
+            },
+            "radio": [
+              "tomas-pac-c3"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "all": [
+            {
+              "time": 3
+            },
+            {
+              "not": {
+                "hidden": 1
+              }
+            }
+          ]
+        },
+        "onFail": {
+          "radio": [
+            "tomas-pac-seen"
+          ],
+          "backTo": "round"
+        },
+        "doneWhen": {
+          "all": [
+            {
+              "measure": "cache1",
+              "seconds": 3
+            },
+            {
+              "measure": "cache2",
+              "seconds": 3
+            },
+            {
+              "measure": "cache3",
+              "seconds": 3
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-pac-ok"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "air",
+        "action": "air",
+        "retreatAll": true,
+        "during": [
+          {
+            "at": 2,
+            "radio": [
+              "control-pac-shift"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "measure": "pod",
+              "seconds": 6
+            },
+            "radio": [
+              "tomas-pac-better"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "pod",
+          "seconds": 12
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-pac-thanks",
+              "control-pac-filter"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "doneWhen": {
+          "land": "station-pad2"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "control-pac-done",
+              "vet-pac-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Mal pacient",
+      "tagline": "Respira malament i diu que està bé.",
+      "summary": "En Tomàs vigila el pas de Rovell des d'una càpsula vella, i el filtre de l'aire se li ha espatllat. Respira malament i diu que està perfectament. Agafa la Cigonya, ves-hi i passa-li aire, li agradi o no.",
+      "objectives": {
+        "reach": "Ves a la càpsula d'en Tomàs, al costat del tap de roca del pas",
+        "round": "Fes la ronda d'en Tomàs: queda't 3 segons al costat de cadascuna de les tres reserves dels miners, sense que et vegi cap llanterna",
+        "air": "Torna a la càpsula i queda-t'hi al costat 12 segons mentre la Cigonya li passa aire",
+        "home": "Torna a Rovell: aterra a la plataforma 2"
+      },
+      "objects": {
+        "pod": {
+          "name": "La càpsula d'en Tomàs",
+          "phrase": "la càpsula d'en Tomàs"
+        },
+        "cache1": {
+          "name": "La reserva del mig",
+          "phrase": "la reserva del mig"
+        },
+        "cache2": {
+          "name": "La reserva de dalt",
+          "phrase": "la reserva de dalt"
+        },
+        "cache3": {
+          "name": "La reserva de baix",
+          "phrase": "la reserva de baix"
+        }
+      },
+      "actions": {
+        "round": "Comproves la reserva",
+        "air": "La Cigonya passa aire a en Tomàs"
+      },
+      "radio": {
+        "control-pac-call": "Rovell a {callsign}: en Tomàs, el de la càpsula del pas, té el filtre de l'aire fet malbé. No ens ho ha dit ell: ens ho ha dit la seva veu. Agafa la Cigonya.",
+        "control-pac-hello": "Ens ha demanat que no l'empipem. Tu ves-hi igualment.",
+        "tomas-pac-no": "Una Cigonya? Qui s'ha mort? Jo no. Fes mitja volta, noia.",
+        "vet-pac-slow": "Parla a poc a poc i s'oblida de les paraules. Això és l'aire, no l'edat.",
+        "tomas-pac-deal": "Mira, fem un tracte. Cada hora miro les tres reserves del pas, les que fan servir els miners quan s'encallen. Fes-me la ronda tu, que no et vegin, i després et deixo fer de metgessa.",
+        "tomas-pac-lanterns": "Dues llanternes, allà baix, fent voltes. Fa una setmana que busquen la meva càpsula. No l'han trobada. No els l'ensenyis tu.",
+        "vet-pac-rock": "El tap de roca és enorme. Posa'l entre tu i les llanternes i ves d'una reserva a l'altra per darrere.",
+        "tomas-pac-c1": "La del mig. Aquesta la vaig penjar jo, fa trenta anys. Encara aguanta.",
+        "tomas-pac-c2": "La de dalt. És la que fa més fred. I sempre fa fred.",
+        "tomas-pac-c3": "La de baix. Els miners hi van primer. Bé, que hi sigui.",
+        "tomas-pac-seen": "T'han vist! Allunya't de les llanternes i torna a començar la ronda. Així no em convences.",
+        "tomas-pac-ok": "Tres de tres. Està bé, està bé. Vine, i fes de pressa abans que me'n penedeixi.",
+        "control-pac-shift": "Rovell a {callsign}: les llanternes se'n van. Canvi de torn a la Kessel. Aprofita-ho.",
+        "tomas-pac-better": "Ostres. Ostres. Tenia boira al cap i no ho sabia.",
+        "tomas-pac-thanks": "No diré gràcies. Però digues a Rovell que em portin un filtre nou. I que les reserves són a lloc.",
+        "control-pac-filter": "Rebut, Tomàs. El filtre te'l porten els miners demà a primera hora. {callsign}, torna a casa.",
+        "control-pac-done": "Plataforma 2, tota teva. En Tomàs diu que no hi tornis... fins a la setmana que ve.",
+        "vet-pac-done": "És el primer pacient que t'ha fet treballar abans de deixar-se curar."
+      }
+    },
+    "en": {
+      "title": "A Bad Patient",
+      "tagline": "He's breathing badly and says he's fine.",
+      "summary": "Tomàs keeps watch over the Rust pass from an old pod, and his air filter has broken. He's breathing badly and says he's perfectly fine. Take the Stork, go out there and give him air, whether he likes it or not.",
+      "objectives": {
+        "reach": "Go to Tomàs's pod, beside the rock plug in the pass",
+        "round": "Do Tomàs's round: stay 3 seconds beside each of the miners' three caches, without any lantern seeing you",
+        "air": "Go back to the pod and stay alongside for 12 seconds while the Stork gives him air",
+        "home": "Go back to Rust: land on pad 2"
+      },
+      "objects": {
+        "pod": {
+          "name": "Tomàs's pod",
+          "phrase": "Tomàs's pod"
+        },
+        "cache1": {
+          "name": "The middle cache",
+          "phrase": "the middle cache"
+        },
+        "cache2": {
+          "name": "The top cache",
+          "phrase": "the top cache"
+        },
+        "cache3": {
+          "name": "The bottom cache",
+          "phrase": "the bottom cache"
+        }
+      },
+      "actions": {
+        "round": "Checking the cache",
+        "air": "The Stork gives Tomàs air"
+      },
+      "radio": {
+        "control-pac-call": "Rust to {callsign}: Tomàs, the one in the pod by the pass, has a broken air filter. He didn't tell us: his voice did. Take the Stork.",
+        "control-pac-hello": "He asked us not to bother him. Go anyway.",
+        "tomas-pac-no": "A Stork? Who died? Not me. Turn around, girl.",
+        "vet-pac-slow": "He's talking slowly and losing his words. That's the air, not his age.",
+        "tomas-pac-deal": "Look, let's make a deal. Every hour I check the three caches in the pass, the ones the miners use when they get stuck. You do my round, without being seen, and then I'll let you play doctor.",
+        "tomas-pac-lanterns": "Two lanterns down there, circling. They've been looking for my pod for a week. They haven't found it. Don't you show them.",
+        "vet-pac-rock": "That rock plug is huge. Keep it between you and the lanterns and go from cache to cache round the back.",
+        "tomas-pac-c1": "The middle one. I hung that one myself, thirty years ago. Still holding.",
+        "tomas-pac-c2": "The top one. It's the coldest. And it's always cold.",
+        "tomas-pac-c3": "The bottom one. The miners go there first. Good, it's still there.",
+        "tomas-pac-seen": "They saw you! Get away from the lanterns and start the round again. That won't convince me.",
+        "tomas-pac-ok": "Three out of three. All right, all right. Come over, and be quick before I change my mind.",
+        "control-pac-shift": "Rust to {callsign}: the lanterns are leaving. Shift change at Kessel. Make the most of it.",
+        "tomas-pac-better": "Oh. Oh. I had fog in my head and didn't know it.",
+        "tomas-pac-thanks": "I won't say thank you. But tell Rust to bring me a new filter. And that the caches are where they should be.",
+        "control-pac-filter": "Copy, Tomàs. The miners will bring your filter first thing tomorrow. {callsign}, come home.",
+        "control-pac-done": "Pad 2, all yours. Tomàs says don't come back... until next week.",
+        "vet-pac-done": "First patient who made you work before he'd let you treat him."
+      }
+    }
+  }
+}

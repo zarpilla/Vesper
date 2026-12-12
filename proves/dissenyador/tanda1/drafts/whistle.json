@@ -1,0 +1,256 @@
+{
+  "request": "Design one job for the board of station «beacon», flown with the seed.\nNo request: surprise me.",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:14:32.322Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A small ship with no cable or guns finds a leak blind with the scanner, is interrupted halfway through sealing it, and has to hide among rocks and then go back to finish the patch while the patrols are still circling the same spot.",
+  "mission": {
+    "id": "whistle",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "length": "medium",
+    "minutes": [
+      3,
+      5
+    ],
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-wh-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "old-cistern",
+      "radio": [
+        "mar-wh-hello",
+        "vet-wh-small"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "seed"
+      ],
+      "maxSize": "small"
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "listen",
+        "scan": "old-cistern",
+        "during": [
+          {
+            "at": 30,
+            "radio": [
+              "vet-wh-warmer"
+            ],
+            "once": true
+          },
+          {
+            "at": 90,
+            "radio": [
+              "mar-wh-hint"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "zone": "old-cistern",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-wh-found",
+              "mar-wh-seal"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "seal",
+        "action": "measure",
+        "doneWhen": {
+          "measure": "old-cistern",
+          "seconds": 8
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "kessel-wh-heard",
+              "mar-wh-hide"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hide",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "storm-east",
+            "attitude": "patrol"
+          },
+          {
+            "at": 6,
+            "ships": {
+              "guard": 1
+            },
+            "from": "pump-part-zone",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 5,
+            "radio": [
+              "p3-wh-chat"
+            ],
+            "once": true
+          },
+          {
+            "at": 14,
+            "radio": [
+              "p5-wh-chat"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "hidden": 12
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-wh-gone"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "action": "measure",
+        "doneWhen": {
+          "measure": "old-cistern",
+          "seconds": 8
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-wh-quiet",
+              "p3-wh-nothing",
+              "p5-wh-wind"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "doneWhen": {
+          "land": "beacon-pad"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-wh-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "El xiulet",
+      "tagline": "Una cisterna vella que xiula massa fort.",
+      "summary": "Fa tres nits que la ràdio del far xiula: és aire que s'escapa de la cisterna vella de la Confraria, d'abans de la Kessel. Agafa la Llavor, troba-la amb l'escàner i segella la fuita. Però el xiulet també l'ha sentit la Kessel: quan arribin les llanternes, amaga't entre les roques, espera que passin i acaba la feina sota el seu nas. Després, torna al far.",
+      "objectives": {
+        "listen": "Busca la cisterna vella amb l'escàner: com més ple, més a prop",
+        "seal": "Queda't al costat de la cisterna vella mentre la Llavor hi posa el pegat (8 segons)",
+        "hide": "Amaga't entre les roques: que cap llanterna et vegi durant 12 segons",
+        "finish": "Torna a la cisterna vella i acaba el pegat (8 segons). Les patrulles encara hi són",
+        "home": "Torna al far i aterra a la plataforma"
+      },
+      "actions": {
+        "seal": "La Llavor segella la fuita",
+        "finish": "La Llavor acaba el pegat"
+      },
+      "radio": {
+        "mar-wh-call": "{callsign}, fa tres nits que la ràdio del far xiula. No és soroll: és aire que s'escapa, i sona com una cisterna de les nostres.",
+        "mar-wh-hello": "Abans de la Kessel, la Confraria guardava aire pel cinturó. Si encara en queda una de plena, no la vull perdre per un forat.",
+        "vet-wh-small": "La Llavor no té canons ni cable, però cap pertot. On hi ha roques, tu hi passes.",
+        "vet-wh-warmer": "Segueix l'escàner. Quan el xiulet et faci mal a les orelles, hi ets.",
+        "mar-wh-hint": "Sonava cap a llevant del cinturó, entre les roques, una mica per sobre del far.",
+        "vet-wh-found": "Hi és! La cisterna vella, amb el segell de la Confraria. I el xiulet surt d'aquí.",
+        "mar-wh-seal": "Posa-t'hi al costat: la Llavor porta pegat. Vuit segons, i que no et moguis.",
+        "kessel-wh-heard": "Kessel S.A. a les patrulles: pèrdua d'aire no registrada al cinturó de llevant. Aneu-hi a mirar.",
+        "mar-wh-hide": "L'han sentit ells també. Deixa-ho a mitges i amaga't: darrere les roques, quieta, que passin.",
+        "p3-wh-chat": "Patrulla 3. Aquí hi ha alguna cosa que xiula. O sóc jo.",
+        "p5-wh-chat": "Fa olor de Confraria. I de res més.",
+        "vet-wh-gone": "Ja no et miren. Torna a la cisterna i acaba, a poc a poc: encara hi són.",
+        "mar-wh-quiet": "Silenci. Ja no xiula. I si no xiula, no la troben.",
+        "p3-wh-nothing": "Patrulla 3: el xiulet ha parat. Deu ser el vent.",
+        "p5-wh-wind": "Al cinturó no fa vent.",
+        "mar-wh-done": "Una cisterna plena que la Kessel no sap que té. Això, de moment, ho sabem tu, jo i la Vet."
+      }
+    },
+    "en": {
+      "title": "The Whistle",
+      "tagline": "An old cistern whistling far too loud.",
+      "summary": "For three nights the lighthouse radio has been whistling: air leaking from the old Guild cistern, from before Kessel. Take the Seed, find it with the scanner and seal the leak. But Kessel has heard the whistle too: when the lanterns come, hide among the rocks, wait for them to pass, and finish the job under their noses. Then head back to the Lighthouse.",
+      "objectives": {
+        "listen": "Find the old cistern with the scanner: the fuller, the closer",
+        "seal": "Stay beside the old cistern while the Seed patches it (8 seconds)",
+        "hide": "Hide among the rocks: no lantern can see you for 12 seconds",
+        "finish": "Go back to the old cistern and finish the patch (8 seconds). The patrols are still there",
+        "home": "Go back to the Lighthouse and land on the pad"
+      },
+      "actions": {
+        "seal": "The Seed seals the leak",
+        "finish": "The Seed finishes the patch"
+      },
+      "radio": {
+        "mar-wh-call": "{callsign}, for three nights the lighthouse radio has been whistling. It's not noise: it's air leaking, and it sounds like one of our cisterns.",
+        "mar-wh-hello": "Before Kessel, the Guild kept air all through the belt. If one's still full, I don't want to lose it through a hole.",
+        "vet-wh-small": "The Seed has no cannons and no cable, but she fits anywhere. Where there are rocks, you get through.",
+        "vet-wh-warmer": "Follow the scanner. When the whistle hurts your ears, you're there.",
+        "mar-wh-hint": "It sounded like the east side of the belt, among the rocks, a little above the lighthouse.",
+        "vet-wh-found": "There it is! The old cistern, with the Guild seal on it. And the whistle's coming from here.",
+        "mar-wh-seal": "Get alongside it: the Seed carries a patch. Eight seconds, and don't move.",
+        "kessel-wh-heard": "Kessel S.A. to patrols: unregistered air loss in the eastern belt. Go and look.",
+        "mar-wh-hide": "They heard it too. Leave it half done and hide: behind the rocks, stay still, let them pass.",
+        "p3-wh-chat": "Patrol 3. Something's whistling out here. Or it's me.",
+        "p5-wh-chat": "Smells like the Guild. And nothing else.",
+        "vet-wh-gone": "They're not looking any more. Go back to the cistern and finish, slowly: they're still around.",
+        "mar-wh-quiet": "Silence. It's stopped whistling. And if it doesn't whistle, they won't find it.",
+        "p3-wh-nothing": "Patrol 3: the whistle's stopped. Must be the wind.",
+        "p5-wh-wind": "There's no wind in the belt.",
+        "mar-wh-done": "A full cistern Kessel doesn't know it owns. For now, only you, me and Vet know that."
+      }
+    }
+  }
+}

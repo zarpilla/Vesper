@@ -1,0 +1,399 @@
+{
+  "request": "Design one job for the board of station «moll7».\nRequest: una nau avariada que s’ha de remolcar a casa mentre les guardes la busquen",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:28:28.059Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A long blind cross from Dock 7 into a scanner hunt where Kessel is searching too, then a mid-tow choice that splits the second half into either a lights-off hide among the rocks or a towed sprint under fire.",
+  "mission": {
+    "id": "dark-tow",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "moll7",
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "moll7",
+    "call": [
+      "moll-dt-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "moll7-outside",
+      "facing": "moll7-mouth",
+      "radio": [
+        "moll-dt-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "gull"
+      ],
+      "needs": [
+        "tow"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "wreck",
+        "model": "lammergeier-wreck",
+        "place": "old-valve"
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "cross",
+        "respawn": "moll7-near",
+        "during": [
+          {
+            "at": 40,
+            "radio": [
+              "tomas-dt-cold"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "zone": "ferrum-beacon",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-dt-belt"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "search",
+        "scan": "old-valve",
+        "waves": [
+          {
+            "at": 20,
+            "ships": {
+              "guard": 2
+            },
+            "from": "tank-path",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 22,
+            "radio": [
+              "kessel-dt-search"
+            ],
+            "once": true
+          },
+          {
+            "at": 80,
+            "radio": [
+              "mar-dt-hint"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "zone": "wreck",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-dt-found"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hook",
+        "tow": "wreck",
+        "doneWhen": {
+          "towing": "wreck"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "p3-dt-cable",
+              "tomas-dt-heard"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "decide",
+        "tow": "wreck",
+        "choice": {
+          "options": [
+            {
+              "setState": {
+                "dark-tow": "still"
+              },
+              "radio": [
+                "tomas-dt-still"
+              ],
+              "goTo": "still"
+            },
+            {
+              "setState": {
+                "dark-tow": "dash"
+              },
+              "radio": [
+                "tomas-dt-run"
+              ],
+              "goTo": "dash"
+            }
+          ]
+        }
+      },
+      {
+        "id": "still",
+        "tow": "wreck",
+        "waves": [
+          {
+            "at": 5,
+            "ships": {
+              "guard": 2
+            },
+            "from": "old-valve-zone",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 0,
+            "effects": [
+              {
+                "headlamp": false
+              }
+            ]
+          },
+          {
+            "at": 30,
+            "radio": [
+              "p5-dt-nothing"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "hidden": 25
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "tomas-dt-gone"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "tow": "wreck",
+        "retreatAll": true,
+        "during": [
+          {
+            "at": 0,
+            "effects": [
+              {
+                "headlamp": true
+              }
+            ]
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "ferrum-beacon",
+              "who": "player"
+            },
+            {
+              "towing": "wreck"
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "hide": "wreck"
+          },
+          {
+            "radio": [
+              "mar-dt-done",
+              "tomas-dt-thanks"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dash",
+        "tow": "wreck",
+        "waves": [
+          {
+            "at": 5,
+            "ships": {
+              "guard-chaser": 2
+            },
+            "from": "tank-path",
+            "attitude": "attack"
+          }
+        ],
+        "during": [
+          {
+            "when": {
+              "hull": 0.5
+            },
+            "radio": [
+              "tomas-dt-rocks"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "ferrum-beacon",
+              "who": "player"
+            },
+            {
+              "towing": "wreck"
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "hide": "wreck"
+          },
+          {
+            "radio": [
+              "mar-dt-done",
+              "tomas-dt-thanks-run"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Remolc a les fosques",
+      "tagline": "Un Trencalòs sense motor, i la Kessel que el busca.",
+      "summary": "En Tomàs s'ha quedat sense motor amb el Trencalòs al cinturó de Ferrum, i la Kessel el busca per quedar-se'l. Vola de Moll 7 fins al far, troba'l amb l'escàner (té la balisa apagada) i enganxa'l al cable. Quan les patrulles us sentin, tria: amagar-vos a les fosques entre les roques, o córrer fins al far amb ell al darrere.",
+      "objectives": {
+        "cross": "Vola de Moll 7 fins al far de Ferrum",
+        "search": "Busca el Trencalòs amb l'escàner: té la balisa apagada. Les patrulles també el busquen",
+        "hook": "Enganxa el Trencalòs al cable (E)",
+        "decide": "Les patrulles us han sentit: us amagueu o correu?",
+        "still": "Amaga't amb el Trencalòs entre les roques: 25 segons sense que cap llanterna et vegi",
+        "home": "Porta el Trencalòs al far de Ferrum, a poc a poc",
+        "dash": "Corre fins al far amb el Trencalòs al cable. Les roques et tapen dels trets"
+      },
+      "objects": {
+        "wreck": {
+          "name": "El Trencalòs d'en Tomàs",
+          "phrase": "el Trencalòs"
+        }
+      },
+      "choices": {
+        "decide": {
+          "question": "Les llanternes venen cap aquí. Què fem?",
+          "options": [
+            "Apagar-ho tot i amagar-nos entre les roques",
+            "Córrer fins al far amb el Trencalòs al cable"
+          ]
+        }
+      },
+      "radio": {
+        "moll-dt-call": "{callsign}, aquí Moll 7. En Tomàs ha sortit amb el Trencalòs cap a Ferrum i se li ha mort el motor al cinturó. Necessito la Bessona i el seu cable.",
+        "moll-dt-hello": "Ha apagat la balisa perquè la Kessel no el trobi. Vola fins al far: des d'allà l'escàner ja el sentirà.",
+        "tomas-dt-cold": "Moll, si m'escolteu: aquí fa fred i la Kessel té moltes llanternes. No tinc pressa. Bé, una mica.",
+        "mar-dt-belt": "Aquí la Mar. En Tomàs és cap a ponent, sense llum. L'escàner te'l trobarà. Les llanternes també el busquen: vés per davant.",
+        "kessel-dt-search": "A totes les unitats: nau de la Confraria a la deriva al sector de ponent. Material recuperable. Trobeu-la.",
+        "mar-dt-hint": "Les roques grosses de ponent, darrere la vàlvula vella. Allà m'hi amagaria jo.",
+        "tomas-dt-found": "Ets de la Confraria? Enganxa'm, que el Trencalòs no pesa tant com sembla.",
+        "p3-dt-cable": "Patrulla 3. Alguna cosa ha fet clac al sector de ponent. Hi anem.",
+        "tomas-dt-heard": "Ens han sentit. Tu decideixes: jo només faig de pes.",
+        "tomas-dt-still": "Doncs quiets. Apaga el llum i que la llanterna passi de llarg.",
+        "p5-dt-nothing": "Patrulla 5. Aquí només hi ha roca. Roca i més roca.",
+        "tomas-dt-gone": "Se'n van. Ara, a poc a poc, cap al far.",
+        "tomas-dt-run": "Doncs corre! I passa per entre les roques: les roques, els trets no les travessen.",
+        "tomas-dt-rocks": "Més roques, {callsign}! Posa'n una entre nosaltres i ells!",
+        "mar-dt-done": "Trencalòs al far. Tomàs, entra, que tinc sopa.",
+        "tomas-dt-thanks": "Ens han tingut a dos metres i no ens han vist. Això ho explicaré a Moll 7 molts anys.",
+        "tomas-dt-thanks-run": "Encara em tremolen les mans. Però el Trencalòs és nostre, no de la Kessel."
+      }
+    },
+    "en": {
+      "title": "Towing in the Dark",
+      "tagline": "A Lammergeier with no engine, and Kessel looking for it.",
+      "summary": "Tomàs's Lammergeier has lost its engine in the Ferrum belt, and Kessel is searching for it to keep it. Fly from Dock 7 to the Lighthouse, find him with the scanner (his beacon is off) and hook him to your cable. When the patrols hear you, choose: hide in the dark among the rocks, or race to the Lighthouse with him in tow.",
+      "objectives": {
+        "cross": "Fly from Dock 7 to the Ferrum Lighthouse",
+        "search": "Find the Lammergeier with the scanner: its beacon is off. The patrols are looking for it too",
+        "hook": "Hook the Lammergeier to the cable (E)",
+        "decide": "The patrols heard you: hide or run?",
+        "still": "Hide with the Lammergeier among the rocks: 25 seconds without any lantern seeing you",
+        "home": "Bring the Lammergeier to the Ferrum Lighthouse, slowly",
+        "dash": "Race to the Lighthouse with the Lammergeier on the cable. The rocks shield you from shots"
+      },
+      "objects": {
+        "wreck": {
+          "name": "Tomàs's Lammergeier",
+          "phrase": "the Lammergeier"
+        }
+      },
+      "choices": {
+        "decide": {
+          "question": "The lanterns are coming this way. What do we do?",
+          "options": [
+            "Switch everything off and hide among the rocks",
+            "Race to the Lighthouse with the Lammergeier on the cable"
+          ]
+        }
+      },
+      "radio": {
+        "moll-dt-call": "{callsign}, Dock 7 here. Tomàs took the Lammergeier out to Ferrum and his engine died in the belt. I need the Gull and its cable.",
+        "moll-dt-hello": "He's switched his beacon off so Kessel can't find him. Fly to the Lighthouse: from there the scanner will pick him up.",
+        "tomas-dt-cold": "Dock, if you can hear me: it's cold out here and Kessel has a lot of lanterns. I'm in no hurry. Well, a bit.",
+        "mar-dt-belt": "Mar here. Tomàs is out west, no lights. The scanner will find him. The lanterns are looking too: get there first.",
+        "kessel-dt-search": "All units: Guild ship adrift in the western sector. Salvageable material. Find it.",
+        "mar-dt-hint": "The big rocks to the west, behind the old valve. That's where I'd hide.",
+        "tomas-dt-found": "You're the Guild? Hook me up, the Lammergeier's lighter than it looks.",
+        "p3-dt-cable": "Patrol 3. Something went clunk in the western sector. Moving in.",
+        "tomas-dt-heard": "They heard us. Your call: I'm just dead weight.",
+        "tomas-dt-still": "Then we keep still. Lights off, and let the lantern pass us by.",
+        "p5-dt-nothing": "Patrol 5. Nothing here but rock. Rock and more rock.",
+        "tomas-dt-gone": "They're leaving. Now, nice and slow, to the Lighthouse.",
+        "tomas-dt-run": "Then run! And weave through the rocks: shots don't go through rock.",
+        "tomas-dt-rocks": "More rocks, {callsign}! Put one between us and them!",
+        "mar-dt-done": "Lammergeier at the Lighthouse. Tomàs, come inside, I've got soup.",
+        "tomas-dt-thanks": "They were two metres away and never saw us. I'll be telling this at Dock 7 for years.",
+        "tomas-dt-thanks-run": "My hands are still shaking. But the Lammergeier is ours, not Kessel's."
+      }
+    }
+  }
+}

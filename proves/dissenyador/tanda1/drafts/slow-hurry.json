@@ -1,0 +1,305 @@
+{
+  "request": "Design one job for the board of station «moll7», flown with the tortoise.\nRequest: una entrega d’aigua enorme i lenta, amb pressa",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:26:09.110Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A long timed haul where the Ferrum Lighthouse visibly dims every minute as the clock, ending in a precision twist: holding the huge, sluggish Tortoise nose-in to the hose of a Cantimplora that keeps circling (Kessel fines it for stopping).",
+  "mission": {
+    "id": "slow-hurry",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "moll7",
+    "requires": {
+      "missions": [
+        "tortoise-air"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      4,
+      7
+    ],
+    "meet": "moll7",
+    "call": [
+      "moll-sh-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "moll7-outside",
+      "facing": "moll7-mouth",
+      "radio": [
+        "moll-sh-hello",
+        "vet-sh-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "tortoise"
+      ],
+      "needs": [
+        "hose"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "cantimplora",
+        "facing": "ferrum-beacon",
+        "flight": {
+          "speed": 10,
+          "radius": 150
+        }
+      }
+    ],
+    "respawn": "moll7-near",
+    "phases": [
+      {
+        "id": "fill",
+        "action": "fill",
+        "doneWhen": {
+          "measure": "moll7-near",
+          "seconds": 15
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "moll-sh-full",
+              "mar-sh-hurry"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "haul",
+        "limit": {
+          "seconds": 300,
+          "radio": [
+            "mar-sh-late"
+          ]
+        },
+        "during": [
+          {
+            "at": 10,
+            "radio": [
+              "vet-sh-turbo"
+            ],
+            "once": true
+          },
+          {
+            "at": 60,
+            "radio": [
+              "mar-sh-dim1"
+            ],
+            "effects": [
+              {
+                "beaconLight": "ferrum-beacon",
+                "add": -0.15
+              }
+            ],
+            "once": true
+          },
+          {
+            "at": 120,
+            "radio": [
+              "mar-sh-dim2"
+            ],
+            "effects": [
+              {
+                "beaconLight": "ferrum-beacon",
+                "add": -0.15
+              }
+            ],
+            "once": true
+          },
+          {
+            "at": 180,
+            "radio": [
+              "mar-sh-dim3",
+              "vet-sh-dim3"
+            ],
+            "effects": [
+              {
+                "beaconLight": "ferrum-beacon",
+                "add": -0.15
+              }
+            ],
+            "once": true
+          },
+          {
+            "at": 240,
+            "radio": [
+              "mar-sh-dim4"
+            ],
+            "effects": [
+              {
+                "beaconLight": "ferrum-beacon",
+                "add": -0.15
+              }
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "zone": "cantimplora",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "iri-sh-here",
+              "kessel-sh-fine",
+              "iri-sh-circle"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dock",
+        "respawn": "ferrum-belt",
+        "limit": {
+          "seconds": 120,
+          "radio": [
+            "mar-sh-dark"
+          ]
+        },
+        "during": [
+          {
+            "at": 30,
+            "radio": [
+              "vet-sh-match"
+            ],
+            "once": true
+          },
+          {
+            "at": 60,
+            "radio": [
+              "mar-sh-dim5"
+            ],
+            "effects": [
+              {
+                "beaconLight": "ferrum-beacon",
+                "add": -0.15
+              }
+            ],
+            "once": true
+          },
+          {
+            "at": 90,
+            "radio": [
+              "iri-sh-steady"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 20
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "beaconLight": "ferrum-beacon",
+            "set": 1
+          },
+          {
+            "radio": [
+              "iri-sh-full",
+              "mar-sh-lit",
+              "vet-sh-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "A poc a poc i de pressa",
+      "tagline": "La Tortuga no corre. El far no espera.",
+      "summary": "Al far de Ferrum s'acaba l'aigua de refrigerar, i la Mar l'ha d'anar apagant. Omple la Tortuga al Moll 7 i porta-la fins a la Cantimplora, al costat del far, en menys de 300 segons. Allà, la Cantimplora no s'atura (la Kessel cobra per parar-se al cinturó): fica-li el morro a la mànega mentre fa voltes i aguanta-hi 20 segons. Tens 120 segons per fer-ho.",
+      "objectives": {
+        "fill": "Queda't a la boca del Moll 7 mentre t'omplen els dipòsits d'aigua (15 segons)",
+        "haul": "Porta l'aigua fins a la Cantimplora, al costat del far de Ferrum: 300 segons",
+        "dock": "La Cantimplora fa voltes: fica el morro a la mànega i aguanta-hi 20 segons (en tens 120)"
+      },
+      "radio": {
+        "moll-sh-call": "Moll 7 a {callsign}: la Mar demana aigua al far, i molta. Només la Tortuga en porta tanta. Ah, i té pressa.",
+        "moll-sh-hello": "Posa't a la boca del moll i no et moguis. Omplir una Tortuga no és omplir una cantimplora.",
+        "vet-sh-hello": "Pressa i Tortuga a la mateixa frase. Això serà divertit.",
+        "moll-sh-full": "Plena fins al coll. Ara pesa com una lluna petita: compte a girar.",
+        "mar-sh-hurry": "{callsign}, aquí la Mar. El far s'escalfa i no tinc aigua per refredar-lo. Cada minut l'hauré d'apagar una mica. Vine.",
+        "vet-sh-turbo": "La Tortuga té turbo. Poc, i lent, però en té. Fes-lo servir en les rectes.",
+        "mar-sh-dim1": "Primera volta de clau. El far ja fa menys llum.",
+        "mar-sh-dim2": "Una altra. Des del cinturó ja costa de veure'l.",
+        "mar-sh-dim3": "Les càpsules em pregunten per què el far fa pampallugues. Què els dic?",
+        "vet-sh-dim3": "Que hi ha una Tortuga de camí. Que no riguin.",
+        "mar-sh-dim4": "Queden 60 segons i ja és mig fosc. No t'aturis per res.",
+        "mar-sh-late": "Massa tard: he hagut d'apagar-lo. Porta l'aigua igualment, que el tornarem a encendre, però així no et puc pagar. Torna-ho a provar des del tauler.",
+        "iri-sh-here": "Et veig! Sóc a la Cantimplora. Però no em puc aturar.",
+        "kessel-sh-fine": "Kessel S.A. recorda que estacionar al cinturó de Ferrum sense llicència comporta una sanció per minut.",
+        "iri-sh-circle": "Ho has sentit. Si m'aturo, multa. Així que faig voltes. Fica el morro a la mànega mentre giro.",
+        "vet-sh-match": "No l'empaitis: posa't a la seva corba, ves igual de lent que ella i deixa que la mànega vingui a tu.",
+        "mar-sh-dim5": "Una altra volta de clau. Ja només encén el cim.",
+        "iri-sh-steady": "Ara, ara... no tiris! Quiet, quiet. Una Tortuga quieta, sí, existeix.",
+        "mar-sh-dark": "S'ha apagat. Del tot. No passa res, el tornarem a encendre; però avui no et puc pagar. Torna-ho a provar des del tauler.",
+        "iri-sh-full": "Entra! Entra tota. La Cantimplora pesa el doble i jo encara giro. Ho porto al far.",
+        "mar-sh-lit": "Aigua al circuit. Mireu-lo: torna a fer llum fins a Rovell.",
+        "vet-sh-done": "A poc a poc i de pressa. Ho has fet anar bé tot dues coses."
+      }
+    },
+    "en": {
+      "title": "Slowly, in a Hurry",
+      "tagline": "The Tortoise doesn't run. The lighthouse won't wait.",
+      "summary": "The Ferrum Lighthouse is running out of cooling water, and Mar has to dim it bit by bit. Fill the Tortoise at Moll 7 and take it to the Cantimplora, next to the lighthouse, in under 300 seconds. There, the Cantimplora won't stop (Kessel charges for stopping in the belt): get your nose into her hose while she circles and hold it there for 20 seconds. You have 120 seconds to do it.",
+      "objectives": {
+        "fill": "Stay at the mouth of Moll 7 while they fill your water tanks (15 seconds)",
+        "haul": "Take the water to the Cantimplora, next to the Ferrum Lighthouse: 300 seconds",
+        "dock": "The Cantimplora is circling: get your nose into the hose and hold it for 20 seconds (you have 120)"
+      },
+      "radio": {
+        "moll-sh-call": "Moll 7 to {callsign}: Mar needs water at the lighthouse, and lots of it. Only the Tortoise carries that much. Oh, and she's in a hurry.",
+        "moll-sh-hello": "Sit at the mouth of the dock and don't move. Filling a Tortoise isn't filling a canteen.",
+        "vet-sh-hello": "Hurry and Tortoise in the same sentence. This'll be fun.",
+        "moll-sh-full": "Full to the brim. She weighs like a small moon now: careful on the turns.",
+        "mar-sh-hurry": "{callsign}, Mar here. The lighthouse is heating up and I've no water to cool it. Every minute I'll have to dim it a bit more. Come.",
+        "vet-sh-turbo": "The Tortoise has a turbo. Not much, and slow, but she has one. Use it on the straights.",
+        "mar-sh-dim1": "First turn of the key. The light's already weaker.",
+        "mar-sh-dim2": "Another one. From the belt it's getting hard to see.",
+        "mar-sh-dim3": "The capsules are asking why the lighthouse is flickering. What do I tell them?",
+        "vet-sh-dim3": "That there's a Tortoise on the way. And not to laugh.",
+        "mar-sh-dim4": "60 seconds left and it's half dark. Don't stop for anything.",
+        "mar-sh-late": "Too late: I had to switch it off. Bring the water anyway, we'll light it again, but I can't pay you for this. Try again from the board.",
+        "iri-sh-here": "I see you! I'm on the Cantimplora. But I can't stop.",
+        "kessel-sh-fine": "Kessel S.A. reminds you that parking in the Ferrum belt without a licence carries a fine per minute.",
+        "iri-sh-circle": "You heard. If I stop, I get fined. So I'm circling. Get your nose in the hose while I turn.",
+        "vet-sh-match": "Don't chase her: get onto her curve, go as slow as she does and let the hose come to you.",
+        "mar-sh-dim5": "Another turn of the key. Only the top is lit now.",
+        "iri-sh-steady": "Now, now... don't pull! Still, still. A still Tortoise: yes, they exist.",
+        "mar-sh-dark": "It's out. Completely. It's fine, we'll light it again; but I can't pay you today. Try again from the board.",
+        "iri-sh-full": "It's going in! All of it. The Cantimplora weighs double and I'm still turning. I'll take it to the lighthouse.",
+        "mar-sh-lit": "Water in the circuit. Look at it: it's shining all the way to Rust again.",
+        "vet-sh-done": "Slowly and in a hurry. You managed both."
+      }
+    }
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "request": "Design one job for the board of station «rovell», flown with the stork.\nRequest: curar algú que no vol ser curat",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T15:20:44.191Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "Healing becomes a stealth job: the 24 seconds of air are cumulative and only count while the patrol's lanterns don't catch you at the pod (or he shuts the valve), and the second half is a moral choice between towing him against his will or respecting him and letting him ask for help himself.",
+  "mission": {
+    "id": "unwanted-air",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "respirators"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      3,
+      6
+    ],
+    "meet": "station",
+    "call": [
+      "control-an-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "old-valve-zone",
+      "radio": [
+        "vet-an-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "stork"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "capsule",
+        "model": "capsule",
+        "place": "old-valve"
+      }
+    ],
+    "respawn": "station-near",
+    "phases": [
+      {
+        "id": "search",
+        "scan": "old-valve",
+        "during": [
+          {
+            "at": 30,
+            "radio": [
+              "vet-an-hint"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "zone": "capsule",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "miner-an-go",
+              "vet-an-leak"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "air",
+        "action": "air",
+        "respawn": "old-valve-zone",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "old-valve-zone",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 2,
+            "radio": [
+              "miner-an-kessel",
+              "vet-an-lanterns"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "measure": "capsule",
+              "seconds": 12
+            },
+            "radio": [
+              "miner-an-half"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "all": [
+            {
+              "time": 4
+            },
+            {
+              "zone": "capsule",
+              "who": "player"
+            },
+            {
+              "not": {
+                "hidden": 1
+              }
+            }
+          ]
+        },
+        "onFail": {
+          "radio": [
+            "miner-an-shut",
+            "vet-an-again"
+          ],
+          "backTo": "air"
+        },
+        "doneWhen": {
+          "measure": "capsule",
+          "seconds": 24
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "miner-an-breathe",
+              "vet-an-ask"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "decide",
+        "choice": {
+          "options": [
+            {
+              "setState": {
+                "anselm": "towed"
+              },
+              "radio": [
+                "vet-an-anyway"
+              ],
+              "goTo": "tow"
+            },
+            {
+              "setState": {
+                "anselm": "left"
+              },
+              "radio": [
+                "vet-an-respect"
+              ],
+              "goTo": "home"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tow",
+        "tow": "capsule",
+        "retreatAll": true,
+        "during": [
+          {
+            "at": 8,
+            "radio": [
+              "miner-an-protest"
+            ],
+            "once": true
+          },
+          {
+            "at": 35,
+            "radio": [
+              "miner-an-quiet"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "station-near",
+              "who": "player"
+            },
+            {
+              "towing": "capsule"
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "hide": "capsule"
+          },
+          {
+            "radio": [
+              "control-an-towed",
+              "miner-an-thanks"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "retreatAll": true,
+        "doneWhen": {
+          "zone": "station-near",
+          "who": "player"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "control-an-home",
+              "miner-an-call"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Aire a contracor",
+      "tagline": "Algú que perd aire i no en vol.",
+      "summary": "L'Anselm, de la Càpsula 3, ha sortit sol al cinturó i la càpsula perd aire. No vol res de la Confraria: si la Kessel el veu agafant-ne, li treuen el contracte. Troba'l amb l'escàner i passa-li aire 24 segons, però només quan cap llanterna et vegi al seu costat. Després, decideix tu si te l'emportes.",
+      "objectives": {
+        "search": "Busca la Càpsula 3 amb l'escàner, a ponent del cinturó",
+        "air": "Passa aire a la càpsula: 24 segons en total al seu costat, i que cap llanterna t'hi vegi",
+        "decide": "L'Anselm ja respira, però no vol remolc. Decideix",
+        "tow": "Enganxa la Càpsula 3 (E) i porta-la a l'Estació Rovell, encara que protesti",
+        "home": "Deixa l'Anselm amb el seu aire i torna a l'Estació Rovell"
+      },
+      "objects": {
+        "capsule": {
+          "name": "Càpsula 3",
+          "phrase": "la Càpsula 3"
+        }
+      },
+      "choices": {
+        "decide": {
+          "question": "L'Anselm no vol remolc. Què fas?",
+          "options": [
+            "Remolca'l igualment",
+            "Deixa'l amb l'aire i torna a Rovell"
+          ]
+        }
+      },
+      "radio": {
+        "control-an-call": "Rovell a {callsign}: l'Anselm s'ha endut la Càpsula 3 sol i perd aire. No contesta. O no ens vol contestar.",
+        "vet-an-hello": "L'Anselm? El dels sopars? Té més orgull que aire. Agafa la Cigonya.",
+        "vet-an-hint": "L'escàner diu ponent. Les roques de la vàlvula vella: allà s'hi amaga qui no vol que el trobin.",
+        "miner-an-go": "Confraria? Fora. No us he cridat.",
+        "vet-an-leak": "Anselm, el teu vidre fa gebre per dins. Això no és orgull, és el dipòsit buit.",
+        "miner-an-kessel": "Treballo per a la Kessel, ara. Si em veuen agafant aire vostre, em treuen el contracte. I sense contracte no menja ningú a casa.",
+        "vet-an-lanterns": "Dues llanternes fan voltes. Passa-li aire a estones, i quan s'acostin, amaga't a les roques. Que no el vegin amb nosaltres, encara que ell no vulgui res.",
+        "miner-an-half": "...Ja n'hi ha prou. No en necessito més. (Respira molt fort, per algú que no en necessita.)",
+        "miner-an-shut": "T'han vist! Tanco la presa. Fora d'aquí!",
+        "vet-an-again": "Ha tancat. Torna-hi quan la llanterna miri a una altra banda.",
+        "miner-an-breathe": "...Està bé. Ja respiro. Ara vés-te'n.",
+        "vet-an-ask": "La càpsula no té motor. Si el deixem, aguanta unes hores. Si el remolquem, no ens ho perdonarà. Tu manes.",
+        "vet-an-anyway": "Doncs a casa. Que s'enfadi, que per enfadar-se també cal aire.",
+        "vet-an-respect": "És casa seva i la seva vida. Li hem deixat aire. Tornem.",
+        "miner-an-protest": "Deixa'm anar! Això és un segrest! Ho diré a la Kessel! ...No ho diré a la Kessel.",
+        "miner-an-quiet": "...La meva dona em dirà que sóc un ase. I tindrà raó.",
+        "control-an-towed": "Us tenim. Deixeu la càpsula a fora, la recollim nosaltres.",
+        "miner-an-thanks": "No t'ho he demanat. Però... el sopar segueix en peu.",
+        "control-an-home": "Benvinguda a Rovell, {callsign}. De l'Anselm, res.",
+        "miner-an-call": "Rovell, aquí la Càpsula 3. Demano remolc. ...No, cap problema. Només que vingui la de la Cigonya."
+      }
+    },
+    "en": {
+      "title": "Unwanted Air",
+      "tagline": "Someone losing air who doesn't want any.",
+      "summary": "Anselm, of Pod 3, has gone out into the belt alone and his pod is leaking air. He wants nothing from the Guild: if Kessel sees him taking any, they'll tear up his contract. Find him with the scanner and pass him air for 24 seconds, but only while no lantern sees you beside him. Then decide whether you bring him home.",
+      "objectives": {
+        "search": "Find Pod 3 with the scanner, on the west side of the belt",
+        "air": "Pass air to the pod: 24 seconds in total beside it, and no lantern may see you there",
+        "decide": "Anselm can breathe now, but he won't be towed. Decide",
+        "tow": "Hook Pod 3 (E) and take it to Rust Station, however much he complains",
+        "home": "Leave Anselm with his air and go back to Rust Station"
+      },
+      "objects": {
+        "capsule": {
+          "name": "Pod 3",
+          "phrase": "Pod 3"
+        }
+      },
+      "choices": {
+        "decide": {
+          "question": "Anselm won't be towed. What do you do?",
+          "options": [
+            "Tow him anyway",
+            "Leave him with the air and go back to Rust"
+          ]
+        }
+      },
+      "radio": {
+        "control-an-call": "Rust to {callsign}: Anselm has taken Pod 3 out alone and he's leaking air. He doesn't answer. Or won't.",
+        "vet-an-hello": "Anselm? The dinner one? He's got more pride than air. Take the Stork.",
+        "vet-an-hint": "The scanner says west. The rocks by the old valve: that's where people hide when they don't want finding.",
+        "miner-an-go": "Guild? Go away. Nobody called you.",
+        "vet-an-leak": "Anselm, your glass is frosting on the inside. That's not pride, that's an empty tank.",
+        "miner-an-kessel": "I work for Kessel now. If they see me taking your air, they cancel my contract. And without a contract nobody eats at home.",
+        "vet-an-lanterns": "Two lanterns circling. Give him air in bits, and when they come close, hide in the rocks. They mustn't see him with us, even if he wants nothing from us.",
+        "miner-an-half": "...That's enough. I don't need more. (He's breathing very hard, for someone who doesn't need more.)",
+        "miner-an-shut": "They saw you! I'm closing the valve. Get out of here!",
+        "vet-an-again": "He's shut it. Go back when the lantern looks the other way.",
+        "miner-an-breathe": "...Fine. I'm breathing. Now leave.",
+        "vet-an-ask": "The pod has no engine. If we leave him, he lasts a few hours. If we tow him, he'll never forgive us. Your call.",
+        "vet-an-anyway": "Home, then. Let him be angry: being angry takes air too.",
+        "vet-an-respect": "It's his home and his life. We left him air. Let's go back.",
+        "miner-an-protest": "Let me go! This is kidnapping! I'll tell Kessel! ...I won't tell Kessel.",
+        "miner-an-quiet": "...My wife will say I'm a donkey. And she'll be right.",
+        "control-an-towed": "We've got you. Leave the pod outside, we'll pick it up.",
+        "miner-an-thanks": "I didn't ask you to. But... dinner still stands.",
+        "control-an-home": "Welcome back to Rust, {callsign}. Nothing from Anselm.",
+        "miner-an-call": "Rust, Pod 3 here. Requesting a tow. ...No, no problem. Just send the one with the Stork."
+      }
+    }
+  }
+}

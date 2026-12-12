@@ -1,0 +1,286 @@
+{
+  "request": "Design one job for the board of station «rovell», flown with the beetle.\nRequest: obrir pas a un comboi de la Confraria\n\nOther drafts already made (they are candidates for the game too: do not repeat their idea, title, place or main verb):\n- close-shot (beacon): La foto de prop — A stealth photography job: three photos at shrinking distances (1 km, 300 m, the cistern itself), each one held still under circling lanterns, with an optional final shot that trades safety for the perfect proof.\n- cold-water (beacon): Aigua freda — The second docking with the circling tanker happens with an engine capped just above her pace, so chasing her tail barely works: you have to read her circle and cut across it to meet her head on.\n- decoy (beacon): L'esquer — The verb flips halfway: first the job is to be seen, staying in the guards' sight at a dead lighthouse, then the twist turns the short trip home into a stealth detour through the eastern rocks to the Lighthouse's back door, because being seen would give the decoy away.\n- magnet (beacon): L'imant — A chase in reverse across the belt: you scoop drifting lenses against a pull that doubles halfway, so the second catch happens downstream, under patrol lanterns circling the very magnet you're racing to beat.\n- moss (beacon): Molsa — A gentle-carry job where speed is the enemy: the Seed waters live moss by crawling through the Wheel's rings under 25 m/s, any knock breaks the trays, and the twist turns the soaked, turbo-less trip home into a hide-in-the-rocks detour around a patrol you can't outrun.\n- mute-pipe (beacon): La canonada del far mut — A quiet valve job at the Mute Lighthouse splits into two different endings: close the valve and then break line of sight from two circling lanterns for 15 seconds (the pipe stays secret, no water today), or fill the tank under a watching guard and race home in 30 seconds with a leaking tank (water today, pipe lost).\n- quiet-relay (beacon): El repetidor callat — A blind scanner search and a repair that turns into an unplanned escape: switching the relay on draws lantern patrols across the open way home, and the only way back is threading the Seed through the Needle's gaps, out of their sight.\n- relay (beacon): El relleu — The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.\n- west-storm (beacon): La tempesta de ponent — A storm rescue that turns into a dilemma about a second lost pilot from the Kessel: either you fetch him and sneak both home past armed guards, or you switch your light on and hold still for 20 seconds while Kessel guards inspect you up close, the opposite of hiding.\n\nWorn out (used in many missions and drafts; avoid them unless the request asks for them): place beacon-pad (8), docking with the Cantimplora hose (8), phase.tow (6), a Cantimplora flying in circles that you must dock with on the move (6), place ferrum-beacon (5), phase.scan (4), place station-near (4), phase.choice (4)",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:38:58.796Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The Beetle clears a convoy's road by dragging obstacles aside instead of shooting rocks, and the twist turns the second clearance into a race against the slow Guild Mule closing in from behind, with no guards: the danger is your own convoy.",
+  "mission": {
+    "id": "clear-line",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      3,
+      5
+    ],
+    "difficulty": 3,
+    "meet": "mule-start",
+    "call": [
+      "bru-cl-call"
+    ],
+    "presentation": {
+      "place": "depot",
+      "size": 40
+    },
+    "start": {
+      "place": "mule-start",
+      "facing": "rovell-path",
+      "radio": [
+        "bru-cl-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "beetle"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "depot",
+        "model": "depot",
+        "place": "rovell-path"
+      },
+      {
+        "id": "wreck",
+        "model": "lammergeier-wreck",
+        "place": "sis-signal"
+      }
+    ],
+    "respawn": "mule-start",
+    "phases": [
+      {
+        "id": "shove",
+        "tow": "depot",
+        "limit": {
+          "seconds": 75,
+          "radio": [
+            "bru-cl-late"
+          ]
+        },
+        "during": [
+          {
+            "at": 15,
+            "radio": [
+              "kessel-cl-own",
+              "bru-cl-report"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "deaf-capsule",
+              "who": "player"
+            },
+            {
+              "towing": "depot"
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "control-cl-loose",
+              "bru-cl-gone"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "race",
+        "tow": "wreck",
+        "movers": [
+          {
+            "id": "mule",
+            "ship": "mule",
+            "team": "junta",
+            "route": "mule-run",
+            "throttle": 0.3,
+            "pilot": "bru"
+          }
+        ],
+        "during": [
+          {
+            "at": 20,
+            "radio": [
+              "bru-cl-behind"
+            ],
+            "once": true
+          },
+          {
+            "when": {
+              "all": [
+                {
+                  "time": 40
+                },
+                {
+                  "not": {
+                    "state": "cleared"
+                  }
+                }
+              ]
+            },
+            "radio": [
+              "bru-cl-close"
+            ]
+          },
+          {
+            "when": {
+              "all": [
+                {
+                  "zone": "deaf-capsule",
+                  "who": "player"
+                },
+                {
+                  "towing": "wreck"
+                }
+              ]
+            },
+            "radio": [
+              "bru-cl-clear"
+            ],
+            "effects": [
+              {
+                "setState": {
+                  "cleared": "yes"
+                }
+              }
+            ]
+          }
+        ],
+        "failWhen": {
+          "all": [
+            {
+              "time": 55
+            },
+            {
+              "not": {
+                "state": "cleared"
+              }
+            }
+          ]
+        },
+        "onFail": {
+          "radio": [
+            "bru-cl-stop"
+          ],
+          "backTo": "race"
+        },
+        "doneWhen": {
+          "all": [
+            {
+              "arrived": "mule"
+            },
+            {
+              "state": "cleared"
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "bru-cl-done",
+              "control-cl-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Camí net",
+      "tagline": "El comboi surt ara. El camí, encara no.",
+      "summary": "La Kessel ha deixat un dipòsit buit al bell mig del camí de Rovell al far, just per on ha de passar el comboi de l'aigua de la Bru. Agafa l'Escarabat, enganxa el dipòsit i arrossega'l fins al racó de la Càpsula 7, fora del camí, en menys de 75 segons. Si hi tardes més, no hi ha paga.",
+      "objectives": {
+        "shove": "Enganxa el dipòsit (E) i arrossega'l fins al racó de la Càpsula 7: 75 segons",
+        "race": "Treu la carcassa del camí abans que hi arribi la Mula (55 segons): arrossega-la també al racó de la Càpsula 7, i deixa passar el comboi fins al far"
+      },
+      "objects": {
+        "depot": {
+          "name": "Dipòsit DK-40",
+          "phrase": "el dipòsit"
+        },
+        "wreck": {
+          "name": "La carcassa del Trencalòs",
+          "phrase": "la carcassa"
+        }
+      },
+      "radio": {
+        "bru-cl-call": "{callsign}, aquí la Bru. Tinc la Mula plena d'aigua per al far, i la Kessel m'ha plantat un dipòsit buit al mig del camí. Tu tens l'Escarabat, oi?",
+        "bru-cl-hello": "Tinc 75 segons de finestra per sortir. Enganxa el dipòsit i arrossega'l al racó de la Càpsula 7, que allà no fa nosa a ningú.",
+        "kessel-cl-own": "Avís de Kessel S.A.: el dipòsit DK-40 és propietat de la companyia. Moure'l constarà en un informe.",
+        "bru-cl-report": "Que el vinguin a buscar. Al racó, que ja és molt.",
+        "bru-cl-late": "Massa tard: s'ha tancat la finestra i la Confraria no pagarà l'entrega. Acaba-la igualment, que l'aigua ha d'arribar; si vols cobrar, torna-hi des del tauler.",
+        "control-cl-loose": "Rovell a {callsign}: la carcassa vella del Trencalòs, la del senyal d'en Sis, s'ha desamarrat. Algú n'ha tallat el cable. Va a la deriva cap al camí.",
+        "bru-cl-gone": "I jo ja he sortit! La Mula no frena de pressa, {callsign}: o la treus tu del mig, o hi topo jo. Ves-hi pel davant.",
+        "bru-cl-behind": "Ja et veig, allà al davant. La Mula va a poc a poc, però va.",
+        "bru-cl-close": "La carcassa ja la veig des d'aquí! Afanya't!",
+        "bru-cl-clear": "Camí net! Ara la Mula ja no s'atura fins al far.",
+        "bru-cl-stop": "No hi passo! He hagut de frenar en sec i tornar enrere. Torno a sortir: treu-la del mig abans que hi arribi.",
+        "bru-cl-done": "Al far, i amb l'aigua sencera! Avui el comboi ha passat per on ha volgut.",
+        "control-cl-done": "Rovell anota dues ferralles noves al racó de la Càpsula 7. Ja ens hi faltava una deixalleria."
+      }
+    },
+    "en": {
+      "title": "A Clear Road",
+      "tagline": "The convoy's leaving now. The road isn't ready.",
+      "summary": "Kessel has left an empty tank right in the middle of the road from Rust to the Lighthouse, just where Bru's water convoy has to pass. Take the Beetle, hook the tank and drag it to Capsule 7's corner, off the road, in under 75 seconds. Any slower and there's no pay.",
+      "objectives": {
+        "shove": "Hook the tank (E) and drag it to Capsule 7's corner: 75 seconds",
+        "race": "Clear the wreck off the road before the Mule gets there (55 seconds): drag it to Capsule 7's corner too, and let the convoy through to the Lighthouse"
+      },
+      "objects": {
+        "depot": {
+          "name": "Tank DK-40",
+          "phrase": "the tank"
+        },
+        "wreck": {
+          "name": "The Lammergeier wreck",
+          "phrase": "the wreck"
+        }
+      },
+      "radio": {
+        "bru-cl-call": "{callsign}, Bru here. I've got the Mule full of water for the Lighthouse, and Kessel has dumped an empty tank in the middle of the road. You've got the Beetle, haven't you?",
+        "bru-cl-hello": "I've got a 75-second window to leave. Hook the tank and drag it to Capsule 7's corner, where it's in nobody's way.",
+        "kessel-cl-own": "Notice from Kessel S.A.: tank DK-40 is company property. Moving it will be noted in a report.",
+        "bru-cl-report": "Let them come and get it. From the corner, that's plenty.",
+        "bru-cl-late": "Too late: the window's closed and the Guild won't pay for the delivery. Finish it anyway, the water has to get there; if you want paying, try again from the board.",
+        "control-cl-loose": "Rust to {callsign}: the old Lammergeier wreck, the one by Sis's signal, has come loose. Someone cut its cable. It's drifting towards the road.",
+        "bru-cl-gone": "And I've already left! The Mule doesn't stop quickly, {callsign}: either you get it out of the way, or I hit it. Get ahead of me.",
+        "bru-cl-behind": "I can see you, up ahead. The Mule's slow, but she's moving.",
+        "bru-cl-close": "I can see the wreck from here! Hurry!",
+        "bru-cl-clear": "Road's clear! Now the Mule won't stop until the Lighthouse.",
+        "bru-cl-stop": "I can't get through! I had to brake hard and back off. I'm setting out again: get it out of the way before I reach it.",
+        "bru-cl-done": "Lighthouse, and all the water with me! Today the convoy went wherever it liked.",
+        "control-cl-done": "Rust logs two new pieces of scrap at Capsule 7's corner. We were due a scrapyard anyway."
+      }
+    }
+  }
+}

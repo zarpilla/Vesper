@@ -1,0 +1,307 @@
+{
+  "request": "Design one job for the board of station «beacon».\nNo request: surprise me.\n\nOther drafts already made (they are candidates for the game too: do not repeat their idea, title, place or main verb):\n- close-shot (beacon): La foto de prop — A stealth photography job: three photos at shrinking distances (1 km, 300 m, the cistern itself), each one held still under circling lanterns, with an optional final shot that trades safety for the perfect proof.\n- decoy (beacon): L'esquer — The verb flips halfway: first the job is to be seen, staying in the guards' sight at a dead lighthouse, then the twist turns the short trip home into a stealth detour through the eastern rocks to the Lighthouse's back door, because being seen would give the decoy away.\n- magnet (beacon): L'imant — A chase in reverse across the belt: you scoop drifting lenses against a pull that doubles halfway, so the second catch happens downstream, under patrol lanterns circling the very magnet you're racing to beat.\n- mute-pipe (beacon): La canonada del far mut — A quiet valve job at the Mute Lighthouse splits into two different endings: close the valve and then break line of sight from two circling lanterns for 15 seconds (the pipe stays secret, no water today), or fill the tank under a watching guard and race home in 30 seconds with a leaking tank (water today, pipe lost).\n- quiet-relay (beacon): El repetidor callat — A blind scanner search and a repair that turns into an unplanned escape: switching the relay on draws lantern patrols across the open way home, and the only way back is threading the Seed through the Needle's gaps, out of their sight.\n- relay (beacon): El relleu — The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.\n\nWorn out (used in many missions and drafts; avoid them unless the request asks for them): place beacon-pad (8), docking with the Cantimplora hose (7), phase.tow (6), a Cantimplora flying in circles that you must dock with on the move (5), place ferrum-beacon (4), place station-near (4)",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:35:42.810Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [
+    "[warn] phases.home: cal estar amagada a «ferrum-approach», i les guardes surten a 445 m: potser no es pot complir mai"
+  ],
+  "notes": "A gentle-carry job where speed is the enemy: the Seed waters live moss by crawling through the Wheel's rings under 25 m/s, any knock breaks the trays, and the twist turns the soaked, turbo-less trip home into a hide-in-the-rocks detour around a patrol you can't outrun.",
+  "mission": {
+    "id": "moss",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "requires": {
+      "missions": [
+        "deaf-capsule"
+      ]
+    },
+    "length": "short",
+    "minutes": [
+      2,
+      3
+    ],
+    "difficulty": 3,
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-ms-call"
+    ],
+    "presentation": {
+      "place": "deaf-capsule",
+      "size": 80
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "deaf-capsule",
+      "radio": [
+        "juana-ms-hello",
+        "vet-ms-seed"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "seed"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "greenhouse",
+        "model": "capsule",
+        "place": "deaf-capsule"
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "fetch",
+        "doneWhen": {
+          "zone": "deaf-capsule",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "juana-ms-arrive"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "load",
+        "action": "load",
+        "retreatAll": true,
+        "doneWhen": {
+          "measure": "deaf-capsule",
+          "seconds": 8
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "juana-ms-water"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "water",
+        "rings": "corner-wheel",
+        "maxSpeed": 25,
+        "respawn": "corner-wheel-start",
+        "during": [
+          {
+            "at": 20,
+            "radio": [
+              "vet-ms-slow"
+            ],
+            "once": true
+          },
+          {
+            "at": 50,
+            "radio": [
+              "juana-ms-ice"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "hull": 0.9
+        },
+        "onFail": {
+          "radio": [
+            "juana-ms-broken",
+            "vet-ms-again"
+          ],
+          "effects": [
+            {
+              "repair": 1
+            }
+          ],
+          "backTo": "load"
+        },
+        "doneWhen": {
+          "rings": "corner-wheel"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "juana-ms-drink",
+              "mar-ms-patrol",
+              "vet-ms-heavy"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "breakdown": {
+          "maxSpeed": 40
+        },
+        "respawn": "corner-wheel-start",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "lost-tank",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 6,
+            "radio": [
+              "vet-ms-rocks"
+            ],
+            "once": true
+          },
+          {
+            "at": 18,
+            "radio": [
+              "p3-ms-chat",
+              "p5-ms-chat"
+            ],
+            "once": true
+          }
+        ],
+        "failWhen": {
+          "hull": 0.9
+        },
+        "onFail": {
+          "radio": [
+            "vet-ms-shot",
+            "juana-ms-again"
+          ],
+          "effects": [
+            {
+              "repair": 1
+            }
+          ],
+          "backTo": "load"
+        },
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "ferrum-approach",
+              "who": "player"
+            },
+            {
+              "hidden": 5
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-ms-done",
+              "juana-ms-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Molsa",
+      "tagline": "Fa aire, no és de la Kessel, i té set.",
+      "summary": "La Juana fa créixer molsa de Ferrum dins la Càpsula 7: menja pols de roca i treu aire. Ves-hi amb la Llavor, carrega les safates, rega-les passant pels anells de gel de la Roda a poc a poc i sense picar enlloc, i porta-les al far.",
+      "objectives": {
+        "fetch": "Ves a la Càpsula 7, l'hivernacle de la Juana",
+        "load": "Queda't al costat de la càpsula mentre la Juana et carrega les safates (8 segons)",
+        "water": "Rega la molsa: passa els 10 anells de la Roda a menys de 25 m/s, sense picar contra cap roca",
+        "home": "Porta la molsa al far, a 40 m/s com a molt. Una patrulla fa voltes pel camí: amaga't a les roques, que un tret trencaria les safates"
+      },
+      "actions": {
+        "load": "La Juana et carrega les safates de molsa"
+      },
+      "objects": {
+        "greenhouse": {
+          "name": "L'hivernacle",
+          "phrase": "l'hivernacle de la Juana"
+        }
+      },
+      "radio": {
+        "mar-ms-call": "{callsign}, la Juana diu que té una cosa que fa aire i que no és de la Kessel. Ves-la a buscar amb la Llavor: és la nau més suau que tinc.",
+        "juana-ms-hello": "Soc a la Càpsula 7. Hi tinc molsa de Ferrum: menja pols de roca i treu aire. Poc, però de franc.",
+        "vet-ms-seed": "Una Llavor que va a buscar plantes. Algú s'ho ha pensat molt, això.",
+        "juana-ms-arrive": "Para't al costat i no et moguis, que et poso les safates.",
+        "juana-ms-water": "Ara té set. A la Roda hi ha deu anells de pols de gel: passa'ls a menys de 25 per segon, que si vas de pressa el gel no s'hi enganxa. I no piquis enlloc: les safates són de vidre.",
+        "vet-ms-slow": "Mira el velocímetre, no les roques. Les roques no es mouen; tu sí.",
+        "juana-ms-ice": "Si un anell no s'encén, és que hi has passat massa de pressa. Fes la volta i torna-hi.",
+        "juana-ms-broken": "Ai. Ha petat una safata... Totes, de fet. Torna a la càpsula, que en tinc més. No gaires.",
+        "vet-ms-again": "Més a poc a poc. Ningú no ens cronometra.",
+        "juana-ms-drink": "Ja beu! Mira com es posa verda.",
+        "mar-ms-patrol": "Compte: una patrulla de la Kessel fa voltes entre la Roda i el far. Si veuen molsa que fa aire, diran que l'aire és seu i se l'enduran.",
+        "vet-ms-heavy": "I ara la molsa és xopa i pesa: res de turbo, 40 com a molt. No podem córrer, doncs ens amagarem.",
+        "vet-ms-rocks": "Les llanternes no veuen a través de la roca. Volta pel cinturó, encara que sigui més llarg.",
+        "p3-ms-chat": "Patrulla 3. Diuen que per aquí algú fa aire sense pagar.",
+        "p5-ms-chat": "Qui vols que faci aire? L'aire no es fa: es compra.",
+        "vet-ms-shot": "Ens han tocat! Les safates... Totes per terra.",
+        "juana-ms-again": "Torna a la càpsula, que en tinc unes altres. I aquest cop, que no et vegin.",
+        "mar-ms-done": "Molsa al far. La posarem a les finestres de llevant, i que respiri.",
+        "juana-ms-done": "Rega-la de tant en tant. I no diguis a ningú d'on surt."
+      }
+    },
+    "en": {
+      "title": "Moss",
+      "tagline": "It makes air, it isn't Kessel's, and it's thirsty.",
+      "summary": "Juana is growing Ferrum moss inside Capsule 7: it eats rock dust and gives off air. Take the Seed, load the trays, water them by flying slowly through the ice rings of the Wheel without hitting anything, and bring them to the Lighthouse.",
+      "objectives": {
+        "fetch": "Go to Capsule 7, Juana's greenhouse",
+        "load": "Stay beside the capsule while Juana loads the trays (8 seconds)",
+        "water": "Water the moss: fly through the Wheel's 10 rings under 25 m/s, without hitting a single rock",
+        "home": "Bring the moss to the Lighthouse, 40 m/s at most. A patrol is circling on the way: hide in the rocks, one shot would break the trays"
+      },
+      "actions": {
+        "load": "Juana loads the moss trays"
+      },
+      "objects": {
+        "greenhouse": {
+          "name": "The Greenhouse",
+          "phrase": "Juana's greenhouse"
+        }
+      },
+      "radio": {
+        "mar-ms-call": "{callsign}, Juana says she's got something that makes air and doesn't belong to Kessel. Go and fetch it in the Seed: she's the gentlest ship I have.",
+        "juana-ms-hello": "I'm at Capsule 7. I've got Ferrum moss in here: it eats rock dust and breathes out air. Not much, but free.",
+        "vet-ms-seed": "A Seed going to fetch plants. Someone thought hard about that.",
+        "juana-ms-arrive": "Stop alongside and don't move, I'm putting the trays in.",
+        "juana-ms-water": "Now it's thirsty. There are ten rings of ice dust in the Wheel: go through them under 25 a second, too fast and the ice won't stick. And don't hit anything: the trays are glass.",
+        "vet-ms-slow": "Watch the speedometer, not the rocks. The rocks don't move; you do.",
+        "juana-ms-ice": "If a ring doesn't light up, you went through too fast. Turn round and go again.",
+        "juana-ms-broken": "Oh. A tray's cracked... All of them, actually. Come back to the capsule, I've got more. Not many.",
+        "vet-ms-again": "Slower. Nobody's timing us.",
+        "juana-ms-drink": "It's drinking! Look how green it's going.",
+        "mar-ms-patrol": "Careful: a Kessel patrol is circling between the Wheel and the Lighthouse. If they see moss that makes air, they'll say the air is theirs and take it.",
+        "vet-ms-heavy": "And now the moss is soaked and heavy: no turbo, 40 at most. We can't run, so we hide.",
+        "vet-ms-rocks": "Lanterns can't see through rock. Go round through the belt, even if it's longer.",
+        "p3-ms-chat": "Patrol 3. They say someone round here makes air without paying.",
+        "p5-ms-chat": "Who'd make air? You don't make air: you buy it.",
+        "vet-ms-shot": "They hit us! The trays... All smashed.",
+        "juana-ms-again": "Come back to the capsule, I've got others. And this time, don't let them see you.",
+        "mar-ms-done": "Moss at the Lighthouse. We'll put it in the east windows and let it breathe.",
+        "juana-ms-done": "Water it now and then. And don't tell anyone where it came from."
+      }
+    }
+  }
+}

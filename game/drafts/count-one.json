@@ -1,0 +1,276 @@
+{
+  "request": "Design one job for the board of station «rovell», flown with the beetle.\nNo request: surprise me.\n\nOther drafts already made (they are candidates for the game too: do not repeat their idea, title, place or main verb):\n- close-shot (beacon): La foto de prop — A stealth photography job: three photos at shrinking distances (1 km, 300 m, the cistern itself), each one held still under circling lanterns, with an optional final shot that trades safety for the perfect proof.\n- cold-water (beacon): Aigua freda — The second docking with the circling tanker happens with an engine capped just above her pace, so chasing her tail barely works: you have to read her circle and cut across it to meet her head on.\n- decoy (beacon): L'esquer — The verb flips halfway: first the job is to be seen, staying in the guards' sight at a dead lighthouse, then the twist turns the short trip home into a stealth detour through the eastern rocks to the Lighthouse's back door, because being seen would give the decoy away.\n- magnet (beacon): L'imant — A chase in reverse across the belt: you scoop drifting lenses against a pull that doubles halfway, so the second catch happens downstream, under patrol lanterns circling the very magnet you're racing to beat.\n- moss (beacon): Molsa — A gentle-carry job where speed is the enemy: the Seed waters live moss by crawling through the Wheel's rings under 25 m/s, any knock breaks the trays, and the twist turns the soaked, turbo-less trip home into a hide-in-the-rocks detour around a patrol you can't outrun.\n- mute-pipe (beacon): La canonada del far mut — A quiet valve job at the Mute Lighthouse splits into two different endings: close the valve and then break line of sight from two circling lanterns for 15 seconds (the pipe stays secret, no water today), or fill the tank under a watching guard and race home in 30 seconds with a leaking tank (water today, pipe lost).\n- quiet-relay (beacon): El repetidor callat — A blind scanner search and a repair that turns into an unplanned escape: switching the relay on draws lantern patrols across the open way home, and the only way back is threading the Seed through the Needle's gaps, out of their sight.\n- relay (beacon): El relleu — The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.\n- west-storm (beacon): La tempesta de ponent — A storm rescue that turns into a dilemma about a second lost pilot from the Kessel: either you fetch him and sneak both home past armed guards, or you switch your light on and hold still for 20 seconds while Kessel guards inspect you up close, the opposite of hiding.\n- west-way (rovell): El camí de ponent — The two roads swap roles halfway: the first load sneaks past the guarded usual route through the western rocks, and once the lanterns move to the secret passage, the second load must race down the now-empty usual route on a 40-second clock.\n\nWorn out (used in many missions and drafts; avoid them unless the request asks for them): place beacon-pad (8), docking with the Cantimplora hose (8), phase.tow (6), a Cantimplora flying in circles that you must dock with on the move (6), place ferrum-beacon (5), phase.limit (4), phase.scan (4), place station-near (4), phase.choice (4), place mule-end (4)",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:39:21.406Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A swap, not a delivery: the Beetle hauls a look-alike empty tank out through an empty pass so Kessel keeps counting one, then the way home turns into a slow, heavy sneak because the lanterns have moved into that same pass, and you can only dock once you've been out of their sight for 10 seconds.",
+  "mission": {
+    "id": "count-one",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "rovell",
+    "requires": {
+      "missions": [
+        "rovell"
+      ]
+    },
+    "length": "short",
+    "minutes": [
+      2,
+      4
+    ],
+    "difficulty": 3,
+    "meet": "station",
+    "call": [
+      "control-co-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "station-outside",
+      "facing": "mule-start",
+      "radio": [
+        "control-co-hello",
+        "bru-co-empty"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "beetle"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "objects": [
+      {
+        "id": "empty",
+        "model": "depot",
+        "place": "mule-start"
+      },
+      {
+        "id": "full",
+        "model": "depot",
+        "place": "rovell-path"
+      }
+    ],
+    "respawn": "station-outside",
+    "phases": [
+      {
+        "id": "swap",
+        "tow": "empty",
+        "during": [
+          {
+            "at": 20,
+            "radio": [
+              "bru-co-heavy"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "full",
+              "who": "player"
+            },
+            {
+              "towing": "empty"
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "control-co-there"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "drop",
+        "tow": "empty",
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "full",
+              "who": "player"
+            },
+            {
+              "not": {
+                "towing": "empty"
+              }
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "bru-co-twins"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hook",
+        "tow": "full",
+        "doneWhen": {
+          "towing": "full"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "control-co-patrol"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "tow": "full",
+        "respawn": "rovell-path",
+        "waves": [
+          {
+            "at": 3,
+            "ships": {
+              "guard": 2
+            },
+            "from": "rovell-plug",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 6,
+            "radio": [
+              "control-co-rocks"
+            ],
+            "once": true
+          },
+          {
+            "at": 35,
+            "radio": [
+              "p3-co-count",
+              "p5-co-count"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "zone": "station-mouth",
+              "who": "player"
+            },
+            {
+              "towing": "full"
+            },
+            {
+              "hidden": 10
+            }
+          ]
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "hide": "full"
+          },
+          {
+            "radio": [
+              "control-co-done",
+              "bru-co-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Comptar fins a u",
+      "tagline": "Un dipòsit ple, un de buit, i algú que compta.",
+      "summary": "Fa quatre anys, abans de la venda de l'aire, la Confraria va deixar un dipòsit ple d'aire al pas de Rovell. Ara la Kessel diu que és seu, i les seves patrulles el compten a cada ronda. Agafa l'Escarabat, porta-hi el dipòsit buit de la Mula de la Bru, deixa'l al lloc del ple perquè en continuïn comptant un, i torna a Rovell amb el bo.",
+      "objectives": {
+        "swap": "Enganxa el dipòsit buit de la Bru (E) i porta'l fins al dipòsit ple, al pas de Rovell",
+        "drop": "Deixa anar el dipòsit buit (E) al costat del ple, on el comptaran",
+        "hook": "Enganxa el dipòsit ple (E)",
+        "home": "Porta el dipòsit ple a la boca del moll. Si una llanterna et veu, perd-la de vista: no hi entris fins que faci 10 segons que ningú no et veu"
+      },
+      "objects": {
+        "empty": {
+          "name": "El dipòsit de la Mula",
+          "phrase": "el dipòsit buit"
+        },
+        "full": {
+          "name": "El dipòsit de la Confraria",
+          "phrase": "el dipòsit ple"
+        }
+      },
+      "radio": {
+        "control-co-call": "Rovell a {callsign}: tenim feina per a l'Escarabat. Feina de cable, no de canons.",
+        "control-co-hello": "Al pas de Rovell hi ha un dipòsit d'aire de la Confraria, ple d'abans de la venda. La Kessel diu que ara és seu i el compta a cada ronda: un dipòsit, una creu a la llista. Doncs que en continuï comptant un.",
+        "bru-co-empty": "Aquí la Bru. A fora del moll t'he deixat el dipòsit vell de la Mula. Buit, bonyegut i del mateix color que l'altre. Ni la seva mare no els distingiria.",
+        "bru-co-heavy": "Buit i tot, pesa, eh? Espera't a enganxar el ple.",
+        "control-co-there": "Ja hi ets. Deixa'l anar al costat del ple, com si hi hagués estat sempre.",
+        "bru-co-twins": "Bessons! Ara enganxa el bo, que el meu ja ha fet prou viatges.",
+        "control-co-patrol": "Alerta, {callsign}: la patrulla ha avançat la ronda. Dues llanternes fan voltes al pas, just entre tu i nosaltres. Que no et vegin amb un dipòsit penjat.",
+        "control-co-rocks": "Al pas hi ha roca de sobres: amaga-t'hi, espera que girin i passa. Si et veuen, perd-les de vista abans d'entrar: 10 segons sense cap llanterna a sobre.",
+        "p3-co-count": "Patrulla 3. Dipòsit de la Confraria: un. Al lloc de sempre.",
+        "p5-co-count": "Un. Com ahir. Com demà. Apunta-ho i anem a sopar.",
+        "control-co-done": "Ja és a dins. Aire de reserva per a tot el moll, i ells encara en compten un.",
+        "bru-co-done": "I el meu, bonyegut, fent veure que és ple. Que duri!"
+      }
+    },
+    "en": {
+      "title": "Counting to One",
+      "tagline": "One full tank, one empty, and someone counting.",
+      "summary": "Four years ago, before the air was sold, the Guild left a tank full of air in the Rust pass. Now Kessel says it's theirs, and their patrols count it on every round. Take the Beetle, haul the empty tank from Bru's Mule out there, leave it in place of the full one so they keep counting one, and bring the good one back to Rust.",
+      "objectives": {
+        "swap": "Hook Bru's empty tank (E) and haul it to the full tank, in the Rust pass",
+        "drop": "Let go of the empty tank (E) beside the full one, where they'll count it",
+        "hook": "Hook the full tank (E)",
+        "home": "Bring the full tank to the dock mouth. If a lantern sees you, lose it: don't go in until 10 seconds have passed with nobody seeing you"
+      },
+      "objects": {
+        "empty": {
+          "name": "The Mule's tank",
+          "phrase": "the empty tank"
+        },
+        "full": {
+          "name": "The Guild's tank",
+          "phrase": "the full tank"
+        }
+      },
+      "radio": {
+        "control-co-call": "Rust to {callsign}: we've got work for the Beetle. Cable work, not cannon work.",
+        "control-co-hello": "There's a Guild air tank in the Rust pass, filled before the sale. Kessel says it's theirs now and counts it every round: one tank, one tick on the list. So let them keep counting one.",
+        "bru-co-empty": "Bru here. I've left the Mule's old tank outside the dock for you. Empty, dented and the same colour as the other. Its own mother couldn't tell them apart.",
+        "bru-co-heavy": "Heavy even empty, eh? Wait till you hook the full one.",
+        "control-co-there": "You're there. Let go of it beside the full one, as if it had always been there.",
+        "bru-co-twins": "Twins! Now hook the good one, mine's made enough trips.",
+        "control-co-patrol": "Careful, {callsign}: the patrol's come early. Two lanterns are circling the pass, right between you and us. Don't let them see you with a tank on your hook.",
+        "control-co-rocks": "There's plenty of rock in the pass: hide in it, wait for them to turn, and slip through. If they see you, lose them before you come in: 10 seconds with no lantern on you.",
+        "p3-co-count": "Patrol 3. Guild tank: one. Usual spot.",
+        "p5-co-count": "One. Like yesterday. Like tomorrow. Write it down and let's go eat.",
+        "control-co-done": "It's inside. Reserve air for the whole dock, and they're still counting one.",
+        "bru-co-done": "And mine, all dented, pretending to be full. Long may it last!"
+      }
+    }
+  }
+}

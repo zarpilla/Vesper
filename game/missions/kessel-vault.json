@@ -5,6 +5,7 @@
   "type": "job",
   "thread": "who-pays",
   "length": "long",
+  "difficulty": 5,
   "minutes": [10, 16],
   "acts": [
     {"id": "foam", "from": "sneak"},

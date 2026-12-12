@@ -1,0 +1,254 @@
+{
+  "request": "Design one job for the board of station «beacon», flown with the seed.\nNo request: surprise me.",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:25:10.809Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "A blind scanner search and a repair that turns into an unplanned escape: switching the relay on draws lantern patrols across the open way home, and the only way back is threading the Seed through the Needle's gaps, out of their sight.",
+  "mission": {
+    "id": "quiet-relay",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "beacon",
+    "requires": {
+      "missions": [
+        "just-in-case"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      3,
+      5
+    ],
+    "difficulty": 3,
+    "meet": "ferrum-beacon",
+    "call": [
+      "mar-qr-call"
+    ],
+    "presentation": {
+      "place": "player"
+    },
+    "start": {
+      "place": "ferrum-beacon-respawn",
+      "facing": "ferrum-belt",
+      "radio": [
+        "mar-qr-hello",
+        "vet-qr-scanner"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "seed"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "respawn": "ferrum-beacon-respawn",
+    "phases": [
+      {
+        "id": "search",
+        "scan": "old-cistern",
+        "during": [
+          {
+            "at": 40,
+            "radio": [
+              "vet-qr-hint"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "zone": "old-cistern",
+          "who": "player"
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-qr-found"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tune",
+        "action": "measure",
+        "during": [
+          {
+            "at": 8,
+            "radio": [
+              "vet-qr-voices"
+            ],
+            "once": true
+          },
+          {
+            "at": 11,
+            "radio": [
+              "p3-qr-heard"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "measure": "old-cistern",
+          "seconds": 15
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "mar-qr-needle",
+              "vet-qr-fits"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "needle",
+        "rings": "corner-needle",
+        "respawn": "old-cistern",
+        "waves": [
+          {
+            "at": 0,
+            "ships": {
+              "guard": 2
+            },
+            "from": "ferrum-belt",
+            "attitude": "patrol"
+          },
+          {
+            "at": 0,
+            "ships": {
+              "guard": 1
+            },
+            "from": "vault-lookout",
+            "attitude": "patrol"
+          }
+        ],
+        "during": [
+          {
+            "at": 5,
+            "radio": [
+              "p5-qr-lanterns"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "all": [
+            {
+              "rings": "corner-needle"
+            },
+            {
+              "hidden": 12
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "vet-qr-out"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "retreatAll": true,
+        "during": [
+          {
+            "at": 3,
+            "radio": [
+              "p3-qr-nothing"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "land": "beacon-pad"
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "mar-qr-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "El repetidor callat",
+      "tagline": "Les càpsules parlen, però el far no les sent.",
+      "summary": "El repetidor que porta les veus de les càpsules fins al far s'ha quedat mut. La Mar el va lligar a la cisterna vella fa anys, i la cisterna s'ha mogut amb el cinturó. Agafa la Llavor, busca-la amb l'escàner, queda't 15 segons al costat mentre reajustes el repetidor i torna a aterrar al far.",
+      "objectives": {
+        "search": "Busca la cisterna vella amb l'escàner: com més ple, més a prop",
+        "tune": "Queda't 15 segons al costat de la cisterna mentre la Llavor reajusta el repetidor",
+        "needle": "Escola't per l'Agulla i passa tots els anells entre les roques; que cap llanterna no et vegi durant 12 segons",
+        "home": "Torna al far i aterra a la plataforma"
+      },
+      "actions": {
+        "tune": "La Llavor reajusta el repetidor"
+      },
+      "radio": {
+        "mar-qr-call": "{callsign}, aquí la Mar. El meu repetidor ja no em porta cap veu del cinturó. Si ara una càpsula crida, no la sento.",
+        "mar-qr-hello": "El vaig lligar a la cisterna vella, que encara és plena d'aigua i no és de la Kessel. Però la cisterna s'ha mogut, i no té llum. Encara escalfa: l'escàner la veurà.",
+        "vet-qr-scanner": "La Llavor és petita i lenta, però s'escola per on no passa ningú. Mira les barres de l'escàner i, si baixen, gira.",
+        "vet-qr-hint": "Cap a llevant, on el cinturó s'espesseix. Les coses velles hi van a parar.",
+        "mar-qr-found": "És aquesta! El repetidor és a la panxa de la cisterna. Queda't al costat, que la Llavor li parli a poc a poc.",
+        "vet-qr-voices": "Ja sento soroll... Una càpsula de miners que canta. Malament, però canta.",
+        "p3-qr-heard": "Patrulla 3. S'ha encès un senyal a prop de la cisterna vella. Anem a veure qui parla.",
+        "mar-qr-needle": "T'han sentit. No tornis pel camí ample: baixa a l'Agulla, les roques de sota. Les llanternes no hi entren.",
+        "vet-qr-fits": "La Llavor hi cap. Anell a anell. I si una llanterna gira cap a tu, queda't quieta darrere una roca.",
+        "p5-qr-lanterns": "Patrulla 5. Jo vigilo la banda del far. Si és una càpsula, la fem tornar cap a casa seva.",
+        "vet-qr-out": "Ja som fora. Ni ens han ensumat.",
+        "p3-qr-nothing": "Patrulla 3. Aquí no hi ha res: una cisterna vella i prou. Tornem.",
+        "mar-qr-done": "Ja els sento: la Càpsula 3 demana sopa, i un altre diu que la Kessel ha comprat l'aire, però no les veus. Té raó."
+      }
+    },
+    "en": {
+      "title": "The Quiet Relay",
+      "tagline": "The capsules are talking, but the lighthouse can't hear them.",
+      "summary": "The relay that carries the capsules' voices to the Lighthouse has gone silent. Mar tied it to the old cistern years ago, and the cistern has drifted with the belt. Take the Seed, find it with the scanner, stay beside it for 15 seconds while you retune the relay, then land back at the Lighthouse.",
+      "objectives": {
+        "search": "Find the old cistern with the scanner: the fuller, the closer",
+        "tune": "Stay beside the cistern for 15 seconds while the Seed retunes the relay",
+        "needle": "Slip through the Needle and fly every ring between the rocks; let no lantern see you for 12 seconds",
+        "home": "Go back to the Lighthouse and land on the pad"
+      },
+      "actions": {
+        "tune": "The Seed retunes the relay"
+      },
+      "radio": {
+        "mar-qr-call": "{callsign}, Mar here. My relay isn't bringing me any voices from the belt. If a capsule calls for help right now, I won't hear it.",
+        "mar-qr-hello": "I tied it to the old cistern, which is still full of water and isn't Kessel's. But the cistern has drifted, and it has no light. It's still warm, though: the scanner will see it.",
+        "vet-qr-scanner": "The Seed is small and slow, but she slips through where nobody else fits. Watch the scanner bars and, if they drop, turn.",
+        "vet-qr-hint": "Eastward, where the belt gets thicker. Old things end up there.",
+        "mar-qr-found": "That's the one! The relay's in the cistern's belly. Stay beside it and let the Seed talk to it, slowly.",
+        "vet-qr-voices": "I'm getting noise... A miners' capsule, singing. Badly, but singing.",
+        "p3-qr-heard": "Patrol 3. A signal just came on near the old cistern. Let's go and see who's talking.",
+        "mar-qr-needle": "They heard you. Don't come back the wide way: go down into the Needle, the rocks below. The lanterns can't get in there.",
+        "vet-qr-fits": "The Seed fits. Ring by ring. And if a lantern turns your way, keep still behind a rock.",
+        "p5-qr-lanterns": "Patrol 5. I'll watch the Lighthouse side. If it's a capsule, we send it back home.",
+        "vet-qr-out": "We're out. They didn't even catch a whiff of us.",
+        "p3-qr-nothing": "Patrol 3. Nothing here: an old cistern, that's all. Heading back.",
+        "mar-qr-done": "I can hear them: Capsule 3 asking for soup, and someone else saying Kessel bought the air, but not the voices. He's right."
+      }
+    }
+  }
+}

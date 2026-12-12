@@ -1,0 +1,280 @@
+{
+  "request": "Design one job for the board of station «moll7», flown with the tortoise.\nRequest: una entrega d’aigua enorme i lenta, amb pressa\n\nOther drafts already made (they are candidates for the game too: do not repeat their idea, title, place or main verb):\n- bad-patient (rovell): Mal pacient — The patient only accepts help once you've done his chore: a free-order stealth round of three miners' caches under circling lanterns, using the rock plug as cover, before the healing itself.\n- clear-line (rovell): Camí net — The Beetle clears a convoy's road by dragging obstacles aside instead of shooting rocks, and the twist turns the second clearance into a race against the slow Guild Mule closing in from behind, with no guards: the danger is your own convoy.\n- close-shot (beacon): La foto de prop — A stealth photography job: three photos at shrinking distances (1 km, 300 m, the cistern itself), each one held still under circling lanterns, with an optional final shot that trades safety for the perfect proof.\n- cold-water (beacon): Aigua freda — The second docking with the circling tanker happens with an engine capped just above her pace, so chasing her tail barely works: you have to read her circle and cut across it to meet her head on.\n- count-one (rovell): Comptar fins a u — A swap, not a delivery: the Beetle hauls a look-alike empty tank out through an empty pass so Kessel keeps counting one, then the way home turns into a slow, heavy sneak because the lanterns have moved into that same pass, and you can only dock once you've been out of their sight for 10 seconds.\n- decoy (beacon): L'esquer — The verb flips halfway: first the job is to be seen, staying in the guards' sight at a dead lighthouse, then the twist turns the short trip home into a stealth detour through the eastern rocks to the Lighthouse's back door, because being seen would give the decoy away.\n- evacuate (rovell): Cent segons — A free-order race against a 100-second clock where the Stork's air-giving is the verb, with a second half that sends you back to fill one forgotten pod under circling lanterns, where you can only finish once they've lost sight of you.\n- first-solo (moll7): Primer vol — A gentle mentoring job around Moll 7 where you teach a rookie by example (waiting still, a soft landing), and the twist reverses the roles: your injectors choke, and the rookie goes ahead to talk your crippled, turbo-less Gull down to an even softer landing.\n- magnet (beacon): L'imant — A chase in reverse across the belt: you scoop drifting lenses against a pull that doubles halfway, so the second catch happens downstream, under patrol lanterns circling the very magnet you're racing to beat.\n- moss (beacon): Molsa — A gentle-carry job where speed is the enemy: the Seed waters live moss by crawling through the Wheel's rings under 25 m/s, any knock breaks the trays, and the twist turns the soaked, turbo-less trip home into a hide-in-the-rocks detour around a patrol you can't outrun.\n- mute-pipe (beacon): La canonada del far mut — A quiet valve job at the Mute Lighthouse splits into two different endings: close the valve and then break line of sight from two circling lanterns for 15 seconds (the pipe stays secret, no water today), or fill the tank under a watching guard and race home in 30 seconds with a leaking tank (water today, pipe lost).\n- quiet-relay (beacon): El repetidor callat — A blind scanner search and a repair that turns into an unplanned escape: switching the relay on draws lantern patrols across the open way home, and the only way back is threading the Seed through the Needle's gaps, out of their sight.\n- readings (rovell): Tres lectures — The same measuring act gets riskier at each stop, from a quiet spot by the station, to one past circling lanterns, to one where a guard openly watches you work, and then the readings themselves become what Kessel sends chasers for, so the job ends hiding in the Foam's rocks.\n- relay (beacon): El relleu — The whole job is matching speed with a tanker that never stops circling: you dock with her moving hose to take the case, land it at the Lighthouse, and the twist sends you back on a 70-second clock to dock with her again on her last lap, with two Kessel guards watching but not shooting.\n- shift-change (rovell): Canvi de torn — The main verb is timing rather than flying: you sit still in the dock mouth through a Kessel shift change, slip out in the gap it leaves to unload at a miners' pod, and the twist puts the new shift on the way home, so the landing itself has to be unseen.\n- vacuum-key (rovell): La clau del buit — A fool's errand that turns real at the halfway point: the made-up 'vacuum key' is actually there in a box nobody ever looked for, and opening it sends you past circling lanterns to turn a forgotten water valve by hand.\n- west-storm (beacon): La tempesta de ponent — A storm rescue that turns into a dilemma about a second lost pilot from the Kessel: either you fetch him and sneak both home past armed guards, or you switch your light on and hold still for 20 seconds while Kessel guards inspect you up close, the opposite of hiding.\n- west-way (rovell): El camí de ponent — The two roads swap roles halfway: the first load sneaks past the guarded usual route through the western rocks, and once the lanterns move to the secret passage, the second load must race down the now-empty usual route on a 40-second clock.\n\nWorn out (used in many missions and drafts; avoid them unless the request asks for them): place beacon-pad (8), phase.tow (8), docking with the Cantimplora hose (8), a Cantimplora flying in circles that you must dock with on the move (6), phase.limit (5), place ferrum-beacon (5), phase.movers (4), place deaf-capsule (4), phase.scan (4), place station-near (4), place limp-drop (4), place station-pad1 (4), place station-pad2 (4), phase.choice (4), place mule-end (4)",
+  "model": "claude-opus-5-5",
+  "provider": "subscription",
+  "createdAt": "2026-12-11T18:47:32.356Z",
+  "cost": 0,
+  "valid": true,
+  "problems": [],
+  "notes": "The Tortoise's bulk is the whole game: first it's a heavy, turbo-less tanker hovering over three pads in free order against a 120-second clock (failing sends you back to refill), and then, emptied and fast again, its size turns it into a cork that seals the dock's cracked entrance for 20 seconds.",
+  "mission": {
+    "id": "dry-dock",
+    "season": "breathe",
+    "number": 0,
+    "type": "job",
+    "station": "moll7",
+    "requires": {
+      "missions": [
+        "tortoise-air"
+      ]
+    },
+    "length": "medium",
+    "minutes": [
+      3,
+      5
+    ],
+    "difficulty": 3,
+    "meet": "moll7",
+    "call": [
+      "moll-dd-call"
+    ],
+    "presentation": {
+      "place": "moll7-near",
+      "size": 300
+    },
+    "start": {
+      "place": "moll7-near",
+      "facing": "moll7-outside",
+      "radio": [
+        "moll-dd-hello"
+      ]
+    },
+    "ship": {
+      "level": 1,
+      "classes": [
+        "tortoise"
+      ]
+    },
+    "slots": [
+      {
+        "role": "pilot",
+        "bot": null
+      }
+    ],
+    "parked": [
+      {
+        "ship": "cantimplora",
+        "place": "moll7-outside",
+        "facing": "moll7"
+      }
+    ],
+    "respawn": "moll7-near",
+    "phases": [
+      {
+        "id": "fill",
+        "action": "fill",
+        "during": [
+          {
+            "at": 3,
+            "radio": [
+              "vet-dd-hose"
+            ],
+            "once": true
+          }
+        ],
+        "doneWhen": {
+          "dock": "cantimplora",
+          "seconds": 12
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "moll-dd-full",
+              "vet-dd-heavy"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pour",
+        "action": "unload",
+        "breakdown": {
+          "maxSpeed": 35
+        },
+        "during": [
+          {
+            "when": {
+              "measure": "moll7-pad1",
+              "seconds": 6
+            },
+            "radio": [
+              "moll-dd-pad1"
+            ]
+          },
+          {
+            "when": {
+              "measure": "moll7-pad2",
+              "seconds": 6
+            },
+            "radio": [
+              "moll-dd-pad2"
+            ]
+          },
+          {
+            "when": {
+              "measure": "moll7-pad3",
+              "seconds": 6
+            },
+            "radio": [
+              "moll-dd-pad3"
+            ]
+          },
+          {
+            "at": 90,
+            "radio": [
+              "moll-dd-hurry"
+            ]
+          }
+        ],
+        "failWhen": {
+          "time": 120
+        },
+        "onFail": {
+          "radio": [
+            "moll-dd-dry",
+            "vet-dd-again"
+          ],
+          "backTo": "fill"
+        },
+        "doneWhen": {
+          "all": [
+            {
+              "measure": "moll7-pad1",
+              "seconds": 6
+            },
+            {
+              "measure": "moll7-pad2",
+              "seconds": 6
+            },
+            {
+              "measure": "moll7-pad3",
+              "seconds": 6
+            }
+          ]
+        },
+        "onEnd": [
+          {
+            "radio": [
+              "moll-dd-seal",
+              "vet-dd-light"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plug",
+        "action": "measure",
+        "during": [
+          {
+            "when": {
+              "measure": "moll7-near",
+              "seconds": 10
+            },
+            "radio": [
+              "moll-dd-weld"
+            ]
+          }
+        ],
+        "failWhen": {
+          "time": 50
+        },
+        "onFail": {
+          "radio": [
+            "moll-dd-leak"
+          ],
+          "backTo": "plug"
+        },
+        "doneWhen": {
+          "measure": "moll7-near",
+          "seconds": 20
+        },
+        "end": true,
+        "onEnd": [
+          {
+            "radio": [
+              "moll-dd-done",
+              "iri-dd-done"
+            ]
+          }
+        ]
+      }
+    ],
+    "onEnd": [
+      {
+        "give": {
+          "merit": 1
+        }
+      }
+    ]
+  },
+  "text": {
+    "ca": {
+      "title": "Set al moll",
+      "tagline": "Molta aigua, poc temps i una nau que no corre.",
+      "summary": "A Moll 7 ha rebentat la canonada de la reserva i les tres plataformes es queden sense aigua. Agafa la Tortuga, omple-la a la mànega de la Cantimplora (aparcada fora del moll) i buida-la als dipòsits de les tres plataformes, en l'ordre que vulguis. La Tortuga no cap a les plataformes: hi aboques l'aigua des de sobre. Plena, no passa de 35 m/s, i la reserva del moll només aguanta 120 segons.",
+      "objectives": {
+        "fill": "Acobla't a la mànega de la Cantimplora, fora del moll, i queda-t'hi 12 segons mentre t'omple els dipòsits",
+        "pour": "Aboca l'aigua a les tres plataformes (6 segons a cadascuna, en l'ordre que vulguis) abans de 120 segons",
+        "plug": "Tapa l'entrada de Moll 7 amb la Tortuga: 20 segons al davant del moll mentre solden el segell, abans que en passin 50"
+      },
+      "actions": {
+        "fill": "La Cantimplora t'omple els dipòsits",
+        "pour": "Aboques aigua al dipòsit de la plataforma",
+        "plug": "Soldant el segell de l'entrada"
+      },
+      "radio": {
+        "moll-dd-call": "{callsign}, aquí Moll 7. Ha rebentat la canonada de la reserva i les plataformes s'assequen. Necessito la Tortuga, i la necessito ara.",
+        "moll-dd-hello": "La Cantimplora és aparcada fora del moll, plena fins dalt. Fica el morro a la mànega, omple't i torna. I no em preguntis si pot anar més de pressa: és una tortuga.",
+        "vet-dd-hose": "Una mànega no té pressa, encara que tu en tinguis. Queda't acoblada i deixa-la fer.",
+        "moll-dd-full": "Plena! Des d'ara compto: tens 120 segons abans que s'acabi la reserva. Tres plataformes, i l'ordre és cosa teva.",
+        "vet-dd-heavy": "Ho notes? Plena, la Tortuga no passa de 35 metres per segon i el turbo no respon. Pensa els girs abans de fer-los.",
+        "moll-dd-pad1": "Plataforma 1, plena. Els de la grua ja es poden rentar la cara.",
+        "moll-dd-pad2": "Plataforma 2, plena. El cuiner diu que t'estima.",
+        "moll-dd-pad3": "Plataforma 3, plena. Els motors de les naus ja es poden refredar.",
+        "moll-dd-hurry": "Trenta segons, {callsign}! La reserva ja fa glops.",
+        "moll-dd-dry": "S'ha acabat la reserva: les bombes s'han aturat i l'aigua que has abocat ha sortit pel desguàs. Torna a la Cantimplora i omple't de nou.",
+        "vet-dd-again": "Aquest cop, decideix l'ordre abans d'arribar-hi. Amb la Tortuga, cada gir compta.",
+        "moll-dd-seal": "Les tres, plenes! Però... la pressió ha esquerdat el segell de l'entrada del moll, i perdem aire. {callsign}, buida, la Tortuga és prou grossa per tapar-la. Posa't davant del moll mentre soldem: tenim 50 segons d'aire.",
+        "vet-dd-light": "Ara va buida i torna a córrer. Ves-hi!",
+        "moll-dd-weld": "Mig segell soldat. No te'n vagis d'aquí.",
+        "moll-dd-leak": "Hem perdut massa aire i han tancat les comportes. Les tornem a obrir: torna davant del moll, de pressa.",
+        "moll-dd-done": "Segell soldat, dipòsits plens i ni una gota pel desguàs. Avui la Tortuga ha fet de cantimplora i de tap.",
+        "iri-dd-done": "Una entrega enorme, lenta i amb pressa. Ningú no s'ho creurà."
+      }
+    },
+    "en": {
+      "title": "Dry Dock",
+      "tagline": "A lot of water, little time, and a ship that doesn't run.",
+      "summary": "At Dock 7 the reserve pipe has burst and the three pads are running dry. Take the Tortoise, fill her at the Cantimplora's hose (she's parked outside the dock) and empty her into the tanks of the three pads, in whatever order you like. The Tortoise doesn't fit on the pads: you pour the water from above. Full, she won't go past 35 m/s, and the dock's reserve only lasts 120 seconds.",
+      "objectives": {
+        "fill": "Dock with the Cantimplora's hose, outside the dock, and stay 12 seconds while she fills your tanks",
+        "pour": "Pour the water at the three pads (6 seconds at each, any order) within 120 seconds",
+        "plug": "Plug the way into Dock 7 with the Tortoise: 20 seconds in front of the dock while they weld the seal, before 50 have gone by"
+      },
+      "actions": {
+        "fill": "The Cantimplora is filling your tanks",
+        "pour": "Pouring water into the pad's tank",
+        "plug": "Welding the entrance seal"
+      },
+      "radio": {
+        "moll-dd-call": "{callsign}, Dock 7 here. The reserve pipe has burst and the pads are drying up. I need the Tortoise, and I need her now.",
+        "moll-dd-hello": "The Cantimplora is parked outside the dock, full to the brim. Put your nose in her hose, fill up and come back. And don't ask me if she can go any faster: she's a tortoise.",
+        "vet-dd-hose": "A hose is never in a hurry, even if you are. Stay docked and let her work.",
+        "moll-dd-full": "Full! I'm counting from now: you've got 120 seconds before the reserve runs out. Three pads, and the order is up to you.",
+        "vet-dd-heavy": "Feel that? Full, the Tortoise won't pass 35 metres a second and the turbo's dead. Plan your turns before you make them.",
+        "moll-dd-pad1": "Pad 1, full. The crane crew can wash their faces again.",
+        "moll-dd-pad2": "Pad 2, full. The cook says he loves you.",
+        "moll-dd-pad3": "Pad 3, full. The ships' engines can cool down now.",
+        "moll-dd-hurry": "Thirty seconds, {callsign}! The reserve is gulping.",
+        "moll-dd-dry": "The reserve's run out: the pumps stopped and everything you poured went down the drain. Go back to the Cantimplora and fill up again.",
+        "vet-dd-again": "This time, decide the order before you get there. In the Tortoise, every turn counts.",
+        "moll-dd-seal": "All three, full! But... the pressure has cracked the seal on the dock's entrance, and we're losing air. {callsign}, empty, the Tortoise is big enough to cover it. Get in front of the dock while we weld: we've got 50 seconds of air.",
+        "vet-dd-light": "She's empty and fast again. Go!",
+        "moll-dd-weld": "Half the seal's welded. Don't leave.",
+        "moll-dd-leak": "We lost too much air and the doors slammed shut. We're opening them again: back in front of the dock, quick.",
+        "moll-dd-done": "Seal welded, tanks full and not a drop down the drain. Today the Tortoise was a water tanker and a cork.",
+        "iri-dd-done": "A huge, slow delivery in a hurry. Nobody's going to believe it."
+      }
+    }
+  }
+}

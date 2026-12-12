@@ -36,6 +36,7 @@
       "lost": "iri-q-lost"
     }
   ],
+  "difficulty": 1,
   "phases": [
     {
       "id": "corridor",
