@@ -640,25 +640,89 @@ export class Surface {
         }
       }
     } else if (q.kind === 'saltworks') {
-      // Les salines: basses rectangulars (amb salmorra rosada o sal blanca) i munts de sal.
-      const brine = [new THREE.MeshStandardMaterial({ color: '#d9b8b4', roughness: 0.25, metalness: 0.1 }), new THREE.MeshStandardMaterial({ color: '#f4f2ee', roughness: 0.9 })];
-      for (let i = 0; i < 4; i++)
+      // Les salines (tasca 1183): basses de mides diferents, encaixades entre dics de terra (la salmorra, de verd a
+      // rosa a mesura que es concentra; les del final, de sal blanca), munts de sal allargats i irregulars, i el
+      // magatzem amb la cinta que els fa.
+      const dyke = new THREE.MeshStandardMaterial({ color: '#b3a896', roughness: 1 });
+      const brines = ['#c9dcd6', '#d8d0c6', '#e0bfb9', '#d6a3a6', '#c98f9c', '#f3f1ec'].map(
+        (c, i) => new THREE.MeshStandardMaterial({ color: c, roughness: i === 5 ? 0.85 : 0.18, metalness: i === 5 ? 0 : 0.15 }),
+      );
+      let x0 = P.x - 280;
+      for (let i = 0; i < 4; i++) {
+        const w = 90 + hash(i, 74) * 50;
+        let z0 = P.z + R + 50;
         for (let j = 0; j < 3; j++) {
-          const x = P.x - 260 + i * 120, z = P.z + R + 60 + j * 90;
-          const b = new THREE.Mesh(new THREE.BoxGeometry(110, 0.6, 80), brine[(i + j) % 2]!);
-          b.position.set(x, ground(x, z) + 0.4, z);
-          s.add(b);
+          const d = 60 + hash(i * 3 + j, 75) * 40, x = x0 + w / 2, z = z0 + d / 2;
+          // (el terra no és pla: els dics baixen fins al punt més baix i la salmorra queda al nivell del més alt)
+          const hs = [ground(x - w / 2, z - d / 2), ground(x + w / 2, z - d / 2), ground(x - w / 2, z + d / 2), ground(x + w / 2, z + d / 2), ground(x, z)];
+          const lo = Math.min(...hs) - 1.5, hi = Math.max(...hs) + 0.6;
+          const water = new THREE.Mesh(new THREE.BoxGeometry(w - 4, 0.4, d - 4), brines[Math.min(5, Math.floor(((i + j * 0.7) / 4.4) * 6))]!);
+          water.position.set(x, hi, z);
+          s.add(water);
+          const wallH = hi + 0.9 - lo;
+          for (const [ww, dd, dx, dz] of [[w, 3, 0, -d / 2], [w, 3, 0, d / 2], [3, d, -w / 2, 0], [3, d, w / 2, 0]] as const) {
+            const wall = new THREE.Mesh(new THREE.BoxGeometry(ww, wallH, dd), dyke);
+            wall.position.set(x + dx, lo + wallH / 2, z + dz);
+            s.add(wall);
+          }
+          z0 += d + 2;
         }
-      const pile = new THREE.MeshStandardMaterial({ color: '#f7f5f0', roughness: 1 });
-      for (let i = 0; i < 7; i++) {
-        const x = P.x + R + 40 + hash(i, 71) * 80, z = P.z - 60 + i * 26;
-        const c = new THREE.Mesh(new THREE.ConeGeometry(9 + hash(i, 72) * 6, 10 + hash(i, 73) * 6, 16), pile);
-        c.position.set(x, ground(x, z) + 6, z);
-        s.add(c);
+        x0 += w + 2;
       }
-      const shed = new THREE.Mesh(new THREE.BoxGeometry(50, 12, 24), metal);
-      shed.position.set(P.x - R - 50, ground(P.x - R - 50, P.z) + 6, P.z);
-      s.add(shed);
+      // Els munts: cons allargats, amb la superfície trencada (com la sal amuntegada amb una pala).
+      const pile = new THREE.MeshStandardMaterial({ color: '#efece5', roughness: 1, flatShading: true });
+      const piles: THREE.Vector3[] = [];
+      for (let i = 0; i < 6; i++) {
+        const x = P.x + R + 55 + hash(i, 71) * 50, z = P.z - 90 + i * 34;
+        const r = 10 + hash(i, 72) * 6, h = 9 + hash(i, 73) * 6;
+        const g = new THREE.ConeGeometry(r, h, 14, 4);
+        const pos = g.attributes.position as THREE.BufferAttribute;
+        for (let k = 0; k < pos.count; k++) {
+          const y = pos.getY(k);
+          if (y > h / 2 - 0.01) continue;
+          const n = 1 + (hash(k + i * 97, 76) - 0.5) * 0.35;
+          pos.setX(k, pos.getX(k) * n);
+          pos.setZ(k, pos.getZ(k) * n);
+          pos.setY(k, y + (hash(k, 77 + i) - 0.5) * 0.8);
+        }
+        g.computeVertexNormals();
+        const c = new THREE.Mesh(g, pile);
+        c.scale.set(1.7, 1, 1);
+        c.rotation.y = 0.3 + hash(i, 78) * 0.4;
+        c.position.set(x, ground(x, z) + h / 2 - 1, z);
+        s.add(c);
+        piles.push(new THREE.Vector3(x, ground(x, z) + h - 1, z));
+      }
+      // El magatzem: parets clares de planxa, teulada a dues aigües i una cinta fins al primer munt.
+      const wall = new THREE.MeshStandardMaterial({ color: '#a9a397', roughness: 0.8, metalness: 0.3 });
+      const roof = new THREE.MeshStandardMaterial({ color: '#7d6a5e', roughness: 0.7, metalness: 0.4 });
+      const hx = P.x - R - 55, hz = P.z, hg = ground(hx, hz);
+      const shed = new THREE.Mesh(new THREE.BoxGeometry(50, 12, 24), wall);
+      shed.position.set(hx, hg + 6 - 0.5, hz);
+      // (un prisma de tres cares, amb el vèrtex amunt i aixafat: la teulada)
+      const rg = new THREE.CylinderGeometry(14.5, 14.5, 52, 3, 1).rotateY(Math.PI / 2).scale(0.35, 1, 1);
+      const ridge = new THREE.Mesh(rg, roof);
+      ridge.rotation.z = Math.PI / 2;
+      ridge.position.set(hx, hg + 11.5 + 14.5 * 0.35 * 0.5, hz);
+      s.add(shed, ridge);
+      const door = new THREE.Mesh(new THREE.BoxGeometry(0.6, 8, 10), new THREE.MeshStandardMaterial({ color: '#3a3430', roughness: 0.9 }));
+      door.position.set(hx + 25.1, hg + 4, hz);
+      s.add(door);
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffcf8a' }));
+      lamp.position.set(hx + 25.4, hg + 9.5, hz);
+      s.add(lamp);
+      const top = piles[0]!, from = new THREE.Vector3(hx + 25, hg + 3, hz - 8);
+      const len = from.distanceTo(top);
+      const belt = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.6, len), metal);
+      belt.position.copy(from).lerp(top, 0.5);
+      belt.lookAt(top);
+      s.add(belt);
+      for (let k = 1; k < 5; k++) {
+        const at = from.clone().lerp(top, k / 5);
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.6, at.y - ground(at.x, at.z) + 0.5, 0.6), metal);
+        leg.position.set(at.x, (at.y + ground(at.x, at.z)) / 2, at.z);
+        s.add(leg);
+      }
     } else if (q.kind === 'pump') {
       // L'estació de bombament de la Canonada: dos dipòsits i la caseta.
       for (let i = 0; i < 2; i++) {
