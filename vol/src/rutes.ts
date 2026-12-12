@@ -22,6 +22,8 @@ export interface CorridorDef {
   speed: number;
   every: number;
   spotted: number;
+  /** La barrera s'apaga quan s'ha fet alguna d'aquestes missions (temporada 2: «La barrera», «La ruta franca»). */
+  free?: string[];
 }
 export interface FogDef {
   id: string;

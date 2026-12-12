@@ -165,7 +165,8 @@
     "stopCruise": "Kessel checkpoint!",
     "banner": "Kessel checkpoint",
     "captured": "Kessel has impounded {ship}, your ship (with its modules). The Guild has brought you {station}{gull}. You'll get it back when you finish a mission.",
-    "capturedGull": ", with a Twin"
+    "capturedGull": ", with a Twin",
+    "bounty": "Bounty hunters!"
   },
   "cruise": {
     "notNow": "Not now",
@@ -385,7 +386,8 @@
     "ridingGate": "Corridor · {v} m/s · too close to the barrier to get out",
     "home": "The barrier lets you through: in a Kessel ship, you're one of theirs",
     "found": "Contraband on the scanner: they take {n} · toll: {tithe} · notoriety with Kessel: {noto}",
-    "stopped": "Kessel knows you: they stop you at the barrier. Run!"
+    "stopped": "Kessel knows you: they stop you at the barrier. Run!",
+    "free": "The barrier is down: you go through for free"
   },
   "comet": {
     "noHold": "The Tail · you need a ship with a hold to gather its ice",

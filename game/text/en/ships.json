@@ -2,6 +2,9 @@
   "siphon": {
     "name": "Siphon"
   },
+  "barge": {
+    "name": "Barge"
+  },
   "guard": {
     "name": "Guard"
   },

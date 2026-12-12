@@ -1,0 +1,27 @@
+{
+  "title": "La barrera",
+  "summary": "El peatge de Ferrum, a la sortida del Moll 7, és el que més pren: tot el que va a Rovell hi passa. Té tres generadors que alimenten la barrera i l'escàner. Apaga'ls a canonades i el corredor de Ferrum serà franc. Però la Kessel no t'ho perdonarà.",
+  "tagline": "Tres generadors, una barrera, i el teu nom a la llista de la Kessel.",
+  "objectives": {
+    "sabotage": "Destrueix els tres generadors de la barrera del peatge de Ferrum",
+    "escape": "Fuig: perd les guardes de vista i allunya't del peatge"
+  },
+  "targets": {
+    "gen1": "Generador 1",
+    "gen2": "Generador 2",
+    "gen3": "Generador 3"
+  },
+  "radio": {
+    "iri-br-call": "{callsign}, és l'hora d'apagar un peatge. El de Ferrum, a tocar de casa. Porta una nau amb canons.",
+    "iri-br-hello": "La barrera de Ferrum. Cada cosa que va del Moll 7 a Rovell hi deixa una caixa.",
+    "vet-br-three": "Hi ha tres generadors al voltant de l'anell. Sense ells, no hi ha barrera ni escàner. Màquines, eh? A les guardes, ni un tret.",
+    "toll-br-one": "Avaria al generador u del peatge de Ferrum! Nau hostil a la barrera!",
+    "vet-br-one": "Un! Ara vindran: no et quedis quieta.",
+    "toll-br-two": "Generador dos fora de servei. La barrera no aguanta!",
+    "toll-br-down": "Barrera de Ferrum fora de servei. Repeteixo: barrera fora de servei. Totes les unitats, persecució.",
+    "iri-br-go": "Apagada! Ara, fuig: que no et vegin, i allunya't del peatge.",
+    "kessel-br-bounty": "A totes les naus de la Fira. La Kessel paga una recompensa per la nau de l'indicatiu {callsign}. Viva i amb la bodega plena.",
+    "vet-br-bounty": "Ens han posat preu! A la Fira hi ha gent que ho farà per diners. Vigila quan vagis sola.",
+    "iri-br-done": "Però el corredor de Ferrum ja és franc. Del Moll 7 a Rovell, sense pagar res. Valia la pena."
+  }
+}

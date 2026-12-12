@@ -68,6 +68,15 @@
         "shipyard": {"place": "shipyard-tebia", "faces": [0, null, 0]}
       },
       "places": {"draga": "draga-tebia", "draga-guards": "draga-tebia-guards"}
+    },
+    {
+      "_": "Després de «La gola», la Kessel s'emporta la Draga, apedaçada, a Aqua: ja no xucla aire, draga el fons de sal i en treu el glaç (temporada 2). La drassana es queda a la Tèbia.",
+      "after": "maw",
+      "models": {
+        "draga": {"place": "draga-aqua", "faces": "aqua"},
+        "shipyard": {"place": "shipyard-tebia", "faces": [0, null, 0]}
+      },
+      "places": {"draga": "draga-aqua", "draga-guards": "draga-aqua-guards"}
     }
   ],
   "_locks": "Els panys (vegeu vol/src/panys.ts): la Draga et pren la nau si hi vas sense missió (fins que tinguis una nau de la Kessel); l'escull, amb més patrulles fins a «El pas» (el Mussol hi passa de puntetes); el racó de l'escull, només amb la Vespa.",

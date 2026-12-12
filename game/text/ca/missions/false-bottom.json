@@ -1,0 +1,25 @@
+{
+  "title": "Doble fons",
+  "summary": "Al Moll 7 els falten filtres d'aire, i a la Fira en sobren: cèl·lules de la Kessel. Però al peatge de Terra-2, l'escàner les troba. Amb un Martell de la Fira, passa-hi com si fossis de la Kessel: a poc a poc, sense turbo, i deixa que t'escanegin.",
+  "tagline": "Si sembles de casa, ningú et mira el doble fons.",
+  "objectives": {
+    "go": "Vola fins al peatge de Terra-2, al corredor",
+    "toll": "Passa per l'escàner del peatge fent veure que ets de la Kessel: a poc a poc, sense turbo",
+    "deliver": "Porta les cèl·lules al Moll 7"
+  },
+  "radio": {
+    "iri-fb-call": "{callsign}, al Moll 7 s'han quedat sense filtres. A la Fira en tenen, però s'han de passar pel peatge. T'hi atreveixes amb un Martell?",
+    "iri-fb-hello": "Les cèl·lules són al doble fons del Martell. L'escàner les veuria igual: el truc és que no et miri gaire.",
+    "vet-fb-cells": "És un assaig, eh? Si això surt bé, algun dia entrarem a casa seva.",
+    "iri-fb-kessel": "Recorda: al peatge, ets de la Kessel. Els de la Kessel no tenen pressa, i no saluden.",
+    "vet-fb-slow": "Ja hi som. Afluixa. Passa per l'anell, i quan t'escanegin, ni respiris.",
+    "toll-fb-hail": "Martell, aquí el peatge de Terra-2. Passeu per l'escàner. Velocitat de maniobra.",
+    "toll-fb-scan": "Escanejant... Martell de servei. Càrrega: material de la casa.",
+    "toll-fb-pass": "Tot correcte. Bon servei, Martell.",
+    "vet-fb-breathe": "Ja pots respirar. Ara, cap al Moll 7.",
+    "toll-fb-caught": "Martell, no responeu al protocol. Atureu-vos per a inspecció. Guardes, intercepteu.",
+    "iri-fb-again": "Ho han notat. Allunya't, deixa que es calmin, i torna-hi més a poc a poc.",
+    "moll-fb-welcome": "Moll 7 a Martell... a Martell? Ah, ets tu. Porta-ho cap a dins, que els filtres els esperen a les granges.",
+    "iri-fb-done": "Cèl·lules de la Kessel, passades pel seu peatge, en una nau seva. Ara ja sabem que s'hi pot entrar."
+  }
+}

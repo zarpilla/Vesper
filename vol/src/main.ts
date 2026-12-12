@@ -107,6 +107,9 @@ const DOCK_SAFE_D = 180;
 const STATION_VOICE: Record<string, string> = { moll7: 'moll', rovell: 'control', beacon: 'mar', village: 'berta' };
 /** Els controls: a quina distància del lloc surten les guardes, quan les has vist (al mapa) i quan se'n tornen a amagar. */
 const CONTROL_NEAR = 1300;
+/** Els caçadors de recompenses (`updateBounty`): el «lloc» del control, i a quina distància de les estacions no hi van. */
+const BOUNTY = 'bounty';
+const BOUNTY_FAR = 4000;
 const CONTROL_SEEN = 900;
 const CONTROL_LEAVE = 1900;
 /** El que la jugadora ha triat (l'indicatiu, què s'ha endut, què ha fet amb en Sis...): es guarda al navegador. */
@@ -401,7 +404,7 @@ class Game {
   private blindUsed = false;
   private readonly blind = new Map<Ship, number>();
   /** Les naus que fan una ruta soles (`Phase.movers`), i les que alguna patrulla ha vist. */
-  private readonly movers = new Map<string, { ship: Ship; brain: MoverBrain; team: string }>();
+  private readonly movers = new Map<string, { ship: Ship; brain: MoverBrain; team: string; watch?: number; back?: { next: number; until: number } }>();
   private readonly moversSpotted = new Set<string>();
   private moverLook = 0;
   /** L'escàner (`Phase.scan`): la distància d'abans, per dir si t'hi acostes o te n'allunyes. */
@@ -438,6 +441,8 @@ class Game {
   private control: { run: number; t0: number; centre: THREE.Vector3; post: string; alarmed: boolean } | null = null;
   /** El lloc d'un control del qual t'acabes d'escapar: no hi torna a sortir fins que te n'allunyes. */
   private quietPost: string | null = null;
+  /** Quan surten els caçadors de recompenses següents (temporada 2: vegeu `updateBounty`). */
+  private bountyNext = 0;
   private captured = false;
   /** Les guardes que has deixat sense motors amb el fibló, a la fase d'ara. */
   private stunned = 0;
@@ -992,7 +997,7 @@ class Game {
         const gate = n.s < Game.RIDE_GATE;
         // T'hi coles a prop de la barrera (sense passar-hi): et veuen.
         // (amb una nau de la Kessel, fas veure que ets de casa: no et diuen res, si no ets coneguda)
-        const home = RUTES.kessel.includes(activeShip(season).cls) && notorietyOf(season) < RUTES.notoriety.stop;
+        const home = (RUTES.kessel.includes(activeShip(season).cls) && notorietyOf(season) < RUTES.notoriety.stop) || this.tollOff(c);
         if (!gate && n.s < c.def.spotted && dir > 0 && p.stealth < 0.4 && !home) {
           this.rideOut = this.now;
           p.vel.addScaledVector(c.dirAt(n.s), -p.speed * 0.6);
@@ -1029,6 +1034,11 @@ class Game {
     if (left < 25) this.leaveRide(t('ui.game.corridor.end'));
   }
 
+  /** La barrera d'un corredor ja no cobra (l'has apagada: vegeu `CorridorDef.free`). */
+  private tollOff(c: Corridor): boolean {
+    return !!c.def.free?.some((id) => season.done.includes(id));
+  }
+
   private leaveRide(text: string | null) {
     const r = this.ride, p = this.player;
     if (!r) return;
@@ -1046,6 +1056,10 @@ class Game {
    */
   private payToll(r: NonNullable<typeof this.ride>) {
     r.paid = true;
+    if (this.tollOff(r.c)) {
+      this.banner(t('ui.game.corridor.free'), 3);
+      return;
+    }
     const ship = activeShip(season), cargo = cargoOf(ship), N = RUTES.notoriety;
     if (notorietyOf(season) >= N.stop) return this.tollStop(r.c, 'ui.game.corridor.stopped');
     if (RUTES.kessel.includes(ship.cls)) {
@@ -1616,6 +1630,8 @@ class Game {
       const name = m.pilot ? (character(m.pilot)?.name ?? m.pilot) : t(`ships.${m.ship.startsWith('guard') ? 'guard' : m.ship}.name`);
       let s: Ship;
       if (m.ship.startsWith('guard')) s = makeShip(name, 'guard', m.team, 1, m.ship.slice('guard-'.length) as GuardClass);
+      // (una xucladora: a la temporada 2, les gavarres de glaç de la Draga)
+      else if (m.ship === 'siphon') s = makeShip(t('ships.barge.name'), 'siphon', m.team, 1);
       else {
         const c = CLASSES[m.ship]!;
         s = makeShip(name, 'juana', m.team, 1);
@@ -1626,7 +1642,9 @@ class Game {
       s.place(pts[0]!.clone().addScaledVector(pts[0]!.clone().sub(pts[1] ?? pts[0]!).normalize(), 40), pts[0]!);
       s.speed = s.spec.maxSpeed * m.throttle;
       this.addShip(s);
-      this.movers.set(m.id, { ship: s, brain, team: m.team });
+      if (s.beam) s.beam.visible = false;
+      if (m.watch) this.lanternOn(s, m.watch);
+      this.movers.set(m.id, { ship: s, brain, team: m.team, watch: m.watch, back: m.watch ? { next: this.now + 26, until: 0 } : undefined });
     }
   }
 
@@ -1637,6 +1655,7 @@ class Game {
   private lookAtMovers(dt: number) {
     if (!this.movers.size || (this.moverLook -= dt) > 0) return;
     this.moverLook = 0.2;
+    this.moversWatching();
     for (const [id, m] of this.movers) {
       if (m.team !== 'junta' || this.moversSpotted.has(id) || !m.ship.alive) continue;
       for (const g of this.patrols.keys()) {
@@ -1648,6 +1667,32 @@ class Game {
           this.so.alarm();
           break;
         }
+      }
+    }
+  }
+
+  /**
+   * Les naus de la Kessel que vigilen (`Mover.watch`, la gavarra): la llanterna mira endavant i, de tant en tant, uns
+   * segons enrere (la ràdio avisa quan es gira). Si la jugadora hi entra, l'han vista (`spotted`).
+   */
+  private moversWatching() {
+    const p = this.player;
+    for (const [id, m] of this.movers) {
+      if (!m.watch || !m.back || !m.ship.alive || this.moversSpotted.has(id)) continue;
+      const b = m.back;
+      if (this.now > b.next) {
+        b.until = this.now + 5;
+        b.next = this.now + 22 + Math.random() * 10;
+        this.radio.say(['vet-watch-back'], true);
+      }
+      const back = this.now < b.until;
+      if (m.ship.lantern) m.ship.lantern.rotation.y = back ? Math.PI : 0;
+      if (!p.alive) continue;
+      const to = p.pos.clone().sub(m.ship.pos), look = m.ship.forward().multiplyScalar(back ? -1 : 1);
+      if (to.length() < PatrolBrain.REACH * m.watch * (1 - p.stealth * 0.6) && look.angleTo(to) < PatrolBrain.CON && this.world.sees(m.ship.pos, p.pos)) {
+        this.moversSpotted.add(id);
+        if (m.ship.lantern) (m.ship.lantern.material as THREE.MeshBasicMaterial).color.set('#ff6a5a');
+        this.so.alarm();
       }
     }
   }
@@ -2097,6 +2142,10 @@ class Game {
         loadCargo(activeShip(season), r);
         saveSeasonFlag();
       },
+      notoriety: (k) => {
+        addNotoriety(season, k);
+        saveSeasonFlag();
+      },
       tithe: (every) => {
         const n = takeTithe(activeShip(season), every);
         state['tithe'] = String(n);
@@ -2105,6 +2154,10 @@ class Game {
       },
       arrived: (id) => !!this.movers.get(id)?.brain.arrived,
       spotted: (id) => this.moversSpotted.has(id),
+      moverDistance: (id) => {
+        const m = this.movers.get(id);
+        return m?.ship.alive ? m.ship.pos.distanceTo(this.player.pos) : Infinity;
+      },
       piecesLost: (id) => this.world.pieces[id]?.lost ?? 0,
       movers: (ms) => this.setMovers(ms),
       tow: (id) => {
@@ -2175,14 +2228,19 @@ class Game {
 
   private placePatrol(s: Ship, pt: PatrolGroup) {
     s.brain = new PatrolBrain(pt.centre, pt.radius, pt.alt, pt.k);
+    // (el Martell veu de més lluny: la llanterna, més llarga)
+    this.lanternOn(s, s.spec.sight ?? 1);
+  }
+
+  /** La llanterna d'una nau de la Kessel (el con de la vista), `scale` vegades la d'una guarda. */
+  private lanternOn(s: Ship, scale: number) {
     if (!s.lantern) {
       const geo = new THREE.ConeGeometry(Math.tan(PatrolBrain.CON) * PatrolBrain.REACH, PatrolBrain.REACH, 20, 1, true);
       // La punta a la guarda, i el con obert cap endavant (-Z).
       geo.translate(0, -PatrolBrain.REACH / 2, 0);
       geo.rotateX(Math.PI / 2);
       const cone = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#ffe6a0', transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-      // (el Martell veu de més lluny: la llanterna, més llarga)
-      cone.scale.setScalar(s.spec.sight ?? 1);
+      cone.scale.setScalar(scale);
       s.obj.add(cone);
       s.lantern = cone;
     }
@@ -3886,7 +3944,7 @@ class Game {
       }
       const guards = this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === c.run && !(s.brain instanceof RetreatBrain));
       const d = p.pos.distanceTo(c.centre);
-      if (d < CONTROL_SEEN && !season.sensed?.includes(`ctl:${c.post}`)) {
+      if (c.post !== BOUNTY && d < CONTROL_SEEN && !season.sensed?.includes(`ctl:${c.post}`)) {
         (season.sensed ??= []).push(`ctl:${c.post}`);
         saveSeasonFlag();
       }
@@ -3896,7 +3954,7 @@ class Game {
           c.alarmed = true;
           c.t0 = this.now;
           this.stopCruise(t('ui.game.control.stopCruise'));
-          if (!season.sensed?.includes(`ctl:${c.post}`)) (season.sensed ??= []).push(`ctl:${c.post}`);
+          if (c.post !== BOUNTY && !season.sensed?.includes(`ctl:${c.post}`)) (season.sensed ??= []).push(`ctl:${c.post}`);
         } else if (d > CONTROL_LEAVE || !guards.length || this.nearerControl(c.post, d)) {
           // Te n'has anat (o ets més a prop d'un altre control: l'escull, tasca 1112): la patrulla es queda (es torna a
           // posar quan hi tornis).
@@ -3917,6 +3975,7 @@ class Game {
       return;
     }
     if (!season.done.includes('canisters') || this.landed || this.state !== 'game') return;
+    if (this.updateBounty()) return;
     // (el més proper: si n'hi ha dos a prop, com el de la Gris i el de l'escull, el de l'escull no es tornen a canviar)
     const near = CONTROLS.map((def) => {
       const post = controlPost(def, season), l = this.world.places[post];
@@ -3940,6 +3999,31 @@ class Game {
       if (!season.sensed?.includes(`ctl:${post}`)) this.radio.say([line]);
       return;
     }
+  }
+
+  /**
+   * Temporada 2: després de «La barrera», la Kessel paga per la teva nau, i a la Fira hi ha qui ho vol cobrar. Volant
+   * lliure, lluny de les estacions, de tant en tant (cada 3–6 minuts) et troben dos caçadors (tres, si la Kessel et
+   * coneix): et cacen com un control alarmat (te'n lliures amagant-te, a una estació o allunyant-te'n; si et destrueixen,
+   * es queden la nau). S'acaba amb «La ruta franca». Torna si n'han sortit.
+   */
+  private updateBounty(): boolean {
+    const p = this.player;
+    if (!season.done.includes('barrier') || season.done.includes('free-route')) return false;
+    if (!this.bountyNext) this.bountyNext = this.now + 180 + Math.random() * 120;
+    if (this.now < this.bountyNext || this.atm.inside || this.ride || p.cruising || this.stationNear(BOUNTY_FAR)) return false;
+    this.bountyNext = this.now + 180 + Math.random() * 180;
+    const run = 900 + Math.floor(Math.random() * 1000);
+    this.control = { run, t0: this.now, centre: p.pos.clone(), post: BOUNTY, alarmed: true };
+    const n = 2 + (notorietyOf(season) >= RUTES.notoriety.stop ? 1 : 0);
+    for (let k = 0; k < n; k++) {
+      const at = p.pos.clone().add(new THREE.Vector3(Math.random() - 0.5, (Math.random() - 0.5) * 0.4, Math.random() - 0.5).setLength(1100));
+      this.spawn(k % 2 ? 'guard-sentry' : 'guard-chaser', BOUNTY, run, 'attack', at);
+    }
+    this.radio.say(['hunter-bounty', 'vet-bounty'], true);
+    this.so.alarm();
+    this.banner(t('ui.game.control.bounty'), 3);
+    return true;
   }
 
   /** Si hi ha un altre control més a prop que el d'ara (`post`, a `d` metres), i prou a prop perquè surti. */

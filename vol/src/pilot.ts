@@ -222,6 +222,8 @@ export class Pilot {
     }
     if ('arrived' in c) {
       const s = v.mover(c.arrived);
+      // (una de la Kessel, la gavarra: seguir-la pel darrere, fora de la llanterna)
+      if (s && s.equip === 'draga') return { k: 'go', pos: s.pos.clone().addScaledVector(s.forward(), -900) };
       return s ? { k: 'escort', ship: s } : { k: 'wait' };
     }
     if ('surface' in c || 'landSurface' in c) {

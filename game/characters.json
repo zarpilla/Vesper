@@ -64,5 +64,8 @@
   },
   "port": {
     "color": "#e8e4dc"
+  },
+  "hunter": {
+    "color": "#e0a03a"
   }
 }

@@ -26,7 +26,7 @@ export const KESSEL_SHIPS = ['guard', 'guard-sentry', 'guard-chaser', 'guard-lea
 /** Els models de les coses de la missió que el joc sap posar (`MissionObject.model`, `Target.model`). */
 export const OBJECT_MODELS = ['capsule', 'tank', 'depot', 'strongbox', 'sis', 'lammergeier-wreck', 'rorqual-wreck', 'tresorer'];
 /** Les màquines de la Kessel que es poden destruir (`Target.model`): mai persones ni naus amb gent. */
-export const TARGET_MODELS = ['antenna', 'bomb'];
+export const TARGET_MODELS = ['antenna', 'bomb', 'generator'];
 
 // ─── Els textos ─────────────────────────────────────────────────────────────
 

@@ -59,8 +59,13 @@ export type Cond =
   | { hull: number }
   /** Una nau de la fase (`Phase.movers`) ha arribat al final de la seva ruta. */
   | { arrived: string }
-  /** Una patrulla ha vist una nau de la fase (la Mula que escortes). */
+  /**
+   * Una patrulla ha vist una nau de la fase (la Mula que escortes). Si la nau és de la Kessel i vigila (`Mover.watch`:
+   * la gavarra que segueixes), és ella que ha vist la jugadora.
+   */
   | { spotted: string }
+  /** La jugadora és a menys de `distance` metres d'una nau de la fase (per seguir-la sense perdre-la). */
+  | { near: string; distance: number }
   /** Les peces d'un grup que se n'han endut (`Phase.drift`): almenys `atLeast`. */
   | { lost: string; atLeast: number }
   | { all: Cond[] }
@@ -90,7 +95,9 @@ export type Effect =
    * Temporada 2: la jugadora deixa la nau que pilota (se'n torna a la Fira) i puja a la de l'objecte `board` (un model
    * de nau, quiet: el Tresorer a la Comptadoria), que des d'ara és seva i la pilota.
    */
-  | { board: string };
+  | { board: string }
+  /** Temporada 2: la Kessel et coneix més (o menys): suma a la notorietat (vegeu rutes.ts). */
+  | { notoriety: number };
 
 /** Una nau que fa una ruta sola durant la fase (vegeu `MoverBrain`). */
 export interface Mover {
@@ -104,6 +111,11 @@ export interface Mover {
   throttle: number;
   /** Qui la pilota (el nom de la ràdio i del HUD: un personatge). */
   pilot?: string;
+  /**
+   * Temporada 2: una nau de la Kessel que vigila (la gavarra de glaç): porta la llanterna (el con de la vista, `watch`
+   * vegades el d'una guarda) i de tant en tant mira enrere. Si veu la jugadora, `spotted`.
+   */
+  watch?: number;
 }
 
 export interface Wave {
@@ -452,6 +464,8 @@ export interface MissionHost {
   hide(object: string): void;
   arrived(mover: string): boolean;
   spotted(mover: string): boolean;
+  /** A quants metres és la jugadora d'una nau de la fase (Infinity si no hi és). */
+  moverDistance(mover: string): number;
   piecesLost(group: string): number;
   /** Comencen les naus de la fase (i se'n van les d'abans). */
   movers(ms: Mover[]): void;
@@ -468,6 +482,7 @@ export interface MissionHost {
   alarmed(): boolean;
   /** Puja a la nau de l'objecte (vegeu l'efecte `board`). */
   board(object: string): void;
+  notoriety(k: number): void;
   /** Ensenya la decisió; crida `tria(i)` quan s'ha triat. */
   choice(t: Choice, choice: (i: number) => void): void;
 }
@@ -624,6 +639,7 @@ export class MissionRunner {
       else if ('cargo' in e) this.host.cargo(e.cargo);
       else if ('tithe' in e) this.host.tithe(e.tithe);
       else if ('board' in e) this.host.board(e.board);
+      else if ('notoriety' in e) this.host.notoriety(e.notoriety);
     }
   }
 
@@ -676,6 +692,7 @@ export class MissionRunner {
     if ('hull' in c) return this.host.hull() < c.hull;
     if ('arrived' in c) return this.host.arrived(c.arrived);
     if ('spotted' in c) return this.host.spotted(c.spotted);
+    if ('near' in c) return this.host.moverDistance(c.near) < c.distance;
     if ('lost' in c) return this.host.piecesLost(c.lost) >= c.atLeast;
     if ('state' in c) {
       const v = this.host.state(c.state);

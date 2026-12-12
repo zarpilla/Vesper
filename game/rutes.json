@@ -8,7 +8,8 @@
       "path": [[-4220, 2200, 18380], [-15016, 1050, 26452], [-37579, -1067, 35704]],
       "speed": 2500,
       "every": 5,
-      "spotted": 3000
+      "spotted": 3000,
+      "free": ["free-route"]
     },
     {
       "id": "corridor-ferrum",
@@ -16,7 +17,8 @@
       "path": [[3426, 2589, 11616], [-1062, 282, 767]],
       "speed": 2500,
       "every": 5,
-      "spotted": 3000
+      "spotted": 3000,
+      "free": ["barrier", "free-route"]
     },
     {
       "id": "corridor-rovell",
@@ -24,7 +26,8 @@
       "path": [[-4490, -281, 959], [-23959, 0, 16010], [-38443, -1384, 34488]],
       "speed": 2500,
       "every": 5,
-      "spotted": 3000
+      "spotted": 3000,
+      "free": ["free-route"]
     }
   ],
   "fogs": [

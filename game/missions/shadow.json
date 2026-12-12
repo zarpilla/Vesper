@@ -1,0 +1,214 @@
+{
+  "id": "shadow",
+  "season": "toll",
+  "number": 16,
+  "type": "story",
+  "station": "fira",
+  "family": "stealth",
+  "meet": "shadow-hide",
+  "call": [
+    "vet-sh-call"
+  ],
+  "presentation": {
+    "place": "draga-aqua",
+    "size": 1200
+  },
+  "start": {
+    "place": "shadow-hide",
+    "facing": "draga-aqua",
+    "radio": [
+      "vet-sh-hello",
+      "iri-sh-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "shadow-hide",
+  "difficulty": 4,
+  "phases": [
+    {
+      "id": "wait",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "draga-aqua-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 7,
+          "radio": [
+            "vet-sh-barge"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "iri-sh-seen"
+        ],
+        "backTo": "wait"
+      },
+      "doneWhen": {
+        "time": 18
+      }
+    },
+    {
+      "id": "follow",
+      "movers": [
+        {
+          "id": "barge",
+          "ship": "siphon",
+          "team": "draga",
+          "route": "barge-run",
+          "throttle": 0.6,
+          "watch": 2
+        }
+      ],
+      "during": [
+        {
+          "at": 3,
+          "radio": [
+            "vet-sh-behind"
+          ],
+          "once": true
+        },
+        {
+          "at": 40,
+          "radio": [
+            "iri-sh-where"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "spotted": "barge"
+          },
+          {
+            "not": {
+              "near": "barge",
+              "distance": 2000
+            }
+          },
+          {
+            "alarm": true
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "vet-sh-lost"
+        ],
+        "backTo": "wait"
+      },
+      "doneWhen": {
+        "arrived": "barge"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-sh-corridor",
+            "iri-sh-listen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "aqua-mouth-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "when": {
+            "measure": "aqua-mouth-listen",
+            "seconds": 3
+          },
+          "radio": [
+            "kessel-sh-1",
+            "kessel-sh-2"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "aqua-mouth-listen",
+            "seconds": 12
+          },
+          "radio": [
+            "kessel-sh-3",
+            "kessel-sh-4"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "iri-sh-seen"
+        ],
+        "backTo": "listen"
+      },
+      "doneWhen": {
+        "measure": "aqua-mouth-listen",
+        "seconds": 22
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-sh-triple",
+            "iri-sh-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "doneWhen": {
+        "zone": "fira-near",
+        "who": "player"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-sh-welcome",
+        "iri-sh-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 4
+      }
+    }
+  ]
+}

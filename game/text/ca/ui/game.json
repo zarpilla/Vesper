@@ -165,7 +165,8 @@
     "stopCruise": "Control de la Kessel!",
     "banner": "Control de la Kessel",
     "captured": "La Kessel s'ha quedat {ship}, la teva nau (amb els mòduls). La Confraria t'ha portat {station}{gull}. La recuperes quan acabis una missió.",
-    "capturedGull": ", amb una Bessona"
+    "capturedGull": ", amb una Bessona",
+    "bounty": "Caçadors de recompenses!"
   },
   "cruise": {
     "notNow": "Ara no",
@@ -385,7 +386,8 @@
     "ridingGate": "Corredor · {v} m/s · massa a prop de la barrera per sortir-ne",
     "home": "La barrera et deixa passar: amb una nau de la Kessel, ets de casa",
     "found": "Contraban a l'escàner: te'n prenen {n} · delme: {tithe} · notorietat amb la Kessel: {noto}",
-    "stopped": "La Kessel et coneix: t'aturen a la barrera. Fuig!"
+    "stopped": "La Kessel et coneix: t'aturen a la barrera. Fuig!",
+    "free": "La barrera és apagada: passes de franc"
   },
   "comet": {
     "noHold": "La Cua · per recollir-ne el glaç, cal una nau amb bodega",

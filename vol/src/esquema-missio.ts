@@ -48,6 +48,7 @@ export const Cond: z.ZodType<CondJson> = z.lazy(() =>
     o({ alarm: z.literal(true) }),
     o({ arrived: id }),
     o({ spotted: id }),
+    o({ near: id, distance: z.number().positive() }),
     o({ lost: id, atLeast: z.number().int().positive() }),
     o({ all: z.array(Cond).min(1) }),
     o({ any: z.array(Cond).min(1) }),
@@ -66,10 +67,11 @@ export const Effect = z.union([
   o({ cargo: z.record(z.string(), z.number().int().positive()) }),
   o({ tithe: z.number().int().min(2) }),
   o({ board: id }),
+  o({ notoriety: z.number().int() }),
 ]);
 const effects = z.array(Effect);
 
-const Mover = o({ id, ship: id, team: z.enum(['junta', 'draga']), route: id, throttle: z.number().min(0).max(1), pilot: id.optional() });
+const Mover = o({ id, ship: id, team: z.enum(['junta', 'draga']), route: id, throttle: z.number().min(0).max(1), pilot: id.optional(), watch: z.number().positive().optional() });
 
 const Wave = o({
   at: secs,

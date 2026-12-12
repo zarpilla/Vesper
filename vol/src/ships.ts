@@ -1232,5 +1232,29 @@ export function objectModel(name: string): THREE.Group {
     light.name = 'eye';
     g.add(light);
   }
+  if (name === 'generator') {
+    // Un generador de la barrera d'un peatge (temporada 2): un bloc granat amb aletes, una bobina que brilla i un cable.
+    const red = flat('#5c1c27'), dark = flat('#2e2850'), steel = flat('#8a8296');
+    const body = new THREE.Mesh(new THREE.BoxGeometry(12, 10, 12), red);
+    g.add(body);
+    for (const x of [-5, -2.5, 0, 2.5, 5]) {
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(0.5, 11, 14), dark);
+      fin.position.x = x;
+      g.add(fin);
+    }
+    const coil = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.5, 8, 14), steel);
+    coil.position.y = 9;
+    g.add(coil);
+    for (const y of [6.5, 9, 11.5]) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(3.8, 0.45, 6, 18), new THREE.MeshBasicMaterial({ color: '#ff6a5a' }));
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = y;
+      g.add(ring);
+    }
+    const light = glowSprite('#ff8a6a', 9);
+    light.position.y = 14;
+    light.name = 'eye';
+    g.add(light);
+  }
   return g;
 }
