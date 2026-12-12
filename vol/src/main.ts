@@ -6,7 +6,8 @@
  *
  * Amb `?mission=<id>` es prova una missió sola, sense el viatge.
  */
-import { cargoLoad, loadCargo, takeTithe } from './comerc';
+import { boxes, cargoLoad, cargoOf, holdOf, loadCargo, takeTithe } from './comerc';
+import { RUTES, Rutes, weeksNow, type Corridor } from './rutes';
 import './style.css';
 // Primer de tot: el formulari d'informe ha de veure les tecles abans que el joc (i els errors des del principi).
 import { obreInforme, preparaInforme } from './informe';
@@ -341,6 +342,8 @@ class Game {
   readonly input: Input;
   readonly map = new SystemMap();
   readonly radar = new Radar();
+  /** Els corredors de la Kessel, la Boira i la Cua (temporada 2: vegeu rutes.ts). */
+  readonly rutes = new Rutes();
   readonly player: Ship;
   readonly ships: Ship[] = [];
   readonly bots = new Map<string, Bot>();
@@ -497,6 +500,7 @@ class Game {
     this.effects = new Effects(this.world.scene);
     this.input = new Input($('game'), { base: $('tbase'), knob: $('tknob'), boost: $('tboost'), act: $('tact'), cruise: $('tcruise'), map: $('tmap'), sting: $('tsting'), strafe: $('tstrafe'), strafeKnob: $('tsknob'), flight: $('tflight'), gas: $('tgas'), gasFill: $('tgasfill') });
 
+    this.world.scene.add(this.rutes.group);
     for (const lh of this.lighthouses) {
       this.world.scene.add(lh.group);
       this.world.rocks.push(lh.collider);
@@ -942,6 +946,151 @@ class Game {
 
   private leavingMother = -Infinity;
 
+  // ─── Els corredors, la Boira i la Cua (temporada 2: vegeu rutes.ts) ───────────────
+
+  /** El raig d'un corredor de la Kessel que t'estira: on ets (metres des del peatge), cap on vas i a quina velocitat. */
+  private ride: { c: Corridor; s: number; dir: 1 | -1; v: number; paid: boolean; off: THREE.Vector3 } | null = null;
+  /** Quan t'han tret d'un corredor (no t'hi torna a agafar de seguida). */
+  private rideOut = -Infinity;
+  private static readonly RIDE_GRAB = 45;
+  /** A quants metres del peatge (dins del raig) és la barrera: si hi passes, pagues. */
+  private static readonly RIDE_GATE = 450;
+
+  /** Vol lliure a la temporada 2: hi ha corredors, boira i estel. */
+  private get routesOn(): boolean {
+    return this.rutes.group.visible && !this.sim && !this.mission && this.state === 'game' && this.player.alive && !this.landed && !this.atm.inside;
+  }
+
+  private banner(text: string, s = 2.5) {
+    this.hud.banner(text);
+    this.bannerFins = this.now + s;
+  }
+
+  /** Entra al raig d'un corredor (si hi vas de cara) i t'hi porta fins a l'altra punta. */
+  private updateRide(dt: number) {
+    const p = this.player;
+    const r = this.ride;
+    if (!r) {
+      if (!this.routesOn || this.now - this.rideOut < 3 || p.speed < 20) return;
+      for (const c of this.rutes.corridors) {
+        const n = c.nearest(p.pos);
+        if (n.d > Game.RIDE_GRAB) continue;
+        const along = p.vel.dot(c.dirAt(n.s));
+        if (Math.abs(along) < p.speed * 0.7) continue;
+        const dir = along > 0 ? 1 : -1;
+        // (a les puntes, cap enfora: ja en surts)
+        if ((dir > 0 && n.s > c.length - 300) || (dir < 0 && n.s < 300)) continue;
+        this.stopCruise(null);
+        const gate = n.s < Game.RIDE_GATE;
+        // T'hi coles a prop de la barrera (sense passar-hi): et veuen.
+        if (!gate && n.s < c.def.spotted && dir > 0 && p.stealth < 0.4) {
+          this.rideOut = this.now;
+          p.vel.addScaledVector(c.dirAt(n.s), -p.speed * 0.6);
+          this.banner(t('ui.game.corridor.spotted'), 3);
+          this.so.alarm();
+          return;
+        }
+        this.ride = { c, s: n.s, dir, v: p.speed, paid: false, off: p.pos.clone().sub(c.at(n.s)) };
+        this.banner(t('ui.game.corridor.in'), 2);
+        this.so.cruise(true);
+        if (gate) this.payToll(this.ride);
+        return;
+      }
+      return;
+    }
+    if (!this.routesOn) return this.leaveRide(null);
+    const c = r.c;
+    // Acceleració fins a la velocitat del corredor, i frenada abans de la punta (en surts a 150 m/s).
+    const left = r.dir > 0 ? c.length - r.s : r.s;
+    r.v = Math.min(c.def.speed, r.v + 700 * dt, Math.sqrt(2 * 500 * Math.max(0, left)) + 150);
+    r.s += r.dir * r.v * dt;
+    const dir = c.dirAt(r.s).multiplyScalar(r.dir);
+    // (al raig, i el que t'en separaves en entrar-hi es fon a poc a poc)
+    r.off.multiplyScalar(Math.exp(-dt * 2));
+    p.obj.position.copy(c.at(r.s)).add(r.off);
+    p.vel.copy(dir).multiplyScalar(r.v);
+    p.speed = r.v;
+    const look = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), dir, new THREE.Vector3(0, 1, 0)));
+    p.obj.quaternion.slerp(look, Math.min(1, dt * 2.5));
+    p.obj.updateMatrixWorld();
+    this.input.throttle = 0.3;
+    // (cap al peatge, pagues a la barrera)
+    if (r.dir < 0 && !r.paid && r.s < Game.RIDE_GATE) this.payToll(r);
+    if (left < 25) this.leaveRide(t('ui.game.corridor.end'));
+  }
+
+  private leaveRide(text: string | null) {
+    const r = this.ride, p = this.player;
+    if (!r) return;
+    this.ride = null;
+    this.rideOut = this.now;
+    this.so.cruise(false);
+    p.speed = Math.min(p.speed, Math.max(150, p.spec.boostSpeed));
+    p.vel.setLength(p.speed);
+    if (text) this.banner(text, 2.5);
+  }
+
+  /** La barrera: el delme de la càrrega (1 de cada `every` caixes), i l'escàner. */
+  private payToll(r: NonNullable<typeof this.ride>) {
+    r.paid = true;
+    const ship = activeShip(season);
+    const n = takeTithe(ship, r.c.def.every);
+    this.so.scan(1);
+    this.banner(n ? t('ui.game.corridor.tithe', { n }) : t('ui.game.corridor.nothing'), 3);
+    saveSeasonFlag();
+  }
+
+  /** Dins del raig: a quina velocitat vas, i com en surts (no a tocar de la barrera, que et veurien). */
+  private rideWarning(active: boolean): string | null {
+    const r = this.ride!;
+    const near = r.s < r.c.def.spotted && !r.paid;
+    if (active && !near) {
+      this.leaveRide(t('ui.game.corridor.left'));
+      return null;
+    }
+    return t(near ? 'ui.game.corridor.ridingGate' : 'ui.game.corridor.riding', { v: Math.round(r.v), how: this.how });
+  }
+
+  /** Quant ets dins de la Boira (0..1): el radar no hi veu, i les guardes tampoc no et veuen de lluny. */
+  private fogNow = 0;
+
+  /** La Cua: no s'hi pot entrar (el cap és de glaç dur), i a la cua s'hi recull glaç (amb bodega). */
+  private cometK = 0;
+  private cometWarning(dt: number, active: boolean): string | null {
+    void active;
+    if (!this.routesOn) return null;
+    const p = this.player;
+    for (const c of this.rutes.comets) {
+      const d = p.pos.distanceTo(c.pos);
+      const r = c.def.radius * 1.25 + p.spec.radius;
+      if (d < r) {
+        p.obj.position.copy(c.pos).addScaledVector(p.pos.clone().sub(c.pos).normalize(), r);
+        p.speed *= 0.3;
+        p.vel.multiplyScalar(-0.3);
+      }
+      const k = c.inTail(p.pos);
+      if (k === null) continue;
+      const ship = activeShip(season), hold = holdOf(ship);
+      if (hold <= 0) return t('ui.game.comet.noHold');
+      const week = Math.floor(weeksNow());
+      const cs = season.comet?.week === week ? season.comet : (season.comet = { week, taken: 0 });
+      if (cs.taken >= c.def.perWeek) return t('ui.game.comet.empty');
+      if (boxes(ship) >= hold) return t('ui.game.comet.full');
+      if (p.speed > 120) return t('ui.game.comet.slow');
+      this.cometK += dt;
+      if (this.cometK >= c.def.every) {
+        this.cometK = 0;
+        const cargo = cargoOf(ship);
+        cargo['ice'] = (cargo['ice'] ?? 0) + 1;
+        cs.taken++;
+            this.so.piece();
+        saveSeasonFlag();
+      }
+      return t('ui.game.comet.taking', { n: cargoOf(ship)['ice'] ?? 0, pct: Math.round((this.cometK / c.def.every) * 100) });
+    }
+    return null;
+  }
+
   private removeMothership() {
     const m = this.mothership;
     if (!m) return;
@@ -1188,6 +1337,7 @@ class Game {
    */
   private worldTargetsState(less?: Mission) {
     this.world.setStage(stageDone());
+    this.rutes.group.visible = !TEST && season.done.includes(RUTES.from);
     this.world.rainState(TEST ? [] : season.done);
     for (const m of MISSIONS) {
       if (m === less) continue;
@@ -2801,6 +2951,13 @@ class Game {
       // Les altres naus tampoc no travessen l'estació ni la Draga.
       if (s !== p) for (const so of this.world.solids) if (so.push(s.pos, s.spec.radius)) s.speed *= 0.9;
     }
+    this.updateRide(dt);
+    this.rutes.update(dt);
+    // La Boira: a dins, el radar no hi veu, i les guardes et veuen de molt més a prop.
+    const fog = this.rutes.fogDepth(p.pos);
+    if (fog > 0.5 !== this.fogNow > 0.5 && p.alive) this.banner(t(fog > 0.5 ? 'ui.game.fog.in' : 'ui.game.fog.out'), 2.5);
+    this.fogNow = fog;
+    p.stealth = Math.max(this.extras.stealth, fog * 0.95);
     this.separate();
     this.lookAtMovers(dt);
     // El corrent de la Draga s'endú les peces de la fase.
@@ -3061,7 +3218,7 @@ class Game {
     }
     const at = findCond(fq, 'land');
     const atl = at ? this.world.places[at.land] : undefined;
-    const moor = approachWarning ? null : (this.mooring(f.interact) ?? this.carrierPrompt(f.interact));
+    const moor = this.ride ? this.rideWarning(f.interact) : approachWarning ? null : (this.mooring(f.interact) ?? this.carrierPrompt(f.interact) ?? this.cometWarning(dt, f.interact));
     // (aterrada al costat d'una feina, p. ex. la vàlvula mestra des de la plataforma de l'hangar: mana la feina)
     if (approachWarning && !(work && this.landed)) warning = approachWarning;
     else if (work) warning = work;
@@ -3855,7 +4012,8 @@ class Game {
     const p = this.player, n = activeShip(season);
     if (!this.waterOn()) return this.hud.waterBar(null);
     // (dins l'atmosfera no gasta: hi ets a tocar d'Alena, i des d'allà no et pot venir a buscar la Cantimplora)
-    if (p.alive && !this.landed && p.speed > 0.5 && !this.atm.inside) {
+    // (al raig d'un corredor no gastes: t'estira la Kessel)
+    if (p.alive && !this.landed && p.speed > 0.5 && !this.atm.inside && !this.ride) {
       // (el turbo i el creuer gasten més per km: anar de pressa costa, tasca 1098)
       const fast = (p.cruising ? ECONOMY.cruise : p.controls.boost ? ECONOMY.boost : 1) * (p.assist || p.cruising ? 1 : FREE_BURN);
       const k = burn(season, n, p.speed * dt, (this.mission?.current?.load ?? 1) * cargoLoad(n) * fast);
@@ -5204,9 +5362,9 @@ class Game {
     $('crew-vet')?.classList.toggle('charging', this.vetCharging);
     if (!this.draw) return;
     if (!TEST) for (const m of season.marks ?? []) if (m.id !== season.markGo) points.push({ pos: new THREE.Vector3(m.x, p.pos.y, m.z), color: '#9fd8ff' });
-    this.radar.draw(this.world, p, points, destination?.pos ?? null);
+    this.radar.draw(this.world, p, points, destination?.pos ?? null, this.fogNow > 0.5);
     const title = this.missionDef ? missionName(this.missionDef) : this.trip ? t('ui.game.map.trip', { mission: missionName(this.trip) }) : t('ui.game.map.free');
-    this.map.draw({ world: this.world, player: p, destination, zone: this.objectiveZone(), points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints())], title, time: this.now, stations: TEST ? [] : this.mapStations(null), marks: TEST ? [] : this.mapMarks(), ...(TEST ? {} : this.mapFinds()) });
+    this.map.draw({ world: this.world, player: p, destination, zone: this.objectiveZone(), points: [...points.filter((x) => x.label), ...(TEST ? [] : this.mapFleetPoints()), ...this.routePoints()], title, time: this.now, stations: TEST ? [] : this.mapStations(null), marks: TEST ? [] : this.mapMarks(), ...(TEST ? {} : this.mapFinds()) });
   }
 
   /**
@@ -5344,6 +5502,16 @@ class Game {
     this.hud.banner(t('ui.game.mark.arrived', { name: m.name }));
     this.bannerFins = this.now + 2.5;
     this.restoreObjective();
+  }
+
+  /** Al mapa: les puntes dels corredors, la Boira i la Cua (temporada 2). */
+  private routePoints(): MapPoint[] {
+    if (!this.rutes.group.visible) return [];
+    const out: MapPoint[] = [];
+    for (const c of this.rutes.corridors) for (const e of [c.pts[0]!, c.pts[c.pts.length - 1]!]) out.push({ pos: e, color: '#ff6a55', label: t('ui.game.routes.corridor') });
+    for (const f of this.rutes.fogs) out.push({ pos: f.centre, color: '#c9d4e4', label: t('ui.game.routes.fog') });
+    for (const c of this.rutes.comets) out.push({ pos: c.pos, color: '#bfe4ff', label: t('ui.game.routes.comet') });
+    return out;
   }
 
   private mapFleetPoints(): MapPoint[] {

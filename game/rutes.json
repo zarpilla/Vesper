@@ -1,0 +1,31 @@
+{
+  "_": "Temporada 2: el que hi ha a l'espai entre Terra-2 i Aqua, a més dels llocs (vegeu vol/src/rutes.ts). Els corredors de la Kessel: un raig entre el peatge (el primer punt) i l'altra punta, que t'estira a `speed` m/s; a la barrera et quiten 1 de cada `every` caixes, i si t'hi coles a menys de `spotted` metres de la barrera, et veuen i et treuen. La Boira: un núvol de pols de glaç on el radar no hi veu res (ni el teu ni el de les guardes). La Cua: un estel que fa la volta en `period` setmanes (de veritat): cada setmana és en un altre lloc; a la cua s'hi recull glaç (`ice`, fins a `perWeek` caixes cada setmana, una cada `every` segons).",
+  "from": "maw",
+  "corridors": [
+    {
+      "id": "corridor-aqua",
+      "toll": "toll-aqua",
+      "path": [[-4220, 2200, 18380], [-15016, 1050, 26452], [-37579, -1067, 35704]],
+      "speed": 2500,
+      "every": 5,
+      "spotted": 3000
+    }
+  ],
+  "fogs": [
+    { "id": "boira", "pos": [-29423, 300, 25271], "radius": 2800 }
+  ],
+  "comets": [
+    {
+      "id": "cua",
+      "centre": [-24000, 1500, 18000],
+      "a": 18000,
+      "b": 20000,
+      "lift": 3500,
+      "period": 8,
+      "radius": 140,
+      "tail": 3200,
+      "every": 3,
+      "perWeek": 12
+    }
+  ]
+}

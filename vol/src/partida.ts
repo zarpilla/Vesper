@@ -209,6 +209,8 @@ export interface Season {
   markets?: Record<string, { stock: Record<string, number>; at: number }>;
   /** On has deixat la Cantimplora quieta a l'espai, quan n'has sortit amb la nau de bord (vegeu `ADRIFT`). */
   mothership?: { pos: [number, number, number]; look: [number, number, number] } | null;
+  /** El glaç recollit a la cua de la Cua aquesta setmana (de veritat: vegeu rutes.ts). */
+  comet?: { week: number; taken: number };
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */

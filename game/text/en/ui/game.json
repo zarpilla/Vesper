@@ -368,5 +368,32 @@
     "out": "{how} to fly out in {ship} (the Canteen stays here)",
     "back": "The Canteen · {how} to go back aboard with {ship}",
     "backBrake": "The Canteen · brake to go back aboard (below 10)"
+  },
+  "corridor": {
+    "in": "Kessel corridor",
+    "end": "End of the corridor",
+    "left": "You've left the corridor",
+    "spotted": "They saw you sneak into the corridor: you're thrown out of the beam",
+    "tithe": "Toll: Kessel kept {n} crates from your hold",
+    "nothing": "Toll: your hold is empty, they take nothing",
+    "riding": "Corridor · {v} m/s · {how} to get out",
+    "ridingGate": "Corridor · {v} m/s · too close to the barrier to get out"
+  },
+  "comet": {
+    "noHold": "The Tail · you need a ship with a hold to gather its ice",
+    "empty": "The Tail · there's no ice left within reach this week",
+    "full": "The Tail · your hold is full",
+    "slow": "The Tail · slowly (below 120) to gather ice",
+    "taking": "The Tail · gathering ice: {n} crates · {pct}%"
+  },
+  "fog": {
+    "in": "The Haze: the radar sees nothing",
+    "out": "Out of the Haze",
+    "radar": "no signal"
+  },
+  "routes": {
+    "corridor": "Kessel corridor",
+    "fog": "The Haze",
+    "comet": "The Tail"
   }
 }

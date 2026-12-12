@@ -743,7 +743,8 @@ export class Radar {
   private readonly inv = new THREE.Quaternion();
   private readonly l = new THREE.Vector3();
 
-  draw(world: World, player: Ship, points: MapPoint[], destination: THREE.Vector3 | null) {
+  /** `blind`: dins de la Boira, el radar no hi veu res (només soroll). */
+  draw(world: World, player: Ship, points: MapPoint[], destination: THREE.Vector3 | null, blind = false) {
     const cv = this.cv;
     const dpr = Math.min(devicePixelRatio, 2);
     const S = cv.clientWidth;
@@ -764,6 +765,18 @@ export class Radar {
       g.beginPath();
       g.arc(c, c, R * f, 0, Math.PI * 2);
       g.stroke();
+    }
+    if (blind) {
+      g.fillStyle = 'rgba(201, 212, 228, 0.35)';
+      for (let i = 0; i < 140; i++) {
+        const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * R;
+        g.fillRect(c + Math.cos(a) * r, c + Math.sin(a) * r, 1.5, 1.5);
+      }
+      g.fillStyle = 'rgba(201, 212, 228, 0.8)';
+      g.font = '600 11px system-ui, sans-serif';
+      g.textAlign = 'center';
+      g.fillText(t('ui.game.fog.radar'), c, c + 4);
+      return;
     }
     this.inv.copy(player.obj.quaternion).invert();
     const proj = (p: THREE.Vector3) => {

@@ -368,5 +368,32 @@
     "out": "{how} per sortir amb {ship} (la Cantimplora es queda aquí)",
     "back": "La Cantimplora · {how} per tornar a bord amb {ship}",
     "backBrake": "La Cantimplora · frena per tornar a bord (menys de 10)"
+  },
+  "corridor": {
+    "in": "Corredor de la Kessel",
+    "end": "Fi del corredor",
+    "left": "Has sortit del corredor",
+    "spotted": "T'han vist colar-te al corredor: et treuen del raig",
+    "tithe": "Peatge: la Kessel s'ha quedat {n} caixes de la bodega",
+    "nothing": "Peatge: la bodega és buida, no et prenen res",
+    "riding": "Corredor · {v} m/s · {how} per sortir-ne",
+    "ridingGate": "Corredor · {v} m/s · massa a prop de la barrera per sortir-ne"
+  },
+  "comet": {
+    "noHold": "La Cua · per recollir-ne el glaç, cal una nau amb bodega",
+    "empty": "La Cua · aquesta setmana ja no en queda, de glaç a l'abast",
+    "full": "La Cua · la bodega és plena",
+    "slow": "La Cua · a poc a poc (menys de 120) per recollir glaç",
+    "taking": "La Cua · recollint glaç: {n} caixes · {pct} %"
+  },
+  "fog": {
+    "in": "La Boira: el radar no hi veu res",
+    "out": "Fora de la Boira",
+    "radar": "sense senyal"
+  },
+  "routes": {
+    "corridor": "Corredor de la Kessel",
+    "fog": "La Boira",
+    "comet": "La Cua"
   }
 }
