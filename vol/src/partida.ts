@@ -5,6 +5,7 @@
  */
 import { CLASSES, STATIONS, licenseClosed, licenseSims, whyNot } from './flota';
 import type { OwnShip } from './flota';
+import { SEASON_KEY, desa } from './compte';
 import type { Mission } from './mission';
 import type { ObjectiveState } from './objectius';
 import type { Water } from './aigua';
@@ -211,8 +212,6 @@ for (const f of Object.values(import.meta.glob('../../game/threads/*.json', { ea
 
 export type Medal = 'gold' | 'silver' | 'bronze';
 
-export const SEASON_KEY = 'vesper.season';
-
 export function loadSeason(): Season {
   let raw: Partial<Season> = {};
   try {
@@ -234,11 +233,7 @@ export function loadSeason(): Season {
 }
 
 export function saveSeason(tp: Season) {
-  try {
-    localStorage.setItem(SEASON_KEY, JSON.stringify(tp));
-  } catch {
-    /* sense desar: no passa res */
-  }
+  desa(SEASON_KEY, tp);
 }
 
 export function activeShip(tp: Season): OwnShip {

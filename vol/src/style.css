@@ -658,3 +658,21 @@ body.presenting #hud, body.presenting #radio { visibility: hidden; }
   body.touch:has(#radio:not(.hidden)) #prompt { bottom: 96px; }
   body.touch #radio { top: auto; bottom: 12px; width: min(400px, calc(100vw - 520px)); padding: 6px 10px; font-size: 13px; }
 }
+
+/* El compte (compte-ui.ts) */
+#account { z-index: 48; }
+#account .card { width: min(480px, 100%); }
+#account .note { font-size: 14.5px; }
+.accountfield { display: grid; gap: 6px; margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+.accountfield input { width: 100%; font: 17px/1.45 'IBM Plex Sans', system-ui, sans-serif; color: var(--ink); background: rgba(7, 5, 26, 0.7); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; user-select: text; -webkit-user-select: text; }
+.accountfield input:focus-visible { outline: 2px solid var(--light); outline-offset: 1px; }
+.accountfield input[inputmode="numeric"] { letter-spacing: 0.3em; max-width: 12em; }
+#accountbody button:disabled { opacity: 0.5; cursor: default; }
+.accountwho { font: 600 17px 'IBM Plex Sans', sans-serif; overflow-wrap: anywhere; }
+.accountsave { display: grid; gap: 4px; width: 100%; text-align: left; font: 14px/1.4 'IBM Plex Sans', sans-serif; color: var(--muted); background: rgba(126, 240, 208, 0.06); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 0 0 10px; cursor: pointer; }
+.accountsave b { font-size: 16px; color: var(--ink); }
+.accountsave:hover, .accountsave:focus-visible { border-color: var(--light); background: rgba(126, 240, 208, 0.16); }
+#accountsay { min-height: 1.45em; margin: 10px 0 0; color: var(--light); }
+#accountsay.bad, .accountopen.warn { color: #ff9d8a; }
+#hgaccount .accountopen { padding: 0; min-height: 28px; font-size: 13px; }
+.go.danger { background: #ff9d8a; }

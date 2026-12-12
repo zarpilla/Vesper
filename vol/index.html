@@ -97,7 +97,7 @@
       <h2 id="menutitle"></h2>
       <p id="menusummary"></p>
       <div id="seats"></div>
-      <div class="buttons" id="menubuttons"><button class="go" id="go" type="button" data-t="ui.page.menu.go">Vola</button><button class="link" id="introvoice" type="button" data-t="ui.page.menu.intro">Mira la intro</button><button class="link hidden" id="finalvoice" type="button" data-t="ui.page.menu.final">Mira el final de la temporada</button><button class="link" id="restart" type="button" data-t="ui.page.menu.restart">Torna a començar la temporada</button><button class="link" id="reportmenu" type="button" data-t="ui.page.report.open">Informa d'un error o una idea</button></div>
+      <div class="buttons" id="menubuttons"><button class="go" id="go" type="button" data-t="ui.page.menu.go">Vola</button><button class="link" id="introvoice" type="button" data-t="ui.page.menu.intro">Mira la intro</button><button class="link hidden" id="finalvoice" type="button" data-t="ui.page.menu.final">Mira el final de la temporada</button><button class="link" id="restart" type="button" data-t="ui.page.menu.restart">Torna a començar la temporada</button><button class="link accountopen" id="accountmenu" type="button"></button><button class="link" id="reportmenu" type="button" data-t="ui.page.report.open">Informa d'un error o una idea</button></div>
       <details id="logmenu"><summary data-t="ui.page.menu.log">Diari de missions</summary><div id="log"></div></details>
       <div class="langs flight" role="group"><span data-t="ui.page.flight.label">Vol</span><div class="flightbtns"></div><p class="note flightnote"></p></div>
       <details id="ctrlmenu"><summary data-t="ui.page.menu.controls">Controls</summary><div class="controls" id="controls"></div></details>
@@ -181,6 +181,14 @@
       <p class="note" data-t="ui.page.report.privacy">S'envia el que escriguis, la captura si la deixes i dades tècniques de la partida (missió, posició, nau, navegador). El correu només serveix per avisar-te, i després s'esborra.</p>
       <p id="reportsay" role="status"></p>
       <div class="buttons"><button class="go" id="reportsend" type="button" data-t="ui.page.report.send">Envia</button><button class="link" id="reportcancel" type="button" data-t="ui.page.report.cancel">Cancel·la</button></div>
+    </div>
+  </div>
+
+  <div id="account" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="accounttitle">
+    <div class="card">
+      <h2 id="accounttitle"></h2>
+      <div id="accountbody"></div>
+      <p id="accountsay" role="status"></p>
     </div>
   </div>
 

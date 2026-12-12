@@ -86,6 +86,7 @@
     "seat": "{role}: <b>{who}</b>",
     "bot": "{name} (bot)",
     "confirmRestart": "Restart the season? You'll lose what you've done (your callsign, your decisions, your merit).",
+    "confirmRestartAccount": "Restart the season? You'll lose what you've done (your callsign, your decisions, your merit), in your account too.",
     "notebook": "In the notebook: {title}"
   },
   "lesson": {

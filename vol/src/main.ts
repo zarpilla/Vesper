@@ -9,6 +9,9 @@
 import './style.css';
 // Primer de tot: el formulari d'informe ha de veure les tecles abans que el joc (i els errors des del principi).
 import { obreInforme, preparaInforme } from './informe';
+// (i el compte: si n'hi ha, la partida es mira abans que el joc la llegeixi; també vol les tecles abans)
+import { SEASON_KEY, STATE_KEY, accountNow, desa } from './compte';
+import { prepareAccount } from './compte-ui';
 import { version } from '../package.json';
 import * as THREE from 'three';
 import { Effects, Weapons } from './combat';
@@ -31,7 +34,7 @@ import type { Target, Phase, MissionHost, Mission, Mover, Choice, Slot } from '.
 import { loadModels, release } from './models';
 import { Pilot } from './pilot';
 import { gridable, segmentHit } from './camgrid';
-import { MISSIONS, DAILY, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, theStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass, bestTimes } from './partida';
+import { MISSIONS, DAILY, missionText, MEDAL_NAME, SIMS, CORNERS, toStation, theStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass, bestTimes } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import type { Medal } from './partida';
@@ -106,8 +109,6 @@ const STATION_VOICE: Record<string, string> = { moll7: 'moll', rovell: 'control'
 const CONTROL_NEAR = 1300;
 const CONTROL_SEEN = 900;
 const CONTROL_LEAVE = 1900;
-/** El que la jugadora ha triat (l'indicatiu, què s'ha endut, què ha fet amb en Sis...): es guarda al navegador. */
-const STATE_KEY = 'vesper.state';
 const load = <T>(k: string, def: T): T => {
   try {
     return (JSON.parse(localStorage.getItem(k) ?? 'null') as T | null) ?? def;
@@ -115,15 +116,9 @@ const load = <T>(k: string, def: T): T => {
     return def;
   }
 };
-const save = (k: string, v: unknown) => {
-  try {
-    localStorage.setItem(k, JSON.stringify(v));
-  } catch {
-    /* sense desar: no passa res */
-  }
-};
+/** El que la jugadora ha triat (l'indicatiu, què s'ha endut, què ha fet amb en Sis...): es guarda al navegador. */
 const state: State = load<State>(STATE_KEY, {});
-const saveState = () => save(STATE_KEY, state);
+const saveState = () => desa(STATE_KEY, state);
 // Abans, l'indicatiu es guardava amb el text català; ara és una clau (el text és a states.json, per idiomes).
 const OLD_CALLSIGNS: Record<string, string> = { Bessona: 'twin', Espurna: 'spark', Rovell: 'rust' };
 if (typeof state.callsign === 'string' && OLD_CALLSIGNS[state.callsign]) state.callsign = OLD_CALLSIGNS[state.callsign]!;
@@ -2071,7 +2066,7 @@ class Game {
         location.search = keepLang('');
         return;
       }
-      if (!confirm(t('ui.game.menu.confirmRestart'))) return;
+      if (!confirm(t(accountNow().status === 'none' ? 'ui.game.menu.confirmRestart' : 'ui.game.menu.confirmRestartAccount'))) return;
       localStorage.removeItem(SEASON_KEY);
       localStorage.removeItem(STATE_KEY);
       location.reload();
@@ -2099,6 +2094,8 @@ class Game {
         return this.renderer.domElement;
       },
     });
+    // (dues partides diferents: es pregunta al menú i a l'hangar, mai en ple vol)
+    prepareAccount(() => !TEST && (this.state === 'menu' || this.hangar.isOpen));
     for (const id of ['reportpause', 'reportmenu']) $(id).addEventListener('click', () => obreInforme());
     $('tpause').addEventListener('pointerdown', (e) => {
       e.stopPropagation();

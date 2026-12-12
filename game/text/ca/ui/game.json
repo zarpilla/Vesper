@@ -86,6 +86,7 @@
     "seat": "{role}: <b>{who}</b>",
     "bot": "{name} (bot)",
     "confirmRestart": "Tornar a començar la temporada? Es perd el que has fet (l'indicatiu, les decisions, el mèrit).",
+    "confirmRestartAccount": "Tornar a començar la temporada? Es perd el que has fet (l'indicatiu, les decisions, el mèrit), també al teu compte.",
     "notebook": "Al quadern: {title}"
   },
   "lesson": {

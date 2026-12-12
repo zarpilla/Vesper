@@ -14,6 +14,7 @@
  * Al fons hi ha el render de l'estació per dins (game/hangars/), amb la nau en 3D al damunt, i a sota la ràdio de
  * l'estació (converses.ts), que parla quan passa alguna cosa.
  */
+import { accountButton } from './compte-ui';
 import { renderLocks } from './panys';
 import * as THREE from 'three';
 import type { Conversations } from './converses';
@@ -808,6 +809,7 @@ export class Hangar {
       });
       box.append(b);
     }
+    box.append(accountButton());
   }
 
   private render() {

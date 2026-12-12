@@ -31,6 +31,12 @@ quan acabis una missió.
 La partida es guarda al navegador (`vesper.season`: missions, flota, inventari, diari; vegeu
 [partida.ts](vol/src/partida.ts)). Amb `?mission=<id>` a l'adreça es prova una missió sola (els ids són en anglès: `sis`, `shipyard`, `maw`...).
 
+**El compte (opcional).** Amb un correu i un codi, la partida també es desa al compte de Mala Herba Soft i es continua des
+d'un altre navegador, o passant d'itch.io a la web ([compte.ts](vol/src/compte.ts), [compte-ui.ts](vol/src/compte-ui.ts)). El
+servei és el panell (`panell/src/saves.ts`, `/api/save/vesper`). Si han canviat totes dues partides, el joc pregunta quina
+es queda. **Quan una versió nova desi coses que les d'abans perdrien, cal apujar `FORMAT` a compte.ts** (la temporada 2: 2).
+En desenvolupament va al panell local (`localhost:8790`; `VITE_SAVE_URL` ho canvia), que escriu els codis a la consola.
+
 **Idiomes: català i anglès.** Els textos són a `game/text/<idioma>/` (cap text al codi: vegeu [text.ts](vol/src/text.ts)).
 L'idioma es tria al menú (es guarda a `vesper.lang`), o amb `?lang=en` / `?language=en` a l'adreça; si no, el del
 navegador, i si no és ni català ni anglès, l'anglès (el català, si el navegador és en castellà). Els noms anglesos

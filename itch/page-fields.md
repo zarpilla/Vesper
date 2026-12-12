@@ -44,5 +44,7 @@ Launch post: devlog-launch.html, with devlog-cover.png.
 - [ ] Pujar el ZIP com a esborrany i jugar-hi **dins la pàgina d'itch** (Chrome i Firefox, si es pot Safari): la partida
       es desa en tornar-hi, el ratolí apunta bé dins el marc, el comandament funciona i la pantalla completa va.
 - [ ] Enviar un informe de prova des d'itch («Report a bug or an idea») i comprovar que arriba al panell.
+- [ ] Dins la pàgina d'itch, entrar al compte amb un correu i obrir la mateixa partida a malaherbasoft.cat/vesper/ (el panell i la
+      ruta `/api/save/` de nginx han d'estar desplegats abans).
 - [ ] Comprovar al panell que les estadístiques d'aquesta partida surten amb origen `itch`.
 - [ ] Decidir si la web (malaherbasoft.cat/vesper/, ara «properament» i noindex) enllaça a itch el dia del llançament.

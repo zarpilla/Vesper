@@ -107,5 +107,73 @@
     }
   },
   "radioSkip": "Salta ⌫",
-  "radioSkipTitle": "Salta la línia (Retrocés, o B del comandament)"
+  "radioSkipTitle": "Salta la línia (Retrocés, o B del comandament)",
+  "account": {
+    "open": {
+      "fresh": "Ja tens compte? Entra-hi",
+      "none": "Desa la partida al teu compte",
+      "saved": "Partida desada al teu compte",
+      "saving": "Desant la partida…",
+      "offline": "Partida sense pujar al compte",
+      "conflict": "Tens dues partides: tria'n una",
+      "newer": "El compte té una partida més nova",
+      "out": "Torna a entrar al teu compte"
+    },
+    "title": "El teu compte",
+    "hint": "Escriu el teu correu i t'enviarem un codi. Amb el compte pots continuar la partida des d'un altre navegador o dispositiu, aquí o a itch.io. Si ja en tens, també hi entres així.",
+    "expired": "La sessió s'ha acabat. Torna a entrar per continuar desant la partida al compte.",
+    "email": "Correu",
+    "privacy": "És opcional: sense compte, la partida es desa en aquest navegador. Només guardem el correu i la partida, i ho pots esborrar quan vulguis.",
+    "sendCode": "Envia'm el codi",
+    "notNow": "Ara no",
+    "codeTitle": "Escriu el codi",
+    "code": "Codi de 6 xifres",
+    "codeSent": "L'hem enviat a {email}. Val 10 minuts. Si no el veus, mira el correu brossa.",
+    "confirm": "Confirma",
+    "again": "Torna'l a enviar",
+    "otherEmail": "Canvia el correu",
+    "close": "Tanca",
+    "leave": "Surt del compte",
+    "left": "Has sortit del compte. La partida continua en aquest navegador.",
+    "enterAgain": "Torna a entrar",
+    "export": "Baixa les teves dades",
+    "status": {
+      "none": "",
+      "saved": "La partida es desa sola. Última vegada: {when}",
+      "saving": "S'està desant la partida…",
+      "offline": "Ara no es pot connectar amb el compte. La partida es desa en aquest navegador, i hi pujarà quan es pugui.",
+      "conflict": "",
+      "newer": "La partida del teu compte és d'una versió més nova de Vesper. Aquí es pot jugar, però no es desarà al compte. Recarrega la pàgina, o continua-la a malaherbasoft.cat.",
+      "out": "La sessió s'ha acabat. La partida es desa en aquest navegador."
+    },
+    "conflict": {
+      "title": "Amb quina partida continues?",
+      "hint": "La d'aquest navegador i la del teu compte són diferents. La que no triïs es perdrà.",
+      "there": "La del teu compte",
+      "here": "La d'aquest navegador",
+      "done": "Missions fetes: {n} · Mèrit: {merit}",
+      "savedAt": "Desada: {when}",
+      "lastMission": "Última missió: {when}",
+      "later": "Ho decideixo després"
+    },
+    "delete": {
+      "open": "Esborra el compte",
+      "title": "Esborrar el compte?",
+      "hint": "El compte és el mateix per a tots els jocs de Mala Herba Soft. S'esborrarà per sempre, amb la partida de Vesper i, si en tens, les ciutats de Verba. La partida d'aquest navegador es queda.",
+      "yes": "Esborra-ho tot",
+      "no": "No l'esborris",
+      "done": "Compte esborrat. La partida continua en aquest navegador."
+    },
+    "error": {
+      "offline": "No s'ha pogut connectar. Torna-ho a provar d'aquí a una estona.",
+      "badEmail": "Sembla que el correu no és correcte.",
+      "throwaway": "Fes servir una adreça de correu que duri.",
+      "tooMany": "Massa intents seguits. Torna-ho a provar més tard.",
+      "noMail": "Ara no es poden enviar correus. Torna-ho a provar més tard.",
+      "badCode": "Aquest codi no és correcte o ha caducat. Revisa'l o demana'n un altre.",
+      "sameMailbox": "Aquesta bústia ja té un compte, amb l'adreça escrita d'una altra manera. Entra-hi amb la que vas fer servir.",
+      "paying": "Primer cancel·la la subscripció de Verba.",
+      "signedOut": "La sessió s'ha acabat. Torna a entrar."
+    }
+  }
 }

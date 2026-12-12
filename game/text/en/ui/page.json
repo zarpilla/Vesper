@@ -107,5 +107,73 @@
     }
   },
   "radioSkip": "Skip ⌫",
-  "radioSkipTitle": "Skip the line (Backspace, or B on the gamepad)"
+  "radioSkipTitle": "Skip the line (Backspace, or B on the gamepad)",
+  "account": {
+    "open": {
+      "fresh": "Have an account? Sign in",
+      "none": "Save your game to your account",
+      "saved": "Game saved to your account",
+      "saving": "Saving your game…",
+      "offline": "Game not saved to your account yet",
+      "conflict": "You have two saves: choose one",
+      "newer": "Your account has a newer save",
+      "out": "Sign in to your account again"
+    },
+    "title": "Your account",
+    "hint": "Type your email and we'll send you a code. With an account you can carry on from another browser or device, here or on our website. If you already have one, this is how you sign in too.",
+    "expired": "Your session has ended. Sign in again to keep saving your game to your account.",
+    "email": "Email",
+    "privacy": "It's optional: without an account, your game is saved in this browser. We only keep your email and your save, and you can delete them whenever you like.",
+    "sendCode": "Send me the code",
+    "notNow": "Not now",
+    "codeTitle": "Type the code",
+    "code": "6-digit code",
+    "codeSent": "We've sent it to {email}. It works for 10 minutes. If you can't see it, check your spam folder.",
+    "confirm": "Confirm",
+    "again": "Send it again",
+    "otherEmail": "Change the email",
+    "close": "Close",
+    "leave": "Sign out",
+    "left": "You've signed out. Your game is still in this browser.",
+    "enterAgain": "Sign in again",
+    "export": "Download your data",
+    "status": {
+      "none": "",
+      "saved": "Your game saves by itself. Last time: {when}",
+      "saving": "Saving your game…",
+      "offline": "We can't reach your account right now. Your game is saved in this browser, and will go up when it can.",
+      "conflict": "",
+      "newer": "The save in your account is from a newer version of Vesper. You can play here, but it won't be saved to your account. Reload the page, or carry on at malaherbasoft.cat.",
+      "out": "Your session has ended. Your game is saved in this browser."
+    },
+    "conflict": {
+      "title": "Which game do you carry on with?",
+      "hint": "The one in this browser and the one in your account are different. The one you don't choose will be lost.",
+      "there": "The one in your account",
+      "here": "The one in this browser",
+      "done": "Missions done: {n} · Merit: {merit}",
+      "savedAt": "Saved: {when}",
+      "lastMission": "Last mission: {when}",
+      "later": "I'll decide later"
+    },
+    "delete": {
+      "open": "Delete the account",
+      "title": "Delete your account?",
+      "hint": "The account is the same for every Mala Herba Soft game. It will be deleted for good, with your Vesper save and, if you have any, your Verba cities. The game in this browser stays.",
+      "yes": "Delete everything",
+      "no": "Keep it",
+      "done": "Account deleted. Your game is still in this browser."
+    },
+    "error": {
+      "offline": "We couldn't connect. Try again in a while.",
+      "badEmail": "That email doesn't look right.",
+      "throwaway": "Use an email address that will last.",
+      "tooMany": "Too many tries in a row. Try again later.",
+      "noMail": "We can't send emails right now. Try again later.",
+      "badCode": "That code is wrong or has expired. Check it, or ask for another.",
+      "sameMailbox": "This mailbox already has an account, with the address written another way. Sign in with the one you used.",
+      "paying": "Cancel your Verba subscription first.",
+      "signedOut": "Your session has ended. Sign in again."
+    }
+  }
 }
