@@ -53,7 +53,7 @@ interface SurfaceJ {
   /** La plataforma principal (la de l'estació: a la Tèbia, Alena). */
   village: { pos: [number, number | null, number]; plateau: [number, number]; padRadius: number };
   /** Els altres llocs on s'aterra (cada un amb la seva plataforma i el nom a `ui.world.surface.pads.<id>`). */
-  pads?: { id: string; pos: [number, number]; plateau: [number, number]; padRadius: number; kind?: PadKind; y?: number }[];
+  pads?: { id: string; pos: [number, number]; plateau: [number, number]; padRadius: number; kind?: PadKind; y?: number; secret?: boolean }[];
   /** L'id de la plataforma principal (per al nom). */
   villageId?: string;
   /** Com és el poble de la plataforma principal. */
@@ -101,6 +101,8 @@ export interface Pad {
   r: number;
   plateau: [number, number];
   kind: PadKind;
+  /** No es marca (ni al visor ni al mapa) fins que una missió hi porta (tasca 1182): la draga de sal d'Aqua. */
+  secret?: boolean;
 }
 let PADS: Pad[] = [];
 /** Les superfícies que hi ha (els planetes on es pot baixar). */
@@ -126,7 +128,7 @@ function useSurface(planet: string) {
   ({ wet: WET, dry: DRY } = j.weather);
   PADS = [{ id: j.villageId ?? 'village', pos: VILLAGE.clone(), r: PAD_R, plateau: j.village.plateau, kind: j.villageKind ?? 'village' }];
   // (les altres plataformes, a l'altura del terreny d'on són, si no en diuen una)
-  for (const q of j.pads ?? []) PADS.push({ id: q.id, pos: new THREE.Vector3(q.pos[0], 0, q.pos[1]), r: q.padRadius, plateau: q.plateau, kind: q.kind ?? 'village' });
+  for (const q of j.pads ?? []) PADS.push({ id: q.id, pos: new THREE.Vector3(q.pos[0], 0, q.pos[1]), r: q.padRadius, plateau: q.plateau, kind: q.kind ?? 'village', secret: q.secret });
   for (const [i, q] of (j.pads ?? []).entries()) PADS[i + 1]!.pos.y = q.y ?? baseHeight(q.pos[0], q.pos[1]) + 2;
 }
 const UP = new THREE.Vector3(0, 1, 0);

@@ -54,7 +54,7 @@ import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stat
 import type { Step } from './objectius';
 import { CornerMark, Find } from './troballes';
 import { ALL_DROPS, ALL_WRECKS, CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, SURFACE_FINDS, WRECKS, controlGuards, controlPost, shown, stormOn, useState } from './descobertes';
-import type { Surface } from './superficie';
+import type { Pad, Surface } from './superficie';
 import { Lighthouse } from './fars';
 import { Locks, migrateLocks } from './panys';
 import { LEVELS, quality } from './quality';
@@ -561,6 +561,7 @@ class Game {
       load: () => (game.mission?.current?.load ?? (game.towedWreck ? 1.6 : 1)) * cargoLoad(activeShip(season)),
       missionPrompt: () => game.surfacePrompt(),
       armed: () => !!game.missionDef?.weapons && game.cls.cannons > 0,
+      padShown: (q) => game.surfacePadShown(q),
       towerFallen: () => state['kesselTower'] === 'down',
       get how() {
         return game.how;
@@ -580,7 +581,7 @@ class Game {
           title: t('ui.world.map.surfaceTitle', { planet: t(`planets.${sup.planet}`) }),
           legend: t('ui.world.map.surfaceLegend'),
           player: this.player,
-          pads: sup.pads.map((q) => ({ pos: q.pos, label: t(`ui.world.surface.pads.${q.id}`), here: sup.landedPad === q.id })),
+          pads: sup.pads.filter((q) => this.surfacePadShown(q)).map((q) => ({ pos: q.pos, label: t(`ui.world.surface.pads.${q.id}`), here: sup.landedPad === q.id })),
           marks,
         }),
     });
@@ -4977,6 +4978,16 @@ class Game {
 
   private get how() {
     return t(`ui.game.how.${this.input.device}`);
+  }
+
+  /**
+   * Si una plataforma de la superfície es marca (al visor i al mapa): les secretes (la draga de sal d'Aqua), només si la
+   * missió d'ara hi porta, si hi ets, o quan ja has fet la missió que hi porta.
+   */
+  surfacePadShown(q: Pad): boolean {
+    if (!q.secret || this.atm.sup?.landedPad === q.id) return true;
+    const uses = (m: unknown) => JSON.stringify(m ?? {}).includes(`"${q.id}"`);
+    return uses(this.missionDef) || MISSIONS.some((m) => season.done.includes(m.id) && uses(m));
   }
 
   /** El tren de contenidors del Rorqual que pilotes (vegeu tren.ts). */

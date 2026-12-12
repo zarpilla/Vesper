@@ -17,7 +17,7 @@ import { steer } from './ships';
 import { t } from './text';
 import type { So } from './so';
 import { Effects, Weapons } from './combat';
-import { Surface, SURFACE_PLANETS } from './superficie';
+import { Surface, SURFACE_PLANETS, type Pad } from './superficie';
 import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
 import type { World } from './world';
 import { glowSprite } from './world';
@@ -52,6 +52,8 @@ export interface AtmosphereHost {
   missionPrompt(): string | null;
   /** Es pot disparar (una missió amb armes, i una nau amb canons). */
   armed(): boolean;
+  /** Si una plataforma es marca: les secretes, només si la missió d'ara hi porta. */
+  padShown(pad: Pad): boolean;
   /** La torre de la Kessel ja va caure (en una partida d'abans): en tornar-hi, ja no hi és. */
   towerFallen(): boolean;
   /** «Prem E» (o el botó del comandament). */
@@ -340,7 +342,7 @@ export class Atmosphere {
     this.h.radio(now);
     const w = innerWidth, hh = innerHeight;
     this.h.hud.bars(p.shield / p.spec.shield, p.hull / p.spec.hull, p.boostEnergy, p.speed, p.controls.throttle);
-    const marks = sup.pads.map((q) => ({ pos: q.pos, label: t(`ui.world.surface.pads.${q.id}`), cls: 'destination' }));
+    const marks = sup.pads.filter((q) => this.h.padShown(q)).map((q) => ({ pos: q.pos, label: t(`ui.world.surface.pads.${q.id}`), cls: 'destination' }));
     if (this.h.armed() && !sup.towerDown) marks.push({ pos: sup.towerCentre, label: t('ui.world.surface.tower'), cls: 'enemy' });
     if (finds) marks.push(...finds.marks);
     this.h.hud.markers(marks, cam, p.pos, w, hh);
