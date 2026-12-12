@@ -49,6 +49,7 @@ export const Cond: z.ZodType<CondJson> = z.lazy(() =>
     o({ arrived: id }),
     o({ spotted: id }),
     o({ near: id, distance: z.number().positive() }),
+    o({ cars: z.number().int().nonnegative() }),
     o({ lost: id, atLeast: z.number().int().positive() }),
     o({ all: z.array(Cond).min(1) }),
     o({ any: z.array(Cond).min(1) }),
@@ -68,6 +69,7 @@ export const Effect = z.union([
   o({ tithe: z.number().int().min(2) }),
   o({ board: id }),
   o({ notoriety: z.number().int() }),
+  o({ train: z.number().int().positive() }),
 ]);
 const effects = z.array(Effect);
 

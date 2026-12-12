@@ -1,0 +1,165 @@
+{
+  "id": "clouds",
+  "season": "toll",
+  "number": 20,
+  "type": "story",
+  "station": "fira",
+  "family": "stealth",
+  "meet": "clouds-start",
+  "call": [
+    "vet-cl-call"
+  ],
+  "presentation": {
+    "place": "draga-aqua",
+    "size": 1400
+  },
+  "start": {
+    "place": "clouds-start",
+    "facing": "draga-under",
+    "radio": [
+      "vet-cl-hello",
+      "iri-cl-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "lammergeier"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "clouds-start",
+  "difficulty": 4,
+  "phases": [
+    {
+      "id": "under",
+      "disguise": 40,
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "draga-aqua-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "vet-cl-quiet"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "iri-cl-seen"
+        ],
+        "backTo": "under"
+      },
+      "doneWhen": {
+        "zone": "draga-under",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-cl-here"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "disguise": 40,
+      "during": [
+        {
+          "when": {
+            "measure": "draga-under",
+            "seconds": 3
+          },
+          "radio": [
+            "kessel-cl-1",
+            "kessel-cl-2"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "draga-under",
+            "seconds": 13
+          },
+          "radio": [
+            "kessel-cl-3",
+            "kessel-cl-4"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "draga-under",
+            "seconds": 23
+          },
+          "radio": [
+            "kessel-cl-5"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "iri-cl-seen"
+        ],
+        "backTo": "under"
+      },
+      "doneWhen": {
+        "measure": "draga-under",
+        "seconds": 30
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-cl-belly",
+            "iri-cl-away"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "away",
+      "disguise": 40,
+      "doneWhen": {
+        "not": {
+          "zone": "draga-aqua-far",
+          "who": "player"
+        }
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "iri-cl-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 4
+      }
+    }
+  ]
+}

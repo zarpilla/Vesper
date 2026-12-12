@@ -940,6 +940,29 @@ export class PatrolBrain implements Brain {
   }
 }
 
+/**
+ * Temporada 2: una guarda que va a tallar un cable del tren del Rorqual. No dispara: s'acosta a un contenidor (el que
+ * li diu `target`) i s'hi queda a tocar (vegeu `updateTrain` a main.ts).
+ */
+export class CutterBrain implements Brain {
+  constructor(private readonly target: () => THREE.Vector3 | null) {}
+
+  think(ship: Ship) {
+    const c = ship.controls;
+    c.fire = false;
+    const t = this.target();
+    if (!t) {
+      c.throttle = 0.3;
+      c.boost = false;
+      return;
+    }
+    const d = ship.pos.distanceTo(t);
+    steer(ship, t, 2.5);
+    c.throttle = THREE.MathUtils.clamp(d / 60, 0.25, 1);
+    c.boost = d > 350 && ship.boostEnergy > 0.3;
+  }
+}
+
 /** Se'n va: vola lluny cap a una direcció (una xucladora tapada, les guardes quan s'acaba la feina). */
 export class RetreatBrain implements Brain {
   constructor(readonly cap: THREE.Vector3, readonly des = 0) {}

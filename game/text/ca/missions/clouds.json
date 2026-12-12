@@ -1,0 +1,26 @@
+{
+  "title": "Per sobre dels núvols",
+  "summary": "La Vet ha arreglat el Trencalòs amb vidre d'Aqua: una nau de la Kessel, que a la Draga ningú no mira dues vegades. Fica't sota la panxa de la Draga, arran del cel blanc d'Aqua, i escolta què diu per ràdio. On guarden el delme dels peatges?",
+  "tagline": "A sota de la Draga, on ningú no mira.",
+  "objectives": {
+    "under": "Fica't sota la Draga, arran dels núvols, fent veure que ets de la Kessel: a poc a poc, sense turbo",
+    "listen": "Escolta la ràdio de la Draga sense moure't de sota",
+    "away": "Allunya't de la Draga, sense córrer"
+  },
+  "radio": {
+    "vet-cl-call": "{callsign}, el Trencalòs ja vola! Li he posat vidre d'Aqua a la cabina. Anem a escoltar la Draga?",
+    "vet-cl-hello": "Una nau de la Kessel, a la Draga, és com una gavina al port: ningú la mira.",
+    "iri-cl-plan": "Fica't a sota, arran dels núvols. Allà no hi patrullen, i la ràdio de la Draga s'hi sent com si fossis a dins.",
+    "vet-cl-quiet": "Bé. A poc a poc. Que sembli que hi vas a fer una feina avorrida.",
+    "iri-cl-seen": "Ho han notat. Allunya't, deixa que es calmin, i torna-hi.",
+    "vet-cl-here": "Ja hi som. No et moguis: escolta.",
+    "kessel-cl-1": "Draga a Comptadoria. Les gavarres d'avui, carregades. Quatre-centes caixes de glaç.",
+    "kessel-cl-2": "Comptadoria a Draga. Rebut. I el delme dels peatges?",
+    "kessel-cl-3": "Delme de la setmana: sis-centes caixes. Ferro, vidre, teixit, gra. Tot el que passa per les barreres.",
+    "kessel-cl-4": "Que vagi al ventre del Tresorer, com sempre. Allà no el toca ningú.",
+    "kessel-cl-5": "El Tresorer dorm a la Comptadoria fins dilluns. Després, a vendre-ho tot a Terra-2.",
+    "vet-cl-belly": "Al ventre del Tresorer! Tot el que ens han pres, dins d'una sola nau. Una nau que dorm.",
+    "iri-cl-away": "Ja ho tenim. Ara, allunya't sense córrer. Encara ets de la Kessel.",
+    "iri-cl-done": "La Comptadoria, el Tresorer, i un dilluns. Comencem a pensar com hi entrem."
+  }
+}

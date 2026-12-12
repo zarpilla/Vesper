@@ -228,6 +228,17 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   [comptadoria.json](game/world/comptadoria.json)), on dorm el Tresorer. Amb una nau de la Kessel, a poc a poc i sense
   turbo, les patrulles no et diuen res (`disguise` a la fase; la condició `alarm` diu si n'hi ha cap que et caça);
   l'efecte `board` et fa pujar a la nau de la missió (`userData.ship`), que és teva, i la d'abans va a la Fira.
+- **La resta de missions de la temporada 2** (números 16–23; al tauler, 6–13): «L'ombra» (`shadow`: seguir una gavarra
+  de glaç, una xucladora amb `watch` a la llanterna que de tant en tant mira enrere, sense perdre-la, condició `near`),
+  «Doble fons» (`false-bottom`: el peatge de Terra-2 amb el Martell, `disguise`), «La barrera» (`barrier`: els tres
+  generadors del peatge de Ferrum, model `generator`; després, el corredor de Ferrum és franc: `free` a
+  [game/rutes.json](game/rutes.json); efecte `notoriety`), «Per sobre dels núvols» (`clouds`: escoltar la Draga des de
+  sota, amb el Trencalòs, que la Fira té des de «La barrera»), «El Rorqual» (`rorqual`: dotze contenidors fins a Aqua,
+  efecte `train` i condició `cars`; les guardes de la Kessel hi van amb `CutterBrain` i en tallen l'últim cable) i «La
+  ruta franca» (`free-route`, el final: encallar la Draga a la draga de sal d'Aqua, la plataforma `aqua-dredge`, i el
+  comboi per la ruta franca; després, cap peatge cobra). Des de «La gola», la Draga és a Aqua (l'etapa de
+  [gris.json](game/world/gris.json)). **Els caçadors de recompenses** (`updateBounty` de main.ts): de «La barrera» a «La
+  ruta franca», volant lluny de les estacions, de tant en tant et cacen dos o tres (com un control alarmat).
 
 ## Models 3D (Blender, fet per la IA)
 

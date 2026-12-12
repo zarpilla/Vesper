@@ -1,0 +1,19 @@
+{
+  "title": "The Rorqual",
+  "summary": "With the materials from the Treasurer, Vet has finished the Rorqual. Its first flight: twelve containers, from the Fair to Aqua. The Kessel doesn't like it: they'll send Beetles to cut your cables. You have no cannons, but Iri does.",
+  "tagline": "Twelve containers, a cable for each one, and everyone with scissors.",
+  "objectives": {
+    "go": "Take the Rorqual and its containers to Aqua's orbit. Don't let them cut them off"
+  },
+  "radio": {
+    "vet-rq-call": "{callsign}! The Rorqual is finished! Come to the Fair: its first flight is yours.",
+    "vet-rq-hello": "Look at it. Twelve containers, and not one of them Kessel. Turn wide: the train cuts inside.",
+    "iri-rq-plan": "Off to Aqua. I'll cover you: if they get near the train, I'll get them off you.",
+    "vet-rq-scissors": "Beetles! They're after the cables: don't let them hang about the train.",
+    "iri-rq-cut": "They've cut one! Weave about, so they can't follow the train.",
+    "vet-rq-lost": "They've cut too many. The Fair is sending new ones: we hitch on another twelve and carry on.",
+    "port-rq-welcome": "Aqua port to... to a train? What a beast. Welcome!",
+    "vet-rq-done": "The Rorqual's first trip! With the hold of twelve ships.",
+    "iri-rq-done": "Now we don't have to go through the tolls one crate at a time. Now we go through with the whole house."
+  }
+}

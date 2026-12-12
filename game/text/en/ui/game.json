@@ -405,5 +405,8 @@
     "corridor": "Kessel corridor",
     "fog": "The Haze",
     "comet": "The Tail"
+  },
+  "train": {
+    "cut": "The Kessel has cut a cable! {n} containers left on the train"
   }
 }

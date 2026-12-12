@@ -1,0 +1,34 @@
+{
+  "title": "La ruta franca",
+  "summary": "Tothom alhora. La Cantimplora, el Rorqual, el Tresorer i les Mules de la Bru passen per la ruta franca, carregats fins dalt. Però abans, cal que la Draga no pugui sortir a buscar-los: baixa a Aqua, a la draga de sal del fons del mar, i obre-li les comportes. Que s'encalli a la sal.",
+  "tagline": "Tot el que hem guanyat, per la ruta que hem obert.",
+  "objectives": {
+    "descend": "Baixa a la superfície d'Aqua",
+    "dredge": "Aterra a la draga de sal, al fons del mar, i obre les comportes",
+    "up": "Torna a l'espai",
+    "meet": "Ves a la sortida del Cementiri, on t'espera el comboi",
+    "convoy": "Acompanya el comboi fins a la Fira. Que el control no en vegi cap: si cal, fes-te veure tu"
+  },
+  "radio": {
+    "iri-fr-call": "{callsign}, ha arribat el dia. Tot el que tenim, per la ruta franca, alhora. Vine a Aqua: primer, la Draga.",
+    "iri-fr-hello": "Si la Draga surt a buscar el comboi, no passa ningú. Que no pugui sortir.",
+    "vet-fr-plan": "Al fons del mar hi ha el capçal de la draga, i les comportes de sal. Si les obres, la sal se'l menja. I la Draga, lligada al capçal, ja no es mou.",
+    "vet-fr-white": "Cel blanc. El capçal és al sud, al fons de sal: una plataforma amb una bomba.",
+    "vet-fr-valves": "Ja hi ets. Les comportes s'obren soles quan hi ha una nau a la plataforma: espera't.",
+    "kessel-fr-stuck": "Draga a totes les unitats! El capçal s'ha omplert de sal! No podem moure'ns! Repeteixo, la Draga està encallada!",
+    "iri-fr-up": "Encallada! Puja, que el comboi ja surt.",
+    "bru-fr-ready": "Aquí la Bru. Som a la sortida del Cementiri: la Cantimplora, el Rorqual, el Tresorer i la meva Mula. Ens esperem.",
+    "iri-fr-go": "Ja hi ets. Som-hi! Tots alhora, cap a la Fira.",
+    "vet-fr-customs": "El control de la Kessel hi és, com sempre. Però avui no tenen la Draga darrere.",
+    "toll-fr-what": "Control a Draga. Draga? Hi ha un comboi a la ruta franca: un Tresorer! Draga, contesteu!",
+    "bru-fr-slow": "El Tresorer és lent com una processó. Ja hi arribarem, ja.",
+    "toll-fr-stop": "Comboi de la ruta franca, atureu-vos! Torneu enrere!",
+    "iri-fr-again": "Ens han vist. Tornem a començar: distreu-los abans que hi arribem.",
+    "fira-fr-welcome": "La Fira a tothom: el comboi ha arribat! Tot el que la Kessel ens havia pres, i la ruta oberta!",
+    "toll-fr-closed": "Comptadoria a tots els peatges. Sense el delme ni la Draga, les barreres no surten a compte. Apagueu-les.",
+    "vet-fr-done": "Ho has sentit? Apaguen els peatges! Tots!",
+    "iri-fr-done": "Primer ens van prendre l'aire. Després, el camí. I ara, res. Gràcies, {callsign}.",
+    "helix-fr-1": "...aquí Hèlix... a qui ens escolti... Hèlix... necessitem...",
+    "vet-fr-helix": "Això ve d'Hèlix. Ningú no en sap res, d'Hèlix, des de fa anys. I ara demanen ajuda?"
+  }
+}

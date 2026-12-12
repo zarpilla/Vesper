@@ -1,0 +1,238 @@
+{
+  "id": "free-route",
+  "season": "toll",
+  "number": 23,
+  "type": "story",
+  "station": "fira",
+  "family": "escort",
+  "meet": "aqua-orbit",
+  "call": [
+    "iri-fr-call"
+  ],
+  "presentation": {
+    "place": "draga-aqua",
+    "size": 1400
+  },
+  "start": {
+    "place": "aqua-orbit",
+    "facing": "aqua",
+    "radio": [
+      "iri-fr-hello",
+      "vet-fr-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "surface": {
+    "planet": "aqua",
+    "weather": "dry"
+  },
+  "respawn": "aqua-orbit",
+  "difficulty": 5,
+  "phases": [
+    {
+      "id": "descend",
+      "during": [
+        {
+          "when": {
+            "surface": "aqua"
+          },
+          "radio": [
+            "vet-fr-white"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "surface": "aqua"
+      }
+    },
+    {
+      "id": "dredge",
+      "during": [
+        {
+          "when": {
+            "landSurface": "aqua-dredge",
+            "seconds": 1
+          },
+          "radio": [
+            "vet-fr-valves"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "aqua-dredge",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "kessel-fr-stuck",
+            "iri-fr-up"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "up",
+      "doneWhen": {
+        "not": {
+          "surface": "aqua"
+        }
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "bru-fr-ready"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meet",
+      "doneWhen": {
+        "zone": "graveyard-exit",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "iri-fr-go",
+            "vet-fr-customs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "convoy",
+      "movers": [
+        {
+          "id": "cantimplora",
+          "ship": "cantimplora",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.62,
+          "pilot": "iri"
+        },
+        {
+          "id": "rorqual",
+          "ship": "rorqual",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.6,
+          "pilot": "bru"
+        },
+        {
+          "id": "tresorer",
+          "ship": "tresorer",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.6,
+          "pilot": "vet"
+        },
+        {
+          "id": "mule",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.32
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "convoy-customs",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 20,
+          "radio": [
+            "toll-fr-what"
+          ],
+          "once": true
+        },
+        {
+          "at": 60,
+          "radio": [
+            "bru-fr-slow"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "spotted": "cantimplora"
+          },
+          {
+            "spotted": "rorqual"
+          },
+          {
+            "spotted": "tresorer"
+          },
+          {
+            "spotted": "mule"
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "toll-fr-stop",
+          "iri-fr-again"
+        ],
+        "backTo": "convoy"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "arrived": "cantimplora"
+          },
+          {
+            "arrived": "rorqual"
+          },
+          {
+            "arrived": "tresorer"
+          },
+          {
+            "arrived": "mule"
+          }
+        ]
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "notoriety": -20
+    },
+    {
+      "radio": [
+        "fira-fr-welcome",
+        "toll-fr-closed",
+        "vet-fr-done",
+        "iri-fr-done",
+        "helix-fr-1",
+        "vet-fr-helix"
+      ]
+    },
+    {
+      "give": {
+        "merit": 8
+      }
+    }
+  ]
+}

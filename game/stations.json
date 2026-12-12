@@ -169,7 +169,7 @@
     "place": "fira",
     "near": "fira-near",
     "pads": ["fira-pad1"],
-    "ships": [{"ship": "hammer", "after": "big-hull"}],
+    "ships": [{"ship": "hammer", "after": "big-hull"}, {"ship": "lammergeier", "after": "barrier"}],
     "background": "fira.jpg",
     "pad": [0.25, 0.69, 0.34]
   }

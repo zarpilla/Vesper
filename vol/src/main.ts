@@ -46,7 +46,7 @@ import { Atmosphere, TEST_SURFACE } from './atmosfera';
 import { So } from './so';
 import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
 import { addTexts, applyStaticText, character, has, setStoryOver, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
-import { EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, showCargo, objectModel, wreckModel, GUARD_CLASSES } from './ships';
+import { CutterBrain, EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, showCargo, objectModel, wreckModel, GUARD_CLASSES } from './ships';
 import type { BrainCtx, GuardClass, Kind, Ship } from './ships';
 import { World, glowSprite, spaceEnvironment, sphereSeg, SUN_DIR, type Solid } from './world';
 import { Cockpit } from './cabina';
@@ -110,6 +110,9 @@ const CONTROL_NEAR = 1300;
 /** Els caçadors de recompenses (`updateBounty`): el «lloc» del control, i a quina distància de les estacions no hi van. */
 const BOUNTY = 'bounty';
 const BOUNTY_FAR = 4000;
+/** El tren del Rorqual: a quants metres d'un contenidor una guarda en talla el cable, i quants segons hi ha d'estar. */
+const CUT_D = 26;
+const CUT_T = 2.5;
 const CONTROL_SEEN = 900;
 const CONTROL_LEAVE = 1900;
 /** El que la jugadora ha triat (l'indicatiu, què s'ha endut, què ha fet amb en Sis...): es guarda al navegador. */
@@ -704,12 +707,7 @@ class Game {
     this.player.equipModules(model, spec);
     this.cargoShown = null;
     // El tren de contenidors (el Rorqual): es fa de nou amb la nau (i amb els contenidors que porta).
-    this.train?.dispose();
-    this.train = null;
-    if (c.train && n === act) {
-      this.train = new Train(act.cars ?? c.train.cars);
-      this.world.scene.add(this.train.group);
-    }
+    this.newTrain(c.train && n === act ? (act.cars ?? c.train.cars) : 0);
     this.player.stealth = extras.stealth;
     this.extras = extras;
     $('tsting').classList.toggle('hidden', !c.abilities.includes('sting'));
@@ -2042,7 +2040,7 @@ class Game {
         this.spawn(type, '', tag, 'attack', this.player.pos.clone().addScaledVector(dir, distance));
       },
       rocksIn: (place) => this.world.rocksIn(place),
-      hunters: (tag) => this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === tag && s.brain instanceof HunterBrain && !s.brain.lost).length,
+      hunters: (tag) => this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === tag && ((s.brain instanceof HunterBrain && !s.brain.lost) || s.brain instanceof CutterBrain)).length,
       // (les guardes no compten: no es poden abatre; quan s'acaba la fase, se'n van)
       enemiesAlive: (tag) => this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === tag && s.kind !== 'guard' && !s.capped).length,
       clearEnemies: () => {
@@ -2142,6 +2140,8 @@ class Game {
         loadCargo(activeShip(season), r);
         saveSeasonFlag();
       },
+      cars: () => this.train?.length ?? 0,
+      train: (n) => this.newTrain(n),
       notoriety: (k) => {
         addNotoriety(season, k);
         saveSeasonFlag();
@@ -4141,7 +4141,7 @@ class Game {
     if (this.waterOn() && empty(season, activeShip(season))) return t('ui.game.water.noCruise');
     if (this.approach || this.landed) return t('ui.game.cruise.beam');
     if ([...this.hoses.values()].some((m) => m.attached !== null)) return t('ui.game.cruise.hose');
-    if (this.ships.some((s) => s.equip === 'draga' && !s.passive && s.alive && s.pos.distanceTo(p.pos) < 900 && !(s.brain instanceof RetreatBrain)))
+    if (this.ships.some((s) => s.equip === 'draga' && !s.passive && s.alive && s.pos.distanceTo(p.pos) < (s.brain instanceof CutterBrain ? 2500 : 900) && !(s.brain instanceof RetreatBrain)))
       return t('ui.game.cruise.guards');
     const ob = this.world.obstacle(p.pos, p.forward(), 900);
     if (ob) return t('ui.game.cruise.obstacle', { obstacle: ob });
@@ -4180,7 +4180,8 @@ class Game {
     if (ob) return this.stopCruise(t('ui.game.cruise.stopObstacle', { obstacle: ob }));
     const destination = this.currentDestination();
     if (destination && p.pos.distanceTo(destination.pos) < Math.max(500, p.speed * 1.2)) return this.stopCruise(t('ui.game.cruise.arriving', { place: destination.label }));
-    if (this.ships.some((s) => s.equip === 'draga' && !s.passive && s.alive && s.pos.distanceTo(p.pos) < 700 && !(s.brain instanceof RetreatBrain))) {
+    // (les que van a tallar el tren del Rorqual, des de més lluny: el creuer no se'n pot escapar)
+    if (this.ships.some((s) => s.equip === 'draga' && !s.passive && s.alive && s.pos.distanceTo(p.pos) < (s.brain instanceof CutterBrain ? 2500 : 700) && !(s.brain instanceof RetreatBrain))) {
       this.stopCruise(t('ui.game.cruise.stopGuards'));
       this.resumeHint = true;
     }
@@ -4939,12 +4940,48 @@ class Game {
   /** El tren de contenidors del Rorqual que pilotes (vegeu tren.ts). */
   private train: Train | null = null;
 
-  /** El tren segueix la nau (des de l'enganx del darrere: la marca `enganx` del model; si no n'hi ha, la popa). */
+  /** Un tren nou de `n` contenidors darrere la nau (0: cap); només si la nau que pilotes en pot portar (el Rorqual). */
+  private newTrain(n: number) {
+    this.train?.dispose();
+    this.train = null;
+    this.cutting.clear();
+    if (n <= 0 || !this.cls.train) return;
+    this.train = new Train(Math.min(n, this.cls.train.max));
+    this.world.scene.add(this.train.group);
+  }
+
+  /** Quanta estona fa que una guarda és a tocar del cable de cada contenidor (en segons). */
+  private readonly cutting = new Map<number, number>();
+
+  /**
+   * El tren segueix la nau (des de l'enganx del darrere: la marca `enganx` del model; si no n'hi ha, la popa). Una guarda
+   * de la Kessel que es queda `CUT_T` segons a tocar d'un contenidor en talla el cable: aquest i els de darrere, a la deriva.
+   */
   private updateTrain(dt: number) {
     const tr = this.train, p = this.player;
     if (!tr) return;
     tr.group.visible = p.alive && !this.atm.inside;
     if (!tr.group.visible) return;
+    const guards = this.ships.filter((s) => s.equip === 'draga' && s.alive && s.kind === 'guard' && s.stunned <= this.now && !(s.brain instanceof RetreatBrain));
+    // (a les missions, les que cacen van a pels cables: al de l'últim contenidor, que és el que pot tallar sense que se
+    // n'adonin)
+    if (this.mission && tr.length)
+      for (const g of guards) {
+        if (!(g.brain instanceof HunterBrain) || g.pos.distanceTo(p.pos) > 2500) continue;
+        g.brain = new CutterBrain(() => tr.positions.at(-1) ?? null);
+      }
+    tr.positions.forEach((at, i) => {
+      const near = guards.some((g) => g.pos.distanceTo(at) < CUT_D);
+      const k = near ? (this.cutting.get(i) ?? 0) + dt : 0;
+      this.cutting.set(i, k);
+      if (k < CUT_T) return;
+      this.cutting.clear();
+      // (la que l'ha tallat se'n va amb el botí: el contenidor és per a la Kessel)
+      for (const g of guards) if (g.pos.distanceTo(at) < CUT_D) g.brain = new RetreatBrain(g.pos.clone().sub(p.pos).normalize(), this.now);
+      tr.cut(i, p.vel);
+      this.so.alarm();
+      this.banner(t('ui.game.train.cut', { n: tr.length }), 3);
+    });
     p.obj.updateMatrixWorld();
     const mark = p.obj.getObjectByName('enganx');
     const hitch = mark ? mark.getWorldPosition(new THREE.Vector3()) : p.pos.clone().addScaledVector(p.forward(), -p.spec.radius);
@@ -4972,7 +5009,8 @@ class Game {
     const r = this.tow, o = r ? this.objects.get(r.id) : undefined;
     // (l'Escarabat, o un cable millor, gairebé no frena)
     p.limit = r?.attached && o ? 0.62 + 0.38 * this.extras.tow : 1;
-    p.cruiseFactor = r?.attached && o ? 0.4 : 1;
+    // (el tren del Rorqual, en creuer, va a una cinquena part: les guardes l'atrapen amb el turbo)
+    p.cruiseFactor = r?.attached && o ? 0.4 : this.train?.length ? 0.22 : 1;
     this.cable.visible = false;
     if (!r || !o || !p.alive) return;
     // (la mida de la càrrega: el buc del Rorqual, al darrere de la Cantimplora, va lluny i s'enganxa des de més lluny)

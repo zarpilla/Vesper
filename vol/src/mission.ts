@@ -66,6 +66,8 @@ export type Cond =
   | { spotted: string }
   /** La jugadora és a menys de `distance` metres d'una nau de la fase (per seguir-la sense perdre-la). */
   | { near: string; distance: number }
+  /** Temporada 2: el tren de la jugadora (el Rorqual) porta almenys tants contenidors lligats. */
+  | { cars: number }
   /** Les peces d'un grup que se n'han endut (`Phase.drift`): almenys `atLeast`. */
   | { lost: string; atLeast: number }
   | { all: Cond[] }
@@ -97,7 +99,9 @@ export type Effect =
    */
   | { board: string }
   /** Temporada 2: la Kessel et coneix més (o menys): suma a la notorietat (vegeu rutes.ts). */
-  | { notoriety: number };
+  | { notoriety: number }
+  /** Temporada 2: el Rorqual que pilotes porta un tren de tants contenidors, nous (en començar, o en tornar a provar). */
+  | { train: number };
 
 /** Una nau que fa una ruta sola durant la fase (vegeu `MoverBrain`). */
 export interface Mover {
@@ -483,6 +487,9 @@ export interface MissionHost {
   /** Puja a la nau de l'objecte (vegeu l'efecte `board`). */
   board(object: string): void;
   notoriety(k: number): void;
+  /** Quants contenidors porta lligats el tren de la jugadora (0, si no en porta). */
+  cars(): number;
+  train(n: number): void;
   /** Ensenya la decisió; crida `tria(i)` quan s'ha triat. */
   choice(t: Choice, choice: (i: number) => void): void;
 }
@@ -640,6 +647,7 @@ export class MissionRunner {
       else if ('tithe' in e) this.host.tithe(e.tithe);
       else if ('board' in e) this.host.board(e.board);
       else if ('notoriety' in e) this.host.notoriety(e.notoriety);
+      else if ('train' in e) this.host.train(e.train);
     }
   }
 
@@ -693,6 +701,7 @@ export class MissionRunner {
     if ('arrived' in c) return this.host.arrived(c.arrived);
     if ('spotted' in c) return this.host.spotted(c.spotted);
     if ('near' in c) return this.host.moverDistance(c.near) < c.distance;
+    if ('cars' in c) return this.host.cars() >= c.cars;
     if ('lost' in c) return this.host.piecesLost(c.lost) >= c.atLeast;
     if ('state' in c) {
       const v = this.host.state(c.state);

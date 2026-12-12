@@ -24,7 +24,10 @@
     "shadow-hide": {"pos": [-42300, 600, 37500], "radius": 150},
     "aqua-mouth": {"pos": [-37579, -1067, 35704], "radius": 250},
     "aqua-mouth-guards": {"pos": [-37579, -1000, 35704], "radius": 380},
-    "aqua-mouth-listen": {"pos": [-38200, -700, 35200], "radius": 220}
+    "aqua-mouth-listen": {"pos": [-38200, -700, 35200], "radius": 220},
+    "clouds-start": {"pos": [-43200, -300, 37100], "radius": 150},
+    "draga-under": {"pos": [-41342, -444, 36887], "radius": 150},
+    "draga-aqua-far": {"pos": [-41400, 0, 36300], "radius": 2600}
   },
   "_routes": "La ruta de les gavarres de glaç: de la Draga (a Aqua des de «La gola») a la boca del corredor de la Kessel, cap a Terra-2 («L'ombra»).",
   "routes": [

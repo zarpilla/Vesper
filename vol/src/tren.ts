@@ -20,6 +20,8 @@ export class Train {
   private readonly cars: Car[] = [];
   private readonly cable: THREE.LineSegments;
   private placed = false;
+  /** Els contenidors que s'han deslligat (`cut`): van a la deriva uns segons i desapareixen. */
+  private readonly loose: { obj: THREE.Object3D; vel: THREE.Vector3; spin: THREE.Vector3; t: number }[] = [];
 
   constructor(n: number) {
     for (let i = 0; i < n; i++) {
@@ -58,8 +60,31 @@ export class Train {
     this.placed = true;
   }
 
+  /**
+   * Talla el cable del davant del contenidor `i`: aquest i tots els de darrere es deslliguen i van a la deriva (la
+   * Kessel els talla els cables, temporada 2). `vel` és la velocitat que porten.
+   */
+  cut(i: number, vel: THREE.Vector3) {
+    for (const c of this.cars.splice(i)) {
+      const r = () => (Math.random() - 0.5) * 0.6;
+      this.loose.push({ obj: c.obj, vel: vel.clone().multiplyScalar(0.6).add(new THREE.Vector3(r(), r(), r()).multiplyScalar(20)), spin: new THREE.Vector3(r(), r(), r()), t: 0 });
+    }
+    this.cable.geometry.setDrawRange(0, this.cars.length * 2);
+  }
+
   /** Cada pas: cada contenidor, on l'estira el cable de l'anterior. */
   update(dt: number, hitch: THREE.Vector3, back: THREE.Vector3, up: THREE.Vector3) {
+    for (const l of [...this.loose]) {
+      l.t += dt;
+      l.obj.position.addScaledVector(l.vel, dt);
+      l.obj.rotation.x += l.spin.x * dt;
+      l.obj.rotation.y += l.spin.y * dt;
+      l.obj.rotation.z += l.spin.z * dt;
+      if (l.t > 25) {
+        l.obj.removeFromParent();
+        this.loose.splice(this.loose.indexOf(l), 1);
+      }
+    }
     const first = this.cars[0];
     if (!first) return;
     // (si la nau ha saltat lluny, el tren hi torna en filera)

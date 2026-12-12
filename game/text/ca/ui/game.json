@@ -405,5 +405,8 @@
     "corridor": "Corredor de la Kessel",
     "fog": "La Boira",
     "comet": "La Cua"
+  },
+  "train": {
+    "cut": "La Kessel t'ha tallat un cable! Queden {n} contenidors al tren"
   }
 }

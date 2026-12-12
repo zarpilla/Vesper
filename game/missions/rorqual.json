@@ -1,0 +1,125 @@
+{
+  "id": "rorqual",
+  "season": "toll",
+  "number": 22,
+  "type": "story",
+  "station": "fira",
+  "family": "escort",
+  "meet": "fira-outside",
+  "call": [
+    "vet-rq-call"
+  ],
+  "presentation": {
+    "place": "fira",
+    "size": 900
+  },
+  "start": {
+    "place": "fira-outside",
+    "facing": "aqua-orbit",
+    "radio": [
+      "vet-rq-hello",
+      "iri-rq-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "rorqual"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    },
+    {
+      "role": "helper",
+      "bot": "iri"
+    }
+  ],
+  "respawn": "fira-outside",
+  "difficulty": 4,
+  "phases": [
+    {
+      "id": "go",
+      "endless": {
+        "first": 30,
+        "every": 50,
+        "min": 35,
+        "faster": 5,
+        "grow": 3,
+        "max": 3,
+        "distance": 1400,
+        "types": [
+          {
+            "at": 0,
+            "type": "guard-chaser"
+          }
+        ]
+      },
+      "during": [
+        {
+          "at": 0,
+          "effects": [
+            {
+              "train": 12
+            }
+          ]
+        },
+        {
+          "at": 32,
+          "radio": [
+            "vet-rq-scissors"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "not": {
+              "cars": 10
+            }
+          },
+          "radio": [
+            "iri-rq-cut"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "not": {
+          "cars": 4
+        }
+      },
+      "onFail": {
+        "radio": [
+          "vet-rq-lost"
+        ],
+        "effects": [
+          {
+            "train": 12
+          }
+        ],
+        "backTo": "go"
+      },
+      "doneWhen": {
+        "zone": "aqua-orbit",
+        "who": "player"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "port-rq-welcome",
+        "vet-rq-done",
+        "iri-rq-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 5
+      }
+    }
+  ]
+}
