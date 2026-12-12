@@ -3240,7 +3240,10 @@ class Game {
       this.effects.spawn(taken, '#ffd166', 30, 0.5, 1.2);
       this.so.piece();
       // (quantes en portes: les peces són lluny les unes de les altres)
-      this.hud.banner(this.pieceText('taken', 'ui.game.dest.pieceTaken', { n: pieces!.taken, total: pieces!.total }));
+      // (de quantes: les que demana la fase, si en demana menys de les que hi ha; al far del Cementiri, 5 de 6)
+      const need = findCond(this.fq, 'pieces')?.atLeast;
+      const total = need && need < pieces!.total && pieces!.taken <= need ? need : pieces!.total;
+      this.hud.banner(this.pieceText('taken', 'ui.game.dest.pieceTaken', { n: pieces!.taken, total }));
       this.bannerFins = this.now + 2.5;
     }
     this.updateTow(dt, f.interact);
