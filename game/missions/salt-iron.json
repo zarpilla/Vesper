@@ -43,7 +43,17 @@
   "difficulty": 2,
   "phases": [
     {
-      "id": "route",
+      "id": "wide",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "toll-rovell-guards",
+          "attitude": "patrol"
+        }
+      ],
       "during": [
         {
           "at": 15,
@@ -53,14 +63,30 @@
           "once": true
         },
         {
-          "at": 70,
+          "at": 45,
+          "radio": [
+            "vet-si-ring"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "rovell-wide",
+        "who": "player"
+      }
+    },
+    {
+      "id": "route",
+      "during": [
+        {
+          "at": 5,
           "radio": [
             "iri-si-why"
           ],
           "once": true
         },
         {
-          "at": 140,
+          "at": 25,
           "radio": [
             "vet-si-far"
           ],

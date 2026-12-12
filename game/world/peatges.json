@@ -4,7 +4,8 @@
     "toll-ferrum-gen1": {"pos": [3544, 2589, 11568], "radius": 30},
     "toll-ferrum-gen2": {"pos": [3308, 2589, 11664], "radius": 30},
     "toll-ferrum-gen3": {"pos": [3426, 2719, 11616], "radius": 30},
-    "toll-ferrum-far": {"pos": [3426, 2589, 11616], "radius": 2500}
+    "toll-ferrum-far": {"pos": [3426, 2589, 11616], "radius": 2500},
+    "rovell-wide": {"pos": [-350, -200, 2714], "radius": 500}
   },
   "models": [
     {"type": "toll", "id": "toll-ferrum", "pos": [3426, 2589, 11616], "faces": [-1062, 282, 767]},
