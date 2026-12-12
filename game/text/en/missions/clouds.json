@@ -7,6 +7,9 @@
     "listen": "Listen to the Draga's radio without moving from underneath",
     "away": "Get away from the Draga, without rushing"
   },
+  "actions": {
+    "listen": "Listening to the Draga's radio"
+  },
   "radio": {
     "vet-cl-call": "{callsign}, the Lammergeier flies again! I've put Aqua glass in the cockpit. Shall we go and listen to the Draga?",
     "vet-cl-hello": "A Kessel ship at the Draga is like a gull in the harbour: nobody looks at it.",

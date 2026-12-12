@@ -7,6 +7,9 @@
     "toll": "Passa per l'escàner del peatge fent veure que ets de la Kessel: a poc a poc, sense turbo",
     "deliver": "Porta les cèl·lules al Moll 7"
   },
+  "actions": {
+    "toll": "L'escàner revisa el Martell"
+  },
   "radio": {
     "iri-fb-call": "{callsign}, al Moll 7 s'han quedat sense filtres. A la Fira en tenen, però s'han de passar pel peatge. T'hi atreveixes amb un Martell?",
     "iri-fb-hello": "Les cèl·lules són al doble fons del Martell. L'escàner les veuria igual: el truc és que no et miri gaire.",

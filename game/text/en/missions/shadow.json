@@ -8,6 +8,9 @@
     "listen": "Listen to the barge from near the corridor mouth, without the guards seeing you",
     "home": "Go back to the Fair with what you've heard"
   },
+  "actions": {
+    "listen": "Listening to the barge"
+  },
   "radio": {
     "vet-sh-call": "{callsign}, the Draga is at Aqua, and barges full of ice are leaving it. Where are they taking it? Come and look with me.",
     "vet-sh-hello": "There it is: the Draga, patches everywhere. It doesn't suck up air any more: it dredges the salt.",

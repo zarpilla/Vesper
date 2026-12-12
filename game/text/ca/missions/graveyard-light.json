@@ -7,6 +7,9 @@
     "parts": "Recull peces per a la lent del far (5)",
     "light": "Aterra a la plataforma del far i queda-t'hi fins que s'encengui"
   },
+  "actions": {
+    "light": "El far s'escalfa"
+  },
   "radio": {
     "iri-gl-call": "{callsign}, la Juana diu que al Cementiri hi ha un far vell. Si l'encenem, tenim ruta franca. Vine.",
     "iri-gl-hello": "El Cementiri. Totes aquestes naus van morir a la guerra de preus. Ves a poc a poc.",

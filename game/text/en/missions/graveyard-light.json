@@ -7,6 +7,9 @@
     "parts": "Collect parts for the lighthouse lens (5)",
     "light": "Land on the lighthouse pad and stay until it lights"
   },
+  "actions": {
+    "light": "The lighthouse is warming up"
+  },
   "radio": {
     "iri-gl-call": "{callsign}, Juana says there's an old lighthouse in the Graveyard. If we light it, we have a free route. Come.",
     "iri-gl-hello": "The Graveyard. All these ships died in the price war. Go slowly.",

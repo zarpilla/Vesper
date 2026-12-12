@@ -8,6 +8,9 @@
     "listen": "Escolta la gavarra des de prop de la boca del corredor, sense que les guardes et vegin",
     "home": "Torna a la Fira amb el que has sentit"
   },
+  "actions": {
+    "listen": "Escoltes la gavarra"
+  },
   "radio": {
     "vet-sh-call": "{callsign}, la Draga és a Aqua, i en surten gavarres plenes de glaç. On el porten? Vine a mirar-ho amb mi.",
     "vet-sh-hello": "Allà la tens: la Draga, amb pedaços per tot arreu. Ja no xucla aire: draga la sal.",

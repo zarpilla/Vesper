@@ -7,6 +7,9 @@
     "toll": "Atura't dins de l'anell del peatge i deixa que t'escanegin",
     "fair": "Continua fins a la Fira i amarra-hi a fora"
   },
+  "actions": {
+    "toll": "L'anell del peatge escaneja la Cantimplora"
+  },
   "radio": {
     "iri-ho-call": "{callsign}, la Cantimplora t'espera a fora del Moll 7. Hi ha deu caixes de gra a la bodega, i a la Fira en volen.",
     "iri-ho-hello": "Benvinguda al pont. Avui portes tu la casa. Deu caixes de gra per a la Fira.",

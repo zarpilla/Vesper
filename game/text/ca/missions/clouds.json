@@ -7,6 +7,9 @@
     "listen": "Escolta la ràdio de la Draga sense moure't de sota",
     "away": "Allunya't de la Draga, sense córrer"
   },
+  "actions": {
+    "listen": "Escoltes la ràdio de la Draga"
+  },
   "radio": {
     "vet-cl-call": "{callsign}, el Trencalòs ja vola! Li he posat vidre d'Aqua a la cabina. Anem a escoltar la Draga?",
     "vet-cl-hello": "Una nau de la Kessel, a la Draga, és com una gavina al port: ningú la mira.",

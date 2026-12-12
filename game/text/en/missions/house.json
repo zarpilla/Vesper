@@ -7,6 +7,9 @@
     "toll": "Stop inside the toll ring and let them scan you",
     "fair": "Carry on to the Fair and moor outside"
   },
+  "actions": {
+    "toll": "The toll ring is scanning the Canteen"
+  },
   "radio": {
     "iri-ho-call": "{callsign}, the Canteen's waiting for you outside Dock 7. Ten crates of grain in the hold, and the Fair wants them.",
     "iri-ho-hello": "Welcome to the bridge. Today you fly the house. Ten crates of grain for the Fair.",
