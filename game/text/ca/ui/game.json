@@ -55,7 +55,7 @@
   },
   "trip": {
     "title": "Cap a: {mission}",
-    "objective": "Ves a: {place}. Obre el mapa amb Tab; per anar lluny, el creuer (C).",
+    "objective": "Vés a: {place}. Obre el mapa amb Tab; per anar lluny, el creuer (C).",
     "free": "De viatge"
   },
   "free": {
@@ -191,7 +191,7 @@
   },
   "mark": {
     "arrived": "Ets a la fita: {name}",
-    "objective": "Ves a la fita «{name}» (al mapa de l'hangar la pots deixar)"
+    "objective": "Vés a la fita «{name}» (al mapa de l'hangar la pots deixar)"
   },
   "hose": {
     "docked": "Acoblada: passa l'aire… {pct}%",

@@ -34,7 +34,7 @@
     "vet-s-signal": "{callsign}, tinc un senyal estrany. Una veu de manual. Ve del cinturó.",
     "sis-s-mayday": "AUXILI. UNITAT D-6 AVARIADA. SI US PLAU, AVALUEU LA MEVA EXPERIÈNCIA DE RESCAT.",
     "vet-s-draga": "És de la Draga. Però demana ajuda.",
-    "iri-s-go": "Ves-hi tu, {callsign}. La Vet t'acompanya. Jo vigilo des del pont.",
+    "iri-s-go": "Vés-hi tu, {callsign}. La Vet t'acompanya. Jo vigilo des del pont.",
     "sis-s-mayday2": "AUXILI. LA MEVA BATERIA ÉS AL 4 %. EL MEU OPTIMISME, AL 3 %.",
     "sis-s-hello": "HOLA. SÓC SIS. ABANS ERA D-6. M'HAN DONAT DE BAIXA.",
     "vet-s-small": "És petit. I té un ull trencat.",

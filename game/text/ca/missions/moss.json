@@ -1,9 +1,9 @@
 {
   "title": "Molsa",
   "tagline": "Fa aire, no és de la Kessel, i té set.",
-  "summary": "La Juana fa créixer molsa de Ferrum a la Càpsula 7: menja pols de roca i fa aire. Ves-hi amb la Llavor, carrega les safates, rega-les passant a poc a poc pels anells de gel de la Roda, sense picar enlloc, i porta-les al far.",
+  "summary": "La Juana fa créixer molsa de Ferrum a la Càpsula 7: menja pols de roca i fa aire. Vés-hi amb la Llavor, carrega les safates, rega-les passant a poc a poc pels anells de gel de la Roda, sense picar enlloc, i porta-les al far.",
   "objectives": {
-    "load": "Ves a la Càpsula 7, l'hivernacle de la Juana, i queda-t'hi al costat mentre et carrega les safates (8 segons)",
+    "load": "Vés a la Càpsula 7, l'hivernacle de la Juana, i queda-t'hi al costat mentre et carrega les safates (8 segons)",
     "water": "Rega la molsa: passa els 10 anells de la Roda a menys de 25 m/s, sense picar contra cap roca",
     "hide": "Amaga't al dipòsit encallat, al cor del cinturó, i que cap llanterna et vegi durant 5 segons. 40 m/s com a molt",
     "home": "Porta la molsa al far i aterra a poc a poc a la plataforma. Si et toquen, es trenquen safates"
@@ -22,7 +22,7 @@
     }
   },
   "radio": {
-    "mar-ms-call": "{callsign}, la Juana diu que té una cosa que fa aire i que no és de la Kessel. Ves-la a buscar amb la Llavor: és la nau més suau que tinc.",
+    "mar-ms-call": "{callsign}, la Juana diu que té una cosa que fa aire i que no és de la Kessel. Vés-la a buscar amb la Llavor: és la nau més suau que tinc.",
     "juana-ms-hello": "Soc a la Càpsula 7, la vella dels miners. La Mar me la va deixar, i ara és el meu hivernacle.",
     "vet-ms-seed": "Una Llavor que va a buscar plantes. Algú s'ho ha pensat molt.",
     "juana-ms-arrive": "Para't al costat, que et poso les safates.",
