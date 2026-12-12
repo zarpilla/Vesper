@@ -26,9 +26,12 @@ interface Comerc {
   regen: number;
   load: number;
   markets: Record<string, Record<string, Good>>;
+  contraband: string[];
 }
 export const COMERC = comercJson as unknown as Comerc;
 export const MATERIALS = COMERC.materials;
+/** Si un material és contraban (l'escàner de les barreres el busca). */
+export const isContraband = (id: string) => COMERC.contraband.includes(id);
 
 /** Un tracte: quantes caixes de cada material dones (a l'estació) i quantes en prens. */
 export interface Deal {
@@ -126,10 +129,13 @@ export function loadCargo(ship: OwnShip, r: Record<string, number>) {
  */
 export function takeTithe(ship: OwnShip, every: number): number {
   const cargo = cargoOf(ship);
-  let n = boxes(ship) > 0 ? Math.max(1, Math.floor(boxes(ship) / every)) : 0;
+  // (el contraban no: aquest el busca l'escàner, i el que el doble fons amaga no es veu)
+  const legal = () => Object.entries(cargo).filter(([id]) => !isContraband(id));
+  const count = legal().reduce((a, [, n]) => a + n, 0);
+  let n = count > 0 ? Math.max(1, Math.floor(count / every)) : 0;
   const taken = n;
   while (n-- > 0) {
-    const [id] = Object.entries(cargo).sort((a, b) => b[1] - a[1])[0]!;
+    const [id] = legal().sort((a, b) => b[1] - a[1])[0]!;
     cargo[id] = cargo[id]! - 1;
     if (cargo[id]! <= 0) delete cargo[id];
   }

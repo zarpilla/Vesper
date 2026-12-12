@@ -373,11 +373,14 @@
     "in": "Corredor de la Kessel",
     "end": "Fi del corredor",
     "left": "Has sortit del corredor",
-    "spotted": "T'han vist colar-te al corredor: et treuen del raig",
-    "tithe": "Peatge: la Kessel s'ha quedat {n} caixes de la bodega",
+    "spotted": "T'han vist colar-te al corredor: et treuen del raig i et cacen",
+    "tithe": "Peatge: la Kessel es queda {n} de la bodega",
     "nothing": "Peatge: la bodega és buida, no et prenen res",
     "riding": "Corredor · {v} m/s · {how} per sortir-ne",
-    "ridingGate": "Corredor · {v} m/s · massa a prop de la barrera per sortir-ne"
+    "ridingGate": "Corredor · {v} m/s · massa a prop de la barrera per sortir-ne",
+    "home": "La barrera et deixa passar: amb una nau de la Kessel, ets de casa",
+    "found": "Contraban a l'escàner: te'n prenen {n} · delme: {tithe} · notorietat amb la Kessel: {noto}",
+    "stopped": "La Kessel et coneix: t'aturen a la barrera. Fuig!"
   },
   "comet": {
     "noHold": "La Cua · per recollir-ne el glaç, cal una nau amb bodega",

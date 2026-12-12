@@ -40,7 +40,26 @@ export interface CometDef {
   every: number;
   perWeek: number;
 }
-export const RUTES = rutesJson as unknown as { from: string; corridors: CorridorDef[]; fogs: FogDef[]; comets: CometDef[] };
+export const RUTES = rutesJson as unknown as {
+  from: string;
+  corridors: CorridorDef[];
+  fogs: FogDef[];
+  comets: CometDef[];
+  notoriety: { found: number; stop: number; guards: number; decayDays: number };
+  kessel: string[];
+};
+
+/** La notorietat d'ara: la que tenies, menys un punt per cada `decayDays` dies que han passat. */
+export function notorietyOf(tp: { notoriety?: { n: number; at: number } }, now = Date.now()): number {
+  const x = tp.notoriety;
+  if (!x) return 0;
+  return Math.max(0, x.n - Math.floor((now - x.at) / (RUTES.notoriety.decayDays * 24 * 3600 * 1000)));
+}
+
+/** Suma (o resta) notorietat: es compta des d'ara. */
+export function addNotoriety(tp: { notoriety?: { n: number; at: number } }, k: number) {
+  tp.notoriety = { n: Math.max(0, notorietyOf(tp) + k), at: Date.now() };
+}
 
 const WEEK_MS = 7 * 24 * 3600 * 1000;
 /** Les setmanes (de veritat, amb decimals) des d'un dilluns qualsevol: la Cua hi fa la volta. */

@@ -422,6 +422,11 @@
     "double-cannons": {
       "type": "cannons",
       "cannons": 0.6
+    },
+    "false-bottom": {
+      "type": "hold",
+      "hide": 2,
+      "look": "extra-hold"
     }
   }
 }

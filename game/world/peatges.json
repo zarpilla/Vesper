@@ -1,0 +1,7 @@
+{
+  "_": "Temporada 2: els altres dos peatges de la Kessel (el d'Aqua és a fira.json). El de Ferrum, a la sortida del Moll 7 cap a Rovell; el de la ruta d'Aqua per Ferrum, a la sortida de Rovell. Els corredors que en surten són a game/rutes.json.",
+  "models": [
+    {"type": "toll", "id": "toll-ferrum", "pos": [3426, 2589, 11616], "faces": [-1062, 282, 767]},
+    {"type": "toll", "id": "toll-rovell", "pos": [-4490, -281, 959], "faces": [-23959, 0, 16010]}
+  ]
+}

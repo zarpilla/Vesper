@@ -37,9 +37,11 @@
       "parts": "Peces",
       "salt": "Sal",
       "glass": "Vidre",
-      "ice": "Gel"
+      "ice": "Gel",
+      "cells": "Cèl·lules"
     }
   },
+  "notoriety": "Notorietat amb la Kessel: {n}",
   "tabsLocked": {
     "map": "El mapa te'l passen quan hagis fet un parell de feines per a ells.",
     "modules": "Encara no tens cap mòdul per posar a la nau."
@@ -60,6 +62,7 @@
     "scan": "abast de l'escàner",
     "percent": "{sign}{pct}% {stat}",
     "hold": "+{n} contenidor",
+    "hide": "amaga {n} caixes de contraban",
     "separator": " · ",
     "atmosphere": "aguanta l'atmosfera d'Hèlix"
   },

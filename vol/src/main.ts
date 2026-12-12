@@ -6,8 +6,8 @@
  *
  * Amb `?mission=<id>` es prova una missió sola, sense el viatge.
  */
-import { boxes, cargoLoad, cargoOf, holdOf, loadCargo, takeTithe } from './comerc';
-import { RUTES, Rutes, weeksNow, type Corridor } from './rutes';
+import { boxes, cargoLoad, cargoOf, COMERC, holdOf, loadCargo, takeTithe } from './comerc';
+import { addNotoriety, notorietyOf, RUTES, Rutes, weeksNow, type Corridor } from './rutes';
 import './style.css';
 // Primer de tot: el formulari d'informe ha de veure les tecles abans que el joc (i els errors des del principi).
 import { obreInforme, preparaInforme } from './informe';
@@ -432,7 +432,7 @@ class Game {
   /** L'entrada a l'atmosfera de la Lluna Tèbia, i la superfície (prototip). */
   readonly atm: Atmosphere;
   /** El que sap fer la nau que pilotes (sigil, remolc, bodega). */
-  private extras: Extras = { stealth: 0, tow: 0, hold: 1, scan: 0 };
+  private extras: Extras = { stealth: 0, tow: 0, hold: 1, scan: 0, hide: 0 };
   /** Un control de la Kessel: guardes que t'aturen quan viatges (si et destrueixen, et capturen la nau). */
   private control: { run: number; t0: number; centre: THREE.Vector3; post: string; alarmed: boolean } | null = null;
   /** El lloc d'un control del qual t'acabes d'escapar: no hi torna a sortir fins que te n'allunyes. */
@@ -983,11 +983,13 @@ class Game {
         this.stopCruise(null);
         const gate = n.s < Game.RIDE_GATE;
         // T'hi coles a prop de la barrera (sense passar-hi): et veuen.
-        if (!gate && n.s < c.def.spotted && dir > 0 && p.stealth < 0.4) {
+        // (amb una nau de la Kessel, fas veure que ets de casa: no et diuen res, si no ets coneguda)
+        const home = RUTES.kessel.includes(activeShip(season).cls) && notorietyOf(season) < RUTES.notoriety.stop;
+        if (!gate && n.s < c.def.spotted && dir > 0 && p.stealth < 0.4 && !home) {
           this.rideOut = this.now;
           p.vel.addScaledVector(c.dirAt(n.s), -p.speed * 0.6);
-          this.banner(t('ui.game.corridor.spotted'), 3);
-          this.so.alarm();
+          addNotoriety(season, RUTES.notoriety.found);
+          this.tollStop(c, 'ui.game.corridor.spotted');
           return;
         }
         this.ride = { c, s: n.s, dir, v: p.speed, paid: false, off: p.pos.clone().sub(c.at(n.s)) };
@@ -1030,13 +1032,52 @@ class Game {
     if (text) this.banner(text, 2.5);
   }
 
-  /** La barrera: el delme de la càrrega (1 de cada `every` caixes), i l'escàner. */
+  /**
+   * La barrera: si la Kessel ja et coneix (notorietat), t'aturen; amb una nau seva, passes com si fossis de casa; si no,
+   * l'escàner (el contraban que el doble fons no amaga, te'l prenen, i et coneixen més) i el delme de la càrrega.
+   */
   private payToll(r: NonNullable<typeof this.ride>) {
     r.paid = true;
-    const ship = activeShip(season);
+    const ship = activeShip(season), cargo = cargoOf(ship), N = RUTES.notoriety;
+    if (notorietyOf(season) >= N.stop) return this.tollStop(r.c, 'ui.game.corridor.stopped');
+    if (RUTES.kessel.includes(ship.cls)) {
+      this.banner(t('ui.game.corridor.home'), 3);
+      return;
+    }
+    let hidden = this.extras.hide, found = 0;
+    for (const id of COMERC.contraband) {
+      const n = cargo[id] ?? 0, keep = Math.min(n, hidden);
+      hidden -= keep;
+      found += n - keep;
+      if (keep) cargo[id] = keep;
+      else delete cargo[id];
+    }
     const n = takeTithe(ship, r.c.def.every);
     this.so.scan(1);
-    this.banner(n ? t('ui.game.corridor.tithe', { n }) : t('ui.game.corridor.nothing'), 3);
+    if (found) {
+      addNotoriety(season, N.found);
+      this.so.alarm();
+      this.banner(t('ui.game.corridor.found', { n: found, tithe: n, noto: notorietyOf(season) }), 4);
+    } else this.banner(n ? t('ui.game.corridor.tithe', { n }) : t('ui.game.corridor.nothing'), 3);
+    saveSeasonFlag();
+  }
+
+  /** T'aturen a la barrera: fora del raig, i les guardes del peatge et cacen (com un control: vegeu `updateControl`). */
+  private tollStop(c: Corridor, text: string) {
+    this.ride = null;
+    this.rideOut = this.now;
+    this.so.cruise(false);
+    const p = this.player;
+    p.speed = Math.min(p.speed, p.spec.boostSpeed);
+    p.vel.setLength(p.speed);
+    this.dropControl();
+    const post = `${c.def.toll}-guards`, run = 900 + Math.floor(Math.random() * 1000);
+    if (this.world.places[post]) {
+      this.control = { run, t0: this.now, centre: c.pts[0]!.clone(), post, alarmed: true };
+      for (let k = 0; k < RUTES.notoriety.guards; k++) this.spawn('guard', post, run, 'attack');
+    }
+    this.so.alarm();
+    this.banner(t(text), 4);
     saveSeasonFlag();
   }
 
@@ -3825,7 +3866,9 @@ class Game {
       if (d > CONTROL_NEAR) continue;
       const run = 900 + Math.floor(Math.random() * 1000);
       this.control = { run, t0: this.now, centre: l.pos.clone(), post, alarmed: false };
-      for (let k = 0; k < controlGuards(def, season); k++) this.spawn('guard', post, run, 'patrol');
+      // (si la Kessel et coneix, una guarda més)
+      const more = notorietyOf(season) >= RUTES.notoriety.stop ? 1 : 0;
+      for (let k = 0; k < controlGuards(def, season) + more; k++) this.spawn('guard', post, run, 'patrol');
       // (la Vet ho diu el primer cop que en trobes un en aquell lloc)
       // (després de la temporada, la Kessel diu que se'n va, però els controls hi són: tasca 1109)
       const line = season.objectives?.['kessel-leftovers']?.done ? 'vet-control-hired' : season.done.includes('maw') ? 'vet-control-left' : 'vet-control-near';

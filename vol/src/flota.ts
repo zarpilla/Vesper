@@ -65,6 +65,8 @@ export interface Module {
   stealth?: number;
   tow?: number;
   hold?: number;
+  /** Caixes de contraban que l'escàner de les barreres no veu (el doble fons). */
+  hide?: number;
   /** Més mal als canons. */
   cannons?: number;
   /** Fins on capta l'escàner (els «?» i les coses dels objectius). */
@@ -164,6 +166,8 @@ export interface Extras {
   hold: number;
   /** Quant més lluny capta l'escàner (0 = com sempre; 0.8 = un 80 % més). */
   scan: number;
+  /** Caixes de contraban amagades (el doble fons). */
+  hide: number;
 }
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -204,6 +208,7 @@ export function shipSpec(cls: string, modules: string[]): { spec: Spec; extras: 
       tow: clamp01((c.abilities.includes('strong-tow') ? 0.85 : 0) + sum('tow')),
       hold: c.hold + sum('hold'),
       scan: sum('scan'),
+      hide: sum('hide'),
     },
   };
 }

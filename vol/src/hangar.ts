@@ -31,6 +31,7 @@ import { shipModel, showCargo, wreckLook } from './ships';
 import { character, LANG, t, missionKey } from './text';
 import { burnRate, burns, buyModule, buyPaint, buyUpgrade, capacity, donate, donatedAt, donationLevel, ECONOMY, PAINTS, paintColor, shopAt, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
 import { JOBS } from './encarrecs';
+import { notorietyOf } from './rutes';
 import { askOf, bidOf, boxes, COMERC, dealProblem, holdOf, makes, marketOf, MATERIALS, trade, tradeOpen, valueOf, type Deal } from './comerc';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
@@ -91,6 +92,7 @@ export function moduleEffect(m: Module | undefined, cls?: string): string {
     .filter((k) => m[k])
     .map((k) => t('ui.hangar.effect.percent', { sign: (m[k] as number) > 0 ? '+' : '−', pct: Math.round(Math.abs(m[k] as number) * 100), stat: t(k === 'cannons' && guns ? 'ui.hangar.effect.guns' : `ui.hangar.effect.${k}`) }));
   if (m.hold) out.push(t('ui.hangar.effect.hold', { n: m.hold }));
+  if (m.hide) out.push(t('ui.hangar.effect.hide', { n: m.hide }));
   if (m.atmosphere) out.push(t('ui.hangar.effect.atmosphere'));
   return out.join(t('ui.hangar.effect.separator'));
 }
@@ -810,6 +812,9 @@ export class Hangar {
     const water = el('div', 'water', `${t('ui.hangar.water.tank', { tank: tones(tankOf(tp, n), LANG), size: tones(capacity(tp, n), LANG) })} · ${t('ui.hangar.water.reserve', { reserve: tones(waterOf(tp).reserve, LANG) })}`);
     water.title = t('ui.hangar.water.price', { price: priceAt(tp, this.station).toLocaleString(LANG) });
     box.replaceChildren(merit, water);
+    // (la notorietat amb la Kessel, si en tens: a les barreres t'aturen)
+    const noto = notorietyOf(tp);
+    if (noto > 0) box.append(el('div', 'noto', t('ui.hangar.notoriety', { n: noto })));
     const q = fillQuote(tp, n, this.station);
     if (tankOf(tp, n) >= capacity(tp, n) - 0.05) box.append(el('div', 'note', t('ui.hangar.water.full')));
     else if (q.add <= 0) box.append(el('div', 'note', t('ui.hangar.water.cantPay')));

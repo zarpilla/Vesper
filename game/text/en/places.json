@@ -108,5 +108,13 @@
   "convoy-end": "The free route",
   "graveyard-light-pad": "The Graveyard lighthouse",
   "aqua-orbit": "Aqua orbit",
-  "aqua-cantimplora": "The Canteen"
+  "aqua-cantimplora": "The Canteen",
+  "toll-ferrum": "The Ferrum toll",
+  "toll-ferrum-before": "The Ferrum toll",
+  "toll-ferrum-after": "The Ferrum toll",
+  "toll-ferrum-guards": "The Ferrum toll",
+  "toll-rovell": "The Rust toll",
+  "toll-rovell-before": "The Rust toll",
+  "toll-rovell-after": "The Rust toll",
+  "toll-rovell-guards": "The Rust toll"
 }

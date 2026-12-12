@@ -75,7 +75,8 @@
     "moll7": [{ "module": "tuned-engine", "cost": 18 }, { "module": "long-turbo", "cost": 22 }, { "module": "spare-cell", "cost": 20 }, { "module": "cargo-hooks", "cost": 15 }],
     "rovell": [{ "module": "rock-plating", "cost": 20 }, { "module": "new-ribs", "cost": 18 }, { "module": "quick-winch", "cost": 15 }, { "module": "fine-fins", "cost": 22 }],
     "beacon": [{ "module": "gyroscope", "cost": 22 }, { "module": "layered-shield", "cost": 28 }, { "module": "double-hook", "cost": 18 }, { "module": "lights-out", "cost": 30 }],
-    "village": [{ "module": "mint-shield", "cost": 35 }, { "module": "cold-turbo", "cost": 32 }]
+    "village": [{ "module": "mint-shield", "cost": 35 }, { "module": "cold-turbo", "cost": 32 }],
+    "fira": [{ "module": "false-bottom", "cost": 24 }]
   },
   "_paint": "Les pintures de les franges de cada nau teva: el que costa cada una (tornar a la de la Confraria, la primera, és de franc) i els colors (els noms, a ui.hangar.paint.names).",
   "paint": {

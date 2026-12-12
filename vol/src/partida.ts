@@ -211,6 +211,8 @@ export interface Season {
   mothership?: { pos: [number, number, number]; look: [number, number, number] } | null;
   /** El glaç recollit a la cua de la Cua aquesta setmana (de veritat: vegeu rutes.ts). */
   comet?: { week: number; taken: number };
+  /** La notorietat amb la Kessel (contraban trobat a les barreres), i quan va canviar (ms): baixa sola (vegeu rutes.ts). */
+  notoriety?: { n: number; at: number };
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */

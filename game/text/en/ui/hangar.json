@@ -37,9 +37,11 @@
       "parts": "Parts",
       "salt": "Salt",
       "glass": "Glass",
-      "ice": "Ice"
+      "ice": "Ice",
+      "cells": "Cells"
     }
   },
+  "notoriety": "Notoriety with Kessel: {n}",
   "tabsLocked": {
     "map": "They'll hand you the map once you've done a couple of jobs for them.",
     "modules": "You don't have any modules to fit to your ship yet."
@@ -60,6 +62,7 @@
     "scan": "scanner range",
     "percent": "{sign}{pct}% {stat}",
     "hold": "+{n} container",
+    "hide": "hides {n} crates of contraband",
     "separator": " · ",
     "atmosphere": "withstands Helix's atmosphere"
   },

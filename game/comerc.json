@@ -1,12 +1,14 @@
 {
   "_": "La taula de canvi (temporada 2, vegeu vol/src/comerc.ts): els materials, i què en fa i què en vol cada estació. L'aigua es queda com era (el combustible i la reserva); els materials s'hi afegeixen. Cada caixa va en un contenidor de la bodega (`hold` de la nau: la Bessona n'hi cap una, la Mula sis, la Cantimplora setze). Es canvia una cosa per una altra: el que dones i el que prens es valoren en tones d'aigua, i la diferència la paga la reserva (o hi va). Una caixa val `value` quan l'estació en té `target`; si en té menys, més (fins al doble i mig), i si en té més, menys (fins a la meitat). L'estació ven una mica més car i compra una mica més barat (`spread`). Les existències tornen cap a `target` a poc a poc (`regen`: la part que s'hi acosta cada hora de rellotge). `make`: l'estació en fa (n'hi ha molt i val poc).",
   "from": "maw",
-  "materials": ["grain", "cloth", "iron", "parts", "salt", "glass", "ice"],
-  "colors": {"grain": "#f2c94c", "cloth": "#b48cff", "iron": "#c8553d", "parts": "#9aa4b0", "salt": "#efece6", "glass": "#7fd8e8", "ice": "#bfe4ff"},
+  "materials": ["grain", "cloth", "iron", "parts", "salt", "glass", "ice", "cells"],
+  "colors": {"grain": "#f2c94c", "cloth": "#b48cff", "iron": "#c8553d", "parts": "#9aa4b0", "salt": "#efece6", "glass": "#7fd8e8", "ice": "#bfe4ff", "cells": "#e0475a"},
   "spread": 0.2,
   "regen": 0.25,
   "_load": "Com pesa la bodega plena (a l'espai, gasta més aigua; a la superfície, cau més de pressa): 1 + load × la part plena.",
   "load": 0.45,
+  "_contraband": "Contraban: cèl·lules de la Kessel (filtres i cèl·lules d'aire de les seves naus). La Fira les ven; a tot arreu valen molt. A les barreres dels peatges, l'escàner les troba (vegeu rutes.json).",
+  "contraband": ["cells"],
   "markets": {
     "moll7": {
       "grain": {"value": 2, "target": 40, "make": true},
@@ -15,7 +17,8 @@
       "parts": {"value": 6, "target": 6},
       "glass": {"value": 6, "target": 6},
       "salt": {"value": 4.5, "target": 8},
-      "ice": {"value": 7, "target": 4}
+      "ice": {"value": 7, "target": 4},
+      "cells": {"value": 11, "target": 3}
     },
     "rovell": {
       "iron": {"value": 2.5, "target": 40, "make": true},
@@ -23,20 +26,23 @@
       "grain": {"value": 5, "target": 8},
       "salt": {"value": 5, "target": 6},
       "cloth": {"value": 5, "target": 6},
-      "glass": {"value": 6, "target": 6}
+      "glass": {"value": 6, "target": 6},
+      "cells": {"value": 12, "target": 3}
     },
     "beacon": {
       "parts": {"value": 5, "target": 4},
       "glass": {"value": 6.5, "target": 4},
       "grain": {"value": 5.5, "target": 4},
-      "cloth": {"value": 4.5, "target": 4}
+      "cloth": {"value": 4.5, "target": 4},
+      "cells": {"value": 11, "target": 2}
     },
     "village": {
       "glass": {"value": 7, "target": 4},
       "parts": {"value": 7, "target": 4},
       "grain": {"value": 5, "target": 6},
       "cloth": {"value": 4.5, "target": 4},
-      "salt": {"value": 4, "target": 4}
+      "salt": {"value": 4, "target": 4},
+      "cells": {"value": 10, "target": 2}
     },
     "fira": {
       "grain": {"value": 4, "target": 12},
@@ -45,7 +51,8 @@
       "parts": {"value": 5, "target": 10},
       "salt": {"value": 3.5, "target": 12},
       "glass": {"value": 4.5, "target": 10},
-      "ice": {"value": 9, "target": 3}
+      "ice": {"value": 9, "target": 3},
+      "cells": {"value": 5, "target": 8, "make": true}
     },
     "aqua-port": {
       "salt": {"value": 1.5, "target": 50, "make": true},
@@ -54,7 +61,8 @@
       "grain": {"value": 6, "target": 8},
       "parts": {"value": 6, "target": 6},
       "cloth": {"value": 5.5, "target": 6},
-      "iron": {"value": 5, "target": 8}
+      "iron": {"value": 5, "target": 8},
+      "cells": {"value": 13, "target": 2}
     }
   }
 }

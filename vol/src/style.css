@@ -281,6 +281,7 @@ body.mapopen #hud { visibility: hidden; }
 #hgaccount { font: 700 20px var(--display); color: var(--warm); white-space: nowrap; }
 #hgaccount { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
 #hgaccount .water { font: 600 14px 'IBM Plex Sans', sans-serif; color: #9fd8ff; }
+#hgaccount .noto { font: 600 14px 'IBM Plex Sans', sans-serif; color: #ff7a6a; }
 #hgaccount .note, #hgaccount .fill { font: 500 13px 'IBM Plex Sans', sans-serif; color: var(--muted); }
 #hgaccount .fill { color: var(--light); padding: 0; }
 #hgnotice { margin: 0; padding: 8px 12px; border-radius: 8px; background: rgba(126, 240, 208, 0.12); border: 1px solid rgba(126, 240, 208, 0.45); color: var(--light); }

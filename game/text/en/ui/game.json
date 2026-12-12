@@ -373,11 +373,14 @@
     "in": "Kessel corridor",
     "end": "End of the corridor",
     "left": "You've left the corridor",
-    "spotted": "They saw you sneak into the corridor: you're thrown out of the beam",
-    "tithe": "Toll: Kessel kept {n} crates from your hold",
+    "spotted": "They saw you sneak into the corridor: you're thrown out of the beam, and they're after you",
+    "tithe": "Toll: Kessel keeps {n} from your hold",
     "nothing": "Toll: your hold is empty, they take nothing",
     "riding": "Corridor · {v} m/s · {how} to get out",
-    "ridingGate": "Corridor · {v} m/s · too close to the barrier to get out"
+    "ridingGate": "Corridor · {v} m/s · too close to the barrier to get out",
+    "home": "The barrier lets you through: in a Kessel ship, you're one of theirs",
+    "found": "Contraband on the scanner: they take {n} · toll: {tithe} · notoriety with Kessel: {noto}",
+    "stopped": "Kessel knows you: they stop you at the barrier. Run!"
   },
   "comet": {
     "noHold": "The Tail · you need a ship with a hold to gather its ice",

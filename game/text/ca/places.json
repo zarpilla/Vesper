@@ -108,5 +108,13 @@
   "convoy-end": "La ruta franca",
   "graveyard-light-pad": "El far del Cementiri",
   "aqua-orbit": "L'òrbita d'Aqua",
-  "aqua-cantimplora": "La Cantimplora"
+  "aqua-cantimplora": "La Cantimplora",
+  "toll-ferrum": "El peatge de Ferrum",
+  "toll-ferrum-before": "El peatge de Ferrum",
+  "toll-ferrum-after": "El peatge de Ferrum",
+  "toll-ferrum-guards": "El peatge de Ferrum",
+  "toll-rovell": "El peatge de Rovell",
+  "toll-rovell-before": "El peatge de Rovell",
+  "toll-rovell-after": "El peatge de Rovell",
+  "toll-rovell-guards": "El peatge de Rovell"
 }
