@@ -60,7 +60,7 @@ import { Locks, migrateLocks } from './panys';
 import { LEVELS, quality } from './quality';
 import type { QualityMode } from './quality';
 import { solveThreads, threadLines } from './fils';
-import { acabaDeSortir, dins, disponible, enSortir, pantallaCompleta, preparaMobil } from './pantalla';
+import { acabaDeSortir, dins, disponible, enSortir, pantallaCompleta, preparaMobil, recuperaTeclat } from './pantalla';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -2082,6 +2082,7 @@ class Game {
       enPausa: () => this.state === 'pause',
       pausa: () => this.togglePause(),
     });
+    recuperaTeclat(() => this.state !== 'menu');
     // Si se surt de la pantalla completa en ple vol (Esc, a Firefox i Safari), es fa la pausa.
     enSortir(() => {
       if (this.state === 'game') this.togglePause();

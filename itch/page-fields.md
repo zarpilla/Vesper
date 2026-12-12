@@ -16,7 +16,7 @@ Fes-lo sempre des de `main`, que és el que hi ha publicat a la web: el ZIP es f
 | Pricing | $0 or donate |
 | Suggested donation | $3 |
 | Uploads | `vesper-itch.zip`, ticked "This file will be played in the browser" |
-| Embed | Embed in page, 1280 × 720; "Mobile friendly" (landscape); "Fullscreen button" on; "Automatically start on page load" off |
+| Embed | Click to launch in fullscreen (si no, Embed in page, 1280 × 720); "Mobile friendly" (landscape); "Fullscreen button" on; "Automatically start on page load" off |
 | Frame options | SharedArrayBuffer support: off (not needed) |
 | Genre | Simulation (alternative: Action) |
 | Tags | space, flight, 3d, spaceship, stealth, story-rich, female-protagonist, political, singleplayer, three-js |

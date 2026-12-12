@@ -76,6 +76,30 @@ export function enSortir(fn: () => void) {
   };
   document.addEventListener('fullscreenchange', canvi);
   document.addEventListener('webkitfullscreenchange', canvi);
+  // Dins d'un marc (itch.io) qui és a pantalla completa és la pàgina de fora, i aquí no n'arriba cap avís: es nota
+  // perquè el marc feia tota la pantalla i ja no la fa.
+  if (!enMarc) return;
+  const plena = () => innerWidth >= screen.width - 1 && innerHeight >= screen.height - 1;
+  let era = plena();
+  addEventListener('resize', () => {
+    const ara = plena();
+    if (era && !ara) canvi();
+    era = ara;
+  });
+}
+
+/**
+ * Dins d'un marc (itch.io), el botó de pantalla completa és de la pàgina de fora i es queda el focus: el ratolí mou la
+ * nau, però les tecles no arriben al joc fins que s'hi fa clic. Mentre es juga (`jugant`), es recupera el teclat en
+ * moure o prémer el ratolí dins del joc i en canviar de mida. Al menú no, per no prendre'l a qui escriu un comentari.
+ */
+export function recuperaTeclat(jugant: () => boolean) {
+  if (!enMarc) return;
+  const agafa = () => {
+    if (jugant() && !document.hasFocus()) window.focus();
+  };
+  for (const t of ['pointermove', 'pointerdown']) addEventListener(t, agafa, { capture: true, passive: true });
+  addEventListener('resize', () => setTimeout(agafa, 100));
 }
 
 /** Un mòbil o una tauleta: es juga amb el dit (cap ratolí ni ratolí tàctil). */
