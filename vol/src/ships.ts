@@ -945,6 +945,8 @@ export class PatrolBrain implements Brain {
  * li diu `target`) i s'hi queda a tocar (vegeu `updateTrain` a main.ts).
  */
 export class CutterBrain implements Brain {
+  /** Les picades que ha rebut de l'ajudant: a la segona, se'n va i no torna (`iriSupport`). */
+  stings = 0;
   constructor(private readonly target: () => THREE.Vector3 | null) {}
 
   think(ship: Ship) {

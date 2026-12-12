@@ -23,7 +23,7 @@ import { ADRIFT, ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, st
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
 import { hasCargo } from './mission';
-import { MISSIONS, storyNumber, missionText, MEDAL_NAME, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory, bestTimes } from './partida';
+import { MISSIONS, storyNumber, missionText, MEDAL_NAME, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory, STORY, bestTimes } from './partida';
 import type { Season } from './partida';
 import { saveSeason } from './partida';
 import { statsValora } from './estadistiques';
@@ -33,8 +33,8 @@ import { shipModel, showCargo, wreckLook } from './ships';
 import { character, LANG, t, missionKey } from './text';
 import { burnRate, burns, buyModule, buyPaint, buyUpgrade, capacity, donate, donatedAt, donationLevel, ECONOMY, PAINTS, paintColor, shopAt, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
 import { JOBS } from './encarrecs';
-import { notorietyOf } from './rutes';
-import { askOf, bidOf, boxes, buildMissing, buildsAt, builtOf, COMERC, dealProblem, deliverBuild, holdOf, makes, marketOf, MATERIALS, trade, tradeOpen, valueOf, type Deal } from './comerc';
+import { corridorWay, notorietyOf } from './rutes';
+import { askOf, bidOf, boxes, buildMissing, buildsAt, builtOf, cargoLoad, COMERC, dealProblem, deliverBuild, holdOf, makes, marketOf, MATERIALS, trade, tradeOpen, valueOf, type Deal } from './comerc';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
 import { ALL_DROPS, ALL_RECORDINGS, ALL_WRECKS, CORNER_SPOTS, DROPS_PER_PATCH, dropsFound, dropsLeft, shown, wrecksFound } from './descobertes';
@@ -65,6 +65,8 @@ export interface HangarHost {
   save(): void;
   /** Tanca l'hangar (enlaira't). */
   leave(): void;
+  /** Les converses que toquen ara en aquesta estació (quan acabes de fer una cosa a l'hangar: construir una nau). */
+  talk(): void;
   /** Un repte del simulador, amb una classe de nau (la teva, si és la que pilotes; si no, de sèrie). */
   simulate(m: Mission, cls: string): void;
   /** Torna a jugar una missió de la història ja feta (des del diari): al simulador, amb la nau que pilotes. */
@@ -144,12 +146,19 @@ function button(text: string, doIt: () => void, cls = 'hgbtn', disabled = false)
   return b;
 }
 
+/** Qui porta una nau d'aquesta classe en una missió, si la teva hi surt sense que la pilotis tu (la Cantimplora, l'Iri). */
+function borrowedBy(m: Mission, cls: string): string | null {
+  if (m.ship.classes?.includes(cls)) return null;
+  for (const x of m.phases.flatMap((f) => f.movers ?? [])) if (x.ship === cls && x.team === 'junta') return x.pilot ?? 'iri';
+  return (m.parked ?? []).some((x) => x.ship === cls) ? 'iri' : null;
+}
+
 /** Una targeta de missió (per al tauler i el diari). */
 /**
  * El trajecte d'una missió per a la fitxa: als encàrrecs generats, la ruta (amb la càrrega); a les altres, de l'estació
  * fins on comença. Null si no se sap (un repte, un racó, o un lloc que el món no té).
  */
-function tripOf(m: Mission): { to: string; km: number; load: number } | null {
+function tripOf(m: Mission): { to: string; km: number; load: number; ray?: number | null } | null {
   if (m.dest && m.km !== undefined) return { to: m.payAt ? stationName(m.payAt) : t(`places.${m.dest}`), km: m.km, load: m.phases.find((f) => f.load)?.load ?? 1 };
   if (m.simulator || m.corner || !m.station) return null;
   const id = m.meet ?? m.start.place;
@@ -157,7 +166,7 @@ function tripOf(m: Mission): { to: string; km: number; load: number } | null {
   if (!a || !b) return null;
   const km = Math.round(Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) / 100) / 10;
   // (les que comencen a tocar de l'estació, no: no hi ha viatge)
-  return km >= 1 ? { to: t(`places.${id}`), km, load: 1 } : null;
+  return km >= 1 ? { to: t(`places.${id}`), km, load: 1, ray: corridorWay(new THREE.Vector3(a.x, a.y, a.z), new THREE.Vector3(b.x, b.y, b.z)) } : null;
 }
 
 function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?: HTMLElement[]; compact?: boolean; rate?: boolean } = {}): HTMLElement {
@@ -205,13 +214,22 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   if (trip) {
     // (amb la nau que es farà servir: la teva si pot, si no la que et deixen; vegeu `shipFor`)
     const r = m.station ? shipFor(tp, m, m.station) : null;
-    const n = r && 'cls' in r ? { id: r.ship?.id ?? '', cls: r.cls } : activeShip(tp);
-    const cost = trip.km * burnRate(tp, n) * trip.load;
+    const own = r && 'cls' in r ? r.ship : activeShip(tp);
+    const n = own ?? { id: '', cls: r && 'cls' in r ? r.cls : '' };
+    // (amb el que portes a la bodega, que també pesa)
+    const perKm = burnRate(tp, n) * trip.load * (own ? cargoLoad(own) : 1), cost = trip.km * perKm;
     row(t('ui.hangar.card.rows.to'), t('ui.hangar.card.toValue', { place: trip.to, km: trip.km.toLocaleString(LANG, { maximumFractionDigits: 1 }) }));
     // (el viatge que no gasta, ho diu; si gasta, també amb el creuer, que gasta més: tasca 1098)
     // (a la primera sessió no es diu: volar encara no gasta, i l'aigua no l'ha presentat ningú; tasca 1124)
     const free = !burns(tp, null, false, m.dest ? null : m);
     if (tp.next > ECONOMY.storyFreeUntil) row(t('ui.hangar.card.rows.cost'), free ? t('ui.hangar.card.costFree') : t('ui.hangar.card.costValue', { water: tones(cost, LANG), cruise: tones(cost * ECONOMY.cruise, LANG), ship: shipName(n.cls) }));
+    if (tp.next > ECONOMY.storyFreeUntil && !free) {
+      // (la història i els encàrrecs pagats surten amb el dipòsit ple; els altres, amb el que hi ha: si no hi arribes, es diu)
+      const has = own && !m.prepaid && m.type !== 'story' ? tankOf(tp, own) : capacity(tp, n);
+      if (cost * ECONOMY.cruise > has) c.append(el('p', 'note', t(cost > has ? 'ui.hangar.card.costShort' : 'ui.hangar.card.costShortCruise', { tank: tones(has, LANG) })));
+    }
+    // (pel raig d'un corredor es va de pressa i no es gasta: només el que cal volar fins al raig)
+    if (trip.ray && tp.done.includes('maw')) row(t('ui.hangar.card.rows.ray'), t('ui.hangar.card.rayValue', { km: trip.ray.toLocaleString(LANG, { maximumFractionDigits: 1 }), water: tones(trip.ray * perKm, LANG) }));
   }
   row(t('ui.hangar.card.rows.ship'), requestedShip(m));
   const bots = m.slots.filter((x) => x.bot).map((x) => character(x.bot!)?.name ?? x.bot!);
@@ -308,12 +326,15 @@ export function renderLog(box: HTMLElement, tp: Season, replay?: (m: Mission) =>
     box.append(g);
   };
   // La història: la que toca, les dues següents, quantes més, i les fetes.
-  box.append(el('h4', '', t('ui.hangar.log.season')));
+  const toll = tp.done.includes('maw');
+  box.append(el('h4', '', t(toll ? 'ui.hangar.log.season2' : 'ui.hangar.log.season')));
   const now = hist.filter((m) => ['accepted', 'available'].includes(state(m)));
   const later = hist.filter((m) => state(m) === 'locked');
   list(now, t('ui.hangar.log.now'));
-  list(later.slice(0, 2), t('ui.hangar.log.next'));
-  if (later.length > 2) box.append(el('p', 'hgmore', t(later.length - 2 === 1 ? 'ui.hangar.log.oneMore' : 'ui.hangar.log.more', { n: later.length - 2 })));
+  // (només quantes: els títols explicarien què passarà, tasca 1198; i les d'aquesta temporada)
+  const cur = nextStory(tp)?.season;
+  const left = later.filter((m) => m.season === cur).length;
+  if (left) box.append(el('p', 'hgmore', t(left === 1 ? 'ui.hangar.log.oneMore' : 'ui.hangar.log.more', { n: left })));
   list(hist.filter((m) => state(m) === 'done'), t('ui.hangar.log.done'));
   // Els encàrrecs de cada estació: els que pots fer, primer; els fets, al final.
   for (const id of Object.keys(STATIONS)) {
@@ -343,10 +364,29 @@ function replayButton(tp: Season, m: Mission, replay: (m: Mission) => void, here
 export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void, play?: (node: string) => void, here?: string) {
   const fol = followed(tp);
   const act = activeObjectives(tp).sort((a, b) => Number(b === fol) - Number(a === fol));
-  if (!act.length) {
-    const h = nextStory(tp);
-    box.append(el('p', 'hgempty', h?.station ? t('ui.notebook.storyNext', { mission: missionName(h), station: fromStation(h.station) }) : t('ui.notebook.empty')));
-  }
+  const h = nextStory(tp), season2 = h?.season === 'toll' && missionStatus(tp, h).state !== 'locked';
+  if (season2 && h.station) {
+    // A la temporada 2, la història és el primer objectiu: on és i qui la dona (tasca 1199).
+    const on = !fol;
+    const c = el('article', `hgobjective${on ? ' followed' : ''}`);
+    const head = el('div', 'hgobjhead'), txt = el('div');
+    const who = h.call?.[0]?.split('-')[0] ?? 'iri';
+    txt.append(el('p', 'kicker', `${t('ui.notebook.story')} · ${t('ui.notebook.from', { who: character(who)?.name ?? who, station: stationName(h.station) })}`), el('h3', '', missionName(h)));
+    head.append(txt);
+    if (on) head.append(el('span', 'hgfollowing', t('ui.notebook.following')));
+    else
+      head.append(
+        button(t('ui.notebook.follow'), () => {
+          tp.follow = STORY;
+          changed();
+        }),
+      );
+    const ul = el('ul', 'hgneeds');
+    ul.append(el('li', 'next', t(tp.accepted === h.id ? 'ui.notebook.storyGo' : h.station === here ? 'ui.notebook.storyHere' : 'ui.notebook.storyAt', { station: fromStation(h.station) })));
+    c.append(head, ul);
+    box.append(c);
+    if (act.length) box.append(el('h4', '', t('ui.notebook.pending')));
+  } else if (!act.length) box.append(el('p', 'hgempty', h?.station ? t('ui.notebook.storyNext', { mission: missionName(h), station: fromStation(h.station) }) : t('ui.notebook.empty')));
   for (const o of act) {
     const s = stateOf(tp, o);
     const c = el('article', `hgobjective${o === fol ? ' followed' : ''}`);
@@ -619,6 +659,12 @@ export class Hangar {
     return TABS.map(([k]) => k).filter((k) => this.shown(k));
   }
 
+  /** A la pestanya de les naus, fins a la que s'hi construeix (és a sota de les altres). */
+  private toYard() {
+    this.goTab('ships');
+    document.querySelector('.hgshipcard.building')?.scrollIntoView({ block: 'center' });
+  }
+
   /** Canvia de pestanya. */
   private goTab(k: Tab) {
     // (la bloquejada no fa res: el perquè ja surt en passar-hi per sobre)
@@ -799,8 +845,9 @@ export class Hangar {
     // mai a mitges per falta d'aigua, tasca 1095)
     if (m.prepaid || m.type === 'story') fillFree(this.tp, activeShip(this.tp));
     // (l'estació t'hauria deixat (i donat) una nau seva, però ja en tens una d'aquesta classe: en acabar, una altra)
-    // (els encàrrecs generats, no: n'hi ha sempre de nous, i seria una nau per encàrrec)
-    const gift = !m.generated && !!r.ship && (STATIONS[this.station]?.ships ?? []).some((x) => !x.closed && !whyNot(x.ship, m.ship));
+    // (els encàrrecs generats, no: n'hi ha sempre de nous, i seria una nau per encàrrec; ni la temporada 2, que les naus
+    // hi arriben amb la història, tasca 1192)
+    const gift = !m.generated && m.season !== 'toll' && !!r.ship && (STATIONS[this.station]?.ships ?? []).some((x) => !x.closed && !whyNot(x.ship, m.ship));
     this.tp.shipGift = gift ? m.id : null;
     this.host.accept(m, !r.ship);
     this.warning = from ? t('ui.hangar.acceptedBrought', { mission: missionName(m), ship: shipName(r.cls), from: fromStation(from) }) : t('ui.hangar.accepted', { mission: missionName(m) });
@@ -1190,7 +1237,12 @@ export class Hangar {
   private paintShips(box: HTMLElement) {
     const tp = this.tp, act = activeShip(tp);
     const acc = MISSIONS.find((m) => m.id === tp.accepted);
-    const abilityWarning = (cls: string) => (acc && whyNot(cls, acc.ship) ? t('ui.hangar.ships.notForMission', { mission: t(missionKey(acc.id, 'title')) }) : '');
+    // (una nau teva que, a la missió que has acceptat, la porta algú altre: que se sàpiga; tasca 1205)
+    const taken = (cls: string) => {
+      const x = acc && borrowedBy(acc, cls);
+      return acc && x ? t('ui.hangar.ships.borrowed', { who: character(x)?.name ?? x, mission: t(missionKey(acc.id, 'title')) }) : '';
+    };
+    const abilityWarning = (cls: string) => taken(cls) || (acc && whyNot(cls, acc.ship) ? t('ui.hangar.ships.notForMission', { mission: t(missionKey(acc.id, 'title')) }) : '');
     box.append(el('h4', '', t('ui.hangar.ships.piloting')));
     box.append(this.shipCard(act, act.cls, t('ui.hangar.ships.withYou', { warning: abilityWarning(act.cls) }), []));
     this.paintUpgrades(box, act);
@@ -1223,6 +1275,7 @@ export class Hangar {
         const r = deliverBuild(tp, cls, act);
         this.warning = r.done ? t('ui.hangar.build.done', { ship: shipClassName(cls) }) : t('ui.hangar.build.given', { n: r.given });
         this.save();
+        if (r.done) this.host.talk();
       }, 'hgbtn', !can);
       box.append(this.shipCard(null, cls, t('ui.hangar.build.text', { list, hint: can ? '' : t('ui.hangar.build.bring') }), [b], 'building'));
     }
@@ -1490,6 +1543,15 @@ export class Hangar {
     for (const m of avail) {
       const r = shipFor(tp, m, this.station);
       let b: HTMLButtonElement;
+      // (la nau l'has de construir tu, aquí, i encara no és acabada: què hi falta, i on es fa; tasca 1193)
+      const building = 'reason' in r ? m.ship.classes?.find((c) => buildsAt(tp, this.station).includes(c)) : undefined;
+      if (building) {
+        const missing = Object.entries(buildMissing(tp, building)).map(([k, n]) => t('ui.hangar.build.missing', { n, material: t(`ui.hangar.trade.materials.${k}`) })).join(' · ');
+        const card = missionCard(tp, m, { station: this.station, actions: [button(t('ui.hangar.build.toShips'), () => this.toYard(), 'hgbtn go2')] });
+        card.append(el('p', 'note', t('ui.hangar.build.notYet', { ship: shipClassName(building), list: missing })));
+        box.append(card);
+        continue;
+      }
       if ('reason' in r) {
         const lic = r.license;
         b = lic ? button(t('ui.hangar.board.toSimulator'), () => this.trySim(lic.cls), 'hgbtn go2') : button(t('ui.hangar.board.cannot'), () => {}, 'hgbtn', true);
@@ -1512,12 +1574,15 @@ export class Hangar {
       if (acc) b.title = t('ui.hangar.board.alreadyAccepted');
       box.append(missionCard(tp, m, { station: this.station, actions: [b] }));
     }
-    const notYet = here.filter((m) => missionStatus(tp, m).state === 'locked');
-    if (notYet.length) {
+    // (les de la història que encara no toquen no ensenyen el títol, que explicaria què passarà: només quantes; tasca 1198)
+    const locked = here.filter((m) => missionStatus(tp, m).state === 'locked');
+    const notYet = locked.filter(isJob), story = locked.length - notYet.length;
+    if (locked.length) {
       box.append(el('h4', '', t('ui.hangar.board.notYet')));
+      if (story) box.append(el('p', 'hgmore', t(story === 1 ? 'ui.hangar.board.storyOne' : 'ui.hangar.board.storyMore', { n: story })));
       const g = el('div', 'hglist');
       for (const m of notYet) g.append(missionCard(tp, m, { station: this.station, compact: true }));
-      box.append(g);
+      if (notYet.length) box.append(g);
     }
     // (donar aigua a l'estació, on es pot: tasca 1101)
     if (ECONOMY.donate[this.station]) box.append(this.donateCard());

@@ -1,0 +1,123 @@
+{
+  "id": "bru-fruit",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "fira",
+  "requires": {
+    "missions": [
+      "convoy"
+    ],
+    "before": [
+      "free-route"
+    ]
+  },
+  "family": "escort",
+  "length": "medium",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 3,
+  "meet": "convoy-mid",
+  "call": [
+    "bru-ff-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "convoy-mid",
+    "facing": "fira",
+    "radio": [
+      "bru-ff-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "convoy-mid",
+  "phases": [
+    {
+      "id": "escort",
+      "movers": [
+        {
+          "id": "mule",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.72,
+          "pilot": "bru"
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "convoy-chase",
+          "attitude": "patrol"
+        },
+        {
+          "at": 20,
+          "ships": {
+            "guard-sentry": 1
+          },
+          "from": "convoy-generator",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 14,
+          "radio": [
+            "bru-ff-smell"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "spotted": "mule"
+      },
+      "onFail": {
+        "radio": [
+          "bru-ff-seen"
+        ],
+        "backTo": "escort"
+      },
+      "doneWhen": {
+        "arrived": "mule"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "bru-ff-there"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "doneWhen": {
+        "land": "fira-pad1"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-ff-done"
+      ]
+    }
+  ]
+}

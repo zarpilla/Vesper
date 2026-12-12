@@ -1,0 +1,136 @@
+{
+  "id": "glass-load",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "aqua-port",
+  "requires": {
+    "missions": [
+      "convoy"
+    ],
+    "before": [
+      "free-route"
+    ]
+  },
+  "family": "courier",
+  "length": "medium",
+  "minutes": [
+    3,
+    6
+  ],
+  "difficulty": 4,
+  "meet": "aqua-orbit",
+  "call": [
+    "port-gl-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "aqua-orbit",
+    "facing": "aqua",
+    "radio": [
+      "port-gl-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "aqua-orbit",
+  "surface": {
+    "planet": "aqua",
+    "weather": "dry"
+  },
+  "phases": [
+    {
+      "id": "climb",
+      "doneWhen": {
+        "not": {
+          "surface": "aqua"
+        }
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "port-gl-space"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carry",
+      "respawn": "convoy-mid",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "convoy-mid",
+          "attitude": "patrol"
+        }
+      ],
+      "failWhen": {
+        "hull": 0.6
+      },
+      "onFail": {
+        "radio": [
+          "vet-gl-broken"
+        ],
+        "backTo": "carry"
+      },
+      "doneWhen": {
+        "zone": "convoy-mid",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-gl-hunters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "last",
+      "respawn": "convoy-mid",
+      "waves": [
+        {
+          "at": 1,
+          "ships": {
+            "guard-chaser": 2
+          },
+          "from": "convoy-customs",
+          "attitude": "attack"
+        }
+      ],
+      "failWhen": {
+        "hull": 0.6
+      },
+      "onFail": {
+        "radio": [
+          "vet-gl-broken"
+        ],
+        "backTo": "last"
+      },
+      "doneWhen": {
+        "land": "fira-pad1"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-gl-done"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "title": "Avui portes tu la casa",
-  "summary": "Primer viatge amb la Cantimplora als teus comandaments: deu caixes de gra del Moll 7 fins a la Fira, el port franc de mig camí d'Aqua. La Cantimplora és lenta i pesant: frena aviat. I al corredor hi ha una cosa nova de la Kessel.",
+  "summary": "Primer viatge amb la Cantimplora als teus comandaments: deu caixes de gra del Moll 7 fins a la Fira, el port franc de mig camí d'Aqua. Vuit són l'encàrrec de la Fira, i dues, per a tu. La Cantimplora és lenta i pesant: frena aviat. I al corredor hi ha una cosa nova de la Kessel.",
   "tagline": "La casa de l'Iri i la Vet, i un peatge on no n'hi havia cap.",
   "objectives": {
     "corridor": "Porta la Cantimplora cap a la Fira, pel corredor d'Aqua",
@@ -11,7 +11,7 @@
     "toll": "L'anell del peatge escaneja la Cantimplora"
   },
   "radio": {
-    "iri-ho-call": "{callsign}, la Cantimplora t'espera a fora del Moll 7. Hi ha deu caixes de gra a la bodega, i a la Fira en volen.",
+    "iri-ho-call": "{callsign}, la Cantimplora t'espera amarrada a fora del Moll 7. Hi ha deu caixes de gra a la bodega, i a la Fira en volen.",
     "iri-ho-hello": "Benvinguda al pont. Avui portes tu la casa. Deu caixes de gra per a la Fira.",
     "vet-ho-heavy": "Compte, que no és la Bessona. Gira com un armari i frena com dos.",
     "iri-ho-brake": "Si vols parar, comença a frenar ara. No, ara. Ja ho veuràs.",
@@ -25,7 +25,7 @@
     "iri-ho-later": "Ja ho parlarem. Ara, a la Fira.",
     "vet-ho-fair": "Mira, allà: les llums. Quatre bucs vells, lligats amb cables, i tothom hi ven alguna cosa.",
     "fira-ho-welcome": "Cantimplora, aquí la Fira. Amarreu a fora, que els remolcadors us desaran. Benvinguts.",
-    "iri-ho-done": "Ben portada, {callsign}. La casa sencera i el gra que ens han deixat, a lloc.",
-    "vet-ho-done": "Ara, a l'hangar: mira què en treus, del gra que ens han deixat."
+    "iri-ho-done": "Ben portada, {callsign}. La casa sencera, i el gra entregat: ens n'hem quedat dues caixes, per a tu.",
+    "vet-ho-done": "Ara, a l'hangar: canvia-les a la taula, a veure què en treus. Si no te les pren la Kessel, és clar."
   }
 }

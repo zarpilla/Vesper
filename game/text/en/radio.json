@@ -33,7 +33,7 @@
   "iri-no-land-helix": "Helix is all gas, pilot. Nowhere to put your feet down: whatever goes down doesn't come back up.",
   "vet-no-land-gris": "We don't go down to Grey. The Dredge is drinking it, and everything left down there belongs to Kessel.",
   "iri-no-land-ferrum": "Ferrum, from up here. We've no business down there for now: the work's at the lighthouse and in the belt.",
-  "vet-no-land-terra2": "Terra-2, no going down. It's too far from home: this season, Dock 7 is enough for us.",
+  "vet-no-land-terra2": "Terra-2, no going down. It's too far from home: for now, Dock 7 is enough for us.",
   "vet-helix-late": "Too slow, pilot. The whirlpool doesn't wait: go back to the gate and try again.",
   "vet-siphon-shot": "Shooting won't do it, pilot! Siphons are thick plating. Get close and plug it.",
   "iri-sting-1": "That guard's mine! One sting and no engines.",
@@ -44,5 +44,8 @@
   "vet-wreck-got": "Another one for the workshop! A few patches and you can fly it. And paint it, if you like.",
   "vet-watch-back": "Careful, it's looking back! Stay well back, out of its light.",
   "hunter-bounty": "Look who's flying alone. {callsign}, right? The Kessel pays well for you. Don't resist, and we won't hurt you much.",
-  "vet-bounty": "Hunters from the Fair! Run: hide, or head for a station, they won't go in there."
+  "vet-bounty": "Hunters from the Fair! Run: hide, or head for a station, they won't go in there.",
+  "vet-alarm-open": "They've seen you! There's nowhere to hide here: run, you're faster than they are.",
+  "bru-sting-1": "That one's mine! The Beetle's ray doesn't hurt, but it puts engines right to sleep.",
+  "bru-sting-2": "Out like a light! That'll hold it a while."
 }

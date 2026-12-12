@@ -8,7 +8,8 @@
  */
 import { PostProces } from './postproces';
 import { boxes, cargoLoad, cargoOf, COMERC, holdOf, loadCargo, takeTithe } from './comerc';
-import { addNotoriety, notorietyOf, RUTES, Rutes, weeksNow, type Corridor } from './rutes';
+import { setTollsOff } from './fira';
+import { addNotoriety, notorietyOf, RUTES, Rutes, titheOf, tollGuards, weeksNow, type Corridor } from './rutes';
 import './style.css';
 // Primer de tot: el formulari d'informe ha de veure les tecles abans que el joc (i els errors des del principi).
 import { obreInforme, preparaInforme } from './informe';
@@ -21,10 +22,10 @@ import { Hangar, renderLog } from './hangar';
 import { Hud } from './hud';
 import type { Marker } from './hud';
 import { Input } from './input';
-import { Intro, FINAL } from './intro';
+import { Intro, FINAL, FINAL2 } from './intro';
 import { Presentation, type Shot } from './presentacio';
 import { statsFase, statsJuga, statsMissio } from './estadistiques';
-import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, hoseFill, paintColor, payOf, tankOf, tones, waterOf } from './aigua';
+import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, hoseFill, orbitFill, paintColor, payOf, tankOf, tones, waterOf } from './aigua';
 import { delivered, JOBS, loseJob, syncJobs, today } from './encarrecs';
 import { Hose } from './manega';
 import { Train } from './tren';
@@ -47,9 +48,9 @@ import { Atmosphere, TEST_SURFACE } from './atmosfera';
 import { So } from './so';
 import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
 import { addTexts, applyStaticText, character, has, setStoryOver, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
-import { CutterBrain, EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, showCargo, objectModel, wreckModel, GUARD_CLASSES } from './ships';
+import { CRUISE, CutterBrain, EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, showCargo, objectModel, wreckModel, GUARD_CLASSES } from './ships';
 import type { BrainCtx, GuardClass, Kind, Ship } from './ships';
-import { World, glowSprite, spaceEnvironment, sphereSeg, SUN_DIR, type Solid } from './world';
+import { World, fadeNearBeam, glowSprite, spaceEnvironment, sphereSeg, SUN_DIR, type Solid } from './world';
 import { Cockpit } from './cabina';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
@@ -311,7 +312,9 @@ interface PatrolGroup {
   k: number;
 }
 
-const BOTS = ['iri', 'vet', 'juana'];
+const BOTS = ['iri', 'vet', 'juana', 'bru'];
+/** Les que fan d'ajudant (`helper`) i aturen les guardes amb una picada: l'Iri i, a la temporada 2, la Bru. */
+const HELPERS = ['iri', 'bru'];
 /** Una nau avariada al món (tasca 1113): vegeu `stepWrecks`. */
 interface WreckObj {
   id: string;
@@ -326,6 +329,7 @@ const BOT_SLOTS: Record<string, THREE.Vector3> = {
   iri: new THREE.Vector3(28, 3, -10),
   vet: new THREE.Vector3(-28, 3, -10),
   juana: new THREE.Vector3(0, 8, -45),
+  bru: new THREE.Vector3(-45, 6, -25),
 };
 /** Quants segons apaga els motors d'una guarda el fibló de la Vespa. */
 const STING_S = 10;
@@ -420,7 +424,7 @@ class Game {
   private blindUsed = false;
   private readonly blind = new Map<Ship, number>();
   /** Les naus que fan una ruta soles (`Phase.movers`), i les que alguna patrulla ha vist. */
-  private readonly movers = new Map<string, { ship: Ship; brain: MoverBrain; team: string; watch?: number; back?: { next: number; until: number } }>();
+  private readonly movers = new Map<string, { ship: Ship; brain: MoverBrain; route: string; team: string; watch?: number; back?: { next: number; until: number } }>();
   private readonly moversSpotted = new Set<string>();
   private moverLook = 0;
   /** L'escàner (`Phase.scan`): la distància d'abans, per dir si t'hi acostes o te n'allunyes. */
@@ -431,7 +435,11 @@ class Game {
   /** Quantes alarmes han sonat (per variar el que diu la Kessel). */
   private alarms = 0;
   completedAt: number | null = null;
-  rewards: { merit?: number; module?: string } = {};
+  rewards: { merit?: number; module?: string; waterPerCar?: number } = {};
+  /** El lloc d'on cal sortir abans de tornar-hi (t'hi han enxampat: vegeu `onFail.leave`). */
+  private leavePlace: string | null = null;
+  /** Quan s'ha dit l'últim cop on amagar-se (perquè la Vet no ho repeteixi a cada alarma). */
+  private hideLineAt = -Infinity;
   private capsule: { mesh: THREE.Group; until: number } | null = null;
   private shake = 0;
   private lastBump = 0;
@@ -528,11 +536,9 @@ class Game {
     this.world.scene.add(this.rutes.group);
     for (const lh of this.lighthouses) {
       this.world.scene.add(lh.group);
-      this.world.rocks.push(lh.collider);
-      this.world.pads[lh.padId] = lh.pad;
-      this.world.places[lh.padId] = { pos: lh.pad.pos, radius: 6 };
       if (season.lit?.includes(lh.def.id)) lh.lightNow();
     }
+    this.putLighthouses();
     this.player = makeShip(t('ui.game.you'), 'player', 'junta', 1);
     this.addShip(this.player);
     this.equipShip();
@@ -557,6 +563,7 @@ class Game {
       // Si plou a la Tèbia: el que digui la missió; si no, com es veu des de l'espai (vegeu `rainState`): sec fins que
       // cau la torre de la Kessel o s'atura la Draga (amb les vàlvules plou poc, i la Draga se'n va cap a la Tèbia i se la
       // torna a beure fins a «La gola»). (null: el de l'adreça, per provar)
+      arrival: () => game.missionDef?.surface?.arrive ?? null,
       weather: () => {
         const s = game.missionDef?.surface;
         if (s) return s.weather === 'wet';
@@ -621,6 +628,7 @@ class Game {
       lend: () => this.startTrip(null),
       save: saveSeasonFlag,
       leave: () => this.closeHangar(),
+      talk: () => this.stationTalk(this.hangar.stationId()),
       simulate: (m, cls) => this.simulate(m, cls),
       replay: (m) => this.simulate(m, activeShip(season).cls, true),
       drawMap: (cv, time) =>
@@ -681,6 +689,7 @@ class Game {
     this.beam = new THREE.Mesh(beamGeo, new THREE.MeshBasicMaterial({ color: '#7ef0d0', transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
     this.beam.scale.y = 90;
     this.beam.visible = false;
+    fadeNearBeam(this.beam, beamGeo.parameters.radiusTop);
     this.world.scene.add(this.beam);
 
     // Els encàrrecs generats (encarrecs.ts): abans dels menús, que hi poden trobar l'acceptat.
@@ -702,6 +711,36 @@ class Game {
     visualViewport?.addEventListener('resize', () => this.resize());
     this.resize();
     requestAnimationFrame(() => this.frame());
+  }
+
+  /** Els fars del món lliure, al món (les roques on xocar-hi, la plataforma). */
+  private putLighthouses() {
+    for (const lh of this.lighthouses) {
+      this.world.rocks.push(lh.collider);
+      this.world.pads[lh.padId] = lh.pad;
+      this.world.places[lh.padId] = { pos: lh.pad.pos, radius: 6 };
+    }
+  }
+
+  /**
+   * En una partida nova, els models que no surten al menú es carreguen amb el menú ja obert (tasca 1094): `rest` és
+   * quan hi seran tots. Null: ja hi són, i el món és sencer.
+   */
+  private rest: Promise<void> | null = null;
+
+  loadingRest(rest: Promise<void>) {
+    this.rest = rest;
+    // (durant la intro, no: refer el món l'aturaria un moment; es fa en acabar-la, a `start`)
+    void rest.then(() => this.state === 'menu' && this.completeWorld());
+  }
+
+  private completeWorld() {
+    if (!this.rest) return;
+    this.rest = null;
+    this.world.complete();
+    this.putLighthouses();
+    this.equipShip();
+    syncJobs(season, this.world.places);
   }
 
   /** La jugadora pilota la nau activa de la flota (el model, les xifres amb els mòduls i el que sap fer). */
@@ -765,6 +804,10 @@ class Game {
     this.padHangar = true;
     saveSeasonFlag();
     this.hangar.openUp(station, this.acceptedMission && !warning ? 'ships' : 'board', warning);
+    this.stationTalk(station);
+  }
+
+  private stationTalk(station: string) {
     // La ràdio de l'estació: les converses que toquen ara. (el pedaç, no per a una nau que t'ha pres la Kessel: es
     // queda pendent per quan la recuperis, tasca 1104)
     const n = season.fleet.find((x) => x.id === season.patch && x.at !== 'draga');
@@ -779,6 +822,8 @@ class Game {
         patch: !!n,
         license: licenseBlocks(season, station),
         flew: lastFlew(),
+        owns: season.fleet.filter((x) => x.at !== 'draga').map((x) => x.cls),
+        state,
         views: season.converses ?? [],
       }),
     );
@@ -986,7 +1031,8 @@ class Game {
 
   /** Vol lliure a la temporada 2: hi ha corredors, boira i estel. */
   private get routesOn(): boolean {
-    return this.rutes.group.visible && !this.sim && !this.mission && this.state === 'game' && this.player.alive && !this.landed && !this.atm.inside;
+    // (també de tornada, amb la feina feta)
+    return this.rutes.group.visible && !this.sim && (!this.mission || this.returning) && this.state === 'game' && this.player.alive && !this.landed && !this.atm.inside;
   }
 
   private banner(text: string, s = 2.5) {
@@ -1089,7 +1135,7 @@ class Game {
       if (keep) cargo[id] = keep;
       else delete cargo[id];
     }
-    const n = takeTithe(ship, r.c.def.every);
+    const n = takeTithe(ship, titheOf(r.c.def, season.done));
     this.so.scan(1);
     if (found) {
       addNotoriety(season, N.found);
@@ -1111,7 +1157,7 @@ class Game {
     const post = `${c.def.toll}-guards`, run = 900 + Math.floor(Math.random() * 1000);
     if (this.world.places[post]) {
       this.control = { run, t0: this.now, centre: c.pts[0]!.clone(), post, alarmed: true };
-      for (let k = 0; k < RUTES.notoriety.guards; k++) this.spawn('guard', post, run, 'attack');
+      for (let k = 0; k < tollGuards(season.done); k++) this.spawn('guard', post, run, 'attack');
     }
     this.so.alarm();
     this.banner(t(text), 4);
@@ -1169,6 +1215,23 @@ class Game {
     return null;
   }
 
+  /**
+   * El dipòsit de l'òrbita d'Aqua (tasca 1190): una nau de les grosses, que no pot baixar al port, hi carrega aigua si
+   * s'hi està quieta. A les altres, els diu que vagin al port. També durant les missions.
+   */
+  private orbitWarning(dt: number): string | null {
+    const o = ECONOMY.orbitFill, l = this.world.places[o.place], p = this.player;
+    if (!l || !this.rutes.group.visible || !p.alive || this.landed || this.atm.inside || !this.waterOn() || p.pos.distanceTo(l.pos) > l.radius) return null;
+    const n = activeShip(season);
+    if (tankOf(season, n) >= capacity(season, n) - 0.05) return this.orbitFilling ? ((this.orbitFilling = false), this.so.dock(), saveSeasonFlag(), null) : null;
+    if (!o.ships.includes(n.cls)) return t('ui.game.orbit.small');
+    if (p.speed > o.maxSpeed) return t('ui.game.orbit.slow', { v: o.maxSpeed });
+    if (!orbitFill(season, n, dt)) return t('ui.game.orbit.cantPay');
+    this.orbitFilling = true;
+    return t('ui.game.orbit.filling', { pct: Math.round((100 * tankOf(season, n)) / capacity(season, n)), reserve: tones(waterOf(season).reserve, LANG) });
+  }
+  private orbitFilling = false;
+
   private removeMothership() {
     const m = this.mothership;
     if (!m) return;
@@ -1209,6 +1272,17 @@ class Game {
     this.landed = null;
     this.leavingFrom = a.id;
     if (!pl) return;
+    // Una nau grossa no cap al moll: surt d'on s'amarra, a fora, mirant enfora (tasca 1205).
+    const big = this.cls.size === 'large' ? stationOfPad(a.id) : null, near = big ? this.world.places[STATIONS[big]!.near] : undefined;
+    if (near) {
+      const out = near.pos.clone().sub(this.world.places[STATIONS[big!]!.place]?.pos ?? pl.pos).normalize();
+      p.place(near.pos.clone(), near.pos.clone().addScaledVector(out, 100));
+      p.vel.set(0, 0, 0);
+      p.speed = 0;
+      this.camera.position.copy(p.pos).addScaledVector(out, -60).add(new THREE.Vector3(0, 20, 0));
+      this.input.throttle = 0.1;
+      return;
+    }
     // Si encara hi ha una feina a tocar de la plataforma (la vàlvula mestra, al fons de l'hangar de la Draga), la nau
     // només s'aixeca: la guia de sortida se l'emportaria lluny del que ha de fer.
     const work = (this.mission?.waitingInteractions ?? []).some((wi) => {
@@ -1416,6 +1490,10 @@ class Game {
   private worldTargetsState(less?: Mission) {
     this.world.setStage(stageDone());
     this.rutes.group.visible = !TEST && season.done.includes(RUTES.from);
+    // (els peatges que ja no cobren, a les fosques, i el seu corredor, de color de menta)
+    const free = TEST ? [] : this.rutes.corridors.filter((c) => this.tollOff(c));
+    setTollsOff(free.map((c) => c.def.toll));
+    for (const c of this.rutes.corridors) c.setFree(free.includes(c));
     this.world.rainState(TEST ? [] : season.done);
     for (const m of MISSIONS) {
       if (m === less) continue;
@@ -1581,6 +1659,7 @@ class Game {
     this.stationsLeft.clear();
     this.stationsWarned.clear();
     this.rewards = {};
+    this.leavePlace = null;
     this.plumes.length = 0;
     const p = this.player;
     if (place) {
@@ -1634,14 +1713,28 @@ class Game {
   }
 
   /** Les naus que fan una ruta soles en aquesta fase: se'n van les d'abans, i surten les noves a l'inici de la ruta. */
-  private setMovers(ms: Mover[]) {
-    for (const m of this.movers.values()) this.removeShip(m.ship);
+  private setMovers(ms: Mover[], again = true) {
+    // (les que continuen d'una fase a l'altra, vegeu `Mover.keep`, es queden on són)
+    const kept = new Map(again ? [] : [...this.movers].filter(([id]) => ms.some((m) => m.id === id && m.keep)));
+    for (const [id, m] of this.movers) if (!kept.has(id)) this.removeShip(m.ship);
     this.movers.clear();
     this.moversSpotted.clear();
     for (const m of ms) {
       const route = this.world.routes[m.route];
       if (!route) continue;
-      const pts = route.points;
+      // (en filera: cada una surt `gap` metres més enrere i vola `side` metres al costat de la ruta)
+      const way = route.points;
+      const pts = m.side ? way.map((q, i) => {
+        const d = (way[i + 1] ?? q).clone().sub(way[i + 1] ? q : (way[i - 1] ?? q)).setY(0).normalize();
+        return q.clone().add(new THREE.Vector3(-d.z, 0, d.x).multiplyScalar(m.side!));
+      }) : way;
+      const old = kept.get(m.id);
+      if (old) {
+        if (old.route !== m.route) old.ship.brain = old.brain = new MoverBrain(pts, m.throttle);
+        old.route = m.route;
+        this.movers.set(m.id, old);
+        continue;
+      }
       const name = m.pilot ? (character(m.pilot)?.name ?? m.pilot) : t(`ships.${m.ship.startsWith('guard') ? 'guard' : m.ship}.name`);
       let s: Ship;
       if (m.ship.startsWith('guard')) s = makeShip(name, 'guard', m.team, 1, m.ship.slice('guard-'.length) as GuardClass);
@@ -1654,12 +1747,12 @@ class Game {
       }
       const brain = new MoverBrain(pts, m.throttle);
       s.brain = brain;
-      s.place(pts[0]!.clone().addScaledVector(pts[0]!.clone().sub(pts[1] ?? pts[0]!).normalize(), 40), pts[0]!);
+      s.place(pts[0]!.clone().addScaledVector(pts[0]!.clone().sub(pts[1] ?? pts[0]!).normalize(), 40 + (m.gap ?? 0)), pts[0]!);
       s.speed = s.spec.maxSpeed * m.throttle;
       this.addShip(s);
       if (s.beam) s.beam.visible = false;
       if (m.watch) this.lanternOn(s, m.watch);
-      this.movers.set(m.id, { ship: s, brain, team: m.team, watch: m.watch, back: m.watch ? { next: this.now + 26, until: 0 } : undefined });
+      this.movers.set(m.id, { ship: s, brain, route: m.route, team: m.team, watch: m.watch, back: m.watch ? { next: this.now + 26, until: 0 } : undefined });
     }
   }
 
@@ -1893,7 +1986,7 @@ class Game {
       this.landed = null;
       const pad = STATIONS[station]!.pads[0];
       if (pad) this.landAt(pad);
-      else this.atm.enterOnPad();
+      else this.atm.enterOnPad(STATIONS[station]!.surface!);
     }
     const act = actOf(season, m);
     const vars = { mission: t(missionKey(m.id, 'title')), station: m.station ? fromStation(m.station) : '' };
@@ -2070,6 +2163,11 @@ class Game {
       radio: (ids) => this.radio.say(ids),
       objective: (k) => this.hud.objective(k ? fill(t(k, { how: this.howMid })) ?? t(k, { how: this.howMid }) : null),
       reward: (r) => Object.assign(this.rewards, r),
+      speed: () => this.player.speed,
+      radioQuiet: () => !this.radio.busy,
+      leaveFirst: (id) => {
+        this.leavePlace = id;
+      },
       completed: () => {
         // Ja a una base (aterrada a una estació, també la de la vila a la superfície, o acabada d'acoblar a la
         // Cantimplora): s'acaba ara i es cobra aquí. Si no, cal tornar-hi (tasca 1105).
@@ -2158,6 +2256,14 @@ class Game {
         loadCargo(activeShip(season), r);
         saveSeasonFlag();
       },
+      unload: (r) => {
+        const cargo = cargoOf(activeShip(season));
+        for (const [id, n] of Object.entries(r)) {
+          if ((cargo[id] ?? 0) > n) cargo[id] = n;
+          if (!cargo[id]) delete cargo[id];
+        }
+        saveSeasonFlag();
+      },
       cars: () => this.train?.length ?? 0,
       train: (n) => this.newTrain(n),
       notoriety: (k) => {
@@ -2177,7 +2283,7 @@ class Game {
         return m?.ship.alive ? m.ship.pos.distanceTo(this.player.pos) : Infinity;
       },
       piecesLost: (id) => this.world.pieces[id]?.lost ?? 0,
-      movers: (ms) => this.setMovers(ms),
+      movers: (ms, again) => this.setMovers(ms, again),
       tow: (id) => {
         const o = id ? this.objects.get(id) : undefined;
         this.tow = id && o ? { id, attached: this.tow?.id === id ? this.tow.attached : o.obj.position.distanceTo(this.player.pos) < 90 } : null;
@@ -2492,6 +2598,11 @@ class Game {
     });
     // I el final de la temporada, si ja s'ha vist.
     $('finalvoice').classList.toggle('hidden', TEST !== null || !season.finalSeen);
+    $('finalvoice2').classList.toggle('hidden', TEST !== null || !season.final2Seen);
+    $('finalvoice2').addEventListener('click', () => {
+      $('menu').classList.add('hidden');
+      this.intro.play(() => $('menu').classList.remove('hidden'), FINAL2);
+    });
     $('finalvoice').addEventListener('click', () => {
       $('menu').classList.add('hidden');
       this.intro.play(() => $('menu').classList.remove('hidden'), FINAL);
@@ -2585,7 +2696,10 @@ class Game {
     if (!c.bot || !BOTS.includes(c.bot)) return;
     const p = this.player;
     const nameText = character(c.bot)?.name ?? c.bot;
-    const ship = makeShip(c.ship ? t('ui.game.botShip', { ship: t(`ships.${c.ship}.name`), name: nameText }) : nameText, (c.ship ?? c.bot) as Kind, 'junta', m.ship.level);
+    // (la Bru, amb una nau de la flota: l'Escarabat)
+    const own = c.bot === 'bru' ? CLASSES[c.ship ?? 'beetle'] : undefined;
+    const ship = own ? makeShip(nameText, 'juana', 'junta', m.ship.level) : makeShip(c.ship ? t('ui.game.botShip', { ship: t(`ships.${c.ship}.name`), name: nameText }) : nameText, (c.ship ?? c.bot) as Kind, 'junta', m.ship.level);
+    if (own) ship.equipModules(shipModel(own.model, own.scale, own.flame, [], []), shipSpec(c.ship ?? 'beetle', []).spec);
     // La guia surt una mica davant, per marcar el camí (si és la Cantimplora, d'on acabes de sortir, més lluny).
     const slot = c.role === 'guide' ? new THREE.Vector3(10, 4, c.ship === 'cantimplora' ? -90 : -70) : BOT_SLOTS[c.bot]!;
     ship.brain =
@@ -2725,6 +2839,16 @@ class Game {
 
   start() {
     $('menu').classList.add('hidden');
+    // (si encara falten models, s'espera amb la barra; la intro d'una partida nova no els necessita)
+    if (this.rest && (this.introView || !this.newGame)) {
+      document.body.classList.add('carregant');
+      void this.rest.then(() => {
+        this.completeWorld();
+        document.body.classList.remove('carregant');
+        this.start();
+      });
+      return;
+    }
     $('hud').classList.remove('hidden');
     if (TEST_SURFACE) {
       this.startTrip(null);
@@ -2762,9 +2886,9 @@ class Game {
     const p = this.player;
     // T'havies quedat en un hangar: hi tornes, aterrada a la plataforma.
     const est = season.station ? STATIONS[season.station] : undefined;
-    if (est?.surface === this.atm.planet) {
+    if (est?.surface) {
       this.startTrip(m);
-      this.atm.enterOnPad();
+      this.atm.enterOnPad(est.surface);
       this.openHangar(season.station!);
       return;
     }
@@ -3252,6 +3376,7 @@ class Game {
       this.hud.banner(this.pieceText('taken', 'ui.game.dest.pieceTaken', { n: pieces!.taken, total }));
       this.bannerFins = this.now + 2.5;
     }
+    this.cutBack();
     this.updateTow(dt, f.interact);
     this.updateTrain(dt);
     const hoseWarning = this.updateHose(dt);
@@ -3297,7 +3422,9 @@ class Game {
 
     // Les feines (prémer E), i els avisos del que s'està fent.
     // (el compte enrere de la Draga i l'empenta d'Hèlix, davant de tot: tasca 1112)
-    let warning: string | null = (lock?.urgent ? lock.text : null) ?? routeWarning ?? hoseWarning ?? this.towWarning ?? this.disguiseWarning ?? objectiveWarning;
+    // (t'han enxampat i encara hi ets: cal sortir del lloc abans de tornar-hi, vegeu `onFail.leave`)
+    const leaveWarning = this.leavePlace ? t('ui.game.leaveFirst', { place: t(`places.${this.leavePlace}`) }) : null;
+    let warning: string | null = (lock?.urgent ? lock.text : null) ?? routeWarning ?? hoseWarning ?? this.towWarning ?? leaveWarning ?? this.disguiseWarning ?? objectiveWarning;
     let red = false;
     let work: string | null = null;
     for (const wi of this.mission?.waitingInteractions ?? []) {
@@ -3359,7 +3486,7 @@ class Game {
     }
     const at = findCond(fq, 'land');
     const atl = at ? this.world.places[at.land] : undefined;
-    const moor = this.ride ? this.rideWarning(f.interact) : approachWarning ? null : (this.mooring(f.interact) ?? this.carrierPrompt(f.interact) ?? this.cometWarning(dt, f.interact));
+    const moor = this.ride ? this.rideWarning(f.interact) : approachWarning ? null : (this.mooring(f.interact) ?? this.carrierPrompt(f.interact) ?? this.cometWarning(dt, f.interact) ?? this.orbitWarning(dt));
     // (aterrada al costat d'una feina, p. ex. la vàlvula mestra des de la plataforma de l'hangar: mana la feina)
     if (approachWarning && !(work && this.landed)) warning = approachWarning;
     else if (work) warning = work;
@@ -3516,10 +3643,20 @@ class Game {
     if (this.now - this.lastAlarm > 12) {
       this.lastAlarm = this.now;
       // (la Kessel no repeteix la mateixa frase a cada reintent; i a la Draga, la Vet diu on amagar-se: sota el buc)
+      // (una missió que ja té el que es diu quan t'enxampen —el peatge, la Comptadoria—: aquella ràdio i prou)
+      const cur = this.mission?.current;
+      const own = !!cur?.onFail?.radio && !!cur.failWhen && JSON.stringify(cur.failWhen).includes('"alarm"');
       const kessel = ['kessel-alarm', 'kessel-alarm-2', 'kessel-alarm-3'][this.alarms++ % 3]!;
       const draga = this.world.places['draga'];
       const atDraga = !!draga && this.player.pos.distanceTo(draga.pos) < draga.radius;
-      this.radio.say([kessel, atDraga ? 'vet-alarm-draga' : 'vet-alarm'], true);
+      // (i on amagar-se, només si hi ha on, i no a cada alarma)
+      const p = this.player.pos;
+      const cover = atDraga || this.world.rocks.some((r) => r.pos.distanceTo(p) < 450 + r.r);
+      const hint = this.now - this.hideLineAt > 90 ? (atDraga ? 'vet-alarm-draga' : cover ? 'vet-alarm' : 'vet-alarm-open') : null;
+      if (!own) {
+        if (hint) this.hideLineAt = this.now;
+        this.radio.say(hint ? [kessel, hint] : [kessel], true);
+      }
       this.so.alarm();
       this.hud.banner(t('ui.game.alarm'));
       this.bannerFins = this.now + 1.6;
@@ -5089,7 +5226,11 @@ class Game {
     // (l'Escarabat, o un cable millor, gairebé no frena)
     p.limit = r?.attached && o ? 0.62 + 0.38 * this.extras.tow : 1;
     // (el tren del Rorqual, en creuer, va a una cinquena part: les guardes l'atrapen amb el turbo)
-    p.cruiseFactor = r?.attached && o ? 0.4 : this.train?.length ? 0.22 : 1;
+    p.cruiseFactor = r?.attached && o ? 0.4 : this.train?.length ? 0.36 : 1;
+    // (una càrrega que no es deixa portar de pressa: vegeu `Phase.towCruise`)
+    const slow = this.mission?.current?.towCruise;
+    if (slow && r?.attached && o) p.cruiseFactor = Math.min(p.cruiseFactor, slow / (p.spec.cruise ?? CRUISE));
+    this.towSize = 0;
     this.cable.visible = false;
     if (!r || !o || !p.alive) return;
     // (la mida de la càrrega: el buc del Rorqual, al darrere de la Cantimplora, va lluny i s'enganxa des de més lluny)
@@ -5101,6 +5242,8 @@ class Game {
       } else this.towWarning = t('ui.game.tow.near', { thing: o.phrase });
       return;
     }
+    this.towSize = size;
+    if (this.mission?.current?.cutTow) this.cutTow(dt, o.obj.position, size);
     const want = p.pos.clone().addScaledVector(p.forward(), -Math.max(20, p.spec.radius + size + 8));
     o.obj.position.lerp(want, 1 - Math.exp(-dt * 2.2));
     o.obj.lookAt(p.pos);
@@ -5111,6 +5254,38 @@ class Game {
     pos.setXYZ(1, o.obj.position.x, o.obj.position.y, o.obj.position.z);
     pos.needsUpdate = true;
     this.cable.visible = true;
+  }
+
+  /** La mida del que remolques (0, res): la càmera s'allunya perquè es vegi (vegeu `updateCamera`). */
+  private towSize = 0;
+  private towCutK = 0;
+
+  /** Els ferrallers (les guardes que cacen) van al cable del remolc: `CUT_T` segons a tocar de la càrrega, i el tallen. */
+  private cutTow(dt: number, at: THREE.Vector3, size: number) {
+    const guards = this.ships.filter((s) => s.equip === 'draga' && s.alive && s.kind === 'guard' && s.stunned <= this.now && !(s.brain instanceof RetreatBrain));
+    for (const g of guards) if (g.brain instanceof HunterBrain && g.pos.distanceTo(at) < 2500) g.brain = new CutterBrain(() => (this.tow ? (this.objects.get(this.tow.id)?.obj.position ?? null) : null));
+    const near = guards.filter((g) => g.pos.distanceTo(at) < size + CUT_D);
+    this.towCutK = near.length ? this.towCutK + dt : 0;
+    if (near.length) this.towWarning = t('ui.game.tow.cutting', { pct: Math.min(99, Math.round((100 * this.towCutK) / (CUT_T * 2))) });
+    if (this.towCutK < CUT_T * 2 || !this.tow) return;
+    this.towCutK = 0;
+    this.tow.attached = false;
+    // (la que l'ha tallat se n'allunya una estona: hi ha temps de tornar-lo a enganxar)
+    for (const g of near) {
+      g.brain = new RetreatBrain(g.pos.clone().sub(at).normalize(), this.now);
+      this.backAt.set(g, this.now + 18);
+    }
+    this.so.alarm();
+    this.banner(t('ui.game.tow.cut'), 3);
+  }
+  /** Quan tornen els ferrallers que han tallat el cable. */
+  private readonly backAt = new Map<Ship, number>();
+  private cutBack() {
+    for (const [g, at] of this.backAt) {
+      if (g.alive && at > this.now) continue;
+      this.backAt.delete(g);
+      if (g.alive && this.mission?.current?.cutTow && this.ships.includes(g)) g.brain = this.huntress(this.player.pos);
+    }
   }
 
   // ─── Xocs, càpsula, bots ───────────────────────────────────────────────────────
@@ -5234,21 +5409,24 @@ class Game {
   }
 
   /**
-   * L'Iri (quan fa d'ajudant) respon les guardes: si una t'acaba de disparar, hi va i la pica (li apaga els motors uns
+   * L'Iri o la Bru (quan fan d'ajudant, `HELPERS`) responen les guardes: si una t'acaba de disparar, hi va i la pica (li apaga els motors uns
    * segons, no la destrueix). No disparem mai primer: només pica les que ja t'han disparat.
    */
   private iriSupport() {
-    const b = this.bots.get('iri'), p = this.player, now = this.now;
-    if (!b || b.role !== 'helper' || !(b.ship.brain instanceof EscortBrain)) return;
+    const who = HELPERS.find((id) => this.bots.get(id)?.role === 'helper'), p = this.player, now = this.now;
+    const b = who ? this.bots.get(who) : undefined;
+    if (!b || !(b.ship.brain instanceof EscortBrain)) return;
     const brain = b.ship.brain;
     const can = (g: Ship | null): g is Ship =>
-      !!g && g.alive && g.equip === 'draga' && g.kind === 'guard' && !g.passive && g.stunned <= now && g.brain instanceof HunterBrain && !g.brain.lost && g.pos.distanceTo(p.pos) < 500;
+      !!g && g.alive && g.equip === 'draga' && g.kind === 'guard' && !g.passive && g.stunned <= now && ((g.brain instanceof HunterBrain && !g.brain.lost && g.pos.distanceTo(p.pos) < 500) || (g.brain instanceof CutterBrain && g.pos.distanceTo(p.pos) < 700));
     if (!b.ship.alive || !p.alive) {
       brain.target = null;
       return;
     }
     if (!can(brain.target)) brain.target = null;
-    if (!brain.target && now - this.attacked < 4 && now >= this.iriStingAt) {
+    // (les que van a tallar un cable, el del tren o el del remolc, ja han començat: no cal esperar que disparin)
+    const cutters = this.ships.some((g) => g.brain instanceof CutterBrain && can(g));
+    if (!brain.target && (now - this.attacked < 4 || cutters) && now >= this.iriStingAt) {
       let bd = Infinity;
       for (const g of this.ships) {
         if (!can(g)) continue;
@@ -5264,10 +5442,11 @@ class Game {
     g.stunned = now + IRI_STING_S;
     this.iriStingAt = now + IRI_STING_EVERY;
     brain.target = null;
+    if (g.brain instanceof CutterBrain && ++g.brain.stings >= 2) g.brain = new RetreatBrain(g.pos.clone().sub(p.pos).normalize());
     this.effects.spawn(g.pos, '#ffd166', 26, 0.6, 1.6);
     this.soA(g.pos, (d, pan) => this.so.shot(d, pan));
-    if (now - this.iriLine > 25) {
-      this.radio.say([this.iriLine < 0 ? 'iri-sting-1' : 'iri-sting-2']);
+    if (now - this.iriLine > 50) {
+      this.radio.say([`${who}-sting-${this.iriLine < 0 ? 1 : 2}`]);
       this.iriLine = now;
     }
   }
@@ -5477,7 +5656,9 @@ class Game {
       // (les naus grosses, més de lluny)
       const k = Math.max(0.75, p.spec.radius / 3.2) ** 0.85;
       // (prou amunt perquè la nau quedi per sota de la mira i no tapi el que hi ha al davant)
-      const off = new THREE.Vector3(0, 4.8 * k, 15 * k + (p.boosting ? 3 : 0) + (p.cruising ? 5 : 0)).applyQuaternion(p.obj.quaternion).add(p.pos);
+      // (i si remolques una cosa grossa, encara més, que es vegi què portes)
+      const tw = this.towSize > 12 ? this.towSize : 0;
+      const off = new THREE.Vector3(0, 4.8 * k + tw * 1.1, 15 * k + tw * 3.2 + (p.boosting ? 3 : 0) + (p.cruising ? 5 : 0)).applyQuaternion(p.obj.quaternion).add(p.pos);
       cam.position.addScaledVector(p.vel, dt);
       cam.position.lerp(off, 1 - Math.exp(-dt * 8));
       cam.quaternion.slerp(p.obj.quaternion, 1 - Math.exp(-dt * 6));
@@ -5616,8 +5797,10 @@ class Game {
     // (el que busca l'escàner no es marca fins que no és a prop, `scanReveal`: el troba el senyal)
     const scan = this.mission && !this.mission.done ? this.mission.current?.scan : undefined;
     const scanAt = scan ? this.world.places[scan]?.pos : undefined;
+    // (si el destí és l'objecte mateix, o el lloc on és, la marca del destí i prou)
+    const going = this.completedAt === null ? this.currentDestination() : null;
     for (const [id, o] of this.objects)
-      if (!(this.tow?.id === id && this.tow.attached) && !(scanAt && o.obj.position.distanceTo(scanAt) < 60 && o.obj.position.distanceTo(p.pos) > this.scanReveal)) {
+      if (!(going && going.pos.distanceTo(o.obj.position) < 80) && !(this.tow?.id === id && this.tow.attached) && !(scanAt && o.obj.position.distanceTo(scanAt) < 60 && o.obj.position.distanceTo(p.pos) > this.scanReveal)) {
         list.push({ pos: o.obj.position, label: o.name, cls: 'object' });
         points.push({ pos: o.obj.position, color: '#ffd166' });
       }
@@ -5636,7 +5819,7 @@ class Game {
         points.push({ pos: r.pos, color: '#ff9a5a' });
       }
     for (const { ship } of this.parked) points.push({ pos: ship.pos, color: '#e67a28', shape: 'ship', label: ship.name });
-    const destination = this.completedAt === null ? this.currentDestination() : null;
+    const destination = going;
     // (si el destí és un blanc, ja hi ha la seva marca: no se n'hi posa una altra al damunt)
     if (this.entranceMark && destination) {
       list.push({ pos: this.entranceMark, label: t('ui.game.markers.entrance'), cls: 'destination' });
@@ -5645,6 +5828,10 @@ class Game {
       list.push({ pos: destination.pos, label: destination.label, cls: 'destination' });
       points.push({ pos: destination.pos, color: '#ffd166', shape: 'destination' });
     }
+    // (el dipòsit de l'òrbita d'Aqua: a les naus que hi poden carregar, i si no van plenes)
+    const tank = this.world.places[ECONOMY.orbitFill.place], act = activeShip(season);
+    if (tank && this.rutes.group.visible && this.waterOn() && ECONOMY.orbitFill.ships.includes(act.cls) && tank.pos.distanceTo(p.pos) < 6000 && tankOf(season, act) < capacity(season, act) * 0.95)
+      list.push({ pos: tank.pos, label: t('ui.game.routes.tank'), cls: 'ring' });
     for (const wi of this.mission?.waitingInteractions ?? []) {
       const l = this.world.places[wi];
       if (!l || (destination && l.pos.equals(destination.pos))) continue;
@@ -5840,6 +6027,8 @@ class Game {
     for (const c of this.rutes.corridors) for (const e of [c.pts[0]!, c.pts[c.pts.length - 1]!]) out.push({ pos: e, color: '#ff6a55', label: t('ui.game.routes.corridor') });
     for (const f of this.rutes.fogs) out.push({ pos: f.centre, color: '#c9d4e4', label: t('ui.game.routes.fog') });
     for (const c of this.rutes.comets) out.push({ pos: c.pos, color: '#bfe4ff', label: t('ui.game.routes.comet') });
+    const tank = this.world.places[ECONOMY.orbitFill.place];
+    if (tank) out.push({ pos: tank.pos, color: '#9fd8ff', label: t('ui.game.routes.tank') });
     return out;
   }
 
@@ -5908,6 +6097,9 @@ class Game {
     if (arrived) rows.push([t('encarrecs.delivered'), t('encarrecs.deliveredValue', { n: tones(arrived, LANG), total: tones(m.carry ?? 0, LANG) })]);
     const water = !TEST && !late && !season.done.includes(m.id) ? payOf(season, m, { seen: this.views, risky, km: m.km, bonus: arrived * JOBS.share }) : 0;
     if (water) rows.push([t('ui.game.water.paid'), `+${tones(water, LANG)}`]);
+    // (el Rorqual: el que paguen per cada contenidor que hi ha arribat)
+    const cars = this.train?.length ?? 0, perCar = !TEST && !late && !season.done.includes(m.id) ? (this.rewards.waterPerCar ?? 0) * cars : 0;
+    if (perCar) rows.push([t('ui.game.end.rows.cars'), t('ui.game.end.values.cars', { n: cars, water: tones(perCar, LANG) })]);
     rows.push([t('ui.game.end.rows.ship'), shipClassName(activeShip(season).cls)]);
     let returnTrip: string | null = null;
     if (!TEST) {
@@ -5922,7 +6114,7 @@ class Game {
         if (this.rewards.module) season.modules.push(this.rewards.module);
         if (gift) newShip(season, gift, giftAt);
         season.shipGift = null;
-        earn(season, water);
+        earn(season, water + perCar);
       }
       if (!late) season.log.push({ id: m.id, station: this.landedStation(), ship: activeShip(season).cls, time, when: Date.now() });
       if (season.accepted === m.id) season.accepted = null;
@@ -5959,7 +6151,7 @@ class Game {
     $('nextsim').classList.add('hidden');
     $('end').querySelector('.sub')!.textContent = t(late ? 'ui.game.end.late' : 'ui.game.end.completed');
     // (la fi de «La gola»: encara falta el vídeo final, i el quadern ja ho dirà l'epíleg; tasca 1117)
-    const finale = !TEST && season.done.includes('maw') && !season.finalSeen;
+    const finale = !TEST && this.finaleNow() !== null;
     $('next').textContent = finale ? t('ui.game.end.toFinal') : est ? t('ui.game.end.toHangar', { station: fromStation(est) }) : t('ui.game.end.continueTrip');
     const fo = TEST ? null : followed(season);
     $('endnote').textContent = TEST
@@ -6084,26 +6276,36 @@ class Game {
     $('end').classList.remove('hidden');
   }
 
+  /** El final de temporada que encara no s'ha vist, en acabar-ne l'última missió: la 1, la 2 o cap. */
+  private finaleNow(): 1 | 2 | null {
+    if (season.done.includes('maw') && !season.finalSeen) return 1;
+    return season.done.includes('free-route') && !season.final2Seen ? 2 : null;
+  }
+
   private continueTrip() {
     if (this.sim) return this.leaveSimulator();
     $('end').classList.add('hidden');
     this.radio.clear();
     // En acabar «La gola», el final de la temporada (un cop): el vídeo, i després l'hangar del Moll 7, on hi ha l'Iri
     // i la Vet (i la ràdio de l'epíleg, la conversa `draga-empty`).
-    if (!TEST && season.done.includes('maw') && !season.finalSeen) {
-      season.finalSeen = true;
+    // (el de la temporada 2, en acabar «La ruta franca»: després, l'hangar de la Fira; tasca 1201)
+    const finale = TEST ? null : this.finaleNow();
+    if (finale) {
+      const home = finale === 1 ? 'moll7' : 'fira';
+      if (finale === 1) season.finalSeen = true;
+      else season.final2Seen = true;
       saveSeasonFlag();
-      $('finalvoice').classList.remove('hidden');
+      $(finale === 1 ? 'finalvoice' : 'finalvoice2').classList.remove('hidden');
       this.state = 'intro';
       this.so.continuous(null);
       this.intro.play(() => {
-        const pad = STATIONS['moll7']?.pads[0];
+        const pad = STATIONS[home]?.pads[0];
         this.startTrip(this.acceptedMission);
         if (pad && this.world.pads[pad]) {
           this.landAt(pad);
-          this.openHangar('moll7');
+          this.openHangar(home);
         } else $('hud').classList.remove('hidden');
-      }, FINAL);
+      }, finale === 1 ? FINAL : FINAL2);
       return;
     }
     $('hud').classList.remove('hidden');
@@ -6119,8 +6321,11 @@ const loading = (part: number) => {
   $('carregatext').textContent = t('ui.game.loading', { pct });
 };
 loading(0);
-void loadModels(loading).then(() => {
+// (en una partida nova, primer el que surt al menú, i la resta amb el menú ja obert)
+const fresh = !TEST && !TEST_SURFACE && !season.done.length && !season.pos && !season.station;
+void loadModels(loading, fresh).then(() => {
   const game = new Game();
+  if (fresh) game.loadingRest(loadModels(loading));
   (window as unknown as { __vesper: Game }).__vesper = game;
   document.body.classList.remove('carregant');
 });

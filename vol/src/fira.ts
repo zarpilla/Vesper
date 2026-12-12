@@ -170,8 +170,54 @@ export function buildFira(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): B
   };
 }
 
+/**
+ * El dipòsit de l'òrbita d'Aqua (tasca 1190): una esfera d'aigua del port, lligada a una plataforma amb mànegues, perquè
+ * les naus grosses (que no poden baixar a la superfície) hi carreguin. Crea `<id>` (a tocar, on es carrega).
+ */
+export function buildTank(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): Built {
+  const g = new THREE.Group();
+  g.position.copy(pos);
+  g.quaternion.setFromUnitVectors(v(0, 0, -1), fwd.clone().setY(0).normalize());
+  const white = paint('#e8e4dc', 0.7, 0.15), steel = paint('#4a4652', 0.6, 0.6), rust = paint('#8a5a44', 0.9, 0.3);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(46, 24, 16), white);
+  g.add(ball);
+  colSphere(g, 'tank', v(0, 0, 0), 47);
+  for (const y of [-22, 0, 22]) {
+    const r = Math.sqrt(46 * 46 - y * y);
+    const band = new THREE.Mesh(new THREE.TorusGeometry(r + 0.6, 1.4, 6, 40), y ? steel : rust);
+    band.rotation.x = Math.PI / 2;
+    band.position.y = y;
+    g.add(band);
+  }
+  // La plataforma de les mànegues, al davant, amb quatre braços.
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(64, 5, 30), steel);
+  deck.position.set(0, -30, -52);
+  g.add(deck);
+  colBox(g, 'deck', v(0, -30, -52), v(32, 3, 15));
+  cable(g, v(0, -24, -38), v(0, -10, -42), 3, rust);
+  for (const x of [-26, -9, 9, 26]) {
+    cable(g, v(x, -28, -60), v(x * 1.3, -20, -96), 1.1, rust);
+    const tip = glowSprite('#9fd8ff', 14, 0.95);
+    tip.position.set(x * 1.3, -20, -97);
+    g.add(tip);
+  }
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 2, 60, 6), steel);
+  mast.position.y = 74;
+  g.add(mast);
+  const top = glowSprite('#9fd8ff', 60, 1);
+  top.position.y = 106;
+  g.add(top);
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2, s = glowSprite('#9fd8ff', 8, 0.9);
+    s.position.set(Math.cos(a) * 48, 0, Math.sin(a) * 48);
+    g.add(s);
+  }
+  g.updateMatrixWorld(true);
+  return { group: g, places: { [id]: { pos: g.localToWorld(v(0, -10, -170)), radius: 190 } }, pads: {} };
+}
+
 /** Les cortines dels escàners dels peatges (per fer-les pujar i baixar). */
-const curtains: { mesh: THREE.Mesh; phase: number; lights: THREE.Sprite[] }[] = [];
+const curtains: { mesh: THREE.Mesh; phase: number; lights: THREE.Sprite[]; id: string; off: boolean; turn: (off: boolean) => void }[] = [];
 
 /**
  * Un peatge de la Kessel: `pos`, el centre de l'anell; `fwd`, la direcció del corredor (per on es passa). Crea `<id>`
@@ -185,7 +231,9 @@ export function buildToll(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): B
   const R = 70;
   const ring = new THREE.Mesh(new THREE.TorusGeometry(R, 5, 8, 48), kessel);
   g.add(ring);
-  const inner = new THREE.Mesh(new THREE.TorusGeometry(R - 6, 1.2, 6, 48), new THREE.MeshBasicMaterial({ color: '#ff4a4a' }));
+  const innerMat = new THREE.MeshBasicMaterial({ color: '#ff4a4a' });
+  const inner = new THREE.Mesh(new THREE.TorusGeometry(R - 6, 1.2, 6, 48), innerMat);
+  const beacons: THREE.Sprite[] = [];
   g.add(inner);
   // Les dues torres, a banda i banda, amb el logo (un rombe) i un llum vermell a dalt.
   for (const s of [-1, 1]) {
@@ -198,6 +246,7 @@ export function buildToll(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): B
     const red = glowSprite('#ff3b3b', 34, 1);
     red.position.set(s * (R + 16), 118, 0);
     g.add(red);
+    beacons.push(red);
     colBox(g, `tower${s}`, v(s * (R + 16), 0, 0), v(10, 96, 10));
     cable(g, v(s * (R + 16), 90, 0), v(s * R * 0.7, R * 0.7, 0), 1.4, dark);
     cable(g, v(s * (R + 16), -90, 0), v(s * R * 0.7, -R * 0.7, 0), 1.4, dark);
@@ -220,8 +269,20 @@ export function buildToll(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): B
     g.add(s);
     lights.push(s);
   }
-  curtains.push({ mesh: curtain, phase: curtains.length * 1.7, lights });
   const lamp = new THREE.PointLight('#ff6a5a', 1400, 300, 1.5);
+  curtains.push({
+    mesh: curtain,
+    phase: curtains.length * 1.7,
+    lights,
+    id,
+    off: false,
+    turn: (off) => {
+      innerMat.color.set(off ? '#2c2226' : '#ff4a4a');
+      for (const s of [...lights, ...beacons]) s.visible = !off;
+      curtain.visible = !off;
+      lamp.intensity = off ? 0 : 1400;
+    },
+  });
   g.add(lamp);
   g.updateMatrixWorld(true);
   const f = fwd.clone().normalize();
@@ -238,9 +299,18 @@ export function buildToll(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): B
   };
 }
 
+/** Els peatges apagats (els corredors que ja són francs: `CorridorDef.free`): sense llums ni cortina (tasca 1201). */
+export function setTollsOff(ids: string[]) {
+  for (const c of curtains) {
+    const off = ids.includes(c.id);
+    if (off !== c.off) c.turn((c.off = off));
+  }
+}
+
 /** Cada pas: les cortines dels escàners pugen i baixen, i els llums de l'anell corren. */
 export function tollStep(time: number) {
   for (const c of curtains) {
+    if (c.off) continue;
     const k = Math.sin(time * 0.9 + c.phase);
     c.mesh.position.y = k * 58;
     c.mesh.scale.x = Math.sqrt(Math.max(0.05, 1 - k * k));
@@ -324,6 +394,7 @@ export function buildCounting(id: string, pos: THREE.Vector3, fwd: THREE.Vector3
   ringM.rotation.x = Math.PI / 2;
   ringM.position.copy(padAt).add(v(0, 0.2, 0));
   g.add(ringM);
+  countingLife(g, W, H, L, padAt, steel);
   g.updateMatrixWorld(true);
   const w = (x: number, y: number, z: number) => g.localToWorld(v(x, y, z));
   const up = v(0, 1, 0).applyQuaternion(g.quaternion);
@@ -344,6 +415,103 @@ export function buildCounting(id: string, pos: THREE.Vector3, fwd: THREE.Vector3
     },
     pads: { [`${id}-pad`]: { pos: w(padAt.x, padAt.y, padAt.z), up } },
   };
+}
+
+/**
+ * El que hi ha dins de l'hangar de la Comptadoria: piles de caixes a les parets, guardes aparcades en prestatges, una
+ * grua al sostre, franges de llum i gent que va i ve al voltant de la plataforma.
+ */
+function countingLife(g: THREE.Group, W: number, H: number, L: number, padAt: THREE.Vector3, steel: THREE.Material) {
+  const floor = -H / 2 + 4;
+  const r = rng(77);
+  // Les caixes, en piles: arran de les parets (el passadís del mig queda lliure per volar-hi).
+  const crates = ['#5c3f24', '#4a444e', '#4f2228', '#36424a'].map((c) => paint(c, 0.85, 0.25));
+  const lots: THREE.Matrix4[][] = crates.map(() => []);
+  const tmp = new THREE.Object3D();
+  const box = new THREE.BoxGeometry(1, 1, 1);
+  const stack = (n: string, x: number, z: number, cols: number, rows: number, high: number) => {
+    const S = 8;
+    for (let i = 0; i < cols; i++)
+      for (let j = 0; j < rows; j++)
+        for (let k = 0; k < high - Math.floor(r() * 2.4); k++) {
+          tmp.scale.setScalar(S * 0.94);
+          tmp.position.set(x + (i - (cols - 1) / 2) * S, floor + S * (k + 0.5), z + (j - (rows - 1) / 2) * S);
+          tmp.rotation.y = (r() - 0.5) * 0.08;
+          tmp.updateMatrix();
+          lots[Math.floor(r() * lots.length)]!.push(tmp.matrix.clone());
+        }
+    colBox(g, n, v(x, floor + (high * S) / 2, z), v((cols * S) / 2, (high * S) / 2, (rows * S) / 2));
+  };
+  stack('crates1', 78, -115, 3, 6, 4);
+  stack('crates2', 78, -50, 3, 4, 3);
+  stack('crates3', 76, 100, 3, 8, 5);
+  stack('crates4', -80, -120, 2, 7, 3);
+  stack('crates5', 20, 142, 6, 3, 4);
+  lots.forEach((ms, i) => {
+    const m = new THREE.InstancedMesh(box, crates[i]!, ms.length);
+    ms.forEach((x, k) => m.setMatrixAt(k, x));
+    g.add(m);
+  });
+  // Les guardes que no són de servei, en prestatges a la paret (aparcades: no es desperten).
+  const racks: [ModelName, number, number, number][] = [['guardChaser', 1, 20, -105], ['guard', 1, 20, -60], ['guardChaser', 1, 20, 75], ['guard', 1, 20, 120], ['guard', -1, 24, -110], ['guardChaser', -1, 24, -65]];
+  for (const [model, s, y, z] of racks) {
+    const shelf = new THREE.Mesh(box, steel);
+    shelf.scale.set(26, 1.6, 26);
+    shelf.position.set(s * (W / 2 - 17), y - 7, z);
+    g.add(shelf);
+    colBox(g, `rack${s}${z}`, shelf.position.clone().setY(y), v(13, 8, 13));
+    const ship = instance(model);
+    if (ship) {
+      const size = new THREE.Box3().setFromObject(ship).getSize(v(0, 0, 0));
+      ship.scale.multiplyScalar(20 / Math.max(size.x, size.y, size.z, 0.1));
+      ship.rotation.y = s * (Math.PI / 2);
+      ship.position.set(shelf.position.x, y, z);
+      g.add(ship);
+    }
+    const lamp = glowSprite('#ff8a6a', 5, 0.9);
+    lamp.position.set(s * (W / 2 - 5), y + 9, z);
+    g.add(lamp);
+  }
+  // Les franges de llum de les parets i del terra (fins a la plataforma), i la grua del sostre amb una caixa penjada.
+  const warm = new THREE.MeshBasicMaterial({ color: '#ffd9b0' }), red = new THREE.MeshBasicMaterial({ color: '#ff6a55' });
+  const bar = (m: THREE.Material, x: number, y: number, z: number, sx: number, sy: number, sz: number) => {
+    const b = new THREE.Mesh(box, m);
+    b.scale.set(sx, sy, sz);
+    b.position.set(x, y, z);
+    g.add(b);
+  };
+  for (const s of [-1, 1]) for (let k = 0; k < 6; k++) bar(warm, s * (W / 2 - 4.4), 40, -L / 2 + 35 + k * 50, 0.6, 1.6, 30);
+  for (const s of [-1, 1]) for (let k = 0; k < 7; k++) bar(steel, s * (W / 2 - 5), 0, -L / 2 + 10 + k * 50, 2.4, H - 8, 4);
+  for (let z = -L / 2 + 12; z < padAt.z - 22; z += 16) for (const x of [-9, 9]) bar(red, padAt.x - 14 + x, floor + 0.2, z, 0.8, 0.3, 8);
+  for (const x of [-30, 30]) bar(steel, x, H / 2 - 7, 0, 3, 3, L - 20);
+  bar(steel, 0, H / 2 - 10, -70, 76, 4, 8);
+  bar(steel, 24, H / 2 - 22, -70, 0.6, 22, 0.6);
+  bar(crates[2]!, 24, H / 2 - 37, -70, 9, 8, 9);
+  // La gent: vestits foscos amb un llum al casc. Uns miren, els altres van i vénen.
+  const suit = [paint('#c9b8a0', 0.9, 0.05), paint('#8a3a40', 0.9, 0.05), paint('#5b6a78', 0.9, 0.05)];
+  const body = new THREE.CapsuleGeometry(0.55, 1.5, 3, 8), head = new THREE.SphereGeometry(0.42, 10, 8);
+  const person = (x: number, z: number, i: number, walk = 0) => {
+    const p = new THREE.Group();
+    const b = new THREE.Mesh(body, suit[i % 3]!), h = new THREE.Mesh(head, suit[(i + 1) % 3]!);
+    b.position.y = 1.3;
+    h.position.y = 2.75;
+    const l = glowSprite('#fff0c8', 1.6, 0.9);
+    l.position.set(0, 2.9, -0.4);
+    p.add(b, h, l);
+    p.position.set(x, floor, z);
+    if (walk) b.onBeforeRender = () => {
+      const t = performance.now() / 1000;
+      const k = (t * 1.6 + i * 9) % (walk * 2);
+      p.position.z = z + (k < walk ? k : walk * 2 - k);
+      p.position.y = floor + Math.abs(Math.sin(t * 5 + i)) * 0.12;
+    };
+    g.add(p);
+  };
+  [[18, 0], [20.5, 3], [-18, 14], [4, 21], [6.5, 21.5]].forEach(([x, z], i) => person(padAt.x + x!, padAt.z + z!, i));
+  person(62, -90, 1, 45);
+  person(58, 35, 2, 50);
+  person(-66, -140, 0, 40);
+  person(40, -30, 4, 30);
 }
 
 /** Els bucs del Cementiri: quins models hi pot haver (de la Confraria i de la Kessel). */
@@ -396,6 +564,12 @@ export function buildGraveyard(id: string, pos: THREE.Vector3, count: number, sp
   }
   g.updateMatrixWorld(true);
   return { group: g, places: { [id]: { pos: pos.clone(), radius: spread } }, pads: {} };
+}
+
+/** Oblida els peatges i els bucs fets fins ara (el món es torna a fer: vegeu `World.complete`). */
+export function forgetPlaces() {
+  curtains.length = 0;
+  blinkers.length = 0;
 }
 
 /** Les llumetes dels bucs morts (parpellegen). */

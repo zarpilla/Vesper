@@ -1,6 +1,6 @@
 {
   "title": "Today You Fly the House",
-  "summary": "Your first trip at the helm of the Canteen: ten crates of grain from Dock 7 to the Fair, the free port halfway to Aqua. The Canteen is slow and heavy: brake early. And there's something new from Kessel in the corridor.",
+  "summary": "Your first trip at the helm of the Canteen: ten crates of grain from Dock 7 to the Fair, the free port halfway to Aqua. Eight are the Fair's order, and two are yours. The Canteen is slow and heavy: brake early. And there's something new from Kessel in the corridor.",
   "tagline": "Iri and Vet's house, and a toll where there never was one.",
   "objectives": {
     "corridor": "Fly the Canteen towards the Fair, along the Aqua corridor",
@@ -11,7 +11,7 @@
     "toll": "The toll ring is scanning the Canteen"
   },
   "radio": {
-    "iri-ho-call": "{callsign}, the Canteen's waiting for you outside Dock 7. Ten crates of grain in the hold, and the Fair wants them.",
+    "iri-ho-call": "{callsign}, the Canteen's moored outside Dock 7, waiting for you. Ten crates of grain in the hold, and the Fair wants them.",
     "iri-ho-hello": "Welcome to the bridge. Today you fly the house. Ten crates of grain for the Fair.",
     "vet-ho-heavy": "Careful, she's not the Twin. She turns like a wardrobe and brakes like two.",
     "iri-ho-brake": "If you want to stop, start braking now. No, now. You'll see.",
@@ -25,7 +25,7 @@
     "iri-ho-later": "We'll talk about it. Now, to the Fair.",
     "vet-ho-fair": "Look, there: the lights. Four old hulls, tied with cables, and everyone selling something.",
     "fira-ho-welcome": "Canteen, this is the Fair. Moor outside, the tugs will stow you. Welcome.",
-    "iri-ho-done": "Well flown, {callsign}. The house in one piece and the grain they left us, delivered.",
-    "vet-ho-done": "Now, the hangar: see what you can get for the grain they left us."
+    "iri-ho-done": "Well flown, {callsign}. The house in one piece, and the grain delivered: we've kept two crates back, for you.",
+    "vet-ho-done": "Now, the hangar: swap them at the trade table and see what you get. If the Kessel doesn't take them first, that is."
   }
 }

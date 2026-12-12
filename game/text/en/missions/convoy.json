@@ -1,13 +1,16 @@
 {
   "title": "Convoy",
-  "summary": "Bru is taking three Mules from Rust to the Fair along the new free route, past the Graveyard lighthouse. But Kessel has set up a checkpoint halfway: if they see the Mules, they'll turn them back. Fly ahead and, if a lantern turns their way, make them see you instead.",
+  "summary": "Bru is taking three Mules from Rust to the Fair along the new free route, past the Graveyard lighthouse: her own, one with seeds for Aqua port and one with air filters for Dock 7. But Kessel has set up a checkpoint halfway: if they see the Mules, they'll turn them back. Fly ahead and, if a lantern turns their way, make them see you instead.",
   "tagline": "Three Mules, a new route and a checkpoint that shouldn't be there.",
   "objectives": {
-    "escort": "Escort the three Mules to the Fair. Don't let the checkpoint see any of them: if you must, make them see you"
+    "escort": "Get the three Mules past the checkpoint. Don't let them be seen: if you must, make them see you",
+    "split": "You can't save them all: decide which Mule you stay with",
+    "seeds": "Get Bru and the seed Mule to the Fair without being seen",
+    "filters": "Get Bru and the filter Mule to the Fair without being seen"
   },
   "radio": {
     "bru-cv-call": "{callsign}, Bru here! Three full Mules for the Fair, along the lighthouse route. Will you come with me?",
-    "bru-cv-hello": "Three Mules, three times slower than one. I'll go first; the others follow me.",
+    "bru-cv-hello": "Three Mules, three times slower than one. Me first; then the seeds for Aqua, and the filters for Dock 7.",
     "iri-cv-plan": "The route's free, but Kessel has put a checkpoint on it. Go ahead and see what's there.",
     "vet-cv-customs": "There: lanterns. Kessel customs. They can't charge us, but they can turn us back.",
     "toll-cv-stop": "Kessel checkpoint. All cargo ships must stop for inspection. For your safety.",
@@ -16,8 +19,21 @@
     "toll-cv-caught": "Cargo ship, stop. Return to your starting point for inspection.",
     "bru-cv-back": "They've seen us! We're turning back, I can't get through with a lantern on me.",
     "vet-cv-again": "Again. Distract them before the Mules get there.",
-    "bru-cv-done": "All three at the Fair! And not a single crate paid. I owe you dinner.",
+    "bru-cv-done": "Two Mules at the Fair, and not a single crate paid. I owe you dinner. And I owe the third one two.",
     "fira-cv-welcome": "Rust Mules, this is the Fair. Welcome! There's room for everyone.",
-    "iri-cv-done": "A free route, open, and people using it. Kessel won't like that one bit."
+    "iri-cv-done": "A free route, open, and people using it. Kessel won't like that one bit.",
+    "toll-cv-split": "Checkpoint to Mules: we have two of you on the list. One stops right now, nicely. The other, we'll find.",
+    "bru-cv-split": "They've got the two at the back! You can only cover one, {callsign}. The other will have to turn back. Say which.",
+    "bru-cv-seeds": "The seeds are with us. And the filters... the Kessel's got them. Go, they're still looking for us.",
+    "bru-cv-filters": "The filters are with us. And the seeds... the Kessel's got them. Go, they're still looking for us."
+  },
+  "choices": {
+    "split": {
+      "question": "The Kessel is taking one Mule. Which do you stay with?",
+      "options": [
+        "The seeds: Aqua will make a garden of them",
+        "The filters: Dock 7 is breathing through old ones"
+      ]
+    }
   }
 }

@@ -25,10 +25,22 @@
     "aqua-mouth": {"pos": [-37579, -1067, 35704], "radius": 250},
     "aqua-mouth-guards": {"pos": [-37579, -1000, 35704], "radius": 380},
     "aqua-mouth-listen": {"pos": [-38200, -700, 35200], "radius": 220},
+    "shadow-rocks": {"pos": [-42180, 520, 37340], "radius": 420},
+    "salt-patrol": {"from": "aqua", "offset": [1750, 420, -1500], "radius": 240},
     "clouds-start": {"pos": [-43200, -300, 37100], "radius": 150},
     "draga-under": {"pos": [-41342, -444, 36887], "radius": 150},
+    "draga-under-guards": {"pos": [-41100, -420, 37250], "radius": 160},
+    "draga-slow": {"pos": [-41342, -444, 36887], "radius": 1450},
+    "draga-wide": {"pos": [-41342, -444, 36887], "radius": 900},
     "draga-aqua-far": {"pos": [-41400, 0, 36300], "radius": 2600}
   },
+  "_models": "El dipòsit de l'òrbita: les naus grosses, que no poden baixar al port, hi carreguen aigua (economia.json, orbitFill; tasca 1190).",
+  "models": [
+    {"type": "tank", "id": "aqua-tank", "from": "aqua", "offset": [2750, 420, -560], "faces": "aqua"}
+  ],
+  "rocks": [
+    {"type": "cluster", "count": 34, "place": "shadow-rocks", "flatten": 0.6, "seed": 6161, "avoid": [{"place": "shadow-hide", "r": 70}], "big": {"chance": 0.4, "min": 16, "range": 22}, "small": {"min": 6, "range": 10}}
+  ],
   "_routes": "La ruta de les gavarres de glaç: de la Draga (a Aqua des de «La gola») a la boca del corredor de la Kessel, cap a Terra-2 («L'ombra»).",
   "routes": [
     {"id": "barge-run", "points": [[-41150, 40, 36420], [-40500, 250, 36900], [-39700, 150, 37000], [-39000, -300, 36600], [-38400, -700, 36150], [-37850, -1000, 35800]]}

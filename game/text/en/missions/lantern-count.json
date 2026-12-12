@@ -1,0 +1,19 @@
+{
+  "title": "How Many Lanterns?",
+  "tagline": "There's a shift change at the Aqua toll. Someone should watch it.",
+  "summary": "The Fair wants to know when they change shifts at the Aqua toll. Come up from the outside, count the lanterns for 15 seconds without being seen, and come back with the number.",
+  "objectives": {
+    "count": "Come up to the Aqua toll from the outside and stay 15 seconds. Then get away from it, or go 8 seconds without a lantern seeing you",
+    "home": "Go back to the Fair and land on the pad"
+  },
+  "actions": {
+    "count": "Counting lanterns"
+  },
+  "radio": {
+    "fira-lc-call": "{callsign}, this is the Fair. We've got thirteen ships that want to get through, and none that wants to go first. We need someone to take a look.",
+    "fira-lc-hello": "Just looking. If they see you, we don't know you. I'm joking. Mostly.",
+    "vet-lc-near": "Off the boost, and get behind something big. If there's nothing big, be small.",
+    "vet-lc-counted": "Three, and the middle one's doing shorter rounds: it's cold, or it's in a hurry. That'll do.",
+    "fira-lc-done": "Three, and one in a hurry. With that, thirteen get through tonight. The water's in your reserve."
+  }
+}

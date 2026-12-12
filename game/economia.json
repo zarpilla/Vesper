@@ -11,8 +11,24 @@
     "beetle": 10,
     "cormorant": 14,
     "tortoise": 30,
-    "cantimplora": 60
+    "cantimplora": 60,
+    "hammer": 12,
+    "lammergeier": 14,
+    "rorqual": 45,
+    "tresorer": 50
   },
+  "_tankLater": "Després d'aquesta missió (la temporada 2, amb distàncies el triple de llargues), tots els dipòsits són més grans: la Vet els allarga (tasca 1190).",
+  "tankLater": { "after": "maw", "factor": 1.6 },
+  "_consequences": "El que deixen les decisions de la història (tasca 1197), mentre l'estat (`when`) valgui això: price, per quant es multiplica el preu de l'aigua en una estació («*», a totes les altres); homeFree, la part del dipòsit que a casa s'omple de franc; pay, l'aigua de més que dona una missió.",
+  "consequences": [
+    { "when": { "convoy": "seeds" }, "price": { "aqua-port": 0.7 } },
+    { "when": { "convoy": "filters" }, "homeFree": 0.7 },
+    { "when": { "treasurer": "share" }, "price": { "*": 0.8 } },
+    { "when": { "treasurer": "ice" }, "price": { "terra2-farms": 0.5 } },
+    { "when": { "treasurer": "sell" }, "pay": { "mission": "free-route", "water": 60 } }
+  ],
+  "_orbitFill": "El dipòsit de l'òrbita d'Aqua (world/aqua.json): només per a les naus grosses, que no poden baixar al port. Es paga al preu de «price», i s'omple en «seconds» si vas a menys de «maxSpeed» (m/s).",
+  "orbitFill": { "place": "aqua-tank", "price": "aqua-port", "ships": ["tortoise", "cantimplora", "rorqual", "tresorer"], "maxSpeed": 25, "seconds": 20 },
   "_burn": "Tones per quilòmetre volat. Amb càrrega (la fase té «load»), es multiplica per la càrrega. Amb el turbo es multiplica per «boost», i amb el creuer per «cruise» (tasca 1098: anar de pressa costa).",
   "burn": {
     "default": 0.22,

@@ -1,0 +1,17 @@
+{
+  "title": "Fruita madura",
+  "tagline": "La Bru, una Mula i pressa: la fruita no espera.",
+  "summary": "La Bru puja una Mula de peres de les granges de Terra-2, i avui la Kessel torna a ser a la ruta franca. Vés-la a buscar a mig camí i acompanya-la fins a la Fira: que no la vegi cap llanterna.",
+  "objectives": {
+    "escort": "Acompanya la Mula de la Bru fins a la Fira. Que cap llanterna la vegi: si cal, fes-te veure tu",
+    "home": "Aterra a la plataforma de la Fira"
+  },
+  "radio": {
+    "bru-ff-call": "{callsign}, soc la Bru! Porto peres. Si arriben demà, són melmelada. Em vens a buscar a la ruta franca?",
+    "bru-ff-hello": "Aquí! Jo vaig recte i a poc a poc. Tu distreu les llanternes, que de les peres me n'encarrego jo.",
+    "bru-ff-smell": "Tota la cabina fa olor de pera. No em queixo. Bé, una mica sí.",
+    "bru-ff-seen": "M'han vist! Giro cua i hi tornem. I les peres, madurant.",
+    "bru-ff-there": "Ja veig les garlandes! Baixa tu també, que n'he apartat una per a tu.",
+    "fira-ff-done": "Peres! De debò! La teva part, a la reserva. I la pera, a la mà."
+  }
+}

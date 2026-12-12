@@ -212,7 +212,9 @@
   },
   "tow": {
     "attach": "{how} to hook {thing} to the cable",
-    "near": "Get closer to {thing} to hook it to the cable"
+    "near": "Get closer to {thing} to hook it to the cable",
+    "cutting": "They're cutting your cable: {pct}%",
+    "cut": "They've cut your cable! Hook it up again before they come back"
   },
   "capsule": {
     "captured": "Escape pod. Kessel's guards are taking your ship away…",
@@ -261,7 +263,8 @@
       "loanShip": "Fleet",
       "ship": "Ship",
       "season": "In the season",
-      "recovered": "Recovered"
+      "recovered": "Recovered",
+      "cars": "Containers"
     },
     "values": {
       "percent": "{n}%",
@@ -274,7 +277,8 @@
       "loanShip": "{ship}: no longer on loan, it's yours (waiting for you, taken {to})",
       "module": "{module} (in your inventory: fit it in the hangar)",
       "season": "merit {merit}",
-      "recovered": "{ship}, at Dock 7"
+      "recovered": "{ship}, at Dock 7",
+      "cars": "{n} · +{water}"
     },
     "toHangar": "To the hangar {station}",
     "continueTrip": "Continue the journey",
@@ -357,7 +361,7 @@
     "rescuedFree": "The Cantimplora brought you {station}. You owe nothing."
   },
   "lock": {
-    "capture": "Kessel has seen you · leave the Draga or they'll take your ship · {s}",
+    "capture": "Kessel has seen you · leave the Dredge or they'll take your ship · {s}",
     "away": "You got away in time"
   },
   "flight": {
@@ -406,9 +410,17 @@
   "routes": {
     "corridor": "Kessel corridor",
     "fog": "The Haze",
-    "comet": "The Tail"
+    "comet": "The Tail",
+    "tank": "Aqua tank"
   },
   "train": {
     "cut": "The Kessel has cut a cable! {n} containers left on the train"
+  },
+  "leaveFirst": "They've caught you: get clear ({place}), let them calm down and go back in",
+  "orbit": {
+    "small": "Orbital tank: big ships only. You can go down to the port to fill up",
+    "slow": "Aqua tank: slow down to take on water (under {v} m/s)",
+    "cantPay": "Aqua tank: there isn't enough water in the reserve to pay for more",
+    "filling": "Taking on Aqua water: {pct}% · in reserve, {reserve}"
   }
 }

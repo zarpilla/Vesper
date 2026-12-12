@@ -40,6 +40,40 @@
       "id": "go",
       "during": [
         {
+          "when": {
+            "all": [
+              {
+                "time": 6
+              },
+              {
+                "state": "convoy",
+                "is": "seeds"
+              }
+            ]
+          },
+          "radio": [
+            "vet-fb-lost"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "time": 6
+              },
+              {
+                "state": "convoy",
+                "is": "filters"
+              }
+            ]
+          },
+          "radio": [
+            "vet-fb-saved"
+          ],
+          "once": true
+        },
+        {
           "at": 20,
           "radio": [
             "iri-fb-kessel"
@@ -110,7 +144,8 @@
           "toll-fb-caught",
           "iri-fb-again"
         ],
-        "backTo": "toll"
+        "backTo": "toll",
+        "leave": "toll-aqua-wide"
       },
       "doneWhen": {
         "all": [

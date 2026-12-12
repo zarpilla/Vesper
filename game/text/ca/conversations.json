@@ -272,8 +272,8 @@
     "lines": [
       "El port d'Aqua. Quatre anys, i encara fa olor de sal.",
       "Mira-te'l: on hi havia el mar, ara hi ha vaixells encallats. La sal la treuen a pes, i el vidre també el fan aquí.",
-      "Al moll tenen taula de canvi: sal i vidre per gra, recanvis, el que portis. Amb la Bessona hi cap ben poc.",
-      "Amb una nau grossa sí que valdria la pena venir. Ja hi pensarem."
+      "Al moll tenen taula de canvi: sal i vidre per gra, recanvis, el que portis. A la Bessona hi cap ben poc.",
+      "Amb la Cantimplora sí que val la pena venir-hi: setze contenidors. Però primer omple el dipòsit, que és lluny."
     ]
   },
   "cantimplora-yours": {
@@ -298,6 +298,176 @@
       "Aquí hi ve tothom. La Confraria, els de les mines, els del port d'Aqua… i la Kessel, que també ha de menjar.",
       "Tenen de tot, a mal preu. Però tenen de tot. Fixa't en la taula de canvi.",
       "I fixa't en qui et mira. A la Fira, tothom ven alguna cosa. Informació també."
+    ]
+  },
+  "corridors": {
+    "lines": [
+      "Escolta això. Sense la gola, la Kessel ha canviat de negoci: ha comprat els corredors. Els raigs que estiren les naus d'un port a l'altre.",
+      "Comprat a qui? Si no eren de ningú!",
+      "Per això li han sortit barats. Ara, a cada corredor hi ha un peatge, i qui hi passa deixa una caixa de cada cinc. En diuen delme.",
+      "I per fora són trenta quilòmetres. Per això he allargat els dipòsits de tota la flota: ara hi cap més de la meitat més.",
+      "I si vas amb una nau grossa, que no pot baixar al port d'Aqua, a l'òrbita hi ha un dipòsit vell que encara raja. Acosta-t'hi a poc a poc."
+    ],
+    "options": [
+      {
+        "text": "I ningú no s'hi ha plantat?",
+        "lines": [
+          "La gent té gana, i pagar una caixa és més fàcil que discutir. Però a la Fira comencen a parlar-ne."
+        ]
+      },
+      {
+        "text": "Doncs passarem per fora.",
+        "lines": [
+          "O pel mig, sense que ens vegin. Comencem per un viatge de gra, i ja ho anirem veient."
+        ]
+      }
+    ]
+  },
+  "salt-talk": {
+    "lines": [
+      "Diuen que has portat sal a Rovell sense pagar delme. Avui, a la taula de canvi, no es parla de res més.",
+      "Si hi passa una nau amb sal, hi passen tres Mules. Però no d'amagat: cal un camí que es vegi de lluny.",
+      "Al Cementiri hi ha un far apagat. Potser ja va sent hora."
+    ]
+  },
+  "tithe-four": {
+    "lines": [
+      "Notícies dels peatges: el delme ja no és una caixa de cada cinc. És una de cada quatre.",
+      "És pel far. El que perden amb qui passa per la ruta franca, ho cobren a qui encara va pel corredor.",
+      "Doncs que hi vagi menys gent."
+    ]
+  },
+  "convoy-seeds": {
+    "lines": [
+      "Han arribat les llavors! Les hem plantat en una bodega encallada, amb terra de Terra-2. A la sal no hi creix res, però a la bodega ja treu el nas una fava.",
+      "D'ara endavant, per a la teva nau, l'aigua d'aquí va a preu de la casa."
+    ]
+  },
+  "convoy-filters": {
+    "lines": [
+      "Filtres nous al Moll 7! Feia mesos que respiràvem amb els vells, cosits. Avui he sentit olor de pa, i és que n'hi havia.",
+      "Quan passis per casa, t'omplim més dipòsit de franc. És el que podem, i ho fem de gust."
+    ]
+  },
+  "yard": {
+    "lines": [
+      "L'has vist bé, el buc? Costelles senceres, i el cap d'enganx del tren, intacte. Li direm Rorqual.",
+      "Jo hi poso les mans. Els materials els has de portar tu: ferro, vidre i teixit. Es lliuren aquí, a la pestanya Naus.",
+      "I una altra cosa. La Kessel ens va vendre un Martell vell, sense preguntes. Si mai et cal passar per un lloc on no deixen passar ningú, és aquí."
+    ],
+    "options": [
+      {
+        "text": "Per què ens ajuda, la Fira?",
+        "lines": [
+          "Perquè una fira sense camins és un magatzem. I de magatzems, ja en tenim."
+        ]
+      },
+      {
+        "text": "Ja aniré portant coses.",
+        "lines": [
+          "Sense pressa. Fa trenta anys que s'espera, aquest buc."
+        ]
+      }
+    ]
+  },
+  "barrier-moll": {
+    "lines": [
+      "Des que has apagat la barrera, hi ha cua per entrar! Cinc naus de Rovell, aquest matí, i cap no s'ha aturat al peatge.",
+      "He hagut de buscar la pissarra dels torns. Feia quatre anys que no la feia servir."
+    ]
+  },
+  "barrier-juana": {
+    "lines": [
+      "Així que t'has carregat tres generadors. M'ho ha explicat tothom, i cada cop n'hi havia més: ja van per set.",
+      "Amb el corredor de Ferrum franc, aquí tornem a tenir fruita. Té, una poma. Compta, que ara valen per a tothom el mateix."
+    ]
+  },
+  "wings": {
+    "lines": [
+      "He acabat el Trencalòs, el de l'Escuma! Vola fi com un dit a la mantega, i porta els colors de la Kessel: de lluny, ningú no en dubta.",
+      "I ens farà falta. Pel que has fet a la barrera, ofereixen recompensa per la teva nau. I el delme ja és una caixa de cada tres.",
+      "Quan fan això és que els fa mal."
+    ],
+    "options": [
+      {
+        "text": "Quanta recompensa?",
+        "lines": [
+          "Quaranta tones d'aigua. La Vet ha preguntat si se les pot cobrar ella.",
+          "Ho he preguntat per saber-ho!"
+        ]
+      },
+      {
+        "text": "Doncs anem on menys s'ho esperin.",
+        "lines": [
+          "Sota la Draga. Per sobre dels núvols. Ja m'has entès."
+        ]
+      }
+    ]
+  },
+  "treasurer-fira": {
+    "lines": [
+      "Tens el Tresorer de la Kessel amarrat a la Fira. Hem penjat garlandes a sobre, perquè no es vegi.",
+      "S'hi veu més que abans.",
+      "Ja. Però ara és bonic. Compte als peatges: han doblat les guardes i no estan d'humor."
+    ]
+  },
+  "treasurer-juana": {
+    "lines": [
+      "A la bodega d'aquella nau hi havia tretze caixes de recanvis de Rovell. Me les han tornat amb l'etiqueta i tot.",
+      "Quatre anys cobrant, i ho tenien tot en un calaix. No sabien ni què fer-ne."
+    ]
+  },
+  "rorqual-built": {
+    "lines": [
+      "Acabat. Vine, vine! Posa la mà aquí: això que tremola és el motor. No el buc. El buc no tremola gens.",
+      "Trenta anys al Cementiri, i ara farà més feina que totes nosaltres juntes.",
+      "Porta una fila de contenidors al darrere. No miris enrere als revolts, que espanta."
+    ]
+  },
+  "free-moll": {
+    "lines": [
+      "El control d'aquí fora s'ha quedat a les fosques. He sortit a mirar, per si de cas, i només hi havia una gorra.",
+      "L'he penjada a l'entrada. Si algú la reclama, que pagui el delme."
+    ]
+  },
+  "free-juana": {
+    "lines": [
+      "Sal, fruita i llavors, tot el mateix matí, i ningú no m'ha demanat cap paper. He hagut de seure.",
+      "Ara ve la part difícil: posar-nos d'acord entre nosaltres."
+    ]
+  },
+  "free-port": {
+    "lines": [
+      "La Draga és allà dalt, plantada, amb el cap enterrat a la sal. De nit es veu des del moll, com un fanal. Els nens li diuen la Mosca.",
+      "Vam perdre un mar i hem guanyat un fanal. No és just, però fa llum."
+    ]
+  },
+  "ice-farms": {
+    "lines": [
+      "Porto el glaç del Tresorer a les granges, i em fan passar per tres cuines. A cada una, m'hi fan seure.",
+      "Diuen que aquí l'aigua, per a tu, a meitat de preu. I que portis gana."
+    ]
+  },
+  "helix-talk": {
+    "lines": [
+      "La ràdio d'anit. Venia d'Hèlix, oi? D'allà on tenen la Comptadoria.",
+      "Venia de més avall. I no era una guarda."
+    ],
+    "options": [
+      {
+        "text": "Hi hem d'anar.",
+        "lines": [
+          "Hi anirem. Però primer dorm, i que la Vet ho repassi tot.",
+          "Ja ho he repassat tot. Dues vegades."
+        ]
+      },
+      {
+        "text": "I si és un parany?",
+        "lines": [
+          "Llavors hi anirem a poc a poc.",
+          "Quan algú demana ajuda amb aquella veu, no és un parany. O és el millor que he sentit mai."
+        ]
+      }
     ]
   }
 }

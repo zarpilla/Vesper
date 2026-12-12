@@ -31,6 +31,13 @@ MODELS = {
     # sense gorra (els pilots homes de Rocketbox la porten enganxada al cap; la de Pilot_Female_01 és a part i es treu).
     'pilot2': ('Professions/Pilot_Female_01', 'f168', ('body', 'head')),
     'pilot3': ('Professions/Pilot_Female_02', 'f169', ('body', 'head')),
+    # Temporada 2 (temporada2.py): la Juana, la Bru i la gent de la Fira.
+    'juana': ('Adults/Female_Adult_14', 'f017', ('body', 'head', 'opacity')),
+    'bru': ('Adults/Female_Adult_04', 'f004', ('body', 'head', 'opacity')),
+    'fira1': ('Adults/Female_Adult_06', 'f202', ('body', 'head', 'opacity')),
+    'fira2': ('Adults/Male_Adult_04', 'm006', ('body', 'head', 'opacity')),
+    'fira3': ('Professions/Delivery_Male_01', 'm112', ('body', 'head')),
+    'fira4': ('Adults/Male_Adult_05', 'm009', ('body', 'head', 'opacity')),
 }
 # Les animacions (sense desplaçament: «static»; amb el desplaçament del cos per terra: «xy»)
 ANIMS = {
@@ -39,8 +46,12 @@ ANIMS = {
                'f_hold_bag_idle_01', 'f_gestic_talk_relaxed_01', 'f_wave_01', 'f_wave_02', 'f_idle_breathe_01',
                'f_gestic_listen_relaxed_01', 'f_hold_bag_listen', 'f_gestic_talk_neutral_02',
                'f_idle_neutral_02', 'f_idle_neutral_04',
+               # (temporada 2)
+               'f_gestic_presentation_left_01', 'f_gestic_talk_neutral_01', 'f_gestic_listen_neutral_02',
+               'f_sit_chair_idle_neutral_01', 'f_sit_chair_idle_neutral_02', 'f_sit_chair_idle_look_around',
+               'm_gestic_talk_neutral_01', 'm_gestic_listen_neutral_01',
                ],
-    'xy': ['f_walk_self-assured', 'f_walk_stop'],
+    'xy': ['f_walk_self-assured', 'f_walk_stop', 'f_walk_neutral_01', 'f_walk_stroll_01', 'm_walk_neutral_01', 'm_walk_stroll_01'],
 }
 
 
@@ -139,6 +150,8 @@ def repinta(qui, peca, a):
         a = retenyeix(a, ros, '#1a1412', 1.4)                                        # negre
         pell = (r > g) & (g > b) & ~ros & (L > 40)
         a = to_pell(a, pell, (0.72, 0.6, 0.5))                                       # la pell, més morena
+    elif qui == 'juana' and peca == 'body':
+        a = retenyeix(a, (L > 70) & (np.max(a, 2) - np.min(a, 2) < 48), '#a85c28', 1.0)     # la jaqueta: taronja de càrrega
     elif qui == 'pilot' and peca == 'body':
         blanc = (L > 140) & (np.max(a, 2) - np.min(a, 2) < 30)
         a = retenyeix(a, blanc, '#e4d8c0', 1.0)                                      # la camisa: crema

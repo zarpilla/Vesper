@@ -51,6 +51,12 @@ export interface When {
   patch?: boolean;
   /** Una missió d'història d'aquesta estació no es pot fer perquè falta la llicència d'aquesta nau. */
   license?: string;
+  /** Aquesta missió encara no s'ha fet. */
+  before?: string;
+  /** Una decisió de la història: només si l'estat val això (`{ convoy: 'seeds' }`). */
+  state?: State;
+  /** Ja tens una nau d'aquesta classe (p. ex. el Rorqual, quan s'acaba de construir). */
+  owns?: string;
   /** L'última missió s'ha fet amb aquesta classe de nau, i no era una missió que la demanés (te la vas quedar). */
   flew?: string;
 }
@@ -100,6 +106,10 @@ export interface Situation {
   license: string[];
   /** La classe de nau de l'última missió, si la missió no la demanava (vegeu `When.flew`). */
   flew: string | null;
+  /** Les classes de les naus que tens. */
+  owns: string[];
+  /** L'estat de la història (les decisions). */
+  state: State;
   /** Les que ja han sortit. */
   views: string[];
 }
@@ -113,6 +123,9 @@ export function due(s: Situation): Conversation[] {
     const q = c.when ?? {};
     if (q.new && !s.new) return false;
     if (q.done && !s.done.includes(q.done)) return false;
+    if (q.before && s.done.includes(q.before)) return false;
+    if (q.owns && !s.owns.includes(q.owns)) return false;
+    if (q.state && Object.entries(q.state).some(([k, v]) => s.state[k] !== v)) return false;
     if (q.captured && !s.captured) return false;
     if (q.module && !s.module) return false;
     if (q.patch && !s.patch) return false;

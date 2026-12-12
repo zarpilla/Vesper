@@ -38,21 +38,21 @@
     {
       "id": "gen1",
       "place": "toll-ferrum-gen1",
-      "hp": 90,
+      "hp": 230,
       "radius": 13,
       "model": "generator"
     },
     {
       "id": "gen2",
       "place": "toll-ferrum-gen2",
-      "hp": 90,
+      "hp": 230,
       "radius": 13,
       "model": "generator"
     },
     {
       "id": "gen3",
       "place": "toll-ferrum-gen3",
-      "hp": 90,
+      "hp": 230,
       "radius": 13,
       "model": "generator"
     }
@@ -130,21 +130,51 @@
               },
               {
                 "not": {
-                  "zone": "toll-ferrum-guards",
+                  "zone": "toll-ferrum-far",
                   "who": "player"
                 }
               }
             ]
           },
           {
-            "not": {
-              "zone": "toll-ferrum-far",
-              "who": "player"
-            }
+            "all": [
+              {
+                "wavesDone": true
+              },
+              {
+                "not": {
+                  "zone": "toll-ferrum-far",
+                  "who": "player"
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "time": 50
+              },
+              {
+                "not": {
+                  "zone": "toll-ferrum-far",
+                  "who": "player"
+                }
+              }
+            ]
           }
         ]
       },
-      "end": true
+      "end": true,
+      "waves": [
+        {
+          "at": 2,
+          "ships": {
+            "guard-chaser": 2
+          },
+          "from": "toll-ferrum-guards",
+          "attitude": "attack"
+        }
+      ]
     }
   ],
   "onEnd": [

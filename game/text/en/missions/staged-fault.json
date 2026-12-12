@@ -1,7 +1,7 @@
 {
   "title": "A Breakdown by Arrangement",
   "tagline": "A guard wants out. All she needs is a sting.",
-  "summary": "Draga Patrol 5 wants to quit, but if she runs, Kessel will say the Guild stole one of its ships. She's arranged a breakdown with Dock 7: leave by the lane like any other departure, find her near the rocks and leave her engine dead with the Wasp's sting. Then cover the tug bringing her to the dock: no lantern must see it.",
+  "summary": "Dredge Patrol 5 wants to quit, but if she runs, Kessel will say the Guild stole one of its ships. She's arranged a breakdown with Dock 7: leave by the lane like any other departure, find her near the rocks and leave her engine dead with the Wasp's sting. Then cover the tug bringing her to the dock: no lantern must see it.",
   "objectives": {
     "out": "Leave Dock 7 by the lane to the holding point: go through the rings under 50 m/s, like any other departure",
     "sting": "Find Patrol 5 near the rocks and leave her without engines with the sting. Come in from behind, away from her lantern",
@@ -13,7 +13,7 @@
     "transponder": "Vet switches off the transponder"
   },
   "radio": {
-    "moll-sf-call": "{callsign}, Dock 7 here. A Draga guard wants to quit, and she's asking us a favour. Take the Wasp.",
+    "moll-sf-call": "{callsign}, Dock 7 here. A Dredge guard wants to quit, and she's asking us a favour. Take the Wasp.",
     "moll-sf-hello": "First leave by the lane, at dock speed, like any other departure. Then head for the rocks: she's waiting there.",
     "p5-sf-hello": "Patrol 5. I'm searching near the rocks. Come in from behind: if my lantern catches you, I'll have to raise the alarm.",
     "vet-sf-hint": "The lantern looks forward. Get on her tail and sting.",

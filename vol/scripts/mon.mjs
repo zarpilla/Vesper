@@ -65,7 +65,7 @@ export function loadWorld(fail = () => {}) {
     } else if (m.type === 'fira') {
       for (const s of ['', '-pad1', '-near', '-outside']) add(places, m.id + s, where);
       add(pads, `${m.id}-pad1`, where);
-    } else if (m.type === 'graveyard') {
+    } else if (m.type === 'graveyard' || m.type === 'tank') {
       add(places, m.id, where);
     } else if (m.type === 'toll') {
       for (const s of ['', '-before', '-after', '-guards']) add(places, m.id + s, where);

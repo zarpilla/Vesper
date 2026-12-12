@@ -17,7 +17,7 @@
  */
 import { NODES } from './converses';
 import type { Line } from './converses';
-import { MISSIONS, missionName, toStation } from './partida';
+import { MISSIONS, missionName, storyFirst, toStation } from './partida';
 import type { Season } from './partida';
 import { character, has, LANG, t } from './text';
 import { earn, tones } from './aigua';
@@ -108,6 +108,8 @@ export function activeObjectives(tp: Season): Objective[] {
 
 /** L'objectiu que se segueix (el triat al quadern, o el primer). */
 export function followed(tp: Season): Objective | null {
+  // (a la temporada 2, la història va primer, si no en segueixes un altre a posta)
+  if (storyFirst(tp)) return null;
   const act = activeObjectives(tp);
   return act.find((o) => o.id === tp.follow) ?? act[0] ?? null;
 }

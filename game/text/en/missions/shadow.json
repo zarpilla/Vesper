@@ -1,20 +1,19 @@
 {
   "title": "The Shadow",
-  "summary": "Since «The Maw», the Draga has been at Aqua, patched up: it no longer sucks up air, it dredges the salt floor and pulls out the ice. The barges that leave it fully loaded are going somewhere. Follow one without being seen, and listen to what it says at the corridor mouth.",
+  "summary": "Ever since you plugged its maw, the Dredge has been at Aqua, patched up: it no longer sucks up air, it dredges the salt floor and pulls out the ice. The barges that leave it fully loaded are going somewhere. Follow one without being seen, and listen to what it says at the corridor mouth.",
   "tagline": "Close enough not to lose it, far enough that it doesn't see you.",
   "objectives": {
-    "wait": "Wait in hiding for a barge to leave the Draga",
+    "wait": "Hide among the rocks, which are being patrolled, until a barge leaves the Dredge",
     "follow": "Follow the barge: from behind, out of its searchlight, without losing it",
-    "listen": "Listen to the barge from near the corridor mouth, without the guards seeing you",
-    "home": "Go back to the Fair with what you've heard"
+    "listen": "Listen to the barge from near the corridor mouth, without the guards seeing you"
   },
   "actions": {
     "listen": "Listening to the barge"
   },
   "radio": {
-    "vet-sh-call": "{callsign}, the Draga is at Aqua, and barges full of ice are leaving it. Where are they taking it? Come and look with me.",
-    "vet-sh-hello": "There it is: the Draga, patches everywhere. It doesn't suck up air any more: it dredges the salt.",
-    "iri-sh-plan": "When a barge comes out, you follow it. From behind: the searchlight points forward. And keep away from the Draga's guards.",
+    "vet-sh-call": "{callsign}, the Dredge is at Aqua, and barges full of ice are leaving it. Where are they taking it? Come and look with me.",
+    "vet-sh-hello": "There it is: the Dredge, patches everywhere. It doesn't suck up air any more: it dredges the salt.",
+    "iri-sh-plan": "Rocks ahead: get behind them, there's a patrol doing the rounds. When a barge comes out, you follow it. From behind: the searchlight points forward.",
     "vet-sh-barge": "One's coming out. It's an old siphon, with the ice in its belly. Let's wait for it to get a bit further off.",
     "vet-sh-behind": "Now. Get behind it, not too close and not too far. And watch out: every now and then they look back.",
     "iri-sh-where": "It's heading for the corridor mouth. The Kessel corridor, the one that goes to Terra-2.",
@@ -26,9 +25,8 @@
     "kessel-sh-2": "Kessel dock at Terra-2. As always.",
     "kessel-sh-3": "Price at Terra-2?",
     "kessel-sh-4": "Three times the Fair's. And next week, four times: they say the farms have run out of ice.",
-    "vet-sh-triple": "Aqua's ice, sold at Terra-2 for three times the price. The same ice the tolls won't let through on the free route.",
-    "iri-sh-home": "We've got it. Back to the Fair: everyone needs to know this.",
-    "fira-sh-welcome": "Fair in sight. Welcome home, shadow.",
+    "vet-sh-triple": "Aqua's ice, sold at Terra-2 for three times the price. The same ice they keep at the tolls when anyone else carries it.",
+    "iri-sh-home": "We've got it. Off to the Fair: everyone needs to know this. The corridor's right here: let them do the pulling.",
     "iri-sh-done": "First they charge you to get through. Then they sell you back what they took, at three times the price. Now we know how the toll works."
   }
 }

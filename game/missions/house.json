@@ -9,8 +9,8 @@
     "iri-ho-call"
   ],
   "presentation": {
-    "place": "toll-aqua",
-    "size": 500
+    "place": "fira",
+    "size": 900
   },
   "start": {
     "place": "moll7-near",
@@ -147,6 +147,11 @@
         "iri-ho-done",
         "vet-ho-done"
       ]
+    },
+    {
+      "unload": {
+        "grain": 2
+      }
     },
     {
       "give": {

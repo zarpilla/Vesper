@@ -22,6 +22,7 @@ import type { Frame } from './input';
 import { instance, materialsNamed, planetTex } from './models';
 import type { Ship } from './ships';
 import { t } from './text';
+import { fadeNearBeam } from './world';
 
 /** Una superfície de game/surfaces/<planeta>.json (vegeu tebia.json). */
 interface SurfaceJ {
@@ -584,6 +585,7 @@ export class Surface {
     beam.scale.y = 160;
     s.add(beam);
     this.padBeams.push(beam);
+    fadeNearBeam(beam, 8.5);
     const seed = q.id.length * 7 + Math.round(P.x);
     const ground = (x: number, z: number) => this.height(x, z);
     if (q.kind === 'village') {
@@ -1173,10 +1175,14 @@ export class Surface {
     this.vy = 7;
   }
 
+  /** D'on s'arriba a la missió d'ara, si no és d'on sempre (`Mission.surface.arrive`). */
+  arrival: { from: [number, number, number]; look: string } | null = null;
+
   /** Posa la nau on s'arriba de l'espai: per sobre dels núvols, mirant cap a la vila i baixant una mica. */
   enter(p: Ship) {
-    const from = new THREE.Vector3(...(S.arrive ?? [-2200, 1500, 3400]));
-    p.place(from, VILLAGE.clone().add(new THREE.Vector3(0, 700, 0)));
+    const from = new THREE.Vector3(...(this.arrival?.from ?? S.arrive ?? [-2200, 1500, 3400]));
+    const look = this.pads.find((q) => q.id === this.arrival?.look)?.pos ?? VILLAGE;
+    p.place(from, look.clone().add(new THREE.Vector3(0, 700, 0)));
     p.speed = 80;
     p.vel.copy(p.forward()).multiplyScalar(80);
     this.vy = 0;

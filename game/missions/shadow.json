@@ -42,7 +42,7 @@
           "ships": {
             "guard": 2
           },
-          "from": "draga-aqua-guards",
+          "from": "shadow-rocks",
           "attitude": "patrol"
         }
       ],
@@ -62,10 +62,18 @@
         "radio": [
           "iri-sh-seen"
         ],
-        "backTo": "wait"
+        "backTo": "wait",
+        "leave": "shadow-rocks"
       },
       "doneWhen": {
-        "time": 18
+        "all": [
+          {
+            "time": 18
+          },
+          {
+            "radioQuiet": true
+          }
+        ]
       }
     },
     {
@@ -128,7 +136,8 @@
             "iri-sh-listen"
           ]
         }
-      ]
+      ],
+      "retreatAll": true
     },
     {
       "id": "listen",
@@ -173,11 +182,19 @@
         "radio": [
           "iri-sh-seen"
         ],
-        "backTo": "listen"
+        "backTo": "listen",
+        "leave": "aqua-mouth-listen"
       },
       "doneWhen": {
-        "measure": "aqua-mouth-listen",
-        "seconds": 22
+        "all": [
+          {
+            "measure": "aqua-mouth-listen",
+            "seconds": 16
+          },
+          {
+            "radioQuiet": true
+          }
+        ]
       },
       "onEnd": [
         {
@@ -186,22 +203,13 @@
             "iri-sh-home"
           ]
         }
-      ]
-    },
-    {
-      "id": "home",
-      "retreatAll": true,
-      "doneWhen": {
-        "zone": "fira-near",
-        "who": "player"
-      },
+      ],
       "end": true
     }
   ],
   "onEnd": [
     {
       "radio": [
-        "fira-sh-welcome",
         "iri-sh-done"
       ]
     },

@@ -113,6 +113,9 @@ export class Pilot {
       return d ? { k: 'land', pos: d.pos, speed: 8 } : { k: 'wait' };
     }
     if (f.choice) return { k: 'wait' };
+    // (l'han enxampat: primer, sortir d'allà)
+    const out = m.mustLeave ? v.world.places[m.mustLeave] : undefined;
+    if (out) return { k: 'go', pos: v.player.pos.clone().add(v.player.pos.clone().sub(out.pos).setLength(out.radius * 1.5)) };
     // El remolc de la fase, si encara no és al cable: primer anar-lo a buscar.
     const o = v.tow && !v.tow.attached ? v.objects.get(v.tow.id) : undefined;
     if (o) return { k: 'attach', pos: o.obj.position };
@@ -334,6 +337,12 @@ export class Pilot {
     }
     // Les feines de sempre: tapar la xucladora que hi ha a l'abast, i disparar si es pot i hi ha un blanc davant.
     if (v.siphonInReach()) f.act = true;
+    const limit = this.limit();
+    if (limit !== null) {
+      f.boost = false;
+      f.cruise = p.cruising;
+      f.throttle = Math.min(f.throttle, this.gas(limit));
+    }
     this.fire(f);
     return f;
   }
@@ -407,6 +416,26 @@ export class Pilot {
       return null;
     }
     return { pos: d.path[0]!, speed: 20 };
+  }
+
+  /** El més ràpid que es pot anar aquí: disfressada davant d'una guarda, o en un lloc on córrer la delata (`faster`). */
+  private limit(): number | null {
+    const v = this.v, p = v.player.pos, f = v.mission && !v.mission.done ? v.mission.current : undefined;
+    if (!f) return null;
+    let n = Infinity;
+    if (f.disguise && this.enemies().some((s) => s.pos.distanceTo(p) < 600)) n = f.disguise - 4;
+    const walk = (c: Cond, place: string | null) => {
+      if ('any' in c) c.any.forEach((x) => walk(x, place));
+      else if ('all' in c) {
+        const z = c.all.find((x) => 'zone' in x);
+        c.all.forEach((x) => walk(x, z && 'zone' in z ? z.zone : place));
+      } else if ('faster' in c) {
+        const l = place ? v.world.places[place] : null;
+        if (!l || l.pos.distanceTo(p) < l.radius + 500) n = Math.min(n, c.faster * 0.8);
+      }
+    };
+    if (f.failWhen) walk(f.failWhen, null);
+    return n === Infinity ? null : n;
   }
 
   private free(a: V3, b: V3): boolean {

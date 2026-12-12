@@ -13,12 +13,17 @@
 import economia from '../../game/economia.json';
 import type { Mission } from './mission';
 import type { Season } from './partida';
+import type { State } from './converses';
+import { shown } from './descobertes';
 
 /** Un valor per estació que pot canviar quan ja s'ha fet una missió («after»: p. ex. quan torna a ploure a Alena). */
 type ByStation = Record<string, number | { value: number; after?: Record<string, number> }>;
 
 interface Economy {
   tank: Record<string, number>;
+  tankLater: { after: string; factor: number };
+  consequences: { when: State; price?: Record<string, number>; homeFree?: number; pay?: { mission: string; water: number } }[];
+  orbitFill: { place: string; price: string; ships: string[]; maxSpeed: number; seconds: number };
   burn: Record<string, number>;
   reserveEngine: number;
   home: string;
@@ -76,7 +81,9 @@ const upgradeStep = (tp: Season, ship: { id: string }, u: Upgrade) => {
 };
 
 /** Quantes tones hi caben, al dipòsit d'una nau teva (amb la millora del dipòsit). */
-export const capacity = (tp: Season, ship: { id: string; cls: string }) => round(tankSize(ship.cls) * (1 + upgradeStep(tp, ship, 'tank')));
+/** A la temporada 2 tot és més lluny: la Vet allarga els dipòsits de tota la flota (`tankLater`). */
+const longer = (tp: Season) => (tp.done.includes(ECONOMY.tankLater.after) ? ECONOMY.tankLater.factor : 1);
+export const capacity = (tp: Season, ship: { id: string; cls: string }) => round(tankSize(ship.cls) * longer(tp) * (1 + upgradeStep(tp, ship, 'tank')));
 
 /** La millora següent d'una nau: què dona, què costa i quin mèrit cal; null, si ja és al màxim. */
 export function nextUpgrade(tp: Season, ship: { id: string }, u: Upgrade): { level: number; max: number; step: number; cost: number; merit: number } | null {
@@ -116,7 +123,16 @@ function byStation(t: ByStation, station: string | null | undefined, done: strin
 
 /** Quantes tones de reserva costa una tona al dipòsit, en aquesta estació. */
 export const priceAt = (tp: Season, station: string) =>
-  round(byStation(ECONOMY.price, station, tp.done) * (1 - (ECONOMY.donate[station]?.discount ?? 0) * donationLevel(tp, station)));
+  round(
+    byStation(ECONOMY.price, station, tp.done) *
+      (1 - (ECONOMY.donate[station]?.discount ?? 0) * donationLevel(tp, station)) *
+      consequences().reduce((k, x) => k * (x.price?.[station] ?? x.price?.['*'] ?? 1), 1),
+  );
+
+/** El que han deixat les decisions de la història (`consequences` d'economia.json): les que valen ara (tasca 1197). */
+const consequences = () => ECONOMY.consequences.filter(shown);
+/** La part del dipòsit que a casa s'omple de franc. */
+const homeFree = () => Math.max(ECONOMY.homeFree, ...consequences().map((x) => x.homeFree ?? 0));
 
 // ─── En què es gasta la reserva, a part del dipòsit i les millores (tasca 1101) ───────────────────────────────────
 
@@ -220,7 +236,7 @@ export const empty = (tp: Season, ship: { id: string; cls: string }) => tankOf(t
  */
 export function fillQuote(tp: Season, ship: { id: string; cls: string }, station: string): { add: number; cost: number; free: number } {
   const size = capacity(tp, ship), now = tankOf(tp, ship);
-  const free = station === ECONOMY.home ? Math.max(0, size * ECONOMY.homeFree - now) : 0;
+  const free = station === ECONOMY.home ? Math.max(0, size * homeFree() - now) : 0;
   const price = priceAt(tp, station);
   const paid = Math.min(size - now - free, waterOf(tp).reserve / price);
   return { add: round(free + Math.max(0, paid)), cost: round(Math.max(0, paid) * price), free: round(free) };
@@ -251,11 +267,26 @@ export function hoseFill(tp: Season, ship: { id: string; cls: string }, dt: numb
 }
 
 /**
+ * El dipòsit de l'òrbita d'Aqua (tasca 1190): les naus grosses, que no poden baixar al port, hi carreguen aigua. Es paga
+ * amb la reserva, al preu del port; sense reserva, només fins a `homeFree`. Torna les tones que hi ha posat en `dt`.
+ */
+export function orbitFill(tp: Season, ship: { id: string; cls: string }, dt: number): number {
+  const o = ECONOMY.orbitFill, w = waterOf(tp), cap = capacity(tp, ship), now = tankOf(tp, ship);
+  const price = priceAt(tp, o.price), step = Math.min(cap - now, (cap / o.seconds) * dt);
+  if (step <= 0) return 0;
+  const paid = w.reserve >= step * price;
+  if (!paid && now >= cap * ECONOMY.homeFree) return 0;
+  if (paid) w.reserve -= step * price;
+  setTank(tp, ship, now + step);
+  return step;
+}
+
+/**
  * El que és de franc en arribar a una estació: a casa, el dipòsit fins a `homeFree`, sempre; a les altres, també, si la
  * reserva no arriba per pagar-ho. Així ningú no es queda mai en terra (i no es deu res).
  */
 export function homeTopUp(tp: Season, ship: { id: string; cls: string }, station: string) {
-  const want = capacity(tp, ship) * ECONOMY.homeFree, now = tankOf(tp, ship);
+  const want = capacity(tp, ship) * (station === ECONOMY.home ? homeFree() : ECONOMY.homeFree), now = tankOf(tp, ship);
   if (now >= want) return;
   if (station === ECONOMY.home || waterOf(tp).reserve < (want - now) * priceAt(tp, station)) setTank(tp, ship, want);
 }
@@ -267,7 +298,8 @@ export function homeTopUp(tp: Season, ship: { id: string; cls: string }, station
  */
 export function payOf(tp: Season, m: Mission, opts: { seen: number; km?: number; risky?: boolean; bonus?: number }): number {
   if (m.simulator || m.corner) return 0;
-  if (m.type === 'story') return m.number > ECONOMY.storyFreeUntil ? ECONOMY.storyPay : 0;
+  // (i el que una decisió hi afegeix: vendre el Tresorer)
+  if (m.type === 'story') return (m.number > ECONOMY.storyFreeUntil ? ECONOMY.storyPay : 0) + consequences().reduce((n, x) => n + (x.pay?.mission === m.id ? x.pay.water : 0), 0);
   const j = ECONOMY.jobs;
   const byHand = m.daily ? (j.daily[(m.difficulty ?? 3) - 1] ?? j.handmade) : j.handmade;
   let v = m.water ?? (opts.km !== undefined ? j.base + opts.km * j.perKm + (opts.risky ? j.risk : 0) : byHand);

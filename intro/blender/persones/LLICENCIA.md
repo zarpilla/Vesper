@@ -7,6 +7,8 @@ les textures de la roba (i n'afegeix complements: el casc, els monyos, les uller
 
 - Models: `Adults/Female_Adult_07` (Iri), `Professions/Construction_Female_01` (Vet), `Professions/Pilot_Female_02`
   (pilot).
+- Temporada 2: `Adults/Female_Adult_14` (Juana), `Adults/Female_Adult_04` (Bru) i, per a la gent de la Fira,
+  `Adults/Female_Adult_06`, `Adults/Male_Adult_04`, `Adults/Male_Adult_05` i `Professions/Delivery_Male_01`.
 - Animacions: les de `ANIMS` a `prepara.py`.
 
 Llicència original:
