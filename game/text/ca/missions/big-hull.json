@@ -1,0 +1,27 @@
+{
+  "title": "Un buc molt gros",
+  "summary": "La Vet ha trobat al Cementiri un buc enorme, d'una nau de càrrega vella: el cap d'un tren de contenidors. Diu que el pot refer, si el portem a la Fira. Només la Cantimplora el pot arrossegar.",
+  "tagline": "Una balena morta al Cementiri, i la Vet que hi veu una nau.",
+  "objectives": {
+    "find": "Ves a buscar el buc gros, a la vora del Cementiri",
+    "tow": "Arrossega el buc fins a la Fira (E per enganxar-lo). Amb la Cantimplora, el creuer encara estira"
+  },
+  "objects": {
+    "hull": {
+      "name": "El buc gros",
+      "phrase": "el buc"
+    }
+  },
+  "radio": {
+    "vet-bh-call": "{callsign}, vine amb la Cantimplora al Cementiri. He trobat una cosa que no t'ho creuràs.",
+    "vet-bh-hello": "Mira-te'l: allà, a tocar de la sortida. No és una nau, és una balena.",
+    "iri-bh-big": "Això és el cap d'un tren de càrrega. Dels que portaven dotze contenidors d'una tirada.",
+    "vet-bh-found": "El buc és sencer. Els motors, no; però el buc, sí. Amb ferro, vidre i teixit, el refaig.",
+    "iri-bh-hook": "Enganxa-te'l amb el cable gros, i a poc a poc cap a la Fira.",
+    "vet-bh-slow": "Suau als revolts, que el buc pesa més que nosaltres. En creuer també estira, però a poc a poc.",
+    "vet-bh-scavengers": "Ferrallers! Ens volen el buc. No t'aturis: amb un buc així al cable, no ens el prendran.",
+    "iri-bh-name": "Si surt volant, li hem de posar nom. Rorqual: la balena més gran.",
+    "fira-bh-welcome": "Cantimplora, aquí la Fira. Què hi porteu, aquí al darrere? Deixeu-lo a la drassana del costat.",
+    "vet-bh-build": "Ja és a la Fira. Ara, materials: ferro de Ferrum, vidre d'Aqua i teixit de Terra-2. Porta-me'ls, i el Rorqual volarà."
+  }
+}

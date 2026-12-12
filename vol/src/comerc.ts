@@ -27,6 +27,8 @@ interface Comerc {
   load: number;
   markets: Record<string, Record<string, Good>>;
   contraband: string[];
+  /** Les naus que es construeixen (el Rorqual): a quina estació, després de quina missió, i amb quins materials. */
+  builds: Record<string, { at: string; after: string; needs: Record<string, number> }>;
 }
 export const COMERC = comercJson as unknown as Comerc;
 export const MATERIALS = COMERC.materials;
@@ -49,7 +51,7 @@ export const cargoOf = (ship: OwnShip): Record<string, number> => (ship.cargo ??
 /** Quantes caixes porta. */
 export const boxes = (ship: OwnShip) => Object.values(ship.cargo ?? {}).reduce((a, b) => a + b, 0);
 /** Quantes n'hi caben (els contenidors de la bodega, amb els mòduls). */
-export const holdOf = (ship: OwnShip) => shipSpec(ship.cls, ship.modules).extras.hold;
+export const holdOf = (ship: OwnShip) => shipSpec(ship.cls, ship.modules, ship.cars).extras.hold;
 /** Com pesa la bodega (1, buida): a l'espai gasta més aigua, i a la superfície cau més de pressa. */
 export const cargoLoad = (ship: OwnShip) => {
   const h = holdOf(ship);
@@ -161,4 +163,49 @@ export function trade(tp: Season, station: string, ship: OwnShip, deal: Deal): b
   const w = waterOf(tp);
   w.reserve = round(w.reserve + v.balance);
   return true;
+}
+
+// ─── Les naus que es construeixen (el Rorqual, temporada 2) ────────────────────
+
+/** Les construccions que es poden fer en aquesta estació ara (la missió feta, i la nau encara no és teva). */
+export function buildsAt(tp: Season, station: string): string[] {
+  return Object.entries(COMERC.builds ?? {})
+    .filter(([cls, b]) => b.at === station && tp.done.includes(b.after) && !tp.fleet.some((n) => n.cls === cls))
+    .map(([cls]) => cls);
+}
+
+/** El que ja s'ha lliurat per a una construcció (caixes de cada material). */
+export const builtOf = (tp: Season, cls: string): Record<string, number> => ((tp.built ??= {})[cls] ??= {});
+
+/** El que falta per acabar una construcció (només els materials que hi falten). */
+export function buildMissing(tp: Season, cls: string): Record<string, number> {
+  const b = COMERC.builds[cls], have = builtOf(tp, cls), out: Record<string, number> = {};
+  for (const [m, n] of Object.entries(b?.needs ?? {})) if ((have[m] ?? 0) < n) out[m] = n - (have[m] ?? 0);
+  return out;
+}
+
+/**
+ * Lliura per a una construcció les caixes que hi fan falta de la bodega de `ship`. Si ja no en falta cap, la nau és
+ * teva (aparcada a l'estació). Torna quantes caixes s'han lliurat i si s'ha acabat.
+ */
+export function deliverBuild(tp: Season, cls: string, ship: OwnShip): { given: number; done: boolean } {
+  const b = COMERC.builds[cls];
+  if (!b) return { given: 0, done: false };
+  const have = builtOf(tp, cls), cargo = cargoOf(ship);
+  let given = 0;
+  for (const [m, n] of Object.entries(buildMissing(tp, cls))) {
+    const k = Math.min(n, cargo[m] ?? 0);
+    if (!k) continue;
+    have[m] = (have[m] ?? 0) + k;
+    cargo[m]! -= k;
+    if (!cargo[m]) delete cargo[m];
+    given += k;
+  }
+  const done = !Object.keys(buildMissing(tp, cls)).length;
+  if (done) {
+    let k = tp.fleet.length + 1;
+    while (tp.fleet.some((n) => n.id === `n${k}`)) k++;
+    tp.fleet.push({ id: `n${k}`, cls, at: b.at, modules: [] });
+  }
+  return { given, done };
 }

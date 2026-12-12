@@ -249,6 +249,103 @@ export function tollStep(time: number) {
   }
 }
 
+/**
+ * La Comptadoria (temporada 2): l'estació de la Kessel prop d'Hèlix, on van a parar els peatges. Un hangar enorme, una
+ * caixa granat oberta per davant (la boca mira cap a `fwd`), on dorm el Tresorer; al damunt, la torre dels comptes amb
+ * el logo. Crea `<id>` (el lloc), `<id>-far` (d'on s'hi arriba), `<id>-mouth` (la boca), `<id>-inside`, `<id>-tresorer`
+ * (on és el Tresorer, de cara a la boca), `<id>-pad` (la plataforma del costat, també a `pads`) i `<id>-guards`.
+ */
+export function buildCounting(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): Built {
+  const g = new THREE.Group();
+  g.position.copy(pos);
+  g.quaternion.setFromUnitVectors(v(0, 0, -1), fwd.clone().normalize());
+  const kessel = paint('#6e1f2a', 0.55, 0.6), dark = paint('#2a1a20', 0.7, 0.5), steel = paint('#4a4652', 0.6, 0.6);
+  const W = 190, H = 120, L = 320, T = 8;
+  // Les parets: el terra, el sostre, els costats i el fons (la boca, a -Z, oberta).
+  const walls: [string, THREE.Vector3, THREE.Vector3, THREE.Material][] = [
+    ['floor', v(0, -H / 2, 0), v(W, T, L), dark],
+    ['roof', v(0, H / 2, 0), v(W, T, L), kessel],
+    ['left', v(-W / 2, 0, 0), v(T, H, L), kessel],
+    ['right', v(W / 2, 0, 0), v(T, H, L), kessel],
+    ['back', v(0, 0, L / 2), v(W, H, T), kessel],
+  ];
+  for (const [n, at, size, m] of walls) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(size.x, size.y, size.z), m);
+    b.position.copy(at);
+    g.add(b);
+    colBox(g, n, at, size.clone().multiplyScalar(0.5));
+  }
+  // Costelles per fora (que es vegi que és gran) i el marc de la boca, amb llums vermells.
+  for (let k = 0; k < 7; k++) {
+    const z = -L / 2 + 20 + k * ((L - 40) / 6);
+    // (cada costella, quatre barres per fora de les parets: per dins, l'hangar és buit)
+    for (const [x, y, sx, sy] of [[0, H / 2 + 7, W + 26, 6], [0, -H / 2 - 7, W + 26, 6], [-W / 2 - 7, 0, 6, H + 26], [W / 2 + 7, 0, 6, H + 26]] as const) {
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, 7), steel);
+      rib.position.set(x, y, z);
+      g.add(rib);
+    }
+  }
+  for (let i = 0; i < 14; i++) {
+    const k = i / 13;
+    for (const [x, y] of [[-W / 2 + k * W, H / 2 - 3], [-W / 2 + k * W, -H / 2 + 3]] as const) {
+      const s = glowSprite('#ff4a4a', 10, 0.95);
+      s.position.set(x, y, -L / 2 - 2);
+      g.add(s);
+    }
+  }
+  // La torre dels comptes, al damunt: un bloc alt amb finestres, el logo (un rombe) i el llum vermell a dalt.
+  const tower = new THREE.Mesh(new THREE.BoxGeometry(46, 120, 46), dark);
+  tower.position.set(0, H / 2 + 60, 60);
+  g.add(tower);
+  colBox(g, 'tower', v(0, H / 2 + 60, 60), v(23, 60, 23));
+  for (let r = 0; r < 8; r++)
+    for (let c = 0; c < 3; c++) {
+      const w = glowSprite('#ffb070', 5, 0.8);
+      w.position.set(-14 + c * 14, H / 2 + 20 + r * 12, 60 - 23.5);
+      g.add(w);
+    }
+  const logo = new THREE.Mesh(new THREE.OctahedronGeometry(16), kessel);
+  logo.position.set(0, H / 2 + 136, 60);
+  g.add(logo);
+  const red = glowSprite('#ff3b3b', 40, 1);
+  red.position.set(0, H / 2 + 160, 60);
+  g.add(red);
+  // Dins: llums al sostre, i la plataforma del costat del Tresorer.
+  for (let k = 0; k < 4; k++) {
+    const lamp = new THREE.PointLight('#ffd0b0', 2600, 260, 1.4);
+    lamp.position.set(0, H / 2 - 16, -L / 2 + 50 + k * 75);
+    g.add(lamp);
+  }
+  const padAt = v(60, -H / 2 + T / 2 + 1.2, 10);
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(14, 15, 2.4, 32), steel);
+  pad.position.copy(padAt).add(v(0, -1.2, 0));
+  g.add(pad);
+  const ringM = new THREE.Mesh(new THREE.TorusGeometry(12, 0.5, 6, 32), new THREE.MeshBasicMaterial({ color: '#ff8a6a' }));
+  ringM.rotation.x = Math.PI / 2;
+  ringM.position.copy(padAt).add(v(0, 0.2, 0));
+  g.add(ringM);
+  g.updateMatrixWorld(true);
+  const w = (x: number, y: number, z: number) => g.localToWorld(v(x, y, z));
+  const up = v(0, 1, 0).applyQuaternion(g.quaternion);
+  const side = v(1, 0, 0).applyQuaternion(g.quaternion);
+  const f = fwd.clone().normalize();
+  const mouth = w(0, 0, -L / 2);
+  return {
+    group: g,
+    places: {
+      [id]: { pos: pos.clone(), radius: 220 },
+      [`${id}-far`]: { pos: mouth.clone().addScaledVector(f, 1600), radius: 160 },
+      [`${id}-mouth`]: { pos: mouth.clone(), radius: 70 },
+      [`${id}-out`]: { pos: mouth.clone().addScaledVector(f, 500), radius: 120 },
+      [`${id}-inside`]: { pos: w(0, 0, 40), radius: 90 },
+      [`${id}-tresorer`]: { pos: w(-40, -H / 2 + 26, 30), radius: 50 },
+      [`${id}-pad`]: { pos: w(padAt.x, padAt.y, padAt.z), radius: 16 },
+      [`${id}-guards`]: { pos: mouth.clone().addScaledVector(f, 260).addScaledVector(side, 220).addScaledVector(up, 40), radius: 120 },
+    },
+    pads: { [`${id}-pad`]: { pos: w(padAt.x, padAt.y, padAt.z), up } },
+  };
+}
+
 /** Els bucs del Cementiri: quins models hi pot haver (de la Confraria i de la Kessel). */
 const DEAD: ModelName[] = ['tortoise', 'mule', 'gull', 'guard', 'guardLeader', 'guardRam', 'cormorant', 'stork', 'siphon', 'beetle'];
 

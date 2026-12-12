@@ -9,6 +9,15 @@
     "map": "Mapa",
     "trade": "Canvi"
   },
+  "build": {
+    "heading": "A la drassana",
+    "item": "{material} {n}/{of}",
+    "text": "La Vet el refà amb el buc del Cementiri: {list}.{hint}",
+    "bring": " Porta'n a la bodega (de la taula de canvi de cada lloc) i lliura-les aquí.",
+    "deliver": "Lliura el que portes",
+    "given": "Lliurades: {n} caixes. La Vet ja hi treballa.",
+    "done": "Acabat! El {ship} és teu: és aquí, a la Fira."
+  },
   "trade": {
     "intro": "Taula de canvi · {station}. El que portes a la bodega per el que hi ha aquí: el que dones i el que prens es valoren en aigua, i la diferència la paga la reserva, o hi va.",
     "hold": "Bodega de la {ship}: {n} de {max} caixes",

@@ -73,5 +73,5 @@
       "mapColor": "#e8e4dc"
     }
   ],
-  "zones": ["ferrum-belt", "simulator", "tebia", "gris", "terra2", "helix", "aqua", "fira", "cementiri", "peatges"]
+  "zones": ["ferrum-belt", "simulator", "tebia", "gris", "terra2", "helix", "aqua", "fira", "cementiri", "peatges", "comptadoria"]
 }

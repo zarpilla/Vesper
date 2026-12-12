@@ -527,6 +527,8 @@ export class Ship {
   idle = false;
   /** Un fre a la velocitat màxima (0..1): p. ex. quan remolca. */
   limit = 1;
+  /** La part de la velocitat del creuer (amb una càrrega al cable, menys: vegeu `updateTow`). */
+  cruiseFactor = 1;
   /**
    * La massa, relativa a la nau buida (1): l'aigua del dipòsit, la càrrega i el remolc la pugen. Amb més massa, la nau
    * accelera i frena més a poc a poc, gira una mica menys i rellisca més. Només la de la jugadora (vegeu `Game.flightStep`).
@@ -623,7 +625,7 @@ export class Ship {
     else if (this.boostEnergy <= 0.02) this.boostSpent = true;
     this.boosting = c.boost && !this.boostSpent && !this.cruising;
     if (this.cruising) {
-      target = s.cruise ?? CRUISE;
+      target = (s.cruise ?? CRUISE) * this.cruiseFactor;
       this.boostEnergy = Math.min(1, this.boostEnergy + dt * 0.14);
     } else if (this.boosting) {
       target = s.boostSpeed * this.limit;
@@ -1070,6 +1072,25 @@ export class PhaseGuideBrain implements Brain {
 /** Els objectes de les missions que hi ha a l'espai: en Sis (una extractora petita de la Draga, avariada). */
 export function objectModel(name: string): THREE.Group {
   const g = new THREE.Group();
+  if (name === 'rorqual-wreck') {
+    // El buc del Rorqual, al Cementiri (temporada 2): per remolcar amb la Cantimplora fins a la Fira. (Inclinat i quiet:
+    // un buc tan gros no fa voltes.)
+    const w = wreckModel('rorqual');
+    w.rotation.set(0.12, 0.4, 0.3);
+    g.add(w);
+    g.userData.still = true;
+    return g;
+  }
+  if (name === 'tresorer') {
+    // El Tresorer, quiet a l'hangar de la Comptadoria (temporada 2): s'hi puja (l'efecte `board`) i passa a ser teu.
+    const c = (fleetJson as { ships: Record<string, { model: ModelName; scale: number; flame: number; paintMat?: string }> }).ships.tresorer!;
+    const m = shipModel(c.model, c.scale, c.flame, [], [], undefined, c.paintMat);
+    for (const e of m.engines) e.visible = false;
+    g.add(m.group);
+    g.userData.still = true;
+    g.userData.ship = 'tresorer';
+    return g;
+  }
   if (name === 'lammergeier-wreck') {
     // El Trencalòs avariat de l'Escuma, per remolcar (tasca 953). (Inclinat: va a la deriva.)
     const w = wreckModel('lammergeier');

@@ -51,6 +51,8 @@ export type Cond =
   | { destroyed: string; atLeast?: number }
   /** La jugadora és a la superfície d'aquest planeta (ha entrat a l'atmosfera: `tebia`). */
   | { surface: string }
+  /** Alguna guarda caça la jugadora (l'han descoberta: vegeu `Phase.disguise`). */
+  | { alarm: true }
   /** La jugadora és aterrada a la plataforma d'aquest lloc de la superfície (`village`), fa almenys `seconds`. */
   | { landSurface: string; seconds?: number }
   /** El buc de la jugadora és per sota d'aquesta fracció (0–1). */
@@ -83,7 +85,12 @@ export type Effect =
    * Temporada 2: el delme d'un peatge de la Kessel, 1 de cada `tithe` caixes de la bodega (almenys una, si en portes).
    * Quantes, a l'estat: `tithe` (per a la ràdio, «{tithe}»).
    */
-  | { tithe: number };
+  | { tithe: number }
+  /**
+   * Temporada 2: la jugadora deixa la nau que pilota (se'n torna a la Fira) i puja a la de l'objecte `board` (un model
+   * de nau, quiet: el Tresorer a la Comptadoria), que des d'ara és seva i la pilota.
+   */
+  | { board: string };
 
 /** Una nau que fa una ruta sola durant la fase (vegeu `MoverBrain`). */
 export interface Mover {
@@ -155,6 +162,8 @@ export interface MissionObject {
   phrase?: string;
   /** Ja no hi és si la missió es reprèn en aquesta fase o més enllà (la caixa, ja lliurada, tasca 953). */
   until?: string;
+  /** Cap on mira el morro (un lloc): les naus quietes (el Tresorer, de cara a la boca de l'hangar). */
+  facing?: string;
 }
 
 /**
@@ -195,6 +204,11 @@ export interface Phase {
   drift?: { toward: string; speed: number };
   /** La nau està avariada: sense turbo ni creuer, i com a molt a `maxSpeed`. */
   breakdown?: { maxSpeed: number };
+  /**
+   * Temporada 2: fer veure que ets de casa. Amb una nau de la Kessel (`RUTES.kessel`), a menys d'aquesta velocitat i
+   * sense turbo, les guardes et veuen i no et diuen res; si no, et descobreixen (vegeu la condició `alarm`).
+   */
+  disguise?: number;
   /** El pes de la càrrega durant la fase (1, sense): a la superfície, la nau cau més de pressa i costa més pujar. */
   load?: number;
   /** Les peces que es veuen (i es poden recollir) durant la fase. */
@@ -450,6 +464,10 @@ export interface MissionHost {
   tithe(every: number): void;
   tow(object: string | null): void;
   towing(object: string): boolean;
+  /** Si alguna guarda caça la jugadora. */
+  alarmed(): boolean;
+  /** Puja a la nau de l'objecte (vegeu l'efecte `board`). */
+  board(object: string): void;
   /** Ensenya la decisió; crida `tria(i)` quan s'ha triat. */
   choice(t: Choice, choice: (i: number) => void): void;
 }
@@ -605,6 +623,7 @@ export class MissionRunner {
       else if ('headlamp' in e) this.host.headlamp(e.headlamp);
       else if ('cargo' in e) this.host.cargo(e.cargo);
       else if ('tithe' in e) this.host.tithe(e.tithe);
+      else if ('board' in e) this.host.board(e.board);
     }
   }
 
@@ -618,6 +637,7 @@ export class MissionRunner {
     if ('any' in c) return c.any.some((x) => this.test(x));
     if ('not' in c) return !this.test(c.not);
     if ('zone' in c) return this.host.inZone(c.zone, c.who ?? 'anyone');
+    if ('alarm' in c) return this.host.alarmed();
     if ('interaction' in c) return this.interactions.has(c.interaction);
     if ('interactions' in c) return this.interactions.size >= c.interactions;
     if ('beaconLight' in c) {

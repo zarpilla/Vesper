@@ -1,0 +1,225 @@
+{
+  "id": "belly",
+  "season": "toll",
+  "number": 21,
+  "type": "story",
+  "station": "fira",
+  "meet": "comptadoria-far",
+  "call": [
+    "iri-bl-call"
+  ],
+  "presentation": {
+    "place": "comptadoria",
+    "size": 900
+  },
+  "start": {
+    "place": "comptadoria-far",
+    "facing": "comptadoria-mouth",
+    "radio": [
+      "iri-bl-hello",
+      "vet-bl-slow"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "hammer",
+      "lammergeier"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    },
+    {
+      "role": "helper",
+      "bot": "iri",
+      "joins": "escape",
+      "radio": [
+        "iri-bl-coming"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "tresorer",
+      "model": "tresorer",
+      "place": "comptadoria-tresorer",
+      "facing": "comptadoria-mouth"
+    }
+  ],
+  "respawn": "comptadoria-far",
+  "difficulty": 5,
+  "phases": [
+    {
+      "id": "approach",
+      "disguise": 45,
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "comptadoria-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 14,
+          "radio": [
+            "kessel-bl-hail",
+            "vet-bl-quiet"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "kessel-bl-caught",
+          "iri-bl-again"
+        ],
+        "backTo": "approach"
+      },
+      "doneWhen": {
+        "zone": "comptadoria-mouth",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-bl-inside"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "disguise": 25,
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "kessel-bl-caught",
+          "iri-bl-again"
+        ],
+        "backTo": "approach"
+      },
+      "doneWhen": {
+        "land": "comptadoria-pad",
+        "speed": 6
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "iri-bl-board"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "action": "board",
+      "doneWhen": {
+        "measure": "comptadoria-pad",
+        "seconds": 5
+      },
+      "onEnd": [
+        {
+          "board": "tresorer"
+        },
+        {
+          "radio": [
+            "vet-bl-aboard",
+            "kessel-bl-alarm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escape",
+      "waves": [
+        {
+          "at": 6,
+          "ships": {
+            "guard": 3
+          },
+          "from": "comptadoria-guards",
+          "attitude": "attack"
+        },
+        {
+          "at": 30,
+          "ships": {
+            "guard": 2
+          },
+          "from": "comptadoria-guards",
+          "attitude": "attack"
+        }
+      ],
+      "during": [
+        {
+          "at": 3,
+          "radio": [
+            "vet-bl-out"
+          ],
+          "once": true
+        },
+        {
+          "at": 32,
+          "radio": [
+            "iri-bl-more"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "wavesDone": true
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "iri-bl-clear",
+            "vet-bl-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "doneWhen": {
+        "zone": "fira-near",
+        "who": "player"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "cargo": {
+        "iron": 10,
+        "glass": 8,
+        "cloth": 8,
+        "parts": 8,
+        "grain": 6
+      }
+    },
+    {
+      "radio": [
+        "fira-bl-welcome",
+        "vet-bl-belly",
+        "iri-bl-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 6
+      }
+    }
+  ]
+}

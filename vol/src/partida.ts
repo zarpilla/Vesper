@@ -213,6 +213,8 @@ export interface Season {
   comet?: { week: number; taken: number };
   /** La notorietat amb la Kessel (contraban trobat a les barreres), i quan va canviar (ms): baixa sola (vegeu rutes.ts). */
   notoriety?: { n: number; at: number };
+  /** El que s'ha lliurat per a cada nau que es construeix (el Rorqual: vegeu `deliverBuild` a comerc.ts). */
+  built?: Record<string, Record<string, number>>;
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */

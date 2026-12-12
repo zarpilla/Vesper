@@ -16,7 +16,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { instance, markers, materialsNamed, modelMesh, planetTex } from './models';
 import { t } from './text';
 import systemJson from '../../game/world/system.json';
-import { buildFira, buildGraveyard, buildToll, graveyardStep, tollStep } from './fira';
+import { buildCounting, buildFira, buildGraveyard, buildToll, graveyardStep, tollStep } from './fira';
 
 /** Un vector dels JSON del món: [x, y, z]. */
 type Vec3J = [number, number, number];
@@ -52,7 +52,7 @@ interface PlaceJ {
 
 /** Un model d'una zona (far, estació, Draga, drassana). Cadascun posa els seus llocs (vegeu `World.model`). */
 interface ModelJ {
-  type: 'beacon' | 'station' | 'draga' | 'shipyard' | 'fira' | 'toll' | 'graveyard';
+  type: 'beacon' | 'station' | 'draga' | 'shipyard' | 'fira' | 'toll' | 'graveyard' | 'counting';
   /** El Cementiri (vegeu fira.ts): quants bucs, a quina distància del centre, i on no n'hi ha d'haver. */
   count?: number;
   spread?: number;
@@ -1472,14 +1472,14 @@ export class World {
       for (const [id, pj] of Object.entries(mj.places ?? {}))
         this.places[id] = { pos: mouth.clone().addScaledVector(fwd, pj.along).add(new THREE.Vector3(0, pj.up ?? 0, 0)), radius: pj.radius };
     } else if (mj.type === 'draga' || mj.type === 'shipyard') this.placeMovable(mj, pos, mj.faces!);
-    else if (mj.type === 'fira' || mj.type === 'toll') {
-      // (temporada 2: la Fira i els peatges, fets amb peces que ja hi ha: vegeu fira.ts)
+    else if (mj.type === 'fira' || mj.type === 'toll' || mj.type === 'counting') {
+      // (temporada 2: la Fira, els peatges i la Comptadoria, fets amb peces que ja hi ha: vegeu fira.ts)
       const fwd = this.facing(mj.faces!, pos).sub(pos).normalize();
-      const b = (mj.type === 'fira' ? buildFira : buildToll)(mj.id, pos, fwd);
+      const b = (mj.type === 'fira' ? buildFira : mj.type === 'toll' ? buildToll : buildCounting)(mj.id, pos, fwd);
       this.scene.add(b.group);
       Object.assign(this.places, b.places);
       Object.assign(this.pads, b.pads);
-      this.solids.push(new Solid(mj.type === 'fira' ? mj.id : 'toll', b.group));
+      this.solids.push(new Solid(mj.type === 'toll' ? 'toll' : mj.id, b.group));
     } else if (mj.type === 'graveyard') {
       const avoid = (mj.avoid ?? []).map((a) => ({ pos: this.places[a.place]!.pos, r: a.r }));
       const b = buildGraveyard(mj.id, pos, mj.count ?? 30, mj.spread ?? 900, avoid);

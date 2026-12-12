@@ -97,7 +97,8 @@ export class Pilot {
   aim: V3 | null = null;
   private hideSpot: { pos: V3; at: number } | null = null;
   private pulse = false;
-  private cruiseAsked = false;
+  /** Quan ha demanat el creuer per últim cop (si no l'hi han deixat posar, ho torna a provar al cap de 5 s). */
+  private cruiseAsked = -1e9;
 
   constructor(private readonly v: PilotView) {}
 
@@ -496,13 +497,12 @@ export class Pilot {
     const onRoute = !!route?.next && vmax > 1e5 && route.next.equals(to);
     f.boost = !onRoute ? s.dist > 700 && s.align > 0.985 && vmax > 1e5 : s.align > 0.985 && (route?.radius ?? 0) >= 12;
     if (onRoute) f.throttle = s.align > 0.9 ? 1 : Math.max(f.throttle, s.align > 0.5 ? 0.7 : 0);
-    // el creuer per anar lluny (un cop), i sortir-ne a prop
-    if (s.dist > 3000 && s.align > 0.95 && !p.cruising && !this.cruiseAsked) {
+    // el creuer per anar lluny (de tant en tant, per si no es pot: guardes a prop...), i sortir-ne a prop
+    if (s.dist > 3000 && s.align > 0.95 && !p.cruising && this.v.now - this.cruiseAsked > 5) {
       f.cruise = true;
-      this.cruiseAsked = true;
+      this.cruiseAsked = this.v.now;
     }
     if (p.cruising && s.dist < 1500) f.cruise = true;
-    if (s.dist < 1500) this.cruiseAsked = false;
   }
 
   /** Anar a un lloc i quedar-s'hi a dins, quieta (per a les mesures i les esperes). */

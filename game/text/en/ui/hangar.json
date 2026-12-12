@@ -9,6 +9,15 @@
     "map": "Map",
     "trade": "Trade"
   },
+  "build": {
+    "heading": "At the yard",
+    "item": "{material} {n}/{of}",
+    "text": "Vet is rebuilding it from the Graveyard hull: {list}.{hint}",
+    "bring": " Bring them in your hold (from each place's trade table) and deliver them here.",
+    "deliver": "Deliver what you carry",
+    "given": "Delivered: {n} crates. Vet's already on it.",
+    "done": "Done! The {ship} is yours: it's here, at the Fair."
+  },
   "trade": {
     "intro": "Trade table · {station}. What's in your hold for what they have here: what you give and what you take are valued in water, and the difference comes out of your reserve, or goes into it.",
     "hold": "{ship} hold: {n} of {max} crates",

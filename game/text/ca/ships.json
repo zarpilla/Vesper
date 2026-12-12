@@ -11,6 +11,18 @@
     "desc": "La cisterna de l'Iri i la Vet: un buc gros com un dipòsit, la mànega de repostatge i una bodega on cap de tot. Lenta i pesada, sense armes. No aterra a les plataformes: s'amarra a fora.",
     "withArticle": "la Cantimplora"
   },
+  "rorqual": {
+    "name": "Rorqual",
+    "role": "Tren de càrrega",
+    "desc": "El buc gros del Cementiri, refet per la Vet: un cap tractor que arrossega un tren de contenidors lligats amb cables. Com més contenidors, més bodega, més lent i més difícil de girar: als revolts, el tren s'obre. Sense armes. S'amarra a fora.",
+    "withArticle": "el Rorqual"
+  },
+  "tresorer": {
+    "name": "Tresorer",
+    "role": "Supercarguer",
+    "desc": "El supercarguer de la Kessel, robat a la Comptadoria: el que portava el delme de mig sistema. D'una peça, enorme i blindat, amb una bodega on cap de tot. Gira molt a poc a poc. Sense armes. S'amarra a fora.",
+    "withArticle": "el Tresorer"
+  },
   "juana": {
     "name": "Juana"
   },

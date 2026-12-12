@@ -45,6 +45,7 @@ export const Cond: z.ZodType<CondJson> = z.lazy(() =>
     o({ surface: id }),
     o({ landSurface: id, seconds: secs.optional() }),
     o({ hull: z.number().min(0).max(1) }),
+    o({ alarm: z.literal(true) }),
     o({ arrived: id }),
     o({ spotted: id }),
     o({ lost: id, atLeast: z.number().int().positive() }),
@@ -64,6 +65,7 @@ export const Effect = z.union([
   o({ headlamp: z.boolean() }),
   o({ cargo: z.record(z.string(), z.number().int().positive()) }),
   o({ tithe: z.number().int().min(2) }),
+  o({ board: id }),
 ]);
 const effects = z.array(Effect);
 
@@ -89,7 +91,7 @@ const Target = o({
 
 const Choice = o({ options: z.array(o({ setState: State.optional(), radio: ids.optional(), goTo: id.optional() })).min(2) });
 
-const MissionObject = o({ id, model: id, place: id, until: id.optional() });
+const MissionObject = o({ id, model: id, place: id, until: id.optional(), facing: id.optional() });
 
 const Parked = o({ ship: id, place: id, facing: id, near: id.optional(), flight: o({ speed: z.number(), radius: z.number() }).optional() });
 
@@ -113,6 +115,7 @@ export const Phase = o({
   scan: id.optional(),
   drift: o({ toward: id, speed: z.number() }).optional(),
   breakdown: o({ maxSpeed: z.number().positive() }).optional(),
+  disguise: z.number().positive().optional(),
   load: z.number().optional(),
   pieces: id.optional(),
   tow: id.optional(),

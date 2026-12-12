@@ -9,6 +9,8 @@
   "load": 0.45,
   "_contraband": "Contraban: cèl·lules de la Kessel (filtres i cèl·lules d'aire de les seves naus). La Fira les ven; a tot arreu valen molt. A les barreres dels peatges, l'escàner les troba (vegeu rutes.json).",
   "contraband": ["cells"],
+  "_builds": "Les naus que es construeixen: el Rorqual, a la Fira, amb el buc que porta «Un buc molt gros». A l'hangar (Naus), es lliuren les caixes de la bodega; quan hi són totes, la nau és teva.",
+  "builds": {"rorqual": {"at": "fira", "after": "big-hull", "needs": {"iron": 12, "glass": 6, "cloth": 8}}},
   "markets": {
     "moll7": {
       "grain": {"value": 2, "target": 40, "make": true},

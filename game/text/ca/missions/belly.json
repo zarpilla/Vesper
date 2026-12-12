@@ -1,0 +1,42 @@
+{
+  "title": "El ventre",
+  "summary": "El delme dels peatges va a parar a la Comptadoria, l'estació de la Kessel prop d'Hèlix, al ventre del Tresorer, el seu supercarguer. Amb un Martell, fent veure que ets de casa, entra a l'hangar, aterra al costat del Tresorer, puja-hi i endú-te'l fins a la Fira.",
+  "tagline": "Entrar com si fossis de casa, i sortir-ne amb la casa.",
+  "objectives": {
+    "approach": "Acosta't a la boca de la Comptadoria fent veure que ets de la Kessel: a poc a poc, sense turbo",
+    "land": "Aterra a la plataforma del costat del Tresorer, sense córrer",
+    "board": "Puja al Tresorer",
+    "escape": "Surt de l'hangar amb el Tresorer: l'Iri et cobreix",
+    "home": "Porta el Tresorer fins a la Fira"
+  },
+  "actions": {
+    "board": "Puges al Tresorer"
+  },
+  "objects": {
+    "tresorer": {
+      "name": "El Tresorer",
+      "phrase": "el Tresorer"
+    }
+  },
+  "radio": {
+    "iri-bl-call": "{callsign}, ho tenim tot: on és el delme, i com s'hi entra. A la Fira et deixen un Martell. Ens veiem a prop d'Hèlix.",
+    "iri-bl-hello": "La Comptadoria. Tot el que t'han pres als peatges és allà dins, al ventre del Tresorer.",
+    "vet-bl-slow": "Ara ets de la Kessel. Els de la Kessel no tenen pressa: a poc a poc, sense turbo, i no et giris a mirar.",
+    "kessel-bl-hail": "Martell, aquí la Comptadoria. Entreu per la boca principal. Velocitat de maniobra.",
+    "vet-bl-quiet": "Ho veus? No et diuen res. Continua igual.",
+    "kessel-bl-caught": "Nau no identificada a la Comptadoria. Totes les unitats, intercepteu.",
+    "iri-bl-again": "T'han vist. Torna enrere, perd-los i torna-hi més a poc a poc.",
+    "vet-bl-inside": "Ja ets a dins. Mira-te'l: el Tresorer. És més gran que la Fira sencera.",
+    "iri-bl-board": "Hi ha una plataforma al costat. Quan siguis a terra, puja-hi. No hi ha ningú a bord: els de la Kessel no hi dormen.",
+    "vet-bl-aboard": "Ets a dins! Encén-lo. Són de la Kessel: sempre se'ls engega amb el mateix botó.",
+    "kessel-bl-alarm": "Alerta a la Comptadoria. El Tresorer s'està movent. Tanqueu la boca. Repeteixo: el Tresorer s'està movent.",
+    "vet-bl-out": "No tanquen res: la boca és massa gran. Surt recte, sense presses: amb aquest buc, no et fan res.",
+    "iri-bl-coming": "Ja hi soc. Tu treu-lo d'aquí, que dels Martells me n'encarrego jo.",
+    "iri-bl-more": "N'hi ha més. Tranquil·la: aquest buc aguanta el que li tirin.",
+    "iri-bl-clear": "Ja no en queda cap. Ara, cap a la Fira: en creuer, si pots.",
+    "vet-bl-home": "Amb el ventre ple. Tot el delme de mig sistema, cap a la Fira.",
+    "fira-bl-welcome": "Fira a... això què és? Tresorer de la Kessel? A la Fira? Ai, mare. Passeu, passeu.",
+    "vet-bl-belly": "Ferro, vidre, teixit, recanvis i gra, a la bodega. El que ens havien pres, i més. El Rorqual ja té materials.",
+    "iri-bl-done": "I el Tresorer és nostre. La Kessel el voldrà recuperar: d'ara endavant, el corredor, ni mirar-lo."
+  }
+}

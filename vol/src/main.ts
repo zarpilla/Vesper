@@ -26,6 +26,7 @@ import { statsFase, statsJuga, statsMissio } from './estadistiques';
 import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, hoseFill, paintColor, payOf, tankOf, tones, waterOf } from './aigua';
 import { delivered, JOBS, loseJob, syncJobs, today } from './encarrecs';
 import { Hose } from './manega';
+import { Train } from './tren';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
 import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
 import { MissionRunner, findCond } from './mission';
@@ -684,7 +685,7 @@ class Game {
     // Al simulador, amb una altra classe: de sèrie (sense mòduls ni pedaços).
     const n = this.sim && this.sim.cls !== act.cls ? { cls: this.sim.cls, modules: [] as string[], patches: undefined, paint: undefined } : act;
     const c = CLASSES[n.cls]!;
-    const { spec, extras } = shipSpec(n.cls, n.modules);
+    const { spec, extras } = shipSpec(n.cls, n.modules, 'cars' in n ? n.cars : undefined);
     const model = shipModel(c.model, c.scale, c.flame, n.modules, n.patches, n.paint ? paintColor(n) : undefined, c.paintMat);
     // (la nau petita que va a bord de la Cantimplora, al damunt, amb els motors apagats)
     const rider = n === act ? riderOf(season.fleet) : null;
@@ -697,6 +698,13 @@ class Game {
     }
     this.player.equipModules(model, spec);
     this.cargoShown = null;
+    // El tren de contenidors (el Rorqual): es fa de nou amb la nau (i amb els contenidors que porta).
+    this.train?.dispose();
+    this.train = null;
+    if (c.train && n === act) {
+      this.train = new Train(act.cars ?? c.train.cars);
+      this.world.scene.add(this.train.group);
+    }
     this.player.stealth = extras.stealth;
     this.extras = extras;
     $('tsting').classList.toggle('hidden', !c.abilities.includes('sting'));
@@ -1480,6 +1488,12 @@ class Game {
       if (o.until && startPhase >= m.phases.findIndex((f) => f.id === o.until)) continue;
       const obj = objectModel(o.model);
       obj.position.copy(this.world.places[o.place]!.pos);
+      // (el morro dels models és -Z: lookAt hi posa el +Z, i es gira)
+      const face = o.facing ? this.world.places[o.facing] : undefined;
+      if (face) {
+        obj.lookAt(face.pos);
+        obj.rotateY(Math.PI);
+      }
       this.world.scene.add(obj);
       this.objects.set(o.id, { obj, name: o.name, phrase: o.phrase ?? o.name });
       this.world.places[o.id] = { pos: obj.position, radius: 70 };
@@ -2098,6 +2112,8 @@ class Game {
         this.tow = id && o ? { id, attached: this.tow?.id === id ? this.tow.attached : o.obj.position.distanceTo(this.player.pos) < 90 } : null;
       },
       towing: (id) => this.tow?.id === id && this.tow.attached,
+      alarmed: () => [...this.patrols.keys()].some((g) => g.alive && g.brain instanceof HunterBrain),
+      board: (id) => this.boardObject(id),
       // (la decisió s'obre quan la ràdio calla, perquè es pugui sentir abans què passa)
       choice: (tr, done) => {
         this.pendingChoice = { tr, done };
@@ -3158,6 +3174,7 @@ class Game {
       this.bannerFins = this.now + 2.5;
     }
     this.updateTow(dt, f.interact);
+    this.updateTrain(dt);
     const hoseWarning = this.updateHose(dt);
     if (this.pendingChoice && !this.radio.busy) {
       const pt = this.pendingChoice;
@@ -3200,7 +3217,7 @@ class Game {
 
     // Les feines (prémer E), i els avisos del que s'està fent.
     // (el compte enrere de la Draga i l'empenta d'Hèlix, davant de tot: tasca 1112)
-    let warning: string | null = (lock?.urgent ? lock.text : null) ?? routeWarning ?? hoseWarning ?? this.towWarning ?? objectiveWarning;
+    let warning: string | null = (lock?.urgent ? lock.text : null) ?? routeWarning ?? hoseWarning ?? this.towWarning ?? this.disguiseWarning ?? objectiveWarning;
     let red = false;
     let work: string | null = null;
     for (const wi of this.mission?.waitingInteractions ?? []) {
@@ -3345,10 +3362,58 @@ class Game {
     );
   }
 
+  /** Si ara fas veure que ets de la Kessel (`Phase.disguise`): amb una nau seva, prou a poc a poc i sense turbo. */
+  private get disguised(): boolean {
+    const v = this.mission?.current?.disguise, p = this.player;
+    return !!v && RUTES.kessel.includes(activeShip(season).cls) && p.speed <= v && !p.boosting;
+  }
+
+  /** L'avís de la disfressa: quan vas massa de pressa (o amb una nau que no és de la Kessel). */
+  private get disguiseWarning(): string | null {
+    const v = this.mission?.current?.disguise, p = this.player;
+    if (!v || !p.alive) return null;
+    if (!RUTES.kessel.includes(activeShip(season).cls)) return t('ui.game.disguise.notKessel');
+    if (p.boosting || p.speed > v) return t('ui.game.disguise.slow', { v });
+    return p.speed > v * 0.75 ? t('ui.game.disguise.near', { v }) : null;
+  }
+
+  /**
+   * Puja a la nau de l'objecte `id` (el Tresorer): la que pilotaves se'n torna a la Fira, i la nova, que és teva des
+   * d'ara, surt d'on era l'objecte, amb el mateix gir.
+   */
+  private boardObject(id: string) {
+    const o = this.objects.get(id), p = this.player;
+    const cls = o?.obj.userData.ship as string | undefined;
+    if (!o || !cls || !CLASSES[cls]) return;
+    const prev = activeShip(season);
+    prev.at = 'fira';
+    const n = newShip(season, cls, null);
+    season.active = n.id;
+    const q = new THREE.Quaternion();
+    o.obj.getWorldQuaternion(q);
+    p.obj.position.copy(o.obj.position);
+    p.obj.quaternion.copy(q);
+    p.obj.updateMatrixWorld();
+    p.vel.set(0, 0, 0);
+    p.speed = 0;
+    this.input.throttle = 0;
+    this.world.scene.remove(o.obj);
+    this.objects.delete(id);
+    delete this.world.places[id];
+    this.equipShip();
+    this.so.land();
+    saveSeasonFlag();
+  }
+
   /** Una patrulla ha vist la jugadora: es posa a caçar, i la ràdio ho diu. */
   private alarm(g: Ship) {
     if (!this.patrols.has(g) || g.brain instanceof HunterBrain) return;
     if ((this.blind.get(g) ?? 0) > this.now) return;
+    // (fent veure que ets de casa: amb una nau seva, a poc a poc i sense turbo, et veuen i no et diuen res)
+    if (this.disguised) {
+      this.blind.set(g, this.now + 1);
+      return;
+    }
     const b = this.missionDef?.blindEye;
     if (b && !this.blindUsed && b.phases.includes(this.mission?.current?.id ?? '') && this.mission?.check(b.when)) {
       this.blindUsed = true;
@@ -3987,7 +4052,8 @@ class Game {
   private noCruise(): string | null {
     const p = this.player;
     if (!p.alive) return t('ui.game.cruise.notNow');
-    if (this.tow?.attached) return t('ui.game.cruise.cable');
+    // (amb una nau gran, el creuer estira la càrrega, però va més a poc a poc: vegeu `updateTow`)
+    if (this.tow?.attached && this.cls.size !== 'large') return t('ui.game.cruise.cable');
     if (this.waterOn() && empty(season, activeShip(season))) return t('ui.game.water.noCruise');
     if (this.approach || this.landed) return t('ui.game.cruise.beam');
     if ([...this.hoses.values()].some((m) => m.attached !== null)) return t('ui.game.cruise.hose');
@@ -4786,6 +4852,22 @@ class Game {
     return t(`ui.game.how.${this.input.device}`);
   }
 
+  /** El tren de contenidors del Rorqual que pilotes (vegeu tren.ts). */
+  private train: Train | null = null;
+
+  /** El tren segueix la nau (des de l'enganx del darrere: la marca `enganx` del model; si no n'hi ha, la popa). */
+  private updateTrain(dt: number) {
+    const tr = this.train, p = this.player;
+    if (!tr) return;
+    tr.group.visible = p.alive && !this.atm.inside;
+    if (!tr.group.visible) return;
+    p.obj.updateMatrixWorld();
+    const mark = p.obj.getObjectByName('enganx');
+    const hitch = mark ? mark.getWorldPosition(new THREE.Vector3()) : p.pos.clone().addScaledVector(p.forward(), -p.spec.radius);
+    const up = new THREE.Vector3(0, 1, 0).applyQuaternion(p.obj.quaternion);
+    tr.update(dt, hitch, p.forward().negate(), up);
+  }
+
   private towWarning: string | null = null;
   /** Fins quan es veu l'avís d'un anell passat massa de pressa (només es passa un instant: si no, no es llegeix). */
   private ringFastUntil = 0;
@@ -4806,16 +4888,19 @@ class Game {
     const r = this.tow, o = r ? this.objects.get(r.id) : undefined;
     // (l'Escarabat, o un cable millor, gairebé no frena)
     p.limit = r?.attached && o ? 0.62 + 0.38 * this.extras.tow : 1;
+    p.cruiseFactor = r?.attached && o ? 0.4 : 1;
     this.cable.visible = false;
     if (!r || !o || !p.alive) return;
+    // (la mida de la càrrega: el buc del Rorqual, al darrere de la Cantimplora, va lluny i s'enganxa des de més lluny)
+    const size = (o.obj.userData.r ??= new THREE.Box3().setFromObject(o.obj).getBoundingSphere(new THREE.Sphere()).radius) as number;
     if (!r.attached) {
-      if (p.pos.distanceTo(o.obj.position) < 45) {
+      if (p.pos.distanceTo(o.obj.position) < Math.max(45, p.spec.radius + size + 20)) {
         this.towWarning = t('ui.game.tow.attach', { how: this.how, thing: o.phrase });
         if (interact) r.attached = true;
       } else this.towWarning = t('ui.game.tow.near', { thing: o.phrase });
       return;
     }
-    const want = p.pos.clone().addScaledVector(p.forward(), -20);
+    const want = p.pos.clone().addScaledVector(p.forward(), -Math.max(20, p.spec.radius + size + 8));
     o.obj.position.lerp(want, 1 - Math.exp(-dt * 2.2));
     o.obj.lookAt(p.pos);
     o.obj.rotateY(Math.PI);

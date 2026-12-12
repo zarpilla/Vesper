@@ -32,7 +32,7 @@ import { character, LANG, t, missionKey } from './text';
 import { burnRate, burns, buyModule, buyPaint, buyUpgrade, capacity, donate, donatedAt, donationLevel, ECONOMY, PAINTS, paintColor, shopAt, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
 import { JOBS } from './encarrecs';
 import { notorietyOf } from './rutes';
-import { askOf, bidOf, boxes, COMERC, dealProblem, holdOf, makes, marketOf, MATERIALS, trade, tradeOpen, valueOf, type Deal } from './comerc';
+import { askOf, bidOf, boxes, buildMissing, buildsAt, builtOf, COMERC, dealProblem, deliverBuild, holdOf, makes, marketOf, MATERIALS, trade, tradeOpen, valueOf, type Deal } from './comerc';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
 import { ALL_DROPS, ALL_RECORDINGS, ALL_WRECKS, CORNER_SPOTS, DROPS_PER_PATCH, dropsFound, dropsLeft, shown, wrecksFound } from './descobertes';
@@ -1208,6 +1208,19 @@ export class Hangar {
           : button(t('ui.hangar.ships.takeIt'), () => this.request(x.cls));
         box.append(this.shipCard(null, x.cls, x.lock ?? t('ui.hangar.ships.free', { warning: abilityWarning(x.cls) }), [b], x.lock ? 'locked' : ''));
       }
+    }
+    // La drassana (temporada 2): les naus que es construeixen aquí, amb els materials que falten.
+    for (const cls of buildsAt(tp, this.station)) {
+      box.append(el('h4', '', t('ui.hangar.build.heading')));
+      const need = COMERC.builds[cls]!.needs, have = builtOf(tp, cls), missing = buildMissing(tp, cls);
+      const list = Object.keys(need).map((m) => t('ui.hangar.build.item', { n: have[m] ?? 0, of: need[m]!, material: t(`ui.hangar.trade.materials.${m}`) })).join(' · ');
+      const can = Object.keys(missing).some((m) => (act.cargo?.[m] ?? 0) > 0);
+      const b = button(t('ui.hangar.build.deliver'), () => {
+        const r = deliverBuild(tp, cls, act);
+        this.warning = r.done ? t('ui.hangar.build.done', { ship: shipClassName(cls) }) : t('ui.hangar.build.given', { n: r.given });
+        this.save();
+      }, 'hgbtn', !can);
+      box.append(this.shipCard(null, cls, t('ui.hangar.build.text', { list, hint: can ? '' : t('ui.hangar.build.bring') }), [b], 'building'));
     }
     const far = tp.fleet.filter((n) => n.id !== act.id && n.at !== this.station);
     if (far.length) {

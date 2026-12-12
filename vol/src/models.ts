@@ -6,6 +6,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { keepWeather, weather } from './desgast';
 import cantimploraUrl from '../../models/cantimplora.glb?url';
+import rorqualUrl from '../../models/rorqual.glb?url';
+import contenidorUrl from '../../models/contenidor.glb?url';
+import tresorerUrl from '../../models/tresorer.glb?url';
 import dragaUrl from '../../models/draga.glb?url';
 import estacioUrl from '../../models/estacio.glb?url';
 import farUrl from '../../models/far.glb?url';
@@ -32,7 +35,8 @@ import trencalosUrl from '../../models/trencalos.glb?url';
 
 const URLS = { gull: bessonaUrl, siphon: xucladoraUrl, siphonMother: xucladoraMareUrl, guard: guardaUrl, guardChaser: guardaEscarabatUrl, guardLeader: guardaMartellUrl, guardRam: guardaArietUrl,
   beacon: farUrl, cantimplora: cantimploraUrl, station: estacioUrl, draga: dragaUrl,
-  swift: falziaUrl, seed: llavorUrl, owl: mussolUrl, mule: mulaUrl, stork: cigonyaUrl, beetle: escarabatUrl, wasp: vespaUrl, tortoise: tortugaUrl, shipyard: drassanaUrl, tower: torreUrl, cormorant: corbUrl, rocks: roquesUrl, lammergeier: trencalosUrl };
+  swift: falziaUrl, seed: llavorUrl, owl: mussolUrl, mule: mulaUrl, stork: cigonyaUrl, beetle: escarabatUrl, wasp: vespaUrl, tortoise: tortugaUrl, shipyard: drassanaUrl, tower: torreUrl, cormorant: corbUrl, rocks: roquesUrl, lammergeier: trencalosUrl,
+  rorqual: rorqualUrl, container: contenidorUrl, tresorer: tresorerUrl };
 export type ModelName = keyof typeof URLS;
 
 const loaded = new Map<ModelName, THREE.Object3D>();

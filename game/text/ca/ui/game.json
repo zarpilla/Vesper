@@ -364,6 +364,11 @@
     "hudFree": "lliure",
     "forced": "En aquesta lliçó es vola en mode {mode}"
   },
+  "disguise": {
+    "notKessel": "Amb aquesta nau no passes per una de la Kessel: et descobriran",
+    "slow": "Massa de pressa! Els de la Kessel no corren: menys de {v} m/s, sense turbo",
+    "near": "A poc a poc, com els de la Kessel: menys de {v} m/s"
+  },
   "carrier": {
     "out": "{how} per sortir amb {ship} (la Cantimplora es queda aquí)",
     "back": "La Cantimplora · {how} per tornar a bord amb {ship}",

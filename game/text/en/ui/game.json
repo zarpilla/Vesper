@@ -364,6 +364,11 @@
     "hudFree": "free",
     "forced": "This lesson is flown in {mode} mode"
   },
+  "disguise": {
+    "notKessel": "In this ship you won't pass for Kessel: they'll find you out",
+    "slow": "Too fast! Kessel crews never rush: under {v} m/s, no boost",
+    "near": "Slowly, like the Kessel: under {v} m/s"
+  },
   "carrier": {
     "out": "{how} to fly out in {ship} (the Canteen stays here)",
     "back": "The Canteen · {how} to go back aboard with {ship}",

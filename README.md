@@ -218,6 +218,16 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   Boira i la Cua són a [game/rutes.json](game/rutes.json) i [rutes.ts](vol/src/rutes.ts) (el que fan, a `updateRide`,
   `fogNow` i `cometWarning` de main.ts): només en vol lliure, després de «La gola». Els fons d'hangar poden tenir
   `backgroundWithout` (el del Moll 7, sense la Cantimplora quan és teva i no hi és).
+- **El Rorqual i el Tresorer** (temporada 2): «Un buc molt gros» (`big-hull`): remolcar amb la Cantimplora (cal
+  `strong-tow`) el buc del Rorqual del Cementiri a la Fira; amb una nau gran, el cable deixa anar en creuer, més a poc a
+  poc (`cruiseFactor`). Després, a l'hangar de la Fira, **A la drassana**: s'hi lliuren els materials de la bodega
+  (`builds` de [game/comerc.json](game/comerc.json), `deliverBuild` de comerc.ts) i, quan hi són tots, el Rorqual és teu.
+  El Rorqual arrossega un tren de contenidors ([tren.ts](vol/src/tren.ts): cada un, estirat pel cable de l'anterior,
+  sense empènyer; `train` a [game/fleet.json](game/fleet.json): cada contenidor és bodega, i la nau gira i corre menys).
+  «El ventre» (`belly`): la Comptadoria (`counting`, a `buildCounting` de fira.ts, i
+  [comptadoria.json](game/world/comptadoria.json)), on dorm el Tresorer. Amb una nau de la Kessel, a poc a poc i sense
+  turbo, les patrulles no et diuen res (`disguise` a la fase; la condició `alarm` diu si n'hi ha cap que et caça);
+  l'efecte `board` et fa pujar a la nau de la missió (`userData.ship`), que és teva, i la d'abans va a la Fira.
 
 ## Models 3D (Blender, fet per la IA)
 
@@ -236,6 +246,8 @@ RENDER=1 npm run models -w vesper     # i també un render de cada un (models/<n
 | Xucladora | [xucladora.py](models/blender/xucladora.py) | La nau grossa de la Draga, amb l'embut. En Sis (missió 4) és una de petita i grisa |
 | Les guardes | [guarda.py](models/blender/guarda.py), [guarda_escarabat.py](models/blender/guarda_escarabat.py), [guarda_martell.py](models/blender/guarda_martell.py), [guarda_ariet.py](models/blender/guarda_ariet.py) (peces a [guardes.py](models/blender/guardes.py)) | Les guardes de la Kessel (`GuardClass` a ships.ts): la Sentinella (la normal, un dron amb un ull), l'Escarabat (ràpid i fràgil, t'encalça), el Martell (cap de patrulla: veu de més lluny i aguanta més) i l'Ariet (pesant i lent, molta vida i canons forts; a la Draga i a la drassana). Un grup es barreja sol; a una missió, `guard-chaser`, `guard-leader`, `guard-ram` o `guard-sentry` en demana una de concreta. Les propostes, a [propostes/guardes/](models/blender/propostes/guardes/) |
 | Far | [far.py](models/blender/far.py) | El far de Ferrum, amb l'anell que gira i la plataforma d'aterrar (`pad`) |
+| El Rorqual i els contenidors | [rorqual.py](models/blender/rorqual.py), [contenidor.py](models/blender/contenidor.py) | El tren de càrrega de la temporada 2: la marca `enganx` (a la popa de la nau i a cada contenidor, i `enganx_davant`) és on va el cable. Avariat, és el buc del Cementiri (`rorqual-wreck`) |
+| El Tresorer | [tresorer.py](models/blender/tresorer.py) | El supercarguer de la Kessel (temporada 2), amb el supercontenidor al ventre (`supercontenidor`) i el logotip (`tresorer_logo`) |
 | La Cantimplora | [cantimplora.py](models/blender/cantimplora.py) | La nau de l'Iri i la Vet (les proporcions del model canònic d'Aigua Verne). A la missió 1, la guia; a les altres, la mànega de repostatge; i al hangar de Terra-2 |
 | Estació Rovell | [estacio.py](models/blender/estacio.py) | L'estació de la Confraria a l'òrbita de Ferrum (i el Moll 7 de Terra-2: el mateix model, amb el rètol `nom_moll7`): el pal, l'anell que gira i el moll amb tres plataformes (`pad1..3`, `boca_moll`) |
 | La flota | [falzia.py](models/blender/falzia.py), [llavor.py](models/blender/llavor.py), [mussol.py](models/blender/mussol.py), [mula.py](models/blender/mula.py), [cigonya.py](models/blender/cigonya.py), [escarabat.py](models/blender/escarabat.py), [vespa.py](models/blender/vespa.py), [tortuga.py](models/blender/tortuga.py), [corb.py](models/blender/corb.py), [trencalos.py](models/blender/trencalos.py) | Les naus de la Confraria que es poden pilotar (el Trencalòs, de la Kessel: granat, amb l'anell i els ventalls de palmes; avariat, el joc n'amaga `placa*` i `vidre*`) (vegeu «La flota»). Fetes amb les peces de [naus.py](models/blender/naus.py), a partir de les propostes de [propostes/](models/blender/propostes/) |
