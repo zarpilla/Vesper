@@ -327,11 +327,11 @@
     "skip": "Clica o prem una tecla per saltar"
   },
   "scan": {
-    "signal": "Escàner {bars} · {trend}",
+    "signal": "Escàner · {trend}",
     "warmer": "més calent",
     "colder": "més fred",
     "still": "igual",
-    "here": "és aquí!"
+    "here": "és aquí a prop!"
   },
   "water": {
     "hud": "Aigua",

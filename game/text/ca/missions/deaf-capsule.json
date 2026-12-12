@@ -15,7 +15,7 @@
   "radio": {
     "mar-dc-call": "{callsign}, la Càpsula 7 no contesta. Va sortir al cinturó fa sis hores. Necessito algú que la busqui a cegues.",
     "mar-dc-hello": "No té ràdio ni llum. Però el motor encara és calent, i això l'escàner ho veu.",
-    "vet-dc-scanner": "Mira l'escàner de baix: les barres s'omplen quan t'hi acostes. Més calent, més fred. Com quan érem petites.",
+    "vet-dc-scanner": "Mira l'escàner de dalt: la barra s'omple quan t'hi acostes. Més calent, més fred. Com quan érem petites.",
     "vet-dc-warmer": "No vagis recte: prova una direcció, mira si puja, i si baixa, gira.",
     "mar-dc-hint": "Les càpsules es queden enganxades a les roques grosses del costat de ponent. Prova cap allà.",
     "vet-dc-found": "És aquí! Està tota glaçada, però hi ha algú que pica al vidre. Enganxa-la.",

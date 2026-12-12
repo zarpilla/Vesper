@@ -15,7 +15,7 @@
   "radio": {
     "mar-dc-call": "{callsign}, Capsule 7 isn't answering. She went out into the belt six hours ago. I need someone to search blind.",
     "mar-dc-hello": "No radio, no light. But her engine's still warm, and the scanner can see that.",
-    "vet-dc-scanner": "Watch the scanner at the bottom: the bars fill up as you get closer. Warmer, colder. Like when we were kids.",
+    "vet-dc-scanner": "Watch the scanner at the top: the bar fills up as you get closer. Warmer, colder. Like when we were kids.",
     "vet-dc-warmer": "Don't fly straight: try a direction, see if it goes up, and if it drops, turn.",
     "mar-dc-hint": "Capsules get stuck to the big rocks on the west side. Try over there.",
     "vet-dc-found": "Here she is! Iced over, but someone's knocking on the glass. Hook her.",

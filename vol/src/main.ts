@@ -389,8 +389,8 @@ class Game {
   private readonly movers = new Map<string, { ship: Ship; brain: MoverBrain; team: string }>();
   private readonly moversSpotted = new Set<string>();
   private moverLook = 0;
-  /** L'escàner (`Phase.scan`): el senyal d'abans, per dir si puja o baixa. */
-  private scanLast = { v: 0, at: 0, trend: 0 };
+  /** L'escàner (`Phase.scan`): la distància d'abans, per dir si t'hi acostes o te n'allunyes. */
+  private scanLast = { id: '', d: 0, t: 0, trend: 0 };
   /** L'últim cop que una guarda l'ha vista de debò. */
   private viewAgo = -999;
   private lastAlarm = -999;
@@ -1290,21 +1290,40 @@ class Game {
     }
   }
 
-  /** El que diu l'escàner (`Phase.scan`): el senyal, en barres, i si puja o baixa. */
-  private scanWarning(): string | null {
+  /** De quants metres, una missió amb escàner ja marca el que busca (amb l'escàner de la Confraria, de més lluny). */
+  private get scanReveal(): number {
+    return 250 * (1 + this.extras.scan);
+  }
+
+  /**
+   * L'escàner d'una missió (`Phase.scan`): la barra, si puja o baixa, i un pip cada cop més seguit. El senyal s'afebleix
+   * amb la distància, però no s'acaba mai: per lluny que se'n vagi, sempre diu si s'hi torna.
+   */
+  private phaseScan(dt: number): { text: string; k: number; hot: boolean } | null {
     const id = this.mission && !this.mission.done ? this.mission.current?.scan : undefined;
     const l = id ? this.world.places[id] : undefined;
-    if (!l) return null;
-    const d = this.player.pos.distanceTo(l.pos);
-    const v = THREE.MathUtils.clamp(1 - d / 1600, 0, 1);
-    if (this.now - this.scanLast.at > 0.8) {
-      this.scanLast.trend = v > this.scanLast.v + 0.004 ? 1 : v < this.scanLast.v - 0.004 ? -1 : 0;
-      this.scanLast = { v, at: this.now, trend: this.scanLast.trend };
+    if (!id || !l) {
+      this.scanLast.id = '';
+      return null;
     }
-    const n = Math.round(v * 8);
-    const bars = '▮'.repeat(n) + '▯'.repeat(8 - n);
-    const trend = d < l.radius ? 'here' : this.scanLast.trend > 0 ? 'warmer' : this.scanLast.trend < 0 ? 'colder' : 'still';
-    return t('ui.game.scan.signal', { bars, trend: t(`ui.game.scan.${trend}`) });
+    const d = this.player.pos.distanceTo(l.pos);
+    const s = this.scanLast;
+    if (s.id !== id) this.scanLast = { id, d, t: 0, trend: 0 };
+    else if ((s.t += dt) >= 0.5) {
+      // (en metres per segon cap al lloc, no en tros de barra: així val igual de lluny que de prop)
+      // («igual», només aturada o quan s'hi passa de costat)
+      const v = (s.d - d) / s.t, min = Math.max(1, this.player.speed * 0.1);
+      this.scanLast = { id, d, t: 0, trend: v > min ? 1 : v < -min ? -1 : 0 };
+    }
+    const k = Math.max(0.03, Math.exp(-d / 700));
+    const hot = d < this.scanReveal;
+    this.scanPing -= dt;
+    if (this.scanPing <= 0 && this.player.alive) {
+      this.so.scan(k);
+      this.scanPing = THREE.MathUtils.lerp(1.6, 0.18, k * k);
+    }
+    const trend = hot ? 'here' : this.scanLast.trend > 0 ? 'warmer' : this.scanLast.trend < 0 ? 'colder' : 'still';
+    return { text: t('ui.game.scan.signal', { trend: t(`ui.game.scan.${trend}`) }), k, hot };
   }
 
   /** Encén o apaga el llum de la nau (`headlamp`, a les missions). */
@@ -2658,7 +2677,7 @@ class Game {
 
     // Les feines (prémer E), i els avisos del que s'està fent.
     // (el compte enrere de la Draga i l'empenta d'Hèlix, davant de tot: tasca 1112)
-    let warning: string | null = (lock?.urgent ? lock.text : null) ?? routeWarning ?? hoseWarning ?? this.towWarning ?? this.scanWarning() ?? objectiveWarning;
+    let warning: string | null = (lock?.urgent ? lock.text : null) ?? routeWarning ?? hoseWarning ?? this.towWarning ?? objectiveWarning;
     let red = false;
     let work: string | null = null;
     for (const wi of this.mission?.waitingInteractions ?? []) {
@@ -3717,7 +3736,7 @@ class Game {
         this.world.scene.remove(f.group);
         this.finds.delete(k);
       }
-    let scan: { text: string; k: number; hot: boolean } | null = null, warning: string | null = null;
+    let scan = this.phaseScan(dt), warning: string | null = null;
     for (const { o, n } of needs) {
       const l = n.place ? this.world.places[n.place] : undefined;
       if (!l) continue;
@@ -3780,7 +3799,7 @@ class Game {
         scan = { text: t(what, { s: Math.floor(s), total }), k: s / total, hot: d < r };
       }
     }
-    if (!needs.length) this.scanPing = 0;
+    if (!scan) this.scanPing = 0;
     this.hud.scanner(scan?.text ?? null, scan?.k ?? 0, scan?.hot ?? false);
     return warning;
   }
@@ -4752,11 +4771,11 @@ class Game {
         list.push({ pos: q, label: this.pieceText('marker', 'ui.game.markers.piece'), cls: 'piece' });
         points.push({ pos: q, color: '#ffd166', shape: 'piece' });
       }
-    // (el que busca l'escàner no es marca fins que no és a tocar: el troba el senyal)
+    // (el que busca l'escàner no es marca fins que no és a prop, `scanReveal`: el troba el senyal)
     const scan = this.mission && !this.mission.done ? this.mission.current?.scan : undefined;
     const scanAt = scan ? this.world.places[scan]?.pos : undefined;
     for (const [id, o] of this.objects)
-      if (!(this.tow?.id === id && this.tow.attached) && !(scanAt && o.obj.position.distanceTo(scanAt) < 60 && o.obj.position.distanceTo(p.pos) > 90)) {
+      if (!(this.tow?.id === id && this.tow.attached) && !(scanAt && o.obj.position.distanceTo(scanAt) < 60 && o.obj.position.distanceTo(p.pos) > this.scanReveal)) {
         list.push({ pos: o.obj.position, label: o.name, cls: 'object' });
         points.push({ pos: o.obj.position, color: '#ffd166' });
       }
