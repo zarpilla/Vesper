@@ -658,3 +658,16 @@ body.presenting #hud, body.presenting #radio { visibility: hidden; }
   body.touch:has(#radio:not(.hidden)) #prompt { bottom: 96px; }
   body.touch #radio { top: auto; bottom: 12px; width: min(400px, calc(100vw - 520px)); padding: 6px 10px; font-size: 13px; }
 }
+
+/* La taula de canvi (temporada 2) */
+.hgtrade { display: grid; gap: 6px; margin: 8px 0; }
+.hgtraderow { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 8px; align-items: center; background: rgba(7, 5, 26, 0.55); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.hgtraderow .mat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.hgtraderow .mat .note { flex-basis: 100%; font-size: 12px; color: var(--muted); }
+.hgtraderow .dot { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
+.hgtraderow .side { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.hgtraderow .side .n { min-width: 6.5em; text-align: center; font-size: 13px; }
+.hgtraderow .side .note { flex-basis: 100%; text-align: center; font-size: 12px; color: var(--muted); }
+.hgtraderow .hgbtn.small { padding: 2px 10px; font-size: 14px; }
+.hgmission p.hgbalance { font-weight: 700; color: var(--light); }
+.hgmission p.hgbalance.pay { color: var(--warm); }

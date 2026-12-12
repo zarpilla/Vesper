@@ -1,0 +1,133 @@
+/**
+ * La taula de canvi (temporada 2): una cosa per una altra. Cada estació fa uns materials i en vol uns altres
+ * (game/comerc.json); a l'hangar, a la pestanya Canvi, es fa el tracte amb el que porta la nau a la bodega. El que
+ * dones i el que prens es valoren en tones d'aigua; la diferència la paga la reserva, o hi va (l'aigua es queda com
+ * era: el combustible i la reserva). Cada material va en una caixa, i cada caixa ocupa un contenidor de la bodega
+ * (`hold`): amb una nau grossa, hi cap més.
+ *
+ * Les existències de cada estació es mouen: el que hi portes en fa baixar el valor, el que t'emportes el fa pujar, i
+ * a poc a poc tornen al que l'estació vol tenir (`regen`, per hora de rellotge: la part que s'hi acosta).
+ */
+import comercJson from '../../game/comerc.json';
+import { shipSpec, type OwnShip } from './flota';
+import type { Season } from './partida';
+import { waterOf } from './aigua';
+
+interface Good {
+  value: number;
+  target: number;
+  make?: boolean;
+}
+interface Comerc {
+  from: string;
+  materials: string[];
+  colors: Record<string, string>;
+  spread: number;
+  regen: number;
+  load: number;
+  markets: Record<string, Record<string, Good>>;
+}
+export const COMERC = comercJson as unknown as Comerc;
+export const MATERIALS = COMERC.materials;
+
+/** Un tracte: quantes caixes de cada material dones (a l'estació) i quantes en prens. */
+export interface Deal {
+  give: Record<string, number>;
+  take: Record<string, number>;
+}
+
+const round = (x: number) => Math.round(x * 10) / 10;
+
+/** Si la taula de canvi ja hi és (la temporada 2: després de `from`) i l'estació en té. */
+export const tradeOpen = (tp: Season, station: string) => tp.done.includes(COMERC.from) && !!COMERC.markets[station];
+
+/** El que hi ha a la bodega d'una nau. */
+export const cargoOf = (ship: OwnShip): Record<string, number> => (ship.cargo ??= {});
+/** Quantes caixes porta. */
+export const boxes = (ship: OwnShip) => Object.values(ship.cargo ?? {}).reduce((a, b) => a + b, 0);
+/** Quantes n'hi caben (els contenidors de la bodega, amb els mòduls). */
+export const holdOf = (ship: OwnShip) => shipSpec(ship.cls, ship.modules).extras.hold;
+/** Com pesa la bodega (1, buida): a l'espai gasta més aigua, i a la superfície cau més de pressa. */
+export const cargoLoad = (ship: OwnShip) => {
+  const h = holdOf(ship);
+  return h > 0 ? 1 + COMERC.load * Math.min(1, boxes(ship) / h) : 1;
+};
+
+/** El mercat d'una estació: les existències, refetes fins ara (`at`: l'últim cop, en ms). */
+export function marketOf(tp: Season, station: string): Record<string, number> {
+  const goods = COMERC.markets[station] ?? {};
+  const all = (tp.markets ??= {});
+  const now = Date.now();
+  const m = (all[station] ??= { stock: Object.fromEntries(Object.entries(goods).map(([k, g]) => [k, g.target])), at: now });
+  const hours = Math.max(0, now - m.at) / 3600000;
+  if (hours > 0) {
+    const k = 1 - Math.pow(1 - COMERC.regen, hours);
+    for (const [id, g] of Object.entries(goods)) {
+      const s = m.stock[id] ?? g.target;
+      m.stock[id] = s + (g.target - s) * k;
+    }
+    m.at = now;
+  }
+  return m.stock;
+}
+
+/** El que val una caixa a l'estació, amb aquestes existències (en tones d'aigua). */
+function worth(g: Good, stock: number): number {
+  return g.value * Math.min(2.5, Math.max(0.5, Math.sqrt(g.target / Math.max(stock, 0.5))));
+}
+
+/** El que et paga l'estació per la caixa següent que hi deixes (null si no en vol). */
+export function bidOf(tp: Season, station: string, id: string, extra = 0): number | null {
+  const g = COMERC.markets[station]?.[id];
+  if (!g) return null;
+  return round(worth(g, marketOf(tp, station)[id]! + extra + 0.5) * (1 - COMERC.spread / 2));
+}
+
+/** El que et costa la caixa següent que prens (null si no en té). */
+export function askOf(tp: Season, station: string, id: string, extra = 0): number | null {
+  const g = COMERC.markets[station]?.[id];
+  const s = marketOf(tp, station)[id];
+  if (!g || s === undefined || s - extra < 1) return null;
+  return round(worth(g, s - extra - 0.5) * (1 + COMERC.spread / 2));
+}
+
+/** Si l'estació en fa (n'hi ha molt i val poc). */
+export const makes = (station: string, id: string) => !!COMERC.markets[station]?.[id]?.make;
+
+/** Quant val el tracte: el que dones, el que prens, i la diferència (positiva: te la paguen; negativa: la pagues). */
+export function valueOf(tp: Season, station: string, deal: Deal): { give: number; take: number; balance: number } {
+  let give = 0, take = 0;
+  for (const [id, n] of Object.entries(deal.give)) for (let i = 0; i < n; i++) give += bidOf(tp, station, id, i) ?? 0;
+  for (const [id, n] of Object.entries(deal.take)) for (let i = 0; i < n; i++) take += askOf(tp, station, id, i) ?? 0;
+  return { give: round(give), take: round(take), balance: round(give - take) };
+}
+
+/** Per què no es pot fer el tracte (una clau de text), o null si es pot. */
+export function dealProblem(tp: Season, station: string, ship: OwnShip, deal: Deal): string | null {
+  const n = (r: Record<string, number>) => Object.values(r).reduce((a, b) => a + b, 0);
+  if (!n(deal.give) && !n(deal.take)) return 'empty';
+  if (boxes(ship) - n(deal.give) + n(deal.take) > holdOf(ship)) return 'full';
+  if (valueOf(tp, station, deal).balance < 0 && waterOf(tp).reserve < -valueOf(tp, station, deal).balance) return 'water';
+  return null;
+}
+
+/** Fa el tracte: les caixes canvien de lloc i la diferència va a la reserva (o en surt). Torna si s'ha fet. */
+export function trade(tp: Season, station: string, ship: OwnShip, deal: Deal): boolean {
+  if (dealProblem(tp, station, ship, deal)) return false;
+  const v = valueOf(tp, station, deal);
+  const stock = marketOf(tp, station), cargo = cargoOf(ship);
+  for (const [id, k] of Object.entries(deal.give)) {
+    if (!k) continue;
+    cargo[id] = (cargo[id] ?? 0) - k;
+    if (cargo[id]! <= 0) delete cargo[id];
+    stock[id] = (stock[id] ?? 0) + k;
+  }
+  for (const [id, k] of Object.entries(deal.take)) {
+    if (!k) continue;
+    cargo[id] = (cargo[id] ?? 0) + k;
+    stock[id] = (stock[id] ?? 0) - k;
+  }
+  const w = waterOf(tp);
+  w.reserve = round(w.reserve + v.balance);
+  return true;
+}

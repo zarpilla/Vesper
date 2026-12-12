@@ -137,6 +137,8 @@ export interface OwnShip {
   patches?: number[];
   /** La pintura de les franges (una clau de `paint.colors` a economia.json); sense, la de la Confraria (tasca 1101). */
   paint?: string;
+  /** El que porta a la bodega (temporada 2): caixes de cada material (vegeu comerc.ts). */
+  cargo?: Record<string, number>;
 }
 
 /** El que la nau sap fer, a més del vol: per a les missions i l'hangar. */

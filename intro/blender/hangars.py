@@ -7,6 +7,8 @@ del Moll 7 és el pla `hangar` de moll.py; aquí, els altres dos (vegeu intro_co
            a fora. A la plataforma del fons, una Mula aparcada; la Juana espera al costat de la plataforma buida.
   far    — el far de Ferrum: una sala rodona i petita sota la llanterna, amb una sola plataforma, finestrals amb el
            cinturó a fora i el raig del far que hi passa. Plantes, cafè i la Mar, la farera.
+  aqua   — el port d'Aqua (temporada 2): el moll de pedra damunt del fons de sal del mar sec, amb grues, magatzems,
+           la Canonada i vaixells encallats fins a l'horitzó, sota un cel blanc i baix.
   vila   — Alena, a la superfície de la Lluna Tèbia (a l'aire lliure): la plataforma del port, les cúpules de
            la vila amb finestres càlides, una Mula de la vila aparcada, la serralada al fons i la Berta, la cap del
            port. Amb núvols (cel lila i blanc, terra moll); `vila-seca`, la mateixa sense núvols (cel fosc amb
@@ -392,6 +394,107 @@ elif PLA in ('vila', 'vila-seca'):
     PUNTS.update(plataforma=(PX, PY, 1.2), pad_e=(PX - 9, PY, 1.2), pad_d=(PX + 9, PY, 1.2), berta=berta.arrel.location)
     CAM = (16, -14, 6.5, 6, 60, -2)
 
+elif PLA == 'aqua':
+    # El port d'Aqua (temporada 2): el moll de pedra on arribava el mar; a sota, el fons de sal blanca fins a
+    # l'horitzó, amb vaixells encallats; grues rovellades, magatzems, la Canonada i un cel blanc i baix.
+    SAL = brut('sal', '#e6e1d6', '#aca292', 0.03, (0.6, 0.9), 0, 0.8)
+    PEDRA = brut('pedra', '#a8a090', '#8a8272', 1.5, (0.6, 0.9), 0, 0.5)
+    TERRA_M = brut('terra_m', '#b0a690', '#8c8270', 0.8, (0.6, 0.9), 0, 0.4)
+    METALL = brut('metall', '#6a6478', '#4a4458', 1.0, (0.3, 0.55), 0.7, 0.1)
+    ROVELL = brut('rovell', '#8a4a32', '#5a2e1e', 1.2, (0.5, 0.85), 0.5, 0.2)
+    BUC = brut('buc', '#6a4a3a', '#3e2a20', 0.6, (0.5, 0.85), 0.3, 0.3)
+    BUC_B = brut('buc_b', '#c8c0b4', '#9a9286', 1.0, (0.5, 0.85), 0.1, 0.2)
+    MAG = panells('mag', '#9c968a', '#86807a', 2.0, '#3a3632', (0.5, 0.8), 0.3, 0.6)
+    GROC = brut('groc', '#b88a1c', '#7a5a14', 0.8, (0.5, 0.8), 0.0, 0.1)
+    MENTA = llum_mat('menta', '#7ef0d0', 6)
+    CALIDA = llum_mat('calida', '#ffcf8a', 5)
+    TERRA_P = panells('terra_p', '#4a4652', '#3e3a46', 1.0, '#141218', (0.45, 0.8), 0.5, 0.6)
+    H = 14  # l'altura del moll sobre la sal
+    # La sal (el fons del mar), a sota, fins a l'horitzó, amb crostes (un pla gran desplaçat una mica).
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=200, y_subdivisions=200, size=1, location=(0, 1500, -H))
+    sal = bpy.context.object
+    sal.name = 'sal'
+    sal.scale = (6000, 3000, 1)
+    # (la mida, aplicada: així la textura de la sal va en metres i es veuen les crostes)
+    bpy.ops.object.transform_apply(scale=True)
+    tx = bpy.data.textures.new('sal_tx', 'CLOUDS')
+    tx.noise_scale = 60
+    dm = sal.modifiers.new('relleu', 'DISPLACE')
+    dm.texture = tx
+    dm.strength = 1.2
+    dm.texture_coords = 'LOCAL'
+    sal.data.materials.append(SAL)
+    # El moll: una llosa de pedra (on hi ha la plataforma) amb la paret que baixa a la sal, i terra ferma al darrere.
+    caixa('moll', (0, -20, -H / 2), (260, 80, H), PEDRA)
+    caixa('terra_ferma', (0, -400, -H / 2 + 2), (3000, 700, H + 4), TERRA_M)
+    for i in range(14):
+        caixa(f'bita{i}', (-110 + i * 17, 19.2, 0.5), (0.9, 0.9, 1.0), ROVELL)
+    # La plataforma (buida, la del joc), a primer terme a l'esquerra.
+    PX, PY = -3, 6
+    cilindre('pad_base', (PX, PY, 0), (PX, PY, 1.2), 10.5, METALL, 64)
+    plataforma('pad', PX, PY, 9.0, GROC, TERRA_P, MENTA)
+    for o in ('pad', 'pad_dins'):
+        bpy.data.objects[o].location.z += 1.2
+    for k in range(24):
+        bpy.data.objects[f'pad_llum{k}'].location.z += 1.2
+    # Les grues, a la vora del moll: torre, braç cap a la sal, i el cable penjant.
+    for i, x in enumerate((46, 84, -52)):
+        cilindre(f'grua{i}', (x, 16, 0), (x, 16, 26), 0.7, ROVELL, 12)
+        caixa(f'grua_cab{i}', (x, 15.4, 24), (3, 3.4, 2.6), ROVELL)
+        cilindre(f'grua_bras{i}', (x, 15, 26), (x + 4, 44, 30), 0.45, ROVELL, 10)
+        cilindre(f'grua_cable{i}', (x + 4, 44, 30), (x + 4, 44, 6 - H), 0.05, METALL, 6)
+    # Els magatzems i les cases baixes del port, a la dreta, amb finestres càlides.
+    random.seed(5)
+    for i, (x, y, w, d, h) in enumerate(((58, -8, 18, 12, 7), (80, -2, 14, 10, 5), (104, -10, 22, 14, 9), (68, -30, 16, 12, 6), (126, -20, 18, 12, 6), (-40, -30, 20, 14, 8))):
+        caixa(f'mag{i}', (x, y, h / 2), (w, d, h), MAG)
+        caixa(f'mag_porta{i}', (x, y + d / 2 + 0.05, 1.6), (3.2, 0.2, 3.2), METALL)
+        for k in range(2):
+            caixa(f'mag_fin{i}_{k}', (x - w / 4 + k * w / 2, y + d / 2 + 0.05, h * 0.65), (1.6, 0.15, 0.9), CALIDA)
+    # Munts de sal en sacs i caixes, a punt de carregar.
+    for i in range(10):
+        x, y = random.uniform(10, 90), random.uniform(2, 14)
+        caixa(f'caixa{i}', (x, y, 0.6), (random.uniform(1.4, 2.4), random.uniform(1.2, 2), 1.2), GROC if i % 3 == 0 else MAG, rot=(0, 0, random.uniform(0, 1)))
+    # La Canonada: el tub que surt del port terra endins (a l'esquerra, cap al fons).
+    cilindre('canonada', (-130, 12, 2.4), (-30, -60, 2.4), 1.2, METALL, 20)
+    cilindre('canonada2', (-30, -60, 2.4), (20, -300, 2.4), 1.2, METALL, 20)
+    # Vaixells encallats a la sal: bucs ajaguts, amb la timoneria blanca.
+    for i, (x, y, l, a, inc) in enumerate(((50, 110, 40, 20, 0.25), (-70, 190, 56, -35, -0.3), (160, 300, 70, 70, 0.2), (-230, 470, 80, 10, 0.35), (30, 620, 100, -60, -0.25), (380, 820, 100, 30, 0.3))):
+        rot = (0, inc, math.radians(a))
+        g = esfera(f'buc{i}', (x, y, -H + l * 0.04), 1, BUC, escala=(l * 0.13, l / 2, l * 0.11), segs=32)
+        g.rotation_euler = rot
+        # (la coberta, la timoneria i el pal, inclinats amb el buc)
+        m = g.matrix_world.copy()
+        bpy.context.view_layer.update()
+        ref = bpy.data.objects.new(f'buc_ref{i}', None)
+        C.scene.collection.objects.link(ref)
+        ref.location = (x, y, -H + l * 0.04)
+        ref.rotation_euler = rot
+        caixa(f'coberta{i}', (0, 0, l * 0.1), (l * 0.2, l * 0.8, l * 0.02), BUC, pare=ref)
+        caixa(f'timo{i}', (0, -l * 0.15, l * 0.16), (l * 0.12, l * 0.16, l * 0.1), BUC_B, pare=ref)
+        cilindre(f'pal{i}', (0, l * 0.12, l * 0.1), (0, l * 0.12, l * 0.55), l * 0.008, BUC, 8, pare=ref)
+    # Les costes velles, al fons: terrasses de terra ocre on el mar es va anar quedant (un pla desplaçat, esglaonat).
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=300, y_subdivisions=60, size=1, location=(0, 2600, -H))
+    costa = bpy.context.object
+    costa.name = 'costa'
+    costa.scale = (7000, 900, 1)
+    tx2 = bpy.data.textures.new('costa_tx', 'CLOUDS')
+    tx2.noise_scale = 0.25
+    tx2.noise_depth = 4
+    dm2 = costa.modifiers.new('relleu', 'DISPLACE')
+    dm2.texture = tx2
+    dm2.strength = 160
+    dm2.texture_coords = 'LOCAL'
+    costa.data.materials.append(TERRA_M)
+    bpy.ops.object.shade_smooth()
+    # El cel: blanc i baix, amb calitja sobre la sal.
+    cel_color('#dfe6ee', 1.1)
+    caixa('calitja', (0, 1400, 40), (6000, 2200, 140), boira('calitja_v', 0.00045, '#ece6da', 0.2))
+    sol = llum('sol', (0, 0, 0), 3.2, '#fff6ea', 0.02, 'SUN')
+    sol.rotation_euler = Vector((0.5, -0.8, -0.45)).normalized().to_track_quat('-Z', 'Y').to_euler()
+    llum('pad_farcit', (PX + 4, PY - 6, 8), 4000, '#ffe8d0', 6, 'AREA', mira=(PX, PY, 0))
+    PUNTS.update(plataforma=(PX, PY, 1.2), pad_e=(PX - 9, PY, 1.2), pad_d=(PX + 9, PY, 1.2))
+    CAM = (12, -22, 13, 0, 80, -10)
+
 else:
     raise SystemExit(f'pla desconegut: {PLA}')
 
@@ -409,6 +512,6 @@ d = os.path.join(C.OUT, 'hangar')
 os.makedirs(d, exist_ok=True)
 scene.render.filepath = os.path.join(d, f'prova_{PLA}.png' if C.PROVA else f'{PLA}.png')
 if not C.PROVA:
-    scene.cycles.samples = 160 if PLA.startswith('vila') else 256
+    scene.cycles.samples = 160 if PLA.startswith('vila') or PLA == 'aqua' else 256
 bpy.ops.render.render(write_still=True)
 print('HANGAR ->', scene.render.filepath)

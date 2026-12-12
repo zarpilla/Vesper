@@ -139,6 +139,20 @@
         "license": "wasp"
       },
       "node": "license-wasp"
+    },
+    {
+      "_": "La primera vegada a l'hangar del port d'Aqua (temporada 2).",
+      "id": "aqua-first",
+      "at": "aqua-port",
+      "node": "aqua-first"
+    },
+    {
+      "_": "Temporada 2: després de «La gola», l'Iri et deixa la Cantimplora (la casa). Et queda a la flota, al Moll 7.",
+      "id": "cantimplora-yours",
+      "at": "moll7",
+      "when": {"done": "maw"},
+      "blocking": true,
+      "node": "cantimplora-yours"
     }
   ],
   "nodes": {
@@ -456,6 +470,20 @@
         "iri",
         "vet",
         "vet"
+      ]
+    },
+    "aqua-first": {
+      "lines": [
+        "iri",
+        "vet",
+        "iri",
+        "vet"
+      ]
+    },
+    "cantimplora-yours": {
+      "lines": ["iri", "vet", "iri"],
+      "options": [
+        {"does": "ship:cantimplora", "lines": ["iri", "vet"], "end": true}
       ]
     }
   }

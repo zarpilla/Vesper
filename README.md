@@ -175,10 +175,21 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   ([game/surfaces/aqua.json](game/surfaces/aqua.json)) és una regió de 30 × 30 km: la terra ferma al nord, el fons de
   sal del mar vell al sud (`terrain.sea`: les costes en graons), vaixells encallats (`hulls`) i la Canonada (`pipes`).
   S'hi aterra en tres llocs (`village`, la principal, i `pads`): el port d'Aqua, les salines i l'estació de bombament de
-  la Canonada; encara sense hangar. **Tab** hi obre el **mapa de la superfície** (`Surface.mapImage`,
+  la Canonada. El port és una estació (`aqua-port`, amb hangar: fons de Blender, pla `aqua` a
+  [intro/blender/hangars.py](intro/blender/hangars.py)). **Tab** hi obre el **mapa de la superfície** (`Surface.mapImage`,
   `drawSurfaceMap` a [mapa.ts](vol/src/mapa.ts)). Es prova sola amb `?surface=aqua`. El sol de l'espai segueix la
   càmera (des de 60 km es veia desplaçat); sense origen flotant, a aquesta distància no cal (la precisió de la GPU és
   d'uns mil·límetres).
+- **La taula de canvi** (temporada 2, després de «La gola»): la pestanya **Canvi** de l'hangar, a les estacions que en
+  tenen ([game/comerc.json](game/comerc.json), [comerc.ts](vol/src/comerc.ts)). Set materials (gra, teixit, ferro,
+  peces, sal, vidre i gel); cada estació en fa uns (barats) i en vol uns altres. Es canvia el que portes a la bodega
+  (`OwnShip.cargo`, una caixa per contenidor de `hold`) pel que hi ha; tot es valora en aigua i la diferència la paga
+  la reserva, o hi va (l'aigua es queda com era). El que hi portes fa baixar el preu i el que t'emportes el fa pujar;
+  les existències tornen a poc a poc (`regen`, per hora de rellotge). La bodega plena pesa: gasta més aigua i la nau
+  és més feixuga (`cargoLoad`).
+- **La Cantimplora pilotable**: després de «La gola», al Moll 7, l'Iri te la deixa (la conversa `cantimplora-yours`;
+  l'opció fa `does: "ship:cantimplora"`, que l'afegeix a la flota). Setze contenidors, 60 t de dipòsit; amarra fora,
+  com la Tortuga.
 
 ## Models 3D (Blender, fet per la IA)
 

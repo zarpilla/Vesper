@@ -22,5 +22,11 @@
     "from": "d'Alena",
     "to": "a Alena",
     "the": "Alena"
+  },
+  "aqua-port": {
+    "name": "Port d'Aqua",
+    "from": "del port d'Aqua",
+    "to": "al port d'Aqua",
+    "the": "el port d'Aqua"
   }
 }

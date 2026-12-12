@@ -22,5 +22,11 @@
     "from": "at Alena",
     "to": "to Alena",
     "the": "Alena"
+  },
+  "aqua-port": {
+    "name": "Aqua port",
+    "from": "from Aqua port",
+    "to": "to Aqua port",
+    "the": "Aqua port"
   }
 }

@@ -6,7 +6,39 @@
     "notebook": "Quadern",
     "simulator": "Simulador",
     "log": "Diari",
-    "map": "Mapa"
+    "map": "Mapa",
+    "trade": "Canvi"
+  },
+  "trade": {
+    "intro": "La taula de canvi, a {at}: el que portes a la bodega per el que hi ha aquí. El que dones i el que prens es valoren en aigua; la diferència la paga la reserva, o hi va.",
+    "hold": "Bodega de la {ship}: {n} de {max} caixes",
+    "noHold": "La {ship} no té bodega: aquí només pots vendre el que ja portes.",
+    "stock": "en tenen {n}",
+    "makes": "en fan",
+    "notWanted": "no en volen",
+    "give": "dones {n} de {have}",
+    "take": "prens {n}",
+    "bid": "et donen {v}",
+    "ask": "costa {v}",
+    "sum": "Dones per {give} · prens per {take}",
+    "earn": "Hi guanyes {v} per a la reserva.",
+    "pay": "Ho pagues amb {v} de la reserva.",
+    "do": "Fes el tracte",
+    "clear": "Desfés",
+    "done": "Tracte fet: {at}.",
+    "problem": {
+      "full": "No hi cap tot a la bodega.",
+      "water": "No tens prou aigua a la reserva per pagar la diferència."
+    },
+    "materials": {
+      "grain": "Gra",
+      "cloth": "Teixit",
+      "iron": "Ferro",
+      "parts": "Peces",
+      "salt": "Sal",
+      "glass": "Vidre",
+      "ice": "Gel"
+    }
   },
   "tabsLocked": {
     "map": "El mapa te'l passen quan hagis fet un parell de feines per a ells.",

@@ -6,7 +6,39 @@
     "notebook": "Notebook",
     "simulator": "Simulator",
     "log": "Log",
-    "map": "Map"
+    "map": "Map",
+    "trade": "Trade"
+  },
+  "trade": {
+    "intro": "The trade table at {at}: what's in your hold for what they have here. What you give and what you take are valued in water; the difference comes out of your reserve, or goes into it.",
+    "hold": "{ship} hold: {n} of {max} crates",
+    "noHold": "The {ship} has no hold: here you can only sell what you already carry.",
+    "stock": "they have {n}",
+    "makes": "made here",
+    "notWanted": "not wanted",
+    "give": "give {n} of {have}",
+    "take": "take {n}",
+    "bid": "they pay {v}",
+    "ask": "costs {v}",
+    "sum": "You give {give} · you take {take}",
+    "earn": "You gain {v} for the reserve.",
+    "pay": "You pay {v} from the reserve.",
+    "do": "Make the deal",
+    "clear": "Undo",
+    "done": "Deal made at {at}.",
+    "problem": {
+      "full": "It won't all fit in the hold.",
+      "water": "Not enough water in the reserve to pay the difference."
+    },
+    "materials": {
+      "grain": "Grain",
+      "cloth": "Cloth",
+      "iron": "Iron",
+      "parts": "Parts",
+      "salt": "Salt",
+      "glass": "Glass",
+      "ice": "Ice"
+    }
   },
   "tabsLocked": {
     "map": "They'll hand you the map once you've done a couple of jobs for them.",

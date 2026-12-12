@@ -132,5 +132,18 @@
       0.55,
       0.33
     ]
+  },
+  "aqua-port": {
+    "place": "aqua",
+    "near": "aqua",
+    "pads": [],
+    "surface": "aqua",
+    "ships": [],
+    "background": "aqua.jpg",
+    "pad": [
+      0.25,
+      0.69,
+      0.36
+    ]
   }
 }

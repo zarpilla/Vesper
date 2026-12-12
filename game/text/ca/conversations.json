@@ -267,5 +267,29 @@
       "El volant tort té caràcter. I el Corb, amb tu, vola més que amb mi.",
       "Queda-te'l, {callsign}. Però si li toques el torn, ho sabré."
     ]
+  },
+  "aqua-first": {
+    "lines": [
+      "El port d'Aqua. Quatre anys, i encara fa olor de sal.",
+      "Mira-te'l: on hi havia el mar, ara hi ha vaixells encallats. La sal la treuen a pes, i el vidre també el fan aquí.",
+      "Al moll tenen taula de canvi: sal i vidre per gra, recanvis, el que portis. Amb la Bessona hi cap ben poc.",
+      "Amb una nau grossa sí que valdria la pena venir. Ja hi pensarem."
+    ]
+  },
+  "cantimplora-yours": {
+    "lines": [
+      "Escolta. Ara que la Draga ja no ens tapa la gola, la Cantimplora no ha de fer voltes al Moll 7 tot el dia.",
+      "He mirat la bodega: setze contenidors, i la mànega encara va. Si la porta algú amb mà, val la pena moure-la.",
+      "Avui portes tu la casa. Sal, vidre, gra: el que valgui. Però l'aigua de la mànega, primer per a la gent."
+    ],
+    "options": [
+      {
+        "text": "La cuidaré.",
+        "lines": [
+          "Ja ho sé. Per això te la deixo.",
+          "I vés amb compte als amarratges: no frena com la Bessona. Gens."
+        ]
+      }
+    ]
   }
 }

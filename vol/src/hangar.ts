@@ -31,6 +31,7 @@ import { shipModel, showCargo, wreckLook } from './ships';
 import { character, LANG, t, missionKey } from './text';
 import { burnRate, burns, buyModule, buyPaint, buyUpgrade, capacity, donate, donatedAt, donationLevel, ECONOMY, PAINTS, paintColor, shopAt, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
 import { JOBS } from './encarrecs';
+import { askOf, bidOf, boxes, COMERC, dealProblem, holdOf, makes, marketOf, MATERIALS, trade, tradeOpen, valueOf, type Deal } from './comerc';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
 import { ALL_DROPS, ALL_RECORDINGS, ALL_WRECKS, CORNER_SPOTS, DROPS_PER_PATCH, dropsFound, dropsLeft, shown, wrecksFound } from './descobertes';
@@ -77,8 +78,8 @@ type Pos = { x: number; y: number; z: number };
 /** On és ara un lloc del món (vegeu `HangarHost.place`). */
 let placeAt: (id: string) => Pos | undefined = () => undefined;
 
-export type Tab = 'ships' | 'modules' | 'board' | 'notebook' | 'simulator' | 'log' | 'map';
-const TABS: [Tab, string][] = [['ships', t('ui.hangar.tabs.ships')], ['modules', t('ui.hangar.tabs.modules')], ['board', t('ui.hangar.tabs.board')], ['notebook', t('ui.hangar.tabs.notebook')], ['simulator', t('ui.hangar.tabs.simulator')], ['log', t('ui.hangar.tabs.log')], ['map', t('ui.hangar.tabs.map')]];
+export type Tab = 'ships' | 'modules' | 'trade' | 'board' | 'notebook' | 'simulator' | 'log' | 'map';
+const TABS: [Tab, string][] = [['ships', t('ui.hangar.tabs.ships')], ['modules', t('ui.hangar.tabs.modules')], ['trade', t('ui.hangar.tabs.trade')], ['board', t('ui.hangar.tabs.board')], ['notebook', t('ui.hangar.tabs.notebook')], ['simulator', t('ui.hangar.tabs.simulator')], ['log', t('ui.hangar.tabs.log')], ['map', t('ui.hangar.tabs.map')]];
 
 /** El que fa un mòdul, en paraules («+8% velocitat · +12% acceleració»). */
 export function moduleEffect(m: Module | undefined, cls?: string): string {
@@ -456,6 +457,8 @@ export class Hangar {
   private armed: { key: string; at: number } | null = null;
   /** La pintura que s'està provant a la nau que pilotes: es veu, però encara no s'ha pagat. */
   private paintTry: { ship: string; paint: string } | null = null;
+  /** El tracte que s'està fent a la pestanya Canvi (encara no s'ha fet). */
+  private deal: Deal = { give: {}, take: {} };
   /** El que es veia al tauler l'últim cop (estació, pestanya i nau triada): si no canvia, es manté el desplaçament. */
   private view = '';
   /** La nau triada per al simulador (null: la que pilotes). */
@@ -558,7 +561,7 @@ export class Hangar {
     addEventListener('keydown', (e) => {
       if (!this.isOpen || this.converses?.active) return;
       if (e.code === 'Escape' && !this.converses?.blocking) this.host.leave();
-      const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7'].indexOf(e.code);
+      const i = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8'].indexOf(e.code);
       const tabs = this.shownTabs();
       if (i >= 0 && tabs[i]) this.goTab(tabs[i]);
       if (e.code === 'KeyM' && this.shown('map')) this.goTab(this.tab === 'map' ? this.beforeMap : 'map');
@@ -572,6 +575,8 @@ export class Hangar {
    * no torna a desaparèixer (`Season.tabsSeen`, tasca 1144).
    */
   private shown(k: Tab): boolean {
+    // (la taula de canvi, només on n'hi ha)
+    if (k === 'trade') return k === this.tab || this.ready(k);
     return k === this.tab || this.ready(k) || !!this.tp.tabsSeen?.includes(k);
   }
 
@@ -582,6 +587,8 @@ export class Hangar {
       case 'modules':
         // (o, des que l'aigua compta, si l'estació en ven: tasca 1101)
         return tp.modules.length > 0 || tp.fleet.some((n) => n.modules.length > 0) || (tp.next > ECONOMY.storyFreeUntil && shopAt(this.station).length > 0);
+      case 'trade':
+        return tradeOpen(tp, this.station);
       case 'simulator':
         return after2 || Object.keys(tp.simPassed ?? {}).length > 0;
       case 'notebook':
@@ -615,6 +622,7 @@ export class Hangar {
     this.sel = null;
     this.armed = null;
     this.paintTry = null;
+    this.deal = { give: {}, take: {} };
     this.render();
   }
 
@@ -720,6 +728,11 @@ export class Hangar {
   /** Torna a pintar (p. ex. quan s'acaba una conversa de la ràdio). */
   refresh() {
     if (this.isOpen) this.render();
+  }
+
+  /** L'estació de l'hangar obert. */
+  stationId(): string {
+    return this.station;
   }
 
   // ─── Les accions ─────────────────────────────────────────────────────────────
@@ -859,6 +872,7 @@ export class Hangar {
     else $('hgpanel').after(card);
     if (this.tab === 'ships') this.paintShips(box);
     else if (this.tab === 'modules') this.paintModules(box);
+    else if (this.tab === 'trade') this.paintTrade(box);
     else if (this.tab === 'board') this.paintBoard(box);
     else if (this.tab === 'notebook')
       renderNotebook(box, tp, () => this.save(), (node) => {
@@ -1304,6 +1318,70 @@ export class Hangar {
       c.append(a);
       if (poor) c.append(el('p', 'note', t('ui.hangar.upgrades.cantPay')));
     }
+    box.append(c);
+  }
+
+  /**
+   * La taula de canvi (temporada 2): el que porta la nau que pilotes a la bodega, per el que té l'estació. Es va fent
+   * el tracte (− i +, a cada material) i es veu què val; la diferència la paga la reserva, o hi va. Vegeu comerc.ts.
+   */
+  private paintTrade(box: HTMLElement) {
+    const tp = this.tp, st = this.station, ship = activeShip(tp), d = this.deal;
+    const hold = holdOf(ship), cargo = ship.cargo ?? {};
+    const n = (r: Record<string, number>) => Object.values(r).reduce((a, b) => a + b, 0);
+    const after = boxes(ship) - n(d.give) + n(d.take);
+    box.append(el('p', 'hgintro', t('ui.hangar.trade.intro', { at: stationName(st) })));
+    box.append(el('p', 'note', hold ? t('ui.hangar.trade.hold', { n: after, max: hold, ship: shipClassName(ship.cls) }) : t('ui.hangar.trade.noHold', { ship: shipClassName(ship.cls) })));
+    const stock = marketOf(tp, st);
+    const ids = MATERIALS.filter((id) => (cargo[id] ?? 0) > 0 || bidOf(tp, st, id) !== null);
+    const list = el('div', 'hgtrade');
+    for (const id of ids) {
+      const g = d.give[id] ?? 0, k = d.take[id] ?? 0, have = cargo[id] ?? 0;
+      const row = el('div', 'hgtraderow');
+      const name = el('div', 'mat');
+      const dot = el('span', 'dot');
+      dot.style.background = COMERC.colors[id] ?? '#ccc';
+      name.append(dot, el('b', '', t(`ui.hangar.trade.materials.${id}`)));
+      const bid = bidOf(tp, st, id, g), ask = askOf(tp, st, id, k);
+      const s = stock[id];
+      name.append(el('span', 'note', makes(st, id) ? t('ui.hangar.trade.makes') : s === undefined ? t('ui.hangar.trade.notWanted') : t('ui.hangar.trade.stock', { n: Math.floor(s) })));
+      // Dones: el que portes (i et paguen per la caixa següent).
+      const give = el('div', 'side');
+      give.append(
+        button('−', () => { d.give[id] = g - 1; this.render(); }, 'hgbtn small', g <= 0),
+        el('span', 'n', t('ui.hangar.trade.give', { n: g, have })),
+        button('+', () => { d.give[id] = g + 1; this.render(); }, 'hgbtn small', g >= have || bid === null),
+        el('span', 'note', bid === null ? '' : t('ui.hangar.trade.bid', { v: tones(bid, LANG) })),
+      );
+      // Prens: el que té l'estació (i et costa la caixa següent).
+      const take = el('div', 'side');
+      take.append(
+        button('−', () => { d.take[id] = k - 1; this.render(); }, 'hgbtn small', k <= 0),
+        el('span', 'n', t('ui.hangar.trade.take', { n: k })),
+        button('+', () => { d.take[id] = k + 1; this.render(); }, 'hgbtn small', ask === null || after >= hold),
+        el('span', 'note', ask === null ? '' : t('ui.hangar.trade.ask', { v: tones(ask, LANG) })),
+      );
+      row.append(name, give, take);
+      list.append(row);
+    }
+    box.append(list);
+    const v = valueOf(tp, st, d), why = dealProblem(tp, st, ship, d);
+    const c = el('article', 'hgmission available');
+    c.append(el('p', '', t('ui.hangar.trade.sum', { give: tones(v.give, LANG), take: tones(v.take, LANG) })));
+    c.append(el('p', `hgbalance ${v.balance >= 0 ? 'earn' : 'pay'}`, v.balance >= 0 ? t('ui.hangar.trade.earn', { v: tones(v.balance, LANG) }) : t('ui.hangar.trade.pay', { v: tones(-v.balance, LANG) })));
+    const a = el('div', 'hgactions');
+    a.append(
+      button(t('ui.hangar.trade.do'), () => {
+        if (!trade(tp, st, ship, d)) return;
+        this.warning = t('ui.hangar.trade.done', { at: stationName(st) });
+        this.deal = { give: {}, take: {} };
+        this.save();
+        this.render();
+      }, 'hgbtn go2', !!why),
+      button(t('ui.hangar.trade.clear'), () => { this.deal = { give: {}, take: {} }; this.render(); }, 'hgbtn link', !n(d.give) && !n(d.take)),
+    );
+    c.append(a);
+    if (why && why !== 'empty') c.append(el('p', 'note', t(`ui.hangar.trade.problem.${why}`)));
     box.append(c);
   }
 

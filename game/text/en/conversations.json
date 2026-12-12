@@ -267,5 +267,29 @@
       "The crooked stick has character. And the Cormorant flies more with you than with me.",
       "Keep her, {callsign}. But if you touch the winch, I'll know."
     ]
+  },
+  "aqua-first": {
+    "lines": [
+      "Aqua port. Four years, and it still smells of salt.",
+      "Look at it: where the sea was, there are ships stranded. They dig the salt out by the tonne, and they make glass here too.",
+      "There's a trading table on the quay: salt and glass for grain, spare parts, whatever you bring. Not much fits in the Twin.",
+      "With a big ship, it'd be worth coming. We'll think about it."
+    ]
+  },
+  "cantimplora-yours": {
+    "lines": [
+      "Listen. Now that the Dredge isn't blocking the maw, the Canteen doesn't need to circle Dock 7 all day.",
+      "I checked the hold: sixteen containers, and the hose still works. If someone with a good hand flies her, she's worth moving.",
+      "Today you fly the house. Salt, glass, grain: whatever's worth it. But the water in the hose goes to people first."
+    ],
+    "options": [
+      {
+        "text": "I'll look after her.",
+        "lines": [
+          "I know. That's why I'm lending her to you.",
+          "And mind the moorings: she doesn't brake like the Twin. At all."
+        ]
+      }
+    ]
   }
 }

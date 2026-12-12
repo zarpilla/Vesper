@@ -6,6 +6,7 @@
  *
  * Amb `?mission=<id>` es prova una missió sola, sense el viatge.
  */
+import { cargoLoad } from './comerc';
 import './style.css';
 // Primer de tot: el formulari d'informe ha de veure les tecles abans que el joc (i els errors des del principi).
 import { obreInforme, preparaInforme } from './informe';
@@ -533,7 +534,7 @@ class Game {
         return season.done.includes('maw') || season.done.includes('kessel-tower') || state['kesselTower'] === 'down';
       },
       // (remolcar una nau avariada també pesa: tasca 1113)
-      load: () => game.mission?.current?.load ?? (game.towedWreck ? 1.6 : 1),
+      load: () => (game.mission?.current?.load ?? (game.towedWreck ? 1.6 : 1)) * cargoLoad(activeShip(season)),
       missionPrompt: () => game.surfacePrompt(),
       armed: () => !!game.missionDef?.weapons && game.cls.cannons > 0,
       towerFallen: () => state['kesselTower'] === 'down',
@@ -613,6 +614,14 @@ class Game {
       save: saveState,
       fill,
       does: (action) => {
+        // (temporada 2: una nau que et deixen, p. ex. la Cantimplora; et queda a l'estació de la conversa)
+        if (action.startsWith('ship:')) {
+          const cls = action.slice(5);
+          if (!season.fleet.some((x) => x.cls === cls)) newShip(season, cls, this.hangar.stationId());
+          saveSeasonFlag();
+          this.hangar.refresh();
+          return;
+        }
         if (action !== 'patch') return;
         const n = season.fleet.find((x) => x.id === season.patch);
         if (n) (n.patches ??= []).push(Math.floor(Math.random() * 2 ** 31));
@@ -3707,7 +3716,7 @@ class Game {
     if (p.alive && !this.landed && p.speed > 0.5 && !this.atm.inside) {
       // (el turbo i el creuer gasten més per km: anar de pressa costa, tasca 1098)
       const fast = (p.cruising ? ECONOMY.cruise : p.controls.boost ? ECONOMY.boost : 1) * (p.assist || p.cruising ? 1 : FREE_BURN);
-      const k = burn(season, n, p.speed * dt, (this.mission?.current?.load ?? 1) * fast);
+      const k = burn(season, n, p.speed * dt, (this.mission?.current?.load ?? 1) * cargoLoad(n) * fast);
       if (k !== null) {
         if (k === ECONOMY.warn.length - 1) {
           const near = this.nearestStation();
@@ -3785,7 +3794,7 @@ class Game {
     }
     let m = 1;
     if (this.waterOn()) m += MASS.water * (tankOf(season, n) / Math.max(0.1, capacity(season, n)));
-    m += Math.max(0, (this.mission?.current?.load ?? 1) - 1);
+    m += Math.max(0, (this.mission?.current?.load ?? 1) - 1) + (cargoLoad(n) - 1);
     if (this.mission?.cargo) m += MASS.cargo;
     if ((this.tow?.attached && !this.mission?.done) || this.towedWreck) m += MASS.tow * (1 - this.extras.tow);
     p.mass = m;

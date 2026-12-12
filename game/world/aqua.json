@@ -9,6 +9,15 @@
         -1200
       ],
       "radius": 200
+    },
+    "aqua": {
+      "from": "aqua",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "radius": 1500
     }
   },
   "locks": [

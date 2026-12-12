@@ -197,6 +197,8 @@ export interface Season {
   lastFamily?: string | null;
   /** Els encàrrecs del dia escrits (game/daily) que has fet, i quin dia va ser l'últim cop. */
   dailyDone?: Record<string, string>;
+  /** La taula de canvi (temporada 2): les existències de cada estació i quan es van refer (ms; vegeu comerc.ts). */
+  markets?: Record<string, { stock: Record<string, number>; at: number }>;
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */
