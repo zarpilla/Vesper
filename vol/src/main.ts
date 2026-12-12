@@ -30,6 +30,7 @@ import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Mover, Choice, Slot } from './mission';
 import { loadModels, release } from './models';
 import { Pilot } from './pilot';
+import { gridable, segmentHit } from './camgrid';
 import { MISSIONS, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, theStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass, bestTimes } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
@@ -4882,11 +4883,8 @@ class Game {
         close.push(m);
         if (!sphereSeg(ship, cam, this.camSphere.center, this.camSphere.radius)) continue;
         for (const back of [false, true]) {
-          if (back) this.camRay.set(cam, dir.clone().negate());
-          else this.camRay.set(ship, dir);
-          this.camRay.far = len;
-          const hit = this.camRay.intersectObject(m, false)[0];
-          if (hit) near = Math.min(near, back ? len - hit.distance : hit.distance);
+          const hit = this.camHit(m, back ? cam : ship, back ? dir.clone().negate() : dir, len);
+          if (hit !== null) near = Math.min(near, back ? len - hit : hit);
         }
       }
     }
@@ -4897,18 +4895,28 @@ class Game {
     if (close.length)
       for (let pass = 0; pass < 2; pass++)
         for (const d of Game.CAM_DIRS) {
-          this.camRay.set(cam, d);
-          this.camRay.far = Game.CAM_CLEAR;
-          const hit = this.camRay.intersectObjects(close, false)[0];
-          if (!hit) continue;
-          min = Math.min(min, hit.distance);
-          if (pass === 0) cam.addScaledVector(d, -(Game.CAM_CLEAR - hit.distance) * 0.5);
+          let hit: number | null = null;
+          for (const m of close) {
+            const h = this.camHit(m, cam, d, Game.CAM_CLEAR);
+            if (h !== null && (hit === null || h < hit)) hit = h;
+          }
+          if (hit === null) continue;
+          min = Math.min(min, hit);
+          if (pass === 0) cam.addScaledVector(d, -(Game.CAM_CLEAR - hit) * 0.5);
         }
     const want = min < 1 ? 0.08 : 0.5;
     if (this.camera.near !== want) {
       this.camera.near = want;
       this.camera.updateProjectionMatrix();
     }
+  }
+
+  /** On toca una paret el segment (per a la càmera): amb la graella de camgrid.ts, que és molt més ràpida. */
+  private camHit(m: THREE.Mesh, from: THREE.Vector3, dir: THREE.Vector3, far: number): number | null {
+    if (gridable(m)) return segmentHit(m, from, dir, far);
+    this.camRay.set(from, dir);
+    this.camRay.far = far;
+    return this.camRay.intersectObject(m, false)[0]?.distance ?? null;
   }
 
   /** Les direccions on es mira si la càmera té una paret a tocar, i fins on (m). */

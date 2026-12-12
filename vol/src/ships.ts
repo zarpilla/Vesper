@@ -677,8 +677,11 @@ export class Ship {
       this.assistOn = Math.min(1, this.assistOn + dt / ASSIST_RAMP);
       const grip = (((s.grip ?? GRIP) * (this.boosting ? s.boostGrip ?? 1 : 1)) / m) * Math.max(0.05, this.assistOn ** 2);
       const f = fwd.multiplyScalar(this.speed);
-      if (sx) f.addScaledVector(RIGHT.clone().applyQuaternion(this.obj.quaternion), sx * STRAFE_SPEED);
-      if (sy) f.addScaledVector(UP.clone().applyQuaternion(this.obj.quaternion), sy * STRAFE_SPEED);
+      // (els propulsors de costat, amb el mateix fre que el motor: arribant a una plataforma, el raig baixa el sostre a
+      // pocs m/s, i lliscar-hi de costat a 22 feia anar l'aterratge a batzegades)
+      const side = Math.min(STRAFE_SPEED, s.maxSpeed * this.limit * 0.5);
+      if (sx) f.addScaledVector(RIGHT.clone().applyQuaternion(this.obj.quaternion), sx * side);
+      if (sy) f.addScaledVector(UP.clone().applyQuaternion(this.obj.quaternion), sy * side);
       this.vel.lerp(f, 1 - Math.exp(-dt * grip));
     }
     this.obj.position.addScaledVector(this.vel, dt);
