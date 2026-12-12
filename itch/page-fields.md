@@ -3,6 +3,7 @@
 Material de la pàgina d'itch.io de Vesper, amb el mateix patró que Zero Sum (`jocs-benne/games/suma-zero/itch/`).
 El ZIP es fa amb `npm run build:itch` (a `vesper/` o a `vesper/vol/`) i surt a `itch/releases/vesper-itch.zip`
 (no és al repo): regenera'l just abans de pujar-lo.
+Fes-lo sempre des de `main`, que és el que hi ha publicat a la web: el ZIP es fa amb el que hi ha a la carpeta, sigui quina sigui la branca.
 
 | Field | Value |
 |---|---|
