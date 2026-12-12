@@ -19,7 +19,9 @@
     "sting": "Fibló",
     "pause": "Pausa",
     "strafe": "Propulsors de costat",
-    "flight": "Mode de vol (assistit o lliure)"
+    "flight": "Mode de vol (assistit o lliure)",
+    "gas": "Gas: arrossega amunt per accelerar i avall per frenar",
+    "gasShort": "Gas"
   },
   "rotate": {
     "title": "Gira el mòbil",

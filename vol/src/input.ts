@@ -73,9 +73,16 @@ export class Input {
   private readonly strafePad = { id: -1, x: 0, y: 0 };
   private strafeKnob: HTMLElement | null = null;
   private padPrev: boolean[] = [];
+  /** La palanca del gas (tàctil) i el que s'hi omple. */
+  private gasEl: HTMLElement | null = null;
+  private gasFill: HTMLElement | null = null;
+  private gasShown = -1;
 
-  constructor(el: HTMLElement, touch: { base: HTMLElement; knob: HTMLElement; boost: HTMLElement; act: HTMLElement; cruise: HTMLElement; map: HTMLElement; sting?: HTMLElement; strafe?: HTMLElement; strafeKnob?: HTMLElement; flight?: HTMLElement }) {
-    if (this.device === 'touch') document.body.classList.add('touch');
+  constructor(el: HTMLElement, touch: { base: HTMLElement; knob: HTMLElement; boost: HTMLElement; act: HTMLElement; cruise: HTMLElement; map: HTMLElement; sting?: HTMLElement; strafe?: HTMLElement; strafeKnob?: HTMLElement; flight?: HTMLElement; gas?: HTMLElement; gasFill?: HTMLElement }) {
+    if (this.device === 'touch') {
+      document.body.classList.add('touch');
+      this.throttle = 0.75; // (el que hi havia quan el gas tàctil anava sol)
+    }
     addEventListener('keydown', (e) => {
       if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
       if (!e.repeat) this.edges.add(e.code);
@@ -182,6 +189,40 @@ export class Input {
       pad.addEventListener('pointerup', off);
       pad.addEventListener('pointercancel', off);
     }
+    // El gas, a la tàctil: una palanca a la dreta. S'arrossega amunt (més gas) o avall (menys, fins a aturar-se), i es
+    // queda on la deixes, com la roda del ratolí.
+    const gas = touch.gas;
+    this.gasFill = touch.gasFill ?? null;
+    this.gasEl = gas ?? null;
+    if (gas) {
+      let id = -1;
+      const at = (e: PointerEvent) => {
+        const r = gas.getBoundingClientRect();
+        this.throttle = clamp(1 - (e.clientY - r.top) / r.height, 0, 1);
+        if (this.throttle < 0.04) this.throttle = 0;
+      };
+      gas.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        id = e.pointerId;
+        gas.classList.add('on');
+        at(e);
+        try {
+          gas.setPointerCapture(e.pointerId);
+        } catch {
+          /* res */
+        }
+      });
+      gas.addEventListener('pointermove', (e) => {
+        if (e.pointerId === id) at(e);
+      });
+      const off = (e: PointerEvent) => {
+        if (e.pointerId !== id) return;
+        id = -1;
+        gas.classList.remove('on');
+      };
+      gas.addEventListener('pointerup', off);
+      gas.addEventListener('pointercancel', off);
+    }
     tap(touch.map, 'touch-mapa');
     const hold = (b: HTMLElement, key: 'boost' | 'interact' | 'fire') => {
       b.addEventListener('pointerdown', (e) => {
@@ -283,7 +324,6 @@ export class Input {
     if (this.device === 'touch') {
       f.yaw += this.stick.x;
       f.pitch -= this.stick.y;
-      f.throttle = 0.75;
       f.boost ||= this.touchBtn.boost;
       sx += this.strafePad.x;
       sy -= this.strafePad.y;
@@ -292,7 +332,12 @@ export class Input {
       f.fire ||= this.touchBtn.fire;
     }
 
-    f.throttle = this.device === 'touch' ? f.throttle : this.throttle;
+    f.throttle = this.throttle;
+    if (this.gasFill && Math.abs(this.throttle - this.gasShown) > 0.005) {
+      this.gasShown = this.throttle;
+      this.gasFill.style.height = `${Math.round(this.throttle * 100)}%`;
+      this.gasEl?.setAttribute('aria-valuenow', String(Math.round(this.throttle * 100)));
+    }
     if (this.invert) f.pitch = -f.pitch;
     f.pitch = clamp(f.pitch);
     f.yaw = clamp(f.yaw);

@@ -19,7 +19,9 @@
     "sting": "Sting",
     "pause": "Pause",
     "strafe": "Side thrusters",
-    "flight": "Flight mode (assisted or free)"
+    "flight": "Flight mode (assisted or free)",
+    "gas": "Throttle: drag up to speed up, down to slow down",
+    "gasShort": "Gas"
   },
   "rotate": {
     "title": "Turn your phone",

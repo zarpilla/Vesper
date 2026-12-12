@@ -491,7 +491,7 @@ class Game {
     };
     this.weapons = new Weapons(this.world.scene);
     this.effects = new Effects(this.world.scene);
-    this.input = new Input($('game'), { base: $('tbase'), knob: $('tknob'), boost: $('tboost'), act: $('tact'), cruise: $('tcruise'), map: $('tmap'), sting: $('tsting'), strafe: $('tstrafe'), strafeKnob: $('tsknob'), flight: $('tflight') });
+    this.input = new Input($('game'), { base: $('tbase'), knob: $('tknob'), boost: $('tboost'), act: $('tact'), cruise: $('tcruise'), map: $('tmap'), sting: $('tsting'), strafe: $('tstrafe'), strafeKnob: $('tsknob'), flight: $('tflight'), gas: $('tgas'), gasFill: $('tgasfill') });
 
     for (const lh of this.lighthouses) {
       this.world.scene.add(lh.group);
@@ -3806,7 +3806,7 @@ class Game {
 
   /**
    * A la primera missió, els controls s'ensenyen volant: primer girar (fins que has girat una estona) i després el gas
-   * (fins que l'has canviat). Només quan no hi ha cap altre avís; a la pantalla tàctil el gas va sol, i no cal.
+   * (fins que l'has canviat). Només quan no hi ha cap altre avís; a la pantalla tàctil, el gas és la palanca de la dreta.
    */
   private lessonText(dt: number): string | null {
     const def = this.missionDef;
@@ -3821,7 +3821,6 @@ class Game {
       if (Math.abs(p.controls.yaw) + Math.abs(p.controls.pitch) > 0.2) l.steer += dt;
       return t(`ui.game.lesson.steer.${device}`);
     }
-    if (device === 'touch') l.done = true;
     if (l.gas0 < 0) l.gas0 = this.input.throttle;
     if (Math.abs(this.input.throttle - l.gas0) > 0.15) l.done = true;
     return l.done ? null : t(`ui.game.lesson.gas.${device}`);
