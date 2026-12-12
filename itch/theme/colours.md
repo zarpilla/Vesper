@@ -4,9 +4,9 @@ Els colors són els del joc (`vol/src/style.css`).
 
 | Camp d'itch | Valor |
 |---|---|
-| Background | `#07051a` (--bg) |
+| BG (Background) | `#07051a` (--bg) |
 | Background image | `embed-bg.png`, sense repetir, centrada a dalt |
-| Inner column background | `#120e2b` |
+| BG2 (Inner column background) | `#120e2b` |
 | Text | `#ece8f6` (--ink) |
 | Link | `#7ef0d0` (--light) |
 | Button | `#7ef0d0`, text del botó `#07051a` |

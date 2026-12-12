@@ -27,9 +27,9 @@ Fes-lo sempre des de `main`, que és el que hi ha publicat a la web: el ZIP es f
 | Multiplayer | None |
 | AI generation disclosure | Yes (code with Claude; see the end of the description) |
 | Description | Paste description.html in the editor's HTML view |
-| Cover image | cover.png (882 × 700, la proporció de 630 × 500) |
-| Screenshots | screenshots/01 … 06, in this order |
-| Theme | theme/banner.png as the banner; theme/embed-bg.png as the background behind the game; colours in theme/colours.md |
+| Cover image | cover.png (1260 × 1000, el doble de 630 × 500) |
+| Screenshots | screenshots/01 … 08 (1920 × 1080), in this order |
+| Theme | theme/banner.png (1920 × 440) as the banner; theme/embed-bg.png (1920 × 1080) as the page background; colours in theme/colours.md |
 | Visibility | Draft first, play it inside the page, then Public |
 
 Donation message: It's free. The air should be too.
@@ -40,11 +40,12 @@ Launch post: devlog-launch.html, with devlog-cover.png.
 
 ## Abans de publicar
 
-- [ ] Tasca 1093: que algú que no hi ha jugat mai faci la primera sessió (fins a la missió 3).
+- [x] Tasca 1093: hi ha jugat una persona que no hi havia jugat mai (2026-12-12).
 - [ ] Pujar el ZIP com a esborrany i jugar-hi **dins la pàgina d'itch** (Chrome i Firefox, si es pot Safari): la partida
       es desa en tornar-hi, el ratolí apunta bé dins el marc, el comandament funciona i la pantalla completa va.
 - [ ] Enviar un informe de prova des d'itch («Report a bug or an idea») i comprovar que arriba al panell.
-- [ ] Dins la pàgina d'itch, entrar al compte amb un correu i obrir la mateixa partida a malaherbasoft.cat/vesper/ (el panell i la
-      ruta `/api/save/` de nginx han d'estar desplegats abans).
+- [ ] Dins la pàgina d'itch, entrar al compte amb un correu i obrir la mateixa partida a malaherbasoft.cat/vesper/ (el panell i
+      la ruta `/api/save/` de nginx ja hi són).
 - [ ] Comprovar al panell que les estadístiques d'aquesta partida surten amb origen `itch`.
-- [ ] Decidir si la web (malaherbasoft.cat/vesper/, ara «properament» i noindex) enllaça a itch el dia del llançament.
+
+La web ja és pública (malaherbasoft.cat/vesper/, 2026-12-12).
