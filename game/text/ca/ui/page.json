@@ -21,6 +21,11 @@
     "strafe": "Propulsors de costat",
     "flight": "Mode de vol (assistit o lliure)"
   },
+  "rotate": {
+    "title": "Gira el mòbil",
+    "text": "Vesper es juga amb el mòbil apaïsat.",
+    "fullscreen": "Pantalla completa"
+  },
   "menu": {
     "title": "Vesper",
     "log": "Diari de missions",

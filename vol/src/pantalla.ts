@@ -77,3 +77,31 @@ export function enSortir(fn: () => void) {
   document.addEventListener('fullscreenchange', canvi);
   document.addEventListener('webkitfullscreenchange', canvi);
 }
+
+/** Un mòbil o una tauleta: es juga amb el dit (cap ratolí ni ratolí tàctil). */
+export const tactil = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
+const vertical = matchMedia('(orientation: portrait)');
+
+/**
+ * Al mòbil es vola apaïsat i a pantalla completa (amb les barres del navegador, apaïsat, gairebé no queda pantalla):
+ *  - En ple vol (o a la pausa), un toc torna a demanar la pantalla completa si no s'hi és (p. ex. si se n'ha sortit, o si
+ *    s'ha començat a volar per un altre camí que no és «Vola»); `pantallaCompleta` també hi bloqueja l'apaïsat.
+ *  - Si el mòbil és dret en ple vol, el joc es posa en pausa i surt l'avís «Gira el mòbil» (#gira, a style.css), amb un
+ *    botó de pantalla completa si n'hi ha (Android: en entrar-hi, gira sol). A l'iPhone només es pot girar a mà.
+ */
+export function preparaMobil(o: { volant: () => boolean; enPausa: () => boolean; pausa: () => void }) {
+  if (!tactil) return;
+  document.body.classList.add('mobil');
+  const toca = () => {
+    if (o.volant() || o.enPausa()) pantallaCompleta();
+  };
+  document.getElementById('game')!.addEventListener('pointerdown', toca, { capture: true });
+  const boto = document.getElementById('giracompleta')!;
+  boto.addEventListener('click', toca);
+  const mira = () => {
+    if (vertical.matches && o.volant()) o.pausa();
+    boto.classList.toggle('hidden', !disponible() || dins());
+  };
+  vertical.addEventListener('change', mira);
+  setInterval(mira, 400); // (començar a volar amb el mòbil dret no és cap canvi d'orientació)
+}

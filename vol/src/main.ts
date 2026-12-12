@@ -57,7 +57,7 @@ import { Locks, migrateLocks } from './panys';
 import { LEVELS, quality } from './quality';
 import type { QualityMode } from './quality';
 import { solveThreads, threadLines } from './fils';
-import { acabaDeSortir, dins, disponible, enSortir, pantallaCompleta } from './pantalla';
+import { acabaDeSortir, dins, disponible, enSortir, pantallaCompleta, preparaMobil } from './pantalla';
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
@@ -644,6 +644,9 @@ class Game {
       this.bannerFins = this.now + 1.4;
     }, true);
     addEventListener('resize', () => this.resize());
+    // (en girar el mòbil, alguns navegadors donen la mida nova una mica més tard)
+    addEventListener('orientationchange', () => setTimeout(() => this.resize(), 300));
+    visualViewport?.addEventListener('resize', () => this.resize());
     this.resize();
     requestAnimationFrame(() => this.frame());
   }
@@ -2061,6 +2064,12 @@ class Game {
     $('fullscreen').addEventListener('click', () => {
       pantallaCompleta();
       $('fullscreen').classList.add('hidden');
+    });
+    // Al mòbil: apaïsat i a pantalla completa (vegeu pantalla.ts)
+    preparaMobil({
+      volant: () => this.state === 'game' && !this.hangar.isOpen,
+      enPausa: () => this.state === 'pause',
+      pausa: () => this.togglePause(),
     });
     // Si se surt de la pantalla completa en ple vol (Esc, a Firefox i Safari), es fa la pausa.
     enSortir(() => {

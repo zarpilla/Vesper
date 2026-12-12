@@ -65,7 +65,8 @@ export class Input {
     localStorage.setItem('vesper.view', this.view);
   }
   throttle = 0.6;
-  device: Device = 'keyboard';
+  /** Al mòbil i a la tauleta, el tàctil des del principi (abans del primer toc, els consells ja parlen de botons). */
+  device: Device = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches ? 'touch' : 'keyboard';
   private readonly stick = { id: -1, ox: 0, oy: 0, x: 0, y: 0 };
   private readonly touchBtn = { boost: false, interact: false, fire: false };
   /** La creu dels propulsors de costat (tàctil): el dit que l'arrossega i on és (-1..1). */
@@ -74,6 +75,7 @@ export class Input {
   private padPrev: boolean[] = [];
 
   constructor(el: HTMLElement, touch: { base: HTMLElement; knob: HTMLElement; boost: HTMLElement; act: HTMLElement; cruise: HTMLElement; map: HTMLElement; sting?: HTMLElement; strafe?: HTMLElement; strafeKnob?: HTMLElement; flight?: HTMLElement }) {
+    if (this.device === 'touch') document.body.classList.add('touch');
     addEventListener('keydown', (e) => {
       if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
       if (!e.repeat) this.edges.add(e.code);

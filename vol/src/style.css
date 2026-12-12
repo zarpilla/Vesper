@@ -153,13 +153,19 @@ body.touch #prompt { top: auto; bottom: 30px; }
 #tknob { position: absolute; left: 30px; top: 30px; width: 50px; height: 50px; border-radius: 50%; background: rgba(126, 240, 208, 0.35); }
 #touch button { position: absolute; border-radius: 50%; border: 2px solid rgba(236, 232, 246, 0.4); background: rgba(21, 17, 42, 0.55); color: var(--ink); font: 700 14px var(--display); touch-action: none; }
 #touch button.on { background: rgba(126, 240, 208, 0.35); }
-#tboost { right: 26px; bottom: 30px; width: 86px; height: 86px; }
-#tact { right: 126px; bottom: 26px; width: 72px; height: 72px; }
-#tcruise { right: 36px; bottom: 132px; width: 62px; height: 62px; font-size: 12px; }
-#tmap { right: 16px; top: 16px; width: 54px; height: 54px; font-size: 12px; }
-#tpause { right: 16px; top: 50%; width: 44px; height: 44px; }
-/* Els propulsors de costat (vegeu vol-mode.ts): una creu que s'arrossega, a sobre del creuer; només quan serveix. */
-#tstrafe { position: absolute; right: 20px; bottom: 210px; width: 96px; height: 96px; border-radius: 50%; border: 2px solid rgba(236, 232, 246, 0.3); background: rgba(21, 17, 42, 0.45); touch-action: none; }
+/* Els botons, pensats per al mòbil apaïsat (uns 360–430 px d'alt): a dalt a la dreta, en fila, el mapa, la pausa i el
+   mode de vol; a baix a la dreta, el turbo (al racó, sota el polze), «Activa» i el fibló a la seva esquerra, el creuer a
+   sobre del turbo, i els propulsors de costat més a l'esquerra. Cap no en trepitja cap altre, i tots s'aparten del
+   retall de la càmera (safe-area). La meitat esquerra de la pantalla és per a la palanca. */
+#touch { --r: max(12px, env(safe-area-inset-right)); --b: max(12px, env(safe-area-inset-bottom)); --t: max(12px, env(safe-area-inset-top)); }
+#tboost { right: calc(var(--r) + 6px); bottom: calc(var(--b) + 6px); width: 84px; height: 84px; }
+#tact { right: calc(var(--r) + 104px); bottom: var(--b); width: 68px; height: 68px; }
+#tsting { right: calc(var(--r) + 108px); bottom: calc(var(--b) + 80px); width: 60px; height: 60px; font-size: 12px; }
+#tcruise { right: calc(var(--r) + 18px); bottom: calc(var(--b) + 104px); width: 60px; height: 60px; font-size: 12px; }
+#tmap { right: var(--r); top: var(--t); width: 52px; height: 52px; font-size: 12px; }
+#tpause { right: calc(var(--r) + 64px); top: calc(var(--t) + 4px); width: 44px; height: 44px; }
+/* Els propulsors de costat (vegeu vol-mode.ts): una creu que s'arrossega, a l'esquerra d'«Activa»; només quan serveix. */
+#tstrafe { position: absolute; right: calc(var(--r) + 186px); bottom: var(--b); width: 96px; height: 96px; border-radius: 50%; border: 2px solid rgba(236, 232, 246, 0.3); background: rgba(21, 17, 42, 0.45); touch-action: none; }
 #tstrafe.hidden { display: none; }
 #tstrafe i { position: absolute; width: 0; height: 0; border: 7px solid transparent; }
 #tstrafe .u { left: 41px; top: 4px; border-bottom-color: rgba(236, 232, 246, 0.55); }
@@ -169,7 +175,7 @@ body.touch #prompt { top: auto; bottom: 30px; }
 #tsknob { position: absolute; left: 30px; top: 30px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 184, 107, 0.4); pointer-events: none; }
 #tstrafe.on #tsknob { background: rgba(255, 184, 107, 0.7); }
 /* El mode de vol, a la tàctil: un toc i canvia (assistit o lliure). */
-#touch #tflight { right: 16px; top: 80px; width: auto; min-width: 54px; height: 30px; padding: 0 10px; border-radius: 15px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+#touch #tflight { right: calc(var(--r) + 120px); top: calc(var(--t) + 11px); width: auto; min-width: 54px; height: 30px; padding: 0 10px; border-radius: 15px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
 #touch #tflight.free { border-color: #ffb86b; color: #ffb86b; }
 
 /* Menús */
@@ -447,7 +453,6 @@ body.mapopen #hud { visibility: hidden; }
 #logmenu summary { cursor: pointer; color: var(--light); font-weight: 600; }
 #log { max-height: 46vh; overflow-y: auto; padding-right: 6px; }
 #log .hglist { grid-template-columns: 1fr 1fr; }
-#tsting { right: 116px; bottom: 112px; width: 64px; height: 64px; font-size: 12px; }
 @media (max-width: 760px) {
   .hgbody { grid-template-columns: 1fr; overflow-y: auto; }
   .hgship { min-height: 420px; }
@@ -624,4 +629,27 @@ body.presenting #hud, body.presenting #radio { visibility: hidden; }
 .hgpaint:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+/* ─── Al mòbil (vegeu pantalla.ts) ─── */
+/* Gira el mòbil: en ple vol amb el mòbil dret, a sobre de tot (el joc s'ha posat en pausa). */
+#gira { display: none; position: fixed; inset: 0; z-index: 60; place-items: center; padding: 24px; background: rgba(7, 5, 26, 0.94); text-align: center; }
+#gira .card { max-width: 320px; }
+#gira h2 { font: 700 28px/1.1 var(--display); color: var(--light); margin: 18px 0 8px; }
+#gira p { color: var(--muted); margin: 0 0 20px; }
+#gira .ico { width: 56px; height: 92px; margin: 0 auto; border: 3px solid var(--ink); border-radius: 10px; animation: gira 2.4s ease-in-out infinite; }
+@keyframes gira { 0%, 25% { transform: rotate(0); } 55%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) {
+  body.mobil #hud:not(.hidden) ~ #gira { display: grid; }
+}
+/* Apaïsat i baixet (un mòbil): el HUD més petit, perquè quedi pantalla per volar. */
+@media (max-height: 500px) {
+  body.touch #crew { display: none; }
+  body.touch #obj { max-width: min(330px, 40vw); padding: 5px 10px; font-size: 12.5px; line-height: 1.35; }
+  body.touch #obj .mt { font-size: 15px; }
+  body.touch #stats { transform: scale(0.8); transform-origin: left bottom; }
+  body.touch #radar { width: 96px; height: 96px; bottom: 104px; }
+  body.touch #prompt { bottom: 14px; max-width: calc(100vw - 520px); font-size: 15px; padding: 6px 12px; white-space: normal; }
+  body.touch:has(#radio:not(.hidden)) #prompt { bottom: 96px; }
+  body.touch #radio { top: auto; bottom: 12px; width: min(400px, calc(100vw - 520px)); padding: 6px 10px; font-size: 13px; }
 }

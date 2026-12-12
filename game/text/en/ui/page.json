@@ -21,6 +21,11 @@
     "strafe": "Side thrusters",
     "flight": "Flight mode (assisted or free)"
   },
+  "rotate": {
+    "title": "Turn your phone",
+    "text": "Vesper is played with the phone sideways.",
+    "fullscreen": "Full screen"
+  },
   "menu": {
     "title": "Vesper",
     "log": "Mission log",
