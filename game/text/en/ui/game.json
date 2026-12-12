@@ -197,6 +197,7 @@
   },
   "hose": {
     "docked": "Coupled: passing air… {pct}%",
+    "dockedAction": "Coupled: {action}… {pct}%",
     "approach": "Hose: {m} m · speed {v}{relative} (you need less than {vmax}) · {align}",
     "relative": " relative to the Canteen",
     "aligned": "well lined up",

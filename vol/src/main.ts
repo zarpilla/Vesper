@@ -4924,7 +4924,11 @@ class Game {
         p.vel.copy(m.ship.vel);
         p.speed = m.ship.speed;
         p.obj.updateMatrixWorld();
-        if (ac?.dock === nameText) warning = t('ui.game.hose.docked', { pct: Math.min(100, Math.round((m.attached / (ac.seconds ?? 3)) * 100)) });
+        if (ac?.dock === nameText) {
+          // (el que es passa: el text de la fase, si en té; si no, l'aire de la temporada 1)
+          const pct = Math.min(100, Math.round((m.attached / (ac.seconds ?? 3)) * 100)), act = this.mission?.current?.actionText;
+          warning = act ? t('ui.game.hose.dockedAction', { action: t(act), pct }) : t('ui.game.hose.docked', { pct });
+        }
         // (la mànega de repostatge de la Cantimplora omple el dipòsit, de franc; al simulador, no: tasca 1096)
         if (nameText === 'cantimplora' && !this.sim && !TEST) {
           const n = activeShip(season);

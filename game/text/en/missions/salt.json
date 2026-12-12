@@ -10,6 +10,9 @@
     "climb": "Climb back to space with the salt",
     "dock": "Dock with the Canteen's hose"
   },
+  "actions": {
+    "dock": "passing the salt over"
+  },
   "radio": {
     "iri-sa-call": "{callsign}, we're in orbit round Aqua with the Canteen. Come in a small ship: today we go down.",
     "iri-sa-hello": "The Canteen doesn't land, least of all here. You go down. We'll circle and wait for you.",

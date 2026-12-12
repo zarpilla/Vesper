@@ -10,6 +10,9 @@
     "climb": "Puja a l'espai amb la sal",
     "dock": "Acobla't a la mànega de la Cantimplora"
   },
+  "actions": {
+    "dock": "passa la sal"
+  },
   "radio": {
     "iri-sa-call": "{callsign}, som a l'òrbita d'Aqua amb la Cantimplora. Vine amb una nau petita: avui es baixa.",
     "iri-sa-hello": "La Cantimplora no aterra, i menys aquí. Baixes tu. Nosaltres fem voltes i t'esperem.",

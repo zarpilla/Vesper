@@ -197,6 +197,7 @@
   },
   "hose": {
     "docked": "Acoblada: passa l'aire… {pct}%",
+    "dockedAction": "Acoblada: {action}… {pct}%",
     "approach": "Mànega: {m} m · velocitat {v}{relative} (cal menys de {vmax}) · {align}",
     "relative": " respecte a la Cantimplora",
     "aligned": "ben encarada",
