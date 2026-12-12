@@ -46,6 +46,8 @@ export interface AtmosphereHost {
   readonly tripPlace: string | null;
   /** Com és la lluna: amb núvols (true), seca (false), o la de sempre (null: `?clouds=0` la fa seca). */
   weather(): boolean | null;
+  /** D'on s'arriba, si la missió ho diu (la draga de sal és lluny del port). */
+  arrival(): { from: [number, number, number]; look: string } | null;
   /** El pes de la càrrega (1, sense). */
   load(): number;
   /** El que diu la missió a la superfície (p. ex. «Descarreguen l'aigua · 40%»), o null. */
@@ -245,6 +247,7 @@ export class Atmosphere {
     this.fx ??= new Effects(this.sup.scene);
     this.weapons.clear();
     this.sup.scene.add(p.obj);
+    this.sup.arrival = this.h.arrival();
     this.sup.enter(p);
     this.plasma.visible = false;
     this.state = 'inside';
@@ -259,9 +262,10 @@ export class Atmosphere {
     document.getElementById('radar')?.classList.add('hidden');
   }
 
-  /** A la superfície, aterrada a la plataforma de la vila (en tornar a l'hangar de la vila d'una partida desada). */
-  enterOnPad() {
+  /** A la superfície de `planet`, aterrada a la plataforma de l'estació (en tornar a l'hangar d'una partida desada). */
+  enterOnPad(planet: string) {
     const p = this.h.player;
+    this.current = planet;
     this.enter();
     this.sup!.placeOnPad(p);
     this.targetOutside = 0;

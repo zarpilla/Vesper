@@ -37,11 +37,61 @@
     {
       "role": "pilot",
       "bot": null
+    },
+    {
+      "role": "helper",
+      "bot": "iri"
     }
   ],
   "respawn": "fira-outside",
-  "difficulty": 2,
+  "difficulty": 3,
   "phases": [
+    {
+      "id": "rocks",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "salt-iron-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 15,
+          "radio": [
+            "vet-si-toll"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "zone": "salt-iron-rocks",
+            "who": "player"
+          },
+          "radio": [
+            "iri-si-rocks"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "hull": 0.2
+      },
+      "onFail": {
+        "radio": [
+          "iri-si-hurt"
+        ],
+        "backTo": "rocks"
+      },
+      "respawn": "fira-outside",
+      "doneWhen": {
+        "zone": "salt-iron-through",
+        "who": "player"
+      }
+    },
     {
       "id": "wide",
       "waves": [
@@ -56,14 +106,7 @@
       ],
       "during": [
         {
-          "at": 15,
-          "radio": [
-            "vet-si-toll"
-          ],
-          "once": true
-        },
-        {
-          "at": 45,
+          "at": 3,
           "radio": [
             "vet-si-ring"
           ],
@@ -73,7 +116,9 @@
       "doneWhen": {
         "zone": "rovell-wide",
         "who": "player"
-      }
+      },
+      "retreatAll": true,
+      "respawn": "salt-iron-through"
     },
     {
       "id": "route",
@@ -97,7 +142,8 @@
         "zone": "station-near",
         "who": "player"
       },
-      "end": true
+      "end": true,
+      "respawn": "rovell-wide"
     }
   ],
   "onEnd": [
@@ -107,6 +153,11 @@
         "juana-si-salt",
         "iri-si-done"
       ]
+    },
+    {
+      "unload": {
+        "salt": 3
+      }
     },
     {
       "give": {

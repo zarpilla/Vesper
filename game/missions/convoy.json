@@ -41,7 +41,7 @@
           "ship": "mule",
           "team": "junta",
           "route": "convoy-run",
-          "throttle": 0.5,
+          "throttle": 0.72,
           "pilot": "bru"
         },
         {
@@ -49,14 +49,18 @@
           "ship": "mule",
           "team": "junta",
           "route": "convoy-run",
-          "throttle": 0.47
+          "throttle": 0.72,
+          "gap": 90,
+          "side": 45
         },
         {
           "id": "mule3",
           "ship": "mule",
           "team": "junta",
           "route": "convoy-run",
-          "throttle": 0.44
+          "throttle": 0.72,
+          "gap": 180,
+          "side": -45
         }
       ],
       "waves": [
@@ -69,7 +73,7 @@
           "attitude": "patrol"
         },
         {
-          "at": 40,
+          "at": 30,
           "ships": {
             "guard": 1
           },
@@ -86,21 +90,21 @@
           "once": true
         },
         {
-          "at": 35,
+          "at": 25,
           "radio": [
             "toll-cv-stop"
           ],
           "once": true
         },
         {
-          "at": 42,
+          "at": 32,
           "radio": [
             "vet-cv-more"
           ],
           "once": true
         },
         {
-          "at": 75,
+          "at": 52,
           "radio": [
             "bru-cv-slow"
           ],
@@ -135,6 +139,245 @@
           },
           {
             "arrived": "mule2"
+          },
+          {
+            "arrived": "mule3"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "toll-cv-split",
+            "bru-cv-split"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "retreatAll": true,
+      "movers": [
+        {
+          "id": "mule1",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.72,
+          "pilot": "bru",
+          "keep": true
+        },
+        {
+          "id": "mule2",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.72,
+          "gap": 90,
+          "side": 45,
+          "keep": true
+        },
+        {
+          "id": "mule3",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.72,
+          "gap": 180,
+          "side": -45,
+          "keep": true
+        }
+      ],
+      "respawn": "convoy-mid",
+      "choice": {
+        "options": [
+          {
+            "setState": {
+              "convoy": "seeds"
+            },
+            "goTo": "seeds"
+          },
+          {
+            "setState": {
+              "convoy": "filters"
+            },
+            "goTo": "filters"
+          }
+        ]
+      }
+    },
+    {
+      "id": "seeds",
+      "movers": [
+        {
+          "id": "mule1",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.72,
+          "pilot": "bru",
+          "keep": true
+        },
+        {
+          "id": "mule2",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.72,
+          "gap": 90,
+          "side": 45,
+          "keep": true
+        },
+        {
+          "id": "mule3",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-turn",
+          "throttle": 0.6,
+          "gap": 180,
+          "side": -45,
+          "keep": true
+        }
+      ],
+      "respawn": "convoy-mid",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "convoy-chase",
+          "attitude": "patrol"
+        },
+        {
+          "at": 4,
+          "ships": {
+            "guard-chaser": 1
+          },
+          "from": "convoy-customs",
+          "attitude": "attack"
+        }
+      ],
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "bru-cv-seeds"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "spotted": "mule1"
+          },
+          {
+            "spotted": "mule2"
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "toll-cv-caught",
+          "vet-cv-again"
+        ],
+        "backTo": "seeds"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "arrived": "mule1"
+          },
+          {
+            "arrived": "mule2"
+          }
+        ]
+      },
+      "end": true
+    },
+    {
+      "id": "filters",
+      "movers": [
+        {
+          "id": "mule1",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.72,
+          "pilot": "bru",
+          "keep": true
+        },
+        {
+          "id": "mule3",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.72,
+          "gap": 180,
+          "side": -45,
+          "keep": true
+        },
+        {
+          "id": "mule2",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-turn",
+          "throttle": 0.6,
+          "gap": 90,
+          "side": 45,
+          "keep": true
+        }
+      ],
+      "respawn": "convoy-mid",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "convoy-chase",
+          "attitude": "patrol"
+        },
+        {
+          "at": 4,
+          "ships": {
+            "guard-chaser": 1
+          },
+          "from": "convoy-customs",
+          "attitude": "attack"
+        }
+      ],
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "bru-cv-filters"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "spotted": "mule1"
+          },
+          {
+            "spotted": "mule3"
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "toll-cv-caught",
+          "vet-cv-again"
+        ],
+        "backTo": "filters"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "arrived": "mule1"
           },
           {
             "arrived": "mule3"

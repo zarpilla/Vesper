@@ -33,7 +33,8 @@
   ],
   "surface": {
     "planet": "aqua",
-    "weather": "dry"
+    "weather": "dry",
+    "arrive": {"from": [-1400, 2200, 1200], "look": "aqua-dredge"}
   },
   "respawn": "aqua-orbit",
   "difficulty": 5,
@@ -120,31 +121,37 @@
           "ship": "cantimplora",
           "team": "junta",
           "route": "convoy-run",
-          "throttle": 0.62,
+          "throttle": 0.83,
           "pilot": "iri"
-        },
-        {
-          "id": "rorqual",
-          "ship": "rorqual",
-          "team": "junta",
-          "route": "convoy-run",
-          "throttle": 0.6,
-          "pilot": "bru"
-        },
-        {
-          "id": "tresorer",
-          "ship": "tresorer",
-          "team": "junta",
-          "route": "convoy-run",
-          "throttle": 0.6,
-          "pilot": "vet"
         },
         {
           "id": "mule",
           "ship": "mule",
           "team": "junta",
           "route": "convoy-run",
-          "throttle": 0.32
+          "throttle": 0.54,
+          "gap": 110,
+          "side": 110
+        },
+        {
+          "id": "rorqual",
+          "ship": "rorqual",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.86,
+          "pilot": "bru",
+          "gap": 190,
+          "side": -70
+        },
+        {
+          "id": "tresorer",
+          "ship": "tresorer",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.95,
+          "pilot": "vet",
+          "gap": 320,
+          "side": 40
         }
       ],
       "waves": [
@@ -159,14 +166,48 @@
       ],
       "during": [
         {
-          "at": 20,
+          "at": 12,
           "radio": [
             "toll-fr-what"
           ],
           "once": true
         },
         {
-          "at": 60,
+          "when": {
+            "all": [
+              {
+                "time": 30
+              },
+              {
+                "state": "convoy",
+                "is": "seeds"
+              }
+            ]
+          },
+          "radio": [
+            "bru-fr-seeds"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "time": 30
+              },
+              {
+                "state": "convoy",
+                "is": "filters"
+              }
+            ]
+          },
+          "radio": [
+            "bru-fr-filters"
+          ],
+          "once": true
+        },
+        {
+          "at": 52,
           "radio": [
             "bru-fr-slow"
           ],
@@ -212,6 +253,294 @@
           }
         ]
       },
+      "onEnd": [
+        {
+          "radio": [
+            "toll-fr-barrier",
+            "vet-fr-generator"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barrier",
+      "movers": [
+        {
+          "id": "cantimplora",
+          "ship": "cantimplora",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.83,
+          "pilot": "iri",
+          "keep": true
+        },
+        {
+          "id": "mule",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.54,
+          "gap": 110,
+          "side": 110,
+          "keep": true
+        },
+        {
+          "id": "rorqual",
+          "ship": "rorqual",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.86,
+          "pilot": "bru",
+          "gap": 190,
+          "side": -70,
+          "keep": true
+        },
+        {
+          "id": "tresorer",
+          "ship": "tresorer",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.95,
+          "pilot": "vet",
+          "gap": 320,
+          "side": 40,
+          "keep": true
+        }
+      ],
+      "retreatAll": true,
+      "action": "unplug",
+      "respawn": "convoy-mid",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "convoy-generator",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 14,
+          "radio": [
+            "iri-fr-waiting"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "convoy-generator",
+        "seconds": 7
+      },
+      "onEnd": [
+        {
+          "hide": "generator"
+        },
+        {
+          "radio": [
+            "toll-fr-dark",
+            "fira-fr-out"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "movers": [
+        {
+          "id": "cantimplora",
+          "ship": "cantimplora",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.83,
+          "pilot": "iri",
+          "keep": true
+        },
+        {
+          "id": "mule",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.54,
+          "gap": 110,
+          "side": 110,
+          "keep": true
+        },
+        {
+          "id": "rorqual",
+          "ship": "rorqual",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.86,
+          "pilot": "bru",
+          "gap": 190,
+          "side": -70,
+          "keep": true
+        },
+        {
+          "id": "tresorer",
+          "ship": "tresorer",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.95,
+          "pilot": "vet",
+          "gap": 320,
+          "side": 40,
+          "keep": true
+        }
+      ],
+      "retreatAll": true,
+      "respawn": "convoy-mid",
+      "waves": [
+        {
+          "at": 10,
+          "ships": {
+            "guard": 2
+          },
+          "from": "convoy-chase",
+          "attitude": "patrol"
+        },
+        {
+          "at": 25,
+          "ships": {
+            "guard-chaser": 2
+          },
+          "from": "convoy-customs",
+          "attitude": "attack"
+        }
+      ],
+      "during": [
+        {
+          "at": 28,
+          "radio": [
+            "toll-fr-last"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "spotted": "cantimplora"
+          },
+          {
+            "spotted": "rorqual"
+          },
+          {
+            "spotted": "tresorer"
+          },
+          {
+            "spotted": "mule"
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "toll-fr-stop",
+          "iri-fr-again"
+        ],
+        "backTo": "home"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "arrived": "cantimplora"
+          },
+          {
+            "arrived": "rorqual"
+          },
+          {
+            "arrived": "tresorer"
+          },
+          {
+            "arrived": "mule"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "fira-fr-welcome",
+            "vet-fr-ask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "retreatAll": true,
+      "movers": [
+        {
+          "id": "cantimplora",
+          "ship": "cantimplora",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.83,
+          "pilot": "iri",
+          "keep": true
+        },
+        {
+          "id": "mule",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.54,
+          "gap": 110,
+          "side": 110,
+          "keep": true
+        },
+        {
+          "id": "rorqual",
+          "ship": "rorqual",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.86,
+          "pilot": "bru",
+          "gap": 190,
+          "side": -70,
+          "keep": true
+        },
+        {
+          "id": "tresorer",
+          "ship": "tresorer",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.95,
+          "pilot": "vet",
+          "gap": 320,
+          "side": 40,
+          "keep": true
+        }
+      ],
+      "choice": {
+        "options": [
+          {
+            "setState": {
+              "treasurer": "share"
+            },
+            "radio": [
+              "fira-fr-share"
+            ]
+          },
+          {
+            "setState": {
+              "treasurer": "sell"
+            },
+            "radio": [
+              "vet-fr-sell"
+            ]
+          },
+          {
+            "setState": {
+              "treasurer": "ice"
+            },
+            "radio": [
+              "iri-fr-ice"
+            ]
+          }
+        ]
+      },
       "end": true
     }
   ],
@@ -221,18 +550,22 @@
     },
     {
       "radio": [
-        "fira-fr-welcome",
         "toll-fr-closed",
         "vet-fr-done",
-        "iri-fr-done",
-        "helix-fr-1",
-        "vet-fr-helix"
+        "iri-fr-done"
       ]
     },
     {
       "give": {
         "merit": 8
       }
+    }
+  ],
+  "objects": [
+    {
+      "id": "generator",
+      "model": "generator",
+      "place": "convoy-generator"
     }
   ]
 }

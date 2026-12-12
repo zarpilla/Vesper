@@ -1,0 +1,32 @@
+{
+  "1": "La Draga volia el fons del mar. Ara el fons del mar la té a ella.",
+  "2": "Els peatges s'apaguen, un darrere l'altre. Ja no surten a compte.",
+  "3": "La sal va cap a Ferrum. El ferro, cap a Aqua. El camí és de qui hi passa.",
+  "4": "A la Fira ningú no et pren res.",
+  "5": "Et pregunten què portes i què et fa falta.",
+  "title": "Vesper",
+  "season": "Fi de la temporada 2 · El peatge",
+  "credits": {
+    "game": [
+      "Un joc de",
+      "Mala Herba Soft"
+    ],
+    "world": [
+      "Han volat",
+      "L'Iri, la Vet, la Bru, la Juana, la Mar, en Tomàs, la Berta, en Sis i tu"
+    ],
+    "tools": [
+      "Fet amb",
+      "Three.js, Blender i una ràdio vella"
+    ],
+    "thanks": [
+      "Gràcies a",
+      "Qui ha passat pel corredor amb els llums apagats. Tu, per exemple."
+    ]
+  },
+  "helix": {
+    "1": "…aquí Hèlix… a qui ens escolti…",
+    "2": "…Hèlix… necessitem…",
+    "3": "…si el camí és obert… veniu…"
+  }
+}

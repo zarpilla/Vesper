@@ -22,6 +22,8 @@ export interface CorridorDef {
   speed: number;
   every: number;
   spotted: number;
+  /** El delme puja quan la Kessel s'hi torna (tasca 1197): una caixa de cada `every`, un cop feta `done` (val l'última). */
+  tithe?: { done: string; every: number }[];
   /** La barrera s'apaga quan s'ha fet alguna d'aquestes missions (temporada 2: «La barrera», «La ruta franca»). */
   free?: string[];
 }
@@ -47,8 +49,16 @@ export const RUTES = rutesJson as unknown as {
   corridors: CorridorDef[];
   fogs: FogDef[];
   comets: CometDef[];
-  notoriety: { found: number; stop: number; guards: number; decayDays: number };
+  notoriety: { found: number; stop: number; guards: number; guardsAfter?: { done: string; guards: number }; decayDays: number };
   kessel: string[];
+};
+
+/** Una caixa de cada quantes es queden a la barrera d'un corredor, ara. */
+export const titheOf = (c: CorridorDef, done: string[]) => c.tithe?.filter((x) => done.includes(x.done)).at(-1)?.every ?? c.every;
+/** Quantes guardes surten quan t'aturen a una barrera, ara (més, d'ençà del Tresorer). */
+export const tollGuards = (done: string[]) => {
+  const g = RUTES.notoriety.guardsAfter;
+  return g && done.includes(g.done) ? g.guards : RUTES.notoriety.guards;
 };
 
 /** La notorietat d'ara: la que tenies, menys un punt per cada `decayDays` dies que han passat. */
@@ -67,6 +77,28 @@ const WEEK_MS = 7 * 24 * 3600 * 1000;
 /** Les setmanes (de veritat, amb decimals) des d'un dilluns qualsevol: la Cua hi fa la volta. */
 export const weeksNow = () => (Date.now() - Date.UTC(2026, 0, 5)) / WEEK_MS;
 
+/**
+ * Anar d'un lloc a un altre pel raig d'un corredor: quants km cal volar pel teu compte (fins al raig i des del raig), si
+ * surt a compte (menys de la meitat del camí); null, si no. Per a la fitxa de les missions (tasca 1190).
+ */
+export function corridorWay(a: THREE.Vector3, b: THREE.Vector3): number | null {
+  let best = Infinity;
+  const seg = new THREE.Line3(), q = new THREE.Vector3();
+  for (const c of RUTES.corridors) {
+    const near = (p: THREE.Vector3) => {
+      let d = Infinity;
+      for (let i = 0; i + 1 < c.path.length; i++) {
+        seg.start.set(...c.path[i]!);
+        seg.end.set(...c.path[i + 1]!);
+        d = Math.min(d, seg.closestPointToPoint(p, true, q).distanceTo(p));
+      }
+      return d;
+    };
+    best = Math.min(best, near(a) + near(b));
+  }
+  return best < a.distanceTo(b) / 2 ? best / 1000 : null;
+}
+
 const v = (p: V3) => new THREE.Vector3(...p);
 
 export class Corridor {
@@ -76,6 +108,7 @@ export class Corridor {
   private readonly starts: number[] = [];
   readonly length: number;
   private readonly beads: { s: number; obj: THREE.Sprite }[] = [];
+  private readonly line: THREE.LineBasicMaterial;
 
   constructor(readonly def: CorridorDef) {
     this.pts = def.path.map(v);
@@ -87,7 +120,8 @@ export class Corridor {
     this.length = s;
     // El raig: un fil de llum granat, amb grans de llum que hi corren (de lluny, els grans fan el halo).
     // (una línia, no un cilindre: de prop, un cilindre tapa mitja pantalla)
-    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(this.pts), new THREE.LineBasicMaterial({ color: '#ff6a55', transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
+    this.line = new THREE.LineBasicMaterial({ color: '#ff6a55', transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false });
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(this.pts), this.line);
     line.frustumCulled = false;
     this.group.add(line);
     for (let k = 0; k < this.length; k += 500) {
@@ -95,6 +129,12 @@ export class Corridor {
       this.group.add(obj);
       this.beads.push({ s: k, obj });
     }
+  }
+
+  /** Un corredor franc (ja no s'hi paga) és de color de menta, com els llums de la Confraria; el de la Kessel, granat. */
+  setFree(free: boolean) {
+    this.line.color.set(free ? '#6fe3c1' : '#ff6a55');
+    for (const b of this.beads) (b.obj.material as THREE.SpriteMaterial).color.set(free ? '#8ff0d6' : '#ff8a6a');
   }
 
   /** El punt del raig a `s` metres del peatge. */

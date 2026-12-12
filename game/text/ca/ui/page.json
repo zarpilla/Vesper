@@ -38,11 +38,13 @@
     "restart": "Torna a començar la temporada",
     "test": "Prova una missió sola",
     "missions": "Missions",
-    "language": "Idioma"
+    "language": "Idioma",
+    "final2": "Mira el final de la temporada 2"
   },
   "intro": {
     "skip": "Salta la intro ›",
-    "skipFinal": "Salta ›"
+    "skipFinal": "Salta ›",
+    "skipMessage": "Torna a la Fira ›"
   },
   "choice": {
     "sub": "Decideixes tu",

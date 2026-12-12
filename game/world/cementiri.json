@@ -1,7 +1,14 @@
 {
-  "_": "Temporada 2: el Cementiri, el camp de naus mortes entre Ferrum i Aqua (de la guerra de preus d'abans), amb el far apagat de la Confraria vella al mig. Per la banda de Rovell s'hi entra (graveyard-edge); per la de la Fira se'n surt (graveyard-exit), i d'allà surt la ruta franca nova cap a la Fira (convoy-run), amb un control de la Kessel a mig camí (convoy-customs).",
+  "_": "Temporada 2: el Cementiri, el camp de naus mortes entre Ferrum i Aqua (de la guerra de preus d'abans), amb el far apagat de la Confraria vella al mig. Per la banda de Rovell s'hi entra (graveyard-edge); per la de la Fira se'n surt (graveyard-exit), i d'allà surt la ruta franca nova cap a la Fira (convoy-run, fins a convoy-mid, passat el control de la Kessel de convoy-customs; i convoy-run-2, fins a tocar de la Fira).",
   "places": {
-    "rorqual-hull": {"pos": [-20760, -650, 19280], "radius": 120},
+    "rorqual-hull": {
+      "pos": [
+        -20760,
+        -650,
+        19280
+      ],
+      "radius": 120
+    },
     "graveyard-edge": {
       "pos": [
         -20593,
@@ -44,11 +51,35 @@
     },
     "convoy-end": {
       "pos": [
-        -18028,
-        338,
-        22308
+        -16470,
+        893,
+        24020
       ],
       "radius": 200
+    },
+    "convoy-mid": {
+      "pos": [
+        -18618,
+        128,
+        21662
+      ],
+      "radius": 250
+    },
+    "convoy-chase": {
+      "pos": [
+        -17500,
+        620,
+        22780
+      ],
+      "radius": 200
+    },
+    "convoy-generator": {
+      "pos": [
+        -17560,
+        640,
+        22560
+      ],
+      "radius": 70
     }
   },
   "models": [
@@ -106,11 +137,51 @@
           -18618,
           128,
           21662
+        ]
+      ]
+    },
+    {
+      "id": "convoy-run-2",
+      "points": [
+        [
+          -18618,
+          128,
+          21662
         ],
         [
           -18028,
           338,
           22308
+        ],
+        [
+          -17300,
+          600,
+          23100
+        ],
+        [
+          -16470,
+          893,
+          24020
+        ]
+      ]
+    },
+    {
+      "id": "convoy-turn",
+      "points": [
+        [
+          -18618,
+          128,
+          21662
+        ],
+        [
+          -18780,
+          20,
+          21150
+        ],
+        [
+          -18969,
+          -110,
+          20560
         ]
       ]
     }

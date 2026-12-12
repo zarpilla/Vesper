@@ -56,16 +56,42 @@
             "vet-cl-quiet"
           ],
           "once": true
+        },
+        {
+          "when": {
+            "zone": "draga-slow",
+            "who": "player"
+          },
+          "radio": [
+            "vet-cl-slow"
+          ],
+          "once": true
         }
       ],
       "failWhen": {
-        "alarm": true
+        "any": [
+          {
+            "alarm": true
+          },
+          {
+            "all": [
+              {
+                "zone": "draga-wide",
+                "who": "player"
+              },
+              {
+                "faster": 62
+              }
+            ]
+          }
+        ]
       },
       "onFail": {
         "radio": [
           "iri-cl-seen"
         ],
-        "backTo": "under"
+        "backTo": "under",
+        "leave": "draga-wide"
       },
       "doneWhen": {
         "zone": "draga-under",
@@ -74,19 +100,46 @@
       "onEnd": [
         {
           "radio": [
-            "vet-cl-here"
+            "kessel-cl-ask",
+            "vet-cl-ask"
           ]
         }
       ]
+    },
+    {
+      "id": "ask",
+      "choice": {
+        "options": [
+          {
+            "radio": [
+              "kessel-cl-seals"
+            ],
+            "goTo": "listen"
+          },
+          {
+            "radio": [
+              "kessel-cl-silence"
+            ],
+            "goTo": "listen-watched"
+          }
+        ]
+      }
     },
     {
       "id": "listen",
       "disguise": 40,
       "during": [
         {
+          "at": 1,
+          "radio": [
+            "vet-cl-here"
+          ],
+          "once": true
+        },
+        {
           "when": {
             "measure": "draga-under",
-            "seconds": 3
+            "seconds": 5
           },
           "radio": [
             "kessel-cl-1",
@@ -97,37 +150,51 @@
         {
           "when": {
             "measure": "draga-under",
-            "seconds": 13
+            "seconds": 14
           },
           "radio": [
             "kessel-cl-3",
-            "kessel-cl-4"
-          ],
-          "once": true
-        },
-        {
-          "when": {
-            "measure": "draga-under",
-            "seconds": 23
-          },
-          "radio": [
+            "kessel-cl-4",
             "kessel-cl-5"
           ],
           "once": true
         }
       ],
       "failWhen": {
-        "alarm": true
+        "any": [
+          {
+            "alarm": true
+          },
+          {
+            "all": [
+              {
+                "zone": "draga-wide",
+                "who": "player"
+              },
+              {
+                "faster": 62
+              }
+            ]
+          }
+        ]
       },
       "onFail": {
         "radio": [
           "iri-cl-seen"
         ],
-        "backTo": "under"
+        "backTo": "under",
+        "leave": "draga-wide"
       },
       "doneWhen": {
-        "measure": "draga-under",
-        "seconds": 30
+        "all": [
+          {
+            "measure": "draga-under",
+            "seconds": 20
+          },
+          {
+            "radioQuiet": true
+          }
+        ]
       },
       "onEnd": [
         {
@@ -135,6 +202,105 @@
             "vet-cl-belly",
             "iri-cl-away"
           ]
+        }
+      ],
+      "next": "away"
+    },
+    {
+      "id": "listen-watched",
+      "disguise": 40,
+      "during": [
+        {
+          "at": 1,
+          "radio": [
+            "vet-cl-here"
+          ],
+          "once": true
+        },
+        {
+          "at": 9,
+          "radio": [
+            "iri-cl-watched"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "draga-under",
+            "seconds": 5
+          },
+          "radio": [
+            "kessel-cl-1",
+            "kessel-cl-2"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "draga-under",
+            "seconds": 14
+          },
+          "radio": [
+            "kessel-cl-3",
+            "kessel-cl-4",
+            "kessel-cl-5"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "alarm": true
+          },
+          {
+            "all": [
+              {
+                "zone": "draga-wide",
+                "who": "player"
+              },
+              {
+                "faster": 62
+              }
+            ]
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "iri-cl-seen"
+        ],
+        "backTo": "under",
+        "leave": "draga-wide"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "draga-under",
+            "seconds": 20
+          },
+          {
+            "radioQuiet": true
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-cl-belly",
+            "iri-cl-away"
+          ]
+        }
+      ],
+      "next": "away",
+      "waves": [
+        {
+          "at": 2,
+          "ships": {
+            "guard": 2
+          },
+          "from": "draga-under-guards",
+          "attitude": "patrol"
         }
       ]
     },

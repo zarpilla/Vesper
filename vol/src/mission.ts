@@ -66,6 +66,10 @@ export type Cond =
   | { spotted: string }
   /** La jugadora és a menys de `distance` metres d'una nau de la fase (per seguir-la sense perdre-la). */
   | { near: string; distance: number }
+  /** La jugadora va a més d'aquesta velocitat (m/s): per a qui ha d'anar a poc a poc sense cridar l'atenció. */
+  | { faster: number }
+  /** La ràdio ha callat: s'ha dit tot el que hi havia a la cua (una conversa que cal sentir sencera). */
+  | { radioQuiet: true }
   /** Temporada 2: el tren de la jugadora (el Rorqual) porta almenys tants contenidors lligats. */
   | { cars: number }
   /** Les peces d'un grup que se n'han endut (`Phase.drift`): almenys `atLeast`. */
@@ -77,7 +81,8 @@ export type Cond =
 export type Effect =
   | { radio: string[] }
   | { beaconLight: string; set?: number; add?: number }
-  | { give: { merit?: number; module?: string } }
+  /** `waterPerCar`: tones d'aigua per cada contenidor del tren que hi arriba (el Rorqual). */
+  | { give: { merit?: number; module?: string; waterPerCar?: number } }
   /** Fixa valors a l'estat (com a les converses de l'hangar). */
   | { setState: State }
   /** Treu un objecte de la missió (p. ex. en Sis, un cop desmuntat). */
@@ -88,6 +93,8 @@ export type Effect =
   | { headlamp: boolean }
   /** Temporada 2: carrega la bodega de la nau que pilotes amb almenys aquestes caixes (les que hi càpiguen). */
   | { cargo: Record<string, number> }
+  /** Entrega la càrrega: de cada material, a la bodega només se'n queden tantes caixes. */
+  | { unload: Record<string, number> }
   /**
    * Temporada 2: el delme d'un peatge de la Kessel, 1 de cada `tithe` caixes de la bodega (almenys una, si en portes).
    * Quantes, a l'estat: `tithe` (per a la ràdio, «{tithe}»).
@@ -120,6 +127,11 @@ export interface Mover {
    * vegades el d'una guarda) i de tant en tant mira enrere. Si veu la jugadora, `spotted`.
    */
   watch?: number;
+  /** Surt tants metres més enrere de l'inici de la ruta, i vola tants metres al costat (una filera que no es toca). */
+  gap?: number;
+  side?: number;
+  /** Si ja hi era a la fase d'abans, continua des d'on és (amb la ruta nova), en comptes de sortir de l'inici. */
+  keep?: boolean;
 }
 
 export interface Wave {
@@ -134,7 +146,7 @@ export interface Wave {
    * prop, però no disparen. `patrol`: fan voltes al voltant del lloc amb la llanterna, i si la veuen donen l'alarma.
    */
   attitude?: 'attack' | 'watch' | 'patrol';
-  /** Només surt si, a l'hora de sortir, es compleix això (si no, no surt). */
+  /** No surt fins que, a partir de la seva hora (`at`), es compleix això; si no s'arriba a complir durant la fase, no surt. */
   when?: Cond;
 }
 
@@ -231,6 +243,10 @@ export interface Phase {
   pieces?: string;
   /** L'objecte que la jugadora remolca durant la fase. */
   tow?: string;
+  /** Amb l'objecte al cable, el creuer no passa d'aquesta velocitat (m/s). */
+  towCruise?: number;
+  /** Les guardes que cacen van a tallar el cable del remolc: uns segons a tocar de l'objecte, i es deixa anar. */
+  cutTow?: boolean;
   /** El text de l'avís d'interacció («Prem E per ...») o de la feina que s'hi fa («... 40%»): `actions.<action>`. */
   action?: string;
   /**
@@ -261,7 +277,8 @@ export interface Phase {
    * `give` no es donen, i a la temporada no compta com a feta: es pot tornar a provar).
    */
   limit?: { seconds: number; radio?: string[] };
-  onFail?: { radio?: string[]; effects?: Effect[]; backTo: string };
+  /** `leave`: un lloc; si la jugadora hi és, n'ha de sortir abans que la fase torni a comptar (si no, fallar no costaria res). */
+  onFail?: { radio?: string[]; effects?: Effect[]; backTo: string; leave?: string };
   onEnd?: Effect[];
 }
 
@@ -372,7 +389,7 @@ export interface Mission {
    * Una missió que baixa a la superfície d'un planeta (`planet`, ara només `tebia`): es pot entrar a l'atmosfera durant
    * la missió, i la lluna és com diu `weather` (`wet`, amb núvols i pluja; `dry`, seca).
    */
-  surface?: { planet: string; weather: 'wet' | 'dry' };
+  surface?: { planet: string; weather: 'wet' | 'dry'; arrive?: { from: [number, number, number]; look: string } };
   /** Les coses que es poden destruir (vegeu `Blanc`). */
   targets?: Target[];
   parked?: Parked[];
@@ -435,7 +452,13 @@ export interface MissionHost {
   hunters(tag: number): number;
   radio(ids: string[]): void;
   objective(textKey: string | null): void;
-  reward(r: { merit?: number; module?: string }): void;
+  reward(r: { merit?: number; module?: string; waterPerCar?: number }): void;
+  /** La velocitat de la jugadora (m/s). */
+  speed(): number;
+  /** La ràdio no diu res ni té res a la cua. */
+  radioQuiet(): boolean;
+  /** T'han fet fora d'un lloc (la fase ha fallat) i encara hi ets: cal sortir-ne abans de tornar-hi. */
+  leaveFirst(place: string | null): void;
   completed(): void;
   rings(route: string): { passed: number; total: number };
   showRoute(route: string | null): void;
@@ -472,13 +495,16 @@ export interface MissionHost {
   moverDistance(mover: string): number;
   piecesLost(group: string): number;
   /** Comencen les naus de la fase (i se'n van les d'abans). */
-  movers(ms: Mover[]): void;
+  /** `again`: la fase torna a començar (també les que continuaven d'una fase a l'altra surten de l'inici). */
+  movers(ms: Mover[], again: boolean): void;
   /** El buc de la jugadora, de 0 a 1. */
   hull(): number;
   repair(fraction: number): void;
   headlamp(on: boolean): void;
   /** Temporada 2: caixes a la bodega, i el delme d'un peatge (vegeu `Effect`). */
   cargo(r: Record<string, number>): void;
+  /** Deixa a la bodega, com a molt, tantes caixes de cada material (les altres, entregades). */
+  unload(r: Record<string, number>): void;
   tithe(every: number): void;
   tow(object: string | null): void;
   towing(object: string): boolean;
@@ -516,6 +542,8 @@ export class MissionRunner {
   /** Els segons que la jugadora ha passat dins de cada lloc de `measure`, aquesta fase. */
   private readonly measures = new Map<string, number>();
   private chosen: number | null = null;
+  /** Després d'un error (`onFail.leave`): el lloc d'on ha de sortir abans que els llocs de la fase tornin a comptar. */
+  mustLeave: string | null = null;
   /** El cronòmetre del límit (`Fase.limit`): el de la fase d'ara o, si ja s'ha acabat, l'últim. */
   private limitClock: { time: number; limit: number; running: boolean } | null = null;
   /** S'ha passat d'un límit: la missió s'acaba igualment, però sense recompensa. */
@@ -600,7 +628,7 @@ export class MissionRunner {
     this.interactions.add(id);
   }
 
-  private enter(i: number) {
+  private enter(i: number, again = false) {
     // Si comença un acte nou (endavant), es desa.
     const before = this.actOf(this.phase), now = this.actOf(i);
     this.phase = i;
@@ -615,6 +643,8 @@ export class MissionRunner {
     this.duringFired.clear();
     this.interactions.clear();
     this.measures.clear();
+    if (this.mustLeave) this.host.leaveFirst(null);
+    this.mustLeave = null;
     this.chosen = null;
     const f = this.def.phases[i];
     if (f?.limit) this.limitClock = { time: 0, limit: f.limit.seconds, running: false };
@@ -622,7 +652,7 @@ export class MissionRunner {
     this.host.showRoute(f?.rings ?? null);
     this.host.showPieces(f?.pieces ?? null);
     this.host.tow(f?.tow ?? null);
-    this.host.movers(f?.movers ?? []);
+    this.host.movers(f?.movers ?? [], again);
     if (f?.choice) {
       const run = this.run;
       this.host.choice(f.choice, (k) => {
@@ -644,6 +674,7 @@ export class MissionRunner {
       else if ('repair' in e) this.host.repair(e.repair);
       else if ('headlamp' in e) this.host.headlamp(e.headlamp);
       else if ('cargo' in e) this.host.cargo(e.cargo);
+      else if ('unload' in e) this.host.unload(e.unload);
       else if ('tithe' in e) this.host.tithe(e.tithe);
       else if ('board' in e) this.host.board(e.board);
       else if ('notoriety' in e) this.host.notoriety(e.notoriety);
@@ -660,7 +691,9 @@ export class MissionRunner {
     if ('all' in c) return c.all.every((x) => this.test(x));
     if ('any' in c) return c.any.some((x) => this.test(x));
     if ('not' in c) return !this.test(c.not);
-    if ('zone' in c) return this.host.inZone(c.zone, c.who ?? 'anyone');
+    if ('zone' in c) return !this.mustLeave && this.host.inZone(c.zone, c.who ?? 'anyone');
+    if ('faster' in c) return this.host.speed() > c.faster;
+    if ('radioQuiet' in c) return this.host.radioQuiet();
     if ('alarm' in c) return this.host.alarmed();
     if ('interaction' in c) return this.interactions.has(c.interaction);
     if ('interactions' in c) return this.interactions.size >= c.interactions;
@@ -677,10 +710,10 @@ export class MissionRunner {
       return a.taken >= (c.atLeast ?? a.total);
     }
     if ('measure' in c) return (this.measures.get(c.measure) ?? 0) >= c.seconds;
-    if ('land' in c) return this.host.landedAt(c.land, c.speed ?? 8);
+    if ('land' in c) return !this.mustLeave && this.host.landedAt(c.land, c.speed ?? 8);
     if ('dock' in c) return this.host.docked(c.dock) >= (c.seconds ?? 3);
     if ('hidden' in c) {
-      const all = (this.current?.waves ?? []).every((_, i) => this.wavesSpawned.has(i));
+      const all = this.wavesOut();
       // (amagada tanta estona des que han sortit les guardes: si no, sense ningú al darrere ja comptaria)
       return all && this.host.hidden() >= c.hidden && this.phaseTime - this.lastWaveAt >= c.hidden;
     }
@@ -708,11 +741,14 @@ export class MissionRunner {
       return c.is === undefined ? !!v : v === c.is;
     }
     if ('wavesDone' in c) {
-      const f = this.current;
-      const all = (f?.waves ?? []).every((_, i) => this.wavesSpawned.has(i));
-      return all && this.host.enemiesAlive(this.run) === 0;
+      return this.wavesOut() && this.host.enemiesAlive(this.run) === 0;
     }
     return false;
+  }
+
+  /** Si ja han sortit totes les onades de la fase (les que esperen una condició que ara no es compleix no compten). */
+  private wavesOut(): boolean {
+    return (this.current?.waves ?? []).every((o, i) => this.wavesSpawned.has(i) || (!!o.when && this.phaseTime >= o.at && !this.test(o.when)));
   }
 
   update(dt: number) {
@@ -724,11 +760,15 @@ export class MissionRunner {
       this.host.newPhase(this.run, false);
     }
     this.phaseTime += dt;
+    if (this.mustLeave && !this.host.inZone(this.mustLeave, 'player')) {
+      this.mustLeave = null;
+      this.host.leaveFirst(null);
+    }
     f.waves?.forEach((o, i) => {
       if (this.wavesSpawned.has(i) || this.phaseTime < o.at) return;
+      if (o.when && !this.test(o.when)) return;
       this.wavesSpawned.add(i);
       this.lastWaveAt = this.phaseTime;
-      if (o.when && !this.test(o.when)) return;
       for (const [type, n] of Object.entries(o.ships)) for (let k = 0; k < n; k++) this.host.spawn(type, o.from, this.run, o.attitude ?? 'attack');
     });
     const e = f.endless;
@@ -756,7 +796,8 @@ export class MissionRunner {
       if (f.onFail.radio) this.host.radio(f.onFail.radio);
       this.apply(f.onFail.effects);
       const back = this.def.phases.findIndex((x) => x.id === f.onFail!.backTo);
-      this.enter(back >= 0 ? back : this.phase);
+      this.enter(back >= 0 ? back : this.phase, true);
+      if (f.onFail.leave && this.host.inZone(f.onFail.leave, 'player')) this.host.leaveFirst((this.mustLeave = f.onFail.leave));
       return;
     }
     // El límit: el cronòmetre corre des del primer anell (o des que comença la fase, si no n'hi ha).
@@ -770,7 +811,7 @@ export class MissionRunner {
       }
     }
     // La feina (mesura) avança mentre la jugadora és al lloc (cada una de les de la fase, si n'hi ha més d'una).
-    for (const m of f.doneWhen ? findMeasures(f.doneWhen) : []) if (this.host.inZone(m.measure, 'player')) this.measures.set(m.measure, (this.measures.get(m.measure) ?? 0) + dt);
+    for (const m of f.doneWhen ? findMeasures(f.doneWhen) : []) if (!this.mustLeave && this.host.inZone(m.measure, 'player')) this.measures.set(m.measure, (this.measures.get(m.measure) ?? 0) + dt);
 
     let next: string | undefined = f.next;
     if (f.choice) {

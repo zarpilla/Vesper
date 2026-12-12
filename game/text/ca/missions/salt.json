@@ -1,6 +1,6 @@
 {
   "title": "Sal",
-  "summary": "El primer viatge a Aqua. La Cantimplora es queda a l'òrbita i tu baixes amb una nau petita: travessar el cel blanc, aterrar al port i, d'allà, a les salines a carregar sal. Després, tornar a pujar i acoblar-te a la Cantimplora.",
+  "summary": "El primer viatge a Aqua. L'Iri s'endú la Cantimplora a l'òrbita i tu baixes amb una nau petita: travessar el cel blanc, aterrar al port i, d'allà, a les salines a carregar sal. Després, tornar a pujar i acoblar-te a la Cantimplora, amb la Kessel ensumant per l'òrbita.",
   "tagline": "Un mar sense aigua, i la sal que en queda.",
   "objectives": {
     "descend": "Baixa a la superfície d'Aqua",
@@ -8,13 +8,13 @@
     "saltworks": "Vés a les salines i aterra-hi",
     "load": "Queda't a la plataforma de les salines mentre et carreguen",
     "climb": "Puja a l'espai amb la sal",
-    "dock": "Acobla't a la mànega de la Cantimplora"
+    "dock": "Acobla't a la mànega de la Cantimplora sense que la patrulla de la Kessel et vegi"
   },
   "actions": {
     "dock": "passa la sal"
   },
   "radio": {
-    "iri-sa-call": "{callsign}, som a l'òrbita d'Aqua amb la Cantimplora. Vine amb una nau petita: avui es baixa.",
+    "iri-sa-call": "{callsign}, m'he endut la Cantimplora a l'òrbita d'Aqua. Vine amb una nau petita: avui es baixa.",
     "iri-sa-hello": "La Cantimplora no aterra, i menys aquí. Baixes tu. Nosaltres fem voltes i t'esperem.",
     "vet-sa-white": "Mira-la. Tota blanca. Fa quatre anys, allò era mar.",
     "vet-sa-sky": "El cel és blanc com la sal. Vés amb compte, que no es veu on s'acaba el terra.",
@@ -23,11 +23,12 @@
     "port-sa-landed": "Benvinguts al port. Fa temps que no ve ningú de la Confraria.",
     "port-sa-saltworks": "La sal és a les salines, al sud. Aterreu a la plataforma i us la carreguem.",
     "vet-sa-ships": "Vaixells encallats, d'aquells de veritat, amb pal i tot. Algú els hauria de fer un museu.",
-    "port-sa-load": "Quieta a la plataforma. Sis sacs. Ara venen.",
+    "port-sa-load": "Quieta a la plataforma. Vuit caixes: una a la bodega, i les altres, lligades a sota. Ara venen.",
     "port-sa-loaded": "Carregada. Digueu a la Fira que n'hi ha molta més, de sal.",
     "iri-sa-up": "Puja amb compte, {callsign}: amb la sal, la nau pesa.",
     "vet-sa-out": "Ja ets a fora! Som a la teva dreta, fent voltes. Acobla't a la mànega.",
-    "iri-sa-done": "Sal d'Aqua a bord. La primera de moltes, espero.",
-    "vet-sa-done": "I tu has aterrat a Aqua. Fa quatre anys això no ho deia ningú."
+    "iri-sa-done": "Vuit caixes de sal d'Aqua a bord. Jo les porto a la Fira. La primera de moltes, espero.",
+    "vet-sa-done": "I tu has aterrat a Aqua. Fa quatre anys això no ho deia ningú.",
+    "iri-sa-patrol": "Compte: dues naus de la Kessel, ensumant per l'òrbita. Dona la volta per darrere nostre i acobla't quan mirin cap a un altre costat."
   }
 }

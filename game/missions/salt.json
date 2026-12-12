@@ -126,11 +126,6 @@
       },
       "onEnd": [
         {
-          "cargo": {
-            "salt": 6
-          }
-        },
-        {
           "radio": [
             "port-sa-loaded",
             "iri-sa-up"
@@ -160,7 +155,27 @@
         "dock": "cantimplora",
         "seconds": 3
       },
-      "end": true
+      "end": true,
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "salt-patrol",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 7,
+          "radio": [
+            "iri-sa-patrol"
+          ],
+          "once": true
+        }
+      ],
+      "respawn": "aqua-cantimplora"
     }
   ],
   "onEnd": [

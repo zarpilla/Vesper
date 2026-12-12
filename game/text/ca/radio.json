@@ -33,7 +33,7 @@
   "iri-no-land-helix": "Hèlix és tot gas, pilot. Allà no hi ha on posar els peus: el que hi baixa, ja no puja.",
   "vet-no-land-gris": "A la Gris, no hi baixem. La Draga se la beu, i tot el que queda a baix és de la Kessel.",
   "iri-no-land-ferrum": "Ferrum, des de dalt. A baix no hi tenim res a fer, de moment: la feina és al far i al cinturó.",
-  "vet-no-land-terra2": "Terra-2, de baixar-hi, res. És massa lluny de casa: aquesta temporada, en tenim prou amb el Moll 7.",
+  "vet-no-land-terra2": "Terra-2, de baixar-hi, res. És massa lluny de casa: de moment, en tenim prou amb el Moll 7.",
   "vet-helix-late": "Massa lent, pilot. El remolí no espera: torna a la porta i prova-ho un altre cop.",
   "vet-siphon-shot": "A trets no, pilot! Les xucladores són de planxa gruixuda. Acosta-t'hi i tapa-la.",
   "iri-sting-1": "Aquesta guarda, per a mi! Una picada i sense motors.",
@@ -44,5 +44,8 @@
   "vet-wreck-got": "Una altra per al taller! Li poso uns pedaços i ja la pots fer volar. I pintar, si vols.",
   "vet-watch-back": "Ull, que mira enrere! Queda't lluny, fora de la llanterna.",
   "hunter-bounty": "Mira qui vola sola. {callsign}, oi? La Kessel paga bé per tu. No et resisteixis, que no et farem gaire mal.",
-  "vet-bounty": "Caçadors de la Fira! Fuig: amaga't, o vés cap a una estació, que allà no hi entren."
+  "vet-bounty": "Caçadors de la Fira! Fuig: amaga't, o vés cap a una estació, que allà no hi entren.",
+  "vet-alarm-open": "T'han vist! Aquí no hi ha on amagar-se: fuig, que tu corres més que ells.",
+  "bru-sting-1": "Aquesta, per a mi! El raig de l'Escarabat no fa mal, però deixa els motors ben adormits.",
+  "bru-sting-2": "Adormida! Té'n per a una estona."
 }

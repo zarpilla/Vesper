@@ -6,7 +6,7 @@
     "approach": "Acosta't a la boca de la Comptadoria fent veure que ets de la Kessel: a poc a poc, sense turbo",
     "land": "Aterra a la plataforma del costat del Tresorer, sense córrer",
     "board": "Puja al Tresorer",
-    "escape": "Surt de l'hangar amb el Tresorer: l'Iri et cobreix",
+    "escape": "Surt de l'hangar amb el Tresorer i allunya't de la Comptadoria: l'Iri et cobreix",
     "home": "Porta el Tresorer fins a la Fira"
   },
   "actions": {
@@ -26,7 +26,7 @@
     "vet-bl-quiet": "Ho veus? No et diuen res. Continua igual.",
     "kessel-bl-caught": "Nau no identificada a la Comptadoria. Totes les unitats, intercepteu.",
     "iri-bl-again": "T'han vist. Torna enrere, perd-los i torna-hi més a poc a poc.",
-    "vet-bl-inside": "Ja ets a dins. Mira-te'l: el Tresorer. És més gran que la Fira sencera.",
+    "vet-bl-inside": "Ja ets a dins. Mira-te'l: el Tresorer. A la Fira no hi ha lloc on amarrar una cosa així.",
     "iri-bl-board": "Hi ha una plataforma al costat. Quan siguis a terra, puja-hi. No hi ha ningú a bord: els de la Kessel no hi dormen.",
     "vet-bl-aboard": "Ets a dins! Encén-lo. Són de la Kessel: sempre se'ls engega amb el mateix botó.",
     "kessel-bl-alarm": "Alerta a la Comptadoria. El Tresorer s'està movent. Tanqueu la boca. Repeteixo: el Tresorer s'està movent.",
@@ -36,7 +36,7 @@
     "iri-bl-clear": "Ja no en queda cap. Ara, cap a la Fira: en creuer, si pots.",
     "vet-bl-home": "Amb el ventre ple. Tot el delme de mig sistema, cap a la Fira.",
     "fira-bl-welcome": "Fira a... això què és? Tresorer de la Kessel? A la Fira? Ai, mare. Passeu, passeu.",
-    "vet-bl-belly": "Ferro, vidre, teixit, recanvis i gra, a la bodega. El que ens havien pres, i més. El Rorqual ja té materials.",
+    "vet-bl-belly": "Ferro, vidre i teixit: el just per acabar el Rorqual. La resta, la Fira ho torna a qui li havien pres. Lliura'ls a l'hangar, a la pestanya Naus!",
     "iri-bl-done": "I el Tresorer és nostre. La Kessel el voldrà recuperar: d'ara endavant, el corredor, ni mirar-lo."
   }
 }

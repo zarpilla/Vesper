@@ -67,5 +67,9 @@
   "wreckGot": "Has rescatat {ship} · la Vet l'apedaça {station} · {n} de {total}",
   "wreckMark": "Nau avariada",
   "wrecks": "Naus rescatades · {n} de {total}",
-  "wrecksHint": "Hi ha naus avariades amagades pel món, sovint aterrades. Remolca-les fins a una estació i seran teves."
+  "wrecksHint": "Hi ha naus avariades amagades pel món, sovint aterrades. Remolca-les fins a una estació i seran teves.",
+  "storyAt": "Al tauler {station}.",
+  "storyHere": "Ets on toca: és al tauler d'aquí.",
+  "storyGo": "Ja l'has acceptada: enlaira't i vés-hi.",
+  "pending": "Pendents"
 }

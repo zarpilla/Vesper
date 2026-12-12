@@ -16,7 +16,10 @@
     "bring": " Bring them in your hold (from each place's trade table) and deliver them here.",
     "deliver": "Deliver what you carry",
     "given": "Delivered: {n} crates. Vet's already on it.",
-    "done": "Done! The {ship} is yours: it's here, at the Fair."
+    "done": "Done! The {ship} is yours: it's here, at the Fair.",
+    "missing": "{material}, {n}",
+    "toShips": "To the yard (Ships)",
+    "notYet": "The {ship} isn't finished yet. Still missing: {list}. Bring it in your hold and deliver it in the Ships tab."
   },
   "trade": {
     "intro": "Trade table · {station}. What's in your hold for what they have here: what you give and what you take are valued in water, and the difference comes out of your reserve, or goes into it.",
@@ -81,7 +84,7 @@
     "any": "Any",
     "with": "with {abilities}",
     "small": "small",
-    "anyButBig": "Any except the Tortoise (it doesn't fit)",
+    "anyButBig": "Any small or medium one (the big ones don't fit)",
     "separator": ", "
   },
   "size": {
@@ -111,7 +114,8 @@
       "done": "Done",
       "best": "Records",
       "lost": "Why",
-      "until": "Until"
+      "until": "Until",
+      "ray": "By corridor"
     },
     "merit": "merit +{n}",
     "toValue": "{place} · {km} km",
@@ -126,7 +130,10 @@
     "longNote": "Long: it saves at the end of each act. If you leave it (from the pause menu), it picks up where you left off.",
     "untilValue": "“{mission}”: after that, it can't be done",
     "rate": "Your rating",
-    "stars": "{n} out of 5"
+    "stars": "{n} out of 5",
+    "rayValue": "{km} km flying, the rest on the beam: about {water}",
+    "costShort": "You won't make it on the tank you have ({tank}): fill up on the way, or take the corridor.",
+    "costShortCruise": "You won't make it cruising all the way ({tank} in the tank): ease off now and then, or take the corridor."
   },
   "log": {
     "missionsDone": "{done} of {total} missions done",
@@ -143,7 +150,8 @@
     "replay": "Play again with {ship}",
     "replayHint": "In the simulator, with the ship you're flying: it costs and gives nothing, and the time counts towards this ship's record.",
     "replayNoSim": "To play it again you need the simulator at a space station.",
-    "replayShip": "{reason}: switch ships (Ships tab) to play it again."
+    "replayShip": "{reason}: switch ships (Ships tab) to play it again.",
+    "season2": "Season 2 · “The Toll”"
   },
   "accepted": "Accepted: {mission}. Take off whenever you're ready.",
   "acceptedBrought": "Accepted: {mission}. They've brought over {ship}, which was {from}. Take off whenever you're ready.",
@@ -173,7 +181,8 @@
     "elsewhere": "Yours, elsewhere",
     "seized": "Kessel has it (it comes back on its own when you finish a mission)",
     "trySim": "Try it in the simulator",
-    "adrift": "in space, where you left her"
+    "adrift": "in space, where you left her",
+    "borrowed": "{who} is flying it in “{mission}”."
   },
   "modules": {
     "heading": "On {ship} ({n} of {slots})",
@@ -203,7 +212,9 @@
     "notYet": "Not yet",
     "done": "Done",
     "continue": "Continue · {act}",
-    "lost": "Lost"
+    "lost": "Lost",
+    "storyOne": "One story mission, when its time comes.",
+    "storyMore": "{n} story missions, when their time comes."
   },
   "sim": {
     "intro": "Short trials to learn to fly, in any of the station's ships. If you get it wrong, it doesn't matter: they don't count towards the season and nobody can take your ship. Each ship has its own trials: do them in it, with silver or gold, and you'll get its licence. Gold, the first time, earns you merit.",

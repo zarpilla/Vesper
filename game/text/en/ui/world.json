@@ -7,7 +7,8 @@
     "toll": "the toll",
     "graveyard": "the Graveyard",
     "fira": "the Fair",
-    "station": "the station"
+    "station": "the station",
+    "aqua-tank": "the tank"
   },
   "atmosphere": {
     "prototypeClouds": "The Tepid Moon, with clouds (V)",

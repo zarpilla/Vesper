@@ -83,7 +83,8 @@
           "kessel-bl-caught",
           "iri-bl-again"
         ],
-        "backTo": "approach"
+        "backTo": "approach",
+        "leave": "comptadoria-wide"
       },
       "doneWhen": {
         "zone": "comptadoria-mouth",
@@ -108,7 +109,8 @@
           "kessel-bl-caught",
           "iri-bl-again"
         ],
-        "backTo": "approach"
+        "backTo": "approach",
+        "leave": "comptadoria-wide"
       },
       "doneWhen": {
         "land": "comptadoria-pad",
@@ -145,19 +147,19 @@
       "id": "escape",
       "waves": [
         {
-          "at": 6,
+          "at": 3,
           "ships": {
             "guard": 3
           },
-          "from": "comptadoria-guards",
+          "from": "comptadoria-interceptors",
           "attitude": "attack"
         },
         {
-          "at": 30,
+          "at": 38,
           "ships": {
             "guard": 2
           },
-          "from": "comptadoria-guards",
+          "from": "comptadoria-interceptors",
           "attitude": "attack"
         }
       ],
@@ -170,7 +172,7 @@
           "once": true
         },
         {
-          "at": 32,
+          "at": 40,
           "radio": [
             "iri-bl-more"
           ],
@@ -178,7 +180,17 @@
         }
       ],
       "doneWhen": {
-        "wavesDone": true
+        "all": [
+          {
+            "wavesDone": true
+          },
+          {
+            "not": {
+              "zone": "comptadoria-wide",
+              "who": "player"
+            }
+          }
+        ]
       },
       "onEnd": [
         {
@@ -202,11 +214,11 @@
   "onEnd": [
     {
       "cargo": {
-        "iron": 10,
-        "glass": 8,
+        "iron": 12,
+        "glass": 6,
         "cloth": 8,
-        "parts": 8,
-        "grain": 6
+        "parts": 3,
+        "grain": 2
       }
     },
     {

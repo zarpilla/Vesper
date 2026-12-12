@@ -97,7 +97,7 @@
       <h2 id="menutitle"></h2>
       <p id="menusummary"></p>
       <div id="seats"></div>
-      <div class="buttons" id="menubuttons"><button class="go" id="go" type="button" data-t="ui.page.menu.go">Vola</button><button class="link" id="introvoice" type="button" data-t="ui.page.menu.intro">Mira la intro</button><button class="link hidden" id="finalvoice" type="button" data-t="ui.page.menu.final">Mira el final de la temporada</button><button class="link" id="restart" type="button" data-t="ui.page.menu.restart">Torna a començar la temporada</button><button class="link" id="reportmenu" type="button" data-t="ui.page.report.open">Informa d'un error o una idea</button></div>
+      <div class="buttons" id="menubuttons"><button class="go" id="go" type="button" data-t="ui.page.menu.go">Vola</button><button class="link" id="introvoice" type="button" data-t="ui.page.menu.intro">Mira la intro</button><button class="link hidden" id="finalvoice" type="button" data-t="ui.page.menu.final">Mira el final de la temporada</button><button class="link hidden" id="finalvoice2" type="button" data-t="ui.page.menu.final2">Mira el final de la temporada 2</button><button class="link" id="restart" type="button" data-t="ui.page.menu.restart">Torna a començar la temporada</button><button class="link" id="reportmenu" type="button" data-t="ui.page.report.open">Informa d'un error o una idea</button></div>
       <details id="logmenu"><summary data-t="ui.page.menu.log">Diari de missions</summary><div id="log"></div></details>
       <div class="langs flight" role="group"><span data-t="ui.page.flight.label">Vol</span><div class="flightbtns"></div><p class="note flightnote"></p></div>
       <details id="ctrlmenu"><summary data-t="ui.page.menu.controls">Controls</summary><div class="controls" id="controls"></div></details>
@@ -110,7 +110,10 @@
   <div id="pres" class="hidden"><div id="presbox"><div id="presk"></div><div id="prest"></div><div id="presl"></div></div><div id="presskip" data-t="ui.game.presentation.skip">Clica o prem una tecla per saltar</div></div>
   <div id="intro" class="hidden">
     <video id="introvideo" playsinline preload="auto"></video>
+    <div id="introslides" class="hidden"></div>
     <div id="introtext"></div>
+    <div id="introcredits"></div>
+    <div id="introsignal" aria-live="polite"></div>
     <div id="introtitle"><h1 id="introtitleh"></h1><p id="introtitlep"></p></div>
     <button id="introskip" type="button" data-t="ui.page.intro.skip">Salta la intro ›</button>
   </div>

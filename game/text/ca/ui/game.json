@@ -212,7 +212,9 @@
   },
   "tow": {
     "attach": "{how} per enganxar {thing} al cable",
-    "near": "Acosta't a {thing} per enganxar-hi el cable"
+    "near": "Acosta't a {thing} per enganxar-hi el cable",
+    "cutting": "T'estan tallant el cable: {pct} %",
+    "cut": "T'han tallat el cable! Torna a enganxar-lo abans que hi tornin"
   },
   "capsule": {
     "captured": "Càpsula. Les guardes de la Kessel se t'enduen la nau…",
@@ -261,7 +263,8 @@
       "loanShip": "A la flota",
       "ship": "Nau",
       "season": "A la temporada",
-      "recovered": "Recuperada"
+      "recovered": "Recuperada",
+      "cars": "Contenidors"
     },
     "values": {
       "percent": "{n}%",
@@ -274,7 +277,8 @@
       "loanShip": "{ship}: ja no te la deixen, és teva (t'espera {to})",
       "module": "{module} (a l'inventari: es posa a l'hangar)",
       "season": "mèrit {merit}",
-      "recovered": "{ship}, al Moll 7"
+      "recovered": "{ship}, al Moll 7",
+      "cars": "{n} · +{water}"
     },
     "toHangar": "A l'hangar {station}",
     "continueTrip": "Continua el viatge",
@@ -406,9 +410,17 @@
   "routes": {
     "corridor": "Corredor de la Kessel",
     "fog": "La Boira",
-    "comet": "La Cua"
+    "comet": "La Cua",
+    "tank": "Dipòsit d'Aqua"
   },
   "train": {
     "cut": "La Kessel t'ha tallat un cable! Queden {n} contenidors al tren"
+  },
+  "leaveFirst": "T'han enxampat: allunya't ({place}), espera que es calmin i torna-hi",
+  "orbit": {
+    "small": "Dipòsit de l'òrbita: és per a les naus grosses. Tu pots baixar al port a omplir",
+    "slow": "Dipòsit d'Aqua: afluixa per carregar-hi aigua (menys de {v} m/s)",
+    "cantPay": "Dipòsit d'Aqua: a la reserva no hi ha prou aigua per pagar-ne més",
+    "filling": "Carregant aigua d'Aqua: {pct} % · a la reserva, {reserve}"
   }
 }

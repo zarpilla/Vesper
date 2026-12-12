@@ -148,6 +148,8 @@ export interface Season {
   wrecks?: string[];
   /** Ja s'ha vist el vídeo del final de la temporada (surt un cop, en acabar «La gola»; després, des del menú). */
   finalSeen?: boolean;
+  /** El mateix, el de la temporada 2 (en acabar «La ruta franca»). */
+  final2Seen?: boolean;
   /** La nau (l'id) que ha tornat tocada d'una missió: la Vet l'arregla i pregunta si hi posa un pedaç. */
   patch?: string | null;
   /** El simulador: el millor temps de cada repte, i la millor medalla. */
@@ -346,6 +348,18 @@ export function nextStory(tp: Season): Mission | null {
   return MISSIONS.find((m) => !isJob(m) && !tp.done.includes(m.id)) ?? null;
 }
 
+/**
+ * La missió de la temporada 2 que toca, si ja es pot fer i no segueixes un altre objectiu del quadern a posta: passa
+ * davant dels objectius que queden de la temporada 1 (tasca 1199). `follow` és «story» quan has triat la història.
+ */
+export function storyFirst(tp: Season): Mission | null {
+  const m = nextStory(tp);
+  if (!m || m.season !== 'toll' || !m.station || missionStatus(tp, m).state === 'locked') return null;
+  return !tp.follow || tp.follow === STORY || tp.objectives?.[tp.follow]?.done ? m : null;
+}
+/** El valor de `follow` quan segueixes la història. */
+export const STORY = 'story';
+
 /** Una medalla que compta per a la llicència. */
 export const LICENSE_MEDALS: (Medal | null)[] = ['silver', 'gold'];
 
@@ -381,7 +395,7 @@ export function licenseList(cls: string): string {
 export function giftClass(tp: Season, station: string | null): string | null {
   const order = [...(station ? [station] : []), ...Object.keys(STATIONS).filter((k) => k !== station)];
   for (const id of order)
-    for (const x of STATIONS[id]?.ships ?? []) if (CLASSES[x.ship] && !x.closed && !tp.fleet.some((n) => n.cls === x.ship)) return x.ship;
+    for (const x of STATIONS[id]?.ships ?? []) if (CLASSES[x.ship] && !x.closed && (!x.after || tp.done.includes(x.after)) && !tp.fleet.some((n) => n.cls === x.ship)) return x.ship;
   return null;
 }
 

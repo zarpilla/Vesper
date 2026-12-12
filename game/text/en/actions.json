@@ -10,5 +10,6 @@
   "observe": "The Owl is counting the guards",
   "fill": "They're filling your water tanks",
   "pour": "Alena is unloading the water",
-  "board": "Boarding the ship"
+  "board": "Boarding the ship",
+  "unplug": "Unplugging the Kessel's barrier"
 }

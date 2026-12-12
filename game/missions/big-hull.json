@@ -33,6 +33,14 @@
     {
       "role": "pilot",
       "bot": null
+    },
+    {
+      "role": "helper",
+      "bot": "bru",
+      "joins": "tow",
+      "radio": [
+        "bru-bh-coming"
+      ]
     }
   ],
   "objects": [
@@ -43,7 +51,7 @@
     }
   ],
   "respawn": "graveyard-exit",
-  "difficulty": 3,
+  "difficulty": 4,
   "phases": [
     {
       "id": "find",
@@ -65,12 +73,20 @@
       "tow": "hull",
       "waves": [
         {
-          "at": 25,
+          "at": 14,
           "ships": {
-            "guard": 2
+            "guard-chaser": 2
           },
           "from": "graveyard-scavengers",
-          "attitude": "patrol"
+          "attitude": "attack"
+        },
+        {
+          "at": 75,
+          "ships": {
+            "guard-chaser": 2
+          },
+          "from": "convoy-chase",
+          "attitude": "attack"
         }
       ],
       "during": [
@@ -82,16 +98,23 @@
           "once": true
         },
         {
-          "at": 27,
+          "at": 16,
           "radio": [
             "vet-bh-scavengers"
           ],
           "once": true
         },
         {
-          "at": 70,
+          "at": 50,
           "radio": [
             "iri-bh-name"
+          ],
+          "once": true
+        },
+        {
+          "at": 77,
+          "radio": [
+            "bru-bh-more"
           ],
           "once": true
         }
@@ -107,7 +130,9 @@
           }
         ]
       },
-      "end": true
+      "end": true,
+      "towCruise": 130,
+      "cutTow": true
     }
   ],
   "onEnd": [

@@ -470,6 +470,23 @@ body.mapopen #hud { visibility: hidden; }
 #intro { position: fixed; inset: 0; background: #000; z-index: 60; display: flex; align-items: center; justify-content: center; }
 #intro.hidden { display: none; }
 #introvideo { width: 100%; max-height: 100%; aspect-ratio: 1280 / 536; object-fit: contain; background: #000; }
+#introvideo.hidden, #introslides.hidden { display: none; }
+/* El final de la temporada 2: imatges quietes (amb un moviment lent), els crèdits i el senyal d'Hèlix. */
+#introslides { position: relative; width: 100%; max-height: 100%; aspect-ratio: 1280 / 536; overflow: hidden; background: #000; }
+#introslides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.02); transition: opacity 1.1s ease, transform 8s linear; }
+#introslides img.on { opacity: 1; transform: scale(1.1); }
+#introcredits { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  opacity: 0; transition: opacity 1.2s ease; pointer-events: none; padding: 0 6vw; }
+#introcredits.on { opacity: 1; }
+#introcredits h2 { font: 400 clamp(12px, 1.4vw, 15px)/1.2 'IBM Plex Sans', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #d8b888; margin: 2.6vh 0 4px; }
+#introcredits p { font: 400 clamp(16px, 2.1vw, 22px)/1.4 'IBM Plex Sans', sans-serif; color: #f2ead8; margin: 0; max-width: 36em; }
+#introsignal { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  opacity: 0; transition: opacity 1.4s ease; pointer-events: none; padding: 0 6vw; }
+#introsignal.on { opacity: 1; }
+#introsignal b { font: 500 clamp(12px, 1.4vw, 15px)/1 'IBM Plex Mono', monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #7ef0d0; margin-bottom: 3vh; }
+#introsignal p { font: 400 clamp(19px, 2.8vw, 30px)/1.5 'IBM Plex Sans', sans-serif; color: #f2ead8; margin: 0; opacity: 0; transition: opacity 0.5s ease; }
+#introsignal p.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #introslides img, #introslides img.on { transform: none; } }
 #introtext { position: absolute; left: 50%; bottom: 9vh; transform: translateX(-50%); width: min(880px, 90vw); text-align: center;
   font: 400 clamp(17px, 2.3vw, 26px)/1.4 'IBM Plex Sans', sans-serif; color: #f2ead8; letter-spacing: 0.01em;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 2px #000; opacity: 0; transition: opacity 0.9s ease; pointer-events: none; }

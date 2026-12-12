@@ -1,12 +1,11 @@
 {
   "title": "L'ombra",
-  "summary": "Des de «La gola», la Draga és a Aqua, apedaçada: ja no xucla aire, draga el fons de sal i en treu el glaç. Les gavarres que en surten carregades se'n van per algun lloc. Segueix-ne una sense que et vegi, i escolta què diu a la boca del corredor.",
+  "summary": "Des que li vas tapar la gola, la Draga és a Aqua, apedaçada: ja no xucla aire, draga el fons de sal i en treu el glaç. Les gavarres que en surten carregades se'n van per algun lloc. Segueix-ne una sense que et vegi, i escolta què diu a la boca del corredor.",
   "tagline": "Prou a prop per no perdre-la, prou lluny perquè no et vegi.",
   "objectives": {
-    "wait": "Espera amagada que surti una gavarra de la Draga",
+    "wait": "Amaga't entre les roques, que hi patrullen, fins que surti una gavarra de la Draga",
     "follow": "Segueix la gavarra: pel darrere, fora de la seva llanterna, i sense perdre-la",
-    "listen": "Escolta la gavarra des de prop de la boca del corredor, sense que les guardes et vegin",
-    "home": "Torna a la Fira amb el que has sentit"
+    "listen": "Escolta la gavarra des de prop de la boca del corredor, sense que les guardes et vegin"
   },
   "actions": {
     "listen": "Escoltes la gavarra"
@@ -14,7 +13,7 @@
   "radio": {
     "vet-sh-call": "{callsign}, la Draga és a Aqua, i en surten gavarres plenes de glaç. On el porten? Vine a mirar-ho amb mi.",
     "vet-sh-hello": "Allà la tens: la Draga, amb pedaços per tot arreu. Ja no xucla aire: draga la sal.",
-    "iri-sh-plan": "Quan surti una gavarra, la segueixes. Pel darrere, que la llanterna mira endavant. I no t'acostis a les guardes de la Draga.",
+    "iri-sh-plan": "Roques al davant: posa't-hi al darrere, que hi passa una ronda. Quan surti una gavarra, la segueixes. Pel darrere, que la llanterna mira endavant.",
     "vet-sh-barge": "Ja en surt una. És una xucladora vella, amb el glaç a la panxa. Esperem que s'allunyi una mica.",
     "vet-sh-behind": "Ara. Posa't al darrere, ni massa a prop ni massa lluny. I vigila: de tant en tant, miren enrere.",
     "iri-sh-where": "Va cap a la boca del corredor. El corredor de la Kessel, el que va a Terra-2.",
@@ -25,10 +24,9 @@
     "kessel-sh-1": "Gavarra dotze, glaç d'Aqua, quatre-centes caixes. Destinació?",
     "kessel-sh-2": "Moll de la Kessel a Terra-2. Com sempre.",
     "kessel-sh-3": "Preu a Terra-2?",
-    "kessel-sh-4": "El triple que el de la Fira. I la setmana que ve, el quàdruple: diuen que a les granges s'ha acabat el gel.",
-    "vet-sh-triple": "El glaç d'Aqua, venut a Terra-2 al triple. El mateix glaç que els peatges no deixen passar per la ruta franca.",
-    "iri-sh-home": "Ho tenim. Tornem a la Fira, que això ho ha de saber tothom.",
-    "fira-sh-welcome": "Fira a la vista. Benvinguda a casa, ombra.",
+    "kessel-sh-4": "El triple que el de la Fira. I la setmana que ve, el quàdruple: diuen que a les granges s'ha acabat el glaç.",
+    "vet-sh-triple": "El glaç d'Aqua, venut a Terra-2 al triple. El mateix que es queden als peatges quan el porta algú altre.",
+    "iri-sh-home": "Ho tenim. Cap a la Fira, que això ho ha de saber tothom. El corredor és aquí mateix: deixa que t'estirin ells.",
     "iri-sh-done": "Primer et cobren per passar. Després et venen al triple el que t'han pres. Ja sabem com funciona el peatge."
   }
 }

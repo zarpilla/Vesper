@@ -1,29 +1,47 @@
 {
   "title": "Above the Clouds",
-  "summary": "Vet has fixed the Lammergeier with Aqua glass: a Kessel ship, which nobody at the Draga looks at twice. Get under the Draga's belly, skimming Aqua's white sky, and listen to what it says on the radio. Where do they keep the toll tithe?",
-  "tagline": "Under the Draga, where nobody looks.",
+  "summary": "Vet has fixed the Lammergeier with Aqua glass: a Kessel ship, which nobody at the Dredge looks at twice. Get under the Dredge's belly, skimming Aqua's white sky, and listen to what it says on the radio. Where do they keep the toll tithe?",
+  "tagline": "Under the Dredge, where nobody looks.",
   "objectives": {
-    "under": "Get under the Draga, skimming the clouds, pretending to be Kessel: slowly, no boost",
-    "listen": "Listen to the Draga's radio without moving from underneath",
-    "away": "Get away from the Draga, without rushing"
+    "under": "Get under the Dredge, skimming the clouds, pretending to be Kessel: under 40 m/s and no boost",
+    "listen": "Listen to the Dredge's radio without moving from underneath",
+    "away": "Get away from the Dredge, without rushing",
+    "ask": "The Dredge wants to know what you're doing: answer",
+    "listen-watched": "Listen to the Dredge's radio without moving from underneath, with the patrol right on top of you: slowly"
   },
   "actions": {
-    "listen": "Listening to the Draga's radio"
+    "listen": "Listening to the Dredge's radio",
+    "listen-watched": "Listening to the Dredge's radio"
   },
   "radio": {
-    "vet-cl-call": "{callsign}, the Lammergeier flies again! I've put Aqua glass in the cockpit. Shall we go and listen to the Draga?",
-    "vet-cl-hello": "A Kessel ship at the Draga is like a gull in the harbour: nobody looks at it.",
-    "iri-cl-plan": "Get underneath, skimming the clouds. They don't patrol there, and the Draga's radio sounds like you're inside.",
+    "vet-cl-call": "{callsign}, the Lammergeier flies again! I've put Aqua glass in the cockpit, and it's at the Fair for you. Shall we go and listen to the Dredge?",
+    "vet-cl-hello": "A Kessel ship at the Dredge is like a gull in the harbour: nobody looks at it.",
+    "iri-cl-plan": "Get underneath, skimming the clouds. They don't patrol there, and the Dredge's radio sounds like you're inside.",
     "vet-cl-quiet": "Good. Slowly. Make it look like you're going to do a boring job.",
     "iri-cl-seen": "They noticed. Get away, let them calm down, and go back.",
     "vet-cl-here": "We're there. Don't move: listen.",
-    "kessel-cl-1": "Draga to Counting House. Today's barges, loaded. Four hundred crates of ice.",
-    "kessel-cl-2": "Counting House to Draga. Received. And the toll tithe?",
+    "kessel-cl-1": "Dredge to Counting House. Today's barges, loaded. Four hundred crates of ice.",
+    "kessel-cl-2": "Counting House to Dredge. Received. And the toll tithe?",
     "kessel-cl-3": "This week's tithe: six hundred crates. Iron, glass, cloth, grain. Everything that goes through the barriers.",
     "kessel-cl-4": "Put it in the Treasurer's belly, as always. Nobody touches it there.",
     "kessel-cl-5": "The Treasurer sleeps at the Counting House until Monday. Then it's off to sell the lot at Terra-2.",
     "vet-cl-belly": "In the Treasurer's belly! Everything they've taken from us, inside a single ship. A ship that's asleep.",
     "iri-cl-away": "We've got it. Now get away without rushing. You're still Kessel.",
-    "iri-cl-done": "The Counting House, the Treasurer, and a Monday. Let's start thinking about how we get in."
+    "iri-cl-done": "The Counting House, the Treasurer, and a Monday. Let's start thinking about how we get in.",
+    "vet-cl-slow": "They've got you on radar now. Slowly, and no boost: at the Dredge, the only ones who hurry are running away.",
+    "kessel-cl-ask": "Lammergeier, this is the Dredge. You're not on our list. What are you doing down there?",
+    "vet-cl-ask": "Easy. Nobody ever looks at the belly seals. Say something boring.",
+    "kessel-cl-seals": "The seals. About time someone looked at them. Carry on, and good luck.",
+    "kessel-cl-silence": "Lammergeier, you're not responding. We're sending a patrol to take a look. Routine.",
+    "iri-cl-watched": "They're right on top of you. Hold still, and don't let them see you run."
+  },
+  "choices": {
+    "ask": {
+      "question": "The Dredge asks what you're doing down here.",
+      "options": [
+        "“Checking the belly seals.”",
+        "Say nothing and carry on"
+      ]
+    }
   }
 }

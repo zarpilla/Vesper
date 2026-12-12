@@ -1,10 +1,10 @@
 {
   "title": "A Very Big Hull",
-  "summary": "Vet has found an enormous hull in the Graveyard, from an old cargo ship: the head of a container train. She says she can rebuild it if we bring it to the Fair. Only the Canteen can haul it.",
+  "summary": "Vet has found an enormous hull in the Graveyard, from an old cargo ship: the head of a container train. She says she can rebuild it if we bring it to the Fair. Only the Canteen can haul it, and there are scrappers who want it too. Bru's coming to lend a hand.",
   "tagline": "A dead whale in the Graveyard, and Vet sees a ship in it.",
   "objectives": {
     "find": "Go and find the big hull at the edge of the Graveyard",
-    "tow": "Haul the hull to the Fair ({how} to hook it). With the Canteen, the cruise still pulls"
+    "tow": "Haul the hull to the Fair ({how} to hook it). Scrappers will try to cut your cable: Bru puts them to sleep, and if it comes loose, hook it up again"
   },
   "objects": {
     "hull": {
@@ -19,9 +19,11 @@
     "vet-bh-found": "The hull's in one piece. The engines aren't, but the hull is. With iron, glass and cloth, I can rebuild it.",
     "iri-bh-hook": "Hook it on the big cable, and take it slowly to the Fair.",
     "vet-bh-slow": "Gentle on the bends: the hull weighs more than we do. The cruise still pulls, but slowly.",
-    "vet-bh-scavengers": "Scrappers! They want our hull. Don't stop: with a hull like that on the cable, they won't take it.",
+    "vet-bh-scavengers": "Scrappers! They're going for the cable: if they stay on it, they'll cut it. Swing wide, so they can't settle.",
     "iri-bh-name": "If it ever flies, it needs a name. Rorqual: the biggest whale there is.",
     "fira-bh-welcome": "Canteen, this is the Fair. What have you got back there? Leave it at the yard next door.",
-    "vet-bh-build": "It's at the Fair. Now, materials: iron from Ferrum, glass from Aqua and cloth from Terra-2. Bring them to me, and the Rorqual will fly."
+    "vet-bh-build": "It's at the Fair. Now, materials: iron from Ferrum, glass from Aqua and cloth from Terra-2. Bring them to me, and the Rorqual will fly.",
+    "bru-bh-coming": "Bru here, in the Beetle! You pull, I'll deal with the mosquitoes.",
+    "bru-bh-more": "Two more coming, from the Fair side! This hull must be worth more than the lot of us."
   }
 }

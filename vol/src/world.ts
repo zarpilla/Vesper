@@ -16,7 +16,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { instance, markers, materialsNamed, modelMesh, planetTex } from './models';
 import { t } from './text';
 import systemJson from '../../game/world/system.json';
-import { buildCounting, buildFira, buildGraveyard, buildToll, graveyardStep, tollStep } from './fira';
+import { buildCounting, buildFira, buildGraveyard, buildTank, buildToll, graveyardStep, tollStep } from './fira';
 
 /** Un vector dels JSON del món: [x, y, z]. */
 type Vec3J = [number, number, number];
@@ -52,7 +52,7 @@ interface PlaceJ {
 
 /** Un model d'una zona (far, estació, Draga, drassana). Cadascun posa els seus llocs (vegeu `World.model`). */
 interface ModelJ {
-  type: 'beacon' | 'station' | 'draga' | 'shipyard' | 'fira' | 'toll' | 'graveyard' | 'counting';
+  type: 'beacon' | 'station' | 'draga' | 'shipyard' | 'fira' | 'toll' | 'graveyard' | 'counting' | 'tank';
   /** El Cementiri (vegeu fira.ts): quants bucs, a quina distància del centre, i on no n'hi ha d'haver. */
   count?: number;
   spread?: number;
@@ -326,6 +326,22 @@ function makeGlowTexture(): THREE.Texture {
   return t;
 }
 export const glowTex = makeGlowTexture();
+
+/**
+ * Una columna de llum (un cilindre obert, vertical) s'esvaeix quan la càmera hi és a prop o a dins: si no, la paret del
+ * cilindre tapa mitja pantalla (tasca 1208). Es fa amb el color, que amb la barreja additiva és la llum que hi posa.
+ */
+export function fadeNearBeam(beam: THREE.Mesh, radius: number) {
+  const mat = beam.material as THREE.MeshBasicMaterial, color = mat.color.clone();
+  const up = new THREE.Vector3(), rel = new THREE.Vector3();
+  beam.onBeforeRender = (_r, _s, camera) => {
+    up.set(0, 1, 0).applyQuaternion(beam.quaternion);
+    rel.setFromMatrixPosition(camera.matrixWorld).sub(beam.position);
+    const along = rel.dot(up), over = Math.max(0, along - beam.scale.y, -along);
+    const d = Math.hypot(rel.addScaledVector(up, -along).length(), over);
+    mat.color.copy(color).multiplyScalar(THREE.MathUtils.smoothstep(d, radius * 2, radius * 7));
+  };
+}
 
 export function glowSprite(color: THREE.ColorRepresentation, size: number, opacity = 1): THREE.Sprite {
   const m = new THREE.SpriteMaterial({
@@ -1472,10 +1488,10 @@ export class World {
       for (const [id, pj] of Object.entries(mj.places ?? {}))
         this.places[id] = { pos: mouth.clone().addScaledVector(fwd, pj.along).add(new THREE.Vector3(0, pj.up ?? 0, 0)), radius: pj.radius };
     } else if (mj.type === 'draga' || mj.type === 'shipyard') this.placeMovable(mj, pos, mj.faces!);
-    else if (mj.type === 'fira' || mj.type === 'toll' || mj.type === 'counting') {
+    else if (mj.type === 'fira' || mj.type === 'toll' || mj.type === 'counting' || mj.type === 'tank') {
       // (temporada 2: la Fira, els peatges i la Comptadoria, fets amb peces que ja hi ha: vegeu fira.ts)
       const fwd = this.facing(mj.faces!, pos).sub(pos).normalize();
-      const b = (mj.type === 'fira' ? buildFira : mj.type === 'toll' ? buildToll : buildCounting)(mj.id, pos, fwd);
+      const b = (mj.type === 'fira' ? buildFira : mj.type === 'toll' ? buildToll : mj.type === 'tank' ? buildTank : buildCounting)(mj.id, pos, fwd);
       this.scene.add(b.group);
       Object.assign(this.places, b.places);
       Object.assign(this.pads, b.pads);
@@ -1892,7 +1908,7 @@ export class World {
   obstacle(p: THREE.Vector3, dir: THREE.Vector3, far: number): string | null {
     const end = p.clone().addScaledVector(dir, far);
     for (const r of this.rocks) if (sphereSeg(p, end, r.pos, r.r + 25)) return t('ui.world.obstacle.rocks');
-    for (const so of this.solids) if (sphereSeg(p, end, so.centre, so.radius + 60)) return t(`ui.world.obstacle.${['draga', 'beacon', 'shipyard', 'toll', 'graveyard', 'fira'].includes(so.id) ? so.id : 'station'}`);
+    for (const so of this.solids) if (sphereSeg(p, end, so.centre, so.radius + 60)) return t(`ui.world.obstacle.${['draga', 'beacon', 'shipyard', 'toll', 'graveyard', 'fira', 'aqua-tank'].includes(so.id) ? so.id : 'station'}`);
     for (const pl of this.planets) if (sphereSeg(p, end, pl.pos, pl.r * 1.06)) return pl.name;
     return null;
   }

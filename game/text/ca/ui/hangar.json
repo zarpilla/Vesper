@@ -16,7 +16,10 @@
     "bring": " Porta'n a la bodega (de la taula de canvi de cada lloc) i lliura-les aquí.",
     "deliver": "Lliura el que portes",
     "given": "Lliurades: {n} caixes. La Vet ja hi treballa.",
-    "done": "Acabat! El {ship} és teu: és aquí, a la Fira."
+    "done": "Acabat! El {ship} és teu: és aquí, a la Fira.",
+    "missing": "{material}, {n}",
+    "toShips": "A la drassana (Naus)",
+    "notYet": "El {ship} encara no està acabat. Hi falten: {list}. Porta-ho a la bodega i lliura-ho a la pestanya Naus."
   },
   "trade": {
     "intro": "Taula de canvi · {station}. El que portes a la bodega per el que hi ha aquí: el que dones i el que prens es valoren en aigua, i la diferència la paga la reserva, o hi va.",
@@ -46,7 +49,7 @@
       "parts": "Peces",
       "salt": "Sal",
       "glass": "Vidre",
-      "ice": "Gel",
+      "ice": "Glaç",
       "cells": "Cèl·lules"
     }
   },
@@ -81,7 +84,7 @@
     "any": "Qualsevol",
     "with": "amb {abilities}",
     "small": "petita",
-    "anyButBig": "Qualsevol, menys la Tortuga (no hi cap)",
+    "anyButBig": "Qualsevol de petita o mitjana (les grosses no hi caben)",
     "separator": ", "
   },
   "size": {
@@ -111,7 +114,8 @@
       "done": "Feta",
       "best": "Rècords",
       "lost": "Per què",
-      "until": "Fins a"
+      "until": "Fins a",
+      "ray": "Pel corredor"
     },
     "merit": "mèrit +{n}",
     "toValue": "{place} · {km} km",
@@ -126,7 +130,10 @@
     "longNote": "Llarga: es desa en acabar cada acte. Si la deixes (a la pausa), es reprèn on l'havies deixada.",
     "untilValue": "«{mission}»: després, ja no es podrà fer",
     "rate": "La teva valoració",
-    "stars": "{n} de 5"
+    "stars": "{n} de 5",
+    "rayValue": "{km} km volant i la resta al raig: uns {water}",
+    "costShort": "No hi arribes amb el dipòsit que portes ({tank}): omple pel camí o vés pel corredor.",
+    "costShortCruise": "En creuer tota l'estona no hi arribes ({tank} al dipòsit): alterna'l, o vés pel corredor."
   },
   "log": {
     "missionsDone": "{done} de {total} missions fetes",
@@ -143,7 +150,8 @@
     "replay": "Torna-hi amb {ship}",
     "replayHint": "Al simulador, amb la nau que pilotes: no gasta ni dona res, i el temps compta per al rècord d'aquesta nau.",
     "replayNoSim": "Per tornar-hi cal el simulador d'una estació de l'espai.",
-    "replayShip": "{reason}: canvia de nau (pestanya Naus) per tornar-hi."
+    "replayShip": "{reason}: canvia de nau (pestanya Naus) per tornar-hi.",
+    "season2": "Temporada 2 · «El peatge»"
   },
   "accepted": "Acceptada: {mission}. Quan vulguis, enlaira't.",
   "acceptedBrought": "Acceptada: {mission}. T'han portat {ship} des {from}. Quan vulguis, enlaira't.",
@@ -173,7 +181,8 @@
     "elsewhere": "Les teves, a altres llocs",
     "seized": "la té la Kessel (torna sola quan acabis una missió)",
     "trySim": "Prova-la al simulador",
-    "adrift": "a l'espai, on l'has deixada"
+    "adrift": "a l'espai, on l'has deixada",
+    "borrowed": "La porta {who} a «{mission}»."
   },
   "modules": {
     "heading": "{ship} ({n} de {slots})",
@@ -203,7 +212,9 @@
     "notYet": "Encara no",
     "done": "Fetes",
     "continue": "Continua · {act}",
-    "lost": "Perduts"
+    "lost": "Perduts",
+    "storyOne": "Una missió de la història, quan toqui.",
+    "storyMore": "{n} missions de la història, quan toqui."
   },
   "sim": {
     "intro": "Proves curtes per aprendre a volar, amb qualsevol nau de l'estació. Si t'hi equivoques, no passa res: no compten a la temporada i no et poden prendre la nau. Cada nau té les seves proves: fes-les amb ella, amb plata o or, i en tindràs la llicència. L'or, el primer cop, et dona mèrit.",

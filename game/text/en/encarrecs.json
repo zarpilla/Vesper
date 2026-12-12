@@ -150,7 +150,10 @@
   "places": {
     "moon-measure-1": "measuring point 1",
     "moon-measure-2": "measuring point 2",
-    "moon-measure-3": "measuring point 3"
+    "moon-measure-3": "measuring point 3",
+    "salt-patrol": "the Aqua measuring point",
+    "convoy-mid": "the free route",
+    "graveyard-heart": "the heart of the Graveyard"
   },
   "stations": {
     "moll7": {
@@ -233,6 +236,65 @@
           "Got the reading. The Guild pays: the water's in your reserve."
         ]
       }
+    },
+    "fira": {
+      "porta": {
+        "call": [
+          "The Fair to {callsign}: a crate {to}. It's not stolen. Almost certainly.",
+          "The Fair to {callsign}: a job {to}. It's been haggled over three times, and now it's yours to carry."
+        ],
+        "done": [
+          "The Fair: received, and no haggling. The water's in your reserve."
+        ]
+      },
+      "aigua": {
+        "call": [
+          "The Fair to {callsign}: {carry} of water {to}. We've got plenty and they haven't. That's how a fair works."
+        ],
+        "done": [
+          "The Fair: water received. Your share's in the reserve, {callsign}."
+        ]
+      },
+      "mesura": {
+        "call": [
+          "The Fair to {callsign}: we want to hang lights at {place}. We need to know what it's like there. Go, measure, come back."
+        ],
+        "done": [
+          "The Fair: reading received. We'll hang the good lights there."
+        ]
+      }
+    },
+    "aqua-port": {
+      "porta": {
+        "call": [
+          "Aqua port to {callsign}: a parcel {to}. It's light, and it smells of salt, like everything.",
+          "Aqua port to {callsign}: wrapped glass {to}. If it rattles, that's bad."
+        ],
+        "done": [
+          "Aqua port: received. The water's in your reserve. Shake the salt off on your way out."
+        ]
+      },
+      "aigua": {
+        "call": [
+          "Aqua port to {callsign}: {carry} of water {to}. Melted ice from here, before the Dredge takes it."
+        ],
+        "done": [
+          "Aqua port: water unloaded. Your share's in the reserve, {callsign}."
+        ]
+      },
+      "mesura": {
+        "call": [
+          "Aqua port to {callsign}: all we see from down here is white. Tell us how {place} is doing, and come back."
+        ],
+        "done": [
+          "Aqua port: got it. Who'd have thought: there are still things up there."
+        ]
+      }
     }
+  },
+  "surface": {
+    "leave": "Climb into space",
+    "enter": "Go down to the surface: {planet}",
+    "land": "Go {station} and land on the pad"
   }
 }

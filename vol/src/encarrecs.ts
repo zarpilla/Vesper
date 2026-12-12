@@ -68,7 +68,8 @@ interface Data {
   measureSeconds: number;
   urgent: { base: number; perKm: number };
   alena: string;
-  stations: Record<string, { who: string; start: string; measure: string[] }>;
+  /** `after`: només quan ja s'ha fet aquesta missió (la Fira i Aqua, a la temporada 2). */
+  stations: Record<string, { who: string; start: string; measure: string[]; after?: string }>;
 }
 
 export const JOBS = dades as unknown as Data;
@@ -84,9 +85,12 @@ const daysAgo = (n: number) => {
 };
 const pick = <T>(xs: T[]): T => xs[Math.floor(Math.random() * xs.length)]!;
 
-/** Les estacions on hi ha encàrrecs generats: les de game/encarrecs.json que tenen plataformes i el lloc d'inici. */
-function stationsWithJobs(places: Record<string, Place>): string[] {
-  return Object.keys(JOBS.stations).filter((id) => STATIONS[id]?.pads.length && places[JOBS.stations[id]!.start] && places[STATIONS[id]!.place]);
+/** Les estacions on hi ha encàrrecs generats: les de game/encarrecs.json que tenen on aterrar i el lloc d'inici. */
+function stationsWithJobs(tp: Season, places: Record<string, Place>): string[] {
+  return Object.keys(JOBS.stations).filter((id) => {
+    const j = JOBS.stations[id]!, e = STATIONS[id];
+    return (!j.after || tp.done.includes(j.after)) && (e?.pads.length || e?.surface) && places[j.start] && places[e!.place];
+  });
 }
 
 /** On es va: l'estació de destinació o el lloc on es mesura. */
@@ -124,7 +128,7 @@ const nextId = (tp: Season, from: string) => `g-${from}-${(tp.jobSeq = (tp.jobSe
 
 function newSpec(tp: Season, from: string, places: Record<string, Place>, prepaid: boolean, avoid: Set<string>, families: Set<string | undefined>): JobSpec | null {
   const st = JOBS.stations[from]!;
-  const others = stationsWithJobs(places).filter((x) => x !== from);
+  const others = stationsWithJobs(tp, places).filter((x) => x !== from);
   const spots = st.measure.filter((x) => places[x]);
   const here = places[STATIONS[from]!.place]!.pos;
   // (a Alena s'hi baixa per la Tèbia: només si ja hi has estat, vegeu `alena` a game/encarrecs.json)
@@ -197,6 +201,8 @@ function build(tp: Season, s: JobSpec, places: Record<string, Place>): Mission {
   const st = JOBS.stations[s.from]!;
   const who = st.who;
   const whoTo = s.to ? (JOBS.stations[s.to]?.who ?? who) : who;
+  // (les de la superfície d'un planeta, com el port d'Aqua: s'hi entra per l'atmosfera i s'aterra a la seva plataforma)
+  const sFrom = STATIONS[s.from]!.surface, sTo = s.to ? STATIONS[s.to]!.surface : sFrom;
   const padFrom = STATIONS[s.from]!.pads[0]!;
   const padTo = s.to ? STATIONS[s.to]!.pads[0]! : padFrom;
   const dest = destOf(s);
@@ -210,8 +216,22 @@ function build(tp: Season, s: JobSpec, places: Record<string, Place>): Mission {
   // (amb pressa: el temps d'anar-hi amb el creuer, i un bon marge per aterrar)
   const limit = s.kind === 'urgent' ? { seconds: Math.round((JOBS.urgent.base + JOBS.urgent.perKm * km) / 5) * 5, radio: [`${who}-${s.id}-late`] } : undefined;
   const phase = (id: string, p: Partial<Phase>): Phase => ({ id, objective: '', ...p }) as Phase;
-  const phases: Phase[] =
-    s.kind === 'porta' || s.kind === 'urgent'
+  const DOWN = ['enter', 'land'];
+  /** Anar a l'estació on s'acaba: aterrar a la plataforma, o baixar a la superfície i aterrar-hi. */
+  const arrive = (id: string, p: Partial<Phase>): Phase[] =>
+    sTo ? [phase('enter', { ...p, doneWhen: { surface: sTo } }), phase('land', { load: p.load, doneWhen: { landSurface: 'village' } })] : [phase(id, { ...p, doneWhen: { land: padTo } })];
+  /** (si se surt d'una superfície, primer cal pujar a l'espai) */
+  const out: Phase[] = sFrom ? [phase('leave', { load, doneWhen: { not: { surface: sFrom } } })] : [];
+  const last = (fs: Phase[]): Phase[] => fs.map((f, i) => (i === fs.length - 1 ? { ...f, end: true } : f));
+  const phases: Phase[] = sFrom || (sTo && s.kind !== 'alena')
+    ? last([
+        ...out,
+        ...(s.kind === 'mesura'
+          ? [phase('go', { waves, doneWhen: { zone: s.place!, who: 'player' } }), phase('gauge', { action: 'gauge', doneWhen: { measure: s.place!, seconds: JOBS.measureSeconds } }), ...arrive('back', {})]
+          : arrive('go', { waves, limit, load })),
+        ...(s.kind === 'aigua' ? [phase('pour', { action: 'pour', load, doneWhen: sTo ? { landSurface: 'village', seconds: 8 } : { measure: padTo, seconds: 6 } })] : []),
+      ])
+    : s.kind === 'porta' || s.kind === 'urgent'
       ? [phase('go', { waves, limit, doneWhen: { land: padTo }, end: true })]
       : s.kind === 'alena'
         ? // (com «Aigua per a Alena»: baixes a la Tèbia carregada, aterres a la vila i hi descarregues)
@@ -252,7 +272,9 @@ function build(tp: Season, s: JobSpec, places: Record<string, Place>): Mission {
   if (s.risky) tx[`missions.${s.id}.radio.${who}-${s.id}-patrol`] = t('encarrecs.patrol');
   if (limit) tx[`missions.${s.id}.radio.${who}-${s.id}-late`] = tpl(`${k}.late`, s.v, vars);
   for (const f of phases) {
-    tx[`missions.${s.id}.objectives.${f.id}`] = t(`${k}.objectives.${f.id}`, vars);
+    const planet = f.id === 'leave' ? sFrom : sTo;
+    const own = `${k}.objectives.${f.id}`;
+    tx[`missions.${s.id}.objectives.${f.id}`] = t(s.kind !== 'alena' && (f.id === 'leave' || DOWN.includes(f.id)) ? `encarrecs.surface.${f.id}` : own, { ...vars, planet: planet ? t(`planets.${planet}`) : '', station: s.to ? toStation(s.to) : toStation(s.from) });
     if (f.action && has(`encarrecs.actions.${f.action}`)) tx[`missions.${s.id}.actions.${f.id}`] = t(`encarrecs.actions.${f.action}`);
   }
   addTexts(tx);
@@ -268,9 +290,10 @@ function build(tp: Season, s: JobSpec, places: Record<string, Place>): Mission {
     call: [`${who}-${s.id}-call`],
     presentation: { place: 'player' },
     start: { place: st.start, facing: dest, radio: s.risky ? [`${who}-${s.id}-patrol`] : undefined },
-    ship: s.kind === 'aigua' || s.kind === 'alena' ? { level: 1, needs: ['cargo'] } : { level: 1 },
+    // (les naus grosses no poden baixar a una superfície)
+    ship: { level: 1, ...(s.kind === 'aigua' || s.kind === 'alena' ? { needs: ['cargo'] } : {}), ...(s.kind !== 'alena' && (sFrom || sTo) ? { maxSize: 'medium' as const } : {}) },
     // (el temps de la Tèbia, com es veu des de l'espai: vegeu `weather` a main.ts)
-    surface: s.kind === 'alena' ? { planet: 'tebia', weather: tp.done.includes('maw') || tp.done.includes('kessel-tower') ? 'wet' : 'dry' } : undefined,
+    surface: sFrom === 'aqua' || (sTo && s.kind !== 'alena') ? { planet: (sFrom ?? sTo)!, weather: 'dry' } : s.kind === 'alena' ? { planet: 'tebia', weather: tp.done.includes('maw') || tp.done.includes('kessel-tower') ? 'wet' : 'dry' } : undefined,
     slots: [{ role: 'pilot', bot: null }],
     respawn: st.start,
     phases,
@@ -292,7 +315,7 @@ function build(tp: Season, s: JobSpec, places: Record<string, Place>): Mission {
  */
 export function syncJobs(tp: Season, places: Record<string, Place>) {
   const day = today();
-  const stations = stationsWithJobs(places);
+  const stations = stationsWithJobs(tp, places);
   // (l'últim fet no torna a sortir tot seguit, tasca 1100)
   const justDone = (tp.jobs ?? []).filter((s) => tp.done.includes(s.id)).map(keyOf);
   if (justDone.length) tp.jobLast = justDone;

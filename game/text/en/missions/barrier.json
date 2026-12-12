@@ -1,6 +1,6 @@
 {
   "title": "The Barrier",
-  "summary": "The Ferrum toll, just outside Dock 7, takes the most: everything going to Rust passes through it. Three generators power its barrier and scanner. Knock them out with your cannons and the Ferrum corridor will be free. But the Kessel won't forgive you.",
+  "summary": "The Ferrum toll, just outside Dock 7, takes the most: everything going to Rust passes through it. Three generators power its barrier and scanner. In an armed ship, knock them out and the Ferrum corridor will be free. But the Kessel won't forgive you.",
   "tagline": "Three generators, one barrier, and your name on the Kessel's list.",
   "objectives": {
     "sabotage": "Destroy the three generators of the Ferrum toll barrier",
@@ -12,7 +12,7 @@
     "gen3": "Generator 3"
   },
   "radio": {
-    "iri-br-call": "{callsign}, time to switch off a toll. The Ferrum one, right on our doorstep. Bring a ship with cannons.",
+    "iri-br-call": "{callsign}, time to switch off a toll. The Ferrum one, right on our doorstep. Bring an armed ship: ray or cannons, either will do.",
     "iri-br-hello": "The Ferrum barrier. Everything going from Dock 7 to Rust leaves a crate here.",
     "vet-br-three": "There are three generators around the ring. Without them, there's no barrier and no scanner. Machines, right? Not a single shot at the guards.",
     "toll-br-one": "Fault on generator one at the Ferrum toll! Hostile ship at the barrier!",
