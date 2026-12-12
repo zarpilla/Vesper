@@ -9,7 +9,7 @@
   },
   "objectives": {
     "search": "Find the cistern with the scanner, in the Ferrum belt",
-    "tow": "Hook it (E) and bring it to Bru, near the Lighthouse",
+    "tow": "Hook it ({how}) and bring it to Bru, near the Lighthouse",
     "escort": "Escort Bru's Mule to Rust Station. Don't let a patrol see her"
   },
   "objects": {

@@ -4,7 +4,7 @@
   "tagline": "Un dipòsit ple d'aigua i un cable.",
   "objectives": {
     "find": "Acosta't al dipòsit (el llum verd)",
-    "carry": "Enganxa'l (E) i porta'l a la boia"
+    "carry": "Enganxa'l ({how}) i porta'l a la boia"
   },
   "objects": {
     "tank": {

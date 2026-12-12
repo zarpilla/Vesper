@@ -3,7 +3,7 @@
   "tagline": "No engines, no lights, and full of air.",
   "summary": "Juana is back from the Warm Moon with her Lammergeier's engines dead, and she's stuck at Dock 7's holding point. Take the Gull, fly out along the dock lane, hook the Lammergeier to your cable and bring it home with all the air it's carrying.",
   "objectives": {
-    "reach": "Go to the holding point, at the end of the dock lane, and hook Juana's Lammergeier to the cable (E)",
+    "reach": "Go to the holding point, at the end of the dock lane, and hook Juana's Lammergeier to the cable ({how})",
     "hide": "Tow the Lammergeier to the heart of the rocks and hide there: 12 seconds in a row without any lantern seeing you",
     "home": "Go back to the dock along the rocks lane with the Lammergeier on the cable: rings only count below 35 m/s"
   },

@@ -3,7 +3,7 @@
   "tagline": "The convoy's leaving now. The road isn't ready.",
   "summary": "Kessel has left an empty tank right in the middle of the road from Rust to the Lighthouse, just where Bru's water convoy has to pass. Take the Beetle, hook the tank and drag it to Capsule 7's corner, off the road, in under 75 seconds. Any slower and there's no pay.",
   "objectives": {
-    "shove": "Hook the tank (E) and drag it to Capsule 7's corner: 75 seconds",
+    "shove": "Hook the tank ({how}) and drag it to Capsule 7's corner: 75 seconds",
     "race": "Clear the wreck off the road before the Mule gets there (55 seconds): drag it to Capsule 7's corner too, and let the convoy through to the Lighthouse"
   },
   "objects": {

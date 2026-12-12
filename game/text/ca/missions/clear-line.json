@@ -3,7 +3,7 @@
   "tagline": "El comboi surt ara. El camí, encara no.",
   "summary": "La Kessel ha deixat un dipòsit buit al bell mig del camí de Rovell al far, just per on ha de passar el comboi de l'aigua de la Bru. Agafa l'Escarabat, enganxa el dipòsit i arrossega'l fins al racó de la Càpsula 7, fora del camí, en menys de 75 segons. Si hi tardes més, no hi ha paga.",
   "objectives": {
-    "shove": "Enganxa el dipòsit (E) i arrossega'l fins al racó de la Càpsula 7: 75 segons",
+    "shove": "Enganxa el dipòsit ({how}) i arrossega'l fins al racó de la Càpsula 7: 75 segons",
     "race": "Treu la carcassa del camí abans que hi arribi la Mula (55 segons): arrossega-la també al racó de la Càpsula 7, i deixa passar el comboi fins al far"
   },
   "objects": {

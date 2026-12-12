@@ -4,7 +4,7 @@
   "tagline": "A capsule that says nothing.",
   "objectives": {
     "search": "Find the capsule with the scanner: the fuller, the closer",
-    "tow": "Hook it (E) and bring it to the Ferrum Lighthouse"
+    "tow": "Hook it ({how}) and bring it to the Ferrum Lighthouse"
   },
   "objects": {
     "capsule": {

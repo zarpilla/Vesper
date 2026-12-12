@@ -1610,8 +1610,8 @@ class Game {
 
   private returnObjective() {
     return this.cls.size === 'large'
-      ? t('ui.game.return.large')
-      : t('ui.game.return.small');
+      ? t('ui.game.return.large', { how: this.howMid })
+      : t('ui.game.return.small', { how: this.howMid });
   }
 
   /** De tornada: la plataforma (o, amb una nau gran, l'estació) més propera. */
@@ -1671,7 +1671,7 @@ class Game {
         this.weapons.clear();
       },
       radio: (ids) => this.radio.say(ids),
-      objective: (k) => this.hud.objective(k ? fill(t(k)) ?? t(k) : null),
+      objective: (k) => this.hud.objective(k ? fill(t(k, { how: this.howMid })) ?? t(k, { how: this.howMid }) : null),
       reward: (r) => Object.assign(this.rewards, r),
       completed: () => {
         // Ja a una base (aterrada a una estació, també la de la vila a la superfície, o acabada d'acoblar a la
@@ -4465,6 +4465,12 @@ class Game {
     return t(`ui.game.how.${this.input.device}`);
   }
 
+  /** El mateix, enmig d'una frase («frena i prem G»). */
+  private get howMid() {
+    const h = this.how;
+    return h.charAt(0).toLowerCase() + h.slice(1);
+  }
+
   private towWarning: string | null = null;
   /** Fins quan es veu l'avís d'un anell passat massa de pressa (només es passa un instant: si no, no es llegeix). */
   private ringFastUntil = 0;
@@ -5122,7 +5128,7 @@ class Game {
     // (de camí a una missió acceptada, el viatge: on començar-la)
     const trip = !f && !this.returning && this.trip ? t('ui.game.trip.objective', { place: t(`places.${this.meet(this.trip)}`) }) : null;
     const mark = !f && !this.returning ? this.markObjective() : null;
-    this.hud.objective(f ? (fill(t(f.objective)) ?? t(f.objective)) : this.returning ? this.returnObjective() : (mark ?? trip ?? this.freeObjective()));
+    this.hud.objective(f ? (fill(t(f.objective, { how: this.howMid })) ?? t(f.objective, { how: this.howMid })) : this.returning ? this.returnObjective() : (mark ?? trip ?? this.freeObjective()));
   }
 
   /** A la superfície, la feina de la fase que es fa aterrada a la plataforma (p. ex. descarregar), amb el tant per cent. */

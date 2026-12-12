@@ -5,7 +5,7 @@
   "objectives": {
     "find": "Troba la càpsula: el senyal vermell, al cinturó de Ferrum",
     "air": "Queda't al costat de la càpsula mentre la Cigonya els passa aire",
-    "tow": "Enganxa la càpsula al cable (E) i porta-la a l'Estació Rovell"
+    "tow": "Enganxa la càpsula al cable ({how}) i porta-la a l'Estació Rovell"
   },
   "objects": {
     "capsule": {

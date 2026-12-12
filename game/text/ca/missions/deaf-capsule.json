@@ -4,7 +4,7 @@
   "tagline": "Una càpsula que no diu res.",
   "objectives": {
     "search": "Busca la càpsula amb l'escàner: com més ple, més a prop",
-    "tow": "Enganxa-la (E) i porta-la al far de Ferrum"
+    "tow": "Enganxa-la ({how}) i porta-la al far de Ferrum"
   },
   "objects": {
     "capsule": {

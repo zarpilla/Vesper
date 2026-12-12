@@ -5,7 +5,7 @@
   "objectives": {
     "find": "Find the pod: the red signal, in the Ferrum belt",
     "air": "Stay alongside the pod while the Stork passes them air",
-    "tow": "Hook the pod to the cable (E) and take it to Rust Station"
+    "tow": "Hook the pod to the cable ({how}) and take it to Rust Station"
   },
   "objects": {
     "capsule": {

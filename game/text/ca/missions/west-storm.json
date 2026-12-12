@@ -6,9 +6,9 @@
     "search": "Busca el Trencalòs d'en Tomàs amb l'escàner i queda't al costat 12 segons mentre passa a la teva nau. Hi ha llanternes de la Kessel: si et veuen, donen l'alarma",
     "choose": "Hi ha un pilot de la Kessel perdut a la tempesta. Decideix què en fas",
     "rescue": "Busca la càpsula del pilot de la Kessel amb l'escàner i queda't al costat 12 segons mentre passa a la teva nau",
-    "home-a": "Torna al Trencalòs, enganxa'l (E) i remolca'l fins a l'entrada del far, a llevant. Dues llanternes hi fan voltes: si et veuen, donen l'alarma",
+    "home-a": "Torna al Trencalòs, enganxa'l ({how}) i remolca'l fins a l'entrada del far, a llevant. Dues llanternes hi fan voltes: si et veuen, donen l'alarma",
     "lead": "Amb el llum encès, porta les guardes de la Kessel fins a la càpsula del seu pilot (segueix l'escàner) i queda't al costat 12 segons mentre el recullen. Et segueixen de prop, però no disparen",
-    "home-b": "Torna al Trencalòs, enganxa'l (E) i remolca'l fins a l'entrada del far, a llevant"
+    "home-b": "Torna al Trencalòs, enganxa'l ({how}) i remolca'l fins a l'entrada del far, a llevant"
   },
   "objects": {
     "wreck": {

@@ -4,7 +4,7 @@
   "tagline": "A tank lost years ago, still full.",
   "objectives": {
     "find": "Find the tank, in the Ferrum belt (the green light)",
-    "carry": "Hook it (E) and take it to Rust Station. If they shoot at you, defend yourself"
+    "carry": "Hook it ({how}) and take it to Rust Station. If they shoot at you, defend yourself"
   },
   "objects": {
     "tank": {

@@ -4,7 +4,7 @@
   "tagline": "A tank full of water, and a cable.",
   "objectives": {
     "find": "Get close to the tank (the green light)",
-    "carry": "Hook it (E) and take it to the buoy"
+    "carry": "Hook it ({how}) and take it to the buoy"
   },
   "objects": {
     "tank": {

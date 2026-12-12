@@ -4,7 +4,7 @@
   "tagline": "Un dipòsit perdut fa anys, encara ple.",
   "objectives": {
     "find": "Troba el dipòsit, al cinturó de Ferrum (el llum verd)",
-    "carry": "Enganxa'l (E) i porta'l a l'Estació Rovell. Si et disparen, defensa't"
+    "carry": "Enganxa'l ({how}) i porta'l a l'Estació Rovell. Si et disparen, defensa't"
   },
   "objects": {
     "tank": {

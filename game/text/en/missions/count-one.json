@@ -3,8 +3,8 @@
   "tagline": "One full tank, one empty, and someone counting.",
   "summary": "Four years ago, before the air was sold, the Guild left a tank full of air at the old valve, beyond the Rust pass. Now Kessel says it's theirs, and their patrols count it on every round. Take the Beetle, haul Bru's empty tank out there, leave it in place of the full one so they keep counting one, and bring the good one back to Rust without a lantern seeing you.",
   "objectives": {
-    "out": "Hook the empty tank (E) and haul it to the full one, at the old valve. Arrive once 10 s have passed with no lantern seeing you",
-    "around": "Hook the full tank (E) and go round by the east to the silent lighthouse. Arrive once 10 s have passed with no lantern seeing you",
+    "out": "Hook the empty tank ({how}) and haul it to the full one, at the old valve. Arrive once 10 s have passed with no lantern seeing you",
+    "around": "Hook the full tank ({how}) and go round by the east to the silent lighthouse. Arrive once 10 s have passed with no lantern seeing you",
     "home": "Bring the full tank to the mouth of the Rust dock. To go in, 10 s must have passed with no lantern seeing you"
   },
   "objects": {

@@ -9,7 +9,7 @@
   },
   "objectives": {
     "search": "Busca la cisterna amb l'escàner, al cinturó de Ferrum",
-    "tow": "Enganxa-la (E) i porta-la on t'espera la Bru, a prop del far",
+    "tow": "Enganxa-la ({how}) i porta-la on t'espera la Bru, a prop del far",
     "escort": "Acompanya la Mula de la Bru fins a Rovell. Que cap patrulla la vegi"
   },
   "objects": {

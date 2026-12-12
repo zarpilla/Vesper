@@ -6,9 +6,9 @@
     "search": "Find Tomàs's Lammergeier with the scanner and stay alongside for 12 seconds while he climbs into your ship. There are Kessel lanterns about: if they see you, they raise the alarm",
     "choose": "There's a Kessel pilot lost in the storm. Decide what you do",
     "rescue": "Find the Kessel pilot's pod with the scanner and stay alongside for 12 seconds while he climbs into your ship",
-    "home-a": "Go back to the Lammergeier, hook it (E) and tow it to the Lighthouse approach, on the east side. Two lanterns are circling: if they see you, they raise the alarm",
+    "home-a": "Go back to the Lammergeier, hook it ({how}) and tow it to the Lighthouse approach, on the east side. Two lanterns are circling: if they see you, they raise the alarm",
     "lead": "With your light on, lead the Kessel guards to their pilot's pod (follow the scanner) and stay alongside for 12 seconds while they pick him up. They'll stay close, but they won't shoot",
-    "home-b": "Go back to the Lammergeier, hook it (E) and tow it to the Lighthouse approach, on the east side"
+    "home-b": "Go back to the Lammergeier, hook it ({how}) and tow it to the Lighthouse approach, on the east side"
   },
   "objects": {
     "wreck": {
