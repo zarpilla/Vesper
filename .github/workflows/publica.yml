@@ -1,5 +1,4 @@
 # Compila Vesper (vol/) i el puja a malaherbasoft.cat/vesper/ (rsync, com la CI del web i la dels jocs).
-# Encara és «properament»: la web no hi enllaça i index.html porta noindex. Es pot jugar per l'enllaç.
 # La CI del web (repo malaherbasoft) exclou /vesper/ del seu rsync --delete.
 #
 # Secrets del repo (els mateixos que fan servir el web i els jocs): DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS i DEPLOY_TARGET.
