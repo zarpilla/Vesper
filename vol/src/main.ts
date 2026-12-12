@@ -179,7 +179,8 @@ export interface RadioSaid {
 class Radio {
   /** Quantes línies es guarden per tornar-les a llegir. */
   static readonly KEEP = 15;
-  private queue: { id: string; urgent: boolean }[] = [];
+  /** `at`: quan s'hi ha posat (per treure les que han quedat enrere: `dropStale`). */
+  private queue: { id: string; urgent: boolean; at: number }[] = [];
   private until = 0;
   /** Quan ha començat la línia d'ara, i si és urgent (una urgent no torna a sortir si en talla una altra). */
   private from = 0;
@@ -200,7 +201,7 @@ class Radio {
    */
   say(ids: string[], urgent = false) {
     if (!urgent) {
-      this.queue.push(...ids.map((id) => ({ id, urgent })));
+      this.queue.push(...ids.map((id) => ({ id, urgent, at: this.lastNow })));
       return;
     }
     // (una alarma que ja és a la cua, o que és la que sona, no es repeteix)
@@ -209,7 +210,7 @@ class Radio {
     const cut = this.current;
     const back = cut !== null && !this.urgentNow && this.lastNow - this.from < (this.until - this.from) / 2;
     if (back) this.said.pop();
-    this.queue.unshift(...fresh.map((id) => ({ id, urgent: true })), ...(back ? [{ id: cut, urgent: false }] : []));
+    this.queue.unshift(...fresh.map((id) => ({ id, urgent: true, at: this.lastNow })), ...(back ? [{ id: cut, urgent: false, at: this.lastNow }] : []));
     this.until = 0;
   }
   get busy() {
@@ -219,6 +220,15 @@ class Radio {
     this.queue = [];
     this.until = 0;
   }
+  /**
+   * Comença una fase nova: les línies que fa estona que esperen a la cua (d'una fase d'abans) ja no són certes, i no
+   * es diuen (tasca 1189). Les d'ara mateix (el final de la fase que s'acaba) sí.
+   */
+  dropStale(waited = Radio.STALE) {
+    this.queue = this.queue.filter((q) => this.lastNow - q.at < waited);
+  }
+  /** Quants segons pot esperar a la cua una línia d'una fase que ja s'ha acabat. */
+  static readonly STALE = 6;
   /** Salta la línia que sona: calla la veu, i a la propera actualització ve la següent de la cua. */
   skip() {
     if (this.current === null) return;
@@ -232,7 +242,7 @@ class Radio {
       this.hud.speaking(this.voice ? !this.voice.paused && !this.voice.ended : now < this.talkUntil);
       return;
     }
-    let next: { id: string; urgent: boolean } | undefined, text: string | null = null;
+    let next: { id: string; urgent: boolean; at: number } | undefined, text: string | null = null;
     // (les línies que necessiten un valor que no hi és, p. ex. què t'has endut, no es diuen)
     let line: ReturnType<typeof radioLine> = null;
     while ((next = this.queue.shift()) !== undefined && (text = fill((line = radioLine(next.id))?.text ?? next.id)) === null);
@@ -1719,6 +1729,7 @@ class Game {
         if (this.mission && !TEST) statsFase(statsId(this.mission.def), this.mission.phase);
         this.lastSeen = this.now;
         this.stunned = 0;
+        this.radio.dropStale();
         this.retire(run, all);
       },
       phaseDone: (f) => this.phaseDone(f),
