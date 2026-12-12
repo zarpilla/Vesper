@@ -4,7 +4,7 @@
   "tagline": "A dead whale in the Graveyard, and Vet sees a ship in it.",
   "objectives": {
     "find": "Go and find the big hull at the edge of the Graveyard",
-    "tow": "Haul the hull to the Fair (E to hook it). With the Canteen, the cruise still pulls"
+    "tow": "Haul the hull to the Fair ({how} to hook it). With the Canteen, the cruise still pulls"
   },
   "objects": {
     "hull": {

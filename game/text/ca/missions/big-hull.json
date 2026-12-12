@@ -4,7 +4,7 @@
   "tagline": "Una balena morta al Cementiri, i la Vet que hi veu una nau.",
   "objectives": {
     "find": "Ves a buscar el buc gros, a la vora del Cementiri",
-    "tow": "Arrossega el buc fins a la Fira (E per enganxar-lo). Amb la Cantimplora, el creuer encara estira"
+    "tow": "Arrossega el buc fins a la Fira ({how} per enganxar-lo). Amb la Cantimplora, el creuer encara estira"
   },
   "objects": {
     "hull": {
