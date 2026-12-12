@@ -11,10 +11,19 @@
     "prototypeDry": "The Tepid Moon, dry (V)",
     "entry": "Atmospheric entry",
     "enterPrompt": "{planet} · {how} to enter the atmosphere",
-    "cruiseStop": "Cruise stopped: the {planet} is dead ahead",
+    "cruiseStop": {
+      "tebia": "Cruise stopped: the Tepid Moon is dead ahead",
+      "aqua": "Cruise stopped: Aqua is dead ahead"
+    },
     "entering": "Entering the atmosphere…",
-    "objective": "Tepid Moon · land on the Alena pad",
-    "tripObjective": "Tepid Moon · {place} is out in space: climb to leave",
+    "objective": {
+      "tebia": "Tepid Moon · land on the Alena pad",
+      "aqua": "Aqua · land at the port, the saltworks or the Pipeline (Tab: map)"
+    },
+    "tripObjective": {
+      "tebia": "Tepid Moon · {place} is out in space: climb to leave",
+      "aqua": "Aqua · {place} is out in space: climb to leave"
+    },
     "crashed": "You crashed: back up you go",
     "leaving": "Heading out to space…"
   },
@@ -28,7 +37,14 @@
     "hoverNearPad": " · touch down on the pad gently",
     "landHint": "Altitude {alt} m · to land, brake (S) and come down slowly",
     "tower": "Kessel tower",
-    "toSpace": "{m} m to space"
+    "toSpace": "{m} m to space",
+    "onPadAt": "Landed: {place} · W to take off · to get back to space, climb all the way up",
+    "pads": {
+      "village": "Alena",
+      "aqua-port": "Aqua port",
+      "aqua-saltworks": "The saltworks",
+      "aqua-pump": "The Pipeline"
+    }
   },
   "map": {
     "legend": "Seen from above · each square, 2 km · ? signal · ○ nook · ▲ lighthouse (light it and the fog lifts) · padlock: closed place (the notebook says what you need) · Tab closes the map",
@@ -45,7 +61,9 @@
     "ships": "Your ships here: {ships}",
     "seized": "{ship} (Kessel has it)",
     "lock": "Closed: {name}",
-    "lockOpen": "{name}"
+    "lockOpen": "{name}",
+    "surfaceTitle": "{planet}, from above",
+    "surfaceLegend": "Each square, 2 km · ● where you can land · the triangle is you · Tab closes the map"
   },
   "hud": {
     "markerDistance": "{label} · {dist} m"

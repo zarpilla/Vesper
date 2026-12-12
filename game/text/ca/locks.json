@@ -86,5 +86,17 @@
       "vet-lk-tlight-1": "La bateria d'aquest far és morta. Una de nova pesa com un pecat: cal la Mula per pujar-la.",
       "vet-lk-tlight-pass": "Bateria nova a la bodega de la Mula. Atraca i la connecto."
     }
+  },
+  "aqua-surface": {
+    "name": "La superfície d'Aqua",
+    "why": "Encara no hi tenim res a fer, a Aqua: la feina és a la Draga.",
+    "how": "Acaba la temporada 1 («La gola»).",
+    "prompt": "Encara no és hora de baixar a Aqua · acaba «La gola»",
+    "open": "Aqua ja és oberta: s'hi pot baixar quan vulguis.",
+    "radio": {
+      "iri-lk-aqua-1": "Aqua. Fa quatre anys que no la veia de tan a prop.",
+      "vet-lk-aqua-2": "Ja hi baixarem, Iri. Primer, la Draga.",
+      "iri-lk-aqua-open": "Ara que la Draga ja no beu, podríem anar a veure com està Aqua."
+    }
   }
 }

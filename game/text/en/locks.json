@@ -86,5 +86,17 @@
       "vet-lk-tlight-1": "This lighthouse's battery is dead. A new one weighs a ton: we need the Mule to haul it up.",
       "vet-lk-tlight-pass": "New battery in the Mule's hold. Dock and I'll plug it in."
     }
+  },
+  "aqua-surface": {
+    "name": "The surface of Aqua",
+    "why": "There's nothing for us on Aqua yet: the job is the Dredge.",
+    "how": "Finish season 1 («The Maw»).",
+    "prompt": "It's not time to land on Aqua yet · finish «The Maw»",
+    "open": "Aqua is open now: you can land whenever you like.",
+    "radio": {
+      "iri-lk-aqua-1": "Aqua. Four years since I saw it this close.",
+      "vet-lk-aqua-2": "We'll get there, Iri. The Dredge first.",
+      "iri-lk-aqua-open": "Now that the Dredge isn't drinking anymore, we could go and see how Aqua's doing."
+    }
   }
 }

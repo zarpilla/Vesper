@@ -14,6 +14,8 @@ relleu de la llum) i, si en té, <nom>-llums.png (el que fa llum de nit: les min
     lluna-gris   una lluna petita i vella (2048×1024), plena de cràters, amb dues mars fosques
     terra2       Terra-2 (2048×1024), lluny: desert ocre amb altiplans, dunes, rius secs i salars, i les tres Canonades
                  unides per canonades (i les seves llums)
+    aqua         Aqua (2048×1024), el mar que es va assecar: el fons de sal blanca, les costes velles en terrasses, les
+                 terres altes grises i el port, amb la Canonada (temporada 2)
 """
 from pathlib import Path
 
@@ -564,9 +566,65 @@ def terra2(w=2048, h=1024):
     desa_alta('terra2', col, relleu, np.clip(llums, 0, 255))
 
 
+def aqua(w=2048, h=1024):
+    """
+    Aqua (2048×1024): el planeta del mar que es va assecar (el d'Aigua Verne). On hi havia el mar, un fons de sal blanca
+    amb crostes i polígons; al voltant, les costes velles en terrasses (on baixava el mar, cada cop més avall); les
+    terres altes, de roca grisa i ocre pàl·lid. Al marge del mar gran, el port, amb la Canonada que va terra endins; les
+    seves són les llums de nit.
+    """
+    P, lat = esfera(w, h)
+    rng = np.random.default_rng(71)
+    wp = desvia(P, 72)
+    cont = Soroll(73).fbm(P * 1.1 + wp * 0.3, 7)
+    # El mar vell: el que és per sota de 0,5. Les terrasses de la costa: ratlles de nivell entre 0,5 i 0,58.
+    mar = np.clip((0.5 - cont) * 18, 0, 1)
+    nivell = (cont - 0.44) / 0.14
+    terrasses = (0.5 + 0.5 * np.cos(nivell * np.pi * 7)) ** 6 * np.clip(nivell, 0, 1) * np.clip(1 - nivell, 0, 1) * 4
+    altes = np.clip((cont - 0.58) * 6, 0, 1)
+    gra = Soroll(74).fbm(P * 40, 4) - 0.5
+    # La sal fa polígons (esquerdes) i crostes més fosques on encara hi ha humitat a sota.
+    esquerdes = np.clip((cresta(Soroll(75), P * 22, 3) - 0.82) * 6, 0, 1)
+    humit = np.clip((Soroll(76).fbm(P * 3 + 9, 5) - 0.55) * 4, 0, 1) * mar
+    alt_cr, clar = crateres_reals(w, h, 120, 0.005, 0.06, 77, joves=0.0, alfa=2.5)
+    alt_cr *= 0.4
+
+    terra = rampa(Soroll(78).fbm(P * 2.5 + wp * 0.4, 6), [(0, '#6c665c'), (0.45, '#8c8474'), (0.7, '#a89c84'), (1, '#c4b89c')])
+    roca = rampa(Soroll(79).fbm(P * 4, 5), [(0, '#4c4a48'), (0.5, '#66625c'), (1, '#847e74')])
+    col = terra * (1 - altes[..., None] * 0.7) + roca * altes[..., None] * 0.7
+    sal = rampa(Soroll(80).fbm(P * 6, 4), [(0, '#d8d4cc'), (0.5, '#ebe8e2'), (1, '#f7f5f0')])
+    col = col * (1 - mar[..., None]) + sal * mar[..., None]
+    col *= (1 - esquerdes * mar * 0.12)[..., None]
+    col = col * (1 - humit[..., None] * 0.35) + np.array([150, 160, 168]) * humit[..., None] * 0.35
+    col = col * (1 - terrasses[..., None] * 0.18) + np.array([214, 206, 188]) * terrasses[..., None] * 0.18
+    col *= (1 + gra * 0.15)[..., None]
+
+    # El port i la Canonada: a la vora del mar més gran, cap a terra endins.
+    llums = np.zeros((h, w, 3))
+    calent = np.array([255, 206, 140])
+    ys, xs = np.nonzero((np.abs(cont - 0.505) < 0.004) & (np.abs(lat) < 0.5))
+    if len(ys):
+        port = P[ys[len(ys) // 2], xs[len(xs) // 2]]
+        dq = np.arccos(np.clip(P @ port, -1, 1))
+        nucli = np.exp(-(dq / 0.016) ** 2)
+        col = col * (1 - nucli[..., None] * 0.5) + np.array([120, 112, 104]) * nucli[..., None] * 0.5
+        llums += ((rng.random((h, w)) < 0.8 * nucli) * np.clip(nucli * 1.5, 0, 1))[..., None] * calent
+        dins = P[np.unravel_index(np.argmax(cont + (P @ port) * 0.4), cont.shape)]
+        cam = arc(P, port, dins, 0.0018)
+        col = col * (1 - cam[..., None] * 0.5) + np.array([70, 66, 62]) * cam[..., None] * 0.5
+        llums += ((rng.random((h, w)) < 0.05) * cam)[..., None] * calent * 0.6
+    gebre = np.clip((np.abs(lat) - 1.38) * 8, 0, 1)[..., None]
+    col = col * (1 - gebre * 0.5) + np.array([236, 236, 240]) * gebre * 0.5
+    terreny = (cont - 0.5) * 0.6 + altes * 0.1 - mar * 0.04
+    relleu = terreny + terrasses * 0.01 + alt_cr * 5 + gra * 0.01
+    col *= (1 + np.clip(cavitat(terreny, 4) * 0.12 + cavitat(terreny, 16) * 0.1, -0.3, 0.2))[..., None]
+    col *= ombra(alt_cr, 5)
+    desa_alta('aqua', col, relleu, np.clip(llums, 0, 255))
+
+
 if __name__ == '__main__':
     import sys
-    noms = {'ferrum': ferrum, 'helix': helix, 'lluna-tebia': lluna_tebia, 'lluna-gris': lluna_gris, 'terra2': terra2}
+    noms = {'ferrum': ferrum, 'helix': helix, 'lluna-tebia': lluna_tebia, 'lluna-gris': lluna_gris, 'terra2': terra2, 'aqua': aqua}
     if sys.argv[1:]:
         for n in sys.argv[1:]:
             noms[n]()
@@ -576,3 +634,4 @@ if __name__ == '__main__':
     helix()
     lluna_gris()
     terra2()
+    aqua()

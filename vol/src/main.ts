@@ -548,6 +548,16 @@ class Game {
       restore: () => this.restoreObjective(),
       landedPad: (seconds, active) => this.surfacePad(seconds, active),
       surfaceFinds: (sup, dt, active) => this.surfaceFinds(sup, dt, active),
+      surfaceMap: (sup, marks) =>
+        this.map.drawSurface({
+          image: sup.mapImage(),
+          half: sup.half,
+          title: t('ui.world.map.surfaceTitle', { planet: t(`planets.${sup.planet}`) }),
+          legend: t('ui.world.map.surfaceLegend'),
+          player: this.player,
+          pads: sup.pads.map((q) => ({ pos: q.pos, label: t(`ui.world.surface.pads.${q.id}`), here: sup.landedPad === q.id })),
+          marks,
+        }),
     });
     this.locks = new Locks(
       {
@@ -4754,7 +4764,7 @@ class Game {
       else this.scrape(n, into);
     }
     for (const pl of this.world.planets) {
-      if (this.atm.state === 'entering' && pl.id === 'tebia') continue;
+      if (this.atm.state === 'entering' && pl.id === this.atm.planet) continue;
       const d = p.pos.distanceTo(pl.pos);
       if (d >= pl.r + 20) continue;
       const n = p.pos.clone().sub(pl.pos).normalize();

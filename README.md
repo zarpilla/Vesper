@@ -168,6 +168,17 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   cinturó de roques (sis formes fetes amb soroll, que giren; fan mal si hi xoques). Les textures dels planetes les fa
   [models/planetes.py](models/planetes.py) (`npm run planetes -w vesper`, uns 20 segons): soroll 3D sobre l'esfera,
   cràters, bandes de gas i la tempesta d'Hèlix.
+- **Aqua** (temporada 2, en prova a la branca `temporada-2-aqua`; la proposta, a
+  [docs/temporada-2.html](docs/temporada-2.html)): el planeta del mar sec d'Aigua Verne, a ~52 km de Terra-2 (el sistema
+  passa a fer uns 65 × 70 km). Des de l'espai es baixa a la superfície com a la Tèbia (`E` a prop), però només després de
+  «La gola» (el pany `aqua-surface`, a [game/world/aqua.json](game/world/aqua.json)). La superfície
+  ([game/surfaces/aqua.json](game/surfaces/aqua.json)) és una regió de 30 × 30 km: la terra ferma al nord, el fons de
+  sal del mar vell al sud (`terrain.sea`: les costes en graons), vaixells encallats (`hulls`) i la Canonada (`pipes`).
+  S'hi aterra en tres llocs (`village`, la principal, i `pads`): el port d'Aqua, les salines i l'estació de bombament de
+  la Canonada; encara sense hangar. **Tab** hi obre el **mapa de la superfície** (`Surface.mapImage`,
+  `drawSurfaceMap` a [mapa.ts](vol/src/mapa.ts)). Es prova sola amb `?surface=aqua`. El sol de l'espai segueix la
+  càmera (des de 60 km es veia desplaçat); sense origen flotant, a aquesta distància no cal (la precisió de la GPU és
+  d'uns mil·límetres).
 
 ## Models 3D (Blender, fet per la IA)
 

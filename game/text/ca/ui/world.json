@@ -11,10 +11,19 @@
     "prototypeDry": "La Lluna Tèbia, seca (V)",
     "entry": "Entrada a l'atmosfera",
     "enterPrompt": "{planet} · {how} per entrar a l'atmosfera",
-    "cruiseStop": "Creuer aturat: la {planet} és al davant",
+    "cruiseStop": {
+      "tebia": "Creuer aturat: la Lluna Tèbia és al davant",
+      "aqua": "Creuer aturat: Aqua és al davant"
+    },
     "entering": "Entrant a l'atmosfera…",
-    "objective": "Lluna Tèbia · aterra a la plataforma d'Alena",
-    "tripObjective": "Lluna Tèbia · {place} és a l'espai: puja per sortir-hi",
+    "objective": {
+      "tebia": "Lluna Tèbia · aterra a la plataforma d'Alena",
+      "aqua": "Aqua · aterra al port, a les salines o a la Canonada (Tab: el mapa)"
+    },
+    "tripObjective": {
+      "tebia": "Lluna Tèbia · {place} és a l'espai: puja per sortir-hi",
+      "aqua": "Aqua · {place} és a l'espai: puja per sortir-hi"
+    },
     "crashed": "T'has estavellat: tornes a dalt",
     "leaving": "Sortint a l'espai…"
   },
@@ -28,7 +37,14 @@
     "hoverNearPad": " · toca la plataforma a poc a poc",
     "landHint": "Altura {alt} m · per aterrar, frena (S) i baixa a poc a poc",
     "tower": "Torre de la Kessel",
-    "toSpace": "{m} m fins a l'espai"
+    "toSpace": "{m} m fins a l'espai",
+    "onPadAt": "Aterrada: {place} · W per enlairar-te · per tornar a l'espai, puja amunt de tot",
+    "pads": {
+      "village": "Alena",
+      "aqua-port": "Port d'Aqua",
+      "aqua-saltworks": "Les salines",
+      "aqua-pump": "La Canonada"
+    }
   },
   "map": {
     "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far (encén-lo i s'aixeca la boira) · cadenat: lloc tancat (el quadern diu què cal) · Tab tanca el mapa",
@@ -45,7 +61,9 @@
     "ships": "Hi tens: {ships}",
     "seized": "{ship} (la té la Kessel)",
     "lock": "Tancat: {name}",
-    "lockOpen": "{name}"
+    "lockOpen": "{name}",
+    "surfaceTitle": "{planet}, des de dalt",
+    "surfaceLegend": "Cada quadre, 2 km · ● on es pot aterrar · el triangle ets tu · Tab tanca el mapa"
   },
   "hud": {
     "markerDistance": "{label} · {dist} m"

@@ -5,8 +5,9 @@
  * per sobre dels núvols. Per sortir, es puja per sobre de `SOSTRE`: blanc un altre cop, i de nou a l'espai, a sobre
  * d'on s'havia entrat.
  *
- * Amb `?superficie=lluna-tebia` es comença directament a la superfície; `?nuvols=0`, la lluna seca. A dins, `V`
- * canvia d'una a l'altra (només per al prototip).
+ * Es baixa al planeta amb superfície (game/surfaces/) més a prop: la Lluna Tèbia o Aqua; una superfície a la vegada.
+ * Amb `?surface=tebia` (o `aqua`) es comença directament a la superfície; `?clouds=0`, la lluna seca. A dins, `V`
+ * canvia d'una a l'altra (només per provar).
  */
 import * as THREE from 'three';
 import type { Hud } from './hud';
@@ -16,16 +17,17 @@ import { steer } from './ships';
 import { t } from './text';
 import type { So } from './so';
 import { Effects, Weapons } from './combat';
-import { Surface } from './superficie';
+import { Surface, SURFACE_PLANETS } from './superficie';
 import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
 import type { World } from './world';
 import { glowSprite } from './world';
 
 const PARAMS = new URLSearchParams(location.search);
-/** `?superficie=lluna-tebia`: començar a la superfície. */
+/** `?surface=tebia` (o `aqua`): començar a la superfície. */
 export const TEST_SURFACE = PARAMS.get('surface');
 const CLOUDS = PARAMS.get('clouds') !== '0';
-const MOON = 'tebia';
+/** On es baixa per defecte (i amb `?surface=` sense un planeta que en tingui: `lluna-tebia`, d'abans). */
+const FIRST = TEST_SURFACE && SURFACE_PLANETS.includes(TEST_SURFACE) ? TEST_SURFACE : 'tebia';
 const ENTRY_S = 2.6;
 const EXIT_S = 1.2;
 
@@ -69,6 +71,8 @@ export interface AtmosphereHost {
   surfaceFinds(sup: Surface, dt: number, active: boolean): { warning: string | null; hint: string | null; marks: { pos: THREE.Vector3; label: string; cls: string }[] };
   /** Si la superfície encara és tancada (un pany: tasca 1112), per què; `tried`: s'ha premut «Activa». */
   closed(tried: boolean): string | null;
+  /** El mapa de la superfície (Tab), si és obert: el dibuixa amb les marques del visor. */
+  surfaceMap(sup: Surface, marks: { pos: THREE.Vector3; label: string; cls: string }[]): void;
 }
 
 export class Atmosphere {
@@ -87,6 +91,8 @@ export class Atmosphere {
   private readonly normal = new THREE.Vector3();
   private readonly vel = document.createElement('div');
   private readonly plasma: THREE.Sprite;
+  /** El planeta d'on s'és més a prop (dels que tenen superfície): on es baixa. */
+  private current = FIRST;
 
   constructor(private readonly h: AtmosphereHost) {
     // El vel: el plasma a la vora i el blanc dels núvols (entre el 3D i el HUD).
@@ -121,13 +127,25 @@ export class Atmosphere {
     return this.inside ? this.sup!.scene : null;
   }
 
-  /** El planeta on es pot baixar (ara, només la Lluna Tèbia). */
+  /** El planeta on es pot baixar: el que té superfície i és més a prop (la Lluna Tèbia, Aqua...). */
   get planet(): string {
-    return MOON;
+    return this.current;
   }
 
   private get moon() {
-    return this.h.world.planets.find((p) => p.id === MOON)!;
+    return this.h.world.planets.find((p) => p.id === this.current)!;
+  }
+
+  /** Tria el planeta amb superfície més a prop (a l'espai, sense entrar). */
+  private nearest() {
+    let best = this.current, bd = Infinity;
+    for (const id of SURFACE_PLANETS) {
+      const pl = this.h.world.planets.find((p) => p.id === id);
+      if (!pl) continue;
+      const d = this.h.player.pos.distanceTo(pl.pos) / pl.r;
+      if (d < bd) [best, bd] = [id, d];
+    }
+    this.current = best;
   }
 
   private paint(plasma: number, target: number) {
@@ -143,19 +161,21 @@ export class Atmosphere {
    * lluna). Torna true mentre entra (main.ts no deixa pilotar).
    */
   space(dt: number, active: boolean): boolean {
-    const p = this.h.player, pl = this.moon;
+    const p = this.h.player;
     this.warning = null;
     if (this.targetOutside > 0) {
       this.targetOutside = Math.max(0, this.targetOutside - dt / 1.2);
       this.paint(0, this.targetOutside);
     }
     if (this.state === 'outside') {
+      this.nearest();
+      const pl = this.moon;
       const d = p.pos.distanceTo(pl.pos);
       if (!p.alive || d > pl.r * 1.3) return false;
       // El creuer no t'hi porta: s'atura abans de l'atmosfera si hi vas de cara (la ruta cap a una missió pot passar
       // per la lluna). I no s'hi entra mai sense voler: només amb «Activa». A tocar de l'atmosfera, la nau hi rellisca.
       const inward = pl.pos.clone().sub(p.pos).normalize();
-      if (p.cruising && p.forward().dot(inward) > 0.2) this.h.stopCruise(t('ui.world.atmosphere.cruiseStop', { planet: t(`planets.${MOON}`) }));
+      if (p.cruising && p.forward().dot(inward) > 0.2) this.h.stopCruise(t(`ui.world.atmosphere.cruiseStop.${this.current}`));
       if (d < pl.r * 1.08) {
         p.pos.copy(pl.pos).addScaledVector(inward, -pl.r * 1.08);
         const vn = p.vel.dot(inward);
@@ -175,10 +195,11 @@ export class Atmosphere {
         this.h.hud.banner(t('ui.world.atmosphere.entry'));
         return true;
       }
-      this.warning = t('ui.world.atmosphere.enterPrompt', { planet: t(`planets.${MOON}`), how: this.h.how });
+      this.warning = t('ui.world.atmosphere.enterPrompt', { planet: t(`planets.${this.current}`), how: this.h.how });
       return false;
     }
     if (this.state !== 'entering') return false;
+    const pl = this.moon;
     this.t += dt;
     const k = this.t / ENTRY_S;
     steer(p, pl.pos);
@@ -208,7 +229,13 @@ export class Atmosphere {
     this.normal.copy(p.pos).sub(pl.pos).normalize();
     if (this.normal.lengthSq() < 0.5) this.normal.set(0, 1, 0);
     const clouds = this.h.weather() ?? CLOUDS;
-    this.sup ??= new Surface(MOON, clouds);
+    // (una superfície a la vegada: si és d'un altre planeta, es desfà la d'abans)
+    if (this.sup && this.sup.planet !== this.current) {
+      this.sup.dispose();
+      this.sup = null;
+      this.weapons = this.fx = null;
+    }
+    this.sup ??= new Surface(this.current, clouds);
     if (this.sup.clouds !== clouds) this.sup.setWeather(clouds);
     if (this.h.towerFallen() && !this.sup.towerDown) this.sup.knockDown();
     this.ray.reset();
@@ -225,8 +252,8 @@ export class Atmosphere {
     this.h.hud.banner(null);
     // (de camí a una missió, el destí no canvia: només com tornar a l'espai, tasca 1097)
     const trip = this.h.tripPlace;
-    if (trip) this.h.hud.objective(t('ui.world.atmosphere.tripObjective', { place: trip }));
-    else if (!this.h.inMission) this.h.hud.objective(t('ui.world.atmosphere.objective'));
+    if (trip) this.h.hud.objective(t(`ui.world.atmosphere.tripObjective.${this.current}`, { place: trip }));
+    else if (!this.h.inMission) this.h.hud.objective(t(`ui.world.atmosphere.objective.${this.current}`));
     document.getElementById('radar')?.classList.add('hidden');
   }
 
@@ -313,10 +340,11 @@ export class Atmosphere {
     this.h.radio(now);
     const w = innerWidth, hh = innerHeight;
     this.h.hud.bars(p.shield / p.spec.shield, p.hull / p.spec.hull, p.boostEnergy, p.speed, p.controls.throttle);
-    const marks = [{ pos: sup.pad, label: t('ui.world.surface.village'), cls: 'destination' }];
+    const marks = sup.pads.map((q) => ({ pos: q.pos, label: t(`ui.world.surface.pads.${q.id}`), cls: 'destination' }));
     if (this.h.armed() && !sup.towerDown) marks.push({ pos: sup.towerCentre, label: t('ui.world.surface.tower'), cls: 'enemy' });
     if (finds) marks.push(...finds.marks);
     this.h.hud.markers(marks, cam, p.pos, w, hh);
+    this.h.surfaceMap(sup, marks.filter((m) => m.cls !== 'destination'));
     this.h.hud.crosshair(p.pos.clone().addScaledVector(p.forward(), 300), cam, w, hh, false);
     this.ray.draw(this.h.hud, cam, this.rayCands, w, hh, this.h.armed());
     const m = this.h.input.mouse, rr = Math.min(w, hh) * 0.38;

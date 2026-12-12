@@ -755,6 +755,8 @@ function scatterAtmosphere(r: number, color: string, thickness: number, force: n
 }
 
 export const SUN_DIR = new THREE.Vector3(-1, 0.45, 0.7).normalize();
+/** A quina distància de la càmera es veu el sol (més enllà de tots els planetes, i abans del `far` de la càmera). */
+const SUN_FAR = 72000;
 
 /**
  * El mapa d'entorn de l'espai (el que reflecteixen el metall i la pintura): el fons fosc, la claror lila de la nebulosa
@@ -1247,6 +1249,8 @@ export class World {
   /** L'escull de roques davant de la Draga (per al mapa). */
   readonly reef = { pos: new THREE.Vector3(), r: 0 };
   private readonly stars: THREE.Points;
+  /** El sol (la claror i el disc), que segueix la càmera. */
+  private readonly sunGroup = new THREE.Group();
   private readonly dust: THREE.Points;
   private readonly dustPos: Float32Array;
   /** Els raigs de les xucladores mare (bateguen). */
@@ -1297,12 +1301,14 @@ export class World {
     const sun = new THREE.DirectionalLight('#ffe6cc', 3.2);
     sun.position.copy(sunDir).multiplyScalar(100);
     s.add(sun);
-    const sunGlow = glowSprite('#ffd9b0', 5200);
-    sunGlow.position.copy(sunDir).multiplyScalar(26000);
-    s.add(sunGlow);
-    const sunCore = glowSprite('#ffffff', 1400);
+    // El sol: segueix la càmera (com les estrelles), molt lluny, perquè es vegi al mateix lloc des de tot el sistema (des
+    // d'Aqua, a 60 km, un sol a 26 km del centre es veia on no tocava). Més lluny que cap planeta, i més gran.
+    const sunGlow = glowSprite('#ffd9b0', 5200 * SUN_FAR / 26000);
+    sunGlow.position.copy(sunDir).multiplyScalar(SUN_FAR);
+    const sunCore = glowSprite('#ffffff', 1400 * SUN_FAR / 26000);
     sunCore.position.copy(sunGlow.position);
-    s.add(sunCore);
+    this.sunGroup.add(sunGlow, sunCore);
+    s.add(this.sunGroup);
 
     // Estrelles: una esfera de punts que segueix la càmera.
     const sp: number[] = [];
@@ -2030,6 +2036,7 @@ export class World {
 
   update(dt: number, t: number, camera: THREE.Camera) {
     this.stars.position.copy(camera.position);
+    this.sunGroup.position.copy(camera.position);
     for (const f of Object.values(this.beacons)) f.update(dt, t);
     for (const r of Object.values(this.routes)) r.update(t);
     for (const p of Object.values(this.pieces)) if (p.group.visible) p.update(dt);

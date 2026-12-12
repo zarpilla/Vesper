@@ -1,0 +1,33 @@
+{
+  "_": "Aqua (temporada 2): el planeta del mar que es va assecar, a l'altra banda de Terra-2 (uns 52 km). A la superfície (game/surfaces/aqua.json) s'hi baixa després de «La gola», el final de la temporada 1.",
+  "places": {
+    "aqua-orbit": {
+      "from": "aqua",
+      "offset": [
+        2200,
+        400,
+        -1200
+      ],
+      "radius": 200
+    }
+  },
+  "locks": [
+    {
+      "id": "aqua-surface",
+      "kind": "clouds",
+      "planet": "aqua",
+      "opens": {
+        "done": "maw"
+      },
+      "radio": {
+        "near": [
+          "iri-lk-aqua-1",
+          "vet-lk-aqua-2"
+        ],
+        "open": [
+          "iri-lk-aqua-open"
+        ]
+      }
+    }
+  ]
+}
