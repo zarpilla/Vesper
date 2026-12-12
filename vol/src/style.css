@@ -196,7 +196,7 @@ body.carregant #menu .card { visibility: hidden; }
 #seats { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
 #seats span { border: 1px solid var(--line); border-radius: 99px; padding: 3px 11px; font-size: 13.5px; }
 #seats span b { font-weight: 600; color: var(--light); }
-.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 18px; font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+.controls { display: grid; gap: 12px; font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
 .controls h3 { font: 700 16px var(--display); color: var(--ink); margin: 0 0 4px; }
 .controls div { line-height: 1.6; }
 .controls kbd { font: 600 12px 'IBM Plex Sans', sans-serif; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; color: var(--ink); }
