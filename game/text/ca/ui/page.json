@@ -54,6 +54,8 @@
     "exitSim": "Surt del simulador",
     "leaveMission": "Deixa-ho aquí (es reprèn a l'{act})",
     "restartMission": "Torna a començar la missió",
+    "cancelMission": "Anul·la la missió i torna {station}",
+    "cancelSure": "Segur? Torna a clicar per anul·lar-la",
     "toMenu": "Torna al menú",
     "radio": "El que ha dit la ràdio",
     "quality": "Gràfics",

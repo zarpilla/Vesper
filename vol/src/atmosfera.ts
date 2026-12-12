@@ -347,6 +347,18 @@ export class Atmosphere {
     fx.update(dt);
   }
 
+  /** Se'n va de cop (t'han vingut a buscar, en anul·lar la missió): la nau torna a l'escena de l'espai; on, ho diu main.ts. */
+  quit() {
+    if (this.state === 'outside') return;
+    this.h.world.scene.add(this.h.player.obj);
+    this.plasma.visible = false;
+    this.state = 'outside';
+    this.warning = null;
+    this.targetOutside = 0;
+    this.paint(0, 0);
+    document.getElementById('radar')?.classList.remove('hidden');
+  }
+
   /** De nou a l'espai, a sobre d'on s'havia entrat, allunyant-se de la lluna. */
   private leave() {
     const p = this.h.player, pl = this.moon;

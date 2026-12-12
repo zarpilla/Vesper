@@ -1397,14 +1397,20 @@ class Game {
   /** Les que ja t'han avisat per ràdio que, si hi entres, la missió s'anul·la. */
   private readonly stationsWarned = new Set<string>();
 
+  /** Si la missió en marxa es pot anul·lar (no a les proves ni al simulador, ni a la primera, ni amb la feina ja feta). */
+  private get canCancel(): boolean {
+    const m = this.missionDef;
+    if (!m || !this.mission || this.mission.done || this.returning || this.completedAt !== null) return false;
+    return !TEST && !this.sim && !m.simulator && !m.corner && (m !== MISSIONS[0] || season.done.length > 0);
+  }
+
   /**
    * Si entrar ara a l'estació `id` anul·la la missió en marxa: qualsevol, menys la que és on has d'anar (o on tens la
-   * feina). A la primera missió no, que és la d'aprendre a volar.
+   * feina).
    */
   private cancelsAt(id: string): boolean {
     const m = this.missionDef, l = this.world.places[STATIONS[id]?.place ?? ''];
-    if (!m || !l || !this.mission || this.mission.done || this.returning || this.completedAt !== null) return false;
-    if (TEST || this.sim || m.simulator || m.corner || (m === MISSIONS[0] && !season.done.length)) return false;
+    if (!m || !l || !this.canCancel) return false;
     if (STATIONS[id]!.surface || !this.stationsLeft.has(id)) return false;
     if (id === 'beacon' && this.withSiphons(m)) return false;
     const to = this.currentDestination();
@@ -1427,17 +1433,58 @@ class Game {
     }
   }
 
-  /** Has entrat a una estació a mitja missió: s'anul·la (torna al seu tauler, per si la vols tornar a agafar). */
-  private cancelMission(station: string) {
+  /** On et porten si anul·les la missió des de la pausa: l'estació que te l'havia encarregat. */
+  private get cancelBase(): string {
+    return this.missionDef?.station ?? this.nearestStation() ?? 'moll7';
+  }
+
+  /**
+   * Des de la pausa: anul·la la missió, i la Cantimplora et porta a l'estació que te l'havia encarregat. El primer clic
+   * només ho pregunta.
+   */
+  private abandonMission() {
+    if (this.state !== 'pause' || !this.canCancel) return;
+    const b = $('cancelmission');
+    if (!b.dataset.sure) {
+      b.dataset.sure = '1';
+      b.textContent = t('ui.page.pause.cancelSure');
+      return;
+    }
+    const base = this.cancelBase;
+    this.so.pause(false);
+    $('pause').classList.add('hidden');
+    // (si t'acabaven de destruir, la càpsula ja no cal)
+    if (this.capsule) {
+      this.world.scene.remove(this.capsule.mesh);
+      this.capsule = null;
+      this.captured = false;
+    }
+    if (!this.player.alive) this.player.revive();
+    this.atm.quit();
+    this.cancelMission(base, true);
+  }
+
+  /**
+   * La missió s'anul·la (torna al seu tauler, per si la vols tornar a agafar) i s'obre l'hangar de `station`: hi has
+   * entrat a mitja missió o, amb `brought`, t'hi han portat.
+   */
+  private cancelMission(station: string, brought = false) {
     const m = this.missionDef;
     if (!m) return;
     season.accepted = null;
     this.radio.clear();
     this.startTrip(null);
     this.hud.banner(null);
+    if (brought) {
+      this.landed = null;
+      const pad = STATIONS[station]!.pads[0];
+      if (pad) this.landAt(pad);
+      else this.atm.enterOnPad();
+    }
     const act = actOf(season, m);
     const vars = { mission: t(missionKey(m.id, 'title')), station: m.station ? fromStation(m.station) : '' };
-    this.openHangar(station, act ? t('ui.game.cancel.doneAct', { ...vars, act: actName(m, act) }) : t('ui.game.cancel.done', vars));
+    const left = act ? t('ui.game.cancel.doneAct', { ...vars, act: actName(m, act) }) : t('ui.game.cancel.done', vars);
+    this.openHangar(station, brought ? `${t('ui.game.cancel.brought', { station: toStation(station) })} ${left}` : left);
   }
 
   private bannerFins = 0;
@@ -2059,6 +2106,7 @@ class Game {
       if (this.sim?.replay) this.radio.skip();
     });
     $('leavemission').addEventListener('click', () => this.leaveMission());
+    $('cancelmission').addEventListener('click', () => this.abandonMission());
     $('rescue').addEventListener('click', () => this.rescue());
     // A la pausa: tornar a començar la missió d'ara (des del seu lloc d'inici), o tornar al menú.
     $('restartmission').addEventListener('click', () => {
@@ -2330,6 +2378,10 @@ class Game {
       $('fullscreen').classList.toggle('hidden', !disponible() || dins());
       $('restartmission').classList.toggle('hidden', !this.missionDef || !this.mission || this.completedAt !== null);
       $('rescue-box').classList.toggle('hidden', !this.waterOn() || !empty(season, activeShip(season)) || this.atm.inside);
+      const cancel = $('cancelmission');
+      cancel.classList.toggle('hidden', !this.canCancel);
+      delete cancel.dataset.sure;
+      if (this.canCancel) cancel.textContent = t('ui.page.pause.cancelMission', { station: toStation(this.cancelBase) });
       const m = this.missionDef;
       const leave = $('leavemission');
       leave.classList.toggle('hidden', !m?.acts || !!this.sim || !!TEST || this.completedAt !== null);

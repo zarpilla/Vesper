@@ -141,6 +141,7 @@
     "manual": "vol lliure: el raig no t'ajuda, frena tu"
   },
   "cancel": {
+    "brought": "La Cantimplora t'ha portat {station}.",
     "approach": "{status} · si aterres, s'anul·la la missió",
     "moor": "{station} · {how} per amarrar-te: s'anul·la la missió",
     "done": "Has deixat «{mission}» a mitges. La tornaràs a trobar al tauler {station}.",

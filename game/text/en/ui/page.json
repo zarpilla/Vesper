@@ -54,6 +54,8 @@
     "exitSim": "Leave the simulator",
     "leaveMission": "Stop here (resumes at {act})",
     "restartMission": "Restart the mission",
+    "cancelMission": "Cancel the mission and go back {station}",
+    "cancelSure": "Sure? Click again to cancel it",
     "toMenu": "Back to the menu",
     "radio": "What the radio said",
     "quality": "Graphics",

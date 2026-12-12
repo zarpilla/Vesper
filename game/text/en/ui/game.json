@@ -141,6 +141,7 @@
     "manual": "free flight: the beam won't help, brake yourself"
   },
   "cancel": {
+    "brought": "The Canteen brought you {station}.",
     "approach": "{status} · landing cancels the mission",
     "moor": "{station} · {how} to moor: this cancels the mission",
     "done": "You left “{mission}” unfinished. You'll find it again on the board {station}.",
