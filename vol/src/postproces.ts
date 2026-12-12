@@ -1,5 +1,5 @@
 /**
- * El postprocés del vol (prova, només amb la qualitat alta: `post` a quality.ts). Tres coses, totes suaus:
+ * El postprocés del vol i de la nau de l'hangar (només amb la qualitat alta: `post` a quality.ts). Tres coses, suaus:
  *  - resplendor (bloom): el que brilla de debò (motors, llums, el Sol, raigs) escampa una mica de llum al voltant;
  *  - oclusió ambiental (AO): els racons i les juntes de prop es veuen una mica més foscos;
  *  - color: un pèl més de contrast, les vores una mica fosques, i soroll d'un nivell perquè els degradats no facin ratlles.
@@ -10,9 +10,8 @@
  * també hi ha d'escriure en sRGB. És de 16 bits amb coma: el que passa de blanc no es retalla, i la resplendor surt
  * només d'allà on hi ha llum de més.
  *
- * Per comparar: la tecla O (o F9) passa d'amb a meitat i meitat (esquerra sense, dreta amb) i a sense, i un rètol ho diu.
- * A l'adreça, `?post=1` l'encén amb qualsevol qualitat, `?post=meitat` comença partit i `?post=0` l'apaga (`?post=ao` i
- * `?post=bloom` deixen només un dels dos).
+ * Per provar, a l'adreça: `?post=1` l'encén amb qualsevol qualitat i `?post=0` l'apaga (`?post=ao` i `?post=bloom` deixen
+ * només un dels dos).
  */
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
@@ -75,14 +74,6 @@ const target = (type: THREE.TextureDataType, format: THREE.PixelFormat = THREE.R
 export class PostProces implements Painter {
   /** Encès des de la qualitat gràfica. */
   enabled = false;
-  /** Encès o apagat a mà (la tecla O o `?post=0`), per comparar. */
-  manual = PARAM !== '0';
-  /** Mitja pantalla sense i mitja amb. */
-  split = PARAM === 'meitat';
-  /** Les intensitats (per tocar-les des de la consola: `__vesper.post.settings`). */
-  readonly settings = POST;
-  private readonly forced = PARAM !== null && PARAM !== '0';
-  private sign: HTMLElement | null = null;
 
   private readonly scene: THREE.WebGLRenderTarget;
   private readonly ao = target(THREE.UnsignedByteType);
@@ -150,7 +141,8 @@ export class PostProces implements Painter {
     vec3 posAt(vec2 uv) {
       float z = viewZ(texture2D(depth, uv).x);
       vec2 n = uv * 2.0 - 1.0;
-      return vec3(n.x * projInv[0][0] * -z, n.y * projInv[1][1] * -z, z);
+      // (amb el terme de les càmeres descentrades: la de l'hangar ho és)
+      return vec3((n.x * projInv[0][0] + projInv[3][0]) * -z, (n.y * projInv[1][1] + projInv[3][1]) * -z, z);
     }
     void main() {
       vec3 p = posAt(vUv);
@@ -198,9 +190,12 @@ export class PostProces implements Painter {
   );
 
   private readonly final = pass(
-    `uniform sampler2D tex; uniform sampler2D ao; uniform sampler2D glow; uniform float uAo; uniform float uGlow; uniform float uGlowCap; uniform float uContrast; uniform float uVignette; uniform float uSplit; varying vec2 vUv; ${LIN}
+    `uniform sampler2D tex; uniform sampler2D ao; uniform sampler2D glow; uniform float uAo; uniform float uGlow; uniform float uGlowCap; uniform float uContrast; uniform float uVignette; uniform float uOverlay; varying vec2 vUv; ${LIN}
     void main() {
-      vec3 s = clamp(texture2D(tex, vUv).rgb, 0.0, 1.0);
+      vec4 t = clamp(texture2D(tex, vUv), 0.0, 1.0);
+      // (amb transparència, el color ja ve multiplicat per l'alfa: es desfà per treballar-hi i es torna a fer)
+      float a = mix(1.0, t.a, uOverlay);
+      vec3 s = min(t.rgb / max(a, 0.004), 1.0);
       // (el que brilla no s'enfosqueix: la llum no té racons)
       float lit = smoothstep(0.75, 1.0, max(s.r, max(s.g, s.b)));
       vec3 c = toLin(s) * mix(1.0, texture2D(ao, vUv).r, uAo * (1.0 - lit));
@@ -215,47 +210,30 @@ export class PostProces implements Painter {
       c = clamp(toSrgb(c), 0.0, 1.0);
       c = mix(c, c * c * (3.0 - 2.0 * c), uContrast);
       c += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
-      if (vUv.x < uSplit) c = min(s, 1.0);
-      if (uSplit > 0.0 && abs(vUv.x - uSplit) < 0.0008) c = vec3(1.0);
-      gl_FragColor = vec4(c, 1.0);
+      // On no hi ha res pintat, només la resplendor, barrejada amb la imatge de sota com una llum (mai la tapa).
+      vec3 gs = toSrgb(g);
+      gl_FragColor = vec4(c * a + gs * (1.0 - a), a + (1.0 - a) * max(gs.r, max(gs.g, gs.b)));
     }`,
     {
-      uSplit: { value: 0 }, tex: { value: null }, ao: { value: null }, glow: { value: null },
+      uOverlay: { value: 0 }, tex: { value: null }, ao: { value: null }, glow: { value: null },
       uAo: { value: 0 }, uGlow: { value: 0 }, uGlowCap: { value: 0 }, uContrast: { value: 0 }, uVignette: { value: 0 },
     },
   );
 
-  constructor(private readonly renderer: THREE.WebGLRenderer) {
+  /**
+   * `overlay`: el llenç és transparent i va a sobre d'una imatge (l'hangar). La resplendor s'hi vessa sense tapar-la, i
+   * les vores no s'enfosqueixen (es veuria el requadre del llenç).
+   */
+  constructor(private readonly renderer: THREE.WebGLRenderer, private readonly overlay = false) {
     this.scene = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4, colorSpace: THREE.SRGBColorSpace });
     this.scene.depthTexture = new THREE.DepthTexture(1, 1, THREE.UnsignedIntType);
     // (els mateixos colors que a la pantalla: vegeu a dalt)
     (this.scene as unknown as { isXRRenderTarget: boolean }).isXRRenderTarget = true;
     for (let i = 0; i < LEVELS; i++) this.chain.push(target(THREE.HalfFloatType));
-    addEventListener('keydown', (e) => {
-      if ((e.code !== 'F9' && e.code !== 'KeyO') || e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      e.preventDefault();
-      if (!this.manual) this.manual = true;
-      else if (!this.split) this.split = true;
-      else this.manual = this.split = false;
-      this.paintSign();
-    });
-    if (PARAM !== null) this.paintSign();
   }
 
   get active(): boolean {
-    return (this.enabled || this.forced) && this.manual;
-  }
-
-  /** El rètol de la prova (només si es compara): què s'està veient. */
-  private paintSign() {
-    if (!this.sign) {
-      this.sign = document.createElement('div');
-      this.sign.style.cssText = 'position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9999;pointer-events:none;padding:6px 14px;border-radius:6px;background:#000c;color:#fff;font:600 15px sans-serif';
-      document.body.append(this.sign);
-    }
-    this.sign.textContent = !this.manual ? 'Postprocés: SENSE  ·  O: canvia'
-      : !this.active ? 'Postprocés: no actiu (cal la qualitat Alta, o ?post=1)'
-        : this.split ? '◀ SENSE   |   AMB ▶  ·  O: canvia' : 'Postprocés: AMB  ·  O: canvia';
+    return PARAM === null ? this.enabled : PARAM !== '0';
   }
 
   render(scene: THREE.Scene, camera: THREE.Camera, over?: (r: THREE.WebGLRenderer) => void) {
@@ -279,12 +257,12 @@ export class PostProces implements Painter {
     u.tex!.value = this.scene.texture;
     u.ao!.value = this.aoSoft.texture;
     u.glow!.value = this.chain[0]!.texture;
-    u.uSplit!.value = this.split ? 0.5 : 0;
     u.uAo!.value = POST.ao;
     u.uGlow!.value = POST.bloom;
     u.uGlowCap!.value = POST.bloomCap;
     u.uContrast!.value = POST.contrast;
-    u.uVignette!.value = POST.vignette;
+    u.uVignette!.value = this.overlay ? 0 : POST.vignette;
+    u.uOverlay!.value = this.overlay ? 1 : 0;
     this.draw(this.final, null);
     r.autoClear = auto;
   }

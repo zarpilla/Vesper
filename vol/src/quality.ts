@@ -1,5 +1,6 @@
 /**
- * La qualitat gràfica del vol (l'hangar i la intro es queden com són). Tres nivells, i què canvia cada un:
+ * La qualitat gràfica del vol (la intro es queda com és, i de l'hangar només canvia `post`). Tres nivells, i què canvia
+ * cada un:
  *  - `pixelRatio`: la resolució del dibuix (com a molt la de la pantalla);
  *  - `antialias`: les vores llises (només es pot canviar en obrir el joc: el renderer ja és fet);
  *  - `anisotropy`: el detall de les textures vistes de biaix (també en obrir el joc);

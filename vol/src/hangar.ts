@@ -14,6 +14,8 @@
  * Al fons hi ha el render de l'estació per dins (game/hangars/), amb la nau en 3D al damunt, i a sota la ràdio de
  * l'estació (converses.ts), que parla quan passa alguna cosa.
  */
+import { PostProces } from './postproces';
+import { quality } from './quality';
 import { renderLocks } from './panys';
 import * as THREE from 'three';
 import type { Conversations } from './converses';
@@ -467,6 +469,8 @@ export class Hangar {
   private simCls: string | null = null;
   isOpen = false;
   private renderer: THREE.WebGLRenderer | null = null;
+  /** El postprocés de la nau, amb la qualitat alta (vegeu postproces.ts). */
+  private post: PostProces | null = null;
   private readonly scene = new THREE.Scene();
   private readonly camera = new THREE.PerspectiveCamera(32, 1, 0.1, 500);
   /** L'ombra de la nau a terra: de la mida de la nau (si no, la nau sembla que suri damunt del fons). */
@@ -1638,6 +1642,7 @@ export class Hangar {
       this.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
       this.renderer.setClearColor(0x000000, 0);
       this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      this.post = new PostProces(this.renderer, true);
     }
     const w = cv.clientWidth, h = cv.clientHeight;
     if (w && h) {
@@ -1701,7 +1706,8 @@ export class Hangar {
         f.label.style.left = `${THREE.MathUtils.clamp(((v.x + 1) / 2) * w, lw, Math.max(lw, w - lw))}px`;
         f.label.style.top = `${THREE.MathUtils.clamp(((1 - v.y) / 2) * h, 30, Math.max(30, h - 6))}px`;
       }
-      this.renderer.render(this.scene, this.camera);
+      this.post!.enabled = quality.spec.post;
+      this.post!.render(this.scene, this.camera);
     }
     requestAnimationFrame(() => this.frame());
   }
