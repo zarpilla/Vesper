@@ -8,6 +8,9 @@
  */
 import type { Ability, Size } from './flota';
 import type { State } from './converses';
+import type { FAMILIES } from './esquema-missio';
+
+export type Family = (typeof FAMILIES)[number];
 
 /** Les fases que descarreguen (vegeu `hasCargo`). */
 const UNLOAD = ['unload', 'pour'];
@@ -290,6 +293,8 @@ export interface Mission {
    *  amb `missions`, només aquestes (i es pot fer abans que alguna de número més baix). `before`: ja no hi surt quan
    *  s'ha fet alguna d'aquestes (p. ex. si la Draga ja no és on deia la missió). */
   requires?: { missions?: string[]; merit?: number; before?: string[] };
+  /** Què s'hi fa, sobretot (`FAMILIES` a esquema-missio.ts): els encàrrecs del dia no en repeteixen una tot seguit. */
+  family?: Family;
   title: string;
   /** Un text curt per al menú. */
   summary: string;
@@ -345,6 +350,11 @@ export interface Mission {
    */
   /** Un encàrrec generat (encarrecs.ts): de quina mena és («porta», «aigua», «mesura»). */
   generated?: string;
+  /**
+   * Un encàrrec del dia fet a partir d'una missió de game/daily (encarrecs.ts): l'id d'aquella missió (el d'aquest és un
+   * altre, perquè pot tornar a sortir).
+   */
+  daily?: string;
   /** Un encàrrec generat (encarrecs.ts): la ruta, en km, per al que paga. */
   km?: number;
   /** Un encàrrec generat: el lloc on has d'anar (per a la fitxa del tauler, tasca 1099). */

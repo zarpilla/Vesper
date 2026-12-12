@@ -81,7 +81,7 @@ for (const [id, e] of Object.entries(stations)) {
 }
 
 const checkMission = (file, m) => checkMissionRefs(file, m, world, fail);
-for (const dir of ['missions', 'simulator', 'corners']) for (const [id, m] of jsons(dir)) checkMission(`${dir}/${id}.json`, m);
+for (const dir of ['missions', 'daily', 'simulator', 'corners']) for (const [id, m] of jsons(dir)) checkMission(`${dir}/${id}.json`, m);
 // Els racons: cada un, amb la seva missió (game/corners/<id>.json) i el lloc on comença.
 const cornerMissions = new Set(jsons('corners').map(([id]) => id));
 const found = new Set();

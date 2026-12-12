@@ -1,0 +1,40 @@
+{
+  "title": "El camí de ponent",
+  "tagline": "Per on no mira ningú.",
+  "summary": "La Confraria trasllada el taller de bombes d'aigua de Rovell al far, en dues càrregues de Mula. La Kessel ha posat llanternes al camí de sempre: carrega a la plataforma 2 i porta la primera càrrega per ponent, per on es va perdre la Càpsula 7 i entre les roques.",
+  "objectives": {
+    "load": "Aterra a la plataforma 2 de Rovell i espera que et carreguin",
+    "west": "Ves per ponent fins on es va perdre la Càpsula 7. Al camí de sempre hi ha llanternes",
+    "rocks": "Travessa les roques de ponent fins al costat del far",
+    "unload": "Queda't al costat del far mentre et descarreguen",
+    "back": "Torna cap a Rovell pels anells del camí de sempre: ara les llanternes són a ponent",
+    "reload": "Aterra a la plataforma 2 i espera la segona càrrega",
+    "usual": "Porta la segona càrrega pels anells del camí de sempre: 40 segons del primer a l'últim",
+    "drop": "Queda't al costat del far mentre et descarreguen"
+  },
+  "actions": {
+    "load": "Et carreguen el taller de bombes",
+    "unload": "Descarreguen el taller",
+    "reload": "Et carreguen l'última part del taller",
+    "drop": "Descarreguen l'última part"
+  },
+  "radio": {
+    "bru-wp-call": "{callsign}, aquí la Bru. Traslladem el taller de bombes d'aigua al far, i la meva Mula és al dic sec. Te'n deixo una de Rovell. Hi vas?",
+    "bru-wp-hello": "Són dues càrregues. Les eines, les juntes, la premsa vella. Res que sigui de la Kessel, però això no vol dir que no s'ho quedin.",
+    "control-wp-lanterns": "Rovell a {callsign}: dues llanternes de la Kessel fan voltes a mig camí del far. El camí de sempre, el de les Mules.",
+    "bru-wp-loaded": "Carregada. Doncs pel camí de sempre, no. On es va perdre la Càpsula 7 comença un pas entre les roques que arriba fins al far. Ves-hi per ponent.",
+    "vet-wp-wide": "Les llanternes són a la teva dreta. Si una et troba, et vindran a buscar, i la Mula no corre. Obre't ben ample.",
+    "bru-wp-pass": "Aquí és. Les roques fan un passadís fins al far. A poc a poc: la Mula no té morro per a bonys.",
+    "vet-wp-rocks": "Mentre tinguis una roca entre tu i les llanternes, no et veuen. Les roques són amigues.",
+    "mar-wp-arrived": "Et veig! Queda't al costat del far, que et descarreguem.",
+    "control-wp-moving": "Rovell a {callsign}: les llanternes deixen el camí de sempre i van cap a ponent. Han vist l'estela de la Mula entre les roques.",
+    "bru-wp-flip": "Doncs ara el camí de sempre és el bo. Torna a Rovell per allà, pels anells, mentre elles busquen pel pas.",
+    "vet-wp-back": "Les llanternes remenen el pas de ponent. Tu, pel camí de sempre i sense badar.",
+    "bru-wp-home": "Ja et veig. Plataforma 2, que tenim la resta a punt.",
+    "bru-wp-reloaded": "L'última. Pels anells de sempre, i de pressa, abans que les llanternes s'adonin que el pas és buit: compto 40 segons del primer anell a l'últim.",
+    "bru-wp-late": "Massa lent: les llanternes ja tornen cap al camí. Acaba la feina igualment, però avui no et puc pagar; si vols cobrar, torna-hi des del tauler.",
+    "mar-wp-last": "Ets aquí! Queda't quieta al costat del far, que descarreguem.",
+    "mar-wp-done": "El taller de bombes, sencer al far. I la Kessel encara busca pel pas de ponent.",
+    "bru-wp-done": "Dos camins, i no ens n'han tancat cap. De moment."
+  }
+}

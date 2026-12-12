@@ -96,15 +96,36 @@ export function loadWorld(fail = () => {}) {
   return { system, planets, zoneFiles, places, pads, routes, pieces, beacons, zoneOf, routePoints, surfaces, surfacePlaces, stations, fleet, fleetShips };
 }
 
+/** On és una cosa amb `pos`, o amb `offset` des d'un planeta (`from`). null si és des d'una altra cosa. */
+function resolvePos(w, o) {
+  if (o.pos) return o.pos;
+  const base = w.system.planets.find((p) => p.id === o.from)?.pos;
+  return base ? base.map((x, k) => x + (o.offset?.[k] ?? 0)) : null;
+}
+
+/** Els llocs d'una estació, des del centre: metres cap enfora (cap on mira la boca); tots són 71 m més avall o 87 (les plataformes). */
+const STATION_ALONG = { mouth: 122, near: 542, outside: 362, pad1: 63, pad2: 63, pad3: 63 };
+
 /**
- * On és un lloc ([x, y, z]), si se sap sense el joc: els de les zones amb `pos`, i els que posa un model (l'estació, el
- * far...), on és el model. null si no (els que van amb `from`, a la vora d'un planeta).
+ * On és un lloc ([x, y, z]), si se sap sense el joc: els de les zones, i els que posa un model (els d'una estació, cap
+ * enfora des de la boca; els del far..., on és el model). null si no.
  */
 export function placePos(w, id) {
   for (const z of w.zoneFiles.values()) {
     const p = z.places?.[id];
-    if (p?.pos) return p.pos;
-    for (const m of z.models ?? []) if (m.pos && (id === m.id || id.startsWith(`${m.id}-`) || (m.pad && m.pad.id === id))) return m.pos;
+    if (p) return resolvePos(w, p);
+  }
+  for (const z of w.zoneFiles.values()) {
+    for (const m of z.models ?? []) {
+      if (!(id === m.id || id.startsWith(`${m.id}-`) || (m.pad && m.pad.id === id))) continue;
+      const pos = resolvePos(w, m);
+      const along = STATION_ALONG[id.slice(m.id.length + 1)];
+      if (!pos || m.type !== 'station' || !along) return pos;
+      const f = typeof m.faces === 'string' ? w.system.planets.find((q) => q.id === m.faces).pos : m.faces.map((x, k) => x ?? pos[k]);
+      const d = f.map((x, k) => (k === 1 ? 0 : x - pos[k]));
+      const l = Math.hypot(...d) || 1;
+      return pos.map((x, k) => x + (d[k] / l) * along - (k === 1 ? (id.includes('-pad') ? 87 : 71) : 0));
+    }
   }
   return null;
 }

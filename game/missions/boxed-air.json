@@ -4,6 +4,7 @@
   "number": 0,
   "type": "job",
   "station": "rovell",
+  "family": "courier",
   "meet": "station",
   "call": [
     "control-ac-call"

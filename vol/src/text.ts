@@ -168,6 +168,16 @@ export function addTexts(entries: Record<string, string>) {
 }
 
 /**
+ * Els textos d'una missió, també amb un altre id (un encàrrec del dia fet d'una de game/daily). La ràdio, no: els ids de
+ * les línies són únics, i la missió els diu tal com són.
+ */
+export function copyMissionTexts(from: string, to: string) {
+  const a = `missions.${from}.`, b = `missions.${to}.`;
+  for (const table of new Set([FALLBACK, TABLE]))
+    for (const [k, v] of [...table]) if (k.startsWith(a) && !/^(after\.)?radio\./.test(k.slice(a.length))) table.set(b + k.slice(a.length), v);
+}
+
+/**
  * Si la història ja s'ha acabat («La gola»): una línia de ràdio d'una missió pot dir una altra cosa
  * (`missions.<id>.after.radio.<línia>`), com el resum (vegeu `missionText` a partida.ts).
  */

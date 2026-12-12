@@ -1,0 +1,251 @@
+{
+  "id": "evacuate",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "rovell",
+      "sis"
+    ]
+  },
+  "family": "people",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 3,
+  "meet": "station",
+  "call": [
+    "control-ev-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "station-outside",
+    "facing": "sis-guards",
+    "radio": [
+      "control-ev-hello",
+      "vet-ev-order"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "stork"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "cap3",
+      "model": "capsule",
+      "place": "mule-start",
+      "until": "last"
+    },
+    {
+      "id": "cap4",
+      "model": "capsule",
+      "place": "sis-guards",
+      "until": "last"
+    },
+    {
+      "id": "cap5",
+      "model": "capsule",
+      "place": "limp-guards",
+      "until": "last"
+    },
+    {
+      "id": "anselm-pod",
+      "model": "capsule",
+      "place": "sis-signal",
+      "until": "home"
+    }
+  ],
+  "respawn": "station-outside",
+  "phases": [
+    {
+      "id": "fill",
+      "action": "air",
+      "during": [
+        {
+          "at": 40,
+          "radio": [
+            "control-ev-60"
+          ]
+        },
+        {
+          "at": 70,
+          "radio": [
+            "control-ev-30"
+          ]
+        },
+        {
+          "at": 90,
+          "radio": [
+            "control-ev-10"
+          ]
+        },
+        {
+          "when": {
+            "measure": "cap3",
+            "seconds": 8
+          },
+          "radio": [
+            "miner-ev-cap3"
+          ]
+        },
+        {
+          "when": {
+            "measure": "cap4",
+            "seconds": 8
+          },
+          "radio": [
+            "miner-ev-cap4"
+          ]
+        },
+        {
+          "when": {
+            "measure": "cap5",
+            "seconds": 8
+          },
+          "radio": [
+            "miner-ev-cap5"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "cap3",
+            "seconds": 8
+          },
+          {
+            "measure": "cap4",
+            "seconds": 8
+          },
+          {
+            "measure": "cap5",
+            "seconds": 8
+          }
+        ]
+      },
+      "failWhen": {
+        "time": 100
+      },
+      "onFail": {
+        "radio": [
+          "control-ev-late",
+          "vet-ev-again"
+        ],
+        "backTo": "fill"
+      },
+      "onEnd": [
+        {
+          "hide": "cap3"
+        },
+        {
+          "hide": "cap4"
+        },
+        {
+          "hide": "cap5"
+        },
+        {
+          "radio": [
+            "miner-ev-go",
+            "miner-ev-missing",
+            "control-ev-here"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "last",
+      "action": "air",
+      "respawn": "limp-guards",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "mule-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "p3-ev-chat",
+            "p5-ev-chat"
+          ],
+          "once": true
+        },
+        {
+          "at": 20,
+          "radio": [
+            "vet-ev-hint"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "anselm-pod",
+            "seconds": 8
+          },
+          {
+            "hidden": 10
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "hide": "anselm-pod"
+        },
+        {
+          "radio": [
+            "vet-ev-found",
+            "miner-ev-anselm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "during": [
+        {
+          "at": 2,
+          "radio": [
+            "control-ev-gone"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "land": "station-pad1"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "miner-ev-thanks",
+            "control-ev-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

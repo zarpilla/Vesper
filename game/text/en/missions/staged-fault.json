@@ -1,0 +1,33 @@
+{
+  "title": "A Breakdown by Arrangement",
+  "tagline": "A guard wants out. All she needs is a sting.",
+  "summary": "Draga Patrol 5 wants to quit, but if she runs, Kessel will say the Guild stole one of its ships. She's arranged a breakdown with Dock 7: leave by the lane like any other departure, find her near the rocks and leave her engine dead with the Wasp's sting. Then cover the tug bringing her to the dock: no lantern must see it.",
+  "objectives": {
+    "out": "Leave Dock 7 by the lane to the holding point: go through the rings under 50 m/s, like any other departure",
+    "sting": "Find Patrol 5 near the rocks and leave her without engines with the sting. Come in from behind, away from her lantern",
+    "tug": "Cover the tug to the dock: no lantern may see the Mule. If you must, show yourself and lead them away",
+    "transponder": "Find Five's transponder with the scanner, in the heart of the rocks, and switch it off: 6 seconds beside it, unseen by any lantern for the last 6",
+    "home": "Go back to Dock 7 and land on pad 1"
+  },
+  "actions": {
+    "transponder": "Vet switches off the transponder"
+  },
+  "radio": {
+    "moll-sf-call": "{callsign}, Dock 7 here. A Draga guard wants to quit, and she's asking us a favour. Take the Wasp.",
+    "moll-sf-hello": "First leave by the lane, at dock speed, like any other departure. Then head for the rocks: she's waiting there.",
+    "p5-sf-hello": "Patrol 5. I'm searching near the rocks. Come in from behind: if my lantern catches you, I'll have to raise the alarm.",
+    "vet-sf-hint": "The lantern looks forward. Get on her tail and sting.",
+    "p5-sf-stung": "Engine dead. If anyone asks, it was a terrible breakdown.",
+    "tomas-sf-hook": "She's on my cable. Heading back to the dock behind the rocks.",
+    "moll-sf-lanterns": "Two lanterns in front of the dock! If they see the Mule, show yourself and draw them off.",
+    "tomas-sf-seen": "They've seen me! Back to the rocks: I'm not bringing them Five.",
+    "vet-sf-again": "Again. Get there before the Mule and show yourself.",
+    "tomas-sf-in": "In! Five's in the service dock.",
+    "p5-sf-transponder": "My transponder! I threw it into the heart of the rocks and it's still beeping. If they find it, nobody will buy it.",
+    "p3-sf-rocks": "Beeping in the rocks. Let's take a look.",
+    "vet-sf-off": "Off. Now it's just rocks.",
+    "p3-sf-leave": "Nothing. No Five, no anyone. Her engine must have blown, and the Guild will have picked her up. Heading back.",
+    "p5-sf-done": "They're leaving. Thanks. My name's Nora, now that I'm not a number.",
+    "moll-sf-done": "One guard fewer and one neighbour more. Good work."
+  }
+}

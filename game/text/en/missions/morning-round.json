@@ -1,0 +1,28 @@
+{
+  "title": "The Morning Round",
+  "tagline": "Before the dock opens, everything has to shine.",
+  "summary": "Every morning someone from the Guild does the round outside Dock 7 before the ships come in. Fly the lane lights to the holding point under 50 m/s. Then you have 90 seconds to check the buoy, the heart of the rocks and the reflector on the far side: 6 seconds at each, in any order you like. Come back along the rock lane and land on pad 1. Over 90 seconds and there's no pay.",
+  "objectives": {
+    "lane": "Fly through the lane rings to the holding point under 50 m/s: the Gull reads each light",
+    "round": "In 90 seconds, check the buoy, the heart of the rocks and the far-side reflector: 6 seconds at each, in any order",
+    "home": "Come back along the rock lane and land on Dock 7's pad 1"
+  },
+  "actions": {
+    "round": "Checking the light"
+  },
+  "radio": {
+    "moll-mr-call": "{callsign}, Dock 7 here. Time for the morning round: lights, buoy and rocks, before the ships come in.",
+    "moll-mr-hello": "Start with the lane. Keep under 50 m/s, or the Gull can't read the lights.",
+    "vet-mr-slow": "If a ring doesn't count, you went through too fast. Loop round and try it again.",
+    "moll-mr-clock": "Lane's clear. Now I'm counting: 90 seconds for the buoy, the heart of the rocks and the far side.",
+    "vet-mr-order": "The order's up to you. Look where everything is before you go.",
+    "moll-mr-buoy": "The buoy's blinking again. One down.",
+    "vet-mr-heart": "Heart of the rocks, checked. Careful on the way out: the rocks won't move for you.",
+    "moll-mr-far": "Far-side reflector, adjusted. I can see it from the dock now.",
+    "moll-mr-hurry": "The clock's running: don't hang about.",
+    "moll-mr-late": "The 90 seconds are up: I can't pay you for today's round. Finish it anyway; if you want paying, try again from the board.",
+    "moll-mr-home": "Everything's lit. Come back along the rock lane and put the Gull down on pad 1.",
+    "moll-mr-done": "Round done. The ships can come in.",
+    "vet-mr-done": "Same again tomorrow. But faster."
+  }
+}

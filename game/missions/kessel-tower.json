@@ -4,6 +4,7 @@
   "number": 0,
   "type": "job",
   "station": "village",
+  "family": "guns",
   "requires": {
     "missions": [
       "village-water"

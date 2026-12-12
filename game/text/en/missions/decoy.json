@@ -1,0 +1,32 @@
+{
+  "title": "The Decoy",
+  "tagline": "Let them see you. Then don't.",
+  "summary": "Kessel watches everything that leaves the Lighthouse. Today Mar wants them looking elsewhere: go to the mute lighthouse, pretend to relight it (10 seconds) and let a patrol from the control post see you. Meanwhile Iri slips out to the west with a canister of air for the miners' pods.",
+  "objectives": {
+    "light": "Go to the mute lighthouse and stay there 10 seconds pretending to relight it",
+    "show": "Follow the scanner to the control post's patrol and let its lantern find you",
+    "lose": "Lose the guards: 10 seconds without any of them seeing you (run east, or hide behind the rocks)",
+    "lookout": "Go to the Escuma lookout and watch for 8 seconds that nobody's following you",
+    "home": "Return by the Lighthouse's rear approach. There are lanterns in the belt: go round the outside",
+    "land": "Land on the Lighthouse pad"
+  },
+  "actions": {
+    "light": "Pretending to relight the lighthouse",
+    "lookout": "Checking whether anyone's following"
+  },
+  "radio": {
+    "mar-fm-call": "{callsign}, Kessel watches everything that leaves the Lighthouse. Today I want them looking somewhere else.",
+    "mar-fm-hello": "Go to the mute lighthouse and pretend to light it: ten seconds inside, every light on.",
+    "iri-fm-ready": "I've got the canister aboard. When Kessel looks at the mute lighthouse, I'm out the west side.",
+    "mar-fm-lit": "It's shining! A control post patrol is prowling to the north: follow the scanner and let it see you.",
+    "p3-fm-seen": "Bridge, Patrol 3: a Swift is lighting the mute lighthouse!",
+    "kessel-fm-order": "Control post guards: go and get that Swift.",
+    "mar-fm-twist": "Don't lead them home, or they'll see which way Iri comes back. Lose them.",
+    "mar-fm-lost": "You've lost them. Now go to the Escuma lookout and see if any are still behind you.",
+    "iri-fm-out": "I'm out, west side. Nobody saw me leave.",
+    "mar-fm-clear": "Nobody behind you. Home by the back way, and careful: there are lanterns in the belt.",
+    "mar-fm-inside": "You're inside my light now. Land, Iri's on her way back too.",
+    "iri-fm-done": "Canister delivered. The pods are breathing.",
+    "mar-fm-done": "And Kessel is guarding a lighthouse that doesn't shine."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Round the Rocks",
+  "tagline": "The Tortoise goes for ice. The Kessel goes for the Tortoise.",
+  "summary": "Every few days Tomàs takes the Tortoise out to gather ice from the rocks by Dock 7, and the Kessel says the bubbles in the ice are their air. Escort the Tortoise to the holding point without any lantern seeing her, get ahead to the rocks to clear her way with the sting, and bring her back to the dock.",
+  "objectives": {
+    "lane": "Escort the Tortoise to the holding point. Don't let a lantern see her: knock their engines out with the sting, or show yourself and lead them away",
+    "rocks": "Knock out the engines of the two lanterns by the rocks with the sting",
+    "home": "Bring the Tortoise from the rocks to the dock. Don't let a lantern see her",
+    "heart": "Hide in the heart of the rocks before they wake up: 6 seconds without anyone seeing you"
+  },
+  "radio": {
+    "moll-rr-call": "{callsign}, Tomàs is taking the Tortoise round the rocks, and the Kessel is prowling about. He needs a Wasp alongside.",
+    "tomas-rr-hello": "The Tortoise is empty and slow. Two lanterns are circling at the holding point. Clear me a way.",
+    "vet-rr-sting": "Sting them up close: a guard with no engines can't make her round. Or let them see you, you're faster.",
+    "tomas-rr-slow": "Going as fast as I can. Which is to say: not very.",
+    "tomas-rr-back": "They've seen me! Back to the dock mouth, and we start again.",
+    "vet-rr-again": "Again. Reach the lanterns before he does.",
+    "tomas-rr-wait": "Holding point. Now I go round the far side of the rocks to chip ice. Get ahead.",
+    "vet-rr-rocks": "Two more lanterns by the rocks. Knock out their engines and hide in the heart.",
+    "p3-rr-chat": "Patrol 3. The Dock 7 Tortoise comes out every few days. Haven't seen her today. Yet.",
+    "vet-rr-heart": "Both stopped. Now into the heart of the rocks: 6 seconds without anyone seeing you.",
+    "tomas-rr-ice": "Ice aboard. Coming out by the edge of the rocks and heading for the dock.",
+    "vet-rr-wake": "Watch out! The lanterns by the rocks have their engines back, and the Tortoise passes close.",
+    "p5-rr-chat": "Patrol 5. Someone stopped my engines and I never saw them. Do I log it or not?",
+    "tomas-rr-seen": "They've seen me! Back behind the rocks to wait.",
+    "vet-rr-again2": "Go again, and reach the lanterns before the Tortoise does.",
+    "tomas-rr-done": "Tortoise in the dock, ice inside. In a few days, we go again.",
+    "moll-rr-done": "Ice received. If the Kessel want the bubbles, they can come and thaw it."
+  }
+}

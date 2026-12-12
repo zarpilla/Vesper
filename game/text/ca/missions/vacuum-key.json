@@ -1,0 +1,39 @@
+{
+  "title": "La clau del buit",
+  "tagline": "La Bru necessita la clau del buit.",
+  "summary": "La Bru diu que necessita la clau del buit, i que és urgent. És penjada a la boia vella del cinturó, a l'altra banda del far. Ves-la a buscar amb una nau que tingui cable: diu que pesa. (A l'estació, tothom somriu.)",
+  "objectives": {
+    "key": "Ves a la boia vella, a l'altra banda del far, i busca-hi la clau del buit",
+    "turn": "Enganxa la caixa (E) i porta-la a la cisterna vella; queda-t'hi 12 segons mentre la Vet l'obre i gira la vàlvula. Pel mig hi ha llanternes de la Kessel",
+    "leak": "La canonada perd aigua: segueix l'escàner fins a la fuita, al costat del far, i queda-t'hi 8 segons mentre la Vet la tapa",
+    "home": "Torna a Rovell i aterra a la plataforma 1: la Bru t'hi espera"
+  },
+  "actions": {
+    "turn": "La Vet obre la caixa i gira la vàlvula",
+    "leak": "La Vet tapa la fuita"
+  },
+  "objects": {
+    "strongbox": {
+      "name": "Caixa de la boia",
+      "phrase": "la caixa"
+    }
+  },
+  "radio": {
+    "bru-vk-call": "{callsign}, aquí la Bru. Necessito la clau del buit, i de pressa. És penjada a la boia vella, a l'altra banda del far. Me la portes?",
+    "vet-vk-key": "La clau del buit? No n'havia sentit parlar mai. I a Control algú s'aguanta el riure.",
+    "bru-vk-joke": "Ha, ha! Perdona, {callsign}: la clau del buit no existeix. Tots els pilots nous de Rovell hi van el primer dia!",
+    "vet-vk-anyway": "Ja que hi som, mirem la boia. Una volta i tornem a casa.",
+    "vet-vk-box": "Doncs aquí hi ha una caixa rovellada lligada a la boia. A la tapa diu: «Clau de la cisterna vella. Si a Rovell falta aigua, gira-la.»",
+    "control-vk-tanks": "Rovell a {callsign}: prou riure, els dipòsits són a un terç. Porta la caixa a la cisterna vella. Compte: dues llanternes pel mig.",
+    "vet-vk-rocks": "Posa una roca entre tu i la llanterna: la llum no travessa la pedra.",
+    "vet-vk-stuck": "El cadenat cedeix... Ara la vàlvula. Està encallada. Va, va, gira...",
+    "vet-vk-open": "Ha girat! L'aigua baixa per la canonada... però xiula. Perd per algun lloc.",
+    "mar-vk-hiss": "Aquí la Mar, des del far: sento xiular una canonada al costat de la plataforma. Segueix l'escàner.",
+    "bru-vk-sorry": "Vint anys fent la broma, i mai vaig mirar què penjava de la boia. Perdona, {callsign}.",
+    "vet-vk-patched": "Tapada. La meva cinta aguanta més que la canonada.",
+    "control-vk-full": "Rovell: ara sí que pugen! Torna a casa, {callsign}.",
+    "bru-vk-wait": "Soc a la plataforma 1. Avui, cap més broma. Ho prometo.",
+    "bru-vk-done": "La clau del buit existia. Des d'ara, els nous aniran a girar la vàlvula de debò.",
+    "vet-vk-done": "La clau, la pengem al moll. Per si de cas."
+  }
+}

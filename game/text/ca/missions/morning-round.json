@@ -1,0 +1,28 @@
+{
+  "title": "La ronda del matí",
+  "tagline": "Abans que el moll obri, tot ha de fer llum.",
+  "summary": "Cada matí, algú de la Confraria fa la volta per fora del Moll 7 abans que arribin les naus. Passa els llums del carril fins al punt d'espera a menys de 50 m/s. Després tens 90 segons per revisar la boia, el cor de les roques i el reflector de l'altra banda: 6 segons a cada lloc, en l'ordre que vulguis. Torna pel carril de les roques i aterra a la plataforma 1. Si passes dels 90 segons, no hi ha paga.",
+  "objectives": {
+    "lane": "Passa els anells del carril fins al punt d'espera a menys de 50 m/s: la Bessona llegeix cada llum",
+    "round": "En 90 segons, revisa la boia, el cor de les roques i el reflector de l'altra banda: 6 segons a cada lloc, en l'ordre que vulguis",
+    "home": "Torna pel carril de les roques i aterra a la plataforma 1 del Moll 7"
+  },
+  "actions": {
+    "round": "Revises el llum"
+  },
+  "radio": {
+    "moll-mr-call": "{callsign}, aquí el Moll 7. Toca la ronda del matí: llums, boia i roques, abans que entrin les naus.",
+    "moll-mr-hello": "Comença pel carril. Passa'l a menys de 50 m/s, que si no la Bessona no llegeix els llums.",
+    "vet-mr-slow": "Si un anell no compta, és que hi has passat massa de pressa. Fes la volta i torna-hi.",
+    "moll-mr-clock": "Carril net. Ara compto: 90 segons per a la boia, el cor de les roques i l'altra banda.",
+    "vet-mr-order": "L'ordre és teu. Mira on queda cada cosa abans de tirar.",
+    "moll-mr-buoy": "La boia torna a fer pampallugues. Una menys.",
+    "vet-mr-heart": "El cor de les roques, revisat. Surt amb compte, que les roques no s'aparten.",
+    "moll-mr-far": "Reflector de l'altra banda, ajustat. Ja el veig des del moll.",
+    "moll-mr-hurry": "El rellotge corre: no t'entretinguis.",
+    "moll-mr-late": "Els 90 segons han passat: avui no et puc pagar la ronda. Acaba-la igualment; si vols cobrar, torna-hi des del tauler.",
+    "moll-mr-home": "Tot fa llum. Torna pel carril de les roques i deixa la Bessona a la plataforma 1.",
+    "moll-mr-done": "Ronda feta. Ja poden entrar les naus.",
+    "vet-mr-done": "Demà, el mateix. Però més de pressa."
+  }
+}

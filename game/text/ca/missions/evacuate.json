@@ -1,0 +1,56 @@
+{
+  "title": "Cent segons",
+  "tagline": "Tres càpsules, poc aire i una patrulla que ve.",
+  "summary": "Tres càpsules de miners treballen al cinturó, a tocar de Rovell, i una patrulla de la Kessel hi arriba d'aquí a 100 segons. Els queda aire per picar, però no per tornar. Agafa la Cigonya i passa aire a totes tres (8 segons a cada una, en l'ordre que vulguis) perquè surtin abans que arribin les llanternes.",
+  "objectives": {
+    "fill": "Passa aire a les tres càpsules, 8 segons a cada una, en l'ordre que vulguis. La patrulla arriba als 100 segons",
+    "last": "Ves a buscar l'Anselm al pou vell i passa-li aire 8 segons. Si les llanternes et veuen, amaga't fins que et perdin de vista 10 segons",
+    "home": "Torna a Rovell i aterra a la plataforma 1"
+  },
+  "objects": {
+    "cap3": {
+      "name": "Càpsula 3",
+      "phrase": "la Càpsula 3"
+    },
+    "cap4": {
+      "name": "Càpsula 4",
+      "phrase": "la Càpsula 4"
+    },
+    "cap5": {
+      "name": "Càpsula 5",
+      "phrase": "la Càpsula 5"
+    },
+    "anselm-pod": {
+      "name": "La càpsula de l'Anselm",
+      "phrase": "la càpsula de l'Anselm"
+    }
+  },
+  "actions": {
+    "fill": "La Cigonya passa aire a la càpsula",
+    "last": "La Cigonya passa aire a l'Anselm"
+  },
+  "radio": {
+    "control-ev-call": "Rovell a {callsign}: tres càpsules de miners al cinturó, aquí mateix, i una patrulla de la Kessel que ve cap aquí. Necessito la Cigonya, ja.",
+    "control-ev-hello": "Els queda aire per picar, no per tornar. Vuit segons d'aire a cada una i surten. La patrulla, d'aquí a 100 segons.",
+    "vet-ev-order": "Si les troben sense aire, les «rescaten»: aire de la Kessel i un deute per a tota la vida. L'ordre el tries tu: fes-te el camí al cap abans de sortir.",
+    "miner-ev-cap3": "Aire a la Tres! Engeguem, però no sortim sols: una càpsula sola és un blanc. Sortim totes juntes.",
+    "miner-ev-cap4": "La Quatre ja respira. Diu que t'esperen.",
+    "miner-ev-cap5": "La Cinc, plena! Bé, plena... prou.",
+    "control-ev-60": "Seixanta segons.",
+    "control-ev-30": "Trenta.",
+    "control-ev-10": "Deu! Ja es veuen les llanternes.",
+    "control-ev-late": "Massa tard: la patrulla els ha passat per sobre i els miners han tornat a baixar al pou, amb el poc aire que els quedava. Ha passat de llarg; la següent ve d'aquí a 100 segons.",
+    "vet-ev-again": "Torna-hi. Abans de començar, mira on és cada una i no facis marxa enrere.",
+    "miner-ev-go": "Totes tres a punt. Cap a Rovell, en fila, i sense llums!",
+    "miner-ev-missing": "Espera. On és l'Anselm? ...Ha tornat al pou vell a buscar el pic del seu pare. I la seva càpsula no té aire ni per a la ràdio.",
+    "control-ev-here": "Rovell a {callsign}: la patrulla ja és aquí. Dues llanternes fan voltes entre tu i el pou vell.",
+    "p3-ev-chat": "Patrulla 3. Ens van dir que aquí hi havia miners. Aquí no hi ha ningú.",
+    "p5-ev-chat": "Doncs fem voltes fins que n'hi hagi. El pont vol aire, i els miners en porten.",
+    "vet-ev-hint": "Mira cap on apunten les llanternes i passa per on no miren. Les roques tapen.",
+    "vet-ev-found": "Ja respira. Picava el vidre amb el pic, el molt tossut. Ja pot volar: se'n va cap a casa darrere els altres.",
+    "miner-ev-anselm": "Anselm! Ja et diré jo, quan arribis, què et dic.",
+    "control-ev-gone": "Les llanternes se'n van cap a la mina. No hi trobaran ningú. Torna a casa.",
+    "miner-ev-thanks": "Tots quatre a dins, i amb pic. Avui el sopar el fem a Rovell, i pagues tu, Anselm.",
+    "control-ev-done": "Càpsules a dins i comptades. La Kessel, que compti roques."
+  }
+}

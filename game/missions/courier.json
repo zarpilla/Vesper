@@ -4,6 +4,7 @@
   "number": 0,
   "type": "job",
   "station": "beacon",
+  "family": "courier",
   "meet": "ferrum-beacon",
   "call": [
     "mar-c-call"

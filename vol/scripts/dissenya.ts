@@ -70,7 +70,8 @@ function catalog(): string {
   }
   // Els llocs que posen els models (estacions, fars...), amb nom si en tenen.
   const generated = [...world.places].filter((id: string) => !sys.zones.some((zid) => (world.zoneFiles.get(zid) as any)?.places?.[id]));
-  lines.push(`\n## Places made by models (stations, beacons, Draga, shipyard)\n${generated.map((id: string) => `${id}${ca.has(`places.${id}`) ? ` «${ca.get(`places.${id}`)}»` : ''}`).join(', ')}`);
+const at = (id: string) => { const p = placePos(world, id) as number[] | null; return p ? ` [${r0(p)}]` : ''; };
+  lines.push(`\n## Places made by models (stations, beacons, Draga, shipyard)\n${generated.map((id: string) => `${id}${at(id)}${ca.has(`places.${id}`) ? ` «${ca.get(`places.${id}`)}»` : ''}`).join(', ')}`);
   lines.push(`\nLanding pads (for \`land\`): ${[...world.pads].join(', ')}`);
 
   lines.push('\n## Stations (where a job is offered; the board of the station)');
@@ -90,7 +91,7 @@ function catalog(): string {
   lines.push(`\nCharacters who talk on the radio (radio line ids start with one of these): ${Object.keys(characters).map((c) => `${c} «${ca.get(`characters.${c}`)}»`).join(', ')}`);
   lines.push(`Actions (phase.action, the "press E" prompt): ${[...ca].filter(([k]) => /^actions\.[^.]+$/.test(k)).map(([k, v]) => `${k.slice(8)} «${v}»`).join(', ')}`);
   lines.push('\n## Missions that already exist (do not repeat them)');
-  for (const [id, m] of jsons('missions') as [string, any][]) lines.push(`- ${id} (${m.type ?? 'story'}${m.station ? `, ${m.station}` : ''}): ${ca.get(`missions.${id}.title`)} — ${ca.get(`missions.${id}.tagline`) ?? ca.get(`missions.${id}.summary`)?.slice(0, 140)}`);
+  for (const [id, m] of [...jsons('missions'), ...jsons('daily')] as [string, any][]) lines.push(`- ${id} (${m.type ?? 'story'}${m.station ? `, ${m.station}` : ''}): ${ca.get(`missions.${id}.title`)} — ${ca.get(`missions.${id}.tagline`) ?? ca.get(`missions.${id}.summary`)?.slice(0, 140)}`);
   return lines.join('\n');
 }
 
@@ -106,7 +107,7 @@ function batchNotes(): string {
   // Els llocs i recursos que ja surten massa (a les missions del joc i als esborranys).
   const uses = new Map<string, number>();
   const count = (k: string) => uses.set(k, (uses.get(k) ?? 0) + 1);
-  for (const [, m] of [...(jsons('missions') as [string, any][]), ...drafts.map(([id, d]) => [id, d.mission] as [string, any])]) {
+  for (const [, m] of [...(jsons('missions') as [string, any][]), ...(jsons('daily') as [string, any][]), ...drafts.map(([id, d]) => [id, d.mission] as [string, any])]) {
     if (!m) continue;
     const seen = new Set<string>();
     const walk = (v: unknown, key = '') => {
@@ -162,9 +163,13 @@ Rules that cannot be broken:
   show.label. Their words go in text.<lang> (choices.<phase>.question, choices.<phase>.options.<n>, objects.<id>.name,
   targets.<id>, show.<state>, actions.<phase>).
 - Everything happens near the station that offers the job: use places of the station's own zone (the catalog gives
-  each place's distance to the stations). No empty trips of minutes. Moll 7 (zone terra2) has no places of its own yet:
-  its jobs happen around the station itself (moll7-* places and pads, the Cantimplora parked or passing by).
+  each place's distance to the stations). No empty trips of minutes. Around Moll 7 (zone terra2) there is a rock field to
+  hide in (moll7-rocks: edge, heart, far side), a buoy in front of the dock, a holding point, and two short routes for
+  movers or rings (moll7-lane, from the dock to the holding point; moll7-return, from the rocks to the dock).
 - Set "difficulty" (1–5) honestly: 1 a stroll, 2 easy, 3 needs attention, 4 hard, 5 for experts. A short job is 1–3.
+  Vary it: the board needs the whole range, not a row of 3s. What makes a job hard is what the player has to do well (more
+  patrols near the way, chasers, a tight but fair limit, a slow or towing ship, a fragile load), never something unclear
+  or down to luck. Hard is fine; impossible is not.
   Set "minutes" from the distances and the ships' speeds (speed, not turbo) plus the time of each wait or task.
 
 How the engine really behaves (the previous batch failed on these):
@@ -178,7 +183,11 @@ How the engine really behaves (the previous batch failed on these):
   shortcut) and never far away.
 - At most 2 attacking guards in a phase; no chasers attacking a ship that is towing. Patrol and watch guards are good.
 - The cable can't be let go: there is no key for it. A towed thing is dropped when a phase without «tow» begins, so end the towing phase on arrival («zone» plus «towing»), never with «not: {towing}».
-- Watch guards («attitude: watch») orbit you but never see you: they don't count for «hidden». To be seen («not: {hidden}»), use patrol or attacking guards.
+- Watch guards («attitude: watch») orbit you but never see you: they don't count for «hidden». To be seen («not: {hidden}»), use patrol or attacking guards. The sting doesn't touch them either («stunned» needs patrol or attacking guards).
+- Only the Cantimplora can be «parked». A slot's «ship» can only be the Cantimplora too: leave it out, each pilot has their own.
+- A mover starts again from the beginning of its route at each phase that has it: keep one trip in one phase («arrived»). It flies its ship's speed × throttle.
+- A job is not a sketch: each phase (but a choice) must last 15 s or more and the whole job 2–4 minutes flown straight, because of what there is to do (distance, rocks, points, a patrol, something that moves), not because of long waits (12 s at most standing still, and never two in a row).
+- The radio says one line at a time, max(3, 1 + 0.075 × characters) seconds each, and the next ones queue. If the phase ends before, the line comes late, over the next one. At most 2 short lines in an onEnd, and «at» times that leave room for them. A choice opens only when the radio is silent, with the ship standing still: keep what comes before it under 14 s.
 - Every promise in the texts must be enforced by the data: if an objective says "without being seen", the phase must
   check it (hidden, spotted, failWhen). If nothing checks "don't go fast" or "follow from afar", do not say it.
 - The summary on the board tells the job, not the twist: keep the surprise of the second half for the radio.
@@ -211,27 +220,47 @@ export interface DesignResult {
 }
 
 let system: string | null = null;
+/** El que sap el model: les regles, el vocabulari, el catàleg i els exemples (també per a scripts/retoca.ts). */
+export function systemPrompt(): string {
+  return (system ??= `${RULES}\n\n# Vocabulary (TypeScript types of the engine, with comments)\n\n${vocabulary()}\n\n# Catalog\n\n${catalog()}\n\n# Examples (real jobs)\n\n${examples()}`);
+}
 /** Els ids que ja s'ha quedat un altre disseny d'aquest procés (la tanda en fa uns quants alhora). */
 const claimed = new Set<string>();
 
 /** Treu el JSON de la resposta (del primer «{» a l'últim «}»). */
-function parseReply(raw: string): unknown {
+export function parseReply(raw: string): unknown {
   return JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+}
+
+/** Els títols que ja hi són (de les missions i dels esborranys, menys `except`), per no repetir-ne cap. */
+export function takenTitles(except?: string): Record<string, Set<string>> {
+  const titles: Record<string, Set<string>> = { ca: new Set(), en: new Set() };
+  for (const lang of ['ca', 'en']) {
+    const tab = lang === 'ca' ? ca : textTable(lang);
+    for (const [id] of [...jsons('missions'), ...jsons('daily')] as [string][]) { const tt = tab.get(`missions.${id}.title`); if (tt) titles[lang]!.add(tt.trim().toLowerCase()); }
+    for (const [id, d] of jsons('drafts') as [string, any][]) if (id !== except && d.text?.[lang]?.title) titles[lang]!.add(d.text[lang].title.trim().toLowerCase());
+  }
+  return titles;
+}
+
+/** Comprova un encàrrec acabat de fer: el validador i el que ha de ser un encàrrec de `station`. */
+export function checkDraft(data: any, station: string, titles: Record<string, Set<string>>): Problem[] {
+  const problems = [...checkMission(data.mission, world, { texts: data.text, needTexts: true, draft: true, titles }).problems];
+  const m = data.mission ?? {};
+  if (m.type !== 'job' || m.station !== station) problems.push({ level: 'error', text: `it must be a job ("type": "job") of station «${station}»` });
+  for (const e of [...(m.onEnd ?? []), ...(m.phases ?? []).flatMap((f: any) => f.onEnd ?? [])])
+    if (e?.give && (e.give.module || (e.give.merit ?? 0) > 1)) problems.push({ level: 'error', text: 'a job pays at most {"give": {"merit": 1}}, and no modules' });
+  if (!data.text?.ca || !data.text?.en) problems.push({ level: 'error', text: 'texts in Catalan ("ca") and English ("en") are both needed' });
+  return problems;
 }
 
 export async function design(request: string, opts: { station: string; ship?: string; log?: (s: string) => void }): Promise<DesignResult> {
   const log = opts.log ?? ((s: string) => console.log(s));
-  system ??= `${RULES}\n\n# Vocabulary (TypeScript types of the engine, with comments)\n\n${vocabulary()}\n\n# Catalog\n\n${catalog()}\n\n# Examples (real jobs)\n\n${examples()}`;
-  const taken = new Set([...jsons('missions'), ...jsons('simulator'), ...jsons('corners'), ...jsons('drafts')].map(([id]: [string]) => id));
+  const system = systemPrompt();
+  const taken = new Set([...jsons('missions'), ...jsons('daily'), ...jsons('simulator'), ...jsons('corners'), ...jsons('drafts')].map(([id]: [string]) => id));
   const notes = batchNotes();
   const ask = `Design one job for the board of station «${opts.station}»${opts.ship ? `, flown with the ${opts.ship}` : ''}.${request ? `\nRequest: ${request}` : '\nNo request: surprise me.'}${notes ? `\n\n${notes}` : ''}`;
-  // Els títols que ja hi són (de les missions i dels esborranys), per no repetir-ne cap.
-  const titles: Record<string, Set<string>> = { ca: new Set(), en: new Set() };
-  for (const lang of ['ca', 'en']) {
-    const tab = lang === 'ca' ? ca : textTable(lang);
-    for (const [id] of jsons('missions') as [string][]) { const tt = tab.get(`missions.${id}.title`); if (tt) titles[lang]!.add(tt.trim().toLowerCase()); }
-    for (const [, d] of jsons('drafts') as [string, any][]) if (d.text?.[lang]?.title) titles[lang]!.add(d.text[lang].title.trim().toLowerCase());
-  }
+  const titles = takenTitles();
   let cost = 0;
   let tries = 0;
   let last: { raw: string; data: any; problems: Problem[] } | null = null;
@@ -252,14 +281,8 @@ export async function design(request: string, opts: { station: string; ship?: st
       problems.push({ level: 'error', text: `the reply is not JSON: ${String(err)}` });
     }
     if (data) {
-      const r = checkMission(data.mission, world, { texts: data.text, needTexts: true, draft: true, titles });
-      problems.push(...r.problems);
-      const m = data.mission ?? {};
-      if (taken.has(m.id) || claimed.has(m.id)) problems.push({ level: 'error', text: `the id «${m.id}» is taken by a mission of the game` });
-      if (m.type !== 'job' || m.station !== opts.station) problems.push({ level: 'error', text: `it must be a job ("type": "job") of station «${opts.station}»` });
-      for (const e of [...(m.onEnd ?? []), ...(m.phases ?? []).flatMap((f: any) => f.onEnd ?? [])])
-        if (e?.give && (e.give.module || (e.give.merit ?? 0) > 1)) problems.push({ level: 'error', text: 'a job pays at most {"give": {"merit": 1}}, and no modules' });
-      if (!data.text?.ca || !data.text?.en) problems.push({ level: 'error', text: 'texts in Catalan ("ca") and English ("en") are both needed' });
+      problems.push(...checkDraft(data, opts.station, titles));
+      if (taken.has(data.mission?.id) || claimed.has(data.mission?.id)) problems.push({ level: 'error', text: `the id «${data.mission.id}» is taken by a mission of the game` });
     }
     last = { raw, data, problems };
     const errors = problems.filter((p) => p.level === 'error');

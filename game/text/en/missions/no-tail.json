@@ -1,0 +1,32 @@
+{
+  "title": "No Tail",
+  "tagline": "Two lanterns in front of the dock.",
+  "summary": "In front of Dock 7, two Kessel patrols write down every ship that goes near the Cantimplora. Today the Cantimplora makes a short stop at the holding point, and the Guild needs to pass her ten crates of air filters. Take them over in the Gull and pass them through her hose (10 seconds). These patrols don't shoot, but if they see you they write it down: better they don't.",
+  "objectives": {
+    "cross": "Take the filters to the Cantimplora, at the holding point. The patrols don't shoot, but if they see you they write it down",
+    "hose": "Dock with the Cantimplora's hose and stay there 10 seconds while the filters go across",
+    "run": "Get away from the Cantimplora and go to the edge of the Dock 7 rocks",
+    "vanish": "Cross the rocks to the far side. It only counts once no guard has seen you for 10 seconds",
+    "home": "Fly back through the rings to Dock 7 and land on pad 2"
+  },
+  "actions": {
+    "hose": "Passing the filters through the hose"
+  },
+  "radio": {
+    "moll-nt-call": "{callsign}, Dock 7 here. The Cantimplora is stopping at the holding point and she's short of filters. Bring the Gull.",
+    "moll-nt-hello": "Ten crates of filters in your hold. Kessel says the air is theirs, and whoever cleans it pays them.",
+    "iri-nt-patrols": "Two patrols in front of the dock. They don't shoot, but they note who goes to the Cantimplora. Take the long way round.",
+    "iri-nt-seen": "A lantern saw you. Nothing happens yet, but they've written it down.",
+    "vet-nt-nose": "Nose into the hose, and hold still. Ten seconds and we're off.",
+    "vet-nt-seen-hose": "They've seen you on the hose. You're in their notes now.",
+    "kessel-nt-hose": "Kessel S.A.: the Guild tanker has opened her hose. Identify the ship that was there.",
+    "iri-nt-rocks": "They want to know who you are. Go to the rocks and lose yourself.",
+    "vet-nt-tail": "If they saw you on the way out, there's a chaser behind you now, and that one does shoot. The rocks cut its view.",
+    "p5-nt-rocks": "Patrol 5. Checking the dock rocks. Lantern on.",
+    "iri-nt-heart": "If the lantern finds you, stop between two rocks and wait for it to swing away.",
+    "kessel-nt-lost": "Kessel S.A.: no ship in the rocks. Back to the door.",
+    "moll-nt-home": "Through the return rings, {callsign}. Land on 2 and look bored.",
+    "moll-nt-done": "Home, and empty. Out there they're still looking for whoever it was.",
+    "vet-nt-done": "Ten filters on the Cantimplora, and nobody paid to breathe today."
+  }
+}

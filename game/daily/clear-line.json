@@ -1,0 +1,202 @@
+{
+  "id": "clear-line",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "rovell",
+      "sis"
+    ]
+  },
+  "family": "tow",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 3,
+  "meet": "mule-start",
+  "call": [
+    "bru-cl-call"
+  ],
+  "presentation": {
+    "place": "depot",
+    "size": 40
+  },
+  "start": {
+    "place": "mule-start",
+    "facing": "rovell-path",
+    "radio": [
+      "bru-cl-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "beetle"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "depot",
+      "model": "depot",
+      "place": "rovell-path"
+    },
+    {
+      "id": "wreck",
+      "model": "lammergeier-wreck",
+      "place": "sis-signal"
+    }
+  ],
+  "respawn": "mule-start",
+  "phases": [
+    {
+      "id": "shove",
+      "tow": "depot",
+      "limit": {
+        "seconds": 75,
+        "radio": [
+          "bru-cl-late"
+        ]
+      },
+      "during": [
+        {
+          "at": 15,
+          "radio": [
+            "kessel-cl-own",
+            "bru-cl-report"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "deaf-capsule",
+            "who": "player"
+          },
+          {
+            "towing": "depot"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "control-cl-loose",
+            "bru-cl-gone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "race",
+      "tow": "wreck",
+      "movers": [
+        {
+          "id": "mule",
+          "ship": "mule",
+          "team": "junta",
+          "route": "mule-run",
+          "throttle": 0.3,
+          "pilot": "bru"
+        }
+      ],
+      "during": [
+        {
+          "at": 20,
+          "radio": [
+            "bru-cl-behind"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "time": 40
+              },
+              {
+                "not": {
+                  "state": "cleared"
+                }
+              }
+            ]
+          },
+          "radio": [
+            "bru-cl-close"
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "zone": "deaf-capsule",
+                "who": "player"
+              },
+              {
+                "towing": "wreck"
+              }
+            ]
+          },
+          "radio": [
+            "bru-cl-clear"
+          ],
+          "effects": [
+            {
+              "setState": {
+                "cleared": "yes"
+              }
+            }
+          ]
+        }
+      ],
+      "failWhen": {
+        "all": [
+          {
+            "time": 55
+          },
+          {
+            "not": {
+              "state": "cleared"
+            }
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "bru-cl-stop"
+        ],
+        "backTo": "race"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "arrived": "mule"
+          },
+          {
+            "state": "cleared"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "bru-cl-done",
+            "control-cl-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

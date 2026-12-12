@@ -1,0 +1,47 @@
+{
+  "title": "Set al moll",
+  "tagline": "Molta aigua, poc temps i una nau que no corre.",
+  "summary": "A Moll 7 ha rebentat la canonada de la reserva. Agafa la Tortuga i omple-la a la mànega de la Cantimplora, que està aparcada al punt d'espera. Després aboca l'aigua a tres dipòsits d'emergència que floten fora del moll, en l'ordre que vulguis. La Tortuga no cap a dins del moll. Plena, no passa de 35 m/s, i les bombes del moll només aguanten 180 segons. Si s'assequen abans, no hi ha paga.",
+  "objectives": {
+    "fill": "Ves al punt d'espera i acobla't a la mànega de la Cantimplora: 10 segons mentre t'omple els dipòsits",
+    "pour": "Aboca l'aigua als tres dipòsits de fora del moll (6 segons a cadascun, en l'ordre que vulguis) abans de 180 segons",
+    "plug": "Entra pel carril de les roques passant cada anell a menys de 30 m/s, i tapa la boca del moll durant 10 segons"
+  },
+  "objects": {
+    "depot-buoy": {
+      "name": "Dipòsit de la boia",
+      "phrase": "el dipòsit de la boia"
+    },
+    "depot-door": {
+      "name": "Dipòsit de la boca",
+      "phrase": "el dipòsit de la boca"
+    },
+    "depot-rocks": {
+      "name": "Dipòsit de les roques",
+      "phrase": "el dipòsit de les roques"
+    }
+  },
+  "actions": {
+    "fill": "La Cantimplora t'omple els dipòsits",
+    "pour": "Aboques aigua al dipòsit",
+    "plug": "Soldant el segell de la boca"
+  },
+  "radio": {
+    "moll-dd-call": "{callsign}, aquí Moll 7. Ha rebentat la canonada de la reserva i ens quedem sense aigua. Necessito la Tortuga, i la necessito ara.",
+    "moll-dd-hello": "La Cantimplora està aparcada al punt d'espera, plena fins dalt. Omple't a la mànega. I no t'acostis a la boca: la rebentada ens ha esquerdat el segell.",
+    "vet-dd-hose": "Una mànega no té pressa, encara que tu en tinguis. Acobla't i deixa-la fer.",
+    "moll-dd-full": "Plena! Hi ha tres dipòsits buits fora del moll. Les bombes aguanten 180 segons: compto des d'ara.",
+    "vet-dd-heavy": "Plena, no passa de 35 i el turbo no respon. Pensa l'ordre abans de girar.",
+    "moll-dd-buoy": "Dipòsit de la boia, ple. Els de la grua ja es poden rentar la cara.",
+    "moll-dd-door": "Dipòsit de la boca, ple. El cuiner diu que t'estima.",
+    "moll-dd-rocks": "Dipòsit de les roques, ple. Els motors ja es poden refredar.",
+    "moll-dd-hurry": "Trenta segons, {callsign}! Les bombes ja fan glops.",
+    "moll-dd-dry": "S'han assecat les bombes: avui no et puc pagar. Acaba igualment, que l'aigua ens fa falta.",
+    "moll-dd-seal": "Tots tres, plens! Però el segell de la boca xiula: perdem aire.",
+    "vet-dd-light": "Buida, la Tortuga és un tap. Entra pel carril de les roques, a menys de 30 per segon.",
+    "moll-dd-slow": "Així, recte i a poc a poc. Si ens envesteixes, el segell salta.",
+    "moll-dd-weld": "Ja hi ets: no et moguis, que soldem.",
+    "moll-dd-done": "Segell soldat i dipòsits plens. Avui la Tortuga ha fet de cantimplora i de tap.",
+    "iri-dd-done": "Una entrega enorme, lenta i amb pressa. Ningú no s'ho creurà."
+  }
+}

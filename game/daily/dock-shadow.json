@@ -1,0 +1,212 @@
+{
+  "id": "dock-shadow",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "sis"
+    ]
+  },
+  "family": "tow",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 3,
+  "meet": "moll7",
+  "call": [
+    "moll-ds-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "moll7-outside",
+    "facing": "moll7-wait",
+    "radio": [
+      "moll-ds-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "gull"
+    ],
+    "needs": [
+      "tow"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "wreck",
+      "model": "lammergeier-wreck",
+      "place": "moll7-wait"
+    }
+  ],
+  "respawn": "moll7-near",
+  "phases": [
+    {
+      "id": "reach",
+      "rings": "moll7-lane",
+      "tow": "wreck",
+      "during": [
+        {
+          "at": 3,
+          "radio": [
+            "juana-ds-hello"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "towing": "wreck"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "juana-ds-hooked"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hide",
+      "tow": "wreck",
+      "respawn": "moll7-wait",
+      "waves": [
+        {
+          "at": 10,
+          "ships": {
+            "guard": 2
+          },
+          "from": "moll7-rocks-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "moll-ds-kessel"
+          ],
+          "once": true
+        },
+        {
+          "at": 14,
+          "radio": [
+            "vet-ds-lights"
+          ],
+          "effects": [
+            {
+              "headlamp": false
+            }
+          ]
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "time": 13
+              },
+              {
+                "not": {
+                  "hidden": 1
+                }
+              }
+            ]
+          },
+          "radio": [
+            "vet-ds-seen"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "moll7-rocks-heart",
+            "who": "player"
+          },
+          {
+            "hidden": 12
+          },
+          {
+            "towing": "wreck"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "p3-ds-gone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "tow": "wreck",
+      "rings": "moll7-return",
+      "maxSpeed": 35,
+      "retreatAll": true,
+      "during": [
+        {
+          "at": 2,
+          "radio": [
+            "moll-ds-pad"
+          ],
+          "once": true
+        },
+        {
+          "at": 12,
+          "radio": [
+            "kessel-ds-claim"
+          ],
+          "once": true
+        },
+        {
+          "at": 22,
+          "radio": [
+            "juana-ds-ours"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "rings": "moll7-return"
+          },
+          {
+            "towing": "wreck"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "hide": "wreck"
+        },
+        {
+          "headlamp": true
+        },
+        {
+          "radio": [
+            "juana-ds-home",
+            "moll-ds-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

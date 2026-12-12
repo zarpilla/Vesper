@@ -1,0 +1,280 @@
+{
+  "id": "leech",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "sis"
+    ]
+  },
+  "family": "guns",
+  "length": "medium",
+  "minutes": [
+    3,
+    6
+  ],
+  "difficulty": 2,
+  "meet": "moll7",
+  "call": [
+    "moll-lc-call"
+  ],
+  "presentation": {
+    "place": "moll7-wait",
+    "size": 300
+  },
+  "start": {
+    "place": "moll7-mouth",
+    "facing": "moll7-wait",
+    "radio": [
+      "kessel-lc-claim",
+      "vet-lc-machine"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "gull"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "weapons": true,
+  "targets": [
+    {
+      "id": "leech-wait",
+      "place": "moll7-wait",
+      "hp": 200,
+      "model": "bomb",
+      "facing": "moll7"
+    },
+    {
+      "id": "leech-buoy",
+      "place": "moll7-buoy",
+      "hp": 200,
+      "model": "bomb",
+      "facing": "moll7",
+      "move": {
+        "amp": [
+          40,
+          8,
+          40
+        ],
+        "period": 10
+      }
+    },
+    {
+      "id": "leech-rocks-1",
+      "place": "moll7-rocks-far",
+      "hp": 200,
+      "model": "bomb",
+      "facing": "moll7",
+      "move": {
+        "amp": [
+          45,
+          12,
+          45
+        ],
+        "period": 16,
+        "phase": 0
+      }
+    },
+    {
+      "id": "leech-rocks-2",
+      "place": "moll7-rocks-far",
+      "hp": 200,
+      "model": "bomb",
+      "facing": "moll7",
+      "move": {
+        "amp": [
+          45,
+          12,
+          45
+        ],
+        "period": 16,
+        "phase": 0.5
+      }
+    }
+  ],
+  "respawn": "moll7-mouth",
+  "phases": [
+    {
+      "id": "wait",
+      "doneWhen": {
+        "destroyed": "leech-wait"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "moll-lc-one"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "around",
+      "during": [
+        {
+          "at": 7,
+          "radio": [
+            "vet-lc-rocks"
+          ],
+          "once": true
+        },
+        {
+          "at": 16,
+          "radio": [
+            "kessel-lc-warn"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "moll7-rocks-far",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-lc-pair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rocks",
+      "respawn": "moll7-rocks-far",
+      "doneWhen": {
+        "destroyed": "leech-rocks"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "moll-lc-two"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buoy",
+      "during": [
+        {
+          "at": 5,
+          "radio": [
+            "vet-lc-arm"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "destroyed": "leech-buoy"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "kessel-lc-damage",
+            "moll-lc-hide"
+          ]
+        }
+      ],
+      "respawn": "moll7-rocks-edge"
+    },
+    {
+      "id": "hide",
+      "respawn": "moll7-buoy",
+      "waves": [
+        {
+          "at": 3,
+          "ships": {
+            "guard": 2
+          },
+          "from": "moll7-rocks-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 13,
+          "radio": [
+            "ga-lc-look"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "moll7-rocks-heart",
+            "who": "player"
+          },
+          {
+            "hidden": 15
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-lc-follow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "respawn": "moll7-rocks-heart",
+      "waves": [
+        {
+          "at": 2,
+          "ships": {
+            "guard": 1
+          },
+          "from": "moll7-rocks-edge",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "vet-lc-dont"
+          ],
+          "once": true
+        },
+        {
+          "at": 15,
+          "radio": [
+            "gb-lc-watch"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "land": "moll7-pad2",
+        "speed": 4
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "ga-lc-nothing",
+            "moll-lc-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 1
+      }
+    }
+  ]
+}

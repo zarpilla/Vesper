@@ -1,0 +1,207 @@
+{
+  "id": "decoy",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "ferrum-beacon"
+    ]
+  },
+  "family": "decoy",
+  "length": "medium",
+  "minutes": [
+    3,
+    6
+  ],
+  "difficulty": 3,
+  "meet": "ferrum-beacon",
+  "call": [
+    "mar-fm-call"
+  ],
+  "presentation": {
+    "place": "limp-drop",
+    "size": 400
+  },
+  "start": {
+    "place": "ferrum-beacon-respawn",
+    "facing": "limp-drop",
+    "radio": [
+      "mar-fm-hello",
+      "iri-fm-ready"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "swift"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "ferrum-beacon-respawn",
+  "phases": [
+    {
+      "id": "light",
+      "action": "measure",
+      "doneWhen": {
+        "measure": "limp-drop",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-fm-lit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "respawn": "limp-drop",
+      "scan": "helix",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "ctl-ferrum-1",
+          "attitude": "patrol"
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "time": 15
+          },
+          {
+            "not": {
+              "hidden": 2
+            }
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "p3-fm-seen",
+            "kessel-fm-order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lose",
+      "retreatAll": true,
+      "respawn": "limp-drop",
+      "waves": [
+        {
+          "at": 5,
+          "ships": {
+            "guard": 2
+          },
+          "from": "ctl-ferrum-1",
+          "attitude": "attack"
+        }
+      ],
+      "during": [
+        {
+          "at": 11,
+          "radio": [
+            "mar-fm-twist"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "hidden": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-fm-lost"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lookout",
+      "retreatAll": true,
+      "action": "observe",
+      "during": [
+        {
+          "at": 10,
+          "radio": [
+            "iri-fm-out"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "vault-lookout",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-fm-clear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "respawn": "vault-lookout",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "ferrum-belt",
+          "attitude": "patrol"
+        }
+      ],
+      "doneWhen": {
+        "zone": "ferrum-approach",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-fm-inside"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "retreatAll": true,
+      "doneWhen": {
+        "land": "beacon-pad"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "iri-fm-done",
+            "mar-fm-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 1
+      }
+    }
+  ]
+}

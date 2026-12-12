@@ -1,0 +1,62 @@
+{
+  "title": "La tempesta de ponent",
+  "tagline": "Una tempesta, i algú que s'hi ha perdut.",
+  "summary": "S'ha girat tempesta a la banda de ponent del cinturó de Ferrum, i en Tomàs hi era a dins amb el Trencalòs. La ràdio no hi passa, però l'escàner sí: agafa el Corb marí, segueix el senyal, fes pujar en Tomàs a bord i remolca el Trencalòs fins a l'entrada del far. Compte: la Kessel hi té llanternes.",
+  "objectives": {
+    "search": "Busca el Trencalòs d'en Tomàs amb l'escàner i queda't al costat 12 segons mentre passa a la teva nau. Hi ha llanternes de la Kessel: si et veuen, donen l'alarma",
+    "choose": "Hi ha un pilot de la Kessel perdut a la tempesta. Decideix què en fas",
+    "rescue": "Busca la càpsula del pilot de la Kessel amb l'escàner i queda't al costat 12 segons mentre passa a la teva nau",
+    "home-a": "Torna al Trencalòs, enganxa'l (E) i remolca'l fins a l'entrada del far, a llevant. Dues llanternes hi fan voltes: si et veuen, donen l'alarma",
+    "lead": "Amb el llum encès, porta les guardes de la Kessel fins a la càpsula del seu pilot (segueix l'escàner) i queda't al costat 12 segons mentre el recullen. Et segueixen de prop, però no disparen",
+    "home-b": "Torna al Trencalòs, enganxa'l (E) i remolca'l fins a l'entrada del far, a llevant"
+  },
+  "objects": {
+    "wreck": {
+      "name": "El Trencalòs d'en Tomàs",
+      "phrase": "el Trencalòs"
+    },
+    "kpod": {
+      "name": "Càpsula del pilot de la Kessel",
+      "phrase": "la càpsula del pilot"
+    }
+  },
+  "choices": {
+    "choose": {
+      "question": "El pilot de la Kessel: què en fas?",
+      "options": [
+        "Anar-lo a buscar i portar-lo al far",
+        "Encendre el llum i guiar-hi la Kessel perquè el recullin"
+      ]
+    }
+  },
+  "actions": {
+    "search": "En Tomàs passa a la teva nau",
+    "rescue": "El pilot passa a la teva nau",
+    "lead": "La Kessel recull el seu pilot"
+  },
+  "radio": {
+    "mar-ws-call": "{callsign}, s'ha girat tempesta a ponent del cinturó, i en Tomàs hi era a dins amb el Trencalòs. Fa vint minuts que no el sento.",
+    "tomas-ws-static": "...Far... aquí en Tomàs... no veig res... el motor ha...",
+    "mar-ws-hello": "La tempesta es menja la ràdio, no l'escàner: segueix les barres. I compte amb les llanternes de la Kessel.",
+    "tomas-ws-knock": "...roques que piquen al casc... soc vora un roc gros com un campanar...",
+    "tomas-ws-found": "Un llum! Ja passo. I no era sol: un pilot de la Kessel ha caigut vora la vàlvula vella.",
+    "tomas-ws-fetch": "Doncs anem-hi primer: a ell se li acaba l'aire, al Trencalòs no. L'escàner el trobarà.",
+    "tomas-ws-warn": "Si els cridem, es pensaran que és un parany. Llum encès: que ens vegin i que ens segueixin.",
+    "mar-ws-patrol": "Les llanternes han trobat el Trencalòs i hi fan voltes: es pensen que és el del seu pilot.",
+    "gb-ws-hello": "No dispareu! No porto res. No m'ho puc creure, que vingui algú.",
+    "gb-ws-aboard": "La Confraria? Vaja. D'acord. Gràcies.",
+    "tomas-ws-back": "Ara, el meu Trencalòs.",
+    "mar-ws-lanterns": "Dues llanternes ronden vora el Trencalòs. Si et veuen amb el seu pilot a bord, alarma: enganxa'l i passa'ls lluny.",
+    "gb-ws-own": "Són dels meus. Si donen l'alarma, dispararan abans de preguntar. Jo també ho feia.",
+    "tomas-ws-hook": "L'has enganxat! Amb compte, que és vell com jo.",
+    "mar-ws-done-a": "Dos pilots i un Trencalòs, i cap forat al casc. Bona feina.",
+    "p3-ws-light": "Patrulla 3. Una nau de la Confraria, amb el llum encès. No fuig. On va?",
+    "p5-ws-follow": "Segueix-la. Si és un parany, ja ho veurem.",
+    "p5-ws-check": "Hi ha una càpsula nostra! Patrulla 3, recull-la. Tu, vigila la Confraria.",
+    "p3-ws-found": "El tenim. Viu. ...Confraria: avui no us hem vist. Fora d'aquí.",
+    "tomas-ws-breathe": "Llum apagat. Ara, el meu Trencalòs.",
+    "mar-ws-home": "Ja et veig des del far. Porta'l a l'entrada: la sopa és calenta.",
+    "mar-ws-done-b": "La Kessel té el seu pilot, i jo el meu. Avui la tempesta no s'ha quedat res.",
+    "tomas-ws-done": "Et dec la vida. I el Trencalòs, també."
+  }
+}

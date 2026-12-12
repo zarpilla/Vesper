@@ -1,0 +1,38 @@
+{
+  "title": "Sangoneres",
+  "tagline": "Alguna cosa xucla l'aire del moll.",
+  "summary": "Moll 7 perd aire, i no és cap esquerda: la Kessel ha posat bombes de xuclar al voltant del moll, al punt d'espera, a la boia i a l'altra banda de les roques. Diu que l'aire que s'escapa és seu. Agafa la Bessona i rebenta-les amb els canons: són màquines, no hi ha ningú a dins. Després, torna i aterra a la plataforma 2.",
+  "objectives": {
+    "wait": "Rebenta la bomba de la Kessel del punt d'espera",
+    "buoy": "Rebenta la bomba de la boia: gira penjada de la cadena",
+    "around": "Fes la volta fins a l'altra banda de les roques: les roques paren els trets",
+    "rocks": "Rebenta les dues bombes que donen voltes a l'altra banda de les roques",
+    "hide": "Arriben inspectors: fica't al cor de les roques i que ningú no et vegi durant 15 segons",
+    "home": "Torna al moll amb l'inspector al costat i aterra a la plataforma 2 a menys de 4 m/s"
+  },
+  "targets": {
+    "leech-wait": "Bomba del punt d'espera",
+    "leech-buoy": "Bomba de la boia",
+    "leech-rocks-1": "Bomba de les roques",
+    "leech-rocks-2": "Segona bomba de les roques"
+  },
+  "radio": {
+    "moll-lc-call": "{callsign}, aquí Moll 7. Perdem aire des d'ahir: la Kessel ens ha posat bombes de xuclar al voltant. Vine amb la Bessona.",
+    "kessel-lc-claim": "Kessel S.A. informa: l'aire que surt d'una estació és aire lliure, i l'aire lliure és de la Kessel.",
+    "vet-lc-machine": "Són màquines, no hi ha ningú a dins. Avui sí: dispara.",
+    "moll-lc-one": "Una menys! N'hi ha més a l'altra banda de les roques.",
+    "vet-lc-arm": "La de la boia gira penjada de la cadena. No l'encalcis: espera que torni.",
+    "moll-lc-two": "Ja en van tres! L'última és a la boia.",
+    "vet-lc-rocks": "Les roques paren els trets: des d'aquí no hi arribaràs. Fes la volta.",
+    "kessel-lc-warn": "Kessel S.A. recorda que malmetre un equip de recollida és un delicte contra la propietat.",
+    "vet-lc-pair": "No n'hi ha una: n'hi ha dues, donant voltes!",
+    "kessel-lc-damage": "Kessel S.A. ha detectat danys en quatre equips. Enviem inspectors.",
+    "moll-lc-hide": "Ja venen! Torna a les roques, fica't al cor i no et moguis.",
+    "ga-lc-look": "Inspecció de la Kessel. Qui ha rebentat les bombes?",
+    "vet-lc-follow": "Se'n van. Tots menys un, que se't posa al costat. Ara, a casa.",
+    "vet-lc-dont": "No el toquis: hi ha algú a dins, i nosaltres no disparem primer.",
+    "gb-lc-watch": "Una Bessona del moll que torna de les roques. Que aterri, i ja veurem.",
+    "ga-lc-nothing": "Res: una Bessona que torna d'una volta. Seran meteorits.",
+    "moll-lc-done": "Ja respirem bé. La Kessel diu que han estat meteorits. Nosaltres també."
+  }
+}

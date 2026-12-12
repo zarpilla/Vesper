@@ -1,0 +1,227 @@
+{
+  "id": "checkpoint",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "sis"
+    ]
+  },
+  "family": "sting",
+  "length": "medium",
+  "minutes": [
+    4,
+    7
+  ],
+  "difficulty": 4,
+  "meet": "moll7",
+  "call": [
+    "moll-pf-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "moll7-mouth",
+    "facing": "moll7-rocks",
+    "radio": [
+      "tomas-pf-hello",
+      "vet-pf-sting"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "wasp"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "moll7-outside",
+  "phases": [
+    {
+      "id": "out",
+      "doneWhen": {
+        "zone": "moll7-rocks-far",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-pf-there"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sting",
+      "respawn": "moll7-rocks-edge",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "moll7-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "ga-pf-stop"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "stunned": 1
+          },
+          "radio": [
+            "vet-pf-one"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "stunned": 2
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-pf-quiet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "rings": "moll7-return",
+      "during": [
+        {
+          "at": 7,
+          "radio": [
+            "moll-pf-relief"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "rings": "moll7-return"
+          },
+          {
+            "zone": "moll7-mouth",
+            "who": "player"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "tomas-pf-go"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lane",
+      "respawn": "moll7-mouth",
+      "movers": [
+        {
+          "id": "tortoise",
+          "ship": "tortoise",
+          "team": "junta",
+          "route": "moll7-lane",
+          "throttle": 0.3,
+          "pilot": "tomas"
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "moll7-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "vet-pf-lure"
+          ],
+          "once": true
+        },
+        {
+          "at": 12,
+          "radio": [
+            "gb-pf-relief"
+          ],
+          "once": true
+        },
+        {
+          "at": 30,
+          "radio": [
+            "tomas-pf-half"
+          ],
+          "once": true
+        },
+        {
+          "at": 48,
+          "radio": [
+            "tomas-pf-almost"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "spotted": "tortoise"
+      },
+      "onFail": {
+        "radio": [
+          "tomas-pf-seen",
+          "vet-pf-again"
+        ],
+        "backTo": "lane"
+      },
+      "doneWhen": {
+        "arrived": "tortoise"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "tomas-pf-out"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "retreatAll": true,
+      "doneWhen": {
+        "land": "moll7-pad2"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "moll-pf-done",
+            "vet-pf-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

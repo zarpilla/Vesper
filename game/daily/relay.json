@@ -1,0 +1,156 @@
+{
+  "id": "relay",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "sis"
+    ]
+  },
+  "family": "water",
+  "length": "short",
+  "minutes": [
+    2,
+    3
+  ],
+  "difficulty": 3,
+  "meet": "ferrum-beacon",
+  "call": [
+    "mar-rl-call"
+  ],
+  "presentation": {
+    "place": "cantimplora",
+    "size": 450
+  },
+  "start": {
+    "place": "ferrum-beacon-respawn",
+    "facing": "cantimplora",
+    "radio": [
+      "tomas-rl-hello",
+      "vet-rl-tip"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "swift"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "parked": [
+    {
+      "ship": "cantimplora",
+      "place": "cantimplora",
+      "facing": "ferrum-beacon",
+      "flight": {
+        "speed": 30,
+        "radius": 220
+      }
+    }
+  ],
+  "respawn": "ferrum-beacon-respawn",
+  "phases": [
+    {
+      "id": "catch",
+      "during": [
+        {
+          "at": 45,
+          "radio": [
+            "tomas-rl-wait"
+          ],
+          "once": true
+        },
+        {
+          "at": 75,
+          "radio": [
+            "vet-rl-brake"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 6
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "tomas-rl-passed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deliver",
+      "doneWhen": {
+        "land": "beacon-pad"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-rl-open",
+            "mar-rl-reply",
+            "tomas-rl-lap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "respawn": "ferrum-beacon-respawn",
+      "limit": {
+        "seconds": 70,
+        "radio": [
+          "tomas-rl-late"
+        ]
+      },
+      "waves": [
+        {
+          "at": 5,
+          "ships": {
+            "guard": 2
+          },
+          "from": "lost-tank",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 7,
+          "radio": [
+            "vet-rl-watch"
+          ],
+          "once": true
+        },
+        {
+          "at": 20,
+          "radio": [
+            "ga-rl-look"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 6
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "tomas-rl-done",
+            "mar-rl-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

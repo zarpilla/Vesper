@@ -1,0 +1,241 @@
+{
+  "id": "staged-fault",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "sting"
+    ]
+  },
+  "family": "sting",
+  "length": "medium",
+  "minutes": [
+    3,
+    6
+  ],
+  "difficulty": 3,
+  "meet": "moll7",
+  "call": [
+    "moll-sf-call"
+  ],
+  "presentation": {
+    "place": "moll7-rocks",
+    "size": 800
+  },
+  "start": {
+    "place": "moll7-outside",
+    "facing": "moll7-wait",
+    "radio": [
+      "moll-sf-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "wasp"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "moll7-near",
+  "phases": [
+    {
+      "id": "out",
+      "rings": "moll7-lane",
+      "maxSpeed": 50,
+      "doneWhen": {
+        "rings": "moll7-lane"
+      }
+    },
+    {
+      "id": "sting",
+      "respawn": "moll7-rocks-edge",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 1
+          },
+          "from": "moll7-rocks-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 2,
+          "radio": [
+            "p5-sf-hello"
+          ],
+          "once": true
+        },
+        {
+          "at": 12,
+          "radio": [
+            "vet-sf-hint"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "stunned": 1
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "p5-sf-stung"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tug",
+      "retreatAll": true,
+      "respawn": "moll7-rocks-edge",
+      "movers": [
+        {
+          "id": "tug",
+          "ship": "mule",
+          "team": "junta",
+          "route": "moll7-return",
+          "throttle": 0.28,
+          "pilot": "tomas"
+        }
+      ],
+      "waves": [
+        {
+          "at": 8,
+          "ships": {
+            "guard": 2
+          },
+          "from": "moll7-near",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 3,
+          "radio": [
+            "moll-sf-lanterns"
+          ],
+          "once": true
+        },
+        {
+          "at": 12,
+          "radio": [
+            "tomas-sf-hook"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "spotted": "tug"
+      },
+      "onFail": {
+        "radio": [
+          "tomas-sf-seen",
+          "vet-sf-again"
+        ],
+        "backTo": "tug"
+      },
+      "doneWhen": {
+        "arrived": "tug"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "tomas-sf-in"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transponder",
+      "retreatAll": true,
+      "respawn": "moll7-near",
+      "scan": "moll7-rocks-heart",
+      "action": "measure",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "moll7-rocks-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 4,
+          "radio": [
+            "p5-sf-transponder"
+          ],
+          "once": true
+        },
+        {
+          "at": 14,
+          "radio": [
+            "p3-sf-rocks"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "moll7-rocks-heart",
+            "seconds": 6
+          },
+          {
+            "hidden": 6
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-sf-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "during": [
+        {
+          "at": 4,
+          "radio": [
+            "p3-sf-leave"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "land": "moll7-pad1"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "p5-sf-done",
+            "moll-sf-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 1
+      }
+    }
+  ]
+}

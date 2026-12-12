@@ -1,0 +1,251 @@
+{
+  "id": "first-solo",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "four-years"
+    ]
+  },
+  "family": "people",
+  "length": "medium",
+  "minutes": [
+    4,
+    7
+  ],
+  "difficulty": 2,
+  "meet": "moll7",
+  "call": [
+    "moll-mt-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "moll7-outside",
+    "facing": "moll7-wait",
+    "radio": [
+      "moll-mt-hello",
+      "tomas-mt-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "gull"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "moll7-outside",
+  "phases": [
+    {
+      "id": "lane",
+      "rings": "moll7-lane",
+      "maxSpeed": 40,
+      "action": "observe",
+      "movers": [
+        {
+          "id": "tomas",
+          "ship": "gull",
+          "team": "junta",
+          "route": "moll7-lane",
+          "throttle": 0.4,
+          "pilot": "tomas"
+        }
+      ],
+      "during": [
+        {
+          "at": 16,
+          "radio": [
+            "vet-mt-limit"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "zone": "moll7-wait",
+            "who": "player"
+          },
+          "radio": [
+            "tomas-mt-wait"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "rings": "moll7-lane"
+          },
+          {
+            "measure": "moll7-wait",
+            "seconds": 10
+          },
+          {
+            "arrived": "tomas"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "moll-mt-lane-done",
+            "vet-mt-rocks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "around",
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "tomas-mt-far"
+          ],
+          "once": true
+        },
+        {
+          "at": 24,
+          "radio": [
+            "vet-mt-around"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "moll7-rocks-far",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-mt-heart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heart",
+      "action": "observe",
+      "respawn": "moll7-rocks-far",
+      "during": [
+        {
+          "when": {
+            "measure": "moll7-rocks-heart",
+            "seconds": 2
+          },
+          "radio": [
+            "vet-mt-cough"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "moll7-rocks-heart",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "moll-mt-cough",
+            "tomas-mt-lead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limp",
+      "rings": "moll7-return",
+      "breakdown": {
+        "maxSpeed": 20
+      },
+      "respawn": "moll7-rocks-edge",
+      "movers": [
+        {
+          "id": "tomas",
+          "ship": "gull",
+          "team": "junta",
+          "route": "moll7-return",
+          "throttle": 0.18,
+          "pilot": "tomas"
+        }
+      ],
+      "during": [
+        {
+          "at": 13,
+          "radio": [
+            "tomas-mt-light"
+          ],
+          "once": true
+        },
+        {
+          "at": 26,
+          "radio": [
+            "tomas-mt-tortoise"
+          ],
+          "once": true
+        },
+        {
+          "at": 38,
+          "radio": [
+            "vet-mt-easy"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "rings": "moll7-return"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "tomas-mt-pad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "breakdown": {
+        "maxSpeed": 20
+      },
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "tomas-mt-manual"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "land": "moll7-pad1",
+        "speed": 4
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "tomas-mt-done",
+            "vet-mt-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 1
+      }
+    }
+  ]
+}

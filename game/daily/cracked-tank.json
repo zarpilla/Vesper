@@ -1,0 +1,238 @@
+{
+  "id": "cracked-tank",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "rovell"
+    ]
+  },
+  "family": "water",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 1,
+  "meet": "station",
+  "call": [
+    "control-ct-call"
+  ],
+  "presentation": {
+    "place": "tank",
+    "size": 60
+  },
+  "start": {
+    "place": "station-outside",
+    "facing": "sis-guards",
+    "radio": [
+      "control-ct-hello",
+      "vet-ct-ice"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "mule"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "tank",
+      "model": "tank",
+      "place": "sis-guards"
+    }
+  ],
+  "parked": [
+    {
+      "ship": "cantimplora",
+      "place": "tank-path",
+      "facing": "station"
+    }
+  ],
+  "respawn": "station-outside",
+  "phases": [
+    {
+      "id": "fill",
+      "action": "fill",
+      "doneWhen": {
+        "measure": "tank",
+        "seconds": 12
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-ct-full"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carry",
+      "action": "pour",
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "kessel-ct-vapour",
+            "vet-ct-vapour"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 6
+      },
+      "onEnd": [
+        {
+          "setState": {
+            "water": "12 t"
+          }
+        },
+        {
+          "radio": [
+            "iri-ct-thanks",
+            "control-ct-crack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refill",
+      "action": "fill",
+      "respawn": "rovell-path",
+      "waves": [
+        {
+          "at": 3,
+          "ships": {
+            "siphon": 2
+          },
+          "from": "rovell-plug",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 16,
+          "radio": [
+            "ga-ct-orders",
+            "gb-ct-ice"
+          ],
+          "once": true
+        },
+        {
+          "at": 40,
+          "radio": [
+            "control-ct-ten"
+          ],
+          "effects": [
+            {
+              "setState": {
+                "water": "10 t"
+              }
+            }
+          ],
+          "once": true
+        },
+        {
+          "at": 60,
+          "radio": [
+            "control-ct-eight"
+          ],
+          "effects": [
+            {
+              "setState": {
+                "water": "8 t"
+              }
+            }
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "tank",
+        "seconds": 12
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-ct-go"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "during": [
+        {
+          "at": 5,
+          "radio": [
+            "gb-ct-empty"
+          ],
+          "once": true
+        },
+        {
+          "at": 11,
+          "when": {
+            "state": "water",
+            "is": "12 t"
+          },
+          "radio": [
+            "control-ct-all"
+          ],
+          "once": true
+        },
+        {
+          "at": 11,
+          "when": {
+            "state": "water",
+            "is": "10 t"
+          },
+          "radio": [
+            "control-ct-most"
+          ],
+          "once": true
+        },
+        {
+          "at": 11,
+          "when": {
+            "state": "water",
+            "is": "8 t"
+          },
+          "radio": [
+            "control-ct-some"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "land": "station-pad1"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "control-ct-landed",
+            "vet-ct-end"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [],
+  "show": [
+    {
+      "state": "water"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "title": "A Hundred Seconds",
+  "tagline": "Three pods, little air and a patrol on its way.",
+  "summary": "Three miners' pods are working the belt, right next to Rust, and a Kessel patrol gets there in 100 seconds. They have air enough to dig, but not to come back. Take the Stork and pass air to all three (8 seconds each, in any order) so they leave before the lanterns arrive.",
+  "objectives": {
+    "fill": "Pass air to the three pods, 8 seconds each, in any order. The patrol arrives at 100 seconds",
+    "last": "Go and find Anselm at the old shaft and pass him air for 8 seconds. If the lanterns see you, hide until they've lost sight of you for 10 seconds",
+    "home": "Go back to Rust and land on pad 1"
+  },
+  "objects": {
+    "cap3": {
+      "name": "Pod 3",
+      "phrase": "Pod 3"
+    },
+    "cap4": {
+      "name": "Pod 4",
+      "phrase": "Pod 4"
+    },
+    "cap5": {
+      "name": "Pod 5",
+      "phrase": "Pod 5"
+    },
+    "anselm-pod": {
+      "name": "Anselm's pod",
+      "phrase": "Anselm's pod"
+    }
+  },
+  "actions": {
+    "fill": "The Stork passes air to the pod",
+    "last": "The Stork passes air to Anselm"
+  },
+  "radio": {
+    "control-ev-call": "Rust to {callsign}: three miners' pods in the belt, right on our doorstep, and a Kessel patrol heading their way. I need the Stork, now.",
+    "control-ev-hello": "They've got air to dig, not to come home. Eight seconds of air each and they're off. The patrol, in 100 seconds.",
+    "vet-ev-order": "If they're found without air, they get «rescued»: Kessel air and a debt for life. You pick the order: plan your route before you set off.",
+    "miner-ev-cap3": "Air in Three! Engines on, but we don't leave alone: a pod on its own is a target. We go together.",
+    "miner-ev-cap4": "Four's breathing. Says they'll wait for you.",
+    "miner-ev-cap5": "Five, full! Well, full... enough.",
+    "control-ev-60": "Sixty seconds.",
+    "control-ev-30": "Thirty.",
+    "control-ev-10": "Ten! I can see the lanterns.",
+    "control-ev-late": "Too late: the patrol went right over them and the miners went back down the shaft, on what little air they had. It's moved on; the next one comes in 100 seconds.",
+    "vet-ev-again": "Again. Before you start, look where each one is and don't double back.",
+    "miner-ev-go": "All three ready. To Rust, single file, lights off!",
+    "miner-ev-missing": "Wait. Where's Anselm? ...He went back to the old shaft for his father's pick. And his pod hasn't got air even for the radio.",
+    "control-ev-here": "Rust to {callsign}: the patrol's here. Two lanterns circling between you and the old shaft.",
+    "p3-ev-chat": "Patrol 3. They told us there were miners here. There's nobody here.",
+    "p5-ev-chat": "Then we circle till there are. The bridge wants air, and miners carry it.",
+    "vet-ev-hint": "Watch where the lanterns point and go where they don't. Rocks block them.",
+    "vet-ev-found": "He's breathing. He was knocking on the glass with the pick, stubborn old thing. He can fly now: he's heading home after the others.",
+    "miner-ev-anselm": "Anselm! You wait till you get here, I'll tell you what I think.",
+    "control-ev-gone": "The lanterns are heading for the mine. They won't find anyone. Come home.",
+    "miner-ev-thanks": "All four inside, pick included. Dinner's at Rust tonight, and you're paying, Anselm.",
+    "control-ev-done": "Pods inside and counted. Let the Kessel count rocks."
+  }
+}

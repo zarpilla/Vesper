@@ -1,5 +1,15 @@
 {
-  "_": "Terra-2: el Moll 7, la base, on comença tot.",
+  "_": "Terra-2: el Moll 7, la base, on comença tot. Davant de la boca, la boia i el punt d'espera; a l'esquerra, un camp de roques (per als encàrrecs del moll), apartat del camí cap als altres llocs.",
+  "places": {
+    "moll7-rocks": { "pos": [3460, 3130, 13870], "radius": 300 },
+    "moll7-rocks-edge": { "pos": [3790, 3120, 13850], "radius": 50 },
+    "moll7-rocks-heart": { "pos": [3440, 3110, 13860], "radius": 40 },
+    "moll7-rocks-far": { "pos": [3120, 3150, 13900], "radius": 50 },
+    "moll7-rocks-guards": { "pos": [3420, 3260, 13400], "radius": 130 },
+    "moll7-wait": { "pos": [5220, 3130, 13470], "radius": 70 },
+    "moll7-buoy": { "pos": [4420, 3060, 13100], "radius": 60 },
+    "moll7-guards": { "pos": [4900, 3180, 12980], "radius": 130 }
+  },
   "models": [
     {
       "type": "station",
@@ -8,6 +18,26 @@
       "from": "terra2",
       "offset": [-649.097, -432.732, -2163.658],
       "faces": [0, null, 0]
+    }
+  ],
+  "routes": [
+    { "id": "moll7-lane", "points": [[4445, 3096, 13960], [4500, 3100, 13800], [4640, 3110, 13670], [4810, 3120, 13580], [5010, 3130, 13520], [5220, 3130, 13470]] },
+    { "id": "moll7-return", "points": [[3880, 3120, 13830], [4060, 3110, 13790], [4240, 3100, 13820], [4370, 3096, 13890], [4441, 3096, 13980]] }
+  ],
+  "rocks": [
+    {
+      "type": "cluster",
+      "count": 46,
+      "place": "moll7-rocks",
+      "flatten": 0.55,
+      "seed": 70707,
+      "avoid": [
+        { "place": "moll7-rocks-edge", "r": 80 },
+        { "place": "moll7-rocks-heart", "r": 70 },
+        { "place": "moll7-rocks-far", "r": 80 }
+      ],
+      "big": { "chance": 0.35, "min": 20, "range": 20 },
+      "small": { "min": 6, "range": 12 }
     }
   ]
 }

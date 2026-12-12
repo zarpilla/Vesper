@@ -1,0 +1,314 @@
+{
+  "id": "mute-pipe",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "sis"
+    ]
+  },
+  "family": "repair",
+  "length": "medium",
+  "minutes": [
+    3,
+    6
+  ],
+  "difficulty": 3,
+  "meet": "ferrum-beacon",
+  "call": [
+    "mar-mp-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "ferrum-beacon-respawn",
+    "facing": "limp-drop",
+    "radio": [
+      "mar-mp-hello",
+      "vet-mp-wrench"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "cormorant"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "parked": [
+    {
+      "ship": "cantimplora",
+      "place": "pump-part",
+      "facing": "ferrum-beacon"
+    }
+  ],
+  "respawn": "ferrum-beacon-respawn",
+  "phases": [
+    {
+      "id": "far",
+      "action": "valve",
+      "doneWhen": {
+        "measure": "limp-drop",
+        "seconds": 6
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-mp-dry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "action": "valve",
+      "during": [
+        {
+          "at": 7,
+          "radio": [
+            "mar-mp-pipe"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "zone": "old-cistern",
+            "who": "player"
+          },
+          "radio": [
+            "vet-mp-stuck"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "old-cistern",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-mp-cloud",
+            "mar-mp-lanterns"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "choice": {
+        "options": [
+          {
+            "setState": {
+              "pipe": "found"
+            },
+            "radio": [
+              "mar-mp-fill"
+            ],
+            "goTo": "fill"
+          },
+          {
+            "setState": {
+              "pipe": "secret"
+            },
+            "radio": [
+              "mar-mp-close"
+            ],
+            "goTo": "seal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fill",
+      "action": "fill",
+      "respawn": "old-cistern",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 1
+          },
+          "from": "helix",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 7,
+          "radio": [
+            "vet-mp-watch"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "zone": "limp-drop",
+            "who": "player"
+          },
+          "radio": [
+            "p5-mp-water"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "limp-drop",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-mp-full",
+            "mar-mp-run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "respawn": "limp-drop",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 1
+          },
+          "from": "corner-needle",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "iri-mp-hose"
+          ],
+          "once": true
+        }
+      ],
+      "limit": {
+        "seconds": 120,
+        "radio": [
+          "mar-mp-late"
+        ]
+      },
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 3
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "mar-mp-water"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seal",
+      "action": "valve",
+      "respawn": "old-cistern",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 1
+          },
+          "from": "corner-needle",
+          "attitude": "patrol"
+        },
+        {
+          "at": 0,
+          "ships": {
+            "guard": 1
+          },
+          "from": "helix",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "vet-mp-needle"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "zone": "limp-drop",
+            "who": "player"
+          },
+          "radio": [
+            "vet-mp-turn"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "all": [
+          {
+            "time": 5
+          },
+          {
+            "not": {
+              "hidden": 3
+            }
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "vet-mp-seen"
+        ],
+        "backTo": "seal"
+      },
+      "doneWhen": {
+        "measure": "limp-drop",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-mp-sealed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "p3-mp-comet"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "land": "beacon-pad"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "mar-mp-secret"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

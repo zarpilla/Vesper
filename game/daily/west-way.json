@@ -1,0 +1,250 @@
+{
+  "id": "west-way",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "rovell",
+      "sis"
+    ]
+  },
+  "family": "courier",
+  "length": "medium",
+  "minutes": [
+    4,
+    7
+  ],
+  "difficulty": 3,
+  "meet": "station",
+  "call": [
+    "bru-wp-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "station-outside",
+    "facing": "station-pad2",
+    "radio": [
+      "bru-wp-hello",
+      "control-wp-lanterns"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "mule"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "mule-start",
+  "phases": [
+    {
+      "id": "load",
+      "action": "load",
+      "doneWhen": {
+        "all": [
+          {
+            "land": "station-pad2"
+          },
+          {
+            "measure": "station-pad2",
+            "seconds": 6
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "bru-wp-loaded"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "west",
+      "respawn": "mule-start",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "mule-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 15,
+          "radio": [
+            "vet-wp-wide"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "deaf-capsule",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "bru-wp-pass"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rocks",
+      "respawn": "deaf-capsule",
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "vet-wp-rocks"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "mule-end",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-wp-arrived"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unload",
+      "action": "unload",
+      "retreatAll": true,
+      "during": [
+        {
+          "at": 2,
+          "radio": [
+            "control-wp-moving"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "mule-end",
+        "seconds": 6
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "bru-wp-flip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "rings": "mule-back",
+      "respawn": "mule-end",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "tank-path",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "vet-wp-back"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "rings": "mule-back"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "bru-wp-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reload",
+      "action": "load",
+      "doneWhen": {
+        "all": [
+          {
+            "land": "station-pad2"
+          },
+          {
+            "measure": "station-pad2",
+            "seconds": 6
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "bru-wp-reloaded"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usual",
+      "rings": "mule-run",
+      "respawn": "mule-start",
+      "limit": {
+        "seconds": 40,
+        "radio": [
+          "bru-wp-late"
+        ]
+      },
+      "doneWhen": {
+        "rings": "mule-run"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-wp-last"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drop",
+      "action": "unload",
+      "doneWhen": {
+        "measure": "mule-end",
+        "seconds": 6
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "mar-wp-done",
+            "bru-wp-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

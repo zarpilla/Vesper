@@ -1,0 +1,290 @@
+{
+  "id": "no-tail",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "sis"
+    ]
+  },
+  "family": "stealth",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 3,
+  "meet": "moll7",
+  "call": [
+    "moll-nt-call"
+  ],
+  "presentation": {
+    "place": "moll7-wait",
+    "size": 900
+  },
+  "start": {
+    "place": "moll7-outside",
+    "facing": "moll7-wait",
+    "radio": [
+      "moll-nt-hello",
+      "iri-nt-patrols"
+    ],
+    "effects": [
+      {
+        "setState": {
+          "seen": "no"
+        }
+      }
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "gull"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "parked": [
+    {
+      "ship": "cantimplora",
+      "place": "moll7-wait",
+      "facing": "moll7",
+      "near": "moll7-cantimplora"
+    }
+  ],
+  "respawn": "moll7-outside",
+  "phases": [
+    {
+      "id": "cross",
+      "rings": "moll7-lane",
+      "respawn": "moll7-outside",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 1
+          },
+          "from": "moll7-guards",
+          "attitude": "patrol"
+        },
+        {
+          "at": 0,
+          "ships": {
+            "guard": 1
+          },
+          "from": "moll7-buoy",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "when": {
+            "all": [
+              {
+                "time": 3
+              },
+              {
+                "not": {
+                  "hidden": 1
+                }
+              },
+              {
+                "state": "seen",
+                "is": "no"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "setState": {
+                "seen": "yes"
+              }
+            }
+          ],
+          "radio": [
+            "iri-nt-seen"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "zone": "moll7-wait",
+        "who": "player"
+      }
+    },
+    {
+      "id": "hose",
+      "action": "unload",
+      "during": [
+        {
+          "at": 4,
+          "radio": [
+            "vet-nt-nose"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "time": 3
+              },
+              {
+                "not": {
+                  "hidden": 1
+                }
+              },
+              {
+                "state": "seen",
+                "is": "no"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "setState": {
+                "seen": "yes"
+              }
+            }
+          ],
+          "radio": [
+            "vet-nt-seen-hose"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "kessel-nt-hose",
+            "iri-nt-rocks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "retreatAll": true,
+      "respawn": "moll7-cantimplora",
+      "waves": [
+        {
+          "at": 3,
+          "ships": {
+            "guard-chaser": 1
+          },
+          "from": "moll7-guards",
+          "attitude": "attack",
+          "when": {
+            "state": "seen",
+            "is": "yes"
+          }
+        }
+      ],
+      "during": [
+        {
+          "at": 15,
+          "radio": [
+            "vet-nt-tail"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "moll7-rocks-edge",
+        "who": "player"
+      }
+    },
+    {
+      "id": "vanish",
+      "respawn": "moll7-rocks-edge",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 1
+          },
+          "from": "moll7-rocks-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 2,
+          "radio": [
+            "p5-nt-rocks"
+          ],
+          "once": true
+        },
+        {
+          "at": 9,
+          "radio": [
+            "iri-nt-heart"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "moll7-rocks-far",
+            "who": "player"
+          },
+          {
+            "hidden": 10
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "kessel-nt-lost"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "respawn": "moll7-rocks-edge",
+      "rings": "moll7-return",
+      "during": [
+        {
+          "at": 7,
+          "radio": [
+            "moll-nt-home"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "rings": "moll7-return"
+          },
+          {
+            "land": "moll7-pad2"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "moll-nt-done",
+            "vet-nt-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

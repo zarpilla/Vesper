@@ -1,0 +1,40 @@
+{
+  "title": "Tres lectures",
+  "tagline": "Cada mesura et fa més visible.",
+  "summary": "L'aire de Rovell s'aprima i el Control vol saber cap on corre. Mesura'l en tres punts, de l'estació cap a llevant: on aparca la Mula de la Bru (12 segons), al far mut (10) i al mirador de l'Escuma, a tocar del dipòsit de la Kessel (10). Pel camí hi ha patrulles amb llanterna: si et veuen, avisen la parada següent. Després, torna a Rovell.",
+  "objectives": {
+    "first": "Ves on aparca la Mula de la Bru i queda-t'hi 12 segons mentre la Vet mesura l'aire",
+    "second": "Mesura 10 segons al far mut. A mig camí hi ha dues llanternes: no hi passis pel mig, que si et veuen avisaran l'Escuma",
+    "third": "Mesura 10 segons al mirador de l'Escuma, entre les roques. Una patrulla fa voltes al camí: acaba amb 6 segons seguits sense que et vegin",
+    "lose": "Torna al far mut per on no et vegin les guardes: hi has d'arribar amb 8 segons seguits sense que et vegin",
+    "home": "Torna a Rovell i aterra a la plataforma 1"
+  },
+  "actions": {
+    "first": "La Vet mesura l'aire",
+    "second": "La Vet mesura l'aire",
+    "third": "La Vet mesura l'aire"
+  },
+  "radio": {
+    "control-tr-call": "Rovell a {callsign}: l'aire del moll s'aprima i no sabem per què. Tenim una sospita, però ens cal una prova.",
+    "control-tr-hello": "Tres lectures, de casa cap a llevant. Si la pressió baixa cada vegada, algú ens estira l'aire.",
+    "vet-tr-gauge": "Tu queda't a la zona i jo llegeixo. L'únic és que el manòmetre xiula. Discret, no ho és gaire.",
+    "vet-tr-one": "Primera lectura: una mica baixa. Encara no diu res.",
+    "control-tr-lantern": "Compte: dues llanternes fan voltes a mig camí del far mut.",
+    "vet-tr-around": "No hi passis pel mig: fes la volta per sobre o per sota, amb roques entre elles i nosaltres.",
+    "p3-tr-chat": "Patrulla 3. Algú ha sentit un xiulet? ...Deu ser el meu motor. Sempre és el meu motor.",
+    "p3-tr-seen": "Patrulla 3 a l'Escuma: una nau de la Confraria va cap al far mut. Obriu bé els ulls.",
+    "vet-tr-two": "Segona. Més baixa. L'aire corre cap a llevant, ho veus?",
+    "control-tr-watch": "Ara, el mirador de l'Escuma. Al camí hi ha una altra patrulla.",
+    "vet-tr-extra": "La patrulla d'abans ha avisat: hi ha una llanterna de més vora la cisterna.",
+    "p5-tr-chat": "Patrulla 5. Res a l'Escuma. Ni un xiulet.",
+    "vet-tr-lookout": "Al mirador, entre les roques. Que la lectura acabi sense cap llanterna a sobre.",
+    "kessel-tr-claim": "Kessel S.A. a la Confraria: l'aire és nostre, i les lectures també. Lliureu-les a les guardes que us venen a buscar.",
+    "vet-tr-rocks": "Ens tallen el camí de casa. Torna al far mut per on no et vegin.",
+    "gb-tr-hunt": "Pont, la nau de la Confraria s'ha ficat a les roques. No pot ser gaire lluny.",
+    "vet-tr-lost": "Ja no ens veuen. Les lectures, cap a casa.",
+    "kessel-tr-office": "Recordeu que també podeu lliurar les lectures a qualsevol oficina de la Kessel. En tenim moltes.",
+    "control-tr-pad": "Rovell a {callsign}: la plataforma 1 és lliure. Entra a poc a poc.",
+    "control-tr-done": "Rebudes. Totes tres baixen cap a llevant. Ja no és una sospita.",
+    "vet-tr-done": "La pròxima vegada, el manòmetre el pinto de negre."
+  }
+}

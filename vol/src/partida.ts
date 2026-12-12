@@ -41,6 +41,12 @@ export const MISSIONS = Object.values(import.meta.glob('../../game/missions/*.js
 );
 
 /**
+ * Els encàrrecs del dia escrits (game/daily/*.json): no surten al tauler tal com són; encarrecs.ts en posa un de tant en
+ * tant a cada estació, amb un altre id, perquè poden tornar a sortir.
+ */
+export const DAILY = Object.values(import.meta.glob('../../game/daily/*.json', { eager: true, import: 'default' }) as Record<string, Mission>).map(withText).sort((a, b) => a.id.localeCompare(b.id));
+
+/**
  * Els reptes del simulador (game/simulador/*.json): missions curtes per aprendre a volar. No compten a la temporada (ni
  * al diari ni al tauler); es guarda el millor temps i la medalla (`Missio.simulador`).
  */
@@ -187,6 +193,10 @@ export interface Season {
   jobSeq?: number;
   /** Els últims encàrrecs generats fets (mena:lloc), perquè el tauler no els torni a treure tot seguit. */
   jobLast?: string[];
+  /** La família de l'última missió feta (`Mission.family`): el tauler no en treu cap de la mateixa tot seguit. */
+  lastFamily?: string | null;
+  /** Els encàrrecs del dia escrits (game/daily) que has fet, i quin dia va ser l'últim cop. */
+  dailyDone?: Record<string, string>;
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */

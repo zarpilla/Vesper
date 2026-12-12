@@ -1,0 +1,215 @@
+{
+  "id": "vacuum-key",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "rovell",
+      "sis"
+    ]
+  },
+  "family": "repair",
+  "length": "medium",
+  "minutes": [
+    4,
+    7
+  ],
+  "difficulty": 2,
+  "meet": "station",
+  "call": [
+    "bru-vk-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "station-outside",
+    "facing": "station-mouth",
+    "radio": [
+      "vet-vk-key"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "tow"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "strongbox",
+      "model": "strongbox",
+      "place": "lost-tank"
+    }
+  ],
+  "respawn": "station-near",
+  "phases": [
+    {
+      "id": "key",
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "bru-vk-joke"
+          ],
+          "once": true
+        },
+        {
+          "at": 26,
+          "radio": [
+            "vet-vk-anyway"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "strongbox",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-vk-box"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "tow": "strongbox",
+      "action": "valve",
+      "respawn": "lost-tank",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "ferrum-belt",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "control-vk-tanks"
+          ],
+          "once": true
+        },
+        {
+          "at": 25,
+          "radio": [
+            "vet-vk-rocks"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "old-cistern",
+            "seconds": 4
+          },
+          "radio": [
+            "vet-vk-stuck"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "towing": "strongbox"
+          },
+          {
+            "measure": "old-cistern",
+            "seconds": 12
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "hide": "strongbox"
+        },
+        {
+          "radio": [
+            "vet-vk-open"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leak",
+      "scan": "mule-end",
+      "action": "measure",
+      "respawn": "old-cistern",
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "mar-vk-hiss"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "mule-end",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-vk-patched",
+            "control-vk-full"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "during": [
+        {
+          "at": 10,
+          "radio": [
+            "bru-vk-sorry"
+          ],
+          "once": true
+        },
+        {
+          "at": 20,
+          "radio": [
+            "bru-vk-wait"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "land": "station-pad1"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "bru-vk-done",
+            "vet-vk-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 1
+      }
+    }
+  ]
+}

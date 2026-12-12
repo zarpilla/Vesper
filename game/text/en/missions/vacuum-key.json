@@ -1,0 +1,39 @@
+{
+  "title": "The Vacuum Key",
+  "tagline": "Bru needs the vacuum key.",
+  "summary": "Bru says she needs the vacuum key, and it's urgent. It hangs on the old buoy in the belt, on the far side of the Lighthouse. Go and fetch it in a ship with a cable: she says it's heavy. (At the station, everyone is smiling.)",
+  "objectives": {
+    "key": "Go to the old buoy, on the far side of the Lighthouse, and look for the vacuum key there",
+    "turn": "Hook the box (E) and take it to the old cistern; stay there 12 seconds while Vet opens it and turns the valve. There are Kessel lanterns on the way",
+    "leak": "The pipe is leaking: follow the scanner to the leak, by the Lighthouse, and stay there 8 seconds while Vet patches it",
+    "home": "Go back to Rust and land on pad 1: Bru is waiting for you"
+  },
+  "actions": {
+    "turn": "Vet opens the box and turns the valve",
+    "leak": "Vet patches the leak"
+  },
+  "objects": {
+    "strongbox": {
+      "name": "The buoy's box",
+      "phrase": "the box"
+    }
+  },
+  "radio": {
+    "bru-vk-call": "{callsign}, Bru here. I need the vacuum key, and fast. It's hanging on the old buoy, on the far side of the Lighthouse. Will you bring it to me?",
+    "vet-vk-key": "The vacuum key? Never heard of it. And someone on the Control channel is trying not to laugh.",
+    "bru-vk-joke": "Ha, ha! Sorry, {callsign}: there's no such thing as a vacuum key. Every new pilot at Rust goes looking for it on day one!",
+    "vet-vk-anyway": "Since we're out here, let's look at the buoy. One lap and we head home.",
+    "vet-vk-box": "Well, there's a rusty box tied to the buoy. The lid says: \"Key to the old cistern. If Rust runs short of water, turn it.\"",
+    "control-vk-tanks": "Rust to {callsign}: enough laughing, the tanks are at a third. Take the box to the old cistern. Careful: two lanterns on the way.",
+    "vet-vk-rocks": "Put a rock between you and the lantern: light doesn't go through stone.",
+    "vet-vk-stuck": "The padlock's giving... Now the valve. It's stuck. Come on, come on, turn...",
+    "vet-vk-open": "It turned! Water's going down the pipe... but it's hissing. It's leaking somewhere.",
+    "mar-vk-hiss": "Mar here, at the Lighthouse: I can hear a pipe hissing right by my pad. Follow the scanner.",
+    "bru-vk-sorry": "Twenty years telling that joke, and I never looked at what hung off the buoy. Sorry, {callsign}.",
+    "vet-vk-patched": "Patched. My tape holds better than the pipe does.",
+    "control-vk-full": "Rust: now they're really rising! Come home, {callsign}.",
+    "bru-vk-wait": "I'm on pad 1. No more jokes today. I promise.",
+    "bru-vk-done": "So the vacuum key was real. From now on, new pilots go and turn the valve for real.",
+    "vet-vk-done": "We'll hang the key up in the dock. Just in case."
+  }
+}

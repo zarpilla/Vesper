@@ -1,0 +1,29 @@
+{
+  "title": "The Magnet",
+  "tagline": "The lighthouse lenses are drifting east.",
+  "summary": "A crate of spare lighthouse lenses has split open in the Ferrum belt, right in front of the lighthouse, and a Kessel magnet on the eastern edge is pulling them all in. Take the Cormorant and fish them out before they get there. Then head back to the lighthouse.",
+  "objectives": {
+    "net": "Fish out at least three lenses before the magnet takes two: fly right over them",
+    "hook": "Fish out the remaining lenses until you have five: if the magnet takes two, you start over. There are lanterns at the checkpoint",
+    "home": "Bring the lenses back to the Ferrum Lighthouse"
+  },
+  "radio": {
+    "mar-im-call": "{callsign}, a crate of lenses has split open in the belt. They're the lighthouse glass, and they're drifting east. Take the Cormorant.",
+    "mar-im-hello": "Six spare lenses. Without them, the first pane that cracks leaves the lighthouse in the dark.",
+    "vet-im-magnet": "Kessel has a magnet at the eastern checkpoint. They say they fish scrap with it. Today they're fishing our lenses.",
+    "vet-im-there": "I see them, just ahead! They're shining. Fly over them and you'll scoop them up: the Cormorant has a big belly.",
+    "vet-im-first": "One in. Don't nod off, the others aren't waiting.",
+    "mar-im-ahead": "Start with the ones furthest along. The ones at the back still have a way to go.",
+    "vet-im-lost-net": "Two to the magnet. That's no good: let's start again from the top.",
+    "kessel-im-power": "Kessel S.A. announces: anything drifting in the belt is scrap, and scrap is ours. Magnet power is going up.",
+    "vet-im-faster": "Did you hear that? They're moving twice as fast now. And patrols are coming out at the checkpoint.",
+    "vet-im-rocks": "The patrols are circling the magnet with lanterns. Catch the lenses before they get there, and keep rock between you and the light.",
+    "ga-im-chat": "Eastern checkpoint. Pretty scrap coming in today. Shiny.",
+    "gb-im-chat": "Then don't touch it. It all belongs to the company.",
+    "mar-im-lost": "Two lenses to the magnet: they're Kessel's now. Go again, there's still time.",
+    "vet-im-five": "Five! We've got them. Let's get out before the lanterns find us.",
+    "kessel-im-off": "Kessel S.A. announces: the magnet is stopping for maintenance. Nothing to see here.",
+    "mar-im-done": "The lenses are home. The lighthouse will have light all winter.",
+    "vet-im-done": "We went fishing right under a magnet. I'll tell them at the docks and nobody will believe it."
+  }
+}

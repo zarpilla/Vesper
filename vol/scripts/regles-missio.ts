@@ -258,6 +258,10 @@ export function checkMission(raw: unknown, w: World, opts: CheckOptions = {}): {
   for (const f of m.phases)
     if (notHidden(f.doneWhen) && !(f.waves ?? []).some((w) => (w.attitude ?? 'attack') !== 'watch'))
       error(`phases.${f.id}.doneWhen: «not hidden» (que et vegin) no es compleix mai amb guardes que només vigilen («watch»): no veuen ningú. Cal una patrulla («patrol») o guardes que cacin`);
+  // (i el fibló tampoc no les toca: són passives)
+  for (const f of m.phases)
+    if (JSON.stringify(f.doneWhen ?? {}).includes('"stunned"') && !(f.waves ?? []).some((w) => (w.attitude ?? 'attack') !== 'watch' && Object.keys(w.ships).some((x) => x.startsWith('guard'))))
+      error(`phases.${f.id}.doneWhen: «stunned» no es compleix mai amb guardes que només vigilen («watch»): el fibló no les toca. Cal una patrulla («patrol») o guardes que cacin`);
   for (const f of m.phases)
     if (notTowing(f.doneWhen)) error(`phases.${f.id}.doneWhen: «not towing» no es compleix mai (el cable no es pot deixar anar): acaba la fase en arribar al lloc («zone»), i la següent, sense «tow», ja no el porta`);
 
@@ -269,6 +273,9 @@ export function checkMission(raw: unknown, w: World, opts: CheckOptions = {}): {
       if (!w.routes.has(mv.route)) error(`phases.${f.id}.movers.${mv.id}: la ruta no hi és: ${mv.route}`);
     }
   }
+  // (el joc només sap fer volar aquestes amb algú de la ràdio, o aparcades: `specFor` de ships.ts; amb una altra, peta)
+  for (const p of m.parked ?? []) if (p.ship !== 'cantimplora') error(`parked: el joc només sap aparcar la Cantimplora, no «${p.ship}» (la missió no s'obriria)`);
+  for (const s of m.slots) if (s.ship && s.bot && ['iri', 'vet', 'juana'].includes(s.bot) && s.ship !== 'cantimplora') error(`slots.${s.role}: amb «ship», el bot només pot dur la Cantimplora, no «${s.ship}» (treu «ship»: cadascú porta la seva)`);
   const characters = read('characters.json') as Record<string, unknown>;
   for (const s of m.slots) if (s.bot && !characters[s.bot]) error(`slots.${s.role}: el bot no és a characters.json: ${s.bot}`);
   if (!m.slots.some((s) => s.bot === null)) error('slots: falta la cadira de la jugadora ({"role": "pilot", "bot": null})');

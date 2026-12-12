@@ -1,0 +1,54 @@
+{
+  "title": "La canonada del far mut",
+  "tagline": "Encara hi passa aigua?",
+  "summary": "Una canonada vella de la Confraria portava aigua de la cisterna vella al far mut, i la Mar vol saber si encara funciona. Agafa el Corb marí, obre la vàlvula del far mut (6 segons al seu costat) i després la sortida de la cisterna (8 segons). El que en facis després, ho decidiràs allà.",
+  "objectives": {
+    "far": "Ves al far mut i obre la vàlvula vella: 6 segons al seu costat",
+    "source": "Segueix la canonada fins a la cisterna vella i obre-li la sortida: 8 segons al seu costat",
+    "decide": "Decideix què fas amb l'aigua",
+    "fill": "Torna al far mut i omple el dipòsit al raig: 10 segons al costat de la vàlvula",
+    "run": "Porta l'aigua a la mànega de la Cantimplora (3 segons acoblat) en menys de 120 segons",
+    "seal": "Torna al far mut i tanca la vàlvula (8 segons) sense que cap llanterna et vegi: si et veuen, tornes a començar",
+    "home": "Torna al far de Ferrum i aterra a la plataforma"
+  },
+  "actions": {
+    "far": "Obres la vàlvula vella",
+    "source": "Obres la sortida de la cisterna",
+    "fill": "Omples el dipòsit",
+    "seal": "Tanques la vàlvula"
+  },
+  "choices": {
+    "decide": {
+      "question": "Al far mut, l'aigua surt glaçada i el núvol es veu de lluny. Què fas?",
+      "options": {
+        "0": "Hi torno, omplo el dipòsit i el porto a la Cantimplora",
+        "1": "Hi torno d'amagat i tanco la vàlvula: la canonada queda plena i secreta"
+      }
+    }
+  },
+  "radio": {
+    "mar-mp-call": "{callsign}, aquí la Mar. Una canonada vella portava aigua de la cisterna al far mut. Fa anys que ningú no hi va. Vull saber si encara raja.",
+    "mar-mp-hello": "Primer, el far mut: obre-hi la vàlvula vella i mira si en surt res.",
+    "vet-mp-wrench": "Una vàlvula de fa vint anys. Porto la clau grossa.",
+    "vet-mp-dry": "Oberta, i ni una gota. L'altre cap deu ser tancat: a la cisterna!",
+    "mar-mp-pipe": "La cisterna vella encara guarda aigua de la Confraria. Si la canonada aguanta, el far mut tornarà a beure.",
+    "vet-mp-stuck": "Encallada... Aguanta, que ja cedeix.",
+    "mar-mp-cloud": "Ho veig des del far: al far mut surt un núvol blanc. Aigua, glaçada!",
+    "mar-mp-lanterns": "I dues llanternes de la Kessel ja hi giren. Tu decideixes.",
+    "mar-mp-fill": "Omple, doncs. Però el dipòsit del Corb marí és vell i perd.",
+    "vet-mp-watch": "Ve una guarda de la Patrulla 5. Aquesta ve a mirar, no a disparar: tu omple.",
+    "p5-mp-water": "Confraria! Aigua? L'aigua no és de la Kessel... però va a l'informe.",
+    "vet-mp-full": "Ple a vessar! I ja degota. Cap a la Cantimplora!",
+    "mar-mp-run": "Tens 120 segons fins a la mànega. Volta la llanterna de l'Agulla.",
+    "iri-mp-hose": "Soc a la Cantimplora, mànega fora. Fica-hi el morro i aguanta.",
+    "mar-mp-late": "Massa tard: el dipòsit arriba mig buit i així no et puc pagar. Acaba igualment; si vols cobrar, torna-hi des del tauler.",
+    "mar-mp-water": "Aigua a la Cantimplora! Demà la Kessel soldarà la canonada, segur. Però avui l'aigua és nostra.",
+    "mar-mp-close": "Doncs tanca-la, i que no et vegin. Una canonada plena és una cisterna amagada.",
+    "vet-mp-needle": "Una llanterna ronda per l'Agulla, a mig camí, i una altra vora el far mut. Posa roques entre tu i elles.",
+    "vet-mp-turn": "Gira, gira... Ja gairebé no en surt.",
+    "vet-mp-seen": "T'han vist! Torna a les fosques i tornem-hi.",
+    "vet-mp-sealed": "Tancada. La canonada queda plena, i el núvol s'esvaeix.",
+    "p3-mp-comet": "Patrulla 3. Només és gel. Un tros de cometa, segur. Tornem.",
+    "mar-mp-secret": "Només ho sabem tu i jo: la canonada és plena. Avui no has portat aigua, però n'has guardat molta."
+  }
+}

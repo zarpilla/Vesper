@@ -141,6 +141,9 @@ const Slot = o({
   radio: ids.optional(),
 });
 
+/** Les famílies dels encàrrecs: què s'hi fa, sobretot (vegeu `Mission.family`). */
+export const FAMILIES = ['sting', 'tow', 'water', 'stealth', 'measure', 'people', 'pieces', 'escort', 'courier', 'race', 'guns', 'repair', 'decoy'] as const;
+
 export const MissionSchema = o({
   id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'l’id és en anglès, en minúscules i amb guionets'),
   season: id,
@@ -149,6 +152,7 @@ export const MissionSchema = o({
   station: id.optional(),
   thread: id.optional(),
   requires: o({ missions: ids.optional(), merit: z.number().int().optional(), before: ids.optional() }).optional(),
+  family: z.enum(FAMILIES).optional(),
   simulator: o({ gold: secs, silver: secs, bronze: secs, merit: z.number().int().optional(), survival: z.boolean().optional() }).optional(),
   corner: o({ module: id.optional(), gold: secs }).optional(),
   meet: id.optional(),
@@ -169,6 +173,7 @@ export const MissionSchema = o({
   onEnd: effects,
   respawn: id.optional(),
   generated: z.string().optional(),
+  daily: id.optional(),
   km: z.number().optional(),
   dest: id.optional(),
   carry: z.number().optional(),

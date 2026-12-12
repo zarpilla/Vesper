@@ -1,0 +1,32 @@
+{
+  "title": "Sense cua",
+  "tagline": "Davant del moll hi ha dues llanternes.",
+  "summary": "Davant del Moll 7, dues patrulles de la Kessel anoten totes les naus que s'acosten a la Cantimplora. Avui la Cantimplora fa parada curta al punt d'espera, i la Confraria hi ha de passar deu caixes de filtres d'aire. Porta-les-hi amb la Bessona i passa-les per la mànega (10 segons). Aquestes patrulles no disparen, però si et veuen ho anoten: millor que no et vegin.",
+  "objectives": {
+    "cross": "Porta els filtres a la Cantimplora, al punt d'espera. Les patrulles no disparen, però si et veuen ho anoten",
+    "hose": "Acobla't a la mànega de la Cantimplora i queda-t'hi 10 segons mentre passen els filtres",
+    "run": "Allunya't de la Cantimplora i ves a la vora de les roques del Moll 7",
+    "vanish": "Travessa les roques fins a l'altra banda. Només compta quan fa 10 segons que cap guarda no et veu",
+    "home": "Torna pels anells fins al Moll 7 i aterra a la plataforma 2"
+  },
+  "actions": {
+    "hose": "Passen els filtres per la mànega"
+  },
+  "radio": {
+    "moll-nt-call": "{callsign}, aquí el Moll 7. La Cantimplora fa parada al punt d'espera i li falten filtres. Vine amb la Bessona.",
+    "moll-nt-hello": "Deu caixes de filtres a la bodega. La Kessel diu que l'aire és seu, i que qui el neteja li paga.",
+    "iri-nt-patrols": "Dues patrulles davant del moll. No disparen, però anoten qui va a la Cantimplora. Fes la volta llarga.",
+    "iri-nt-seen": "T'ha vist una llanterna. Encara no passa res, però ja ho han anotat.",
+    "vet-nt-nose": "Morro a la mànega, i quieta. Deu segons i som fora.",
+    "vet-nt-seen-hose": "Ara t'han vist a la mànega. Ja t'han anotat.",
+    "kessel-nt-hose": "Kessel S.A.: la cisterna de la Confraria ha obert la mànega. Identifiqueu la nau que hi era.",
+    "iri-nt-rocks": "Volen saber qui eres. Ves a les roques i perd-t'hi.",
+    "vet-nt-tail": "Si a la sortida t'han vist, ara tens una guarda caçadora darrere, i aquesta sí que dispara. Les roques li tallen la vista.",
+    "p5-nt-rocks": "Patrulla 5. Reviso les roques del moll. Llanterna encesa.",
+    "iri-nt-heart": "Si la llanterna et troba, para entre dues roques i espera que giri.",
+    "kessel-nt-lost": "Kessel S.A.: cap nau a les roques. Torneu a la porta.",
+    "moll-nt-home": "Pels anells de tornada, {callsign}. Aterra a la 2 i fes cara d'avorrida.",
+    "moll-nt-done": "A casa, i buida. Allà fora encara busquen qui era.",
+    "vet-nt-done": "Deu filtres a la Cantimplora, i avui ningú no ha pagat per respirar."
+  }
+}

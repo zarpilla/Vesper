@@ -1,0 +1,40 @@
+{
+  "title": "Three Readings",
+  "tagline": "Every reading makes you easier to see.",
+  "summary": "Rust's air is thinning and Control wants to know where it's going. Measure it at three points, from the station eastwards: where Bru parks her Mule (12 seconds), at the Mute Lighthouse (10) and at the Foam lookout, right next to Kessel's vault (10). There are lantern patrols on the way: if they see you, they warn the next stop. Then head back to Rust.",
+  "objectives": {
+    "first": "Go to where Bru parks her Mule and stay there for 12 seconds while Vet measures the air",
+    "second": "Measure for 10 seconds at the Mute Lighthouse. Two lanterns circle halfway there: don't fly between them, or they'll warn the Foam",
+    "third": "Measure for 10 seconds at the Foam lookout, among the rocks. A patrol circles on the way: finish with 6 seconds in a row unseen",
+    "lose": "Get back to the Mute Lighthouse without the guards seeing you: arrive with 8 seconds in a row unseen",
+    "home": "Go back to Rust and land on Pad 1"
+  },
+  "actions": {
+    "first": "Vet is measuring the air",
+    "second": "Vet is measuring the air",
+    "third": "Vet is measuring the air"
+  },
+  "radio": {
+    "control-tr-call": "Rust to {callsign}: the station's air is thinning and we don't know why. We've got a hunch, but we need proof.",
+    "control-tr-hello": "Three readings, from home eastwards. If the pressure drops every time, someone is pulling our air.",
+    "vet-tr-gauge": "You stay in the zone and I'll read it. Only the gauge whistles. It's not exactly subtle.",
+    "vet-tr-one": "First reading: a bit low. Doesn't prove anything yet.",
+    "control-tr-lantern": "Careful: two lanterns are circling halfway to the Mute Lighthouse.",
+    "vet-tr-around": "Don't go straight through them: go round, above or below, with rocks between them and us.",
+    "p3-tr-chat": "Patrol 3. Anyone hear a whistle? ...Must be my engine. It's always my engine.",
+    "p3-tr-seen": "Patrol 3 to the Foam: a Guild ship heading for the Mute Lighthouse. Keep your eyes open.",
+    "vet-tr-two": "Second. Lower. The air's running east, see?",
+    "control-tr-watch": "Now, the Foam lookout. There's another patrol on the way.",
+    "vet-tr-extra": "That patrol warned them: there's an extra lantern by the cistern.",
+    "p5-tr-chat": "Patrol 5. Nothing at the Foam. Not even a whistle.",
+    "vet-tr-lookout": "The lookout, among the rocks. Let the reading finish with no lantern on us.",
+    "kessel-tr-claim": "Kessel S.A. to the Guild: the air is ours, and so are the readings. Hand them to the guards coming for you.",
+    "vet-tr-rocks": "They're cutting us off from home. Get back to the Mute Lighthouse unseen.",
+    "gb-tr-hunt": "Bridge, the Guild ship went into the rocks. It can't be far.",
+    "vet-tr-lost": "They can't see us. Readings going home.",
+    "kessel-tr-office": "Remember you can also hand in the readings at any Kessel office. We have lots.",
+    "control-tr-pad": "Rust to {callsign}: Pad 1 is clear. Come in slowly.",
+    "control-tr-done": "Received. All three drop towards the east. It's not a hunch any more.",
+    "vet-tr-done": "Next time I'm painting the gauge black."
+  }
+}

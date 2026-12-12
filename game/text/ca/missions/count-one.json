@@ -1,0 +1,36 @@
+{
+  "title": "Comptar fins a u",
+  "tagline": "Un dipòsit ple, un de buit, i algú que compta.",
+  "summary": "Fa quatre anys, abans de la venda de l'aire, la Confraria va deixar un dipòsit ple d'aire a la vàlvula vella, més enllà del pas de Rovell. Ara la Kessel diu que és seu, i les seves patrulles el compten a cada ronda. Agafa l'Escarabat, porta-hi el dipòsit buit de la Bru, deixa'l al lloc del ple perquè continuïn comptant u, i torna a Rovell amb el bo sense que cap llanterna et vegi.",
+  "objectives": {
+    "out": "Enganxa el dipòsit buit (E) i porta'l fins al ple, a la vàlvula vella. Hi has d'arribar quan faci 10 s que cap llanterna no et veu",
+    "around": "Enganxa el dipòsit ple (E) i fes la volta per llevant fins al far mut. Hi has d'arribar quan faci 10 s que cap llanterna no et veu",
+    "home": "Porta el dipòsit ple a la boca del moll de Rovell. Per entrar-hi, cal que faci 10 s que cap llanterna no et veu"
+  },
+  "objects": {
+    "empty": {
+      "name": "El dipòsit de la Bru",
+      "phrase": "el dipòsit buit"
+    },
+    "full": {
+      "name": "El dipòsit de la vàlvula",
+      "phrase": "el dipòsit ple"
+    }
+  },
+  "radio": {
+    "control-co-call": "Rovell a {callsign}: feina per a l'Escarabat, de cable i no de canons. A la vàlvula vella hi ha un dipòsit nostre, ple d'aire d'abans de la venda, i la Kessel el compta a cada ronda.",
+    "bru-co-empty": "Aquí la Bru. Al costat de la Mula tens el meu dipòsit vell: buit, bonyegut i igual que l'altre.",
+    "control-co-plug": "Dues llanternes fan la ronda pel tap del pas. Passa-hi lluny o arrecera't a la roca.",
+    "bru-co-heavy": "Buit i tot, pesa, eh? Espera't a enganxar el ple.",
+    "control-co-there": "Ja hi ets: el buit es queda al lloc del ple. Enganxa el bo i no tornis recte.",
+    "bru-co-twins": "Bessons! Ni la seva mare no els distingiria.",
+    "control-co-round": "La ronda ve de la roca de la tempesta a comptar-lo. Fes la volta per llevant, pel far mut, lluny de les llanternes.",
+    "p3-co-count": "Patrulla 3. Dipòsit de reserva de la vàlvula: u. Al lloc de sempre.",
+    "p5-co-count": "U. Com ahir. Com demà. Apunta-ho i anem a sopar.",
+    "control-co-far": "Bé. Ara cap a casa, i entra per la boca del moll.",
+    "control-co-patrol": "Alerta, {callsign}: dues llanternes més fan guàrdia a llevant del moll, just entre tu i nosaltres.",
+    "control-co-rocks": "Si et veuen, perd-les abans d'entrar: 10 segons sense cap llanterna a sobre.",
+    "control-co-done": "Ja és a dins. Aire de reserva per a tot el moll, i ells encara en compten u.",
+    "bru-co-done": "I el meu, bonyegut, fent veure que és ple. Que duri!"
+  }
+}

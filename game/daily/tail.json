@@ -1,0 +1,257 @@
+{
+  "id": "tail",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "four-years",
+      "sis"
+    ]
+  },
+  "family": "stealth",
+  "length": "medium",
+  "minutes": [
+    3,
+    6
+  ],
+  "difficulty": 3,
+  "meet": "moll7",
+  "call": [
+    "moll-f-call"
+  ],
+  "presentation": {
+    "place": "moll7-rocks",
+    "size": 900
+  },
+  "start": {
+    "place": "moll7-mouth",
+    "facing": "moll7-rocks-edge",
+    "radio": [
+      "moll-f-hello",
+      "vet-f-lights"
+    ],
+    "effects": [
+      {
+        "headlamp": false
+      }
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "gull",
+      "wasp"
+    ],
+    "maxSize": "small"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "box",
+      "model": "strongbox",
+      "place": "moll7-rocks-far"
+    }
+  ],
+  "respawn": "moll7-mouth",
+  "phases": [
+    {
+      "id": "watch",
+      "action": "observe",
+      "respawn": "moll7-mouth",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 1
+          },
+          "from": "moll7-near",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 16,
+          "radio": [
+            "iri-f-count"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "moll7-rocks-edge",
+            "seconds": 12
+          },
+          {
+            "hidden": 12
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "moll-f-gone",
+            "vet-f-scan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trail",
+      "retreatAll": true,
+      "scan": "moll7-buoy",
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "vet-f-warmer"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "moll7-buoy",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-f-buoy",
+            "iri-f-rocks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rocks",
+      "scan": "moll7-rocks-heart",
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "moll-f-hint"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "moll7-rocks-heart",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-f-heart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "action": "measure",
+      "during": [
+        {
+          "when": {
+            "zone": "moll7-rocks-far",
+            "who": "player"
+          },
+          "radio": [
+            "vet-f-read"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "box",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-f-half",
+            "iri-f-back"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hide",
+      "respawn": "moll7-rocks-far",
+      "waves": [
+        {
+          "at": 4,
+          "ships": {
+            "guard": 2
+          },
+          "from": "moll7-rocks-edge",
+          "attitude": "patrol"
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "moll7-rocks-heart",
+            "who": "player"
+          },
+          {
+            "hidden": 12
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "iri-f-go"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "rings": "moll7-return",
+      "respawn": "moll7-rocks-heart",
+      "during": [
+        {
+          "at": 3,
+          "radio": [
+            "gb-f-chat",
+            "ga-f-chat"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "rings": "moll7-return"
+          },
+          {
+            "land": "moll7-pad1"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "headlamp": true
+        },
+        {
+          "radio": [
+            "moll-f-bill",
+            "moll-f-done",
+            "vet-f-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

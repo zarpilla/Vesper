@@ -1,0 +1,30 @@
+{
+  "title": "La volta de les roques",
+  "tagline": "La Tortuga va a buscar gel. La Kessel, a buscar la Tortuga.",
+  "summary": "Cada pocs dies, en Tomàs surt amb la Tortuga a recollir el gel de les roques del Moll 7, i la Kessel diu que les bombolles del gel són aire seu. Acompanya la Tortuga fins al punt d'espera sense que cap llanterna la vegi, avança't fins a les roques per obrir-li pas amb el fibló i torna-la al moll.",
+  "objectives": {
+    "lane": "Acompanya la Tortuga fins al punt d'espera. Que cap llanterna la vegi: deixa-les sense motors amb el fibló o fes-te veure tu i porta-te-les lluny",
+    "rocks": "Deixa sense motors les dues llanternes de les roques amb el fibló",
+    "home": "Porta la Tortuga de les roques al moll. Que cap llanterna la vegi",
+    "heart": "Amaga't al cor de les roques abans que es despertin: 6 segons sense que et vegi ningú"
+  },
+  "radio": {
+    "moll-rr-call": "{callsign}, en Tomàs surt a fer la volta de les roques amb la Tortuga, i la Kessel ronda per aquí. Li cal una Vespa al costat.",
+    "tomas-rr-hello": "La Tortuga va buida i va lenta. Al punt d'espera hi fan voltes dues llanternes. Obre'm pas.",
+    "vet-rr-sting": "Fibló de prop: una guarda sense motors no fa la ronda. O que et vegin a tu, que corres més.",
+    "tomas-rr-slow": "Vaig tan de pressa com puc. És a dir: no gaire.",
+    "tomas-rr-back": "M'han vist! Torno a la boca del moll i tornem a començar.",
+    "vet-rr-again": "Un altre cop. Arriba a les llanternes abans que ell.",
+    "tomas-rr-wait": "Punt d'espera. Ara passo per l'altra banda de les roques, a picar gel. Ves al davant.",
+    "vet-rr-rocks": "Dues llanternes més vora les roques. Deixa-les sense motors i amaga't al cor.",
+    "p3-rr-chat": "Patrulla 3. La Tortuga del Moll 7 surt cada pocs dies. Avui no l'hem vista. Encara.",
+    "vet-rr-heart": "Aturades totes dues. Ara, al cor de les roques: 6 segons sense que et vegi ningú.",
+    "tomas-rr-ice": "Gel a bord. Surto per la vora de les roques i entro cap al moll.",
+    "vet-rr-wake": "Compte! Les llanternes de les roques tornen a tenir motors, i la Tortuga hi passa a prop.",
+    "p5-rr-chat": "Patrulla 5. Algú m'ha aturat els motors i no l'he vist. Ho apunto o no ho apunto?",
+    "tomas-rr-seen": "M'han vist! Torno darrere les roques a esperar.",
+    "vet-rr-again2": "Torna-hi, i arriba a les llanternes abans que la Tortuga.",
+    "tomas-rr-done": "Tortuga al moll, i el gel a dins. D'aquí a uns dies, hi tornem.",
+    "moll-rr-done": "Gel rebut. Si la Kessel en vol les bombolles, que vingui a desglaçar-lo."
+  }
+}

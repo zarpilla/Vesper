@@ -1,0 +1,296 @@
+{
+  "id": "readings",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "rovell",
+      "sis"
+    ]
+  },
+  "family": "measure",
+  "length": "medium",
+  "minutes": [
+    4,
+    7
+  ],
+  "difficulty": 4,
+  "meet": "station",
+  "call": [
+    "control-tr-call"
+  ],
+  "presentation": {
+    "place": "limp-guards",
+    "size": 600
+  },
+  "start": {
+    "place": "station-mouth",
+    "facing": "mule-start",
+    "radio": [
+      "control-tr-hello",
+      "vet-tr-gauge"
+    ],
+    "effects": [
+      {
+        "setState": {
+          "seen": "no"
+        }
+      }
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "mule-start",
+  "phases": [
+    {
+      "id": "first",
+      "action": "measure",
+      "doneWhen": {
+        "measure": "mule-start",
+        "seconds": 12
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-tr-one",
+            "control-tr-lantern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "action": "measure",
+      "respawn": "mule-start",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "limp-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 11,
+          "radio": [
+            "vet-tr-around"
+          ],
+          "once": true
+        },
+        {
+          "at": 21,
+          "radio": [
+            "p3-tr-chat"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "time": 3
+              },
+              {
+                "not": {
+                  "hidden": 2
+                }
+              }
+            ]
+          },
+          "radio": [
+            "p3-tr-seen"
+          ],
+          "effects": [
+            {
+              "setState": {
+                "seen": "yes"
+              }
+            }
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "limp-drop",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-tr-two",
+            "control-tr-watch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "action": "measure",
+      "respawn": "limp-drop",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "corner-needle",
+          "attitude": "patrol"
+        },
+        {
+          "at": 0,
+          "ships": {
+            "guard-sentry": 1
+          },
+          "from": "old-cistern",
+          "attitude": "patrol",
+          "when": {
+            "state": "seen",
+            "is": "yes"
+          }
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "when": {
+            "state": "seen",
+            "is": "yes"
+          },
+          "radio": [
+            "vet-tr-extra"
+          ],
+          "once": true
+        },
+        {
+          "at": 21,
+          "radio": [
+            "p5-tr-chat"
+          ],
+          "once": true
+        },
+        {
+          "at": 30,
+          "radio": [
+            "vet-tr-lookout"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "vault-lookout",
+            "seconds": 10
+          },
+          {
+            "hidden": 6
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "kessel-tr-claim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lose",
+      "retreatAll": true,
+      "respawn": "vault-lookout",
+      "waves": [
+        {
+          "at": 2,
+          "ships": {
+            "guard-chaser": 1,
+            "guard": 1
+          },
+          "from": "corner-needle",
+          "attitude": "attack"
+        }
+      ],
+      "during": [
+        {
+          "at": 9,
+          "radio": [
+            "vet-tr-rocks"
+          ],
+          "once": true
+        },
+        {
+          "at": 17,
+          "radio": [
+            "gb-tr-hunt"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "limp-drop",
+            "who": "player"
+          },
+          {
+            "hidden": 8
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-tr-lost"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "respawn": "limp-drop",
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "kessel-tr-office"
+          ],
+          "once": true
+        },
+        {
+          "at": 32,
+          "radio": [
+            "control-tr-pad"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "land": "station-pad1"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "control-tr-done",
+            "vet-tr-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

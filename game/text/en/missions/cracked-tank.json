@@ -1,0 +1,46 @@
+{
+  "title": "The Crack",
+  "tagline": "A cracked tank spitting ice.",
+  "summary": "Rust's reserve tank has cracked and the water is leaking into space as ice. Take the Mule: fill her at the tank, take the first six tonnes to Iri's Cantimplora (nose into the hose), then go back for the rest and bring it to Rust's Pad 1.",
+  "objectives": {
+    "fill": "Go to the reserve tank, above the dock, and stay alongside for 12 seconds while you fill the Mule",
+    "carry": "Take the water to the Cantimplora, in the belt, and keep your nose in the hose for 6 seconds",
+    "refill": "Go back to the tank and fill the Mule with what's left: at 40 seconds two tonnes are lost, and at 60, two more",
+    "home": "Bring the rest to Rust and land gently on Pad 1"
+  },
+  "actions": {
+    "fill": "Filling the Mule at the tank",
+    "carry": "Passing the water to the Cantimplora",
+    "refill": "Filling the Mule with what's left"
+  },
+  "objects": {
+    "tank": {
+      "name": "The reserve tank",
+      "phrase": "the tank"
+    }
+  },
+  "show": {
+    "water": "Water saved"
+  },
+  "radio": {
+    "control-ct-call": "{callsign}, Rust here. The reserve tank has cracked and it's losing water. The Mule is ready: come quickly.",
+    "control-ct-hello": "The tank is above the dock: twelve tonnes, and the Mule takes six. The first six go to Iri's Cantimplora.",
+    "vet-ct-ice": "Look at it: spitting ice like a fountain. Get alongside and don't move until the Mule is full.",
+    "vet-ct-full": "Full! Six tonnes. Over to the Cantimplora, then back for the rest.",
+    "kessel-ct-vapour": "Kessel S.A. announces: suspended water vapour is considered air under the terms of the Vesper contract. Thank you for breathing with us.",
+    "vet-ct-vapour": "So now ice is air too. Tomorrow it'll be soup.",
+    "iri-ct-thanks": "Six tonnes aboard. Go get the rest, I'm not going anywhere.",
+    "control-ct-crack": "Rust to {callsign}: the crack is opening! In 40 seconds we lose two tonnes, and at 60, two more. Back to the tank!",
+    "ga-ct-orders": "Siphons 1 and 2 to the bridge: following the Guild Mule to Rust's air cloud.",
+    "gb-ct-ice": "Air? That's ice. ...Fine, fine. Air.",
+    "control-ct-ten": "Two tonnes gone. We're counting ten.",
+    "control-ct-eight": "Two more gone. Eight left.",
+    "vet-ct-go": "All aboard. Home: Pad 1, and gently.",
+    "gb-ct-empty": "Bridge, the tank's empty. No air, no ice, nothing. Heading back.",
+    "control-ct-all": "Twelve tonnes, every one. Kessel came for nothing.",
+    "control-ct-most": "Ten tonnes. We lost two, but ten is ten.",
+    "control-ct-some": "Eight tonnes. The crack took four. Faster next time.",
+    "control-ct-landed": "Mule on Pad 1. We're sending people out to seal the crack.",
+    "vet-ct-end": "And Kessel can write themselves a contract for the ice. Signature and all."
+  }
+}

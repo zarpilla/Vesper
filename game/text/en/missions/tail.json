@@ -1,0 +1,45 @@
+{
+  "title": "From Afar",
+  "tagline": "Where does the guard that prowls the dock go?",
+  "summary": "Some nights a Kessel guard prowls around Dock 7 and then vanishes. From the edge of the rocks, watch it for 12 seconds without its lantern catching you. When it leaves, follow the warmth of its engine on the scanner to wherever it stopped, then head home.",
+  "objectives": {
+    "watch": "Go to the edge of the rocks and watch the guard for 12 seconds. To finish, its lantern must not have seen you for 12 seconds in a row",
+    "trail": "Follow the warmth of its engine on the scanner: where the signal rises, you're closer",
+    "rocks": "The warmth goes into the rocks: follow the scanner to the heart of the rocks",
+    "read": "Go to the box on the far side of the rocks and stay next to it while Vet reads it (10 seconds)",
+    "hide": "Hide in the heart of the rocks until no lantern has seen you for 12 seconds in a row",
+    "home": "Go back through the rings of the return lane and land on Dock 7's pad 1"
+  },
+  "actions": {
+    "watch": "Watching the guard's round",
+    "read": "Vet reads the box"
+  },
+  "objects": {
+    "box": {
+      "name": "The Kessel box",
+      "phrase": "the box"
+    }
+  },
+  "radio": {
+    "moll-f-call": "{callsign}, Dock 7 here. That Kessel guard is prowling round the dock again, and when it finishes its round it disappears. I want to know where it goes.",
+    "moll-f-hello": "It's out there now, lantern on. Watch it from the edge of the rocks.",
+    "vet-f-lights": "I've switched your light off. If the lantern catches you, it'll know we're watching.",
+    "iri-f-count": "Don't fly straight there: go round the outside of its loop. When the lantern swings your way, tuck in by a rock.",
+    "moll-f-gone": "Now! It's switched its lantern off and gone towards the buoy.",
+    "vet-f-scan": "Where an engine stops, it leaves warmth. Follow the scanner.",
+    "vet-f-warmer": "If the signal rises, you're doing fine. If it drops, turn.",
+    "vet-f-buoy": "It stopped here for a while. Then it headed for the rocks.",
+    "iri-f-rocks": "The rocks? Then it's left something there.",
+    "moll-f-hint": "Nobody ever goes there. That must be why it does.",
+    "vet-f-heart": "The warmth carries on to the far side. There's a box stuck to a rock.",
+    "vet-f-read": "It's a meter. Kessel is counting the air we breathe on Dock 7.",
+    "vet-f-half": "I've left it counting half. If I set it to zero, they'll know.",
+    "iri-f-back": "Two lanterns coming in at the edge. Into the heart of the rocks, now!",
+    "iri-f-go": "They can't see you. Take the return lane, and wait for the lantern to turn.",
+    "gb-f-chat": "Same every night: come out and read a box.",
+    "ga-f-chat": "Shut up and read. The bridge wants the numbers.",
+    "moll-f-bill": "They want to charge us for the air we breathe in our own home.",
+    "moll-f-done": "Home. Let them read it: this week, Dock 7 breathes at half price.",
+    "vet-f-done": "Light back on."
+  }
+}

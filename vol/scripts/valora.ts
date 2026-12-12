@@ -53,7 +53,8 @@ concretes: fibló (apaga motors), canons, curar, passar escletxes, sigil.
 Tens la missió (JSON del motor), els textos en català, i el que ha passat quan l'ha jugat el pilot automàtic: si l'ha
 acabada, el temps, les fases amb el segon en què hi ha entrat, el buc mínim (0–1), les morts, i les «ajudes» (cops que
 s'ha encallat més de 4 s i s'ha hagut de recol·locar: sovint vol dir un lloc mal triat o un pas massa estret). El pilot
-automàtic és maldestre amagant-se: si no l'acaba, no vol dir sempre que la missió estigui malament, però és un senyal.
+acaba gairebé totes les missions que ja hi ha al joc: si aquesta no l'acaba, mira bé si es pot acabar. Els temps i les morts són
+orientatius: vola molt de dret, i una persona triga més.
 
 Puntua de 1 a 5:
 - originalitat: respecte de les missions que ja hi ha al joc i de les altres de la tanda (a «semblaA», les que s'hi
@@ -88,7 +89,7 @@ function plays(): Map<string, unknown> {
 const only = process.argv.slice(2);
 const drafts = (jsons('drafts') as [string, any][]).filter(([id, d]) => d.valid !== false && (!only.length || only.includes(id)));
 const played = plays();
-const existing = (jsons('missions') as [string, any][]).map(([id, m]) => `- ${id} (${m.type ?? 'story'}${m.station ? `, ${m.station}` : ''}): ${ca.get(`missions.${id}.title`)} — ${ca.get(`missions.${id}.tagline`) ?? ''} ${ca.get(`missions.${id}.summary`)?.slice(0, 160) ?? ''}`);
+const existing = ([...jsons('missions'), ...jsons('daily')] as [string, any][]).map(([id, m]) => `- ${id} (${m.type ?? 'story'}${m.station ? `, ${m.station}` : ''}): ${ca.get(`missions.${id}.title`)} — ${ca.get(`missions.${id}.tagline`) ?? ''} ${ca.get(`missions.${id}.summary`)?.slice(0, 160) ?? ''}`);
 const batch = (jsons('drafts') as [string, any][]).map(([id, d]) => `- ${id} (${d.mission?.station}): ${d.text?.ca?.title} — ${d.text?.ca?.summary?.slice(0, 160) ?? ''}`);
 const system = `${SYSTEM}\n\nMissions que ja hi ha al joc:\n${existing.join('\n')}\n\nLes de la tanda:\n${batch.join('\n')}`;
 

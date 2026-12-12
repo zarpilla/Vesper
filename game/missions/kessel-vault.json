@@ -13,6 +13,7 @@
     {"id": "ship", "from": "wreck-back", "radio": ["vet-kv-ship-back"]}
   ],
   "station": "rovell",
+  "family": "tow",
   "meet": "vault-entry",
   "call": ["iri-kv-call"],
   "start": {"place": "vault-entry", "facing": "vault", "radio": ["iri-kv-hello", "vet-kv-quiet"]},

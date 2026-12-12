@@ -1,0 +1,26 @@
+{
+  "title": "The Relay",
+  "tagline": "A ship that won't stop, and a case that has to change hands.",
+  "summary": "The Cantimplora is passing through the Ferrum belt on her way to Tèbia and, as full as she is, she can't brake: she's circling in front of the Lighthouse. She carries a case for Mar. Take the Swift, catch her as she turns, put your nose in the hose (6 seconds without letting go) and bring the case to the Lighthouse pad.",
+  "objectives": {
+    "catch": "Catch the Cantimplora as she circles and put your nose in the hose: 6 seconds without letting go",
+    "deliver": "Bring the case to Mar: land on the Lighthouse pad",
+    "answer": "Get back to the Cantimplora before she leaves the circle (70 seconds) and pass her the answer through the hose: 6 seconds"
+  },
+  "radio": {
+    "mar-rl-call": "{callsign}, the Cantimplora is passing Ferrum with something for me. She won't stop: as full as she is, if she brakes it takes her half an hour to get going again. You'll have to catch it on the fly.",
+    "tomas-rl-hello": "Tomàs here, on the Cantimplora. I'm circling in front of the Lighthouse and I'm not braking. Come alongside, match my speed and put your nose in the hose.",
+    "vet-rl-tip": "Don't come at her head-on: get behind her and turn with her, on the inside of the circle. The Swift's too fast; you brake, because she won't.",
+    "tomas-rl-wait": "Still here, you know. Going round like a fish in a bowl.",
+    "vet-rl-brake": "If you overtake her, the hose slips away. Ease off, and let the curve come to you.",
+    "tomas-rl-passed": "Got it! A case for Mar. Don't open it on the way, it's hers.",
+    "mar-rl-open": "New glass for the lantern. And a note from Tomàs: he's asking when Kessel's lanterns pass along the Tèbia route.",
+    "mar-rl-reply": "I've got them written down. {callsign}, take them to him before he leaves the circle: he has one lap left.",
+    "tomas-rl-lap": "Seventy seconds and I'm gone. If you don't make it, I'll fly blind, and we won't be able to pay you.",
+    "vet-rl-watch": "Two Kessel guards are coming to have a nose around. They don't shoot: they just look. You, get to the hose.",
+    "ga-rl-look": "A Guild Swift tickling a water truck. Write it down, the bridge will want to know.",
+    "tomas-rl-late": "I've left the circle. Pass it over anyway, I'll wait at the hose, but this relay doesn't count and you won't get paid. Try again from the board if you like.",
+    "tomas-rl-done": "Got it! Now I know where not to go. Tèbia will get its water on time.",
+    "mar-rl-done": "A case one way, a note the other, and the Cantimplora never braked once. That's a relay."
+  }
+}

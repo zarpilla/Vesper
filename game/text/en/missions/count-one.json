@@ -1,0 +1,36 @@
+{
+  "title": "Counting to One",
+  "tagline": "One full tank, one empty, and someone counting.",
+  "summary": "Four years ago, before the air was sold, the Guild left a tank full of air at the old valve, beyond the Rust pass. Now Kessel says it's theirs, and their patrols count it on every round. Take the Beetle, haul Bru's empty tank out there, leave it in place of the full one so they keep counting one, and bring the good one back to Rust without a lantern seeing you.",
+  "objectives": {
+    "out": "Hook the empty tank (E) and haul it to the full one, at the old valve. Arrive once 10 s have passed with no lantern seeing you",
+    "around": "Hook the full tank (E) and go round by the east to the silent lighthouse. Arrive once 10 s have passed with no lantern seeing you",
+    "home": "Bring the full tank to the mouth of the Rust dock. To go in, 10 s must have passed with no lantern seeing you"
+  },
+  "objects": {
+    "empty": {
+      "name": "Bru's tank",
+      "phrase": "the empty tank"
+    },
+    "full": {
+      "name": "The valve tank",
+      "phrase": "the full tank"
+    }
+  },
+  "radio": {
+    "control-co-call": "Rust to {callsign}: work for the Beetle, cable work, not cannon work. There's a tank of ours at the old valve, full of air from before the sale, and Kessel counts it every round.",
+    "bru-co-empty": "Bru here. Next to the Mule you'll find my old tank: empty, dented and just like the other one.",
+    "control-co-plug": "Two lanterns are making their round by the plug in the pass. Give them a wide berth or tuck into the rock.",
+    "bru-co-heavy": "Heavy even empty, eh? Wait till you hook the full one.",
+    "control-co-there": "You're there: the empty one stays where the full one was. Hook the good one and don't come straight back.",
+    "bru-co-twins": "Twins! Their own mother couldn't tell them apart.",
+    "control-co-round": "The round is coming from the storm rocks to count it. Go round by the east, past the silent lighthouse, away from the lanterns.",
+    "p3-co-count": "Patrol 3. Reserve tank at the valve: one. Usual spot.",
+    "p5-co-count": "One. Like yesterday. Like tomorrow. Write it down and let's go eat.",
+    "control-co-far": "Good. Now head home, and come in through the dock mouth.",
+    "control-co-patrol": "Careful, {callsign}: two more lanterns are on watch east of the dock, right between you and us.",
+    "control-co-rocks": "If they see you, lose them before you come in: 10 seconds with no lantern on you.",
+    "control-co-done": "It's inside. Reserve air for the whole dock, and they're still counting one.",
+    "bru-co-done": "And mine, all dented, pretending to be full. Long may it last!"
+  }
+}

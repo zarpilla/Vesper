@@ -1,0 +1,32 @@
+{
+  "title": "Free Passage",
+  "tagline": "Kessel has put a checkpoint on our doorstep.",
+  "summary": "Kessel has planted a checkpoint in front of Dock 7's buoy and won't let Tomàs's Tortoise out, loaded with water for the Canteen. Take the Wasp, go round through the rocks, knock out the engines of the two checkpoint guards with the sting and escort the Tortoise to the holding point. Nobody gets hurt: the Wasp has no cannons.",
+  "objectives": {
+    "out": "Leave through the rocks: get to the far side of the Dock 7 rocks",
+    "sting": "Knock out the engines of the two checkpoint guards with the sting",
+    "door": "Go back to the mouth of Dock 7 by the return lane, the rings along the rocks",
+    "lane": "Escort the Tortoise to the holding point. Don't let any patrol see her: sting them, or show yourself and lead them away",
+    "back": "Go home: land on pad 2 of Dock 7"
+  },
+  "radio": {
+    "moll-pf-call": "{callsign}, Dock 7 here. Kessel has planted a checkpoint in front of the buoy and won't let the Tortoise out. The Wasp is ready.",
+    "tomas-pf-hello": "I'm carrying water for the Canteen. Kessel wants to \"check\" it: check means keep.",
+    "vet-pf-sting": "The sting only cuts engines: it doesn't hurt anyone.",
+    "vet-pf-there": "I see them: two lanterns in front of the buoy. Come at them from behind.",
+    "ga-pf-stop": "Kessel checkpoint: the Tortoise isn't leaving. We stay put.",
+    "vet-pf-one": "One, dead still. Now the other, before it turns round.",
+    "vet-pf-quiet": "Both of them, dead still. Back to the door by the rocks lane.",
+    "moll-pf-relief": "Dock 7 to {callsign}: a Kessel relief is heading for the door.",
+    "vet-pf-lure": "If they get near the Tortoise, sting them or let them see you.",
+    "tomas-pf-go": "Coming out. The Tortoise doesn't turn: don't cut across my bow.",
+    "gb-pf-relief": "Checkpoint relief. Checkpoint, why aren't you answering?",
+    "tomas-pf-half": "Halfway. Full hold and my heart in my mouth.",
+    "tomas-pf-almost": "I can see the holding point. A few more seconds.",
+    "tomas-pf-seen": "They've seen me! Going back inside.",
+    "vet-pf-again": "Again. This time get to the lanterns before he comes out.",
+    "tomas-pf-out": "Out! Heading for the Canteen. Thanks for keeping the door.",
+    "moll-pf-done": "The checkpoint crew are asking for a tow. They say they had a breakdown.",
+    "vet-pf-done": "Not a scratch. On anyone. That's how I like a job."
+  }
+}

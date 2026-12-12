@@ -1,0 +1,26 @@
+{
+  "title": "El relleu",
+  "tagline": "Una nau que no para, i un estoig que ha de canviar de mans.",
+  "summary": "La Cantimplora passa pel cinturó de Ferrum camí de la Tèbia i, plena com va, no pot frenar: fa voltes davant del far. Porta un estoig per a la Mar. Agafa la Falzia, atrapa-la mentre gira, fica el morro a la mànega (6 segons sense desenganxar-te) i porta l'estoig a la plataforma del far.",
+  "objectives": {
+    "catch": "Atrapa la Cantimplora mentre fa voltes i fica el morro a la mànega: 6 segons sense desenganxar-te",
+    "deliver": "Porta l'estoig a la Mar: aterra a la plataforma del far",
+    "answer": "Torna a la Cantimplora abans que surti del cercle (70 segons) i passa-li la resposta per la mànega: 6 segons"
+  },
+  "radio": {
+    "mar-rl-call": "{callsign}, la Cantimplora passa per Ferrum i em porta una cosa. No pararà: plena com va, si frena li costa mitja hora tornar a arrencar. L'hauràs d'agafar al vol.",
+    "tomas-rl-hello": "Aquí el Tomàs, des de la Cantimplora. Faig voltes davant del far i no freno. Vine pel costat, iguala'm la velocitat i fica el morro a la mànega.",
+    "vet-rl-tip": "No hi entris de cara: posa't darrere seu i gira amb ella, per la banda de dins del cercle. La Falzia corre massa; frena tu, que ella no ho farà.",
+    "tomas-rl-wait": "Encara soc aquí, eh. Fent voltes com un peix dins d'un bol.",
+    "vet-rl-brake": "Si t'avances, la mànega se te'n va. Poc gas, i deixa que la corba vingui a tu.",
+    "tomas-rl-passed": "Ja el tens! Un estoig per a la Mar. No l'obris pel camí, que és seu.",
+    "mar-rl-open": "Vidres nous per a la llanterna. I una nota del Tomàs: em demana a quina hora passen les llanternes de la Kessel pel camí de la Tèbia.",
+    "mar-rl-reply": "Les tinc apuntades. {callsign}, porta-li-les abans que surti del cercle: li queda una volta.",
+    "tomas-rl-lap": "Setanta segons i me'n vaig. Si no hi arribes, passaré a cegues, i a tu no et podrem pagar.",
+    "vet-rl-watch": "Dues guardes de la Kessel venen a xafardejar. No disparen: només miren. Tu, a la mànega.",
+    "ga-rl-look": "Una Falzia de la Confraria fent pessigolles a un camió d'aigua. Apunta-ho, que el pont ho voldrà saber.",
+    "tomas-rl-late": "Ja he sortit del cercle. Passa-m'ho igualment, que t'espero a la mànega, però aquest relleu no compta i no cobraràs. Si vols, torna-hi des del tauler.",
+    "tomas-rl-done": "Rebut! Ara sé per on no passar. La Tèbia tindrà l'aigua a l'hora.",
+    "mar-rl-done": "Un estoig cap aquí, una nota cap allà, i la Cantimplora sense frenar ni un moment. Això és un relleu."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "De lluny",
+  "tagline": "On va la guarda que ronda el moll?",
+  "summary": "Algunes nits, una guarda de la Kessel ronda Moll 7 i després desapareix. Des de la vora de les roques, mira-la 12 segons sense que la seva llanterna et vegi. Quan marxi, segueix amb l'escàner l'escalfor del seu motor fins on s'ha aturat, i després torna a casa.",
+  "objectives": {
+    "watch": "Ves a la vora de les roques i mira la guarda 12 segons. Per acabar, cal que faci 12 segons seguits que la seva llanterna no et veu",
+    "trail": "Segueix l'escalfor del seu motor amb l'escàner: on el senyal puja, ets més a prop",
+    "rocks": "L'escalfor entra a les roques: segueix l'escàner fins al cor de les roques",
+    "read": "Ves a la caixa de l'altra banda de les roques i queda-t'hi al costat mentre la Vet la llegeix (10 segons)",
+    "hide": "Amaga't al cor de les roques fins que faci 12 segons seguits que cap llanterna no et veu",
+    "home": "Torna pels anells del carril de tornada i aterra a la plataforma 1 del Moll 7"
+  },
+  "actions": {
+    "watch": "Mires la volta de la guarda",
+    "read": "La Vet llegeix la caixa"
+  },
+  "objects": {
+    "box": {
+      "name": "La caixa de la Kessel",
+      "phrase": "la caixa"
+    }
+  },
+  "radio": {
+    "moll-f-call": "{callsign}, aquí Moll 7. La guarda de la Kessel torna a rondar el moll, i quan acaba la volta desapareix. Vull saber on va.",
+    "moll-f-hello": "Ja la tens a fora, amb la llanterna encesa. Mira-te-la des de la vora de les roques.",
+    "vet-f-lights": "T'he apagat el llum. Si la llanterna t'enganxa, sabrà que la mirem.",
+    "iri-f-count": "No hi vagis recte: passa-li per fora de la volta. Quan la llanterna giri cap a tu, arrima't a una roca.",
+    "moll-f-gone": "Ara! Ha apagat la llanterna i ha marxat cap a la boia.",
+    "vet-f-scan": "On para un motor, hi queda escalfor. Segueix l'escàner.",
+    "vet-f-warmer": "Si el senyal puja, vas bé. Si baixa, gira.",
+    "vet-f-buoy": "S'ha aturat aquí una estona. Després ha tirat cap a les roques.",
+    "iri-f-rocks": "Cap a les roques? Doncs hi ha deixat alguna cosa.",
+    "moll-f-hint": "Allà no hi va mai ningú. Per això deu anar-hi.",
+    "vet-f-heart": "L'escalfor continua cap a l'altra banda. Hi ha una caixa enganxada a una roca.",
+    "vet-f-read": "És un comptador. La Kessel hi compta l'aire que respirem a Moll 7.",
+    "vet-f-half": "L'he deixat comptant a mitges. Si el poso a zero, ho sabran.",
+    "iri-f-back": "Dues llanternes entren per la vora. Al cor de les roques, ara!",
+    "iri-f-go": "No et veuen. Surt pel carril de tornada, i espera que la llanterna giri.",
+    "gb-f-chat": "Cada nit igual: venir a llegir una caixa.",
+    "ga-f-chat": "Calla i llegeix. El pont vol els números.",
+    "moll-f-bill": "Ens volen cobrar l'aire que respirem a casa nostra.",
+    "moll-f-done": "A casa. Que llegeixin: aquesta setmana, Moll 7 respira a mitja tarifa.",
+    "vet-f-done": "Et torno a encendre el llum."
+  }
+}

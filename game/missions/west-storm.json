@@ -1,0 +1,351 @@
+{
+  "id": "west-storm",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "sis"
+    ]
+  },
+  "family": "tow",
+  "length": "medium",
+  "minutes": [
+    4,
+    6
+  ],
+  "difficulty": 3,
+  "meet": "ferrum-beacon",
+  "call": [
+    "mar-ws-call",
+    "mar-ws-hello"
+  ],
+  "presentation": {
+    "place": "storm-west",
+    "size": 1200
+  },
+  "start": {
+    "place": "ferrum-beacon-respawn",
+    "facing": "storm-west",
+    "radio": [
+      "tomas-ws-static"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "cormorant"
+    ],
+    "needs": [
+      "tow"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "wreck",
+      "model": "lammergeier-wreck",
+      "place": "mule-guards"
+    },
+    {
+      "id": "kpod",
+      "model": "capsule",
+      "place": "old-valve"
+    }
+  ],
+  "respawn": "ferrum-beacon-respawn",
+  "phases": [
+    {
+      "id": "search",
+      "scan": "wreck",
+      "action": "load",
+      "respawn": "ferrum-beacon-respawn",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "sis-signal",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "tomas-ws-knock"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "zone": "wreck",
+            "who": "player"
+          },
+          "radio": [
+            "tomas-ws-found"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "wreck",
+        "seconds": 12
+      }
+    },
+    {
+      "id": "choose",
+      "choice": {
+        "options": [
+          {
+            "setState": {
+              "kessel": "rescued"
+            },
+            "radio": [
+              "tomas-ws-fetch"
+            ],
+            "goTo": "rescue"
+          },
+          {
+            "setState": {
+              "kessel": "guided"
+            },
+            "radio": [
+              "tomas-ws-warn"
+            ],
+            "goTo": "lead"
+          }
+        ]
+      },
+      "retreatAll": true
+    },
+    {
+      "id": "rescue",
+      "retreatAll": true,
+      "scan": "kpod",
+      "action": "load",
+      "respawn": "tank-path",
+      "during": [
+        {
+          "at": 9,
+          "radio": [
+            "mar-ws-patrol"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "zone": "kpod",
+            "who": "player"
+          },
+          "radio": [
+            "gb-ws-hello"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "kpod",
+        "seconds": 12
+      },
+      "onEnd": [
+        {
+          "hide": "kpod"
+        },
+        {
+          "radio": [
+            "gb-ws-aboard",
+            "tomas-ws-back"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-a",
+      "tow": "wreck",
+      "respawn": "tank-path",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "sis-signal",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "mar-ws-lanterns"
+          ],
+          "once": true
+        },
+        {
+          "at": 21,
+          "radio": [
+            "gb-ws-own"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "towing": "wreck"
+          },
+          "radio": [
+            "tomas-ws-hook"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "ferrum-approach",
+            "who": "player"
+          },
+          {
+            "towing": "wreck"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "hide": "wreck"
+        },
+        {
+          "radio": [
+            "mar-ws-done-a",
+            "tomas-ws-done"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lead",
+      "retreatAll": true,
+      "scan": "kpod",
+      "action": "observe",
+      "respawn": "tank-path",
+      "waves": [
+        {
+          "at": 3,
+          "ships": {
+            "guard": 2
+          },
+          "from": "storm-west",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 0,
+          "effects": [
+            {
+              "headlamp": true
+            }
+          ]
+        },
+        {
+          "at": 9,
+          "radio": [
+            "p3-ws-light"
+          ],
+          "once": true
+        },
+        {
+          "at": 16,
+          "radio": [
+            "p5-ws-follow"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "zone": "kpod",
+            "who": "player"
+          },
+          "radio": [
+            "p5-ws-check"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "kpod",
+        "seconds": 12
+      },
+      "onEnd": [
+        {
+          "headlamp": false
+        },
+        {
+          "hide": "kpod"
+        },
+        {
+          "radio": [
+            "p3-ws-found",
+            "tomas-ws-breathe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-b",
+      "retreatAll": true,
+      "tow": "wreck",
+      "during": [
+        {
+          "when": {
+            "towing": "wreck"
+          },
+          "radio": [
+            "tomas-ws-hook",
+            "mar-ws-home"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "ferrum-approach",
+            "who": "player"
+          },
+          {
+            "towing": "wreck"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "hide": "wreck"
+        },
+        {
+          "radio": [
+            "mar-ws-done-b",
+            "tomas-ws-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 1
+      }
+    }
+  ]
+}

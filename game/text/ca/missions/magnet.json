@@ -1,0 +1,29 @@
+{
+  "title": "L'imant",
+  "tagline": "Les lents del far se'n van cap a llevant.",
+  "summary": "Una caixa de lents de recanvi del far s'ha esberlat al cinturó de Ferrum, davant mateix del far, i un imant de la Kessel, a la banda de llevant, les estira totes. Agafa el Corb marí i pesca-les abans que hi arribin. Després, torna al far.",
+  "objectives": {
+    "net": "Pesca almenys tres lents abans que l'imant se n'endugui dues: passa-hi per sobre",
+    "hook": "Pesca les lents que queden fins a tenir-ne cinc: si l'imant se n'endú dues, tornes a començar. Al control hi ha llanternes",
+    "home": "Torna al far de Ferrum amb les lents"
+  },
+  "radio": {
+    "mar-im-call": "{callsign}, se m'ha esberlat una caixa de lents al cinturó. Són els vidres del far, i se'n van cap a llevant. Agafa el Corb marí.",
+    "mar-im-hello": "Sis lents de recanvi. Sense elles, el primer vidre que es trenqui deixa el far a les fosques.",
+    "vet-im-magnet": "La Kessel té un imant al control de llevant. Diu que hi pesca ferralla. Avui hi pesca les nostres lents.",
+    "vet-im-there": "Les veig, aquí davant! Brillen. Passa-hi per sobre i les agafes: el Corb marí té bona panxa.",
+    "vet-im-first": "Una a dins. No t'adormis, que les altres no s'esperen.",
+    "mar-im-ahead": "Comença per les que van més avançades. Les del darrere encara tenen camí.",
+    "vet-im-lost-net": "Dues a l'imant. Així no fem res: tornem-hi des del principi.",
+    "kessel-im-power": "Kessel S.A. informa: tot el que va a la deriva pel cinturó és ferralla, i la ferralla és nostra. Pugem la potència de l'imant.",
+    "vet-im-faster": "Ho has sentit? Ara van el doble de ràpid. I al control hi surten patrulles.",
+    "vet-im-rocks": "Les patrulles fan voltes a l'imant amb la llanterna. Pesca abans que hi arribin, i posa roca entre tu i la llum.",
+    "ga-im-chat": "Control de llevant. Avui arriba ferralla bonica. Brilla.",
+    "gb-im-chat": "Doncs no la toquis, que tot és de la casa.",
+    "mar-im-lost": "Dues lents a l'imant: ara són de la Kessel. Torna-hi, que encara hi som a temps.",
+    "vet-im-five": "Cinc! Les tenim. Sortim d'aquí abans que les llanternes ens trobin.",
+    "kessel-im-off": "Kessel S.A. informa: l'imant s'atura per manteniment. No hi ha res a veure.",
+    "mar-im-done": "Les lents, a casa. El far passarà l'hivern amb llum.",
+    "vet-im-done": "Hem pescat a l'esquena d'un imant. Ho explicaré al port i no s'ho creurà ningú."
+  }
+}

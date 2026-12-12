@@ -31,7 +31,7 @@ interface Economy {
   boost: number;
   cruise: number;
   price: ByStation;
-  jobs: { handmade: number; base: number; perKm: number; risk: number; clean: number; urgent: number; pay: ByStation };
+  jobs: { handmade: number; daily: number[]; base: number; perKm: number; risk: number; clean: number; urgent: number; pay: ByStation };
   upgrades: Record<Upgrade, { steps: number[]; cost: number[]; merit: number[] }>;
   dropWater: number;
   shop: Record<string, { module: string; cost: number }[]>;
@@ -269,7 +269,8 @@ export function payOf(tp: Season, m: Mission, opts: { seen: number; km?: number;
   if (m.simulator || m.corner) return 0;
   if (m.type === 'story') return m.number > ECONOMY.storyFreeUntil ? ECONOMY.storyPay : 0;
   const j = ECONOMY.jobs;
-  let v = m.water ?? (opts.km !== undefined ? j.base + opts.km * j.perKm + (opts.risky ? j.risk : 0) : j.handmade);
+  const byHand = m.daily ? (j.daily[(m.difficulty ?? 3) - 1] ?? j.handmade) : j.handmade;
+  let v = m.water ?? (opts.km !== undefined ? j.base + opts.km * j.perKm + (opts.risky ? j.risk : 0) : byHand);
   if (opts.risky && opts.seen === 0) v += j.clean;
   // (amb pressa, paga més; si arribes tard, no paga: vegeu `limit`)
   if (m.generated === 'urgent') v += j.urgent;

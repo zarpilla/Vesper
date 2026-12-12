@@ -22,7 +22,7 @@ import { Intro, FINAL } from './intro';
 import { Presentation, type Shot } from './presentacio';
 import { statsFase, statsJuga, statsMissio } from './estadistiques';
 import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, hoseFill, paintColor, payOf, tankOf, tones, waterOf } from './aigua';
-import { delivered, JOBS, loseJob, syncJobs } from './encarrecs';
+import { delivered, JOBS, loseJob, syncJobs, today } from './encarrecs';
 import { Hose } from './manega';
 import { SystemMap, Radar, drawSystemMap } from './mapa';
 import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
@@ -31,7 +31,7 @@ import type { Target, Phase, MissionHost, Mission, Mover, Choice, Slot } from '.
 import { loadModels, release } from './models';
 import { Pilot } from './pilot';
 import { gridable, segmentHit } from './camgrid';
-import { MISSIONS, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, theStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass, bestTimes } from './partida';
+import { MISSIONS, DAILY, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, theStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass, bestTimes } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import type { Medal } from './partida';
@@ -76,7 +76,7 @@ const CANCEL_AWAY = 600;
 const OPENED_ROCKS: [string, string][] = [['blocked-pass', 'rovell-plug']];
 const TEST_ID = new URLSearchParams(location.search).get('mission');
 // (i, en desenvolupament, els esborranys del dissenyador: game/drafts, vegeu esborranys.ts)
-const TEST = [...MISSIONS, ...SIMS, ...CORNERS].find((m) => m.id === TEST_ID) ?? draft(TEST_ID);
+const TEST = [...MISSIONS, ...DAILY, ...SIMS, ...CORNERS].find((m) => m.id === TEST_ID) ?? draft(TEST_ID);
 /** A la prova d'una missió llarga, `?act=2` la comença a l'acte II (com si es reprengués). */
 /**
  * Les missions fetes, per a on és la Draga (`World.setStage`). En una prova, les d'història d'abans de la que es prova (o,
@@ -132,8 +132,11 @@ useState(state);
 /** La partida: les missions, la flota, l'inventari (vegeu partida.ts). */
 const season = loadSeason();
 migrateLocks(season);
-/** A les estadístiques, els encàrrecs generats van junts per mena (`g-porta`...): cada un té un id diferent. */
-const statsId = (m: Mission) => (m.generated ? `g-${m.generated}` : m.id);
+/**
+ * A les estadístiques, els encàrrecs generats van junts per mena (`g-porta`...): cada un té un id diferent. Els escrits
+ * (game/daily), pel nom de la missió.
+ */
+const statsId = (m: Mission) => (m.daily ? m.daily : m.generated ? `g-${m.generated}` : m.id);
 const saveSeasonFlag = () => saveSeason(season);
 
 /** La nau de l'última missió, si aquella missió no la demanava (la que et vas quedar: vegeu `When.flew`). */
@@ -1522,7 +1525,7 @@ class Game {
   }
 
   private withSiphons(m: Mission) {
-    return m.phases.some((f) => f.waves?.some((o) => o.ships.siphon));
+    return m.phases.some((f) => f.waves?.some((o) => o.ships.siphon && o.attitude !== 'watch'));
   }
 
   /** A viatjar cap a la missió `m` (o lliure, si ja no en queda cap). */
@@ -2008,7 +2011,7 @@ class Game {
       .map((c) => `<span>${t('ui.game.menu.seat', { role: ROLES[c.role] ?? c.role, who: c.bot ? t('ui.game.menu.bot', { name: character(c.bot)?.name ?? c.bot }) : t('ui.game.youInSeat') })}</span>`)
       .join('');
     $('missions').replaceChildren(
-      ...MISSIONS.map((x) => {
+      ...[...MISSIONS.filter((x) => !x.generated), ...DAILY].map((x) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = missionName(x);
@@ -5256,6 +5259,8 @@ class Game {
         season.done.push(m.id);
         statsMissio(statsId(m));
         season.merit += this.rewards.merit ?? 0;
+        season.lastFamily = m.family ?? null;
+        if (m.daily) (season.dailyDone ??= {})[m.daily] = today();
         if (this.rewards.module) season.modules.push(this.rewards.module);
         if (gift) newShip(season, gift, giftAt);
         season.shipGift = null;

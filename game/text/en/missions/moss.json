@@ -1,0 +1,47 @@
+{
+  "title": "Moss",
+  "tagline": "It makes air, it isn't Kessel's, and it's thirsty.",
+  "summary": "Juana is growing Ferrum moss in Capsule 7: it eats rock dust and makes air. Take the Seed, load the trays, water them by flying slowly through the ice rings of the Wheel, without hitting anything, and bring them to the Lighthouse.",
+  "objectives": {
+    "load": "Go to Capsule 7, Juana's greenhouse, and stay beside it while she loads the trays (8 seconds)",
+    "water": "Water the moss: fly through the Wheel's 10 rings under 25 m/s, without hitting a single rock",
+    "hide": "Hide by the stranded tank, in the heart of the belt, and let no lantern see you for 5 seconds. 40 m/s at most",
+    "home": "Bring the moss to the Lighthouse and land gently on the pad. If you get hit, trays break"
+  },
+  "actions": {
+    "load": "Juana loads the moss trays"
+  },
+  "objects": {
+    "greenhouse": {
+      "name": "Capsule 7",
+      "phrase": "Juana's greenhouse"
+    },
+    "shelter": {
+      "name": "The Stranded Tank",
+      "phrase": "the stranded tank"
+    }
+  },
+  "radio": {
+    "mar-ms-call": "{callsign}, Juana says she's got something that makes air and doesn't belong to Kessel. Go and fetch it in the Seed: she's the gentlest ship I have.",
+    "juana-ms-hello": "I'm at Capsule 7, the old miners' pod. Mar lent it to me, and now it's my greenhouse.",
+    "vet-ms-seed": "A Seed going to fetch plants. Someone thought hard about that.",
+    "juana-ms-arrive": "Stop alongside, I'm putting the trays in.",
+    "juana-ms-water": "Now it's thirsty. Fly through the Wheel's ten ice rings under 25 metres per second, without hitting anything.",
+    "vet-ms-slow": "Watch the speedometer, not the rocks. The rocks don't move; you do.",
+    "juana-ms-ice": "If a ring doesn't light up, you went through too fast. Turn round and go again.",
+    "juana-ms-broken": "Oh! A tray's cracked. The others are holding: start the Wheel again.",
+    "vet-ms-again": "Slower. Nobody's timing us.",
+    "juana-ms-drink": "It's drinking! Look how green it's going.",
+    "mar-ms-patrol": "Careful: two Kessel lanterns between the Wheel and the Lighthouse.",
+    "vet-ms-rocks": "Lanterns can't see through rock. Head for the stranded tank!",
+    "vet-ms-heavy": "And the soaked moss is heavy: 40 at most. We can't run; we'll hide.",
+    "vet-ms-shot": "They hit us! A tray's cracked; the others are holding.",
+    "juana-ms-again": "Back to the rocks, and don't let them see you. Don't even touch the ones left.",
+    "vet-ms-lost": "They can't see us now. To the Lighthouse, gently.",
+    "p3-ms-chat": "Patrol 3. They say someone round here makes air without paying.",
+    "p5-ms-chat": "Who'd make air? You don't make air: you buy it.",
+    "vet-ms-knock": "Careful, that hit! Another tray. Softer, we're nearly there.",
+    "mar-ms-done": "Moss at the Lighthouse. We'll put it in the east windows and let it breathe.",
+    "juana-ms-done": "Water it now and then. And don't tell anyone where it came from."
+  }
+}

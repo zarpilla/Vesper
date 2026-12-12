@@ -15,7 +15,7 @@ import * as THREE from 'three';
 import type { Frame } from './input';
 import type { Cond, MissionRunner, Phase } from './mission';
 import type { Hose } from './manega';
-import type { Ship } from './ships';
+import { HunterBrain, type Ship } from './ships';
 import type { Solid, World } from './world';
 
 type V3 = THREE.Vector3;
@@ -37,6 +37,10 @@ export interface PilotView {
   readonly targets: readonly { def: { id: string; radius?: number }; pos: V3; done: boolean }[];
   readonly canFire: boolean;
   readonly cannons: boolean;
+  /** Dispara amb el raig (que escombra la pantalla d'esquerra a dreta i fixa el primer que troba), no amb els canons. */
+  readonly hasRay: boolean;
+  /** Una nau que fa una ruta sola durant la fase (la Mula que escortes). */
+  mover(id: string): Ship | null;
   readonly abilities: readonly string[];
   /** El raig ja ha fixat el blanc: cal deixar anar el clic. */
   readonly rayLock: boolean;
@@ -69,6 +73,10 @@ export type Goal =
   | { k: 'sting' }
   | { k: 'siphon'; ship: Ship }
   | { k: 'attack'; pos: V3 }
+  /** Anar amb una nau que fa la seva ruta, i endur-se'n les patrulles abans que la vegin. */
+  | { k: 'escort'; ship: Ship }
+  /** Baixar a un planeta: anar-hi i prémer E quan ja es pot entrar a l'atmosfera. */
+  | { k: 'enter'; pos: V3 }
   | { k: 'surface' }
   /** Esperar on és: el que falta passa sol (el temps, una nau que arriba). */
   | { k: 'wait' };
@@ -108,7 +116,7 @@ export class Pilot {
     const o = v.tow && !v.tow.attached ? v.objects.get(v.tow.id) : undefined;
     if (o) return { k: 'attach', pos: o.obj.position };
     // Les xucladores buiden el far: si n'hi ha cap, primer tapar-les.
-    if (f.doneWhen && hasKey(f.doneWhen, 'beaconLight')) {
+    if (f.doneWhen && ['beaconLight', 'wavesDone', 'stunned'].some((k) => hasKey(f.doneWhen!, k))) {
       const s = this.nearest(v.ships.filter((x) => x.alive && x.kind === 'siphon' && !x.capped && !x.passive));
       if (s) return { k: 'siphon', ship: s };
     }
@@ -122,6 +130,8 @@ export class Pilot {
     if ('all' in c) {
       const open = c.all.filter((x) => !m.check(x));
       const active = open.find((x) => !isPassive(x));
+      // (si a més cal que no la vegin i la cacen, i la nau corre més: primer perdre-les, i després anar-hi)
+      if (active && open.some((x) => 'hidden' in x) && this.canOutrun(this.hunting())) return { k: 'hide' };
       if (active) return this.goalFor(active, f);
       // Només falta esperar (o amagar-se): sense moure's del lloc on ja s'ha complert el que demana ser-hi.
       const here = c.all.find((x) => isPositional(x) && m.check(x));
@@ -175,6 +185,9 @@ export class Pilot {
     }
     if ('rings' in c) {
       const r = v.routeId ? v.world.routes[v.routeId] : undefined;
+      // (un blanc més a prop que l'anell següent, com diu la marca del HUD: un cop passat, ja no es veuria)
+      const d = v.destination();
+      if (r?.next && d && !d.pos.equals(r.next) && v.targets.some((b) => !b.done && b.pos.equals(d.pos))) return { k: 'attack', pos: d.pos };
       return r?.next ? { k: 'go', pos: r.next } : null;
     }
     if ('pieces' in c) {
@@ -193,6 +206,8 @@ export class Pilot {
       return s ? { k: 'siphon', ship: s } : { k: 'wait' };
     }
     if ('wavesDone' in c) {
+      const s = this.nearest(v.ships.filter((x) => x.alive && x.kind === 'siphon' && !x.capped && !x.passive));
+      if (s) return { k: 'siphon', ship: s };
       const e = this.nearest(this.enemies());
       return e && v.canFire ? { k: 'attack', pos: e.pos } : { k: 'hide' };
     }
@@ -204,9 +219,13 @@ export class Pilot {
       }
       return { k: 'wait' };
     }
+    if ('arrived' in c) {
+      const s = v.mover(c.arrived);
+      return s ? { k: 'escort', ship: s } : { k: 'wait' };
+    }
     if ('surface' in c || 'landSurface' in c) {
       const d = v.destination();
-      return d ? { k: 'go', pos: d.pos } : { k: 'wait' };
+      return d ? { k: 'enter', pos: d.pos } : { k: 'wait' };
     }
     return { k: 'wait' };
   }
@@ -279,12 +298,17 @@ export class Pilot {
         this.hold(f, g.pos, g.radius);
         f.interact = p.pos.distanceTo(g.pos) < g.radius && this.pulse;
         break;
+      case 'enter':
+        this.travel(f, g.pos, Infinity);
+        f.interact = this.pulse;
+        break;
       case 'hide':
         this.hide(f);
         break;
       case 'show': {
         const e = this.nearest(this.enemies());
-        if (e) this.hold(f, e.pos.clone().add(p.pos.clone().sub(e.pos).setLength(220)), 60);
+        // (davant de la llanterna, que és on mira: al darrere no veu ningú)
+        if (e) this.hold(f, e.pos.clone().addScaledVector(e.forward(), 170), 40);
         else this.coast(f);
         break;
       }
@@ -292,10 +316,14 @@ export class Pilot {
         this.sting(f);
         break;
       case 'siphon':
-        this.travel(f, g.ship.pos, 0, 18);
+        this.travel(f, g.ship.pos, g.ship.speed, 18);
         break;
       case 'attack':
         this.travel(f, g.pos, 0, 70);
+        this.offset(f, g.pos);
+        break;
+      case 'escort':
+        this.escort(f, g.ship);
         break;
       case 'wait':
         this.coast(f);
@@ -340,8 +368,9 @@ export class Pilot {
 
   /** El gas per anar a `speed` m/s (amb l'assistència, la nau va a gas × velocitat màxima). */
   private gas(speed: number): number {
-    const p = this.v.player;
-    return clamp(speed / (p.spec.maxSpeed * p.limit), 0, 1);
+    const p = this.v.player, m = this.v.mission;
+    const broken = m && !m.done ? m.current?.breakdown?.maxSpeed : undefined;
+    return clamp(speed / Math.min(p.spec.maxSpeed * p.limit, broken ?? Infinity), 0, 1);
   }
 
   /**
@@ -358,44 +387,68 @@ export class Pilot {
     }
     const ent = so && w.entrances[so.id];
     if (so && ent) {
-      const inside = (q: V3) => q.distanceTo(so.centre) < so.radius;
+      // (a dins de debò: es veu la boca, i des de la banda de dins; una vàlvula de fora del casc no ho és)
+      const out = ent.front.clone().sub(ent.mouth);
+      const inside = (q: V3) => q.distanceTo(so.centre) < so.radius && q.clone().sub(ent.mouth).dot(out) < 0 && w.sees(q, ent.mouth);
       if (inside(p) && !inside(to)) return { pos: w.sees(p, ent.front) ? ent.front : ent.mouth, speed: 12 };
       if (inside(to)) {
         const seesMouth = w.sees(p, ent.mouth) && p.distanceTo(ent.front) < p.distanceTo(ent.mouth) + 30;
         return { pos: seesMouth || p.distanceTo(ent.front) < 25 ? ent.mouth : ent.front, speed: 12 };
       }
     }
-    const d = this.detour;
-    if (!d || d.to.distanceTo(to) > 60 || d.pos.distanceTo(p) < 25 || v.now - d.at > 8) this.detour = { to: to.clone(), pos: this.around(to, so, slack), at: v.now };
-    return { pos: this.detour!.pos, speed: 20 };
+    let d = this.detour;
+    if (!d || d.to.distanceTo(to) > 60 || v.now - d.at > 12) d = this.detour = { to: to.clone(), path: this.path(to, so, slack), at: v.now };
+    while (d.path.length > 1 && (d.path[0]!.distanceTo(p) < 20 || this.free(p, d.path[1]!))) d.path.shift();
+    if (d.path[0]!.distanceTo(p) < 15) {
+      this.detour = null;
+      return null;
+    }
+    return { pos: d.path[0]!, speed: 20 };
   }
 
-  /** Un punt de pas per rodejar un sòlid: on s'arriba recte i des d'on es veu el destí, fent la mínima volta. */
-  private around(to: V3, so: Solid | undefined, slack: number): V3 {
-    const w = this.v.world, p = this.v.player.pos;
-    const free = (a: V3, b: V3) => !w.solids.some((x) => x.blocks(a, b));
-    const cands: V3[] = [];
+  private free(a: V3, b: V3): boolean {
+    return !this.v.world.solids.some((x) => x.blocks(a, b));
+  }
+
+  /**
+   * El camí per rodejar un sòlid: el més curt (Dijkstra) per uns quants punts al voltant del sòlid i del destí (i els de la
+   * ruta de la fase: el túnel de la drassana), de punt en punt que es vegin.
+   */
+  private path(to: V3, so: Solid | undefined, slack: number): V3[] {
+    const v = this.v, p = v.player.pos;
+    const nodes: V3[] = [p.clone()];
     for (let x = -1; x <= 1; x++)
       for (let y = -1; y <= 1; y++)
         for (let z = -1; z <= 1; z++) {
           if (!x && !y && !z) continue;
           const dir = new THREE.Vector3(x, y, z).normalize();
-          cands.push(to.clone().addScaledVector(dir, 45), to.clone().addScaledVector(dir, 110));
-          if (so) cands.push(so.centre.clone().addScaledVector(dir, so.radius + 30));
+          nodes.push(to.clone().addScaledVector(dir, 45), to.clone().addScaledVector(dir, 110));
+          if (so) nodes.push(so.centre.clone().addScaledVector(dir, so.radius + 30), so.centre.clone().addScaledVector(dir, so.radius * 0.65));
         }
-    let best: V3 | null = null, bd = Infinity;
-    for (const c of cands) {
-      const near = c.distanceTo(p);
-      // (no tornar a triar el mateix punt, si és on s'ha encallat)
-      if (near < 25 || !free(p, c)) continue;
-      // (des d'on no es veu el destí també val, si no n'hi ha cap de millor: des d'allà se'n buscarà un altre)
-      const score = near + c.distanceTo(to) + (free(c, short(c, to, slack)) ? 0 : 2000);
-      if (score < bd) {
-        bd = score;
-        best = c;
+    if (v.routeId) nodes.push(...(v.world.routes[v.routeId]?.points ?? []).map((q) => q.clone()));
+    const cost = nodes.map((_, i) => (i ? Infinity : 0)), from = nodes.map(() => -1), done = nodes.map(() => false);
+    let end = -1, endCost = Infinity;
+    for (;;) {
+      let k = -1;
+      for (let i = 0; i < nodes.length; i++) if (!done[i] && cost[i]! < Infinity && (k < 0 || cost[i]! < cost[k]!)) k = i;
+      if (k < 0 || cost[k]! >= endCost) break;
+      done[k] = true;
+      const a = nodes[k]!;
+      // (el primer pas, d'on som, ha de ser un tros: si no, és on s'ha encallat)
+      if (k && this.free(a, short(a, to, slack)) && cost[k]! + a.distanceTo(to) < endCost) {
+        end = k;
+        endCost = cost[k]! + a.distanceTo(to);
+      }
+      for (let i = 1; i < nodes.length; i++) {
+        const d = a.distanceTo(nodes[i]!);
+        if (done[i] || cost[k]! + d >= cost[i]! || (!k && d < 25) || !this.free(a, nodes[i]!)) continue;
+        cost[i] = cost[k]! + d;
+        from[i] = k;
       }
     }
-    return best ?? p.clone().add(p.clone().sub(so?.centre ?? to).setLength(80));
+    const out: V3[] = [];
+    for (let i = end; i > 0; i = from[i]!) out.unshift(nodes[i]!);
+    return out.length ? out : [p.clone().add(p.clone().sub(so?.centre ?? to).setLength(80))];
   }
 
   /**
@@ -414,7 +467,7 @@ export class Pilot {
     }
   }
 
-  private detour: { to: V3; pos: V3; at: number } | null = null;
+  private detour: { to: V3; path: V3[]; at: number } | null = null;
   private stuckUntil = -1;
   private last: { pos: V3; at: number; seen: number } | null = null;
 
@@ -442,7 +495,7 @@ export class Pilot {
     f.throttle = this.gas(want);
     const onRoute = !!route?.next && vmax > 1e5 && route.next.equals(to);
     f.boost = !onRoute ? s.dist > 700 && s.align > 0.985 && vmax > 1e5 : s.align > 0.985 && (route?.radius ?? 0) >= 12;
-    if (onRoute && s.align > 0.9) f.throttle = 1;
+    if (onRoute) f.throttle = s.align > 0.9 ? 1 : Math.max(f.throttle, s.align > 0.5 ? 0.7 : 0);
     // el creuer per anar lluny (un cop), i sortir-ne a prop
     if (s.dist > 3000 && s.align > 0.95 && !p.cruising && !this.cruiseAsked) {
       f.cruise = true;
@@ -483,12 +536,19 @@ export class Pilot {
     // (a menys de la velocitat que demana la plataforma quan s'hi arriba)
     if (!this.detour) f.throttle = Math.min(f.throttle, this.gas(Math.max(1.5, speed * 0.6) + Math.max(0, d - 8) * 0.35));
     f.boost = f.boost && d > 400;
+    // (feta la feina, les naus que no caben a la plataforma s'amarren a fora: a poc a poc i amb E)
+    if (v.mission?.done && p.speed < 15) f.interact = this.pulse;
   }
 
   /** La mànega (es mou): entrar-hi per darrere, encarada com la mànega, a la velocitat de la nau i una mica més. */
   private dock(f: Frame, h: Hose) {
     const p = this.v.player;
     const dm = h.tip.distanceTo(p.pos);
+    // (la boca penja lluny de la nau, i als girs no va cap on va ella: es mira com s'ha mogut)
+    const now = this.v.now, t = this.tip;
+    if (t && now > t.at && now - t.at < 0.5) this.tipVel.lerp(h.tip.clone().sub(t.pos).divideScalar(now - t.at), 0.15);
+    else if (!t || now - t.at >= 0.5) this.tipVel.copy(h.ship.vel);
+    this.tip = { pos: h.tip.clone(), at: now };
     if (dm > 400) {
       // lluny: anar cap a un punt per darrere de la mànega
       this.travel(f, h.tip.clone().addScaledVector(h.dir, -120), h.ship.speed + 10);
@@ -500,21 +560,66 @@ export class Pilot {
     const behind = side.dot(h.dir) < -4;
     // si és pel davant o pel costat de la boca, primer rodejar-la per darrere
     const to = behind || dm < 20 ? back : h.tip.clone().addScaledVector(h.dir, -80).add(side.clone().projectOnPlane(h.dir).setLength(40));
-    this.steer(f, to, 2.5);
-    f.throttle = this.gas(h.ship.speed + clamp(dm * 0.2, 1.5, 9));
+    const close = clamp(dm * 0.2, 1.5, 9);
+    if (behind && dm < 60) {
+      // (al darrere i a prop: la velocitat de la mànega més la d'acostar-s'hi; si només s'apunta on és, en un cercle no
+      // s'hi arriba mai)
+      const want = this.tipVel.clone().add(to.clone().sub(p.pos).setLength(close));
+      // (la nau rellisca als girs: s'hi suma el que li falta per anar com vol)
+      want.addScaledVector(want.clone().sub(p.vel), 1.2);
+      this.steer(f, p.pos.clone().add(want.clone().setLength(20)), 2.5);
+      this.aim = to;
+      f.throttle = this.gas(want.length());
+    } else {
+      this.steer(f, to, 2.5);
+      f.throttle = this.gas(h.ship.speed + close);
+    }
     f.boost = false;
   }
 
+  private tip: { pos: V3; at: number } | null = null;
+  private readonly tipVel = new THREE.Vector3();
+
   /** Amagar-se: darrere una roca que les guardes no veuen, i quieta. */
   private hide(f: Frame) {
-    const v = this.v;
+    const v = this.v, p = v.player;
     const en = this.enemies();
     if (!en.length) {
       this.coast(f);
       return;
     }
+    // (si la cacen i la nau corre més: fugir recte fins a perdre-les, que de més de 750 m ja no la veuen; saltant de roca
+    // en roca les porta sempre a sobre)
+    const hunting = this.hunting();
+    if (this.canOutrun(hunting)) {
+      const away = new THREE.Vector3();
+      for (const s of hunting) away.add(p.pos.clone().sub(s.pos).normalize());
+      if (away.lengthSq() < 0.1) away.copy(p.forward());
+      this.travel(f, p.pos.clone().add(away.setLength(1200)), Infinity);
+      // (quan el turbo s'ha buidat, s'ha de deixar anar i esperar que es torni a omplir)
+      if (p.boostEnergy < 0.08) this.refilling = true;
+      else if (p.boostEnergy > 0.6) this.refilling = false;
+      f.boost = !this.refilling;
+      return;
+    }
     if (!this.hideSpot || v.now - this.hideSpot.at > 3 || !this.safe(this.hideSpot.pos, en)) this.hideSpot = { pos: this.spot(en), at: v.now };
     this.hold(f, this.hideSpot.pos, 14);
+    // (si la cacen, de pressa)
+    if (p.pos.distanceTo(this.hideSpot.pos) > 250 && f.throttle > 0.4) f.boost = true;
+  }
+
+  private refilling = false;
+
+  /** Les guardes que la cacen ara (i encara no l'han perduda). */
+  private hunting(): Ship[] {
+    const v = this.v;
+    return this.enemies().filter((s) => s.stunned <= v.now && s.brain instanceof HunterBrain && !s.brain.lost && s.pos.distanceTo(v.player.pos) < 950);
+  }
+
+  /** Si la nau pot deixar enrere totes aquestes (només les molt ràpides: el turbo es buida; i amb un remolc, no). */
+  private canOutrun(hunters: Ship[]): boolean {
+    const v = this.v;
+    return hunters.length > 0 && !v.tow?.attached && hunters.every((s) => v.player.spec.boostSpeed > s.spec.boostSpeed * 1.5);
   }
 
   /** Un amagatall: el punt darrere d'una roca (de cara a fora de les guardes) més a prop que cap guarda no veu. */
@@ -529,9 +634,9 @@ export class Pilot {
       const d = r.pos.distanceTo(p.pos);
       if (d > 1400) continue;
       const at = r.pos.clone().add(r.pos.clone().sub(c).setLength(r.r + 14));
-      // (més a prop de la nau, i més lluny de les guardes: a menys de 300 m d'una, quan hi arribes ja t'ha vist)
-      const score = at.distanceTo(p.pos) - at.distanceTo(c) * 0.8;
-      if (score < bd && en.every((s) => s.pos.distanceTo(at) > 300) && this.safe(at, en)) {
+      // (més a prop de la nau, i més lluny de les guardes: a menys de 300 m d'una, només si no n'hi ha cap altre)
+      const score = at.distanceTo(p.pos) - at.distanceTo(c) * 0.8 + (en.some((s) => s.pos.distanceTo(at) < 300) ? 500 : 0);
+      if (score < bd && this.safe(at, en)) {
         bd = score;
         best = at;
       }
@@ -543,6 +648,37 @@ export class Pilot {
   /** Si cap guarda veu aquest punt (o és massa lluny per veure-hi). */
   private safe(at: V3, en: Ship[]): boolean {
     return en.every((s) => s.pos.distanceTo(at) > 900 || !this.v.world.sees(s.pos, at));
+  }
+
+  /**
+   * Amb el raig i guardes pel mig: girar la nau perquè el blanc quedi a l'esquerra de la pantalla, que l'escàner el trobi
+   * primer (si no, va congelant guardes i no hi arriba mai).
+   */
+  private offset(f: Frame, to: V3) {
+    const v = this.v, p = v.player;
+    this.offAxis = v.hasRay && p.pos.distanceTo(to) < 260 && v.world.sees(p.pos, short(p.pos, to, 14)) && this.enemies().some((s) => s.stunned <= v.now && s.pos.distanceTo(p.pos) < 600);
+    if (!this.offAxis) return;
+    const l = to.clone().sub(p.pos).applyQuaternion(p.obj.quaternion.clone().invert());
+    f.yaw = clamp((Math.atan2(l.x, -l.z) + 0.45) * 2.2);
+    f.pitch = clamp(Math.atan2(l.y, -l.z) * 2.2);
+  }
+
+  private offAxis = false;
+
+  /** Escortar: si una patrulla és a prop de la nau, deixar-s'hi veure perquè et segueixi; si ja et cacen, endur-se-les lluny. */
+  private escort(f: Frame, ship: Ship) {
+    const v = this.v, p = v.player;
+    const near = this.enemies().filter((s) => s.stunned <= v.now && s.pos.distanceTo(ship.pos) < 1500);
+    const hunting = near.filter((s) => s.brain instanceof HunterBrain && !s.brain.lost);
+    const patrol = near.filter((s) => !hunting.includes(s)).sort((a, b) => a.pos.distanceTo(ship.pos) - b.pos.distanceTo(ship.pos))[0];
+    if (patrol) return this.travel(f, patrol.pos.clone().addScaledVector(patrol.forward(), 70), 20);
+    if (hunting.length) {
+      const away = p.pos.clone().sub(ship.pos).setLength(600);
+      this.travel(f, p.pos.clone().add(away), Infinity);
+      f.boost = true;
+      return;
+    }
+    this.travel(f, ship.pos.clone().addScaledVector(ship.forward(), 80), ship.speed);
   }
 
   /** El fibló: a la cua de la guarda activa més propera. */
@@ -573,7 +709,7 @@ export class Pilot {
     };
     if (v.targets.some((b) => !b.done && ahead(b.pos, (b.def.radius ?? 14) * 0.9)) || this.enemies().some((s) => ahead(s.pos, 10))) f.fire = true;
     // (el que cal trencar i no és cap blanc: les roques d'un tap)
-    if (this.goal.k === 'attack' && ahead(this.goal.pos, 10)) f.fire = true;
+    if (this.goal.k === 'attack' && (this.offAxis || ahead(this.goal.pos, 10))) f.fire = true;
     // (el raig: es deixa anar el clic quan ja ha fixat el blanc)
     if (v.rayLock) f.fire = false;
   }

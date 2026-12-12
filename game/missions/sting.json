@@ -4,6 +4,7 @@
   "number": 0,
   "type": "job",
   "station": "moll7",
+  "family": "sting",
   "requires": {
     "missions": [
       "pass"

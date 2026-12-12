@@ -1,0 +1,31 @@
+{
+  "title": "Aire de pluja",
+  "tagline": "Sense motors, sense llums, i ple d'aire.",
+  "summary": "La Juana torna de la Lluna Tèbia amb el Trencalòs sense motors, i s'ha quedat encallada al punt d'espera de Moll 7. Agafa la Bessona, ves-hi pel carril del moll, enganxa el Trencalòs al cable i porta'l a casa amb tot l'aire que du a dins.",
+  "objectives": {
+    "reach": "Ves fins al punt d'espera, al final del carril del moll, i enganxa el Trencalòs de la Juana al cable (E)",
+    "hide": "Remolca el Trencalòs fins al cor de les roques i amaga-t'hi: 12 segons seguits sense que cap llanterna et vegi",
+    "home": "Torna al moll pel carril de les roques amb el Trencalòs al cable: els anells només compten a menys de 35 m/s"
+  },
+  "objects": {
+    "wreck": {
+      "name": "El Trencalòs de la Juana",
+      "phrase": "el Trencalòs"
+    }
+  },
+  "radio": {
+    "moll-ds-call": "{callsign}, aquí Moll 7. La Juana torna de la Tèbia amb el Trencalòs sense motors i s'ha quedat al punt d'espera. La Bessona té cable.",
+    "moll-ds-hello": "És al final del carril, al punt d'espera. Sense motors ni llums: vigila de no topar-hi de morro.",
+    "juana-ds-hello": "Ja et veig venir. Fes via, que aquí fora fa un fred que pela.",
+    "juana-ds-hooked": "Enganxada! Porto el Trencalòs ple d'aire dels núvols de la Tèbia. Aire de pluja: no me'l vessis.",
+    "moll-ds-kessel": "Moll 7 a {callsign}: la Kessel envia dues guardes a buscar el Trencalòs. Amaga'l al cor de les roques.",
+    "vet-ds-lights": "T'apago els llums. Les llanternes venen per sota de les roques: entra-hi per dalt.",
+    "kessel-ds-claim": "Kessel S.A. L'aire de la Lluna Tèbia és de la companyia. Tota nau que en porti serà inspeccionada.",
+    "vet-ds-seen": "T'han vist! Posa roca entre tu i la llanterna, i compta: 12 segons sense que et vegin.",
+    "p3-ds-gone": "Patrulla 3. Aquí no hi és. Deu haver caigut cap a Terra-2. Tornem.",
+    "moll-ds-pad": "Ja se'n van. Torna pel carril de les roques: amb el Trencalòs al cable, els anells no compten si hi passes a més de 35.",
+    "juana-ds-ours": "Seu? Era dins d'un núvol! ...Bé, segons el paper potser sí. Però el paper no respira.",
+    "juana-ds-home": "A casa. L'aire de la Tèbia, al dipòsit de la Confraria. I jo, a la cuina.",
+    "moll-ds-done": "Un Trencalòs que ningú no ha vist entrar. Bona feina."
+  }
+}

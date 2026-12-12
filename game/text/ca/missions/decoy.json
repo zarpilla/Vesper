@@ -1,0 +1,32 @@
+{
+  "title": "L'esquer",
+  "tagline": "Que et vegin. Després, que no.",
+  "summary": "La Kessel vigila tot el que surt del far. Avui la Mar vol que miri cap a un altre lloc: ves al far mut, fes veure que l'encens (10 segons) i deixa que una patrulla del control et vegi. Mentrestant, l'Iri surt per ponent amb una bombona d'aire per a les càpsules dels miners.",
+  "objectives": {
+    "light": "Ves al far mut i queda-t'hi 10 segons fent veure que l'encens",
+    "show": "Segueix l'escàner cap a la patrulla del control i deixa que la llanterna et trobi",
+    "lose": "Perd les guardes: 10 segons sense que cap et vegi (corre cap a llevant, o amaga't darrere les roques)",
+    "lookout": "Ves al mirador de l'Escuma i vigila-hi 8 segons que no et segueixi ningú",
+    "home": "Torna per l'aproximació del darrere del far. Al cinturó hi ha llanternes: passa-hi per fora",
+    "land": "Aterra a la plataforma del far"
+  },
+  "actions": {
+    "light": "Fas veure que encens el far",
+    "lookout": "Vigiles si et segueix ningú"
+  },
+  "radio": {
+    "mar-fm-call": "{callsign}, la Kessel vigila tot el que surt del far. Avui vull que miri cap a un altre lloc.",
+    "mar-fm-hello": "Ves al far mut i fes veure que l'encens: deu segons a dins, amb tots els llums.",
+    "iri-fm-ready": "Jo ja tinc la bombona a bord. Quan la Kessel miri el far mut, surto per ponent.",
+    "mar-fm-lit": "Ja fa llum! Una patrulla del control ronda al nord: segueix l'escàner i que et vegi.",
+    "p3-fm-seen": "Pont, Patrulla 3: una Falzia encén el far mut!",
+    "kessel-fm-order": "Guardes del control: aneu a buscar la Falzia.",
+    "mar-fm-twist": "Que no te les emportis a casa, o veuran per on torna l'Iri. Perd-les.",
+    "mar-fm-lost": "Les has perdudes. Ara ves al mirador de l'Escuma i mira si te'n segueix cap.",
+    "iri-fm-out": "Ja soc fora, per ponent. Ningú no m'ha vist sortir.",
+    "mar-fm-clear": "Ningú darrere teu. A casa pel darrere, i compte: al cinturó hi ha llanternes.",
+    "mar-fm-inside": "Ja ets dins del meu llum. Aterra, que l'Iri també torna.",
+    "iri-fm-done": "Bombona lliurada. Les càpsules respiren.",
+    "mar-fm-done": "I la Kessel vigila un far que no fa llum."
+  }
+}

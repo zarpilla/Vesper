@@ -1,0 +1,260 @@
+{
+  "id": "moss",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "deaf-capsule",
+      "sis"
+    ]
+  },
+  "family": "courier",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 3,
+  "meet": "ferrum-beacon",
+  "call": [
+    "mar-ms-call"
+  ],
+  "presentation": {
+    "place": "deaf-capsule",
+    "size": 80
+  },
+  "start": {
+    "place": "ferrum-beacon-respawn",
+    "facing": "deaf-capsule",
+    "radio": [
+      "juana-ms-hello",
+      "vet-ms-seed"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "seed"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "greenhouse",
+      "model": "capsule",
+      "place": "deaf-capsule"
+    },
+    {
+      "id": "shelter",
+      "model": "tank",
+      "place": "ferrum-belt"
+    }
+  ],
+  "respawn": "ferrum-beacon-respawn",
+  "phases": [
+    {
+      "id": "load",
+      "action": "load",
+      "during": [
+        {
+          "when": {
+            "zone": "greenhouse",
+            "who": "player"
+          },
+          "radio": [
+            "juana-ms-arrive"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "greenhouse",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "juana-ms-water"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "rings": "corner-wheel",
+      "maxSpeed": 25,
+      "respawn": "corner-wheel-start",
+      "during": [
+        {
+          "at": 20,
+          "radio": [
+            "vet-ms-slow"
+          ],
+          "once": true
+        },
+        {
+          "at": 38,
+          "radio": [
+            "juana-ms-ice"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "hull": 0.9
+      },
+      "onFail": {
+        "radio": [
+          "juana-ms-broken",
+          "vet-ms-again"
+        ],
+        "effects": [
+          {
+            "repair": 1
+          }
+        ],
+        "backTo": "water"
+      },
+      "doneWhen": {
+        "rings": "corner-wheel"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "juana-ms-drink",
+            "mar-ms-patrol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hide",
+      "breakdown": {
+        "maxSpeed": 40
+      },
+      "respawn": "corner-wheel-start",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "lost-tank",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 9,
+          "radio": [
+            "vet-ms-rocks"
+          ],
+          "once": true
+        },
+        {
+          "at": 15,
+          "radio": [
+            "vet-ms-heavy"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "hull": 0.75
+      },
+      "onFail": {
+        "radio": [
+          "vet-ms-shot",
+          "juana-ms-again"
+        ],
+        "effects": [
+          {
+            "repair": 1
+          }
+        ],
+        "backTo": "hide"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "shelter",
+            "who": "player"
+          },
+          {
+            "hidden": 5
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-ms-lost"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "breakdown": {
+        "maxSpeed": 40
+      },
+      "respawn": "drifting-capsule",
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "p3-ms-chat"
+          ],
+          "once": true
+        },
+        {
+          "at": 12,
+          "radio": [
+            "p5-ms-chat"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "hull": 0.75
+      },
+      "onFail": {
+        "radio": [
+          "vet-ms-knock"
+        ],
+        "effects": [
+          {
+            "repair": 1
+          }
+        ],
+        "backTo": "home"
+      },
+      "doneWhen": {
+        "land": "beacon-pad"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "mar-ms-done",
+            "juana-ms-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 1
+      }
+    }
+  ]
+}

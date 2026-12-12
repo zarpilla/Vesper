@@ -294,6 +294,7 @@ anglès; la missió no porta cap text: els textos són a [game/text/ca/missions/
 |---|---|
 | `number` | L'ordre dins la temporada (els encàrrecs, 0) |
 | `type`, `station`, `requires` | `story` (per ordre) o `job` (un encàrrec); l'estació on surt al tauler; i què cal per veure-hi (`missions`, `merit`) |
+| `family` | Què s'hi fa, sobretot (`tow`, `water`, `stealth`... la llista és a [esquema-missio.ts](vol/src/esquema-missio.ts)): els encàrrecs del dia no en repeteixen una tot seguit |
 | `meet`, `call` | On comença quan s'hi arriba volant (un lloc) i la ràdio que et crida cap allà. Sense `meet`, comença on acaba l'anterior |
 | `simulator` | Només als reptes del simulador (game/simulator/): els temps de les medalles (`gold`, `silver`, `bronze`) i el `merit` |
 | `start` | On comença (`place`), cap on mira (`facing`), les primeres línies de `radio` i `effects` |
@@ -331,6 +332,17 @@ d'anells (`ferrum-corridor`, `shipyard`, amb anells petits) i els grups de peces
 a [world.ts](vol/src/world.ts). Els noms propis (Cantimplora, Draga, Rovell, Ferrum, Moll 7, la Lluna Tèbia, la Gris,
 les persones) es queden en català als ids; la resta és en anglès. Els noms de dins dels models de Blender (`boca`,
 `cano`, `blanc_*`...) i els fitxers dels models (`models/bessona.glb`) són en català.
+
+### Els encàrrecs del dia
+
+A cada estació amb plataformes hi ha sempre tres encàrrecs que es renoven ([encarrecs.ts](vol/src/encarrecs.ts), números a
+[encarrecs.json](game/encarrecs.json)): un de gratis (mesurar l'aire), un d'escrit i un de generat. Els **escrits** són
+missions senceres de [game/daily/](game/daily/), amb els textos on tots. No donen mèrit: paguen aigua segons la `difficulty`
+(`jobs.daily` a [economia.json](game/economia.json)), i poden tornar a sortir al cap de `written.rest` dies. Només surten si tens el que demanen
+(`requires`) i una nau per fer-los, i mai de la `family` de l'última missió feta. Es proven sols amb `?mission=<id>`, com els altres.
+
+Els esborranys del dissenyador (game/drafts) passen al joc amb `npm run promou -- --fix <id>:<família>:<missions que calen>`
+(encàrrec fix, a game/missions) o `--diari` (a game/daily).
 
 ## Textos i idiomes
 

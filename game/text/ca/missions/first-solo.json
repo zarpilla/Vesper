@@ -1,0 +1,38 @@
+{
+  "title": "Mans de Tortuga",
+  "tagline": "Un pilot de Tortuga, una Bessona i la ràdio oberta.",
+  "summary": "En Tomàs ha pilotat la Tortuga vint anys, i avui prova una Bessona per primer cop. Moll 7 vol que li facis de mostra amb la ràdio oberta: passa amb ell el carril fins al punt d'espera a menys de 40 m/s, espera-t'hi 10 segons i després fes el tomb de les roques fins al cor, que ell et mira i aprèn.",
+  "objectives": {
+    "lane": "Passa els anells del carril amb en Tomàs, a menys de 40 m/s, i espera't 10 segons al punt d'espera",
+    "around": "Ves a l'altra banda de les roques del Moll 7: en Tomàs et mira des del punt d'espera",
+    "heart": "Entra al cor de les roques i queda-t'hi 8 segons, escoltant el motor",
+    "limp": "Motor ofegat, a 20 m/s com a molt: segueix en Tomàs i passa els anells de tornada",
+    "land": "Aterra a la plataforma 1 de Moll 7 a menys de 4 m/s"
+  },
+  "actions": {
+    "lane": "En Tomàs aprèn a esperar",
+    "heart": "Escoltes el motor"
+  },
+  "radio": {
+    "moll-mt-call": "{callsign}, aquí Moll 7. En Tomàs ha deixat la Tortuga al taller i avui prova una Bessona. L'acompanyes amb la ràdio oberta?",
+    "moll-mt-hello": "Bessona i Bessona, el carril és vostre. Dins del carril, no més de 40 m/s.",
+    "tomas-mt-hello": "Soc en Tomàs. Vint anys amb la Tortuga, i avui una Bessona. Aquesta nau gira si hi penso.",
+    "vet-mt-limit": "Tomàs, mira-la a ella: si passa els anells a poc a poc, tu també.",
+    "tomas-mt-wait": "I ara, quiets? A la Tortuga esperar és fàcil: no saps fer res més.",
+    "moll-mt-lane-done": "Molt bé, quiets com un far.",
+    "vet-mt-rocks": "Tomàs, queda't aquí i mira-la. Ella et farà el tomb de les roques.",
+    "tomas-mt-far": "Des d'aquí ets un puntet entre les pedres. Quina enveja, girar tan de pressa.",
+    "vet-mt-around": "Les roques no es mouen, però tampoc s'aparten. Vigila les puntes.",
+    "vet-mt-heart": "Ara, al cor de les roques. Atura't allà i escolta-la.",
+    "vet-mt-cough": "Para. Sents aquesta tos? Són els injectors: s'han ofegat.",
+    "moll-mt-cough": "Moll 7: et sentim tossir des d'aquí. Torna a la 1, que hi ha el taller.",
+    "tomas-mt-lead": "Vinc a buscar-te! Segueix-me pel camí de tornada.",
+    "tomas-mt-light": "Veus el meu llum? Vine darrere meu, a poc a poc, que no cal córrer.",
+    "tomas-mt-tortoise": "Ara ets tu la Tortuga. Tranquil·la: jo n'he portat una vint anys.",
+    "vet-mt-easy": "Vas bé. Vint metres per segon i ni un més: és el que fa ara.",
+    "tomas-mt-pad": "Ja ets a la porta. La 1, morro recte i menys de 4.",
+    "tomas-mt-manual": "El manual de la Tortuga diu: si dubtes, frena. Funciona amb tot.",
+    "tomas-mt-done": "A terra! Avui he après a girar i a fer de guia.",
+    "vet-mt-done": "Ha vingut a aprendre i t'ha portat a casa. Això no ho diu cap manual."
+  }
+}

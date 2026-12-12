@@ -1,0 +1,38 @@
+{
+  "title": "Tortoise Hands",
+  "tagline": "A Tortoise pilot, a Gull and an open radio.",
+  "summary": "Tomàs has flown the Tortoise for twenty years, and today he's trying a Gull for the first time. Moll 7 wants you to show him how, radio open: fly the lane rings with him to the holding point under 40 m/s, wait there 10 seconds, then go round the rocks to their heart while he watches and learns.",
+  "objectives": {
+    "lane": "Fly the lane rings with Tomàs, under 40 m/s, and wait 10 seconds at the holding point",
+    "around": "Go to the far side of the Moll 7 rocks: Tomàs is watching you from the holding point",
+    "heart": "Enter the heart of the rocks and stay there 8 seconds, listening to the engine",
+    "limp": "Engine choked, 20 m/s at most: follow Tomàs and fly the return rings",
+    "land": "Land on Moll 7 pad 1 under 4 m/s"
+  },
+  "actions": {
+    "lane": "Tomàs is learning to wait",
+    "heart": "Listening to the engine"
+  },
+  "radio": {
+    "moll-mt-call": "{callsign}, Moll 7 here. Tomàs has left the Tortoise in the workshop and is trying a Gull today. Will you go with him, radio open?",
+    "moll-mt-hello": "Gull and Gull, the lane is yours. Inside the lane, no more than 40 m/s.",
+    "tomas-mt-hello": "I'm Tomàs. Twenty years with the Tortoise, and today a Gull. This ship turns if I think about it.",
+    "vet-mt-limit": "Tomàs, watch her: if she takes the rings slowly, so do you.",
+    "tomas-mt-wait": "And now we sit still? In the Tortoise waiting is easy: it's all you can do.",
+    "moll-mt-lane-done": "Very good, still as a lighthouse.",
+    "vet-mt-rocks": "Tomàs, stay here and watch her. She'll show you the way round the rocks.",
+    "tomas-mt-far": "From here you're a dot among the stones. So jealous, turning that fast.",
+    "vet-mt-around": "The rocks don't move, but they don't get out of the way either. Mind the spikes.",
+    "vet-mt-heart": "Now, into the heart of the rocks. Stop there and listen to her.",
+    "vet-mt-cough": "Stop. Hear that cough? It's the injectors: they've choked.",
+    "moll-mt-cough": "Moll 7: we can hear you coughing from here. Come back to pad 1, the workshop's there.",
+    "tomas-mt-lead": "I'm coming to get you! Follow me down the return lane.",
+    "tomas-mt-light": "See my light? Come in behind me, slowly, no need to hurry.",
+    "tomas-mt-tortoise": "Now you're the Tortoise. Easy: I flew one for twenty years.",
+    "vet-mt-easy": "You're fine. Twenty metres a second and not one more: that's all she does now.",
+    "tomas-mt-pad": "You're at the door. Pad 1, nose straight, under 4.",
+    "tomas-mt-manual": "The Tortoise manual says: when in doubt, brake. Works with anything.",
+    "tomas-mt-done": "Down! Today I learnt to turn and to lead.",
+    "vet-mt-done": "He came to learn and he brought you home. No manual tells you that."
+  }
+}

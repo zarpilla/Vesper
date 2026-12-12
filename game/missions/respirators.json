@@ -4,6 +4,7 @@
   "number": 0,
   "type": "job",
   "station": "rovell",
+  "family": "people",
   "meet": "station",
   "call": [
     "control-r2-call"

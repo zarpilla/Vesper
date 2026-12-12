@@ -3,6 +3,7 @@
 # Exemple: ./juga.sh just-in-case 420  → una línia amb la missió i el JSON de AP.estat() (completed, temps, buc mínim, morts, ajudes).
 # El pilot (vol/src/pilot.ts, engegat per autopilot.js) llegeix què demana cada fase i en fa la maniobra: hi va, aterra, s'acobla, s'amaga...
 # si s'encalla 4 s contra un sòlid fa una «ajuda» (el teletransporta) i l'apunta a `ajudes`.
+# TRIA=1 ./juga.sh <missio>: a les decisions, agafa la segona opció (per defecte, la primera: 0).
 M=$1; MAX=${2:-420}
 cd "$(dirname "$0")"
 nj() { for i in 1 2 3 4 5; do R=$(timeout 240 ./nv.sh js "$1" 2>/dev/null) && [ -n "$R" ] && { echo "$R"; return 0; }; sleep 3; done; echo ERR; }
@@ -12,7 +13,7 @@ nj "$(cat helpers.js)" >/dev/null
 nj "$(cat autopilot.js)" >/dev/null
 nj "const g=__vesper; g.start(); 'ok'" >/dev/null
 sleep 1
-nj "AP.reset(); 'ok'" >/dev/null
+nj "AP.reset(); AP.st.tria=${TRIA:-0}; 'ok'" >/dev/null
 t=0
 while [ $t -lt $MAX ]; do
   R=$(nj "AP.corre(30)")

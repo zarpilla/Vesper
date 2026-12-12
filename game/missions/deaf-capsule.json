@@ -4,6 +4,7 @@
   "number": 0,
   "type": "job",
   "station": "beacon",
+  "family": "tow",
   "requires": {
     "missions": [
       "just-in-case"

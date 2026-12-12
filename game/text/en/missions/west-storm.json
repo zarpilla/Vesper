@@ -1,0 +1,62 @@
+{
+  "title": "The West Storm",
+  "tagline": "A storm, and someone lost in it.",
+  "summary": "A storm has blown up on the west side of the Ferrum belt, and Tomàs was inside it in the Lammergeier. The radio can't get through, but the scanner can: take the Cormorant, follow the signal, get Tomàs aboard and tow the Lammergeier to the Lighthouse approach. Careful: the Kessel has lanterns out there.",
+  "objectives": {
+    "search": "Find Tomàs's Lammergeier with the scanner and stay alongside for 12 seconds while he climbs into your ship. There are Kessel lanterns about: if they see you, they raise the alarm",
+    "choose": "There's a Kessel pilot lost in the storm. Decide what you do",
+    "rescue": "Find the Kessel pilot's pod with the scanner and stay alongside for 12 seconds while he climbs into your ship",
+    "home-a": "Go back to the Lammergeier, hook it (E) and tow it to the Lighthouse approach, on the east side. Two lanterns are circling: if they see you, they raise the alarm",
+    "lead": "With your light on, lead the Kessel guards to their pilot's pod (follow the scanner) and stay alongside for 12 seconds while they pick him up. They'll stay close, but they won't shoot",
+    "home-b": "Go back to the Lammergeier, hook it (E) and tow it to the Lighthouse approach, on the east side"
+  },
+  "objects": {
+    "wreck": {
+      "name": "Tomàs's Lammergeier",
+      "phrase": "the Lammergeier"
+    },
+    "kpod": {
+      "name": "The Kessel pilot's pod",
+      "phrase": "the pilot's pod"
+    }
+  },
+  "choices": {
+    "choose": {
+      "question": "The Kessel pilot: what do you do?",
+      "options": [
+        "Go and get him, and take him to the Lighthouse",
+        "Switch your light on and lead the Kessel to him"
+      ]
+    }
+  },
+  "actions": {
+    "search": "Tomàs climbs into your ship",
+    "rescue": "The pilot climbs into your ship",
+    "lead": "The Kessel picks up their pilot"
+  },
+  "radio": {
+    "mar-ws-call": "{callsign}, a storm has blown up on the west side of the belt, and Tomàs was inside it in the Lammergeier. I haven't heard him for twenty minutes.",
+    "tomas-ws-static": "...Lighthouse... Tomàs here... can't see a thing... the engine's...",
+    "mar-ws-hello": "The storm eats the radio, not the scanner: follow the bars. And watch out for the Kessel lanterns.",
+    "tomas-ws-knock": "...rocks knocking on the hull... I'm by a rock as big as a bell tower...",
+    "tomas-ws-found": "A light! Coming across. And I wasn't alone: a Kessel pilot went down by the old valve.",
+    "tomas-ws-fetch": "Then him first: he's running out of air, the Lammergeier isn't. The scanner will find him.",
+    "tomas-ws-warn": "If we call them, they'll think it's a trap. Light on: let them see us, and let them follow.",
+    "mar-ws-patrol": "The lanterns have found the Lammergeier and they're circling it: they think it's their pilot's.",
+    "gb-ws-hello": "Don't shoot! I'm not carrying anything. I can't believe someone came.",
+    "gb-ws-aboard": "The Guild? Well. All right. Thanks.",
+    "tomas-ws-back": "Now, my Lammergeier.",
+    "mar-ws-lanterns": "Two lanterns are prowling round the Lammergeier. If they see you with their pilot aboard, alarm: hook it and give them a wide berth.",
+    "gb-ws-own": "Those are mine. If they raise the alarm, they'll shoot before they ask. I used to as well.",
+    "tomas-ws-hook": "Hooked! Gently, she's as old as I am.",
+    "mar-ws-done-a": "Two pilots and a Lammergeier, and not a hole in the hull. Nice work.",
+    "p3-ws-light": "Patrol 3. A Guild ship, light on. Not running. Where's it going?",
+    "p5-ws-follow": "Follow it. If it's a trap, we'll find out.",
+    "p5-ws-check": "That's one of our pods! Patrol 3, pick it up. You, watch the Guild.",
+    "p3-ws-found": "We've got him. Alive. ...Guild: we didn't see you today. Get out of here.",
+    "tomas-ws-breathe": "Light off. Now, my Lammergeier.",
+    "mar-ws-home": "I can see you from the Lighthouse. Bring her to the approach: the soup's hot.",
+    "mar-ws-done-b": "The Kessel has their pilot, and I have mine. The storm didn't keep a thing today.",
+    "tomas-ws-done": "I owe you my life. And the Lammergeier too."
+  }
+}

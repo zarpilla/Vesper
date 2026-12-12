@@ -55,7 +55,7 @@ function required() {
         else walkRadio(v, from);
       }
   };
-  for (const dir of ['missions', 'simulator', 'corners']) {
+  for (const dir of ['missions', 'daily', 'simulator', 'corners']) {
     for (const f of fs.readdirSync(path.join(GAME, dir)).filter((x) => x.endsWith('.json'))) {
       const m = read(path.join(GAME, dir, f));
       const from = `${dir}/${f}`;
@@ -93,7 +93,7 @@ function required() {
         walkCond(c.any);
       };
       for (const ph of m.phases) walkCond(ph.doneWhen);
-      if (dir === 'missions') place(m.meet ?? m.start?.place);
+      if (dir === 'missions' || dir === 'daily') place(m.meet ?? m.start?.place);
     }
   }
   const cv = read(path.join(GAME, 'conversations.json'));

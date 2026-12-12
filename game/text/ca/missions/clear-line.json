@@ -1,0 +1,34 @@
+{
+  "title": "Camí net",
+  "tagline": "El comboi surt ara. El camí, encara no.",
+  "summary": "La Kessel ha deixat un dipòsit buit al bell mig del camí de Rovell al far, just per on ha de passar el comboi de l'aigua de la Bru. Agafa l'Escarabat, enganxa el dipòsit i arrossega'l fins al racó de la Càpsula 7, fora del camí, en menys de 75 segons. Si hi tardes més, no hi ha paga.",
+  "objectives": {
+    "shove": "Enganxa el dipòsit (E) i arrossega'l fins al racó de la Càpsula 7: 75 segons",
+    "race": "Treu la carcassa del camí abans que hi arribi la Mula (55 segons): arrossega-la també al racó de la Càpsula 7, i deixa passar el comboi fins al far"
+  },
+  "objects": {
+    "depot": {
+      "name": "Dipòsit DK-40",
+      "phrase": "el dipòsit"
+    },
+    "wreck": {
+      "name": "La carcassa del Trencalòs",
+      "phrase": "la carcassa"
+    }
+  },
+  "radio": {
+    "bru-cl-call": "{callsign}, aquí la Bru. Tinc la Mula plena d'aigua per al far, i la Kessel m'ha plantat un dipòsit buit al mig del camí. Tu tens l'Escarabat, oi?",
+    "bru-cl-hello": "Tinc 75 segons de finestra per sortir. Enganxa el dipòsit i arrossega'l al racó de la Càpsula 7, que allà no fa nosa a ningú.",
+    "kessel-cl-own": "Avís de Kessel S.A.: el dipòsit DK-40 és propietat de la companyia. Moure'l constarà en un informe.",
+    "bru-cl-report": "Que el vinguin a buscar. Al racó, que ja és molt.",
+    "bru-cl-late": "Massa tard: s'ha tancat la finestra i la Confraria no pagarà l'entrega. Acaba-la igualment, que l'aigua ha d'arribar; si vols cobrar, torna-hi des del tauler.",
+    "control-cl-loose": "Rovell a {callsign}: la carcassa vella del Trencalòs, la del senyal d'en Sis, s'ha desamarrat. Algú n'ha tallat el cable. Va a la deriva cap al camí.",
+    "bru-cl-gone": "I jo ja he sortit! La Mula no frena de pressa, {callsign}: o la treus tu del mig, o hi topo jo. Ves-hi pel davant.",
+    "bru-cl-behind": "Ja et veig, allà al davant. La Mula va a poc a poc, però va.",
+    "bru-cl-close": "La carcassa ja la veig des d'aquí! Afanya't!",
+    "bru-cl-clear": "Camí net! Ara la Mula ja no s'atura fins al far.",
+    "bru-cl-stop": "No hi passo! He hagut de frenar en sec i tornar enrere. Torno a sortir: treu-la del mig abans que hi arribi.",
+    "bru-cl-done": "Al far, i amb l'aigua sencera! Avui el comboi ha passat per on ha volgut.",
+    "control-cl-done": "Rovell anota dues ferralles noves al racó de la Càpsula 7. Ja ens hi faltava una deixalleria."
+  }
+}

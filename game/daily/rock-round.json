@@ -1,0 +1,227 @@
+{
+  "id": "rock-round",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "sis"
+    ]
+  },
+  "family": "escort",
+  "length": "medium",
+  "difficulty": 4,
+  "minutes": [
+    2,
+    4
+  ],
+  "meet": "moll7",
+  "call": [
+    "moll-rr-call"
+  ],
+  "presentation": {
+    "place": "moll7-wait",
+    "size": 900
+  },
+  "start": {
+    "place": "moll7-outside",
+    "facing": "moll7-wait",
+    "radio": [
+      "tomas-rr-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "wasp"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "moll7-near",
+  "phases": [
+    {
+      "id": "lane",
+      "movers": [
+        {
+          "id": "tortoise",
+          "ship": "tortoise",
+          "team": "junta",
+          "route": "moll7-lane",
+          "throttle": 0.45,
+          "pilot": "tomas"
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "moll7-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "respawn": "moll7-near",
+      "during": [
+        {
+          "at": 3,
+          "radio": [
+            "vet-rr-sting"
+          ],
+          "once": true
+        },
+        {
+          "at": 24,
+          "radio": [
+            "tomas-rr-slow"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "spotted": "tortoise"
+      },
+      "onFail": {
+        "radio": [
+          "tomas-rr-back",
+          "vet-rr-again"
+        ],
+        "backTo": "lane"
+      },
+      "doneWhen": {
+        "arrived": "tortoise"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "tomas-rr-wait",
+            "vet-rr-rocks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rocks",
+      "retreatAll": true,
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "moll7-rocks-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "respawn": "moll7-rocks-edge",
+      "during": [
+        {
+          "at": 20,
+          "radio": [
+            "p3-rr-chat"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "stunned": 2
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-rr-heart"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heart",
+      "respawn": "moll7-rocks-edge",
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "moll7-rocks-heart",
+            "who": "player"
+          },
+          {
+            "hidden": 6
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "tomas-rr-ice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "movers": [
+        {
+          "id": "tortoise",
+          "ship": "tortoise",
+          "team": "junta",
+          "route": "moll7-return",
+          "throttle": 0.35,
+          "pilot": "tomas"
+        }
+      ],
+      "waves": [
+        {
+          "at": 4,
+          "ships": {
+            "guard": 2
+          },
+          "from": "moll7-rocks-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "respawn": "moll7-rocks-edge",
+      "during": [
+        {
+          "at": 4,
+          "radio": [
+            "vet-rr-wake"
+          ]
+        },
+        {
+          "at": 20,
+          "radio": [
+            "p5-rr-chat"
+          ]
+        }
+      ],
+      "failWhen": {
+        "spotted": "tortoise"
+      },
+      "onFail": {
+        "radio": [
+          "tomas-rr-seen",
+          "vet-rr-again2"
+        ],
+        "backTo": "home"
+      },
+      "doneWhen": {
+        "arrived": "tortoise"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "tomas-rr-done",
+            "moll-rr-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

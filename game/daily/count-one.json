@@ -1,0 +1,226 @@
+{
+  "id": "count-one",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "rovell",
+      "sis"
+    ]
+  },
+  "family": "tow",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 5,
+  "meet": "station",
+  "call": [
+    "control-co-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "station-outside",
+    "facing": "mule-start",
+    "radio": [
+      "bru-co-empty",
+      "control-co-plug"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "beetle"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "empty",
+      "model": "depot",
+      "place": "mule-start"
+    },
+    {
+      "id": "full",
+      "model": "depot",
+      "place": "old-valve"
+    }
+  ],
+  "respawn": "station-outside",
+  "phases": [
+    {
+      "id": "out",
+      "tow": "empty",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "rovell-plug",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 18,
+          "radio": [
+            "bru-co-heavy"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "full",
+            "who": "player"
+          },
+          {
+            "towing": "empty"
+          },
+          {
+            "hidden": 10
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "control-co-there",
+            "bru-co-twins"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "around",
+      "tow": "full",
+      "retreatAll": true,
+      "respawn": "old-valve",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "storm-west",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "control-co-round"
+          ],
+          "once": true
+        },
+        {
+          "at": 23,
+          "radio": [
+            "p3-co-count"
+          ],
+          "once": true
+        },
+        {
+          "at": 30,
+          "radio": [
+            "p5-co-count"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "limp-drop",
+            "who": "player"
+          },
+          {
+            "towing": "full"
+          },
+          {
+            "hidden": 10
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "control-co-far"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "tow": "full",
+      "retreatAll": true,
+      "respawn": "limp-drop",
+      "waves": [
+        {
+          "at": 3,
+          "ships": {
+            "guard": 2
+          },
+          "from": "limp-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "control-co-patrol"
+          ],
+          "once": true
+        },
+        {
+          "at": 17,
+          "radio": [
+            "control-co-rocks"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "station-mouth",
+            "who": "player"
+          },
+          {
+            "towing": "full"
+          },
+          {
+            "hidden": 10
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "hide": "full"
+        },
+        {
+          "radio": [
+            "control-co-done",
+            "bru-co-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

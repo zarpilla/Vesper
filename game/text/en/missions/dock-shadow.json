@@ -1,0 +1,31 @@
+{
+  "title": "Rain Air",
+  "tagline": "No engines, no lights, and full of air.",
+  "summary": "Juana is back from the Warm Moon with her Lammergeier's engines dead, and she's stuck at Dock 7's holding point. Take the Gull, fly out along the dock lane, hook the Lammergeier to your cable and bring it home with all the air it's carrying.",
+  "objectives": {
+    "reach": "Go to the holding point, at the end of the dock lane, and hook Juana's Lammergeier to the cable (E)",
+    "hide": "Tow the Lammergeier to the heart of the rocks and hide there: 12 seconds in a row without any lantern seeing you",
+    "home": "Go back to the dock along the rocks lane with the Lammergeier on the cable: rings only count below 35 m/s"
+  },
+  "objects": {
+    "wreck": {
+      "name": "Juana's Lammergeier",
+      "phrase": "the Lammergeier"
+    }
+  },
+  "radio": {
+    "moll-ds-call": "{callsign}, Dock 7 here. Juana's back from the Warm Moon with her Lammergeier dead, stuck at the holding point. The Gull has a cable.",
+    "moll-ds-hello": "She's at the end of the lane, at the holding point. No engines, no lights: mind you don't fly into her nose first.",
+    "juana-ds-hello": "I can see you coming. Hurry up, it's freezing out here.",
+    "juana-ds-hooked": "Hooked! The Lammergeier's full of air from the Warm Moon's clouds. Rain air: don't spill it.",
+    "moll-ds-kessel": "Dock 7 to {callsign}: Kessel is sending two guards to look for the Lammergeier. Hide it in the heart of the rocks.",
+    "vet-ds-lights": "I'm switching your lights off. The lanterns are coming from below the rocks: go in over the top.",
+    "kessel-ds-claim": "Kessel S.A. The air of the Warm Moon belongs to the company. Any ship carrying it will be inspected.",
+    "vet-ds-seen": "They've seen you! Put rock between you and the lantern, and count: 12 seconds without being seen.",
+    "p3-ds-gone": "Patrol 3. It's not here. Must have fallen towards Terra-2. Heading back.",
+    "moll-ds-pad": "They're leaving. Come back along the rocks lane: with the Lammergeier on the cable, rings don't count if you pass them faster than 35.",
+    "juana-ds-ours": "Theirs? It was inside a cloud! ...Well, on paper maybe it is. But paper doesn't breathe.",
+    "juana-ds-home": "Home. The Warm Moon's air, in the Guild tank. And me, in the kitchen.",
+    "moll-ds-done": "A Lammergeier nobody saw come in. Good work."
+  }
+}

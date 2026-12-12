@@ -1,0 +1,185 @@
+{
+  "id": "magnet",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "sis"
+    ]
+  },
+  "family": "pieces",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 3,
+  "meet": "ferrum-beacon",
+  "call": [
+    "mar-im-call"
+  ],
+  "presentation": {
+    "place": "ferrum-belt",
+    "size": 700
+  },
+  "start": {
+    "place": "ferrum-beacon-respawn",
+    "facing": "ferrum-belt",
+    "radio": [
+      "mar-im-hello",
+      "vet-im-magnet",
+      "vet-im-there"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "cormorant"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "ferrum-beacon-respawn",
+  "phases": [
+    {
+      "id": "net",
+      "pieces": "ferrum-belt",
+      "drift": {
+        "toward": "ctl-ferrum-2",
+        "speed": 9
+      },
+      "during": [
+        {
+          "when": {
+            "pieces": "ferrum-belt",
+            "atLeast": 1
+          },
+          "radio": [
+            "vet-im-first"
+          ],
+          "once": true
+        },
+        {
+          "at": 30,
+          "radio": [
+            "mar-im-ahead"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "lost": "ferrum-belt",
+        "atLeast": 2
+      },
+      "onFail": {
+        "radio": [
+          "vet-im-lost-net"
+        ],
+        "backTo": "net"
+      },
+      "doneWhen": {
+        "pieces": "ferrum-belt",
+        "atLeast": 3
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "kessel-im-power",
+            "vet-im-faster"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook",
+      "pieces": "ferrum-belt",
+      "drift": {
+        "toward": "ctl-ferrum-2",
+        "speed": 18
+      },
+      "respawn": "ferrum-beacon-respawn",
+      "waves": [
+        {
+          "at": 4,
+          "ships": {
+            "guard": 2
+          },
+          "from": "ctl-ferrum-2",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 10,
+          "radio": [
+            "vet-im-rocks"
+          ],
+          "once": true
+        },
+        {
+          "at": 22,
+          "radio": [
+            "ga-im-chat",
+            "gb-im-chat"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "lost": "ferrum-belt",
+        "atLeast": 2
+      },
+      "onFail": {
+        "radio": [
+          "mar-im-lost"
+        ],
+        "backTo": "hook"
+      },
+      "doneWhen": {
+        "pieces": "ferrum-belt",
+        "atLeast": 5
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-im-five"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "respawn": "ferrum-beacon-respawn",
+      "during": [
+        {
+          "at": 3,
+          "radio": [
+            "kessel-im-off"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "ferrum-beacon",
+        "who": "player"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "mar-im-done",
+            "vet-im-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

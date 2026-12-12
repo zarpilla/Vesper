@@ -49,6 +49,8 @@
   "jobs": {
     "_handmade": "Els encàrrecs escrits a mà (sense ruta generada) paguen això, si no porten «water».",
     "handmade": 5,
+    "_daily": "Els encàrrecs del dia escrits (game/daily), que no donen mèrit: segons la dificultat, d'1 a 5.",
+    "daily": [5, 6.5, 8, 10, 12],
     "base": 2,
     "perKm": 0.35,
     "risk": 2,

@@ -1,0 +1,46 @@
+{
+  "title": "L'esquerda",
+  "tagline": "Un dipòsit esquerdat que escup gel.",
+  "summary": "El dipòsit de reserva de Rovell s'ha esquerdat i l'aigua se'n va a l'espai feta gel. Agafa la Mula: omple-la al dipòsit, porta les sis primeres tones a la Cantimplora de l'Iri (fica el morro a la mànega) i després torna per la resta i porta-la a la plataforma 1 de Rovell.",
+  "objectives": {
+    "fill": "Ves al dipòsit de reserva, sobre el moll, i queda't al costat 12 segons mentre omples la Mula",
+    "carry": "Porta l'aigua a la Cantimplora, al cinturó, i fica el morro a la mànega 6 segons",
+    "refill": "Torna al dipòsit i omple la Mula amb el que queda: als 40 segons se'n perden dues tones, i als 60, dues més",
+    "home": "Porta la resta a Rovell i aterra a poc a poc a la plataforma 1"
+  },
+  "actions": {
+    "fill": "Omples la Mula al dipòsit",
+    "carry": "Passes l'aigua a la Cantimplora",
+    "refill": "Omples la Mula amb el que queda"
+  },
+  "objects": {
+    "tank": {
+      "name": "El dipòsit de reserva",
+      "phrase": "el dipòsit"
+    }
+  },
+  "show": {
+    "water": "Aigua salvada"
+  },
+  "radio": {
+    "control-ct-call": "{callsign}, aquí Rovell. El dipòsit de reserva s'ha esquerdat i perd aigua. La Mula és a punt: vine de pressa.",
+    "control-ct-hello": "El dipòsit és a sobre del moll: dotze tones, i a la Mula n'hi caben sis. Les primeres, a la Cantimplora de l'Iri.",
+    "vet-ct-ice": "Mira'l: escup gel com una font. Posa't al costat i no et moguis fins que la Mula sigui plena.",
+    "vet-ct-full": "Plena! Sis tones. Cap a la Cantimplora, i després tornem per la resta.",
+    "kessel-ct-vapour": "Kessel S.A. informa: el vapor d'aigua en suspensió es considera aire a efectes del contracte de Vesper. Gràcies per respirar amb nosaltres.",
+    "vet-ct-vapour": "Ara el gel també és aire. Demà serà la sopa.",
+    "iri-ct-thanks": "Sis tones a bord. Ves per la resta, jo no em moc.",
+    "control-ct-crack": "Rovell a {callsign}: l'esquerda s'obre! D'aquí a 40 segons perdrem dues tones, i a 60, dues més. Torna al dipòsit!",
+    "ga-ct-orders": "Xucladores 1 i 2 al pont: seguim la Mula de la Confraria fins al núvol d'aire de Rovell.",
+    "gb-ct-ice": "Aire? Allò és gel. ...D'acord, d'acord. Aire.",
+    "control-ct-ten": "Dues tones perdudes. Ja en comptem deu.",
+    "control-ct-eight": "Dues més, perdudes. En queden vuit.",
+    "vet-ct-go": "Tot a dins. Cap a casa: plataforma 1, i a poc a poc.",
+    "gb-ct-empty": "Pont, el dipòsit és buit. No hi ha aire, ni gel, ni res. Tornem.",
+    "control-ct-all": "Dotze tones, totes. La Kessel ha vingut per res.",
+    "control-ct-most": "Deu tones. N'hem perdut dues, però deu són deu.",
+    "control-ct-some": "Vuit tones. L'esquerda se n'ha endut quatre. La pròxima, més via.",
+    "control-ct-landed": "Mula a la plataforma 1. Ja hi enviem gent a tapar l'esquerda.",
+    "vet-ct-end": "I que la Kessel es faci un contracte per al gel. Amb firma i tot."
+  }
+}

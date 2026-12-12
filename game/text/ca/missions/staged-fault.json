@@ -1,0 +1,33 @@
+{
+  "title": "Avaria pactada",
+  "tagline": "Una guarda vol plegar. Només li cal una picada.",
+  "summary": "La Patrulla 5 de la Draga vol plegar, però si fuig, la Kessel dirà que la Confraria li ha robat una nau. Ha pactat una avaria amb el Moll 7: surt pel carril com una sortida qualsevol, troba-la a tocar de les roques i deixa-li el motor mort amb el fibló de la Vespa. Després, cobreix el remolcador que la porta al moll: que cap llanterna no el vegi.",
+  "objectives": {
+    "out": "Surt pel carril del Moll 7 fins al punt d'espera: passa els anells a menys de 50 m/s, com una sortida qualsevol",
+    "sting": "Troba la Patrulla 5 a tocar de les roques i deixa-la sense motors amb el fibló. Entra per l'esquena, lluny de la llanterna",
+    "tug": "Cobreix el remolcador fins al moll: que cap llanterna no vegi la Mula. Si cal, fes-te veure tu i allunya-les",
+    "transponder": "Busca amb l'escàner el transponedor de la Cinc, al cor de les roques, i apaga'l: 6 segons al costat, i que cap llanterna no t'hagi vist en els últims 6",
+    "home": "Torna al Moll 7 i aterra a la plataforma 1"
+  },
+  "actions": {
+    "transponder": "La Vet apaga el transponedor"
+  },
+  "radio": {
+    "moll-sf-call": "{callsign}, aquí el Moll 7. Una guarda de la Draga vol deixar la feina i ens demana un favor. Agafa la Vespa.",
+    "moll-sf-hello": "Primer surt pel carril, a velocitat de moll, com una sortida qualsevol. Després, cap a les roques: t'hi espera.",
+    "p5-sf-hello": "Patrulla 5. Busco a tocar de les roques. Entra per l'esquena: si la llanterna t'enganxa, hauré de donar l'alarma.",
+    "vet-sf-hint": "La llanterna mira endavant. Posa't a la seva cua i pica.",
+    "p5-sf-stung": "Motor mort. Si algú pregunta, ha estat una avaria horrible.",
+    "tomas-sf-hook": "La tinc al cable. Torno al moll per darrere les roques.",
+    "moll-sf-lanterns": "Dues llanternes davant del moll! Si veuen la Mula, fes-te veure tu i allunya-les.",
+    "tomas-sf-seen": "M'han vist! Torno a les roques: no els porto la Cinc a casa.",
+    "vet-sf-again": "Una altra vegada. Ves-hi abans que la Mula i fes-te veure tu.",
+    "tomas-sf-in": "Dins! La Cinc ja és al moll de servei.",
+    "p5-sf-transponder": "El meu transponedor! El vaig llançar al cor de les roques i encara xiula. Si el troben, no colarà.",
+    "p3-sf-rocks": "Un xiulet a les roques. Anem a mirar-hi.",
+    "vet-sf-off": "Apagat. Ara només són roques.",
+    "p3-sf-leave": "Res. Ni la Cinc ni ningú. Li deu haver petat el motor, i la Confraria l'haurà recollida. Tornem.",
+    "p5-sf-done": "Ja se'n van. Gràcies. Em dic Nora, ara que no soc un número.",
+    "moll-sf-done": "Una guarda menys i una veïna més. Bona feina."
+  }
+}

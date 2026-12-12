@@ -4,6 +4,8 @@
   "perStation": 3,
   "_kinds": "Les menes i quant surt cada una.",
   "kinds": { "porta": 2, "urgent": 2, "aigua": 2, "alena": 2, "mesura": 2 },
+  "_written": "Els encàrrecs escrits (game/daily): quants dies descansa un que has fet abans de tornar a sortir.",
+  "written": { "rest": 3 },
   "_urgent": "Els encàrrecs amb pressa: el temps límit, en segons (base + per km de la ruta); el que paguen de més, a economia.json.",
   "urgent": { "base": 75, "perKm": 9 },
   "_alena": "Els encàrrecs de portar aigua a Alena surten quan ja s'ha fet aquesta missió (la primera vegada que s'hi baixa).",

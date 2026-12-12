@@ -1,0 +1,223 @@
+{
+  "id": "dry-dock",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "tortoise-air"
+    ]
+  },
+  "family": "water",
+  "length": "medium",
+  "minutes": [
+    4,
+    7
+  ],
+  "difficulty": 2,
+  "meet": "moll7",
+  "call": [
+    "moll-dd-call"
+  ],
+  "presentation": {
+    "place": "moll7-wait",
+    "size": 300
+  },
+  "start": {
+    "place": "moll7-near",
+    "facing": "moll7-wait",
+    "radio": [
+      "moll-dd-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "tortoise"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "parked": [
+    {
+      "ship": "cantimplora",
+      "place": "moll7-wait",
+      "facing": "moll7"
+    }
+  ],
+  "objects": [
+    {
+      "id": "depot-buoy",
+      "model": "depot",
+      "place": "moll7-buoy"
+    },
+    {
+      "id": "depot-door",
+      "model": "depot",
+      "place": "moll7-outside"
+    },
+    {
+      "id": "depot-rocks",
+      "model": "depot",
+      "place": "moll7-rocks-edge"
+    }
+  ],
+  "respawn": "moll7-near",
+  "phases": [
+    {
+      "id": "fill",
+      "action": "fill",
+      "during": [
+        {
+          "at": 14,
+          "radio": [
+            "vet-dd-hose"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "moll-dd-full",
+            "vet-dd-heavy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pour",
+      "action": "pour",
+      "breakdown": {
+        "maxSpeed": 35
+      },
+      "during": [
+        {
+          "when": {
+            "measure": "depot-buoy",
+            "seconds": 6
+          },
+          "radio": [
+            "moll-dd-buoy"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "depot-door",
+            "seconds": 6
+          },
+          "radio": [
+            "moll-dd-door"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "depot-rocks",
+            "seconds": 6
+          },
+          "radio": [
+            "moll-dd-rocks"
+          ],
+          "once": true
+        },
+        {
+          "at": 150,
+          "radio": [
+            "moll-dd-hurry"
+          ],
+          "once": true
+        }
+      ],
+      "limit": {
+        "seconds": 180,
+        "radio": [
+          "moll-dd-dry"
+        ]
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "depot-buoy",
+            "seconds": 6
+          },
+          {
+            "measure": "depot-door",
+            "seconds": 6
+          },
+          {
+            "measure": "depot-rocks",
+            "seconds": 6
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "moll-dd-seal",
+            "vet-dd-light"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plug",
+      "action": "measure",
+      "rings": "moll7-return",
+      "maxSpeed": 30,
+      "during": [
+        {
+          "when": {
+            "rings": "moll7-return",
+            "atLeast": 1
+          },
+          "radio": [
+            "moll-dd-slow"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "moll7-mouth",
+            "seconds": 3
+          },
+          "radio": [
+            "moll-dd-weld"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "rings": "moll7-return"
+          },
+          {
+            "measure": "moll7-mouth",
+            "seconds": 10
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "moll-dd-done",
+            "iri-dd-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}

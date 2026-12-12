@@ -1,0 +1,38 @@
+{
+  "title": "Leeches",
+  "tagline": "Something is sucking the air out of the dock.",
+  "summary": "Dock 7 is losing air, and it isn't a crack: Kessel has put suction pumps around the dock, at the holding point, on the buoy and on the far side of the rocks. They say air that escapes belongs to them. Take the Gull and blow them apart with the cannons: they're machines, nobody's inside. Then come back and land on pad 2.",
+  "objectives": {
+    "wait": "Blow up the Kessel pump at the holding point",
+    "buoy": "Blow up the pump on the buoy: it swings on the chain",
+    "around": "Fly round to the far side of the rocks: rocks block your shots",
+    "rocks": "Blow up the two pumps circling on the far side of the rocks",
+    "hide": "Inspectors are coming: get into the heart of the rocks and let nobody see you for 15 seconds",
+    "home": "Fly back to the dock with the inspector alongside and land on pad 2 below 4 m/s"
+  },
+  "targets": {
+    "leech-wait": "Holding-point pump",
+    "leech-buoy": "Buoy pump",
+    "leech-rocks-1": "Rock pump",
+    "leech-rocks-2": "Second rock pump"
+  },
+  "radio": {
+    "moll-lc-call": "{callsign}, Dock 7 here. We've been losing air since yesterday: Kessel has put suction pumps all around us. Come with the Gull.",
+    "kessel-lc-claim": "Kessel S.A. informs: air leaving a station is free air, and free air belongs to Kessel.",
+    "vet-lc-machine": "They're machines, nobody's inside. Today, yes: shoot.",
+    "moll-lc-one": "One down! There's more on the far side of the rocks.",
+    "vet-lc-arm": "The buoy one swings on its chain. Don't chase it: wait for it to come back.",
+    "moll-lc-two": "That's three! The last one is on the buoy.",
+    "vet-lc-rocks": "Rocks stop your shots: you won't reach it from here. Go round.",
+    "kessel-lc-warn": "Kessel S.A. reminds you that damaging collection equipment is a crime against property.",
+    "vet-lc-pair": "It isn't one: there are two, going round and round!",
+    "kessel-lc-damage": "Kessel S.A. has detected damage to four units. Sending inspectors.",
+    "moll-lc-hide": "They're coming! Back to the rocks, get to the heart of them and don't move.",
+    "ga-lc-look": "Kessel inspection. Who blew up the pumps?",
+    "vet-lc-follow": "They're leaving. All but one, and he's sitting on your wing. Now, home.",
+    "vet-lc-dont": "Don't touch him: there's someone inside, and we never shoot first.",
+    "gb-lc-watch": "A Gull from the dock, coming back from the rocks. Let her land, then we'll see.",
+    "ga-lc-nothing": "Nothing: a Gull back from a spin. Must be meteorites.",
+    "moll-lc-done": "We're breathing properly again. Kessel says it was meteorites. So do we."
+  }
+}

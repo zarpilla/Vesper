@@ -1,0 +1,47 @@
+{
+  "title": "Dry Dock",
+  "tagline": "A lot of water, little time, and a ship that doesn't run.",
+  "summary": "At Dock 7 the reserve pipe has burst. Take the Tortoise and fill her at the hose of the Cantimplora, which is parked at the holding point. Then pour the water into three emergency tanks floating outside the dock, in whatever order you like. The Tortoise doesn't fit inside the dock. Full, she won't go past 35 m/s, and the dock's pumps only last 180 seconds. If they run dry first, there's no pay.",
+  "objectives": {
+    "fill": "Go to the holding point and dock with the Cantimplora's hose: 10 seconds while she fills your tanks",
+    "pour": "Pour the water into the three tanks outside the dock (6 seconds at each, any order) within 180 seconds",
+    "plug": "Come in along the rock lane, passing every ring below 30 m/s, and cover the dock's mouth for 10 seconds"
+  },
+  "objects": {
+    "depot-buoy": {
+      "name": "Buoy tank",
+      "phrase": "the buoy tank"
+    },
+    "depot-door": {
+      "name": "Mouth tank",
+      "phrase": "the mouth tank"
+    },
+    "depot-rocks": {
+      "name": "Rocks tank",
+      "phrase": "the rocks tank"
+    }
+  },
+  "actions": {
+    "fill": "The Cantimplora is filling your tanks",
+    "pour": "Pouring water into the tank",
+    "plug": "Welding the mouth's seal"
+  },
+  "radio": {
+    "moll-dd-call": "{callsign}, Dock 7 here. The reserve pipe has burst and we're running out of water. I need the Tortoise, and I need her now.",
+    "moll-dd-hello": "The Cantimplora is parked at the holding point, full to the brim. Fill up at her hose. And keep away from the mouth: the burst cracked our seal.",
+    "vet-dd-hose": "A hose is never in a hurry, even if you are. Dock and let her work.",
+    "moll-dd-full": "Full! There are three empty tanks outside the dock. The pumps last 180 seconds: I'm counting from now.",
+    "vet-dd-heavy": "Full, she won't pass 35 and the turbo's dead. Plan the order before you turn.",
+    "moll-dd-buoy": "Buoy tank, full. The crane crew can wash their faces again.",
+    "moll-dd-door": "Mouth tank, full. The cook says he loves you.",
+    "moll-dd-rocks": "Rocks tank, full. The engines can cool down now.",
+    "moll-dd-hurry": "Thirty seconds, {callsign}! The pumps are gulping.",
+    "moll-dd-dry": "The pumps have run dry: I can't pay you today. Finish anyway, we need the water.",
+    "moll-dd-seal": "All three, full! But the seal on the mouth is whistling: we're losing air.",
+    "vet-dd-light": "Empty, the Tortoise is a cork. Come in along the rock lane, under 30 a second.",
+    "moll-dd-slow": "That's it, straight and slow. If you ram us, the seal goes.",
+    "moll-dd-weld": "You're there: don't move, we're welding.",
+    "moll-dd-done": "Seal welded and tanks full. Today the Tortoise was a water tanker and a cork.",
+    "iri-dd-done": "A huge, slow delivery in a hurry. Nobody's going to believe it."
+  }
+}

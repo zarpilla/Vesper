@@ -5,6 +5,10 @@
  * - **Tres menes:** portar un paquet a una altra estació; portar-hi aigua (carregada abans de sortir; en cobres una part
  *   del que hi arriba); i
  *   anar a mesurar l'aire en un lloc i tornar. Un de cada estació és gratis: el client t'omple el dipòsit.
+ * - **Els escrits** (game/daily): missions senceres, amb els seus textos, que poden tornar a sortir. A cada estació n'hi
+ *   ha un, si n'hi ha cap que puguis fer: que tinguis el que li cal (`requires`) i una nau, que no l'hagis fet aquests
+ *   dies (`written.rest`) i que no sigui de la família del que acabes de fer. No donen mèrit: paguen aigua segons la
+ *   dificultat. A la partida se'n desa l'id; la missió i els textos es copien amb l'id de l'encàrrec.
  * - **Es renoven** quan en fas un (o el perds), i cada dia els que no has acceptat. Les dades de cada un (`JobSpec`)
  *   es desen a la partida, i la missió es torna a fer igual en carregar-la.
  * - **Patrulles** a la meitat de la ruta, en un lloc petit (radi 130), perquè les llanternes escombrin el camí (1085).
@@ -14,19 +18,20 @@
  * Els números, a game/encarrecs.json.
  */
 import dades from '../../game/encarrecs.json';
-import type { Mission, Phase, Wave } from './mission';
+import type { Family, Mission, Phase, Wave } from './mission';
 import type { Season } from './partida';
-import { MISSIONS, toStation, withText } from './partida';
+import { DAILY, MISSIONS, missionStatus, shipFor, toStation, withText } from './partida';
 import { STATIONS } from './flota';
 import type { Place } from './world';
-import { addTexts, has, LANG, list, t } from './text';
+import { addTexts, copyMissionTexts, has, LANG, list, t } from './text';
 import { tones } from './aigua';
 
 /**
  * Les menes: portar un paquet a una estació (`porta`), o amb pressa (`urgent`, amb temps límit); portar aigua a una
- * estació (`aigua`) o a Alena (`alena`, baixant a la Tèbia); i anar a mesurar i tornar (`mesura`). Tasca 1100.
+ * estació (`aigua`) o a Alena (`alena`, baixant a la Tèbia); i anar a mesurar i tornar (`mesura`). Tasca 1100. I les missions escrites de game/daily (`escrit`).
  */
-export type JobKind = 'porta' | 'urgent' | 'aigua' | 'alena' | 'mesura';
+type MadeKind = 'porta' | 'urgent' | 'aigua' | 'alena' | 'mesura';
+export type JobKind = MadeKind | 'escrit';
 
 /** Un encàrrec generat, com es desa: prou per tornar-lo a fer igual. */
 export interface JobSpec {
@@ -38,6 +43,8 @@ export interface JobSpec {
   to?: string;
   /** El lloc on es mesura (mesura). */
   place?: string;
+  /** La missió de game/daily (escrit). */
+  mission?: string;
   risky: boolean;
   prepaid: boolean;
   carry?: number;
@@ -51,7 +58,8 @@ export interface JobSpec {
 
 interface Data {
   perStation: number;
-  kinds: Record<JobKind, number>;
+  kinds: Record<MadeKind, number>;
+  written: { rest: number };
   risky: number;
   riskyFrom: string;
   carry: number[];
@@ -65,9 +73,14 @@ interface Data {
 
 export const JOBS = dades as unknown as Data;
 
-const today = () => {
+const dayOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+/** El dia d'avui (local). */
+export const today = () => dayOf(new Date());
+/** El dia de fa `n` dies. */
+const daysAgo = (n: number) => {
   const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  d.setDate(d.getDate() - n);
+  return dayOf(d);
 };
 const pick = <T>(xs: T[]): T => xs[Math.floor(Math.random() * xs.length)]!;
 
@@ -79,23 +92,53 @@ function stationsWithJobs(places: Record<string, Place>): string[] {
 /** On es va: l'estació de destinació o el lloc on es mesura. */
 const destOf = (s: JobSpec) => (s.kind === 'mesura' ? s.place! : STATIONS[s.to!]!.place);
 /** Per no repetir: la mena i on es va. */
-const keyOf = (s: JobSpec) => `${s.kind}:${s.kind === 'mesura' ? s.place : s.to}`;
+const keyOf = (s: JobSpec) => `${s.kind}:${s.kind === 'escrit' ? s.mission : s.kind === 'mesura' ? s.place : s.to}`;
+/** La família de cada mena generada. */
+const FAMILY: Record<MadeKind, Family> = { porta: 'courier', urgent: 'courier', aigua: 'water', alena: 'water', mesura: 'measure' };
+const dailyOf = (s: JobSpec) => DAILY.find((m) => m.id === s.mission);
+const familyOf = (s: JobSpec) => (s.kind === 'escrit' ? dailyOf(s)?.family : FAMILY[s.kind]);
 
-function newSpec(tp: Season, from: string, places: Record<string, Place>, prepaid: boolean, avoid: Set<string>): JobSpec | null {
+/** Les missions escrites que poden sortir ara al tauler d'una estació. */
+function writtenFor(tp: Season, from: string): Mission[] {
+  const since = daysAgo(JOBS.written.rest);
+  return DAILY.filter(
+    (m) =>
+      m.station === from &&
+      missionStatus(tp, m).state === 'available' &&
+      !((tp.dailyDone?.[m.id] ?? '') > since) &&
+      !(m.family && m.family === tp.lastFamily) &&
+      !('reason' in shipFor(tp, m, from)),
+  );
+}
+
+/** Un encàrrec escrit: dels que poden sortir, un dels que fa més que no fas (els que no has fet mai, primer). */
+function writtenSpec(tp: Season, from: string): JobSpec | null {
+  const all = writtenFor(tp, from);
+  if (!all.length) return null;
+  const when = (m: Mission) => tp.dailyDone?.[m.id] ?? '';
+  const oldest = all.map(when).sort()[0]!;
+  return { id: nextId(tp, from), kind: 'escrit', from, mission: pick(all.filter((m) => when(m) === oldest)).id, risky: false, prepaid: false, v: 0, day: today() };
+}
+
+const nextId = (tp: Season, from: string) => `g-${from}-${(tp.jobSeq = (tp.jobSeq ?? 0) + 1)}`;
+
+function newSpec(tp: Season, from: string, places: Record<string, Place>, prepaid: boolean, avoid: Set<string>, families: Set<string | undefined>): JobSpec | null {
   const st = JOBS.stations[from]!;
   const others = stationsWithJobs(places).filter((x) => x !== from);
   const spots = st.measure.filter((x) => places[x]);
   const here = places[STATIONS[from]!.place]!.pos;
   // (a Alena s'hi baixa per la Tèbia: només si ja hi has estat, vegeu `alena` a game/encarrecs.json)
   const alena = STATIONS.village && places[STATIONS.village.place] && tp.done.includes(JOBS.alena);
-  let kind: JobKind;
+  let kind: MadeKind;
   if (prepaid) kind = 'mesura';
   else {
     // (una mena que encara no és al tauler d'aquesta estació, si n'hi ha)
     const shown = new Set([...avoid].map((x) => x.split(':')[0]));
-    const all = (Object.entries(JOBS.kinds) as [JobKind, number][]).filter(([k]) => k !== 'alena' || alena);
+    const all = (Object.entries(JOBS.kinds) as [MadeKind, number][]).filter(([k]) => k !== 'alena' || alena);
     const fresh = all.filter(([k]) => !shown.has(k));
-    kind = pick((fresh.length ? fresh : all).flatMap(([k, n]) => Array<JobKind>(n).fill(k)));
+    // (i, si pot ser, d'una altra família que l'acabada de fer i que la de l'encàrrec escrit del tauler)
+    const other = fresh.filter(([k]) => !families.has(FAMILY[k]));
+    kind = pick((other.length ? other : fresh.length ? fresh : all).flatMap(([k, n]) => Array<MadeKind>(n).fill(k)));
   }
   if (kind !== 'mesura' && kind !== 'alena' && !others.length) kind = 'mesura';
   if (kind === 'mesura' && !spots.length) return null;
@@ -116,7 +159,7 @@ function newSpec(tp: Season, from: string, places: Record<string, Place>, prepai
     s.to = pick(free.length ? free : others);
   }
   if (kind === 'aigua' || kind === 'alena') s.carry = pick(JOBS.carry);
-  s.id = `g-${from}-${(tp.jobSeq = (tp.jobSeq ?? 0) + 1)}`;
+  s.id = nextId(tp, from);
   return s;
 }
 
@@ -139,10 +182,18 @@ function placeVars(id?: string): { place: string; aPlace: string; dePlace: strin
 }
 
 /** Les línies de ràdio d'una estació (cadascuna parla a la seva manera), o les generals si no en té. */
-const lineKey = (station: string, kind: JobKind, line: 'call' | 'done') => (has(`encarrecs.stations.${station}.${kind}.${line}.0`) ? `encarrecs.stations.${station}.${kind}.${line}` : `encarrecs.${kind}.${line}`);
+const lineKey = (station: string, kind: MadeKind, line: 'call' | 'done') => (has(`encarrecs.stations.${station}.${kind}.${line}.0`) ? `encarrecs.stations.${station}.${kind}.${line}` : `encarrecs.${kind}.${line}`);
+
+/** La missió d'un encàrrec escrit: la de game/daily, amb l'id de l'encàrrec i els textos copiats. */
+function buildWritten(s: JobSpec): Mission {
+  const m = structuredClone(dailyOf(s)!);
+  copyMissionTexts(m.id, s.id);
+  return withText({ ...m, id: s.id, generated: s.kind, daily: m.id });
+}
 
 /** La missió d'un encàrrec generat (amb els seus textos, a l'idioma d'ara, i el lloc de la patrulla). */
 function build(tp: Season, s: JobSpec, places: Record<string, Place>): Mission {
+  if (s.kind === 'escrit') return buildWritten(s);
   const st = JOBS.stations[s.from]!;
   const who = st.who;
   const whoTo = s.to ? (JOBS.stations[s.to]?.who ?? who) : who;
@@ -225,6 +276,7 @@ function build(tp: Season, s: JobSpec, places: Record<string, Place>): Mission {
     phases,
     onEnd: [{ radio: [`${whoTo}-${s.id}-done`] }],
     generated: s.kind,
+    family: FAMILY[s.kind],
     km: Math.round(km * 10) / 10,
     dest,
     carry: s.carry,
@@ -245,15 +297,26 @@ export function syncJobs(tp: Season, places: Record<string, Place>) {
   const justDone = (tp.jobs ?? []).filter((s) => tp.done.includes(s.id)).map(keyOf);
   if (justDone.length) tp.jobLast = justDone;
   let jobs = (tp.jobs ?? []).filter((s) => !tp.done.includes(s.id) && !s.lost && (s.day === day || s.id === tp.accepted) && stations.includes(s.from));
+  // (els escrits que ja no poden sortir: la missió ja no hi és, o és de la família del que s'acaba de fer)
+  jobs = jobs.filter((s) => {
+    if (s.kind !== 'escrit') return true;
+    const m = dailyOf(s);
+    return !!m && (s.id === tp.accepted || !m.family || m.family !== tp.lastFamily);
+  });
   for (const from of stations) {
     const mine = () => jobs.filter((s) => s.from === from);
     const avoid = () => new Set([...(tp.jobLast ?? []), ...mine().map(keyOf)]);
+    const families = () => new Set([tp.lastFamily ?? undefined, ...mine().filter((s) => s.kind === 'escrit').map(familyOf)]);
     if (!mine().some((s) => s.prepaid)) {
-      const s = newSpec(tp, from, places, true, avoid());
+      const s = newSpec(tp, from, places, true, avoid(), families());
+      if (s) jobs.push(s);
+    }
+    if (mine().length < JOBS.perStation && !mine().some((s) => s.kind === 'escrit')) {
+      const s = writtenSpec(tp, from);
       if (s) jobs.push(s);
     }
     for (let guard = 0; mine().length < JOBS.perStation && guard < 10; guard++) {
-      const s = newSpec(tp, from, places, false, avoid());
+      const s = newSpec(tp, from, places, false, avoid(), families());
       if (s) jobs.push(s);
     }
   }

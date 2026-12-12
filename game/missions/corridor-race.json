@@ -4,6 +4,7 @@
   "number": 0,
   "type": "job",
   "station": "beacon",
+  "family": "race",
   "requires": {
     "missions": [
       "rovell"

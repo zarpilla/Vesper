@@ -13,6 +13,8 @@
     "missions:check": "tsx scripts/missions.ts",
     "dissenya": "tsx scripts/dissenya.ts",
     "lot": "tsx scripts/lot.ts",
+    "promou": "tsx scripts/promou.ts",
+    "retoca": "tsx scripts/retoca.ts",
     "valora": "tsx scripts/valora.ts",
     "dificultat": "tsx scripts/dificultat.ts"
   },

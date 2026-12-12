@@ -4,6 +4,7 @@
   "number": 0,
   "type": "job",
   "station": "rovell",
+  "family": "water",
   "meet": "station",
   "call": [
     "control-vw-call"

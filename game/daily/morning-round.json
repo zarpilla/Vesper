@@ -1,0 +1,158 @@
+{
+  "id": "morning-round",
+  "season": "breathe",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "four-years"
+    ]
+  },
+  "family": "repair",
+  "length": "medium",
+  "difficulty": 2,
+  "minutes": [
+    2,
+    4
+  ],
+  "meet": "moll7",
+  "call": [
+    "moll-mr-call"
+  ],
+  "presentation": {
+    "place": "moll7-buoy",
+    "size": 1800
+  },
+  "start": {
+    "place": "moll7-outside",
+    "facing": "moll7-wait",
+    "radio": [
+      "moll-mr-hello",
+      "vet-mr-slow"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "gull"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "moll7-near",
+  "phases": [
+    {
+      "id": "lane",
+      "rings": "moll7-lane",
+      "maxSpeed": 50,
+      "doneWhen": {
+        "rings": "moll7-lane"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "moll-mr-clock",
+            "vet-mr-order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "round",
+      "action": "measure",
+      "limit": {
+        "seconds": 90,
+        "radio": [
+          "moll-mr-late"
+        ]
+      },
+      "during": [
+        {
+          "when": {
+            "measure": "moll7-buoy",
+            "seconds": 6
+          },
+          "radio": [
+            "moll-mr-buoy"
+          ]
+        },
+        {
+          "when": {
+            "measure": "moll7-rocks-heart",
+            "seconds": 6
+          },
+          "radio": [
+            "vet-mr-heart"
+          ]
+        },
+        {
+          "when": {
+            "measure": "moll7-rocks-far",
+            "seconds": 6
+          },
+          "radio": [
+            "moll-mr-far"
+          ]
+        },
+        {
+          "at": 60,
+          "radio": [
+            "moll-mr-hurry"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "moll7-buoy",
+            "seconds": 6
+          },
+          {
+            "measure": "moll7-rocks-heart",
+            "seconds": 6
+          },
+          {
+            "measure": "moll7-rocks-far",
+            "seconds": 6
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "moll-mr-home"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "rings": "moll7-return",
+      "doneWhen": {
+        "all": [
+          {
+            "rings": "moll7-return"
+          },
+          {
+            "land": "moll7-pad1"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "moll-mr-done",
+            "vet-mr-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": []
+}
