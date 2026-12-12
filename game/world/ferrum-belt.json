@@ -13,6 +13,7 @@
     "ferrum-beacon-respawn": {"pos": [30, 20, 260], "radius": 50},
     "cantimplora": {"pos": [640, 250, 2700], "radius": 60},
     "cantimplora-exit": {"pos": [631, 262, 2650], "radius": 40},
+    "ferrum-corridor-runup": {"pos": [485, 202, 2435], "radius": 40},
     "ferrum-belt": {"pos": [250, 30, 900], "radius": 300},
     "sis-signal": {"pos": [-760, 40, -420], "radius": 90},
     "sis-guards": {"pos": [-1500, 200, -1300], "radius": 120},
