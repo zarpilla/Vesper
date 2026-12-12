@@ -6,6 +6,7 @@
  *
  * Amb `?mission=<id>` es prova una missió sola, sense el viatge.
  */
+import { PostProces } from './postproces';
 import { boxes, cargoLoad, cargoOf, COMERC, holdOf, loadCargo, takeTithe } from './comerc';
 import { addNotoriety, notorietyOf, RUTES, Rutes, weeksNow, type Corridor } from './rutes';
 import './style.css';
@@ -349,6 +350,8 @@ const CONTROLS_HTML = t('ui.game.controls');
 
 class Game {
   readonly renderer: THREE.WebGLRenderer;
+  /** El que pinta el vol: el renderer, amb el postprocés si la qualitat és alta (postproces.ts). */
+  readonly post: PostProces;
   readonly camera = new THREE.PerspectiveCamera(70, 1, 0.5, 80000);
   readonly world = new World();
   readonly hud = new Hud();
@@ -510,7 +513,10 @@ class Game {
     this.world.scene.environment = spaceEnvironment(this.renderer);
     this.world.scene.environmentIntensity = 0.6;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality.spec.pixelRatio));
+    this.post = new PostProces(this.renderer);
+    this.post.enabled = quality.spec.post;
     quality.onChange = () => {
+      this.post.enabled = quality.spec.post;
       this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality.spec.pixelRatio));
       this.resize();
       this.paintQuality();
@@ -2519,7 +2525,7 @@ class Game {
     preparaInforme({
       context: () => this.reportContext(),
       llenc: () => {
-        this.renderer.render(this.world.scene, this.camera); // (el buffer de WebGL es buida després de cada quadre)
+        this.post.render(this.world.scene, this.camera); // (el buffer de WebGL es buida després de cada quadre)
         return this.renderer.domElement;
       },
     });
@@ -2937,7 +2943,7 @@ class Game {
       this.camera.position.set(Math.sin(a) * 260, 70 + Math.sin(a * 0.7) * 30, Math.cos(a) * 260);
       this.camera.lookAt(0, 20, 0);
       this.world.update(dt, this.menuT, this.camera);
-      if (this.draw) this.renderer.render(this.world.scene, this.camera);
+      if (this.draw) this.post.render(this.world.scene, this.camera);
       return;
     }
     if (this.state === 'presentation' && this.pres) {
@@ -2946,7 +2952,7 @@ class Game {
       if (f.pause || f.fire) this.pres.skip();
       this.presT += dt;
       this.world.update(dt, this.now + this.presT, this.camera);
-      if (this.pres.step(dt) && this.draw) this.renderer.render(this.world.scene, this.camera);
+      if (this.pres.step(dt) && this.draw) this.post.render(this.world.scene, this.camera);
       return;
     }
     if (this.state !== 'game') {
@@ -2955,7 +2961,7 @@ class Game {
       if (this.state === 'choice') this.stepChoice();
       // (amb l'hangar obert no es pinta: el tapa tot, i el pinta el seu renderer; dibuixar-hi l'espai a sota no es veu i
       // fa treballar la GPU de franc)
-      if (this.draw && !this.hangar.isOpen) this.renderer.render(this.atm.scene ?? this.world.scene, this.camera);
+      if (this.draw && !this.hangar.isOpen) this.post.render(this.atm.scene ?? this.world.scene, this.camera);
       return;
     }
     // Un viatge cap a una missió que encara no s'ha presentat (en continuar des del menú, o després d'una altra missió):
@@ -2989,7 +2995,7 @@ class Game {
         this.bannerFins = 0;
         this.hud.banner(null);
       }
-      return this.atm.step(dt, f, now, this.draw ? this.renderer : null);
+      return this.atm.step(dt, f, now, this.draw ? this.post : null);
     }
 
     if (p.alive) Object.assign(p.controls, { pitch: f.pitch, yaw: f.yaw, roll: f.roll, throttle: f.throttle, boost: f.boost, fire: false, strafeX: f.strafeX, strafeY: f.strafeY, steady: f.steady });
@@ -3409,8 +3415,8 @@ class Game {
     this.updateCamera(dt);
     this.updateHud();
     if (this.draw) {
-      this.renderer.render(this.world.scene, this.camera);
-      if (this.cabinOn && this.cabin) this.cabin.render(this.renderer, this.camera);
+      const cabin = this.cabinOn ? this.cabin : null;
+      this.post.render(this.world.scene, this.camera, cabin ? (r) => cabin.render(r, this.camera) : undefined);
     }
 
     if (this.mission && this.completedAt !== null && now > this.completedAt + 2 && !this.radio.busy) this.end();

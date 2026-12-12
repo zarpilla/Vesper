@@ -6,7 +6,7 @@
  *  - `particles`: quantes espurnes fan les explosions;
  *  - `glow`: la brillantor dels halos (llums, flames, raigs), que es dibuixen a sobre de tot i costen;
  *  - `fog`: fins on es veu a la superfície de les llunes (la boira hi arriba abans).
- * No hi ha postprocés (ni ombres): si n'hi hagués, aniria aquí.
+ *  - `post`: el postprocés (resplendor, racons foscos i color), només a l'alta; vegeu postproces.ts.
  *
  * Auto (per defecte): en començar, un nivell segons la gràfica; volant, si els fotogrames es queden per sota de 50 per
  * segon uns segons, baixa un nivell, i si van sobrats (58 o més) una bona estona, en puja un, amb una espera entre
@@ -25,14 +25,15 @@ export interface QualitySpec {
   particles: number;
   glow: number;
   fog: number;
+  post: boolean;
 }
 
 export const LEVELS: QualityLevel[] = ['low', 'mid', 'high'];
 
 export const QUALITY: Record<QualityLevel, QualitySpec> = {
-  low: { pixelRatio: 0.75, antialias: false, anisotropy: 1, particles: 0.4, glow: 0.6, fog: 0.6 },
-  mid: { pixelRatio: 1, antialias: true, anisotropy: 2, particles: 0.7, glow: 0.85, fog: 0.85 },
-  high: { pixelRatio: 1.5, antialias: true, anisotropy: 8, particles: 1, glow: 1, fog: 1 },
+  low: { pixelRatio: 0.75, antialias: false, anisotropy: 1, particles: 0.4, glow: 0.6, fog: 0.6, post: false },
+  mid: { pixelRatio: 1, antialias: true, anisotropy: 2, particles: 0.7, glow: 0.85, fog: 0.85, post: false },
+  high: { pixelRatio: 1.5, antialias: true, anisotropy: 8, particles: 1, glow: 1, fog: 1, post: true },
 };
 
 const KEY = 'vesper.quality';

@@ -9,6 +9,7 @@
  * Amb `?surface=tebia` (o `aqua`) es comença directament a la superfície; `?clouds=0`, la lluna seca. A dins, `V`
  * canvia d'una a l'altra (només per provar).
  */
+import type { Painter } from './postproces';
 import * as THREE from 'three';
 import type { Hud } from './hud';
 import type { Frame, Input } from './input';
@@ -294,7 +295,7 @@ export class Atmosphere {
   }
 
   /** Un pas a la superfície, sencer (també el dibuix). */
-  step(dt: number, f: Frame, now: number, renderer: THREE.WebGLRenderer | null) {
+  step(dt: number, f: Frame, now: number, renderer: Painter | null) {
     const sup = this.sup!, p = this.h.player, cam = this.h.camera;
     this.t += dt;
     if (p.alive) Object.assign(p.controls, { pitch: f.pitch, yaw: f.yaw, roll: f.roll, throttle: f.throttle, boost: f.boost, fire: false });
