@@ -68,6 +68,8 @@ applyStaticText();
 const MASS = { water: 0.3, cargo: 0.15, tow: 0.5 };
 /** El vol lliure gasta menys aigua: no hi ha l'assistència corregint la deriva (vegeu vol-mode.ts). */
 const FREE_BURN = 0.85;
+/** A mitja missió: de quants metres una estació avisa que entrar-hi l'anul·la (i fins on és «on has d'anar»). */
+const CANCEL_AWAY = 600;
 
 /** Les roques que tapen un pas i que una missió obre: [missió, lloc]. Un cop feta, el pas queda obert. */
 const OPENED_ROCKS: [string, string][] = [['blocked-pass', 'rovell-plug']];
@@ -415,7 +417,7 @@ class Game {
    * Aterrada en una plataforma: s'hi posa a poc a poc i s'hi queda fins que es torna a donar gas. Si la plataforma és
    * d'una estació i no hi ha cap missió en marxa, s'obre l'hangar (`hangar`: ja s'ha obert un cop).
    */
-  private landed: { id: string; t: number; gas0: number | null; hangar?: boolean } | null = null;
+  private landed: { id: string; t: number; gas0: number | null; hangar?: boolean; cancel?: boolean } | null = null;
   readonly hangar: Hangar;
   /** Els panys del món lliure (vegeu panys.ts). */
   readonly locks: Locks;
@@ -1193,6 +1195,8 @@ class Game {
     this.returning = false;
     this.landed = null;
     this.approach = false;
+    this.stationsLeft.clear();
+    this.stationsWarned.clear();
     this.rewards = {};
     this.plumes.length = 0;
     const p = this.player;
@@ -1385,6 +1389,57 @@ class Game {
     this.startTrip(m);
   }
 
+  /**
+   * Les estacions d'on ja t'has allunyat durant la missió (`CANCEL_AWAY`): només en aquestes s'hi pot entrar per deixar-la.
+   * Si no, el raig t'agafaria en començar una missió a tocar d'una estació, o en sortir-ne.
+   */
+  private readonly stationsLeft = new Set<string>();
+  /** Les que ja t'han avisat per ràdio que, si hi entres, la missió s'anul·la. */
+  private readonly stationsWarned = new Set<string>();
+
+  /**
+   * Si entrar ara a l'estació `id` anul·la la missió en marxa: qualsevol, menys la que és on has d'anar (o on tens la
+   * feina). A la primera missió no, que és la d'aprendre a volar.
+   */
+  private cancelsAt(id: string): boolean {
+    const m = this.missionDef, l = this.world.places[STATIONS[id]?.place ?? ''];
+    if (!m || !l || !this.mission || this.mission.done || this.returning || this.completedAt !== null) return false;
+    if (TEST || this.sim || m.simulator || m.corner || (m === MISSIONS[0] && !season.done.length)) return false;
+    if (STATIONS[id]!.surface || !this.stationsLeft.has(id)) return false;
+    if (id === 'beacon' && this.withSiphons(m)) return false;
+    const to = this.currentDestination();
+    return !to || to.pos.distanceTo(l.pos) > CANCEL_AWAY;
+  }
+
+  /** A mitja missió, quan vas de cara a una estació que no és el teu destí: la ràdio t'avisa (un cop cada vegada). */
+  private warnCancel() {
+    if (!this.mission || !this.player.alive || this.atm.inside) return;
+    const p = this.player;
+    for (const [id, e] of Object.entries(STATIONS)) {
+      const l = e.surface ? undefined : this.world.places[e.place];
+      if (!l) continue;
+      const to = l.pos.clone().sub(p.pos), d = to.length();
+      if (d > CANCEL_AWAY) this.stationsLeft.add(id);
+      if (d > CANCEL_AWAY * 2) this.stationsWarned.delete(id);
+      if (d > CANCEL_AWAY || this.stationsWarned.has(id) || p.forward().dot(to.divideScalar(d)) < 0.7 || !this.cancelsAt(id)) continue;
+      this.stationsWarned.add(id);
+      this.radio.say([`${STATION_VOICE[id]}-cancel`], true);
+    }
+  }
+
+  /** Has entrat a una estació a mitja missió: s'anul·la (torna al seu tauler, per si la vols tornar a agafar). */
+  private cancelMission(station: string) {
+    const m = this.missionDef;
+    if (!m) return;
+    season.accepted = null;
+    this.radio.clear();
+    this.startTrip(null);
+    this.hud.banner(null);
+    const act = actOf(season, m);
+    const vars = { mission: t(missionKey(m.id, 'title')), station: m.station ? fromStation(m.station) : '' };
+    this.openHangar(station, act ? t('ui.game.cancel.doneAct', { ...vars, act: actName(m, act) }) : t('ui.game.cancel.done', vars));
+  }
+
   private bannerFins = 0;
   /** Els objectes dels objectius que hi ha ara al món (`objectiu:cosa`), i els segons escoltats de cada antena. */
   private readonly finds = new Map<string, Find>();
@@ -1426,6 +1481,9 @@ class Game {
     this.mission = null;
     this.trip = m;
     this.removeBots();
+    // (d'una missió deixada a mitges: les naus que hi feien una ruta, i el llum)
+    this.setMovers([]);
+    this.headlamp(false);
     this.resetRocks();
     for (const s of this.ships.filter((x) => x.equip === 'draga')) this.removeShip(s);
     this.weapons.clear();
@@ -2700,6 +2758,7 @@ class Game {
         else if (!this.cruiseWarning || now > this.cruiseWarning.until) this.cruiseWarning = { text: t('ui.game.prompt.wrongShip', { why: no }), until: now + 3 };
       }
     }
+    this.warnCancel();
     this.updateControl(dt);
     this.keepGuardsOutOfDocks();
     this.updateStorms(dt);
@@ -2906,7 +2965,13 @@ class Game {
   private updateApproach(dt: number): string | null {
     const p = this.player;
     // Si la missió no demana aterrar, la plataforma lliure més propera d'una estació (per anar a l'hangar).
-    const at = findCond(this.fq, 'land') ?? this.padStation();
+    // (o, a mitja missió, la d'una estació que no és on has d'anar: s'hi pot entrar, però la missió s'anul·la)
+    const asked = findCond(this.fq, 'land');
+    const askedPad = asked && this.world.pads[asked.land];
+    const other = asked && (!askedPad || askedPad.pos.distanceTo(p.pos) > Game.APPROACH) ? this.padStation() : null;
+    const at = asked ? (other ?? asked) : this.padStation();
+    const est = at && at !== asked ? stationOfPad(at.land) : null;
+    const cancels = !!est && this.cancelsAt(est);
     const pl = at ? this.world.pads[at.land] : undefined;
     this.beam.visible = !!pl && p.alive;
     this.approachHeading = Infinity;
@@ -2938,7 +3003,7 @@ class Game {
     }
     // Sense missió que demani aterrar, el raig de la plataforma de l'estació (per anar a l'hangar) només t'agafa si
     // l'encares: passar a prop d'una estació no t'ha de frenar ni omplir la pantalla d'indicacions.
-    const wanted = this.approach || !!findCond(this.fq, 'land') || d < 40 || p.forward().dot(dir) > 0.5;
+    const wanted = this.approach || at === asked || d < 40 || p.forward().dot(dir) > 0.5;
     if (d > Game.APPROACH || !wanted) {
       this.approach = false;
       mat.opacity = 0.1;
@@ -2976,14 +3041,15 @@ class Game {
     }
     const what = t(ent ? 'ui.game.approach.blockedDock' : align > 0.6 || near ? (!free ? 'ui.game.approach.blocked' : this.flightMode === 'free' ? 'ui.game.approach.manual' : 'ui.game.approach.pulling') : 'ui.game.approach.face');
     // Sense missió: en tocar la plataforma a poc a poc, s'aterra (i s'obre l'hangar).
-    if ((!this.mission || this.returning) && d < radius && p.speed < vmax) {
-      this.landed = { id: at.land, t: 0, gas0: null };
+    if ((!this.mission || this.returning || cancels) && d < radius && p.speed < vmax) {
+      this.landed = { id: at.land, t: 0, gas0: null, cancel: cancels };
       this.so.land();
       p.speed = 0;
       this.input.throttle = 0;
       this.effects.spawn(p.pos, '#7ef0d0', 30, 0.8, 2);
     }
-    return t('ui.game.approach.status', { place: t(`places.${at.land}`), m: Math.max(0, Math.round(d - radius)), v: Math.round(p.speed), vmax, what });
+    const status = t('ui.game.approach.status', { place: t(`places.${at.land}`), m: Math.max(0, Math.round(d - radius)), v: Math.round(p.speed), vmax, what });
+    return cancels ? t('ui.game.cancel.approach', { status }) : status;
   }
 
   /**
@@ -2992,10 +3058,12 @@ class Game {
    */
   private mooring(active: boolean): string | null {
     const p = this.player;
-    if (((this.mission || TEST) && !this.returning) || this.cls.size !== 'large' || !p.alive || this.state !== 'game') return null;
+    if ((TEST && !this.returning) || this.cls.size !== 'large' || !p.alive || this.state !== 'game') return null;
     for (const [id, e] of Object.entries(STATIONS)) {
       const l = e.surface ? undefined : this.world.places[e.near];
       if (!l || p.pos.distanceTo(l.pos) > l.radius) continue;
+      const cancels = !!this.mission && !this.returning;
+      if (cancels && !this.cancelsAt(id)) continue;
       if (p.speed > 15) return t('ui.game.mooring.brake', { station: stationName(id) });
       if (active) {
         p.speed = 0;
@@ -3003,21 +3071,24 @@ class Game {
         this.input.throttle = 0;
         this.so.land();
         if (this.returning) this.finishMission();
+        else if (cancels) this.cancelMission(id);
         else this.openHangar(id);
         return null;
       }
-      return t('ui.game.mooring.moor', { station: stationName(id), how: this.how });
+      return t(cancels ? 'ui.game.cancel.moor' : 'ui.game.mooring.moor', { station: stationName(id), how: this.how });
     }
     return null;
   }
 
   /** Sense missió en marxa: la plataforma d'estació més propera (a l'abast del raig), per aterrar-hi i anar a l'hangar. */
   private padStation(): { land: string; speed: number } | null {
-    if (((this.mission || TEST) && !this.returning) || this.cls.size === 'large' || !this.player.alive) return null;
+    if ((TEST && !this.returning) || this.cls.size === 'large' || !this.player.alive) return null;
     let best: string | null = null, bd = Game.APPROACH;
     // (i les dels fars apagats: s'hi atraca per encendre'ls)
-    const lights = this.returning ? [] : this.lighthouses.filter((l) => !l.lit).map((l) => l.padId);
-    for (const e of [...Object.values(STATIONS), { pads: lights }])
+    const cancels = !!this.mission && !this.returning;
+    const lights = this.mission ? [] : this.lighthouses.filter((l) => !l.lit).map((l) => l.padId);
+    const stations = Object.entries(STATIONS).filter(([id]) => !cancels || this.cancelsAt(id)).map(([, e]) => e);
+    for (const e of [...stations, { pads: lights }])
       for (const id of e.pads) {
         const pl = this.world.pads[id];
         const d = pl ? pl.pos.distanceTo(this.player.pos) : Infinity;
@@ -3055,6 +3126,14 @@ class Game {
     if (this.returning && stationOfPad(a.id)) {
       this.finishMission();
       return t('ui.game.landing.onPad');
+    }
+    // A mitja missió, en una estació que no era on havies d'anar: s'anul·la, i s'obre l'hangar.
+    const left = a.cancel && this.mission ? stationOfPad(a.id) : null;
+    if (left) {
+      a.hangar = true;
+      a.gas0 = gas;
+      this.cancelMission(left);
+      return null;
     }
     // A un far apagat: s'encén si t'hi estàs uns segons.
     const lh = this.lighthouses.find((l) => l.padId === a.id);

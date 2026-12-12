@@ -140,6 +140,12 @@
     "face": "encara la plataforma",
     "manual": "vol lliure: el raig no t'ajuda, frena tu"
   },
+  "cancel": {
+    "approach": "{status} · si aterres, s'anul·la la missió",
+    "moor": "{station} · {how} per amarrar-te: s'anul·la la missió",
+    "done": "Has deixat «{mission}» a mitges. La tornaràs a trobar al tauler {station}.",
+    "doneAct": "Has deixat «{mission}» a mitges. La tornaràs a trobar al tauler {station}, i es reprèn a l'{act}."
+  },
   "mooring": {
     "brake": "{station} · frena per amarrar-te (menys de 15)",
     "moor": "{station} · {how} per amarrar-te i anar a l'hangar"

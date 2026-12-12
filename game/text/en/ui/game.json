@@ -140,6 +140,12 @@
     "face": "face the pad",
     "manual": "free flight: the beam won't help, brake yourself"
   },
+  "cancel": {
+    "approach": "{status} · landing cancels the mission",
+    "moor": "{station} · {how} to moor: this cancels the mission",
+    "done": "You left “{mission}” unfinished. You'll find it again on the board {station}.",
+    "doneAct": "You left “{mission}” unfinished. You'll find it again on the board {station}, and it resumes at {act}."
+  },
   "mooring": {
     "brake": "{station} · brake to moor (below 15)",
     "moor": "{station} · {how} to moor and go to the hangar"
