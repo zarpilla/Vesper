@@ -31,7 +31,7 @@
     {
       "id": "exit",
       "doneWhen": {
-        "zone": "ferrum-corridor",
+        "zone": "ferrum-corridor-runup",
         "who": "player"
       },
       "onEnd": [
