@@ -3339,11 +3339,14 @@ class Game {
     }
     const fq = this.fq;
     const ms = this.mission?.measure;
+    // (l'avís de tornar-hi, només si ja hi havies estat: abans, l'objectiu ja diu on has d'anar)
     if (ms && p.alive) {
       const inside = this.world.places[ms.place] && p.pos.distanceTo(this.world.places[ms.place]!.pos) < this.world.places[ms.place]!.radius;
       warning = inside
         ? t('ui.game.prompt.measuring', { action: t(this.mission?.current?.actionText ?? 'actions.measure'), pct: Math.min(100, Math.round((ms.done / ms.needs) * 100)) })
-        : t('ui.game.prompt.measureBack');
+        : ms.done > 0
+          ? t('ui.game.prompt.measureBack')
+          : warning;
     }
     const at = findCond(fq, 'land');
     const atl = at ? this.world.places[at.land] : undefined;
