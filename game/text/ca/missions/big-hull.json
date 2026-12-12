@@ -3,7 +3,7 @@
   "summary": "La Vet ha trobat al Cementiri un buc enorme, d'una nau de càrrega vella: el cap d'un tren de contenidors. Diu que el pot refer, si el portem a la Fira. Només la Cantimplora el pot arrossegar.",
   "tagline": "Una balena morta al Cementiri, i la Vet que hi veu una nau.",
   "objectives": {
-    "find": "Ves a buscar el buc gros, a la vora del Cementiri",
+    "find": "Vés a buscar el buc gros, a la vora del Cementiri",
     "tow": "Arrossega el buc fins a la Fira ({how} per enganxar-lo). Amb la Cantimplora, el creuer encara estira"
   },
   "objects": {

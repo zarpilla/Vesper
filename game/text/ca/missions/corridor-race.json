@@ -3,7 +3,7 @@
   "summary": "La Kessel vol registrar el corredor de la Confraria com a seu: diu que és de qui el travessa primer avui. Un dels seus correus ja espera a l'entrada. Passa tots els anells abans que ell arribi al far.",
   "tagline": "El corredor és de qui hi passa primer (diu la Kessel).",
   "objectives": {
-    "line": "Ves a l'entrada del corredor, al costat de la Cantimplora",
+    "line": "Vés a l'entrada del corredor, al costat de la Cantimplora",
     "race": "Passa tots els anells del corredor abans que el correu de la Kessel arribi al final"
   },
   "radio": {

@@ -118,14 +118,14 @@
       "Com està {place}?"
     ],
     "summary": [
-      "Ves {aPlace}, queda't a prop mentre es pren la mesura, i torna {back}.",
+      "Vés {aPlace}, queda't a prop mentre es pren la mesura, i torna {back}.",
       "Una lectura de l'aire {aPlace}: hi vas, t'hi esperes una estona i tornes {back}."
     ],
     "tagline": [
       "Anar, mesurar i tornar."
     ],
     "objectives": {
-      "go": "Ves {aPlace}",
+      "go": "Vés {aPlace}",
       "gauge": "Queda't {aPlace} mentre es pren la mesura",
       "back": "Torna {back}: aterra a la plataforma"
     },

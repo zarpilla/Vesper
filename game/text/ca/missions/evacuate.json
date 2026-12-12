@@ -4,7 +4,7 @@
   "summary": "Tres càpsules de miners treballen al cinturó, a tocar de Rovell, i una patrulla de la Kessel hi arriba d'aquí a 100 segons. Els queda aire per picar, però no per tornar. Agafa la Cigonya i passa aire a totes tres (8 segons a cada una, en l'ordre que vulguis) perquè surtin abans que arribin les llanternes.",
   "objectives": {
     "fill": "Passa aire a les tres càpsules, 8 segons a cada una, en l'ordre que vulguis. La patrulla arriba als 100 segons",
-    "last": "Ves a buscar l'Anselm al pou vell i passa-li aire 8 segons. Si les llanternes et veuen, amaga't fins que et perdin de vista 10 segons",
+    "last": "Vés a buscar l'Anselm al pou vell i passa-li aire 8 segons. Si les llanternes et veuen, amaga't fins que et perdin de vista 10 segons",
     "home": "Torna a Rovell i aterra a la plataforma 1"
   },
   "objects": {

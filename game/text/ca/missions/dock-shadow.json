@@ -1,9 +1,9 @@
 {
   "title": "Aire de pluja",
   "tagline": "Sense motors, sense llums, i ple d'aire.",
-  "summary": "La Juana torna de la Lluna Tèbia amb el Trencalòs sense motors, i s'ha quedat encallada al punt d'espera de Moll 7. Agafa la Bessona, ves-hi pel carril del moll, enganxa el Trencalòs al cable i porta'l a casa amb tot l'aire que du a dins.",
+  "summary": "La Juana torna de la Lluna Tèbia amb el Trencalòs sense motors, i s'ha quedat encallada al punt d'espera de Moll 7. Agafa la Bessona, vés-hi pel carril del moll, enganxa el Trencalòs al cable i porta'l a casa amb tot l'aire que du a dins.",
   "objectives": {
-    "reach": "Ves fins al punt d'espera, al final del carril del moll, i enganxa el Trencalòs de la Juana al cable (E)",
+    "reach": "Vés fins al punt d'espera, al final del carril del moll, i enganxa el Trencalòs de la Juana al cable (E)",
     "hide": "Remolca el Trencalòs fins al cor de les roques i amaga-t'hi: 12 segons seguits sense que cap llanterna et vegi",
     "home": "Torna al moll pel carril de les roques amb el Trencalòs al cable: els anells només compten a menys de 35 m/s"
   },
