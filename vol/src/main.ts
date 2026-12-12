@@ -3439,15 +3439,20 @@ class Game {
     );
   }
 
+  /** La velocitat màxima de la disfressa de la fase d'ara (undefined si no n'hi ha, o la feina ja és feta). */
+  private get disguiseSpeed(): number | undefined {
+    return this.mission && !this.mission.done ? this.mission.current?.disguise : undefined;
+  }
+
   /** Si ara fas veure que ets de la Kessel (`Phase.disguise`): amb una nau seva, prou a poc a poc i sense turbo. */
   private get disguised(): boolean {
-    const v = this.mission?.current?.disguise, p = this.player;
+    const v = this.disguiseSpeed, p = this.player;
     return !!v && RUTES.kessel.includes(activeShip(season).cls) && p.speed <= v && !p.boosting;
   }
 
   /** L'avís de la disfressa: quan vas massa de pressa (o amb una nau que no és de la Kessel). */
   private get disguiseWarning(): string | null {
-    const v = this.mission?.current?.disguise, p = this.player;
+    const v = this.disguiseSpeed, p = this.player;
     if (!v || !p.alive) return null;
     if (!RUTES.kessel.includes(activeShip(season).cls)) return t('ui.game.disguise.notKessel');
     if (p.boosting || p.speed > v) return t('ui.game.disguise.slow', { v });
@@ -4185,6 +4190,8 @@ class Game {
     if (this.tow?.attached && this.cls.size !== 'large') return t('ui.game.cruise.cable');
     if (this.waterOn() && empty(season, activeShip(season))) return t('ui.game.water.noCruise');
     if (this.approach || this.landed) return t('ui.game.cruise.beam');
+    // (fent veure que ets de la Kessel: el creuer et delataria, tasca 1188)
+    if (this.disguiseSpeed) return t('ui.game.cruise.disguise');
     if ([...this.hoses.values()].some((m) => m.attached !== null)) return t('ui.game.cruise.hose');
     if (this.ships.some((s) => s.equip === 'draga' && !s.passive && s.alive && s.pos.distanceTo(p.pos) < (s.brain instanceof CutterBrain ? 2500 : 900) && !(s.brain instanceof RetreatBrain)))
       return t('ui.game.cruise.guards');
@@ -4221,6 +4228,7 @@ class Game {
     }
     if (!p.cruising) return;
     if (low) return this.stopCruise(null);
+    if (this.disguiseSpeed) return this.stopCruise(t('ui.game.cruise.disguise'));
     const ob = this.world.obstacle(p.pos, p.forward(), Math.max(400, p.speed * 1.5));
     if (ob) return this.stopCruise(t('ui.game.cruise.stopObstacle', { obstacle: ob }));
     const destination = this.currentDestination();
