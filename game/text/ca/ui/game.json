@@ -71,7 +71,7 @@
     "base": "{station} · torna-hi per cobrar"
   },
   "menu": {
-    "testSub": "Prototip · prova de la missió {mission} (sense viatge)",
+    "testSub": "Prova de la missió {mission} (sense viatge)",
     "fly": "Vola",
     "backToSeason": "Torna a la temporada",
     "sub": "Temporada 1 · «Respira»",

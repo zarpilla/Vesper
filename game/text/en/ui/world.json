@@ -7,8 +7,8 @@
     "station": "the station"
   },
   "atmosphere": {
-    "prototypeClouds": "Prototype: the moon with clouds (V)",
-    "prototypeDry": "Prototype: the dry moon (V)",
+    "prototypeClouds": "The Tepid Moon, with clouds (V)",
+    "prototypeDry": "The Tepid Moon, dry (V)",
     "entry": "Atmospheric entry",
     "enterPrompt": "{planet} · {how} to enter the atmosphere",
     "cruiseStop": "Cruise stopped: the {planet} is dead ahead",

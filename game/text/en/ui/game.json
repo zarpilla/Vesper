@@ -71,7 +71,7 @@
     "base": "{station} · go back to get paid"
   },
   "menu": {
-    "testSub": "Prototype · testing mission {mission} (no travel)",
+    "testSub": "Testing mission {mission} (no travel)",
     "fly": "Fly",
     "backToSeason": "Back to the season",
     "sub": "Season 1 · “Breathe”",

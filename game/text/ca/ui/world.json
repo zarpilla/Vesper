@@ -7,8 +7,8 @@
     "station": "l'estació"
   },
   "atmosphere": {
-    "prototypeClouds": "Prototip: la lluna amb núvols (V)",
-    "prototypeDry": "Prototip: la lluna seca (V)",
+    "prototypeClouds": "La Lluna Tèbia, amb núvols (V)",
+    "prototypeDry": "La Lluna Tèbia, seca (V)",
     "entry": "Entrada a l'atmosfera",
     "enterPrompt": "{planet} · {how} per entrar a l'atmosfera",
     "cruiseStop": "Creuer aturat: la {planet} és al davant",
