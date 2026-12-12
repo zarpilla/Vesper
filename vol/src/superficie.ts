@@ -1271,7 +1271,7 @@ export class Surface {
     this.fixed.position.copy(cp);
     // Dins la capa de núvols, tot blanc.
     // Quan ha caigut la torre, torna a ploure a poc a poc (uns dos minuts fins que hi ha núvols de debò).
-    if (this.towerDown && this.wetK < 1) this.blend(Math.min(1, this.wetK + dt / 120));
+    if (this.towerDown && !S.fixedWeather && this.wetK < 1) this.blend(Math.min(1, this.wetK + dt / 120));
     else if (this.drying > 0) {
       this.blend(Math.max(0, this.wetK - dt * this.drying));
       if (this.wetK < 0.15 && this.water.visible) {
