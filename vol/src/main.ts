@@ -530,11 +530,9 @@ class Game {
     this.world.scene.add(this.rutes.group);
     for (const lh of this.lighthouses) {
       this.world.scene.add(lh.group);
-      this.world.rocks.push(lh.collider);
-      this.world.pads[lh.padId] = lh.pad;
-      this.world.places[lh.padId] = { pos: lh.pad.pos, radius: 6 };
       if (season.lit?.includes(lh.def.id)) lh.lightNow();
     }
+    this.putLighthouses();
     this.player = makeShip(t('ui.game.you'), 'player', 'junta', 1);
     this.addShip(this.player);
     this.equipShip();
@@ -707,6 +705,36 @@ class Game {
     visualViewport?.addEventListener('resize', () => this.resize());
     this.resize();
     requestAnimationFrame(() => this.frame());
+  }
+
+  /** Els fars del món lliure, al món (les roques on xocar-hi, la plataforma). */
+  private putLighthouses() {
+    for (const lh of this.lighthouses) {
+      this.world.rocks.push(lh.collider);
+      this.world.pads[lh.padId] = lh.pad;
+      this.world.places[lh.padId] = { pos: lh.pad.pos, radius: 6 };
+    }
+  }
+
+  /**
+   * En una partida nova, els models que no surten al menú es carreguen amb el menú ja obert (tasca 1094): `rest` és
+   * quan hi seran tots. Null: ja hi són, i el món és sencer.
+   */
+  private rest: Promise<void> | null = null;
+
+  loadingRest(rest: Promise<void>) {
+    this.rest = rest;
+    // (durant la intro, no: refer el món l'aturaria un moment; es fa en acabar-la, a `start`)
+    void rest.then(() => this.state === 'menu' && this.completeWorld());
+  }
+
+  private completeWorld() {
+    if (!this.rest) return;
+    this.rest = null;
+    this.world.complete();
+    this.putLighthouses();
+    this.equipShip();
+    syncJobs(season, this.world.places);
   }
 
   /** La jugadora pilota la nau activa de la flota (el model, les xifres amb els mòduls i el que sap fer). */
@@ -2805,6 +2833,16 @@ class Game {
 
   start() {
     $('menu').classList.add('hidden');
+    // (si encara falten models, s'espera amb la barra; la intro d'una partida nova no els necessita)
+    if (this.rest && (this.introView || !this.newGame)) {
+      document.body.classList.add('carregant');
+      void this.rest.then(() => {
+        this.completeWorld();
+        document.body.classList.remove('carregant');
+        this.start();
+      });
+      return;
+    }
     $('hud').classList.remove('hidden');
     if (TEST_SURFACE) {
       this.startTrip(null);
@@ -6277,8 +6315,11 @@ const loading = (part: number) => {
   $('carregatext').textContent = t('ui.game.loading', { pct });
 };
 loading(0);
-void loadModels(loading).then(() => {
+// (en una partida nova, primer el que surt al menú, i la resta amb el menú ja obert)
+const fresh = !TEST && !TEST_SURFACE && !season.done.length && !season.pos && !season.station;
+void loadModels(loading, fresh).then(() => {
   const game = new Game();
+  if (fresh) game.loadingRest(loadModels(loading));
   (window as unknown as { __vesper: Game }).__vesper = game;
   document.body.classList.remove('carregant');
 });

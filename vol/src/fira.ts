@@ -566,6 +566,12 @@ export function buildGraveyard(id: string, pos: THREE.Vector3, count: number, sp
   return { group: g, places: { [id]: { pos: pos.clone(), radius: spread } }, pads: {} };
 }
 
+/** Oblida els peatges i els bucs fets fins ara (el món es torna a fer: vegeu `World.complete`). */
+export function forgetPlaces() {
+  curtains.length = 0;
+  blinkers.length = 0;
+}
+
 /** Les llumetes dels bucs morts (parpellegen). */
 const blinkers: { s: THREE.Sprite; phase: number }[] = [];
 export function graveyardStep(time: number) {

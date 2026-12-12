@@ -13,10 +13,10 @@
 import * as THREE from 'three';
 import { quality } from './quality';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { instance, markers, materialsNamed, modelMesh, planetTex } from './models';
+import { instance, markers, materialsNamed, modelMesh, planetTex, release } from './models';
 import { t } from './text';
 import systemJson from '../../game/world/system.json';
-import { buildCounting, buildFira, buildGraveyard, buildTank, buildToll, graveyardStep, tollStep } from './fira';
+import { forgetPlaces, buildCounting, buildFira, buildGraveyard, buildTank, buildToll, graveyardStep, tollStep } from './fira';
 
 /** Un vector dels JSON del món: [x, y, z]. */
 type Vec3J = [number, number, number];
@@ -305,6 +305,10 @@ export class Solid {
 }
 
 let seed = 20261206;
+/** La llavor amb què s'ha fet el món (per refer-lo igual: `World.complete`). */
+let worldSeed = 0;
+/** Si les roques són les de Blender (es decideix un cop: en refer el món, han de ser les mateixes). */
+let rockDetail: boolean | null = null;
 export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const hash = (x: number, y: number, z: number) => {
   const n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
@@ -1313,7 +1317,12 @@ export class World {
   private readonly basePlaces: Record<string, Place> = {};
   private stage = -1;
 
+  /** El que el món ha posat a l'escena (la resta hi ha vingut de fora: naus, efectes...). */
+  private own: THREE.Object3D[] = [];
+
   constructor() {
+    if (worldSeed) seed = worldSeed;
+    else worldSeed = seed;
     const s = this.scene;
     s.background = new THREE.Color('#07051a');
     // (la resta de la claror la fa el mapa d'entorn, spaceEnvironment)
@@ -1401,6 +1410,25 @@ export class World {
         s.add(pieces.group);
         this.pieces[pieces.id] = pieces;
       }
+    this.own = [...s.children];
+  }
+
+  /**
+   * Torna a fer el món, ara amb tots els models: en una partida nova, el menú surt quan només hi ha els que s'hi veuen
+   * (tasca 1094). És el mateix objecte i la mateixa escena (qui els té els continua tenint), i les roques queden al
+   * mateix lloc (la mateixa llavor). Només des del menú, abans de volar.
+   */
+  complete() {
+    const after = seed;
+    forgetPlaces();
+    const w = new World();
+    seed = after;
+    const scene = this.scene, old = this.own;
+    scene.remove(...old);
+    release(old, scene);
+    const { scene: _, ...rest } = w;
+    Object.assign(this, rest);
+    scene.add(...w.own);
   }
 
   /** On és un lloc del JSON: `pos`, o `offset` des d'un planeta o d'un altre lloc (`from`). */
@@ -1622,7 +1650,7 @@ export class World {
     // (Amb la qualitat baixa, les d'aquí: no ocupen memòria de textures i tenen menys triangles.)
     const baked = type.map((_, k) => [modelMesh('rocks', `roca${k + 1}`), modelMesh('rocks', `roca${k + 1}_gran`)] as const);
     const dustMesh = modelMesh('rocks', 'roca3_pols');
-    const useBaked = quality.level !== 'low' && !!dustMesh && baked.every(([a, b]) => a && b);
+    const useBaked = (rockDetail ??= quality.level !== 'low') && !!dustMesh && baked.every(([a, b]) => a && b);
     const bakedMats = useBaked ? baked.flatMap(([a, b]) => [a!, b!].map((x) => rockMaterial((x.material as THREE.MeshStandardMaterial).clone()))) : [];
     const geos = useBaked ? baked.map(([a]) => a!.geometry) : type.map(([a, b, c], k) => rockGeometry(k + 1, 2, a, b, c));
     const bigGeos = useBaked ? baked.map(([, b]) => b!.geometry) : type.map(([a, b, c], k) => rockGeometry(k + 1, 3, a, b, c));
