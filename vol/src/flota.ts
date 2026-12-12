@@ -109,6 +109,8 @@ export interface StationDef {
   surface?: string;
   /** El fons quan el planeta és sec (sense núvols). */
   backgroundDry?: string;
+  /** El fons quan una nau del fons és teva (la Cantimplora, a la temporada 2): el mateix hangar sense ella. */
+  backgroundWithout?: { ship: string; file: string };
 }
 
 export const CLASSES = (fleetJson as { ships: Record<string, ShipClass> }).ships;
@@ -140,6 +142,18 @@ export interface OwnShip {
   /** El que porta a la bodega (temporada 2): caixes de cada material (vegeu comerc.ts). */
   cargo?: Record<string, number>;
 }
+
+/**
+ * La nau gran que porta una nau petita al damunt (temporada 2): la Cantimplora. Mentre la pilotes, la petita hi va a
+ * bord (`at: ABOARD`); si en surts, la Cantimplora es queda quieta a l'espai (`at: ADRIFT`, a `Season.mothership`).
+ * A l'hangar, la de bord es queda a l'estació (vegeu `openHangar`), i en enlairar-te hi torna a pujar.
+ */
+export const CARRIER = 'cantimplora';
+export const ABOARD = 'aboard';
+export const ADRIFT = 'adrift';
+
+/** La nau petita que va a bord de la Cantimplora, si n'hi ha. */
+export const riderOf = (fleet: OwnShip[]) => fleet.find((n) => n.at === ABOARD) ?? null;
 
 /** El que la nau sap fer, a més del vol: per a les missions i l'hangar. */
 export interface Extras {

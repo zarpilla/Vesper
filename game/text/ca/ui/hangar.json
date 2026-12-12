@@ -160,7 +160,8 @@
     "takeIt": "Agafa-la",
     "elsewhere": "Les teves, a altres llocs",
     "seized": "la té la Kessel (torna sola quan acabis una missió)",
-    "trySim": "Prova-la al simulador"
+    "trySim": "Prova-la al simulador",
+    "adrift": "a l'espai, on l'has deixada"
   },
   "modules": {
     "heading": "{ship} ({n} de {slots})",

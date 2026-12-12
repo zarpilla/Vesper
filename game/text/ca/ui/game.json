@@ -363,5 +363,10 @@
     "hudAssist": "assistit",
     "hudFree": "lliure",
     "forced": "En aquesta lliçó es vola en mode {mode}"
+  },
+  "carrier": {
+    "out": "{how} per sortir amb {ship} (la Cantimplora es queda aquí)",
+    "back": "La Cantimplora · {how} per tornar a bord amb {ship}",
+    "backBrake": "La Cantimplora · frena per tornar a bord (menys de 10)"
   }
 }

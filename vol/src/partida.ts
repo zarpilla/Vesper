@@ -3,7 +3,7 @@
  * cada nau i quins mòduls porta), els mòduls de l'inventari, el mèrit i el diari. I els comptes de les
  * missions: quines surten al tauler de cada estació i per què n'hi ha que encara no.
  */
-import { CLASSES, STATIONS, licenseClosed, licenseSims, whyNot } from './flota';
+import { ADRIFT, CLASSES, STATIONS, licenseClosed, licenseSims, whyNot } from './flota';
 import type { OwnShip } from './flota';
 import type { Mission } from './mission';
 import type { ObjectiveState } from './objectius';
@@ -207,6 +207,8 @@ export interface Season {
   dailyDone?: Record<string, string>;
   /** La taula de canvi (temporada 2): les existències de cada estació i quan es van refer (ms; vegeu comerc.ts). */
   markets?: Record<string, { stock: Record<string, number>; at: number }>;
+  /** On has deixat la Cantimplora quieta a l'espai, quan n'has sortit amb la nau de bord (vegeu `ADRIFT`). */
+  mothership?: { pos: [number, number, number]; look: [number, number, number] } | null;
 }
 
 /** Les missions que un objectiu del quadern tanca fins que és fet (`unlocks`): missió → objectiu. */
@@ -403,7 +405,7 @@ export function shipFor(
   const own = tp.fleet.find((n) => n.at === station && !whyNot(n.cls, m.ship));
   if (own) return { ship: own, cls: own.cls };
   // (una de teva en una altra estació: l'estació te la fa portar, amb els seus mòduls; no te'n deixa una altra)
-  const away = tp.fleet.find((n) => n.at && n.at !== 'draga' && n.id !== act.id && !whyNot(n.cls, m.ship));
+  const away = tp.fleet.find((n) => n.at && n.at !== 'draga' && n.at !== ADRIFT && n.id !== act.id && !whyNot(n.cls, m.ship));
   if (away) return { ship: away, cls: away.cls };
   const lend = stationShips(tp, station).find((x) => !x.lock && !whyNot(x.cls, m.ship));
   if (lend) return { ship: null, cls: lend.cls };

@@ -363,5 +363,10 @@
     "hudAssist": "assisted",
     "hudFree": "free",
     "forced": "This lesson is flown in {mode} mode"
+  },
+  "carrier": {
+    "out": "{how} to fly out in {ship} (the Canteen stays here)",
+    "back": "The Canteen · {how} to go back aboard with {ship}",
+    "backBrake": "The Canteen · brake to go back aboard (below 10)"
   }
 }

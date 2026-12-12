@@ -160,7 +160,8 @@
     "takeIt": "Take it",
     "elsewhere": "Yours, elsewhere",
     "seized": "Kessel has it (it comes back on its own when you finish a mission)",
-    "trySim": "Try it in the simulator"
+    "trySim": "Try it in the simulator",
+    "adrift": "in space, where you left her"
   },
   "modules": {
     "heading": "On {ship} ({n} of {slots})",

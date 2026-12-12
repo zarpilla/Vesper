@@ -13,7 +13,7 @@ import { obreInforme, preparaInforme } from './informe';
 import { version } from '../package.json';
 import * as THREE from 'three';
 import { Effects, Weapons } from './combat';
-import { CLASSES, STATIONS, stationOfPad, shipName, shipClassName, whyNot, shipSpec, licenseSims, newModule } from './flota';
+import { ABOARD, ADRIFT, CARRIER, riderOf, isWreck, CLASSES, STATIONS, stationOfPad, shipName, shipClassName, whyNot, shipSpec, licenseSims, newModule } from './flota';
 import type { Extras } from './flota';
 import { Hangar, renderLog } from './hangar';
 import { Hud } from './hud';
@@ -507,6 +507,7 @@ class Game {
     this.player = makeShip(t('ui.game.you'), 'player', 'junta', 1);
     this.addShip(this.player);
     this.equipShip();
+    this.placeMothership();
     const game = this;
     this.atm = new Atmosphere({
       player: this.player,
@@ -680,7 +681,17 @@ class Game {
     const n = this.sim && this.sim.cls !== act.cls ? { cls: this.sim.cls, modules: [] as string[], patches: undefined, paint: undefined } : act;
     const c = CLASSES[n.cls]!;
     const { spec, extras } = shipSpec(n.cls, n.modules);
-    this.player.equipModules(shipModel(c.model, c.scale, c.flame, n.modules, n.patches, n.paint ? paintColor(n) : undefined, c.paintMat), spec);
+    const model = shipModel(c.model, c.scale, c.flame, n.modules, n.patches, n.paint ? paintColor(n) : undefined, c.paintMat);
+    // (la nau petita que va a bord de la Cantimplora, al damunt, amb els motors apagats)
+    const rider = n === act ? riderOf(season.fleet) : null;
+    if (rider) {
+      const rc = CLASSES[rider.cls]!;
+      const rm = shipModel(rc.model, rc.scale, rc.flame, rider.modules, rider.patches, rider.paint ? paintColor(rider) : undefined, rc.paintMat);
+      for (const e of rm.engines) e.visible = false;
+      rm.group.position.set(...Game.DECK);
+      model.group.add(rm.group);
+    }
+    this.player.equipModules(model, spec);
     this.cargoShown = null;
     this.player.stealth = extras.stealth;
     this.extras = extras;
@@ -709,6 +720,12 @@ class Game {
     this.so.continuous(null);
     $('hud').classList.add('hidden');
     season.station = station;
+    // (la nau de bord baixa a l'estació: a l'hangar és una nau més d'aquí; en enlairar-te, hi torna a pujar)
+    const rider = riderOf(season.fleet);
+    if (rider) {
+      rider.at = station;
+      this.equipShip();
+    }
     homeTopUp(season, activeShip(season), station);
     syncJobs(season, this.world.places);
     // (a la superfície, la posició no és de l'espai: es queda la d'abans)
@@ -817,6 +834,7 @@ class Game {
     this.input.reset();
     // (a l'hangar potser has parlat amb algú: el quadern ha canviat)
     if (!this.trip && !this.missionDef) this.hud.objective(this.freeObjective());
+    this.boardRider();
     // La primera missió: l'Iri i la Vet t'esperen a l'òrbita, amb la Cantimplora (hi apareixes, com abans de la sala).
     const m = this.acceptedMission;
     if (m && m === MISSIONS[0] && !season.done.length && !this.atm.inside) {
@@ -828,6 +846,109 @@ class Game {
     // Una missió acceptada: abans d'enlairar-se, on és i què hi ha.
     if (m && !this.atm.inside) return this.present(m, () => this.takeOff());
     this.takeOff();
+  }
+
+  /** On va la nau de bord, damunt de la Cantimplora (en coordenades de la Cantimplora). */
+  private static readonly DECK: [number, number, number] = [0, 10.5, -1];
+
+  /**
+   * En sortir d'una estació amb la Cantimplora, s'hi puja una nau petita teva aparcada aquí (la Bessona, si n'hi ha):
+   * així, a l'espai, en pots sortir i tornar-hi (vegeu `carrierPrompt`).
+   */
+  private boardRider() {
+    const act = activeShip(season), st = season.station;
+    if (act.cls !== CARRIER || !st || STATIONS[st]?.surface || riderOf(season.fleet)) return;
+    const small = season.fleet.filter((n) => n.at === st && CLASSES[n.cls]?.size === 'small' && !isWreck(n.cls));
+    const r = small.find((n) => n.cls === 'gull') ?? small[0];
+    if (!r) return;
+    r.at = ABOARD;
+    this.equipShip();
+  }
+
+  /** La Cantimplora quieta a l'espai, quan n'has sortit amb la nau de bord (és entre les `parked`, amb nom ADRIFT). */
+  private mothership: Ship | null = null;
+
+  /** Posa la Cantimplora on l'has deixada (en sortir-ne, i en carregar una partida que l'hi té). */
+  private placeMothership() {
+    const m = season.mothership;
+    if (this.mothership || !m || !season.fleet.some((n) => n.at === ADRIFT)) return;
+    const ship = makeShip(shipClassName(CARRIER), 'cantimplora', 'junta', 1);
+    ship.place(new THREE.Vector3(...m.pos), new THREE.Vector3(...m.look));
+    for (const e of ship.engines) e.visible = false;
+    this.addShip(ship);
+    this.parked.push({ ship, name: ADRIFT, orbit: undefined });
+    this.mothership = ship;
+  }
+
+  /**
+   * Sortir de la Cantimplora amb la nau de bord (quieta, lluny de les estacions, sense missió), i tornar-hi (a poc a poc,
+   * a tocar). Torna l'avís, o null.
+   */
+  private carrierPrompt(active: boolean): string | null {
+    const p = this.player;
+    if (TEST || this.sim || this.mission || this.acceptedMission || !p.alive || this.state !== 'game' || this.atm.inside || this.landed || this.exit) return null;
+    const act = activeShip(season);
+    const rider = act.cls === CARRIER ? riderOf(season.fleet) : null;
+    if (rider) {
+      if (p.speed > 3) return null;
+      if (!active) return t('ui.game.carrier.out', { how: this.how, ship: shipName(rider.cls) });
+      const look = p.pos.clone().add(p.forward());
+      season.mothership = { pos: [p.pos.x, p.pos.y, p.pos.z], look: [look.x, look.y, look.z] };
+      act.at = ADRIFT;
+      rider.at = null;
+      season.active = rider.id;
+      this.equipShip();
+      this.placeMothership();
+      // (la nau petita s'enlaira de la coberta: amunt, a poc a poc)
+      const m = this.mothership!;
+      m.obj.updateMatrixWorld(true);
+      const up = new THREE.Vector3(0, 1, 0).applyQuaternion(m.obj.quaternion);
+      p.obj.position.copy(m.obj.localToWorld(new THREE.Vector3(...Game.DECK)));
+      p.obj.quaternion.copy(m.obj.quaternion);
+      p.obj.updateMatrixWorld();
+      p.vel.copy(up).multiplyScalar(6);
+      p.speed = 6;
+      this.input.throttle = 0;
+      this.leavingMother = this.now;
+      this.so.land();
+      season.pos = [p.pos.x, p.pos.y, p.pos.z];
+      saveSeasonFlag();
+      return null;
+    }
+    const m = this.mothership;
+    if (!m || CLASSES[act.cls]?.size !== 'small' || this.now - this.leavingMother < 4) return null;
+    const d = p.pos.distanceTo(m.pos);
+    if (d > 90) return null;
+    if (p.speed > 10) return t('ui.game.carrier.backBrake');
+    if (!active) return t('ui.game.carrier.back', { how: this.how, ship: shipName(act.cls) });
+    const carrier = season.fleet.find((n) => n.at === ADRIFT)!;
+    act.at = ABOARD;
+    carrier.at = null;
+    season.active = carrier.id;
+    season.mothership = null;
+    p.obj.position.copy(m.obj.position);
+    p.obj.quaternion.copy(m.obj.quaternion);
+    p.obj.updateMatrixWorld();
+    p.vel.set(0, 0, 0);
+    p.speed = 0;
+    this.input.throttle = 0;
+    this.removeMothership();
+    this.equipShip();
+    this.so.land();
+    season.pos = [p.pos.x, p.pos.y, p.pos.z];
+    saveSeasonFlag();
+    return null;
+  }
+
+  private leavingMother = -Infinity;
+
+  private removeMothership() {
+    const m = this.mothership;
+    if (!m) return;
+    this.removeShip(m);
+    const i = this.parked.findIndex((x) => x.ship === m);
+    if (i >= 0) this.parked.splice(i, 1);
+    this.mothership = null;
   }
 
   /**
@@ -1045,8 +1166,10 @@ class Game {
   // ─── L'escena d'una missió: les naus que esperen i els objectes ───────────────
 
   private clearScene() {
-    for (const p of this.parked) this.removeShip(p.ship);
-    this.parked.length = 0;
+    // (la Cantimplora que has deixat a l'espai, no: no és de la missió)
+    const keep = this.parked.filter((x) => x.ship === this.mothership);
+    for (const p of this.parked) if (!keep.includes(p)) this.removeShip(p.ship);
+    this.parked.splice(0, this.parked.length, ...keep);
     for (const m of this.hoses.values()) this.world.scene.remove(m.group);
     for (const o of this.objects.values()) this.world.scene.remove(o.obj);
     for (const b of this.targets) if (b.obj) this.world.scene.remove(b.obj);
@@ -2938,7 +3061,7 @@ class Game {
     }
     const at = findCond(fq, 'land');
     const atl = at ? this.world.places[at.land] : undefined;
-    const moor = approachWarning ? null : this.mooring(f.interact);
+    const moor = approachWarning ? null : (this.mooring(f.interact) ?? this.carrierPrompt(f.interact));
     // (aterrada al costat d'una feina, p. ex. la vàlvula mestra des de la plataforma de l'hangar: mana la feina)
     if (approachWarning && !(work && this.landed)) warning = approachWarning;
     else if (work) warning = work;
@@ -3634,6 +3757,9 @@ class Game {
   private capture() {
     const p = this.player, lost = activeShip(season);
     lost.at = 'draga';
+    // (la nau que anava a bord de la Cantimplora, la Confraria te la porta al Moll 7)
+    const rider = riderOf(season.fleet);
+    if (rider) rider.at = 'moll7';
     const prop = (id: string) => this.world.places[STATIONS[id]!.place]?.pos.distanceTo(p.pos) ?? Infinity;
     const others = season.fleet.filter((n) => n.at && n.at !== 'draga' && STATIONS[n.at]?.pads.length).sort((a, b) => prop(a.at!) - prop(b.at!));
     const fresh = others[0] ?? newShip(season, 'gull', 'moll7');
@@ -4106,7 +4232,7 @@ class Game {
       for (const x of SIGHTS) if (shown(x) && !season.sights?.includes(x.id)) sense(x.id, x.pos, SENSE);
       for (const w of WRECKS) if (!season.wrecks?.includes(w.id)) sense(w.id, w.pos, SENSE);
       for (const lh of this.lighthouses)
-        if (!lh.lit && sense(lh.def.id, lh.group.position, SENSE_LIGHTHOUSE)) {
+        if (!lh.lit && (!lh.def.from || season.done.includes(lh.def.from)) && sense(lh.def.id, lh.group.position, SENSE_LIGHTHOUSE)) {
           this.hud.banner(t('ui.notebook.lighthouseSensed'));
           this.bannerFins = this.now + 3;
           this.so.scan(1);
@@ -5145,7 +5271,7 @@ class Game {
    * ha captat de passada, com tot el que és fora de les zones enceses.
    */
   private mapFinds(): { fog: MapFog[]; finds: MapFind[]; storms: { pos: THREE.Vector3; radius: number }[]; dry: { pos: THREE.Vector3; radius: number } | null } {
-    const fog: MapFog[] = this.lighthouses.map((l) => ({ pos: new THREE.Vector3(...l.def.reveals.pos), radius: l.def.reveals.radius, lit: l.lit }));
+    const fog: MapFog[] = this.lighthouses.filter((l) => !l.def.from || season.done.includes(l.def.from)).map((l) => ({ pos: new THREE.Vector3(...l.def.reveals.pos), radius: l.def.reveals.radius, lit: l.lit }));
     const clear = (p: THREE.Vector3) => fog.some((f) => f.lit && Math.hypot(p.x - f.pos.x, p.z - f.pos.z) < f.radius);
     const finds: MapFind[] = [];
     const add = (id: string, pos: THREE.Vector3, found: boolean, lightShows = true) => {
@@ -5223,7 +5349,7 @@ class Game {
   private mapFleetPoints(): MapPoint[] {
     const out: MapPoint[] = [];
     for (const n of season.fleet) {
-      if (!n.at || STATIONS[n.at]) continue;
+      if (!n.at || STATIONS[n.at] || n.at === ADRIFT) continue;
       const l = this.world.places[n.at];
       if (l) out.push({ pos: l.pos, color: '#ffd9a8', label: t('ui.world.map.seized', { ship: shipClassName(n.cls) }), below: true });
     }

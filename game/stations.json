@@ -32,6 +32,7 @@
       }
     ],
     "background": "moll7.jpg",
+    "backgroundWithout": {"ship": "cantimplora", "file": "moll7-sense.jpg"},
     "pad": [
       0.25,
       0.62,

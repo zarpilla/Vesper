@@ -17,7 +17,7 @@
 import { renderLocks } from './panys';
 import * as THREE from 'three';
 import type { Conversations } from './converses';
-import { ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, isWreck, ofShip, newModule } from './flota';
+import { ADRIFT, ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, shipName, shipClassName, whyNot, licenseSims, licenseClosed, isWreck, ofShip, newModule } from './flota';
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
 import { hasCargo } from './mission';
@@ -690,7 +690,8 @@ export class Hangar {
     $('hangar').classList.remove('hidden');
     $('hgname').textContent = stationName(station);
     const est = STATIONS[station];
-    const file = est?.backgroundDry && this.host.dryMoon() ? est.backgroundDry : est?.background;
+    const gone = est?.backgroundWithout && this.tp.fleet.some((n) => n.cls === est.backgroundWithout!.ship && n.at !== station);
+    const file = gone ? est!.backgroundWithout!.file : est?.backgroundDry && this.host.dryMoon() ? est.backgroundDry : est?.background;
     const url = file ? BACKGROUNDS[`../../game/hangars/${file}`] : undefined;
     const background = $('hgbg');
     background.style.backgroundImage = url ? `url(${url})` : '';
@@ -1208,7 +1209,7 @@ export class Hangar {
       box.append(el('h4', '', t('ui.hangar.ships.elsewhere')));
       for (const n of far) {
         const seized = n.at === 'draga';
-        box.append(this.shipCard(n, n.cls, seized ? t('ui.hangar.ships.seized') : stationName(n.at), [], seized ? 'seized' : 'away'));
+        box.append(this.shipCard(n, n.cls, seized ? t('ui.hangar.ships.seized') : n.at === ADRIFT ? t('ui.hangar.ships.adrift') : stationName(n.at), [], seized ? 'seized' : 'away'));
       }
     }
   }
