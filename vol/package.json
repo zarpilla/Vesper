@@ -11,6 +11,7 @@
     "text:check": "node scripts/check-text.mjs",
     "world:check": "node scripts/check-world.mjs",
     "missions:check": "tsx scripts/missions.ts",
+    "waves:check": "tsx scripts/prova-onades.ts",
     "dissenya": "tsx scripts/dissenya.ts",
     "lot": "tsx scripts/lot.ts",
     "promou": "tsx scripts/promou.ts",

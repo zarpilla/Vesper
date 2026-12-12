@@ -164,6 +164,16 @@ for (const [id, th] of jsons('threads')) {
 }
 for (const [id, m] of jsons('missions')) if (m.thread && !threadIds.has(m.thread)) fail(`missions/${id}.json`, `el fil no hi és: ${m.thread}`);
 
+// ─── L'aigua ─────────────────────────────────────────────────────────────────
+
+// Cada nau de la flota, amb el seu dipòsit (sense, en feia servir un de petit sense dir res: tasca 1191).
+const economia = read('economia.json');
+for (const ship of fleetShips) if (!(economia.tank[ship] > 0)) fail('economia.json', `tank: falta el dipòsit de la nau ${ship}`);
+for (const ship of Object.keys(economia.tank)) if (!fleetShips.has(ship)) fail('economia.json', `tank: la nau no és a fleet.json: ${ship}`);
+for (const ship of economia.orbitFill?.ships ?? []) if (!fleetShips.has(ship)) fail('economia.json', `orbitFill: la nau no és a fleet.json: ${ship}`);
+if (economia.orbitFill && !places.has(economia.orbitFill.place)) fail('economia.json', `orbitFill: el lloc no hi és: ${economia.orbitFill.place}`);
+for (const c of economia.consequences ?? []) if (c.pay && !jsons('missions').some(([x]) => x === c.pay.mission)) fail('economia.json', `consequences: la missió no hi és: ${c.pay.mission}`);
+
 // ─── Els objectius del quadern ───────────────────────────────────────────────
 
 const characters = read('characters.json');
