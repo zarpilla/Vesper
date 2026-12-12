@@ -1,0 +1,116 @@
+{
+  "id": "lantern-count",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "fira",
+  "requires": {
+    "missions": [
+      "salt-iron"
+    ],
+    "before": [
+      "free-route"
+    ]
+  },
+  "family": "stealth",
+  "length": "medium",
+  "minutes": [
+    2,
+    5
+  ],
+  "difficulty": 3,
+  "meet": "fira-outside",
+  "call": [
+    "fira-lc-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "fira-outside",
+    "facing": "toll-aqua",
+    "radio": [
+      "fira-lc-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "small"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "fira-outside",
+  "phases": [
+    {
+      "id": "count",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "toll-aqua-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "when": {
+            "zone": "toll-aqua-wide",
+            "who": "player"
+          },
+          "radio": [
+            "vet-lc-near"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "toll-aqua-wide",
+            "seconds": 15
+          },
+          {
+            "any": [
+              {
+                "hidden": 8
+              },
+              {
+                "not": {
+                  "zone": "toll-aqua-wide",
+                  "who": "player"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-lc-counted"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "doneWhen": {
+        "land": "fira-pad1"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-lc-done"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "La bomba tus",
+  "tagline": "La Canonada va a batzegades: algú ha de mirar la bomba.",
+  "summary": "L'aigua del port ve de terra endins, per la Canonada, i fa dies que arriba a batzegades. Segueix el tub fins a l'estació de bombament, aterra-hi i deixa que la Vet hi posi mà. Després, torna al port.",
+  "objectives": {
+    "pump": "Segueix la Canonada terra endins, aterra a l'estació de bombament i espera que la Vet l'arregli",
+    "back": "Torna al port d'Aqua i aterra-hi"
+  },
+  "actions": {
+    "pump": "La Vet desmunta la bomba"
+  },
+  "radio": {
+    "port-dp-call": "{callsign}, la bomba tus. Ja ho sé, que les bombes no tussen. Doncs aquesta sí.",
+    "port-dp-hello": "Segueix el tub, terra endins. No hi ha pèrdua: és l'única cosa recta que queda a Aqua.",
+    "port-dp-pipe": "Quan hi havia mar, la bomba pujava aigua salada. Ara en baixa de dolça, la poca que hi ha. No s'hi ha acostumat mai.",
+    "vet-dp-there": "Apago motors. Dona'm un minut, i no toquis res que giri.",
+    "vet-dp-fixed": "Hi havia un niu al filtre. D'ocell! A Aqua! L'he posat a la teulada, amb vistes.",
+    "port-dp-drip": "Ja baixa! Fa un rajolí, però és un rajolí seguit.",
+    "port-dp-done": "Un niu? Aquí no hi ha hagut ocells en quatre anys. Torna quan vulguis, {callsign}: la teva part, a la reserva."
+  }
+}

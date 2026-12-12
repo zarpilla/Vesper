@@ -1,0 +1,19 @@
+{
+  "title": "Quantes llanternes?",
+  "tagline": "Al peatge d'Aqua hi ha canvi de torn. Algú l'ha de mirar.",
+  "summary": "La Fira vol saber quan canvien el torn al peatge d'Aqua. Acosta-t'hi per fora, compta les llanternes durant 15 segons sense que et vegin, i torna a explicar-ho.",
+  "objectives": {
+    "count": "Acosta't al peatge d'Aqua per fora i queda-t'hi 15 segons. Després, allunya-te'n, o que faci 8 segons que cap llanterna no et veu",
+    "home": "Torna a la Fira i aterra a la plataforma"
+  },
+  "actions": {
+    "count": "Comptes llanternes"
+  },
+  "radio": {
+    "fira-lc-call": "{callsign}, aquí la Fira. Tenim tretze naus que volen passar avall, i cap que vulgui ser la primera. Ens cal algú que miri.",
+    "fira-lc-hello": "Només mirar. Si et veuen, no et coneixem. És broma. Gairebé.",
+    "vet-lc-near": "Para el turbo i posa't darrere d'una cosa grossa. Si no n'hi ha cap, sigues petita.",
+    "vet-lc-counted": "Tres, i la del mig fa voltes més curtes: té fred, o té pressa. Ja en tenim prou.",
+    "fira-lc-done": "Tres, i una amb pressa. Amb això, aquesta nit en passen tretze. L'aigua, a la reserva."
+  }
+}

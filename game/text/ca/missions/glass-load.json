@@ -1,0 +1,18 @@
+{
+  "title": "Compte, vidre",
+  "tagline": "Finestres per a la Fira. Senceres, si pot ser.",
+  "summary": "El port d'Aqua ha fet les finestres de la Fira: vidre bo, de sal. Porta-les per la ruta franca i aterra a la Fira. La Kessel hi ronda, i si et toquen massa el buc, arribaran fetes miques.",
+  "objectives": {
+    "climb": "Puja a l'espai amb el vidre",
+    "carry": "Porta el vidre fins a la ruta franca, i que no et toquin gaire",
+    "last": "Aterra a la Fira abans que t'enxampin"
+  },
+  "radio": {
+    "port-gl-call": "{callsign}, les finestres de la Fira ja són fetes. Només falta que hi arribin. Senceres.",
+    "port-gl-hello": "Van embolicades amb roba vella i bona voluntat. Puja suau.",
+    "port-gl-space": "Ja ets a dalt, i no he sentit cap crec. Bona senyal.",
+    "vet-gl-broken": "Ai. Això ha sonat a finestra. Tornem-hi, que al port n'han fet unes quantes de més.",
+    "vet-gl-hunters": "Dues llanternes, i venen de pressa! No et giris: corre cap a les garlandes.",
+    "fira-gl-done": "Senceres! Ara sí que veurem qui arriba. I qui arriba ens veurà a nosaltres. L'aigua, a la reserva."
+  }
+}
