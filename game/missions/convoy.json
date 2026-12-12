@@ -1,0 +1,161 @@
+{
+  "id": "convoy",
+  "season": "toll",
+  "number": 15,
+  "type": "story",
+  "station": "fira",
+  "meet": "graveyard-exit",
+  "call": [
+    "bru-cv-call"
+  ],
+  "presentation": {
+    "place": "convoy-customs",
+    "size": 700
+  },
+  "start": {
+    "place": "graveyard-exit",
+    "facing": "convoy-end",
+    "radio": [
+      "bru-cv-hello",
+      "iri-cv-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "graveyard-exit",
+  "difficulty": 4,
+  "phases": [
+    {
+      "id": "escort",
+      "movers": [
+        {
+          "id": "mule1",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.5,
+          "pilot": "bru"
+        },
+        {
+          "id": "mule2",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.47
+        },
+        {
+          "id": "mule3",
+          "ship": "mule",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.44
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "convoy-customs",
+          "attitude": "patrol"
+        },
+        {
+          "at": 40,
+          "ships": {
+            "guard": 1
+          },
+          "from": "convoy-customs",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "vet-cv-customs"
+          ],
+          "once": true
+        },
+        {
+          "at": 35,
+          "radio": [
+            "toll-cv-stop"
+          ],
+          "once": true
+        },
+        {
+          "at": 42,
+          "radio": [
+            "vet-cv-more"
+          ],
+          "once": true
+        },
+        {
+          "at": 75,
+          "radio": [
+            "bru-cv-slow"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "spotted": "mule1"
+          },
+          {
+            "spotted": "mule2"
+          },
+          {
+            "spotted": "mule3"
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "toll-cv-caught",
+          "bru-cv-back",
+          "vet-cv-again"
+        ],
+        "backTo": "escort"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "arrived": "mule1"
+          },
+          {
+            "arrived": "mule2"
+          },
+          {
+            "arrived": "mule3"
+          }
+        ]
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "bru-cv-done",
+        "fira-cv-welcome",
+        "iri-cv-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 4
+      }
+    }
+  ]
+}

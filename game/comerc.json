@@ -38,6 +38,15 @@
       "cloth": {"value": 4.5, "target": 4},
       "salt": {"value": 4, "target": 4}
     },
+    "fira": {
+      "grain": {"value": 4, "target": 12},
+      "cloth": {"value": 4, "target": 12},
+      "iron": {"value": 4.5, "target": 12},
+      "parts": {"value": 5, "target": 10},
+      "salt": {"value": 3.5, "target": 12},
+      "glass": {"value": 4.5, "target": 10},
+      "ice": {"value": 9, "target": 3}
+    },
     "aqua-port": {
       "salt": {"value": 1.5, "target": 50, "make": true},
       "glass": {"value": 2.5, "target": 30, "make": true},

@@ -62,6 +62,8 @@ export const Effect = z.union([
   o({ hide: id }),
   o({ repair: z.number().min(0).max(1) }),
   o({ headlamp: z.boolean() }),
+  o({ cargo: z.record(z.string(), z.number().int().positive()) }),
+  o({ tithe: z.number().int().min(2) }),
 ]);
 const effects = z.array(Effect);
 

@@ -21,7 +21,7 @@ import { ABILITY, ABILITY_DESC, needName, CLASSES, STATIONS, MODULES, statBars, 
 import type { Module, OwnShip } from './flota';
 import type { Effect, Mission } from './mission';
 import { hasCargo } from './mission';
-import { MISSIONS, missionText, MEDAL_NAME, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory, bestTimes } from './partida';
+import { MISSIONS, storyNumber, missionText, MEDAL_NAME, SIMS, toStation, fromStation, isJob, missionStatus, activeShip, newShip, shipFor, stationShips, stationName, missionName, hasLicense, licenseDone, licenseList, actOf, actName, ROMAN, nextStory, bestTimes } from './partida';
 import type { Season } from './partida';
 import { saveSeason } from './partida';
 import { statsValora } from './estadistiques';
@@ -164,7 +164,7 @@ function missionCard(tp: Season, m: Mission, opts: { station?: string; actions?:
   const later = st.state === 'locked';
   const c = el('article', `hgmission ${st.state}${long ? ' long' : ''}`);
   const cap = el('div', 'hgmcap');
-  cap.append(el('span', `tag ${isJob(m) ? 'job' : 'story'}`, m.thread ? t('ui.hangar.card.thread', { title: t(`threads.${m.thread}.title`) }) : m.generated ? t('encarrecs.tag') : isJob(m) ? t('ui.hangar.card.job') : t('ui.hangar.card.story', { number: m.number })));
+  cap.append(el('span', `tag ${isJob(m) ? 'job' : 'story'}`, m.thread ? t('ui.hangar.card.thread', { title: t(`threads.${m.thread}.title`) }) : m.generated ? t('encarrecs.tag') : isJob(m) ? t('ui.hangar.card.job') : t('ui.hangar.card.story', { number: storyNumber(m) })));
   // Quant dura (les llargues, en taronja, amb els actes); i si és a mitges, on es reprèn.
   if (m.minutes && st.state !== 'done' && !later)
     cap.append(el('span', `len${long ? ' long' : ''}`, half ? t('ui.hangar.card.halfway', { act: actName(m, half) }) : t(m.acts ? 'ui.hangar.card.minutesActs' : 'ui.hangar.card.minutes', { min: m.minutes[0], max: m.minutes[1] })));
@@ -1330,7 +1330,7 @@ export class Hangar {
     const hold = holdOf(ship), cargo = ship.cargo ?? {};
     const n = (r: Record<string, number>) => Object.values(r).reduce((a, b) => a + b, 0);
     const after = boxes(ship) - n(d.give) + n(d.take);
-    box.append(el('p', 'hgintro', t('ui.hangar.trade.intro', { at: stationName(st) })));
+    box.append(el('p', 'hgintro', t('ui.hangar.trade.intro', { station: stationName(st) })));
     box.append(el('p', 'note', hold ? t('ui.hangar.trade.hold', { n: after, max: hold, ship: shipClassName(ship.cls) }) : t('ui.hangar.trade.noHold', { ship: shipClassName(ship.cls) })));
     const stock = marketOf(tp, st);
     const ids = MATERIALS.filter((id) => (cargo[id] ?? 0) > 0 || bidOf(tp, st, id) !== null);
@@ -1373,7 +1373,7 @@ export class Hangar {
     a.append(
       button(t('ui.hangar.trade.do'), () => {
         if (!trade(tp, st, ship, d)) return;
-        this.warning = t('ui.hangar.trade.done', { at: stationName(st) });
+        this.warning = t('ui.hangar.trade.done', { station: stationName(st) });
         this.deal = { give: {}, take: {} };
         this.save();
         this.render();

@@ -1,0 +1,157 @@
+{
+  "id": "house",
+  "season": "toll",
+  "number": 11,
+  "type": "story",
+  "station": "moll7",
+  "meet": "moll7-near",
+  "call": [
+    "iri-ho-call"
+  ],
+  "presentation": {
+    "place": "toll-aqua",
+    "size": 500
+  },
+  "start": {
+    "place": "moll7-near",
+    "facing": "toll-aqua",
+    "radio": [
+      "iri-ho-hello",
+      "vet-ho-heavy"
+    ],
+    "effects": [
+      {
+        "cargo": {
+          "grain": 10
+        }
+      }
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "classes": [
+      "cantimplora"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "moll7-near",
+  "difficulty": 2,
+  "phases": [
+    {
+      "id": "corridor",
+      "during": [
+        {
+          "at": 20,
+          "radio": [
+            "iri-ho-brake"
+          ],
+          "once": true
+        },
+        {
+          "at": 60,
+          "radio": [
+            "vet-ho-cruise"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "zone": "toll-aqua-before",
+            "who": "player"
+          },
+          "radio": [
+            "vet-ho-what"
+          ]
+        }
+      ],
+      "doneWhen": {
+        "zone": "toll-aqua-before",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "toll-ho-stop",
+            "iri-ho-toll"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toll",
+      "maxSpeed": 20,
+      "action": "measure",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "toll-aqua-guards",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "toll-ho-scan"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "toll-aqua",
+        "seconds": 6
+      },
+      "onEnd": [
+        {
+          "tithe": 5
+        },
+        {
+          "radio": [
+            "toll-ho-tithe",
+            "vet-ho-angry",
+            "iri-ho-later"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fair",
+      "during": [
+        {
+          "at": 30,
+          "radio": [
+            "vet-ho-fair"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "fira-near",
+        "who": "player"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-ho-welcome",
+        "iri-ho-done",
+        "vet-ho-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3
+      }
+    }
+  ]
+}

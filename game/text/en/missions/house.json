@@ -1,0 +1,28 @@
+{
+  "title": "Today You Fly the House",
+  "summary": "Your first trip at the helm of the Canteen: ten crates of grain from Dock 7 to the Fair, the free port halfway to Aqua. The Canteen is slow and heavy: brake early. And there's something new from Kessel in the corridor.",
+  "tagline": "Iri and Vet's house, and a toll where there never was one.",
+  "objectives": {
+    "corridor": "Fly the Canteen towards the Fair, along the Aqua corridor",
+    "toll": "Stop inside the toll ring and let them scan you",
+    "fair": "Carry on to the Fair and moor outside"
+  },
+  "radio": {
+    "iri-ho-call": "{callsign}, the Canteen's waiting for you outside Dock 7. Ten crates of grain in the hold, and the Fair wants them.",
+    "iri-ho-hello": "Welcome to the bridge. Today you fly the house. Ten crates of grain for the Fair.",
+    "vet-ho-heavy": "Careful, she's not the Twin. She turns like a wardrobe and brakes like two.",
+    "iri-ho-brake": "If you want to stop, start braking now. No, now. You'll see.",
+    "vet-ho-cruise": "With cruise we'll get there sooner. And burn more water. Your call: it's your first house.",
+    "vet-ho-what": "Iri… what's that red ring in the middle of the corridor?",
+    "toll-ho-stop": "Guild vessel, this is the Aqua corridor toll. Kessel S.A. Stop inside the ring for scanning.",
+    "iri-ho-toll": "A toll. On our corridor. Stop inside the ring, {callsign}: no arguments today.",
+    "toll-ho-scan": "Scanning hold. Do not move. Thank you for choosing Kessel S.A.",
+    "toll-ho-tithe": "Hold: grain. Corridor tithe, one in five: {tithe} crates. Have a nice trip.",
+    "vet-ho-angry": "They've kept our grain! With a \"thank you\" and everything!",
+    "iri-ho-later": "We'll talk about it. Now, to the Fair.",
+    "vet-ho-fair": "Look, there: the lights. Four old hulls, tied with cables, and everyone selling something.",
+    "fira-ho-welcome": "Canteen, this is the Fair. Moor outside, the tugs will stow you. Welcome.",
+    "iri-ho-done": "Well flown, {callsign}. The house in one piece and the grain they left us, delivered.",
+    "vet-ho-done": "Now, the hangar: see what you can get for the grain they left us."
+  }
+}

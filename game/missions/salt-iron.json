@@ -1,0 +1,91 @@
+{
+  "id": "salt-iron",
+  "season": "toll",
+  "number": 13,
+  "type": "story",
+  "station": "fira",
+  "meet": "fira-outside",
+  "call": [
+    "iri-si-call"
+  ],
+  "presentation": {
+    "place": "station",
+    "size": 800
+  },
+  "start": {
+    "place": "fira-outside",
+    "facing": "station",
+    "radio": [
+      "iri-si-hello",
+      "vet-si-long"
+    ],
+    "effects": [
+      {
+        "cargo": {
+          "salt": 8
+        }
+      }
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "cargo"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "fira-outside",
+  "difficulty": 2,
+  "phases": [
+    {
+      "id": "route",
+      "during": [
+        {
+          "at": 15,
+          "radio": [
+            "vet-si-toll"
+          ],
+          "once": true
+        },
+        {
+          "at": 70,
+          "radio": [
+            "iri-si-why"
+          ],
+          "once": true
+        },
+        {
+          "at": 140,
+          "radio": [
+            "vet-si-far"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "station-near",
+        "who": "player"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "control-si-hello",
+        "juana-si-salt",
+        "iri-si-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3
+      }
+    }
+  ]
+}

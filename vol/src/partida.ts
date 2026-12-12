@@ -36,6 +36,14 @@ export function withText(m: Mission): Mission {
   return m;
 }
 
+/**
+ * El número d'una missió de la història dins de la seva temporada (la 1 de la temporada 2 és la 11 de tota la
+ * partida, `number`: l'ordre de `nextStory`).
+ */
+export function storyNumber(m: Mission): number {
+  return m.number - MISSIONS.filter((x) => !isJob(x) && x.season !== m.season && x.number < m.number).length;
+}
+
 export const MISSIONS = Object.values(import.meta.glob('../../game/missions/*.json', { eager: true, import: 'default' }) as Record<string, Mission>).map(withText).sort(
   (a, b) => Number(isJob(a)) - Number(isJob(b)) || a.number - b.number || a.id.localeCompare(b.id),
 );
@@ -78,7 +86,7 @@ export function isJob(m: Mission) {
 export function missionName(m: Mission) {
   if (m.corner) return t('ui.season.cornerName', { title: t(missionKey(m.id, 'title')) });
   if (m.thread) return t('ui.season.threadName', { title: t(missionKey(m.id, 'title')) });
-  return t('ui.season.missionName', { number: isJob(m) ? t('ui.season.job') : m.number, title: t(missionKey(m.id, 'title')) });
+  return t('ui.season.missionName', { number: isJob(m) ? t('ui.season.job') : storyNumber(m), title: t(missionKey(m.id, 'title')) });
 }
 
 export interface LogEntry {

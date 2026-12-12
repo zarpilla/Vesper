@@ -16,6 +16,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { instance, markers, materialsNamed, modelMesh, planetTex } from './models';
 import { t } from './text';
 import systemJson from '../../game/world/system.json';
+import { buildFira, buildGraveyard, buildToll, graveyardStep, tollStep } from './fira';
 
 /** Un vector dels JSON del món: [x, y, z]. */
 type Vec3J = [number, number, number];
@@ -51,7 +52,11 @@ interface PlaceJ {
 
 /** Un model d'una zona (far, estació, Draga, drassana). Cadascun posa els seus llocs (vegeu `World.model`). */
 interface ModelJ {
-  type: 'beacon' | 'station' | 'draga' | 'shipyard';
+  type: 'beacon' | 'station' | 'draga' | 'shipyard' | 'fira' | 'toll' | 'graveyard';
+  /** El Cementiri (vegeu fira.ts): quants bucs, a quina distància del centre, i on no n'hi ha d'haver. */
+  count?: number;
+  spread?: number;
+  avoid?: { place: string; r: number }[];
   id: string;
   pos?: Vec3J;
   from?: string;
@@ -1467,6 +1472,21 @@ export class World {
       for (const [id, pj] of Object.entries(mj.places ?? {}))
         this.places[id] = { pos: mouth.clone().addScaledVector(fwd, pj.along).add(new THREE.Vector3(0, pj.up ?? 0, 0)), radius: pj.radius };
     } else if (mj.type === 'draga' || mj.type === 'shipyard') this.placeMovable(mj, pos, mj.faces!);
+    else if (mj.type === 'fira' || mj.type === 'toll') {
+      // (temporada 2: la Fira i els peatges, fets amb peces que ja hi ha: vegeu fira.ts)
+      const fwd = this.facing(mj.faces!, pos).sub(pos).normalize();
+      const b = (mj.type === 'fira' ? buildFira : buildToll)(mj.id, pos, fwd);
+      this.scene.add(b.group);
+      Object.assign(this.places, b.places);
+      Object.assign(this.pads, b.pads);
+      this.solids.push(new Solid(mj.type === 'fira' ? mj.id : 'toll', b.group));
+    } else if (mj.type === 'graveyard') {
+      const avoid = (mj.avoid ?? []).map((a) => ({ pos: this.places[a.place]!.pos, r: a.r }));
+      const b = buildGraveyard(mj.id, pos, mj.count ?? 30, mj.spread ?? 900, avoid);
+      this.scene.add(b.group);
+      Object.assign(this.places, b.places);
+      this.solids.push(new Solid('graveyard', b.group));
+    }
   }
 
   /** La Draga o la drassana, en un grup propi (perquè les etapes la puguin treure i tornar a posar en un altre lloc). */
@@ -1872,7 +1892,7 @@ export class World {
   obstacle(p: THREE.Vector3, dir: THREE.Vector3, far: number): string | null {
     const end = p.clone().addScaledVector(dir, far);
     for (const r of this.rocks) if (sphereSeg(p, end, r.pos, r.r + 25)) return t('ui.world.obstacle.rocks');
-    for (const so of this.solids) if (sphereSeg(p, end, so.centre, so.radius + 60)) return t(`ui.world.obstacle.${so.id === 'draga' || so.id === 'beacon' || so.id === 'shipyard' ? so.id : 'station'}`);
+    for (const so of this.solids) if (sphereSeg(p, end, so.centre, so.radius + 60)) return t(`ui.world.obstacle.${['draga', 'beacon', 'shipyard', 'toll', 'graveyard', 'fira'].includes(so.id) ? so.id : 'station'}`);
     for (const pl of this.planets) if (sphereSeg(p, end, pl.pos, pl.r * 1.06)) return pl.name;
     return null;
   }
@@ -2041,6 +2061,8 @@ export class World {
     for (const r of Object.values(this.routes)) r.update(t);
     for (const p of Object.values(this.pieces)) if (p.group.visible) p.update(dt);
     for (const a of this.stationRings) a.rotation.y += dt * 0.05;
+    tollStep(t);
+    graveyardStep(t);
     // Les boies de guia s'encenen en seqüència cap a la boca (la més llunyana primer), i el camp tremola.
     for (const seq of this.guideLights) {
       const head = (t * 2.2) % (seq.length + 2);

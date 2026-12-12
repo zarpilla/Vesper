@@ -1,0 +1,197 @@
+{
+  "_": "Temporada 2: el Cementiri, el camp de naus mortes entre Ferrum i Aqua (de la guerra de preus d'abans), amb el far apagat de la Confraria vella al mig. Per la banda de Rovell s'hi entra (graveyard-edge); per la de la Fira se'n surt (graveyard-exit), i d'allà surt la ruta franca nova cap a la Fira (convoy-run), amb un control de la Kessel a mig camí (convoy-customs).",
+  "places": {
+    "graveyard-edge": {
+      "pos": [
+        -20593,
+        -867,
+        17569
+      ],
+      "radius": 160
+    },
+    "graveyard-heart": {
+      "pos": [
+        -21420,
+        -880,
+        18440
+      ],
+      "radius": 140
+    },
+    "graveyard-exit": {
+      "pos": [
+        -20648,
+        -596,
+        19434
+      ],
+      "radius": 160
+    },
+    "graveyard-scavengers": {
+      "pos": [
+        -21900,
+        -820,
+        18150
+      ],
+      "radius": 150
+    },
+    "convoy-customs": {
+      "pos": [
+        -18969,
+        -129,
+        20534
+      ],
+      "radius": 140
+    },
+    "convoy-end": {
+      "pos": [
+        -18028,
+        338,
+        22308
+      ],
+      "radius": 200
+    }
+  },
+  "models": [
+    {
+      "type": "graveyard",
+      "id": "graveyard",
+      "pos": [
+        -21500,
+        -900,
+        18500
+      ],
+      "count": 34,
+      "spread": 950,
+      "avoid": [
+        {
+          "place": "graveyard-edge",
+          "r": 260
+        },
+        {
+          "place": "graveyard-heart",
+          "r": 220
+        },
+        {
+          "place": "graveyard-exit",
+          "r": 260
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "convoy-run",
+      "points": [
+        [
+          -20648,
+          -596,
+          19434
+        ],
+        [
+          -20190,
+          -433,
+          19937
+        ],
+        [
+          -19666,
+          -246,
+          20512
+        ],
+        [
+          -19142,
+          -59,
+          21087
+        ],
+        [
+          -18618,
+          128,
+          21662
+        ],
+        [
+          -18028,
+          338,
+          22308
+        ]
+      ]
+    }
+  ],
+  "rocks": [
+    {
+      "type": "cluster",
+      "count": 40,
+      "place": "graveyard",
+      "flatten": 0.45,
+      "seed": 4242,
+      "avoid": [
+        {
+          "place": "graveyard-edge",
+          "r": 200
+        },
+        {
+          "place": "graveyard-heart",
+          "r": 180
+        },
+        {
+          "place": "graveyard-exit",
+          "r": 200
+        }
+      ],
+      "big": {
+        "chance": 0.3,
+        "min": 18,
+        "range": 22
+      },
+      "small": {
+        "min": 6,
+        "range": 12
+      }
+    }
+  ],
+  "pieces": [
+    {
+      "id": "graveyard-parts",
+      "count": 6,
+      "around": "graveyard-heart",
+      "spread": 420,
+      "seed": 77
+    }
+  ],
+  "lighthouses": [
+    {
+      "id": "graveyard-light",
+      "pos": [
+        -21420,
+        -840,
+        18440
+      ],
+      "rock": 34,
+      "spin": 0.05,
+      "reveals": {
+        "pos": [
+          -21500,
+          -900,
+          18500
+        ],
+        "radius": 1600
+      },
+      "radio": [
+        "vet-gl-1",
+        "iri-gl-2"
+      ]
+    }
+  ],
+  "locks": [
+    {
+      "id": "graveyard-light",
+      "kind": "ship",
+      "lighthouse": "graveyard-light",
+      "opens": {
+        "done": "salt-iron"
+      },
+      "radio": {
+        "near": [
+          "vet-lk-gl-1"
+        ]
+      }
+    }
+  ]
+}

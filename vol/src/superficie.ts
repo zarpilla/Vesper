@@ -887,6 +887,12 @@ export class Surface {
     return this.landed?.pad && this.landed.padId === this.pads[0]!.id ? this.landed.t : 0;
   }
 
+  /** Els segons que fa que la nau és aterrada a aquesta plataforma (`village`: la principal; 0 si no ho és). */
+  onPadAt(id: string): number {
+    if (id === 'village') return this.onPad;
+    return this.landed?.pad && this.landed.padId === id ? this.landed.t : 0;
+  }
+
   /** La plataforma on és aterrada la nau (qualsevol), o null. */
   get landedPad(): string | null {
     return this.landed?.pad ? (this.landed.padId ?? null) : null;

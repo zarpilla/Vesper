@@ -62,6 +62,13 @@ export function loadWorld(fail = () => {}) {
       for (const s of ['', '-entrance', '-near', '-exit', '-guards', '-compressor']) add(places, m.id + s, where);
       for (let k = 1; k <= 4; k++) for (const s of ['door', 'hangar']) add(places, `${m.id}-${s}${k}`, where);
       add(routes, m.id, where);
+    } else if (m.type === 'fira') {
+      for (const s of ['', '-pad1', '-near', '-outside']) add(places, m.id + s, where);
+      add(pads, `${m.id}-pad1`, where);
+    } else if (m.type === 'graveyard') {
+      add(places, m.id, where);
+    } else if (m.type === 'toll') {
+      for (const s of ['', '-before', '-after', '-guards']) add(places, m.id + s, where);
     } else fail(where, `model desconegut: ${m.type}`);
   }
 
@@ -78,6 +85,11 @@ export function loadWorld(fail = () => {}) {
       if (r.start) add(places, r.start.place, where);
     }
     for (const p of z.pieces ?? []) add(pieces, p.id, where);
+    // (els fars apagats: la plataforma `<far>-pad`)
+    for (const l of z.lighthouses ?? []) {
+      add(places, `${l.id}-pad`, where);
+      add(pads, `${l.id}-pad`, where);
+    }
     // (la xucladora mare: el lloc `<planeta>-siphon`)
     for (const s of z.siphons ?? []) add(places, `${s.target}-siphon`, where);
   }
@@ -88,6 +100,8 @@ export function loadWorld(fail = () => {}) {
   for (const s of surfaces.values()) {
     if (s.village) surfacePlaces.add('village');
     if (s.tower) surfacePlaces.add('tower');
+    // (les altres plataformes: les salines i la bomba d'Aqua)
+    for (const p of s.pads ?? []) surfacePlaces.add(p.id);
   }
 
   const stations = read('stations.json');

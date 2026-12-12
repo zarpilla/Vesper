@@ -1,0 +1,19 @@
+{
+  "title": "Sal per ferro",
+  "summary": "La primera prova de comerç: vuit caixes de sal d'Aqua cap a l'Estació Rovell, on en volen per conservar el menjar. Per la ruta llarga, que pel corredor hi ha el peatge. A Rovell, a la taula de canvi de l'hangar, la sal es canvia per ferro.",
+  "tagline": "Una cosa per una altra, a la manera antiga.",
+  "objectives": {
+    "route": "Porta la sal a l'Estació Rovell, per la ruta llarga (sense passar pel peatge)"
+  },
+  "radio": {
+    "iri-si-call": "{callsign}, la sal ja és a la Fira. Ara cal portar-la a Rovell. Necessitem una nau amb bodega.",
+    "iri-si-hello": "Vuit caixes de sal a la bodega. A Rovell en volen per conservar el menjar, i tenen ferro de sobres.",
+    "vet-si-long": "Per la ruta llarga. Que al peatge ja ens han pres prou gra.",
+    "vet-si-toll": "Si vas en creuer, gastes més aigua però hi arribes abans. Allà tu.",
+    "iri-si-why": "Això és el que la Kessel vol tallar: que la gent canviï coses sense passar per caixa.",
+    "vet-si-far": "Quan era la Confraria qui portava els fars, hi havia rutes franques per tot arreu. Ara n'hi ha una: la llarga.",
+    "control-si-hello": "Rovell a {callsign}: us esperàvem. La Juana diu que porteu una cosa per a ella.",
+    "juana-si-salt": "Sal! Feia setmanes. Vine a l'hangar: a la taula de canvi te la bescanvio per ferro, i encara hi surts guanyant.",
+    "iri-si-done": "La primera ruta de comerç de la temporada. Sense delme."
+  }
+}

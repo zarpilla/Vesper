@@ -98,5 +98,15 @@
       "vet-lk-aqua-2": "Ja hi baixarem, Iri. Primer, la Draga.",
       "iri-lk-aqua-open": "Ara que la Draga ja no beu, podríem anar a veure com està Aqua."
     }
+  },
+  "graveyard-light": {
+    "name": "El far del Cementiri",
+    "why": "Un far de la Confraria vella, mort enmig de les naus mortes. Per encendre'l cal la lent sencera, i les peces són pel Cementiri.",
+    "how": "Fes «Sal per ferro» (temporada 2): després, l'Iri ja sabrà què hi cal.",
+    "prompt": "El far no s'encén: li falten peces · més endavant, a la temporada 2",
+    "open": "El far del Cementiri ja es pot encendre.",
+    "radio": {
+      "vet-lk-gl-1": "Un far, aquí al mig? No s'encén. Li falten trossos… i aquí n'hi ha a grapats, de trossos."
+    }
   }
 }

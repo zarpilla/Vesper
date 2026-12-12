@@ -1,0 +1,23 @@
+{
+  "title": "Convoy",
+  "summary": "Bru is taking three Mules from Rust to the Fair along the new free route, past the Graveyard lighthouse. But Kessel has set up a checkpoint halfway: if they see the Mules, they'll turn them back. Fly ahead and, if a lantern turns their way, make them see you instead.",
+  "tagline": "Three Mules, a new route and a checkpoint that shouldn't be there.",
+  "objectives": {
+    "escort": "Escort the three Mules to the Fair. Don't let the checkpoint see any of them: if you must, make them see you"
+  },
+  "radio": {
+    "bru-cv-call": "{callsign}, Bru here! Three full Mules for the Fair, along the lighthouse route. Will you come with me?",
+    "bru-cv-hello": "Three Mules, three times slower than one. I'll go first; the others follow me.",
+    "iri-cv-plan": "The route's free, but Kessel has put a checkpoint on it. Go ahead and see what's there.",
+    "vet-cv-customs": "There: lanterns. Kessel customs. They can't charge us, but they can turn us back.",
+    "toll-cv-stop": "Kessel checkpoint. All cargo ships must stop for inspection. For your safety.",
+    "vet-cv-more": "Another one's coming. Make them chase you: you're faster.",
+    "bru-cv-slow": "We're coming, we're coming. Mules have two speeds: slow and stopped.",
+    "toll-cv-caught": "Cargo ship, stop. Return to your starting point for inspection.",
+    "bru-cv-back": "They've seen us! We're turning back, I can't get through with a lantern on me.",
+    "vet-cv-again": "Again. Distract them before the Mules get there.",
+    "bru-cv-done": "All three at the Fair! And not a single crate paid. I owe you dinner.",
+    "fira-cv-welcome": "Rust Mules, this is the Fair. Welcome! There's room for everyone.",
+    "iri-cv-done": "A free route, open, and people using it. Kessel won't like that one bit."
+  }
+}

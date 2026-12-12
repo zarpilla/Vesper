@@ -1,0 +1,19 @@
+{
+  "title": "Salt for Iron",
+  "summary": "The first trade run: eight crates of Aqua salt for Rust Station, where they need it to preserve food. By the long route, because the corridor has the toll. At Rust, at the hangar's trade table, the salt is swapped for iron.",
+  "tagline": "One thing for another, the old way.",
+  "objectives": {
+    "route": "Take the salt to Rust Station, by the long route (avoid the toll)"
+  },
+  "radio": {
+    "iri-si-call": "{callsign}, the salt's at the Fair. Now it needs to get to Rust. We need a ship with a hold.",
+    "iri-si-hello": "Eight crates of salt in the hold. Rust needs it to preserve food, and they've got iron to spare.",
+    "vet-si-long": "By the long route. The toll's taken enough grain already.",
+    "vet-si-toll": "Cruise burns more water but gets you there sooner. Your call.",
+    "iri-si-why": "This is what Kessel wants to stop: people swapping things without paying them a cut.",
+    "vet-si-far": "When the Guild ran the lighthouses, there were free routes everywhere. Now there's one: the long one.",
+    "control-si-hello": "Rust to {callsign}: we were expecting you. Juana says you've brought something for her.",
+    "juana-si-salt": "Salt! It's been weeks. Come to the hangar: at the trade table I'll swap it for iron, and you'll still come out ahead.",
+    "iri-si-done": "The first trade route of the season. No tithe."
+  }
+}

@@ -98,5 +98,15 @@
       "vet-lk-aqua-2": "We'll get there, Iri. The Dredge first.",
       "iri-lk-aqua-open": "Now that the Dredge isn't drinking anymore, we could go and see how Aqua's doing."
     }
+  },
+  "graveyard-light": {
+    "name": "The Graveyard lighthouse",
+    "why": "An old Guild lighthouse, dead among the dead ships. Lighting it takes a whole lens, and the parts are scattered around the Graveyard.",
+    "how": "Do “Salt for Iron” (season 2): then Iri will know what it needs.",
+    "prompt": "The lighthouse won't light: parts are missing · later, in season 2",
+    "open": "The Graveyard lighthouse can be lit now.",
+    "radio": {
+      "vet-lk-gl-1": "A lighthouse, here in the middle? It won't light. It's missing bits… and there are bits everywhere here."
+    }
   }
 }

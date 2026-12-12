@@ -9,6 +9,8 @@ del Moll 7 és el pla `hangar` de moll.py; aquí, els altres dos (vegeu intro_co
            cinturó a fora i el raig del far que hi passa. Plantes, cafè i la Mar, la farera.
   aqua   — el port d'Aqua (temporada 2): el moll de pedra damunt del fons de sal del mar sec, amb grues, magatzems,
            la Canonada i vaixells encallats fins a l'horitzó, sota un cel blanc i baix.
+  fira   — la Fira (temporada 2): una coberta de planxes damunt de bucs vells lligats, amb les parades del mercat, garlandes
+           de llums, el costat d'un buc enorme al fons i l'espai a fora, amb Terra-2.
   vila   — Alena, a la superfície de la Lluna Tèbia (a l'aire lliure): la plataforma del port, les cúpules de
            la vila amb finestres càlides, una Mula de la vila aparcada, la serralada al fons i la Berta, la cap del
            port. Amb núvols (cel lila i blanc, terra moll); `vila-seca`, la mateixa sense núvols (cel fosc amb
@@ -495,6 +497,95 @@ elif PLA == 'aqua':
     PUNTS.update(plataforma=(PX, PY, 1.2), pad_e=(PX - 9, PY, 1.2), pad_d=(PX + 9, PY, 1.2))
     CAM = (12, -22, 13, 0, 80, -10)
 
+elif PLA == 'fira':
+    # La Fira (temporada 2): el port franc fet amb bucs vells lligats. Una coberta de planxes que no lliguen, amb la
+    # plataforma a l'esquerra; a la dreta, les parades del mercat (tendals de colors i caixes de materials); al fons, el
+    # costat d'un buc enorme amb finestres càlides, i a fora, l'espai amb altres bucs penjats de cables i Terra-2.
+    PLANXA = panells('planxa', '#4e4856', '#433d4a', 1.6, '#141218', (0.45, 0.8), 0.5, 0.6)
+    PLANXA_R = brut('planxa_r', '#7a4a34', '#4a2a1e', 1.1, (0.5, 0.85), 0.5, 0.25)
+    PLANXA_V = panells('planxa_v', '#3e5a52', '#344a44', 1.2, '#101614', (0.45, 0.8), 0.5, 0.6)
+    BUC = panells('buc', '#5a4e4a', '#4a3e3a', 3.0, '#1a1412', (0.5, 0.85), 0.5, 0.7)
+    METALL = brut('metall', '#6a6478', '#4a4458', 1.0, (0.3, 0.55), 0.7, 0.1)
+    ROVELL = brut('rovell', '#8a4a32', '#5a2e1e', 1.2, (0.5, 0.85), 0.5, 0.2)
+    GROC = brut('groc', '#b88a1c', '#7a5a14', 0.8, (0.5, 0.8), 0.0, 0.1)
+    MENTA = llum_mat('menta', '#7ef0d0', 6)
+    CALIDA = llum_mat('calida', '#ffcf8a', 6)
+    TERRA_P = panells('terra_p', '#3a3642', '#322e3a', 1.0, '#121016', (0.45, 0.8), 0.5, 0.6)
+    TELES = [brut(f'tela{i}', c, c2, 2.0, (0.7, 0.9), 0, 0.1) for i, (c, c2) in enumerate((('#c0503a', '#8a3426'), ('#d8a030', '#a07418'), ('#3a8a7a', '#286458'), ('#8a5ac0', '#5e3c88'), ('#d8d0c0', '#a8a090')))]
+    MATS = {'sal': mat('sal_m', '#ece8e0', 0.8), 'vidre': mat('vidre_m', '#7fd8e8', 0.1, 0, '#4ab8d0', 0.6), 'gra': brut('gra_m', '#d8b048', '#a88428', 3, (0.7, 0.9), 0, 0.2), 'ferro': ROVELL, 'teixit': TELES[3]}
+    # La coberta: planxes de mides i colors diferents, una mica a diferents altures (es veu feta de trossos).
+    random.seed(11)
+    caixa('coberta', (20, 10, -0.6), (140, 70, 1.2), PLANXA)
+    for i in range(26):
+        x, y = random.uniform(-40, 80), random.uniform(-20, 40)
+        w, d = random.uniform(6, 16), random.uniform(5, 12)
+        caixa(f'pedaç{i}', (x, y, 0.02 + random.uniform(0, 0.05)), (w, d, 0.1), random.choice((PLANXA_R, PLANXA_V, PLANXA)), rot=(0, 0, random.uniform(-0.15, 0.15)))
+    # La plataforma (buida, la del joc), a primer terme a l'esquerra.
+    PX, PY = -3, 6
+    cilindre('pad_base', (PX, PY, 0), (PX, PY, 0.6), 9.8, METALL, 64)
+    plataforma('pad', PX, PY, 8.5, GROC, TERRA_P, MENTA)
+    for o in ('pad', 'pad_dins'):
+        bpy.data.objects[o].location.z += 0.6
+    for k in range(24):
+        bpy.data.objects[f'pad_llum{k}'].location.z += 0.6
+    # Les parades, a la dreta: un tendal de color damunt de quatre pals, un taulell, i caixes i sacs al voltant.
+    for i, (x, y, tela, gènere) in enumerate(((20, 4, 0, 'sal'), (33, 10, 1, 'gra'), (46, 3, 2, 'vidre'), (28, 24, 3, 'teixit'), (44, 20, 4, 'ferro'))):
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                cilindre(f'pal{i}{sx}{sy}', (x + sx * 3.4, y + sy * 2.4, 0), (x + sx * 3.4, y + sy * 2.4, 3.2 + (0.5 if sy > 0 else 0)), 0.07, METALL, 8)
+        caixa(f'tendal{i}', (x, y, 3.45), (7.4, 5.4, 0.08), TELES[tela], rot=(math.radians(-5), 0, 0))
+        caixa(f'taulell{i}', (x, y - 1.6, 0.5), (5.6, 1.1, 1.0), PLANXA_R)
+        for k in range(7):
+            cx, cy = x + random.uniform(-3.5, 3.5), y + random.uniform(-0.5, 3.0)
+            m = MATS[gènere]
+            if gènere in ('sal', 'gra'):
+                esfera(f'sac{i}_{k}', (cx, cy, 0.4), 0.45, m, escala=(1, 0.8, 0.9), segs=16)
+            else:
+                caixa(f'caixa{i}_{k}', (cx, cy, 0.45), (0.9, 0.9, 0.9), m if k % 2 else ROVELL)
+        esfera(f'bombeta{i}', (x, y - 2, 3.1), 0.14, CALIDA, segs=10)
+        llum(f'parada_llum{i}', (x, y - 1, 2.8), 120, '#ffc890', 0.3)
+    # Les garlandes: de pal a pal, per sobre de tot, penjant una mica.
+    colors_g = [llum_mat(f'g{i}', c, 9) for i, c in enumerate(('#ffd166', '#ff8a4a', '#7ef0d0', '#f4a6ff', '#ffffff'))]
+    pals = [(-30, 34, 9), (10, 38, 10), (56, 36, 9), (72, 14, 8), (62, -8, 8)]
+    for i, (x, y, h) in enumerate(pals):
+        cilindre(f'pal_g{i}', (x, y, 0), (x, y, h), 0.12, METALL, 8)
+    for i in range(len(pals)):
+        a, b = Vector(pals[i]), Vector(pals[(i + 1) % len(pals)])
+        n = int((a - b).length / 1.6)
+        for k in range(1, n):
+            t = k / n
+            p = a.lerp(b, t)
+            p.z -= math.sin(t * math.pi) * 2.2
+            esfera(f'g{i}_{k}', tuple(p), 0.12, colors_g[k % len(colors_g)], segs=8)
+    # El buc del fons, a la dreta: el costat d'una nau vella, ajaguda, amb ulls de bou càlids i una porta oberta.
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=22, depth=150, location=(110, 120, 2), rotation=(0, math.radians(90), math.radians(-12)))
+    buc = bpy.context.object
+    buc.name = 'buc_gran'
+    buc.data.materials.append(BUC)
+    ULL = llum_mat('ull', '#ffc070', 2.5)
+    for k in range(16):
+        x = 45 + k * 8.5
+        y = 120 - 22.4 + (x - 110) * math.tan(math.radians(12)) * -1
+        for fila, z in enumerate((-2, 8)):
+            if random.random() < 0.7:
+                esfera(f'ull{k}_{fila}', (x, y, z), 0.6, ULL, escala=(1, 0.3, 1), segs=12)
+    caixa('porta', (84, 103, 1), (6, 1, 5), llum_mat('porta_m', '#ffb070', 1.5))
+    # Cables que pugen de la coberta cap a fora (els lligams de la Fira).
+    for i, (a, b) in enumerate((((-30, 30, 0), (-120, 220, 80)), ((70, 30, 0), (180, 200, 60)), ((-10, -15, 0), (-160, -40, 90)))):
+        cilindre(f'lligam{i}', a, b, 0.25, METALL, 8)
+    # Fora: l'espai, Terra-2 i altres bucs de la Fira penjats, petits i foscos, amb llumetes.
+    cel_espai(1.0, '#2a1e3a', 1.0)
+    planeta('terra2', (-5200, 9000, 2600), 1700, 'terra2', 'terra2-relleu', '#9ad0ff', 1.4, rot=(0.3, 0.4, 1.4))
+    for i, (nom, lloc, ll, rot) in enumerate((('tortuga', (-140, 260, 60), 90, (0.3, 0.2, 1.2)), ('mula', (190, 240, 40), 60, (-0.4, 0.1, -0.8)), ('cantimplora', (-60, 420, 150), 140, (0.2, -0.3, 0.5)))):
+        model_mida(nom, ll, lloc, rot)
+        bpy.data.objects[nom].location = lloc
+    sol = llum('sol', (0, 0, 0), 2.4, '#ffe8c8', 0.01, 'SUN')
+    sol.rotation_euler = Vector((0.45, 0.7, -0.45)).normalized().to_track_quat('-Z', 'Y').to_euler()
+    llum('pad_farcit', (PX + 4, PY - 8, 10), 3500, '#ffe2c0', 6, 'AREA', mira=(PX, PY, 0))
+    llum('mercat_farcit', (34, -6, 14), 4000, '#ffd0a0', 10, 'AREA', mira=(34, 14, 0))
+    PUNTS.update(plataforma=(PX, PY, 0.6), pad_e=(PX - 8.5, PY, 0.6), pad_d=(PX + 8.5, PY, 0.6))
+    CAM = (12, -22, 11, 2, 60, -4)
+
 else:
     raise SystemExit(f'pla desconegut: {PLA}')
 
@@ -512,6 +603,6 @@ d = os.path.join(C.OUT, 'hangar')
 os.makedirs(d, exist_ok=True)
 scene.render.filepath = os.path.join(d, f'prova_{PLA}.png' if C.PROVA else f'{PLA}.png')
 if not C.PROVA:
-    scene.cycles.samples = 160 if PLA.startswith('vila') or PLA == 'aqua' else 256
+    scene.cycles.samples = 160 if PLA.startswith('vila') or PLA in ('aqua', 'fira') else 256
 bpy.ops.render.render(write_still=True)
 print('HANGAR ->', scene.render.filepath)

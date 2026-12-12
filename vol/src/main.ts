@@ -6,7 +6,7 @@
  *
  * Amb `?mission=<id>` es prova una missió sola, sense el viatge.
  */
-import { cargoLoad } from './comerc';
+import { cargoLoad, loadCargo, takeTithe } from './comerc';
 import './style.css';
 // Primer de tot: el formulari d'informe ha de veure les tecles abans que el joc (i els errors des del principi).
 import { obreInforme, preparaInforme } from './informe';
@@ -32,7 +32,7 @@ import type { Target, Phase, MissionHost, Mission, Mover, Choice, Slot } from '.
 import { loadModels, release } from './models';
 import { Pilot } from './pilot';
 import { gridable, segmentHit } from './camgrid';
-import { MISSIONS, DAILY, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, theStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass, bestTimes } from './partida';
+import { MISSIONS, storyNumber, DAILY, missionText, MEDAL_NAME, SIMS, CORNERS, SEASON_KEY, toStation, theStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass, bestTimes } from './partida';
 import { Conversations, due } from './converses';
 import type { Conversation, State } from './converses';
 import type { Medal } from './partida';
@@ -1732,8 +1732,8 @@ class Game {
         return { doneCount: bs.filter((b) => b.done).length, total: bs.length };
       },
       onSurface: (planet) => this.atm.inside && planet === this.atm.planet,
-      // (ara, a la superfície només hi ha la plataforma d'Alena)
-      landedSurface: (place) => (place === 'village' && this.atm.inside ? (this.atm.sup?.onPad ?? 0) : 0),
+      // (`village`: la plataforma principal de la superfície; si no, una altra pel seu id: `aqua-saltworks`)
+      landedSurface: (place) => (this.atm.inside ? (this.atm.sup?.onPadAt(place) ?? 0) : 0),
       newPhase: (run, all) => {
         if (this.mission && !TEST) statsFase(statsId(this.mission.def), this.mission.phase);
         this.lastSeen = this.now;
@@ -1765,6 +1765,16 @@ class Game {
         this.effects.spawn(p.pos, '#9be8c8', 24, 0.5, 1);
       },
       headlamp: (on) => this.headlamp(on),
+      cargo: (r) => {
+        loadCargo(activeShip(season), r);
+        saveSeasonFlag();
+      },
+      tithe: (every) => {
+        const n = takeTithe(activeShip(season), every);
+        state['tithe'] = String(n);
+        if (!this.sim?.replay) saveState();
+        saveSeasonFlag();
+      },
       arrived: (id) => !!this.movers.get(id)?.brain.arrived,
       spotted: (id) => this.moversSpotted.has(id),
       piecesLost: (id) => this.world.pieces[id]?.lost ?? 0,
@@ -1926,7 +1936,12 @@ class Game {
       siphonInReach: () => !!g.siphonInReach(),
       surface: () => {
         const s = g.atm.inside ? g.atm.sup : null;
-        return s ? { grounded: s.onPad > 0 || s.groundedAt !== null, pad: s.pad, towerCentre: s.towerCentre, towerDown: s.towerDown, rayLock: g.atm.rayLock } : null;
+        if (!s) return null;
+        // (la plataforma on la fase vol que aterris: la principal, o una altra, p. ex. les salines d'Aqua)
+        const want = findCond(g.mission && !g.mission.done ? g.mission.current?.doneWhen : undefined, 'landSurface')?.landSurface;
+        const other = want && want !== 'village' ? s.pads.find((q) => q.id === want) : undefined;
+        if (other) return { grounded: s.onPadAt(other.id) > 0, pad: other.pos, towerCentre: s.towerCentre, towerDown: s.towerDown, rayLock: g.atm.rayLock };
+        return { grounded: s.onPad > 0 || s.groundedAt !== null, pad: s.pad, towerCentre: s.towerCentre, towerDown: s.towerDown, rayLock: g.atm.rayLock };
       },
     });
   }
@@ -2008,7 +2023,8 @@ class Game {
       // començar, provar missions) surt quan ja s'ha jugat. Els controls, sempre plegats: també surten a la pausa.
       const fresh = this.newGame;
       $('menu').classList.toggle('fresh', fresh);
-      $('menusub').textContent = t(fresh ? 'ui.game.menu.freshSub' : 'ui.game.menu.sub');
+      // (la temporada 2 continua la partida de la 1: un cop vist el final de «La gola»)
+      $('menusub').textContent = t(fresh ? 'ui.game.menu.freshSub' : season.done.includes('maw') && season.finalSeen ? 'ui.game.menu.sub2' : 'ui.game.menu.sub');
       $('go').textContent = this.newGame ? t('ui.game.menu.start') : t('ui.game.menu.continue');
       renderLog($('log'), season);
     }
@@ -2296,7 +2312,7 @@ class Game {
       ? t('ui.game.presentation.sim')
       : isJob(m)
         ? station ? t('ui.game.presentation.jobAt', { station: stationName(m.station!) }) : t('ui.season.job')
-        : t('ui.game.presentation.story', { n: m.number });
+        : t('ui.game.presentation.story', { n: storyNumber(m) });
     const line = has(missionKey(m.id, 'tagline')) ? missionText(season, m, 'tagline') : undefined;
     return { target, size, kicker, title: t(missionKey(m.id, 'title')), line, props };
   }
@@ -5108,7 +5124,7 @@ class Game {
     const f = this.mission && !this.mission.done ? this.mission.current : null;
     const c = f ? findCond(f.doneWhen, 'landSurface') : null;
     if (!f?.actionText || !c?.seconds) return null;
-    const s = this.atm.sup?.onPad ?? 0;
+    const s = this.atm.sup?.onPadAt(c.landSurface) ?? 0;
     return s > 0 ? t('ui.game.prompt.measuring', { action: t(f.actionText), pct: Math.min(100, Math.round((s / c.seconds) * 100)) }) : null;
   }
 

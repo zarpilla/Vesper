@@ -142,12 +142,15 @@ export function instance(name: ModelName, recolor: Record<string, THREE.ColorRep
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
     const m = mesh.material as THREE.MeshStandardMaterial;
-    const c = recolor[m.name];
+    // (`*`: tots els materials, enfosquits i tenyits d'aquest color: els bucs vells de la Fira)
+    const all = recolor['*'];
+    const c = recolor[m.name] ?? all;
     if (c === undefined) return;
     let copy = fresh.get(m) as THREE.MeshStandardMaterial | undefined;
     if (!copy) {
       copy = m.clone();
-      copy.color.set(c);
+      if (recolor[m.name] === undefined) copy.color.multiply(new THREE.Color(c)).multiplyScalar(1.6);
+      else copy.color.set(c);
       keepWeather(m, copy);
       fresh.set(m, copy);
     }

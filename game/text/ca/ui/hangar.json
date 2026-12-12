@@ -10,7 +10,7 @@
     "trade": "Canvi"
   },
   "trade": {
-    "intro": "La taula de canvi, a {at}: el que portes a la bodega per el que hi ha aquí. El que dones i el que prens es valoren en aigua; la diferència la paga la reserva, o hi va.",
+    "intro": "Taula de canvi · {station}. El que portes a la bodega per el que hi ha aquí: el que dones i el que prens es valoren en aigua, i la diferència la paga la reserva, o hi va.",
     "hold": "Bodega de la {ship}: {n} de {max} caixes",
     "noHold": "La {ship} no té bodega: aquí només pots vendre el que ja portes.",
     "stock": "en tenen {n}",
@@ -25,7 +25,7 @@
     "pay": "Ho pagues amb {v} de la reserva.",
     "do": "Fes el tracte",
     "clear": "Desfés",
-    "done": "Tracte fet: {at}.",
+    "done": "Tracte fet · {station}.",
     "problem": {
       "full": "No hi cap tot a la bodega.",
       "water": "No tens prou aigua a la reserva per pagar la diferència."

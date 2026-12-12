@@ -28,5 +28,11 @@
     "from": "from Aqua port",
     "to": "to Aqua port",
     "the": "Aqua port"
+  },
+  "fira": {
+    "name": "The Fair",
+    "from": "from the Fair",
+    "to": "to the Fair",
+    "the": "the Fair"
   }
 }

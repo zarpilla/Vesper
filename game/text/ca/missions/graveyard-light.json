@@ -1,0 +1,24 @@
+{
+  "title": "El far del Cementiri",
+  "summary": "Al Cementiri, el camp de naus mortes entre Ferrum i Aqua, hi ha un far de la Confraria vella, apagat. Si s'encén, el Cementiri té camí, i hi ha una ruta franca cap a Aqua. A la lent li falten peces, i les peces són per tot el Cementiri. Compte: la Kessel també hi furga.",
+  "tagline": "Un far apagat enmig de les naus mortes.",
+  "objectives": {
+    "enter": "Entra al Cementiri fins al far apagat",
+    "parts": "Recull peces per a la lent del far (5)",
+    "light": "Aterra a la plataforma del far i queda-t'hi fins que s'encengui"
+  },
+  "radio": {
+    "iri-gl-call": "{callsign}, la Juana diu que al Cementiri hi ha un far vell. Si l'encenem, tenim ruta franca. Vine.",
+    "iri-gl-hello": "El Cementiri. Totes aquestes naus van morir a la guerra de preus. Ves a poc a poc.",
+    "vet-gl-dead": "Aquelles llumetes vermelles… són bateries que encara no s'han acabat. No és ningú. Crec.",
+    "vet-gl-blink": "No miris les llumetes. Mira les roques.",
+    "iri-gl-lens": "Aquí el tens. La lent és esberlada: li falten peces.",
+    "vet-gl-parts": "Les peces d'aquestes naus serveixen. Recull-ne cinc i jo les hi poso.",
+    "vet-gl-scavengers": "Ep: dues naus de la Kessel. Furguen, com nosaltres. Que no et vegin.",
+    "iri-gl-half": "Ja en tens prou per a mitja lent. Continua.",
+    "vet-gl-hurt": "T'han tocat massa. Allunya't, refés-te i torna-hi.",
+    "iri-gl-go": "Prou peces! Ara, a la plataforma del far.",
+    "iri-gl-done": "Ja és encès. La primera ruta franca de la temporada.",
+    "vet-gl-done": "I una peça de més per a la bodega. Mai se sap."
+  }
+}

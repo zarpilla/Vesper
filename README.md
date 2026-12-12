@@ -190,6 +190,19 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
 - **La Cantimplora pilotable**: després de «La gola», al Moll 7, l'Iri te la deixa (la conversa `cantimplora-yours`;
   l'opció fa `does: "ship:cantimplora"`, que l'afegeix a la flota). Setze contenidors, 60 t de dipòsit; amarra fora,
   com la Tortuga.
+- **La Fira, el peatge i el Cementiri** (temporada 2, [game/world/fira.json](game/world/fira.json) i
+  [cementiri.json](game/world/cementiri.json)): es fan amb peces que ja hi ha ([fira.ts](vol/src/fira.ts), models
+  `fira`, `toll` i `graveyard`). La Fira és un port franc de bucs vells lligats, a mig camí de Terra-2 i Aqua, i una
+  estació (`fira`: hangar amb fons de Blender, pla `fira`, i taula de canvi). El peatge d'Aqua és la barrera de la
+  Kessel al corredor (un anell granat amb l'escàner). El Cementiri, entre Ferrum i Aqua: bucs morts entre roques, peces
+  i un far apagat (`graveyard-light`, tancat fins a «Sal per ferro»); d'allà surt la ruta franca cap a la Fira
+  (`convoy-run`).
+- **Les missions 1–5 de la temporada 2** (`season: "toll"`, números 11–15; al tauler, la 1–5: `storyNumber`):
+  «Avui portes tu la casa» (`house`: la Cantimplora, del Moll 7 a la Fira, i el delme al peatge), «Sal» (`salt`: baixar
+  a Aqua, el port i les salines), «Sal per ferro» (`salt-iron`: la sal a Rovell per la ruta llarga), «El far del
+  Cementiri» (`graveyard-light`) i «Comboi» (`convoy`: tres Mules de la Bru i el control de la Kessel). Efectes nous:
+  `cargo` (caixes a la bodega) i `tithe` (el delme, 1 de cada N; quantes, a l'estat `tithe`). `landSurface` ja accepta
+  qualsevol plataforma d'una superfície (`aqua-saltworks`), i el pilot automàtic hi va.
 
 ## Models 3D (Blender, fet per la IA)
 

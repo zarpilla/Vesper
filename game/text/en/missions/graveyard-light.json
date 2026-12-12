@@ -1,0 +1,24 @@
+{
+  "title": "The Graveyard Lighthouse",
+  "summary": "In the Graveyard, the field of dead ships between Ferrum and Aqua, there's an old Guild lighthouse, dark. If it's lit, the Graveyard has a way through, and there's a free route to Aqua. The lens is missing parts, and the parts are all over the Graveyard. Careful: Kessel scavenges here too.",
+  "tagline": "A dark lighthouse among the dead ships.",
+  "objectives": {
+    "enter": "Go into the Graveyard to the dark lighthouse",
+    "parts": "Collect parts for the lighthouse lens (5)",
+    "light": "Land on the lighthouse pad and stay until it lights"
+  },
+  "radio": {
+    "iri-gl-call": "{callsign}, Juana says there's an old lighthouse in the Graveyard. If we light it, we have a free route. Come.",
+    "iri-gl-hello": "The Graveyard. All these ships died in the price war. Go slowly.",
+    "vet-gl-dead": "Those little red lights… they're batteries that haven't run out yet. It's nobody. I think.",
+    "vet-gl-blink": "Don't look at the little lights. Look at the rocks.",
+    "iri-gl-lens": "There it is. The lens is cracked: it's missing parts.",
+    "vet-gl-parts": "Parts from these ships will do. Collect five and I'll fit them.",
+    "vet-gl-scavengers": "Hey: two Kessel ships. Scavenging, like us. Don't let them see you.",
+    "iri-gl-half": "That's enough for half a lens. Keep going.",
+    "vet-gl-hurt": "You've taken too much. Back off, recover and try again.",
+    "iri-gl-go": "Enough parts! Now, the lighthouse pad.",
+    "iri-gl-done": "It's lit. The first free route of the season.",
+    "vet-gl-done": "And a spare part for the hold. You never know."
+  }
+}

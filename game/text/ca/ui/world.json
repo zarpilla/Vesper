@@ -4,7 +4,10 @@
     "draga": "la Draga",
     "beacon": "el far",
     "shipyard": "la drassana",
-    "station": "l'estació"
+    "station": "l'estació",
+    "toll": "el peatge",
+    "graveyard": "el Cementiri",
+    "fira": "la Fira"
   },
   "atmosphere": {
     "prototypeClouds": "La Lluna Tèbia, amb núvols (V)",

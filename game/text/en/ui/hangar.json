@@ -10,7 +10,7 @@
     "trade": "Trade"
   },
   "trade": {
-    "intro": "The trade table at {at}: what's in your hold for what they have here. What you give and what you take are valued in water; the difference comes out of your reserve, or goes into it.",
+    "intro": "Trade table · {station}. What's in your hold for what they have here: what you give and what you take are valued in water, and the difference comes out of your reserve, or goes into it.",
     "hold": "{ship} hold: {n} of {max} crates",
     "noHold": "The {ship} has no hold: here you can only sell what you already carry.",
     "stock": "they have {n}",
@@ -25,7 +25,7 @@
     "pay": "You pay {v} from the reserve.",
     "do": "Make the deal",
     "clear": "Undo",
-    "done": "Deal made at {at}.",
+    "done": "Deal made · {station}.",
     "problem": {
       "full": "It won't all fit in the hold.",
       "water": "Not enough water in the reserve to pay the difference."

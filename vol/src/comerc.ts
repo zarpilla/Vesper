@@ -111,6 +111,31 @@ export function dealProblem(tp: Season, station: string, ship: OwnShip, deal: De
   return null;
 }
 
+/** Carrega la bodega amb almenys aquestes caixes de cada material (les que hi càpiguen). Una missió (`Effect.cargo`). */
+export function loadCargo(ship: OwnShip, r: Record<string, number>) {
+  const cargo = cargoOf(ship), hold = holdOf(ship);
+  for (const [id, n] of Object.entries(r)) {
+    const add = Math.min(Math.max(0, n - (cargo[id] ?? 0)), hold - boxes(ship));
+    if (add > 0) cargo[id] = (cargo[id] ?? 0) + add;
+  }
+}
+
+/**
+ * El delme d'un peatge: la Kessel es queda 1 de cada `every` caixes (almenys una, si en portes), de les que més en
+ * portes. Torna quantes se n'ha quedat.
+ */
+export function takeTithe(ship: OwnShip, every: number): number {
+  const cargo = cargoOf(ship);
+  let n = boxes(ship) > 0 ? Math.max(1, Math.floor(boxes(ship) / every)) : 0;
+  const taken = n;
+  while (n-- > 0) {
+    const [id] = Object.entries(cargo).sort((a, b) => b[1] - a[1])[0]!;
+    cargo[id] = cargo[id]! - 1;
+    if (cargo[id]! <= 0) delete cargo[id];
+  }
+  return taken;
+}
+
 /** Fa el tracte: les caixes canvien de lloc i la diferència va a la reserva (o en surt). Torna si s'ha fet. */
 export function trade(tp: Season, station: string, ship: OwnShip, deal: Deal): boolean {
   if (dealProblem(tp, station, ship, deal)) return false;

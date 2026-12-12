@@ -1,0 +1,308 @@
+/**
+ * Els llocs nous de la temporada 2 que es fan amb peces que ja hi ha (sense model de Blender propi):
+ *
+ * - **La Fira**: un port franc fet amb bucs vells lligats, a mig camí de Terra-2 i Aqua. Bucs de naus de la flota (la
+ *   Tortuga, la Mula, la Cantimplora) fets grans, lligats amb cables a una plataforma del mig, que és on s'aterra (i
+ *   s'obre l'hangar), i garlandes de llums de colors. Les naus grans s'hi amarren a fora (`<id>-near`).
+ * - **Els peatges**: les barreres de la Kessel als corredors. Dues torres granat, un anell entre totes dues amb llums
+ *   vermells i la cortina de l'escàner, que puja i baixa.
+ *
+ * - **El Cementiri**: el camp de naus mortes entre Ferrum i Aqua. Bucs de la flota i de la Kessel, foscos i rovellats,
+ *   girats de qualsevol manera, que suren entre roques (les roques les posa la zona, `rocks`).
+ *
+ * Les col·lisions, com als models de Blender: buits `colesf_*` (esferes, el radi és l'escala) i `col_*` (caixes, l'escala
+ * és la meitat de la mida), que llegeix `Solid`.
+ */
+import * as THREE from 'three';
+import { instance, type ModelName } from './models';
+import { glowSprite } from './world';
+
+const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+const paint = (color: string, rough = 0.8, metal = 0.3) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, flatShading: true });
+
+/** Un buit de col·lisió (vegeu `Solid`). */
+function colSphere(g: THREE.Object3D, name: string, at: THREE.Vector3, r: number) {
+  const o = new THREE.Object3D();
+  o.name = `colesf_${name}`;
+  o.position.copy(at);
+  o.scale.setScalar(r);
+  g.add(o);
+}
+function colBox(g: THREE.Object3D, name: string, at: THREE.Vector3, half: THREE.Vector3) {
+  const o = new THREE.Object3D();
+  o.name = `col_${name}`;
+  o.position.copy(at);
+  o.scale.copy(half);
+  g.add(o);
+}
+
+/** Un cable (un cilindre prim) d'un punt a un altre. */
+function cable(g: THREE.Object3D, a: THREE.Vector3, b: THREE.Vector3, r = 0.8, mat = paint('#3a3542', 0.9, 0.5)) {
+  const len = a.distanceTo(b);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 5, 1), mat);
+  m.position.copy(a).lerp(b, 0.5);
+  m.quaternion.setFromUnitVectors(v(0, 1, 0), b.clone().sub(a).normalize());
+  g.add(m);
+}
+
+/** Una garlanda de llums (sprites) entre dos punts, que penja una mica. */
+function garland(g: THREE.Object3D, a: THREE.Vector3, b: THREE.Vector3, colors: string[], n = 9) {
+  for (let i = 1; i < n; i++) {
+    const k = i / n;
+    const p = a.clone().lerp(b, k);
+    p.y -= Math.sin(k * Math.PI) * a.distanceTo(b) * 0.06;
+    const s = glowSprite(colors[i % colors.length]!, 9, 0.95);
+    s.position.copy(p);
+    g.add(s);
+  }
+  cable(g, a, b, 0.3);
+}
+
+export interface Built {
+  group: THREE.Group;
+  /** Els llocs que crea (id → posició i radi). */
+  places: Record<string, { pos: THREE.Vector3; radius: number }>;
+  /** Les plataformes d'aterrar (id → posició i amunt). */
+  pads: Record<string, { pos: THREE.Vector3; up: THREE.Vector3 }>;
+}
+
+/** Els bucs de la Fira: quin model, on (al voltant de la plataforma), com de gran i com gira. */
+const HULLS: { model: ModelName; at: [number, number, number]; scale: number; yaw: number; roll: number; tint: string }[] = [
+  { model: 'cantimplora', at: [-210, 10, 40], scale: 5, yaw: 0.3, roll: 0.15, tint: '#6b4a3a' },
+  { model: 'tortoise', at: [190, -20, 60], scale: 6, yaw: -0.5, roll: -0.2, tint: '#556070' },
+  { model: 'tortoise', at: [40, 30, -230], scale: 5, yaw: 1.4, roll: 0.3, tint: '#6a5a48' },
+  { model: 'mule', at: [-120, -60, -170], scale: 9, yaw: 2.2, roll: 0.5, tint: '#4d5c52' },
+  { model: 'mule', at: [130, 70, 220], scale: 8, yaw: -2.6, roll: -0.4, tint: '#5f4b58' },
+  { model: 'cantimplora', at: [-60, -40, 250], scale: 4, yaw: -1.2, roll: 0.25, tint: '#4a5466' },
+];
+const FAIR_LIGHTS = ['#ffd166', '#ff8a4a', '#7ef0d0', '#f4a6ff', '#ffffff'];
+
+/**
+ * La Fira: `pos`, el centre (la plataforma); `fwd`, cap on mira la boca (per on s'hi arriba). Crea `<id>` (el lloc),
+ * `<id>-pad1` (la plataforma de l'hangar), `<id>-near` (on s'amarren les naus grans) i `<id>-outside`.
+ */
+export function buildFira(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): Built {
+  const g = new THREE.Group();
+  g.position.copy(pos);
+  g.quaternion.setFromUnitVectors(v(0, 0, -1), fwd.clone().setY(0).normalize());
+  // La plataforma del mig: un disc gruixut de planxa, amb la vora de llums de menta (la de les estacions de la Confraria).
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(34, 38, 8, 28), paint('#4a4552', 0.85, 0.4));
+  g.add(deck);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(31, 0.9, 6, 48), new THREE.MeshBasicMaterial({ color: '#7ef0d0' }));
+  rim.rotation.x = Math.PI / 2;
+  rim.position.y = 4.2;
+  g.add(rim);
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const s = glowSprite('#7ef0d0', 6, 0.9);
+    s.position.set(Math.cos(a) * 33, 5, Math.sin(a) * 33);
+    g.add(s);
+  }
+  colBox(g, 'deck', v(0, 0, 0), v(36, 4, 36));
+  // Sota la plataforma, un dipòsit vell (el «magatzem») i un pal amb el rètol de llums.
+  const tank = new THREE.Mesh(new THREE.SphereGeometry(30, 14, 10), paint('#5a4a40', 0.9, 0.35));
+  tank.position.set(0, -40, 0);
+  tank.scale.set(1, 0.8, 1);
+  g.add(tank);
+  colSphere(g, 'tank', v(0, -40, 0), 30);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.2, 90, 6), paint('#3a3542'));
+  mast.position.set(-26, 49, -26);
+  g.add(mast);
+  const beacon = glowSprite('#ffd166', 40, 1);
+  beacon.position.set(-26, 96, -26);
+  g.add(beacon);
+  // Els bucs, lligats a la plataforma i entre ells.
+  const anchors: THREE.Vector3[] = [];
+  HULLS.forEach((h, i) => {
+    const o = instance(h.model, { '*': h.tint });
+    const at = v(...h.at);
+    if (o) {
+      o.scale.setScalar(h.scale);
+      o.position.copy(at);
+      o.rotation.set(h.roll * 0.4, h.yaw, h.roll);
+      g.add(o);
+    } else {
+      const box = new THREE.Mesh(new THREE.BoxGeometry(30, 24, 120), paint(h.tint));
+      box.position.copy(at);
+      box.rotation.y = h.yaw;
+      g.add(box);
+    }
+    const r = h.model === 'mule' ? 9 * h.scale : 14 * h.scale;
+    colSphere(g, `hull${i}`, at, r * 0.75);
+    anchors.push(at);
+    // (un cable a la plataforma, des de la vora del buc que mira cap al mig)
+    const toward = at.clone().multiplyScalar(-1).normalize();
+    cable(g, at.clone().addScaledVector(toward, r * 0.6), toward.clone().multiplyScalar(-34).setY(0), 1.2);
+    // una llum de treball a cada buc
+    const l = glowSprite(FAIR_LIGHTS[i % FAIR_LIGHTS.length]!, 22, 0.8);
+    l.position.copy(at).add(v(0, r * 0.5, 0));
+    g.add(l);
+  });
+  // Les garlandes: de buc a buc, fent la volta, i de la plataforma al pal.
+  for (let i = 0; i < anchors.length; i++) {
+    const a = anchors[i]!, b = anchors[(i + 1) % anchors.length]!;
+    garland(g, a.clone().add(v(0, 25, 0)), b.clone().add(v(0, 25, 0)), FAIR_LIGHTS, 14);
+  }
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2 + 0.4;
+    garland(g, v(-26, 88, -26), v(Math.cos(a) * 34, 5, Math.sin(a) * 34), FAIR_LIGHTS, 8);
+  }
+  // Llum perquè la plataforma es vegi (les de sprites no il·luminen).
+  const lamp = new THREE.PointLight('#ffe2b8', 2600, 420, 1.4);
+  lamp.position.set(0, 80, 0);
+  g.add(lamp);
+  const warm = new THREE.PointLight('#ff9a5a', 1800, 520, 1.5);
+  warm.position.set(0, -10, 120);
+  g.add(warm);
+  g.updateMatrixWorld(true);
+  const w = (x: number, y: number, z: number) => v(x, y, z).applyMatrix4(g.matrixWorld);
+  const up = v(0, 1, 0).applyQuaternion(g.quaternion);
+  const f = v(0, 0, -1).applyQuaternion(g.quaternion);
+  return {
+    group: g,
+    places: {
+      [id]: { pos: pos.clone(), radius: 450 },
+      [`${id}-pad1`]: { pos: w(0, 4.5, 0), radius: 8 },
+      [`${id}-outside`]: { pos: pos.clone().addScaledVector(f, 260).add(v(0, 30, 0)), radius: 80 },
+      [`${id}-near`]: { pos: pos.clone().addScaledVector(f, 520).add(v(0, 30, 0)), radius: 200 },
+    },
+    pads: { [`${id}-pad1`]: { pos: w(0, 4.5, 0), up } },
+  };
+}
+
+/** Les cortines dels escàners dels peatges (per fer-les pujar i baixar). */
+const curtains: { mesh: THREE.Mesh; phase: number; lights: THREE.Sprite[] }[] = [];
+
+/**
+ * Un peatge de la Kessel: `pos`, el centre de l'anell; `fwd`, la direcció del corredor (per on es passa). Crea `<id>`
+ * (dins de l'anell, on t'aturen), `<id>-before` i `<id>-after` (a 400 m a cada banda) i `<id>-guards`.
+ */
+export function buildToll(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): Built {
+  const g = new THREE.Group();
+  g.position.copy(pos);
+  g.quaternion.setFromUnitVectors(v(0, 0, -1), fwd.clone().normalize());
+  const kessel = paint('#6e1f2a', 0.55, 0.6), dark = paint('#2a1a20', 0.7, 0.5);
+  const R = 70;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(R, 5, 8, 48), kessel);
+  g.add(ring);
+  const inner = new THREE.Mesh(new THREE.TorusGeometry(R - 6, 1.2, 6, 48), new THREE.MeshBasicMaterial({ color: '#ff4a4a' }));
+  g.add(inner);
+  // Les dues torres, a banda i banda, amb el logo (un rombe) i un llum vermell a dalt.
+  for (const s of [-1, 1]) {
+    const tower = new THREE.Mesh(new THREE.BoxGeometry(18, 190, 18), dark);
+    tower.position.set(s * (R + 16), 0, 0);
+    g.add(tower);
+    const cap = new THREE.Mesh(new THREE.OctahedronGeometry(11), kessel);
+    cap.position.set(s * (R + 16), 104, 0);
+    g.add(cap);
+    const red = glowSprite('#ff3b3b', 34, 1);
+    red.position.set(s * (R + 16), 118, 0);
+    g.add(red);
+    colBox(g, `tower${s}`, v(s * (R + 16), 0, 0), v(10, 96, 10));
+    cable(g, v(s * (R + 16), 90, 0), v(s * R * 0.7, R * 0.7, 0), 1.4, dark);
+    cable(g, v(s * (R + 16), -90, 0), v(s * R * 0.7, -R * 0.7, 0), 1.4, dark);
+  }
+  // L'anell (perquè no s'hi passi pel mig del tor): esferes al voltant.
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    colSphere(g, `ring${i}`, v(Math.cos(a) * R, Math.sin(a) * R, 0), 8);
+  }
+  // La cortina de l'escàner: un pla vermell, transparent, que escombra l'anell amunt i avall.
+  const mat = new THREE.MeshBasicMaterial({ color: '#ff4a4a', transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const curtain = new THREE.Mesh(new THREE.PlaneGeometry(R * 2 - 12, 6), mat);
+  curtain.rotation.x = Math.PI / 2;
+  g.add(curtain);
+  const lights: THREE.Sprite[] = [];
+  for (let i = 0; i < 18; i++) {
+    const a = (i / 18) * Math.PI * 2;
+    const s = glowSprite('#ff5a4a', 8, 0.9);
+    s.position.set(Math.cos(a) * (R + 5.5), Math.sin(a) * (R + 5.5), 0);
+    g.add(s);
+    lights.push(s);
+  }
+  curtains.push({ mesh: curtain, phase: curtains.length * 1.7, lights });
+  const lamp = new THREE.PointLight('#ff6a5a', 1400, 300, 1.5);
+  g.add(lamp);
+  g.updateMatrixWorld(true);
+  const f = fwd.clone().normalize();
+  const side = v(0, 1, 0).cross(f).normalize();
+  return {
+    group: g,
+    places: {
+      [id]: { pos: pos.clone(), radius: 55 },
+      [`${id}-before`]: { pos: pos.clone().addScaledVector(f, -400), radius: 90 },
+      [`${id}-after`]: { pos: pos.clone().addScaledVector(f, 400), radius: 90 },
+      [`${id}-guards`]: { pos: pos.clone().addScaledVector(side, 260).add(v(0, 40, 0)), radius: 120 },
+    },
+    pads: {},
+  };
+}
+
+/** Cada pas: les cortines dels escàners pugen i baixen, i els llums de l'anell corren. */
+export function tollStep(time: number) {
+  for (const c of curtains) {
+    const k = Math.sin(time * 0.9 + c.phase);
+    c.mesh.position.y = k * 58;
+    c.mesh.scale.x = Math.sqrt(Math.max(0.05, 1 - k * k));
+    const on = Math.floor(time * 6 + c.phase) % c.lights.length;
+    c.lights.forEach((s, i) => (s.material.opacity = (i - on + c.lights.length) % c.lights.length < 3 ? 1 : 0.25));
+  }
+}
+
+/** Els bucs del Cementiri: quins models hi pot haver (de la Confraria i de la Kessel). */
+const DEAD: ModelName[] = ['tortoise', 'mule', 'gull', 'guard', 'guardLeader', 'guardRam', 'cormorant', 'stork', 'siphon', 'beetle'];
+
+/** Un número a l'atzar, sempre igual per a la mateixa llavor. */
+function rng(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * El Cementiri: `count` bucs escampats a menys de `spread` metres de `pos`, sense tocar els llocs d'`avoid` (on ha de
+ * quedar lloc per passar). Crea `<id>` (el centre).
+ */
+export function buildGraveyard(id: string, pos: THREE.Vector3, count: number, spread: number, avoid: { pos: THREE.Vector3; r: number }[], seed = 909): Built {
+  const g = new THREE.Group();
+  g.position.copy(pos);
+  const r = rng(seed);
+  const tints = ['#5a4a42', '#4a4650', '#6a4030', '#3e3a44', '#55504a'];
+  let made = 0;
+  for (let tries = 0; made < count && tries < count * 20; tries++) {
+    const at = v((r() * 2 - 1) * spread, (r() * 2 - 1) * spread * 0.35, (r() * 2 - 1) * spread);
+    const world = at.clone().add(pos);
+    if (avoid.some((a) => a.pos.distanceTo(world) < a.r)) continue;
+    const model = DEAD[Math.floor(r() * DEAD.length)]!;
+    const big = model === 'tortoise' || model === 'mule' || model === 'stork';
+    const scale = (big ? 2.5 : 4) + r() * 3;
+    const o = instance(model, { '*': tints[Math.floor(r() * tints.length)]! });
+    if (!o) continue;
+    o.scale.setScalar(scale);
+    o.position.copy(at);
+    o.rotation.set(r() * 6.28, r() * 6.28, r() * 6.28);
+    g.add(o);
+    colSphere(g, `dead${made}`, at, (big ? 12 : 6) * scale * 0.6);
+    // (alguns encara fan llum: una llumeta vermella que parpelleja, d'una bateria que no s'acaba)
+    if (r() < 0.3) {
+      const s = glowSprite('#ff5a4a', 6, 0.7);
+      s.position.copy(at).add(v(0, 4 * scale, 0));
+      g.add(s);
+      blinkers.push({ s, phase: r() * 6.28 });
+    }
+    made++;
+  }
+  g.updateMatrixWorld(true);
+  return { group: g, places: { [id]: { pos: pos.clone(), radius: spread } }, pads: {} };
+}
+
+/** Les llumetes dels bucs morts (parpellegen). */
+const blinkers: { s: THREE.Sprite; phase: number }[] = [];
+export function graveyardStep(time: number) {
+  for (const b of blinkers) b.s.material.opacity = Math.sin(time * 2.3 + b.phase) > 0.6 ? 0.9 : 0.1;
+}

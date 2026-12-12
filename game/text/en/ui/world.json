@@ -4,6 +4,9 @@
     "draga": "the Dredge",
     "beacon": "the lighthouse",
     "shipyard": "the shipyard",
+    "toll": "the toll",
+    "graveyard": "the Graveyard",
+    "fira": "the Fair",
     "station": "the station"
   },
   "atmosphere": {

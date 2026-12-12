@@ -28,5 +28,11 @@
     "from": "del port d'Aqua",
     "to": "al port d'Aqua",
     "the": "el port d'Aqua"
+  },
+  "fira": {
+    "name": "La Fira",
+    "from": "de la Fira",
+    "to": "a la Fira",
+    "the": "la Fira"
   }
 }

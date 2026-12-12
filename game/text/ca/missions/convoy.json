@@ -1,0 +1,23 @@
+{
+  "title": "Comboi",
+  "summary": "La Bru porta tres Mules de Rovell a la Fira per la ruta franca nova, la del far del Cementiri. Però la Kessel hi ha posat un control a mig camí: si veuen les Mules, les fan tornar. Vola-hi al davant i, si una llanterna s'hi gira, fes-te veure tu.",
+  "tagline": "Tres Mules, una ruta nova i un control que no hi hauria de ser.",
+  "objectives": {
+    "escort": "Acompanya les tres Mules fins a la Fira. Que el control no en vegi cap: si cal, fes-te veure tu"
+  },
+  "radio": {
+    "bru-cv-call": "{callsign}, aquí la Bru! Tres Mules plenes per a la Fira, per la ruta del far. M'acompanyes?",
+    "bru-cv-hello": "Tres Mules, tres vegades més lentes que una. Jo vaig davant; les altres em segueixen.",
+    "iri-cv-plan": "La ruta és franca, però la Kessel hi ha posat un control. Ves davant i mira què hi ha.",
+    "vet-cv-customs": "Allà: llanternes. Duaners de la Kessel. No poden cobrar, però poden fer tornar.",
+    "toll-cv-stop": "Control de la Kessel. Tota nau de càrrega s'ha d'aturar per inspecció. Per la vostra seguretat.",
+    "vet-cv-more": "N'arriba un altre. Que et persegueixin a tu, que tu corres més.",
+    "bru-cv-slow": "Ja hi anem, ja hi anem. Les Mules tenen dues velocitats: a poc a poc i parades.",
+    "toll-cv-caught": "Nau de càrrega, atureu-vos. Torneu al punt de partida per inspecció.",
+    "bru-cv-back": "Ens han vist! Tornem enrere, que amb la llanterna a sobre no passo.",
+    "vet-cv-again": "Una altra vegada. Distreu-los abans que les Mules hi arribin.",
+    "bru-cv-done": "Les tres a la Fira! I sense pagar ni una caixa. Et dec un sopar.",
+    "fira-cv-welcome": "Mules de Rovell, aquí la Fira. Benvingudes! Hi ha lloc per a tothom.",
+    "iri-cv-done": "Una ruta franca, oberta, i la gent fent-la servir. Això a la Kessel no li agradarà gens."
+  }
+}

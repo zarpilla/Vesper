@@ -76,7 +76,14 @@ export type Effect =
   /** Repara el buc de la jugadora (una fracció del buc sencer: la cinta de la Vet). */
   | { repair: number }
   /** Encén o apaga el llum de la nau de la jugadora (el llum de mà de la Vet). */
-  | { headlamp: boolean };
+  | { headlamp: boolean }
+  /** Temporada 2: carrega la bodega de la nau que pilotes amb almenys aquestes caixes (les que hi càpiguen). */
+  | { cargo: Record<string, number> }
+  /**
+   * Temporada 2: el delme d'un peatge de la Kessel, 1 de cada `tithe` caixes de la bodega (almenys una, si en portes).
+   * Quantes, a l'estat: `tithe` (per a la ràdio, «{tithe}»).
+   */
+  | { tithe: number };
 
 /** Una nau que fa una ruta sola durant la fase (vegeu `MoverBrain`). */
 export interface Mover {
@@ -438,6 +445,9 @@ export interface MissionHost {
   hull(): number;
   repair(fraction: number): void;
   headlamp(on: boolean): void;
+  /** Temporada 2: caixes a la bodega, i el delme d'un peatge (vegeu `Effect`). */
+  cargo(r: Record<string, number>): void;
+  tithe(every: number): void;
   tow(object: string | null): void;
   towing(object: string): boolean;
   /** Ensenya la decisió; crida `tria(i)` quan s'ha triat. */
@@ -593,6 +603,8 @@ export class MissionRunner {
       else if ('hide' in e) this.host.hide(e.hide);
       else if ('repair' in e) this.host.repair(e.repair);
       else if ('headlamp' in e) this.host.headlamp(e.headlamp);
+      else if ('cargo' in e) this.host.cargo(e.cargo);
+      else if ('tithe' in e) this.host.tithe(e.tithe);
     }
   }
 

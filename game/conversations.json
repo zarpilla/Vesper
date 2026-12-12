@@ -153,6 +153,12 @@
       "when": {"done": "maw"},
       "blocking": true,
       "node": "cantimplora-yours"
+    },
+    {
+      "_": "La primera vegada a l'hangar de la Fira (temporada 2).",
+      "id": "fira-first",
+      "at": "fira",
+      "node": "fira-first"
     }
   ],
   "nodes": {
@@ -485,6 +491,9 @@
       "options": [
         {"does": "ship:cantimplora", "lines": ["iri", "vet"], "end": true}
       ]
+    },
+    "fira-first": {
+      "lines": ["vet", "iri", "vet", "iri"]
     }
   }
 }
