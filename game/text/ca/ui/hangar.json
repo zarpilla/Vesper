@@ -213,6 +213,7 @@
     "done": "Fetes",
     "continue": "Continua · {act}",
     "lost": "Perduts",
+    "storyAt": "Continua al tauler {station}: vola-hi per acceptar-la.",
     "storyOne": "Una missió de la història, quan toqui.",
     "storyMore": "{n} missions de la història, quan toqui."
   },

@@ -397,6 +397,7 @@ body.mapopen #hud { visibility: hidden; }
 .hgmission h3, .hgshipcard h3, .hgmodule h3 { font: 700 21px/1.1 var(--display); margin: 2px 0 4px; }
 .hgmission p, .hgshipcard p, .hgmodule p { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
 .hgshipcard p.modules { color: var(--warm); }
+.hgmission.hgstory { border-color: var(--warm); box-shadow: inset 3px 0 0 var(--warm); }
 .hgmission.done { opacity: 0.75; }
 /* Les estrelles d'una missió feta, al diari. */
 .hgstars { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-top: 4px; }

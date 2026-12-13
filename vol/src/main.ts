@@ -2163,8 +2163,12 @@ class Game {
       $('mtitle').textContent = t('ui.game.trip.free');
       this.hud.objective(this.freeObjective());
     }
-    this.state = 'game';
-    this.input.reset();
+    // (a l'hangar, en acceptar o deixar una missió, encara no es vola: si no, una que comença aquí mateix arrencava amb
+    // l'hangar obert, i la nau sortia del moll sense el raig)
+    if (!this.hangar.isOpen) {
+      this.state = 'game';
+      this.input.reset();
+    }
   }
 
   /** Sense missió acceptada: on hi ha feina (la història primer). */
@@ -3539,7 +3543,8 @@ class Game {
     if (this.mission && this.completedAt === null) this.mission.update(dt);
     this.joinBots();
     // El viatge: en arribar al lloc de la missió que ve, comença.
-    if (this.trip && p.alive && !TEST) {
+    // (aterrada, encara no: primer s'ha d'enlairar, amb el raig)
+    if (this.trip && p.alive && !this.landed && !TEST) {
       const l = this.world.places[this.meet(this.trip)];
       if (l && p.pos.distanceTo(l.pos) < Math.max(l.radius, 150)) {
         // Amb una nau que no hi serveix, no comença: cal canviar-la en un hangar.

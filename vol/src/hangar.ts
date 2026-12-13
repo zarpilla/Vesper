@@ -1543,7 +1543,10 @@ export class Hangar {
       }, 'hgbtn link')] }));
     }
     const here = MISSIONS.filter((m) => m.station === this.station && m.id !== tp.accepted);
-    const avail = here.filter((m) => missionStatus(tp, m).state === 'available');
+    // (la de la història, la primera: abans dels encàrrecs)
+    const avail = here.filter((m) => missionStatus(tp, m).state === 'available').sort((a, b) => Number(isJob(a)) - Number(isJob(b)));
+    const story = this.storyElsewhere();
+    if (story) box.append(story);
     box.append(el('h4', '', t('ui.hangar.board.heading', { station: fromStation(this.station) })));
     if (!avail.length) box.append(el('p', 'empty', t('ui.hangar.board.nothing')));
     for (const m of avail) {
@@ -1582,10 +1585,10 @@ export class Hangar {
     }
     // (les de la història que encara no toquen no ensenyen el títol, que explicaria què passarà: només quantes; tasca 1198)
     const locked = here.filter((m) => missionStatus(tp, m).state === 'locked');
-    const notYet = locked.filter(isJob), story = locked.length - notYet.length;
+    const notYet = locked.filter(isJob), later = locked.length - notYet.length;
     if (locked.length) {
       box.append(el('h4', '', t('ui.hangar.board.notYet')));
-      if (story) box.append(el('p', 'hgmore', t(story === 1 ? 'ui.hangar.board.storyOne' : 'ui.hangar.board.storyMore', { n: story })));
+      if (later) box.append(el('p', 'hgmore', t(later === 1 ? 'ui.hangar.board.storyOne' : 'ui.hangar.board.storyMore', { n: later })));
       const g = el('div', 'hglist');
       for (const m of notYet) g.append(missionCard(tp, m, { station: this.station, compact: true }));
       if (notYet.length) box.append(g);
@@ -1607,6 +1610,20 @@ export class Hangar {
       for (const m of lost) g.append(missionCard(tp, m, { station: this.station, compact: true }));
       box.append(g);
     }
+  }
+
+  /**
+   * La història continua en una altra estació: diu on, i prou (hi has d'anar tu, volant). Null si és al tauler d'aquí, si
+   * ja l'has acceptada o si encara no toca.
+   */
+  private storyElsewhere(): HTMLElement | null {
+    const tp = this.tp, m = nextStory(tp);
+    if (!m?.station || m.station === this.station || m.id === tp.accepted || missionStatus(tp, m).state !== 'available') return null;
+    const c = el('article', 'hgmission hgstory');
+    const cap = el('div', 'hgmcap');
+    cap.append(el('span', 'tag story', t('ui.hangar.card.story', { number: storyNumber(m) })));
+    c.append(cap, el('h3', '', t(missionKey(m.id, 'title'))), el('p', '', t('ui.hangar.board.storyAt', { station: fromStation(m.station) })));
+    return c;
   }
 
   private paintSimulator(box: HTMLElement) {

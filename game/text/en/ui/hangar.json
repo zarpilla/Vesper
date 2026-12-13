@@ -213,6 +213,7 @@
     "done": "Done",
     "continue": "Continue · {act}",
     "lost": "Lost",
+    "storyAt": "Continues on the board {station}: fly there to accept it.",
     "storyOne": "One story mission, when its time comes.",
     "storyMore": "{n} story missions, when their time comes."
   },
