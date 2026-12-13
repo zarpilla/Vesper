@@ -6,7 +6,7 @@
     "plans": [
       {"id": "draga2", "dur": 6.5, "nom": "La Draga se'n va", "text": [[0.8, 6.2, "La Draga ja no xucla aire. La Kessel l'ha apedaçada i se l'enduu a Aqua."]]},
       {"id": "sal", "dur": 7, "nom": "El port d'Aqua", "text": [[0.8, 6.6, "A Aqua, el mar es va assecar. Queda la sal, i un port que en viu."]]},
-      {"id": "anell", "dur": 8, "nom": "El peatge s'encén", "text": [[0.8, 7.4, "«L'aire ja és el passat», va dir la Kessel. «El futur és el camí.»"]]},
+      {"id": "anell", "dur": 8, "nom": "El peatge s'encén", "text": [[0.8, 7.4, "«El camí també és nostre», va dir la Kessel. «Qui hi passi, que pagui.»"]]},
       {"id": "pont", "dur": 11, "nom": "Moll 7", "text": [[0.8, 5.2, "Moll 7. L'Iri i la Vet han de portar gra a la Fira."], [5.8, 10.6, "Avui la Cantimplora la pilotes tu."]]},
       {"id": "marxa", "dur": 8, "nom": "La Cantimplora surt", "text": []}
     ]
