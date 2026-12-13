@@ -49,6 +49,7 @@
   ],
   "respawn": "cantimplora-exit",
   "difficulty": 3,
+  "key": ["vet-s-flee", "vet-s-rocks"],
   "phases": [
     {
       "id": "find",

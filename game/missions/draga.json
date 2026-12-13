@@ -52,6 +52,7 @@
   ],
   "respawn": "reef-entrance",
   "difficulty": 5,
+  "key": ["vet-d-valves", "vet-d-rings", "vet-d-master", "iri-d-hangar"],
   "phases": [
     {
       "id": "reef",

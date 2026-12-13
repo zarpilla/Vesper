@@ -310,6 +310,8 @@ export function checkMission(raw: unknown, w: World, opts: CheckOptions = {}): {
   };
   const langs = opts.texts ? Object.keys(opts.texts) : ['ca', 'en'];
   const nums = numbers(m);
+  const said = new Set(radioIds(m));
+  for (const id of (m as { key?: string[] }).key ?? []) if (!said.has(id)) error(`key: la línia «${id}» no la diu cap fase`);
   for (const lang of langs) {
     const mine = opts.texts ? flatten('', opts.texts[lang]) : new Map([...table(lang)].filter(([k]) => k.startsWith(`missions.${m.id}.`)).map(([k, v]) => [k.slice(`missions.${m.id}.`.length), v]));
     // Els números dels textos que són segons, que siguin els de les dades (el «Correu urgent» deia 45 i eren 32).

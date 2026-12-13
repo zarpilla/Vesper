@@ -35,6 +35,7 @@
   ],
   "respawn": "fira-outside",
   "difficulty": 3,
+  "key": ["iri-fb-kessel", "vet-fb-slow"],
   "phases": [
     {
       "id": "go",

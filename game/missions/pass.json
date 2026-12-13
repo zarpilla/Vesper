@@ -48,6 +48,7 @@
   ],
   "respawn": "reef-entrance",
   "difficulty": 4,
+  "key": ["vet-pa-sting", "vet-pa-open"],
   "phases": [
     {
       "id": "patrol",

@@ -85,6 +85,7 @@
     }
   ],
   "respawn": "shipyard-near",
+  "key": ["vet-dr-inside", "vet-dr-narrow", "vet-dr-compressor"],
   "phases": [
     {
       "id": "door",

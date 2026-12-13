@@ -198,7 +198,7 @@ class Radio {
   /** Quantes línies es guarden per tornar-les a llegir. */
   static readonly KEEP = 15;
   /** `at`: quan s'hi ha posat (per treure les que han quedat enrere: `dropStale`). */
-  private queue: { id: string; urgent: boolean; at: number }[] = [];
+  private queue: { id: string; urgent: boolean; key?: boolean; at: number }[] = [];
   private until = 0;
   /** Quan ha començat la línia d'ara, i si és urgent (una urgent no torna a sortir si en talla una altra). */
   private from = 0;
@@ -216,10 +216,15 @@ class Radio {
   /**
    * Una línia urgent (un rescat, una alarma) talla la que sona i passa davant. Si la tallada encara no s'havia pogut
    * llegir (no n'havia passat la meitat), torna a sortir sencera després de les urgents.
+   * `key`: les línies que diuen què cal fer (`Mission.key`). Si n'hi ha cap, totes les d'ara passen davant dels comentaris
+   * que ja s'esperaven (si no, s'hi queden enrere i `dropStale` les treu abans de dir-se: tasca 1224), però no tallen res.
    */
-  say(ids: string[], urgent = false) {
+  say(ids: string[], urgent = false, key?: string[]) {
     if (!urgent) {
-      this.queue.push(...ids.map((id) => ({ id, urgent, at: this.lastNow })));
+      const isKey = ids.some((id) => key?.includes(id));
+      const lines = ids.map((id) => ({ id, urgent, key: isKey, at: this.lastNow }));
+      const i = isKey ? this.queue.findIndex((q) => !q.urgent && !q.key) : -1;
+      this.queue.splice(i < 0 ? this.queue.length : i, 0, ...lines);
       return;
     }
     // (una alarma que ja és a la cua, o que és la que sona, no es repeteix)
@@ -2204,7 +2209,7 @@ class Game {
         }
         this.weapons.clear();
       },
-      radio: (ids) => this.radio.say(ids),
+      radio: (ids) => this.radio.say(ids, false, this.missionDef?.key),
       objective: (k) => this.hud.objective(k ? fill(t(k, { how: this.howMid })) ?? t(k, { how: this.howMid }) : null),
       reward: (r) => Object.assign(this.rewards, r),
       speed: () => this.player.speed,
@@ -2220,6 +2225,8 @@ class Game {
         const toBase = this.landedStation() || findCond(done, 'dock') || this.missionDef?.simulator || this.missionDef?.corner || this.sim?.replay;
         if (toBase) return this.finishMission();
         this.returning = true;
+        // (si just t'havies enlairat d'una estació, la plataforma et torna a agafar de seguida: ara hi has de tornar)
+        this.leavingFrom = null;
         this.so.phase();
         this.hud.banner(t('ui.game.return.banner'));
         this.bannerFins = this.now + 2.5;
