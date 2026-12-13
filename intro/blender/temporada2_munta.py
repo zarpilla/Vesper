@@ -4,7 +4,11 @@ Munta els esborranys de la temporada 2 (els plans de temporada2.py, segons tempo
 l'altre amb fosos, el text de la narradora, el número i el nom de cada pla a dalt, i la música de la temporada 1 de
 referència. Deixa sortida/esborrany/t2-intro.mp4 i t2-final.mp4, i una làmina de cada un (t2-*.jpg).
 
-    python3 temporada2_munta.py [intro | final]
+    python3 temporada2_munta.py [intro | final] [--bo]
+
+Amb --bo, els plans del render bo (temporada2_bo.sh, sortida/t2-<pla>/, 24 fps): a sortida/bo/, el vídeo per mirar-lo
+(t2-*.mp4, amb els textos i la música de referència) i el net per al joc (t2-*-net.mp4, sense textos ni so, amb un .json
+de quan comença i acaba cada pla, com els de munta.py).
 """
 import json
 import subprocess
@@ -13,9 +17,12 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / 'sortida' / 'esborrany'
+BO = '--bo' in sys.argv
+PLANS = HERE / 'sortida' if BO else HERE / 'sortida' / 'esborrany'
+OUT = HERE / 'sortida' / ('bo' if BO else 'esborrany')
+QUINS = [a for a in sys.argv[1:] if not a.startswith('--')]
 GUIO = json.loads((HERE / 'temporada2.json').read_text(encoding='utf-8'))
-FPS, FOSA = 6, 0.7
+FPS, FOSA = 24 if BO else 6, 0.7
 LLETRA = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 
 
@@ -32,14 +39,15 @@ def munta(quin, v, tmp):
 
     t, durs = 0.0, []
     for i, p in enumerate(plans):
-        d = OUT / f"t2-{p['id']}"
+        d = PLANS / f"t2-{p['id']}"
         n = len(list(d.glob('[0-9][0-9][0-9][0-9].png')))
         if not n:
             sys.exit(f'falta el pla {p["id"]} ({d})')
         durs.append(n / FPS)
         args += ['-framerate', str(FPS), '-pattern_type', 'glob', '-i', str(d / '????.png')]
         filtres.append(f'[{i}:v]scale=1280:536:flags=lanczos,fps=24,settb=AVTB[e{i}]')
-        escriu(f"{i + 1} · {p['nom']}", 15, 16, 14, t, t + durs[i] - FOSA, 0.1, 'white@0.6')
+        if not BO:
+            escriu(f"{i + 1} · {p['nom']}", 15, 16, 14, t, t + durs[i] - FOSA, 0.1, 'white@0.6')
         for a, b, s in p['text']:
             escriu(s, 25, '(w-text_w)/2', 'h-62', t + a, min(t + b, t + durs[i]))
         t += durs[i] - FOSA
@@ -51,7 +59,17 @@ def munta(quin, v, tmp):
         off += durs[i - 1] - FOSA
         filtres.append(f'{prev}[e{i}]xfade=transition=fade:duration={FOSA}:offset={off:.3f}[v{i}]')
         prev = f'[v{i}]'
-    filtres.append(f"{prev}fade=t=in:st=0:d=0.8,fade=t=out:st={total - 0.9:.2f}:d=0.9,{','.join(txt)},format=yuv420p[v]")
+    foses = f'fade=t=in:st=0:d=0.8,fade=t=out:st={total - 0.9:.2f}:d=0.9'
+    if BO:                                        # la versió neta, per al joc
+        net = OUT / f't2-{quin}-net.mp4'
+        subprocess.run(args + ['-filter_complex', ';'.join(filtres + [f'{prev}{foses},format=yuv420p[v]']), '-map', '[v]', '-c:v', 'libx264',
+                               '-preset', 'slow', '-crf', '23', '-movflags', '+faststart', str(net)], check=True)
+        t0, shots = 0.0, []
+        for p, d in zip(plans, durs):
+            shots.append({'id': p['id'], 't0': round(t0, 3), 't1': round(t0 + d, 3)})
+            t0 += d - FOSA
+        net.with_suffix('.json').write_text(json.dumps({'duration': round(total, 3), 'shots': shots}, indent=2) + '\n')
+    filtres.append(f"{prev}{foses},{','.join(txt)},format=yuv420p[v]")
     filtres.append(f'[{len(plans)}:a]atrim=0:{total:.2f},afade=t=out:st={total - 2.5:.2f}:d=2.5[a]')
     dest = OUT / f't2-{quin}.mp4'
     args += ['-stream_loop', '-1', '-i', str(HERE / v['so']), '-filter_complex', ';'.join(filtres), '-map', '[v]', '-map', '[a]', '-t', f'{total:.2f}',
@@ -68,7 +86,8 @@ def munta(quin, v, tmp):
     print(f'{dest}: {total:.1f} s')
 
 
+OUT.mkdir(parents=True, exist_ok=True)
 with tempfile.TemporaryDirectory() as tmp:
     for quin, v in GUIO.items():
-        if not sys.argv[1:] or quin in sys.argv[1:]:
+        if not QUINS or quin in QUINS:
             munta(quin, v, Path(tmp))
