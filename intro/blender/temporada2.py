@@ -402,14 +402,14 @@ elif PLA == 'encallada':
                         base.default_value = (*(c * q for c in clar[:3]), 1.0)
                         base.keyframe_insert('default_value', frame=f)
     # El cable: de la panxa fins a la sal.
-    CABLE = mat('cable', '#b8a890', 0.5, 0.6)
+    CABLE = mat('cable', '#7c8288', 0.45, 0.7)
     for x in (-9, 9):
-        c = cilindre(f'cable{x}', (0, 0, 0), (0, 0, -1), 2.6, CABLE, 10)
+        c = cilindre(f'cable{x}', (0, 0, 0), (0, 0, -1), 1.5, CABLE, 10)
         for f in range(1, DUR + 1, PAS):
             C.scene.frame_set(f)
-            a = dr.matrix_world @ Vector((x, 120, -60))
+            a = dr.matrix_world @ Vector((x, 120, -34))
             b = Vector((x + 130, 330, -1360))
-            c.location = a
+            c.location = (a + b) / 2        # (el cilindre té l'origen al mig)
             c.rotation_euler = (b - a).to_track_quat('-Z', 'Y').to_euler()
             c.scale = (1, 1, (b - a).length)
             for q in ('location', 'rotation_euler', 'scale'):
