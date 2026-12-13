@@ -1,7 +1,7 @@
 /**
  * El mode de vol, que la jugadora tria i pot anar canviant (al menú, a l'hangar, a la pausa i volant amb L o L3):
  *  - `assist`, assistit (per defecte): la nau va on apuntes, amb el pes de la càrrega, i el raig de la plataforma
- *    t'hi frena i t'hi estira;
+ *    t'hi frena i t'hi estira als últims metres;
  *  - `free`, lliure: sense assistència, la nau conserva l'impuls (newtonià). El motor empeny cap al morro, els
  *    propulsors de costat (Z X R F) són els que corregeixen la deriva, i a les plataformes s'hi ha d'arribar a poc a
  *    poc sola. Gasta menys aigua (no hi ha l'assistència corregint).

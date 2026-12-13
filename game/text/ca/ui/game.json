@@ -137,6 +137,8 @@
   "approach": {
     "banner": "Raig d'aproximació",
     "status": "{place} · {m} m · velocitat {v} (màx. {vmax}) · {what}",
+    "closer": "afluixa: el raig no t'agafa fins a dins",
+    "tooFast": "massa de pressa: frena!",
     "pulling": "el raig t'estira",
     "blocked": "hi ha alguna cosa entremig",
     "blockedDock": "la paret és entremig: segueix la marca fins a la boca i entra-hi de cara",

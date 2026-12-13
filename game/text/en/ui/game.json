@@ -137,6 +137,8 @@
   "approach": {
     "banner": "Approach beam",
     "status": "{place} · {m} m · speed {v} (max. {vmax}) · {what}",
+    "closer": "ease off: the beam only catches you up close",
+    "tooFast": "too fast: brake!",
     "pulling": "the beam is pulling you in",
     "blocked": "something's in the way",
     "blockedDock": "the wall is in the way: follow the marker to the mouth and fly in head-on",

@@ -3271,11 +3271,9 @@ class Game {
       } else flight.toggle();
     }
     this.hintResume();
-    if (this.approach) {
-      p.controls.boost = false;
-      // (en vol lliure, el raig no frena: hi has d'arribar a poc a poc tu)
-      if (this.flightMode === 'assist') p.limit = Math.min(p.limit, this.approachHeading / p.spec.maxSpeed);
-    }
+    if (this.approach) p.controls.boost = false;
+    // (en vol lliure, el raig no frena: hi has d'arribar a poc a poc tu)
+    p.beamCap = this.approach && this.flightMode === 'assist' ? this.approachHeading : Infinity;
     if (this.landed) Object.assign(p.controls, { pitch: 0, yaw: 0, roll: 0, throttle: 0, boost: false, strafeX: 0, strafeY: 0, steady: false });
     // (una decisió que espera que la ràdio acabi: la nau frena, perquè no s'allunyi del que s'ha de decidir)
     if (this.pendingChoice) {
@@ -3852,13 +3850,19 @@ class Game {
   static readonly APPROACH = 260;
   /** I el de l'amarratge de fora, per a les naus grosses. */
   static readonly BERTH_REACH = 420;
+  /** Els últims metres (des de la vora de la plataforma, o de l'amarratge), on el raig ja t'agafa: hi frena i hi estira. */
+  static readonly GRIP = 40;
+  static readonly BERTH_GRIP = 60;
+  /** El que frena el raig (m/s²): poc. S'hi ha d'arribar a uns 30 m/s o menys; més de pressa, te'l passes. */
+  static readonly BEAM_BRAKE = 12;
   /** Amb la plataforma darrere la paret del moll (o de l'hangar): on és la boca, per a la marca (vegeu `updateApproach`). */
   private entranceMark: THREE.Vector3 | null = null;
 
   /**
-   * El raig d'aproximació. Quan la fase demana aterrar en una plataforma i hi ets a menys de 260 m, el raig t'agafa: la
-   * velocitat màxima baixa a mesura que t'hi acostes (frenes encara que no toquis res), sense turbo ni creuer. Si mires
-   * cap a la plataforma i no hi ha res entremig, el raig t'hi estira una mica; si no, no t'ajuda: l'has d'encarar tu.
+   * El raig d'aproximació. Quan la fase demana aterrar en una plataforma i hi ets a menys de 260 m, el raig s'obre:
+   * sense turbo ni creuer, però encara no frena, has d'anar afluixant tu. Només als últims metres (`GRIP`) t'agafa: et
+   * frena a poc a poc i, si no hi ha res entremig, t'hi estira una mica. Si hi entres massa de pressa, no és a temps
+   * d'aturar-te.
    * Torna l'avís del HUD.
    */
   private updateApproach(dt: number): string | null {
@@ -3876,6 +3880,7 @@ class Game {
     const pl = berth ? this.berthOf(berth) : at ? this.world.pads[at.land] : undefined;
     this.showBerths();
     this.beam.visible = !!pl && p.alive;
+    const capBefore = this.approachHeading;
     this.approachHeading = Infinity;
     this.entranceMark = null;
     if (!at || !pl || !p.alive) {
@@ -3921,15 +3926,14 @@ class Game {
     const vmax = at.speed ?? 8, radius = berth ? 30 : (this.world.places[at.land]?.radius ?? 6);
     const align = p.forward().dot(dir);
     const free = this.world.sees(p.pos, pl.pos);
-    mat.opacity = align > 0.6 && free ? 0.26 : 0.16;
-    // La velocitat màxima baixa a mesura que t'hi acostes (si te n'allunyes, no: per sortir-ne).
-    const k = THREE.MathUtils.clamp((d - radius) / (range - radius), 0, 1);
-    // (la nau mateixa hi frena: el raig li baixa la velocitat màxima abans del pas següent)
-    if (align > -0.2) this.approachHeading = vmax * 0.8 + (90 - vmax * 0.8) * k;
-    // Encarada i sense res entremig, el raig l'estira cap a la plataforma; als últims metres, encara que no la miri.
+    const grip = radius + (berth ? Game.BERTH_GRIP : Game.GRIP), inside = d < grip;
+    mat.opacity = inside && free ? 0.3 : 0.16;
+    // A dins, el sostre de velocitat baixa a poc a poc des de la que portes (si te n'allunyes, no: per sortir-ne).
+    if (inside && align > -0.2) this.approachHeading = Math.max(vmax * 0.8, Math.min(capBefore, p.speed) - Game.BEAM_BRAKE * dt);
+    // I, encarada i sense res entremig, l'estira cap a la plataforma; als últims metres, encara que no la miri.
     const near = d < (berth ? 60 : 20);
-    if ((align > 0.6 || near) && free && this.flightMode === 'assist') {
-      const pull = near ? 3 : (3 + 9 * (1 - k)) * ((align - 0.6) / 0.4);
+    if (inside && (align > 0.6 || near) && free && this.flightMode === 'assist') {
+      const pull = near ? 3 : 4 * ((align - 0.6) / 0.4);
       p.obj.position.addScaledVector(dir, Math.min(d, pull * dt));
     }
     // (si el que hi ha entremig és el moll mateix, que s'hi entra per la boca: per sota o pel costat no s'hi arriba)
@@ -3941,7 +3945,10 @@ class Game {
       const seesMouth = this.world.sees(p.pos, ent.mouth) && p.pos.distanceTo(ent.front) < p.pos.distanceTo(ent.mouth) + 30;
       this.entranceMark = seesMouth || p.pos.distanceTo(ent.front) < 25 ? ent.mouth : ent.front;
     }
-    const what = t(ent ? 'ui.game.approach.blockedDock' : align > 0.6 || near ? (!free ? 'ui.game.approach.blocked' : this.flightMode === 'free' ? 'ui.game.approach.manual' : 'ui.game.approach.pulling') : berth ? 'ui.game.mooring.face' : 'ui.game.approach.face');
+    // (massa de pressa: el raig no seria a temps d'aturar-la; es diu un segon i mig abans d'entrar-hi)
+    const ok = Math.sqrt(vmax ** 2 + 2 * Game.BEAM_BRAKE * Math.max(0, Math.min(d, grip) - radius));
+    const fast = align > 0.6 && p.speed > ok && d - grip < p.speed * 1.5;
+    const what = t(ent ? 'ui.game.approach.blockedDock' : align > 0.6 || near ? (!free ? 'ui.game.approach.blocked' : this.flightMode === 'free' ? 'ui.game.approach.manual' : fast ? 'ui.game.approach.tooFast' : inside ? 'ui.game.approach.pulling' : 'ui.game.approach.closer') : berth ? 'ui.game.mooring.face' : 'ui.game.approach.face');
     // Sense missió: en tocar la plataforma a poc a poc, s'aterra (i s'obre l'hangar).
     if ((!this.mission || this.returning || cancels || (est && est === this.berthWanted)) && d < radius && p.speed < vmax) {
       if (berth) {

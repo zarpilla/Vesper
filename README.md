@@ -160,8 +160,9 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   si t'enfoca, salta l'alarma. La Draga mateixa és un model sencer, amb l'hangar obert.
 - **Aterrar i acoblar-se**: a les plataformes (la del far, el moll de l'Estació Rovell, l'hangar de la Draga) s'hi
   aterra amb el **raig d'aproximació**: quan la fase demana aterrar i ets a menys de 260 m, una columna de llum puja de
-  la plataforma, la velocitat màxima baixa a mesura que t'hi acostes (sense turbo ni creuer), i si l'encares (i no hi ha
-  res entremig) el raig t'hi estira. En tocar-la a poc a poc, la nau s'hi posa i s'hi queda fins que fas gas. Les
+  la plataforma, i ja no hi ha turbo ni creuer, però encara no frena: has d'anar afluixant tu. Als últims 40 m
+  (60 a l'anell) t'agafa: frena a poc a poc i, si no hi ha res entremig, t'hi estira. Si hi entres a més d'uns 30 m/s, te'l
+  passes o hi xoques. En tocar-la a poc a poc, la nau s'hi posa i s'hi queda fins que fas gas. Les
   missions que acaben en un far o una estació acaben aterrant-hi. Les naus grosses (Tortuga, Cantimplora) no caben a les
   plataformes: cada estació té a fora un **anell de llums** (`buildBerth`, `berthOf` a main.ts), que només es veu si en
   portes una, amb un raig més ample i de més lluny (420 m); en tocar-lo, la nau s'amarra sola i s'obre l'hangar, com

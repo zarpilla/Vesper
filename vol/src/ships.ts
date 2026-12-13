@@ -527,6 +527,8 @@ export class Ship {
   idle = false;
   /** Un fre a la velocitat màxima (0..1): p. ex. quan remolca. */
   limit = 1;
+  /** El sostre (m/s) que hi posa el raig d'una plataforma quan ja hi ets a dins (vegeu `Game.updateApproach`). */
+  beamCap = Infinity;
   /** La part de la velocitat del creuer (amb una càrrega al cable, menys: vegeu `updateTow`). */
   cruiseFactor = 1;
   /**
@@ -620,7 +622,7 @@ export class Ship {
     this.obj.rotateY(-this.yr * dt);
     this.obj.rotateZ(-this.rr * dt);
 
-    let target = c.throttle * s.maxSpeed * this.limit;
+    let target = Math.min(c.throttle * s.maxSpeed * this.limit, this.beamCap);
     if (!c.boost) this.boostSpent = false;
     else if (this.boostEnergy <= 0.02) this.boostSpent = true;
     this.boosting = c.boost && !this.boostSpent && !this.cruising;
@@ -681,7 +683,7 @@ export class Ship {
       const f = fwd.multiplyScalar(this.speed);
       // (els propulsors de costat, amb el mateix fre que el motor: arribant a una plataforma, el raig baixa el sostre a
       // pocs m/s, i lliscar-hi de costat a 22 feia anar l'aterratge a batzegades)
-      const side = Math.min(STRAFE_SPEED, s.maxSpeed * this.limit * 0.5);
+      const side = Math.min(STRAFE_SPEED, s.maxSpeed * this.limit * 0.5, this.beamCap * 0.5);
       if (sx) f.addScaledVector(RIGHT.clone().applyQuaternion(this.obj.quaternion), sx * side);
       if (sy) f.addScaledVector(UP.clone().applyQuaternion(this.obj.quaternion), sy * side);
       this.vel.lerp(f, 1 - Math.exp(-dt * grip));
