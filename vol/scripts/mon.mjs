@@ -157,11 +157,11 @@ export function routeLength(w, id) {
 }
 
 /** Les claus de les missions que són llocs, rutes, peces, fars, plataformes. */
-const PLACE_KEYS = new Set(['place', 'facing', 'respawn', 'meet', 'near', 'zone', 'from', 'interaction', 'measure', 'land', 'moor', 'dock']);
+const PLACE_KEYS = new Set(['place', 'facing', 'respawn', 'meet', 'near', 'zone', 'from', 'interaction', 'measure', 'land', 'dock']);
 
 /** Que tot el que esmenta una missió (llocs, rutes, peces, fars, estacions) hi sigui. */
 export function checkMissionRefs(where, m, w, fail) {
-  const KINDS = { rings: w.routes, pieces: w.pieces, beaconLight: w.beacons, landSurface: w.surfacePlaces };
+  const KINDS = { rings: w.routes, pieces: w.pieces, beaconLight: w.beacons, landSurface: w.surfacePlaces, berth: new Set(Object.keys(w.stations)) };
   // Els llocs que posa la missió mateixa: les naus aparcades (`near`), els objectes, els blancs i les naus que fan una
   // ruta (la condició `near`) (i `player`, la nau, per a la presentació).
   const own = new Set([...(m.parked ?? []).map((a) => a.near).filter(Boolean), ...(m.objects ?? []).map((o) => o.id), ...(m.targets ?? []).map((o) => o.id), ...m.phases.flatMap((f) => (f.movers ?? []).map((x) => x.id)), 'control', 'player']);

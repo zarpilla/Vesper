@@ -4,7 +4,7 @@
  *
  * Les condicions tenen la mateixa forma que les del narrative-core (una clau principal diu de quin tipus són, i
  * `all`/`any`/`not` les combinen), amb les de l'espai: `zone`, `wavesDone`, `interaction`, `interactions`, `beaconLight`, `rings`,
- * `pieces`, `measure`, `land`, `moor`, `dock`, `hidden`, `towing` i `state`.
+ * `pieces`, `measure`, `land`, `berth`, `dock`, `hidden`, `towing` i `state`.
  */
 import type { Ability, Size } from './flota';
 import type { State } from './converses';
@@ -33,8 +33,8 @@ export type Cond =
   | { measure: string; seconds: number }
   /** La jugadora és al punt d'atracada (una plataforma) i va prou a poc a poc (`speed`, per defecte 8). */
   | { land: string; speed?: number }
-  /** Una nau grossa, amarrada a fora d'una estació (el seu `near`): frenada a les rodalies, i amb la tecla de fer servir. */
-  | { moor: string }
+  /** A una estació, per entregar: aterrada en qualsevol de les seves plataformes, o amarrada a fora amb una nau grossa. */
+  | { berth: string }
   /** La jugadora ha ficat el morro a la mànega de repostatge d'una nau (la Cantimplora) i hi ha estat `seconds`. */
   | { dock: string; seconds?: number }
   /** Fa `seconds` que cap guarda veu la jugadora (i ja han sortit totes les naus de la fase). */
@@ -470,8 +470,8 @@ export interface MissionHost {
   showPieces(group: string | null): void;
   /** Si la jugadora és al punt d'atracada `place` amb una velocitat per sota de `vel`. */
   landedAt(place: string, vel: number): boolean;
-  /** S'ha amarrat a fora de l'estació que té aquest lloc a les rodalies. */
-  moored(place: string): boolean;
+  /** Aterrada en una plataforma d'aquesta estació, o amarrada a fora. */
+  berthed(station: string): boolean;
   /** Els segons que fa que la jugadora és acoblada a la mànega d'aquesta nau (0 si no ho és). */
   docked(ship: string): number;
   /** Els segons que fa que cap guarda no veu la jugadora. */
@@ -717,7 +717,7 @@ export class MissionRunner {
     }
     if ('measure' in c) return (this.measures.get(c.measure) ?? 0) >= c.seconds;
     if ('land' in c) return !this.mustLeave && this.host.landedAt(c.land, c.speed ?? 8);
-    if ('moor' in c) return !this.mustLeave && this.host.moored(c.moor);
+    if ('berth' in c) return !this.mustLeave && this.host.berthed(c.berth);
     if ('dock' in c) return this.host.docked(c.dock) >= (c.seconds ?? 3);
     if ('hidden' in c) {
       const all = this.wavesOut();

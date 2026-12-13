@@ -5,7 +5,7 @@
   "objectives": {
     "go": "Vola fins al peatge d'Aqua, al corredor",
     "toll": "Passa per l'escàner del peatge fent veure que ets de la Kessel: a poc a poc, sense turbo",
-    "deliver": "Porta els filtres al Moll 7"
+    "deliver": "Porta els filtres al Moll 7 i aterra a la plataforma"
   },
   "actions": {
     "toll": "L'escàner revisa el Martell"

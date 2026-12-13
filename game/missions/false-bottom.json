@@ -163,9 +163,20 @@
     },
     {
       "id": "deliver",
+      "during": [
+        {
+          "when": {
+            "zone": "moll7",
+            "who": "player"
+          },
+          "radio": [
+            "moll-fb-welcome"
+          ],
+          "once": true
+        }
+      ],
       "doneWhen": {
-        "zone": "moll7-near",
-        "who": "player"
+        "berth": "moll7"
       },
       "end": true
     }
@@ -178,7 +189,6 @@
     },
     {
       "radio": [
-        "moll-fb-welcome",
         "iri-fb-done"
       ]
     },

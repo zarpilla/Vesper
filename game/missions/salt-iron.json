@@ -136,11 +136,28 @@
             "vet-si-far"
           ],
           "once": true
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "zone": "station",
+                "who": "player"
+              },
+              {
+                "zone": "station-near",
+                "who": "player"
+              }
+            ]
+          },
+          "radio": [
+            "control-si-hello"
+          ],
+          "once": true
         }
       ],
       "doneWhen": {
-        "zone": "station-near",
-        "who": "player"
+        "berth": "rovell"
       },
       "end": true,
       "respawn": "rovell-wide"
@@ -149,7 +166,6 @@
   "onEnd": [
     {
       "radio": [
-        "control-si-hello",
         "juana-si-salt",
         "iri-si-done"
       ]

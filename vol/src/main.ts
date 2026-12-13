@@ -2281,7 +2281,7 @@ class Game {
         const l = this.world.places[id];
         return !!l && this.player.alive && this.player.pos.distanceTo(l.pos) < l.radius && this.player.speed < vel;
       },
-      moored: (id) => this.mooredAt !== null && STATIONS[this.mooredAt]?.near === id,
+      berthed: (id) => (this.landedStation() ?? this.mooredAt) === id,
       docked: (ship) => this.hoses.get(ship)?.attached ?? 0,
       hidden: () => this.now - this.lastSeen,
       stunned: () => this.stunned,
@@ -2513,6 +2513,7 @@ class Game {
       mover: (id) => g.movers.get(id)?.ship ?? null,
       get rayLock() { return g.ray.held && g.ray.phase === 'lock'; },
       get landed() { return !!g.landed; },
+      get large() { return g.cls.size === 'large'; },
       get choosing() { return g.state === 'choice'; },
       destination: () => g.currentDestination(),
       siphonInReach: () => !!g.siphonInReach(),
@@ -2533,7 +2534,9 @@ class Game {
     // (si cal aterrar, la guia s'espera per sobre de la plataforma, no a sobre)
     const pl = findCond(c, 'land') ? this.world.pads[findCond(c, 'land')!.land] : undefined;
     if (pl) return pl.pos.clone().addScaledVector(pl.up, 40);
-    const id = this.mission?.measure?.place ?? findCond(c, 'zone')?.zone ?? findCond(c, 'land')?.land ?? findCond(c, 'moor')?.moor;
+    const id = this.mission?.measure?.place ?? findCond(c, 'zone')?.zone ?? findCond(c, 'land')?.land;
+    const berth = this.berthWanted && this.berthPlace(this.berthWanted);
+    if (berth) return berth.clone().add(new THREE.Vector3(0, 40, 0));
     return id ? (this.world.places[id]?.pos ?? null) : null;
   }
 
@@ -3933,7 +3936,7 @@ class Game {
     }
     const what = t(ent ? 'ui.game.approach.blockedDock' : align > 0.6 || near ? (!free ? 'ui.game.approach.blocked' : this.flightMode === 'free' ? 'ui.game.approach.manual' : 'ui.game.approach.pulling') : 'ui.game.approach.face');
     // Sense missió: en tocar la plataforma a poc a poc, s'aterra (i s'obre l'hangar).
-    if ((!this.mission || this.returning || cancels) && d < radius && p.speed < vmax) {
+    if ((!this.mission || this.returning || cancels || (est && est === this.berthWanted)) && d < radius && p.speed < vmax) {
       this.landed = { id: at.land, t: 0, gas0: null, cancel: cancels };
       this.so.land();
       p.speed = 0;
@@ -3944,19 +3947,32 @@ class Game {
     return cancels ? t('ui.game.cancel.approach', { status }) : status;
   }
 
+  /** L'estació on la fase demana entregar (`berth`), o null. */
+  private get berthWanted(): string | null {
+    return this.mission && !this.mission.done && !this.returning && this.completedAt === null ? (findCond(this.fq, 'berth')?.berth ?? null) : null;
+  }
+
+  /** On s'hi va: la plataforma més propera o, amb una nau grossa, les rodalies. */
+  private berthPlace(station: string): THREE.Vector3 | null {
+    const e = STATIONS[station], p = this.player.pos;
+    if (!e) return null;
+    if (this.cls.size === 'large') return this.world.places[e.near]?.pos ?? null;
+    return e.pads.map((id) => this.world.pads[id]?.pos).filter((x) => !!x).sort((a, b) => a.distanceTo(p) - b.distanceTo(p))[0] ?? null;
+  }
+
   /**
    * Les naus grosses (la Tortuga) no caben a les plataformes: s'amarren a fora de l'estació, aturades a les rodalies, i
    * l'hangar s'obre igual. Torna l'avís.
    */
   private mooring(active: boolean): string | null {
     const p = this.player;
-    // (la fase demana amarrar-se a una estació: allà no s'anul·la res, s'hi entrega)
-    const wanted = this.mission && !this.returning && this.completedAt === null ? findCond(this.fq, 'moor')?.moor : undefined;
+    // (la fase demana entregar a una estació: allà no s'anul·la res)
+    const wanted = this.berthWanted;
     if ((TEST && !this.returning && !wanted) || this.cls.size !== 'large' || !p.alive || this.state !== 'game' || this.completedAt !== null) return null;
     for (const [id, e] of this.stationsNow()) {
       const l = e.surface ? undefined : this.world.places[e.near];
       if (!l || p.pos.distanceTo(l.pos) > l.radius) continue;
-      const deliver = !!wanted && e.near === wanted;
+      const deliver = id === wanted;
       const cancels = !!this.mission && !this.returning && !deliver;
       if (cancels && !this.cancelsAt(id)) continue;
       if (p.speed > 15) return t('ui.game.mooring.brake', { station: stationName(id) });
@@ -3980,12 +3996,13 @@ class Game {
 
   /** Sense missió en marxa: la plataforma d'estació més propera (a l'abast del raig), per aterrar-hi i anar a l'hangar. */
   private padStation(): { land: string; speed: number } | null {
-    if ((TEST && !this.returning) || this.cls.size === 'large' || !this.player.alive) return null;
+    const wanted = this.berthWanted;
+    if ((TEST && !this.returning && !wanted) || this.cls.size === 'large' || !this.player.alive) return null;
     let best: string | null = null, bd = Game.APPROACH;
     // (i les dels fars apagats: s'hi atraca per encendre'ls)
     const cancels = !!this.mission && !this.returning;
     const lights = this.mission ? [] : this.lighthouses.filter((l) => !l.lit).map((l) => l.padId);
-    const stations = this.stationsNow().filter(([id]) => !cancels || this.cancelsAt(id)).map(([, e]) => e);
+    const stations = this.stationsNow().filter(([id]) => !cancels || id === wanted || this.cancelsAt(id)).map(([, e]) => e);
     for (const e of [...stations, { pads: lights }])
       for (const id of e.pads) {
         const pl = this.world.pads[id];
@@ -5205,7 +5222,9 @@ class Game {
       if (rs[0]) return { pos: rs[0].pos, label: t('ui.game.dest.plugRocks', { n: rs.length }) };
     }
     // (la mesura que falta: amb més d'una, en acabar-ne una la marca passa a la següent)
-    const id = findCond(fq, 'land')?.land ?? findCond(fq, 'moor')?.moor ?? this.mission?.measure?.place ?? (findCond(fq, 'zone')?.who === 'player' ? findCond(fq, 'zone')?.zone : undefined);
+    const bw = this.berthWanted, bp = bw && this.berthPlace(bw);
+    if (bw && bp) return { pos: bp, label: stationName(bw) };
+    const id = findCond(fq, 'land')?.land ?? this.mission?.measure?.place ?? (findCond(fq, 'zone')?.who === 'player' ? findCond(fq, 'zone')?.zone : undefined);
     if (id && this.world.places[id] && !this.objects.has(id)) return { pos: this.world.places[id]!.pos, label: t(`places.${id}`) };
     if (id && this.objects.has(id)) return { pos: this.objects.get(id)!.obj.position, label: this.objects.get(id)!.name };
     return null;

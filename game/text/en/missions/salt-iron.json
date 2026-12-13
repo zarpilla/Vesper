@@ -4,7 +4,7 @@
   "tagline": "One thing for another, the old way.",
   "objectives": {
     "wide": "Skirt round the Rust toll, well away from the guards, to the marker",
-    "route": "Take the salt to Rust Station",
+    "route": "Take the salt to Rust Station and dock to deliver it",
     "rocks": "Get through the rocks on the long route with the salt, keeping under cover from the Kessel patrol"
   },
   "radio": {

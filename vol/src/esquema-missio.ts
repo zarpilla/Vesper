@@ -34,7 +34,7 @@ export const Cond: z.ZodType<CondJson> = z.lazy(() =>
     o({ pieces: id, atLeast: z.number().int().positive().optional() }),
     o({ measure: id, seconds: secs }),
     o({ land: id, speed: z.number().positive().optional() }),
-    o({ moor: id }),
+    o({ berth: id }),
     o({ dock: id, seconds: secs.optional() }),
     o({ hidden: secs }),
     o({ towing: id }),

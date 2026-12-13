@@ -92,7 +92,7 @@ function destinations(m: MissionJson): string[] {
     if (Array.isArray(c)) return c.forEach(walk);
     if (!c || typeof c !== 'object') return;
     const x = c as Record<string, unknown>;
-    for (const k of ['land', 'moor', 'measure', 'interaction']) if (typeof x[k] === 'string') out.add(x[k] as string);
+    for (const k of ['land', 'measure', 'interaction']) if (typeof x[k] === 'string') out.add(x[k] as string);
     if (typeof x.zone === 'string' && x.who === 'player') out.add(x.zone);
     walk(x.all);
     walk(x.any);
@@ -240,9 +240,6 @@ export function checkMission(raw: unknown, w: World, opts: CheckOptions = {}): {
     // La Tortuga no cap a les plataformes: s'amarra a fora.
     if (typeof c.measure === 'string' && w.pads.has(c.measure) && usable.includes('tortoise') && !padMeasures.has(c.measure) && padMeasures.add(c.measure)) error(`la Tortuga no cap a les plataformes («measure: ${c.measure}», dins un moll): treu-la de les classes o fes la mesura a fora`);
     if (typeof c.land === 'string' && usable.includes('tortoise')) error(`la Tortuga no cap a les plataformes («land: ${c.land}»): treu-la de les classes o posa «maxSize: "medium"»`);
-    // Amarrar-se a fora: només les naus grosses, i al `near` d'una estació.
-    if (typeof c.moor === 'string' && usable.some((x) => ships[x]!.size !== 'large')) error(`«moor: ${c.moor}»: només s'amarren a fora les naus grosses; les altres, «land»`);
-    if (typeof c.moor === 'string' && !Object.values(w.stations as Record<string, { near?: string }>).some((s) => s.near === c.moor)) error(`«moor: ${c.moor}»: no és a les rodalies («near») de cap estació`);
     // A la Cantimplora només s'hi entra per la mànega.
     if (typeof c.land === 'string' && (m.parked ?? []).some((p) => p.ship === c.land || p.near === c.land))
       error(`a la Cantimplora (i a les naus aparcades) no s'hi aterra: s'hi entra per la mànega («dock»), no «land: ${c.land}»`);
@@ -360,7 +357,8 @@ function draftRules(m: MissionJson, w: World, opts: CheckOptions, cs: Record<str
   const walk = (c: unknown) => {
     if (!c || typeof c !== 'object') return;
     const x = c as Record<string, unknown>;
-    for (const k of ['zone', 'land', 'moor', 'measure', 'interaction']) if (typeof x[k] === 'string') used.add(x[k] as string);
+    for (const k of ['zone', 'land', 'measure', 'interaction']) if (typeof x[k] === 'string') used.add(x[k] as string);
+    if (typeof x.berth === 'string' && w.stations[x.berth]) used.add(w.stations[x.berth].near);
     (x.all as unknown[] | undefined)?.forEach(walk);
     (x.any as unknown[] | undefined)?.forEach(walk);
   };
@@ -375,7 +373,8 @@ function draftRules(m: MissionJson, w: World, opts: CheckOptions, cs: Record<str
     const g = (c: unknown) => {
       if (!c || typeof c !== 'object') return;
       const x = c as Record<string, unknown>;
-      for (const k of ['zone', 'land', 'moor', 'measure', 'interaction', 'landSurface']) if (typeof x[k] === 'string') goal.add(x[k] as string);
+      for (const k of ['zone', 'land', 'measure', 'interaction', 'landSurface']) if (typeof x[k] === 'string') goal.add(x[k] as string);
+      if (typeof x.berth === 'string' && w.stations[x.berth]) goal.add(w.stations[x.berth].near);
       (x.all as unknown[] | undefined)?.forEach(g);
       (x.any as unknown[] | undefined)?.forEach(g);
     };

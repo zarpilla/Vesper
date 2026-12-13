@@ -423,7 +423,8 @@ Condicions, amb la forma de les del narrative-core: `zone` (+ `who`: `player` o 
 d'aquest planeta; amb `not`, has tornat a l'espai), `landSurface` (aterrada a la plataforma d'un lloc de la superfície,
 `village`, fa almenys `seconds`; amb `action`, l'avís diu com va la feina),
 `land` (aterrar a una plataforma per sota d'una `speed`, per defecte 8; si el lloc és una plataforma d'un model,
-amb el raig d'aproximació), `moor` (una nau grossa, amarrada a fora d'una estació: el seu `near`), `dock` (el morro a la cistella d'una mànega, lent i alineat, durant uns `seconds`),
+amb el raig d'aproximació), `berth` (a una estació, per entregar: aterrada en
+qualsevol de les seves plataformes o, amb una nau grossa, amarrada a fora), `dock` (el morro a la cistella d'una mànega, lent i alineat, durant uns `seconds`),
 `hidden` (tants segons sense que cap guarda et vegi ni en tingui cap a menys de 300), `towing` (un objecte, enganxat),
 `state` (+ `is`: el que s'ha triat), i `all` / `any` / `not`. Les línies de ràdio poden dur valors de l'estat entre
 claus (`{callsign}`); si en falta un, la línia no es diu.

@@ -46,6 +46,8 @@ export interface PilotView {
   readonly rayLock: boolean;
   /** Aterrada a una plataforma de l'espai. */
   readonly landed: boolean;
+  /** Una nau grossa: no cap a les plataformes, s'amarra a fora. */
+  readonly large: boolean;
   /** Hi ha una decisió oberta (es tria la primera opció). */
   readonly choosing: boolean;
   /** On marca el HUD que cal anar (la mateixa marca que veu la jugadora). */
@@ -87,7 +89,7 @@ const clamp = (v: number, a = -1, b = 1) => Math.max(a, Math.min(b, v));
 const PASSIVE = ['hidden', 'time', 'arrived', 'wavesDone', 'spotted', 'lost', 'hull'] as const;
 const isPassive = (c: Cond) => PASSIVE.some((k) => k in c) || ('not' in c && !('hidden' in c.not) && !('zone' in c.not));
 /** Condicions que, un cop complertes, demanen quedar-s'hi (si alhora cal amagar-se o esperar, no s'ha de marxar). */
-const POSITIONAL = ['zone', 'measure', 'land', 'moor', 'dock', 'towing'] as const;
+const POSITIONAL = ['zone', 'measure', 'land', 'berth', 'dock', 'towing'] as const;
 const isPositional = (c: Cond) => POSITIONAL.some((k) => k in c);
 
 export class Pilot {
@@ -173,9 +175,10 @@ export class Pilot {
       const pad = Object.values(v.world.pads).sort((a, b) => a.pos.distanceTo(l.pos) - b.pos.distanceTo(l.pos))[0];
       return { k: 'land', pos: pad && pad.pos.distanceTo(l.pos) < l.radius ? pad.pos : l.pos, speed: c.speed ?? 8 };
     }
-    if ('moor' in c) {
-      const l = v.world.places[c.moor];
-      return l ? { k: 'interact', pos: l.pos, radius: l.radius } : null;
+    if ('berth' in c) {
+      const d = v.destination();
+      if (!d) return { k: 'wait' };
+      return v.large ? { k: 'interact', pos: d.pos, radius: 60 } : { k: 'land', pos: d.pos, speed: 8 };
     }
     if ('dock' in c) {
       const h = v.hoses.get(c.dock);

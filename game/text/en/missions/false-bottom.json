@@ -5,7 +5,7 @@
   "objectives": {
     "go": "Fly to the Aqua toll, on the corridor",
     "toll": "Go through the toll scanner pretending to be Kessel: slowly, no boost",
-    "deliver": "Take the filters to Dock 7"
+    "deliver": "Take the filters to Dock 7 and land on the pad"
   },
   "actions": {
     "toll": "The scanner is checking the Hammer"

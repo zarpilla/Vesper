@@ -113,7 +113,7 @@ function batchNotes(): string {
     const walk = (v: unknown, key = '') => {
       if (Array.isArray(v)) return v.forEach((x) => walk(x, key));
       if (v && typeof v === 'object') return Object.entries(v).forEach(([k, x]) => walk(x, k));
-      if (typeof v === 'string' && ['zone', 'land', 'moor', 'measure', 'interaction', 'scan', 'place'].includes(key) && world.places.has(v)) seen.add(`place ${v}`);
+      if (typeof v === 'string' && ['zone', 'land', 'measure', 'interaction', 'scan', 'place'].includes(key) && world.places.has(v)) seen.add(`place ${v}`);
     };
     walk(m.phases);
     walk(m.objects);
