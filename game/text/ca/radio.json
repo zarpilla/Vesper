@@ -15,7 +15,7 @@
   "iri-cap-4": "Tapada. La Kessel ho apuntarà com a avaria.",
   "vet-r-hint": "Posa't darrere la mànega i iguala la velocitat de la Cantimplora. Després, entra recta.",
   "kessel-control": "Control de Kessel S.A. Nau de la Confraria: atureu els motors per a una inspecció.",
-  "vet-control": "Ni cas. Si et disparen, defensa't. Amaga't entre les roques o vés cap a una estació.",
+  "vet-control": "Ni cas. Si et disparen, defensa't. Amaga't entre les roques o ves cap a una estació.",
   "vet-control-outside": "Ja t'han perdut. Res, una inspecció de no res.",
   "moll-control-out": "Aquí el Moll 7. Naus de la Kessel: aquest moll és de la Confraria. Aquí no inspeccioneu res. Mitja volta.",
   "control-control-out": "Aquí Control de Rovell. Naus de la Kessel: sou dins l'espai de l'estació. L'aigua us la paguem, però el moll és nostre. Fora.",
@@ -45,7 +45,7 @@
   "vet-wreck-got": "Una altra per al taller! Li poso uns pedaços i ja la pots fer volar. I pintar, si vols.",
   "vet-watch-back": "Ull, que mira enrere! Queda't lluny, fora de la llanterna.",
   "hunter-bounty": "Mira qui vola sola. {callsign}, oi? La Kessel paga bé per tu. No et resisteixis, que no et farem gaire mal.",
-  "vet-bounty": "Caçadors de la Fira! Fuig: amaga't, o vés cap a una estació, que allà no hi entren.",
+  "vet-bounty": "Caçadors de la Fira! Fuig: amaga't, o ves cap a una estació, que allà no hi entren.",
   "vet-alarm-open": "T'han vist! Aquí no hi ha on amagar-se: fuig, que tu corres més que ells.",
   "bru-sting-1": "Aquesta, per a mi! El raig de l'Escarabat no fa mal, però deixa els motors ben adormits.",
   "bru-sting-2": "Adormida! Té'n per a una estona."
