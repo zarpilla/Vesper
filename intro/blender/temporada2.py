@@ -9,6 +9,7 @@ El guió (durades, textos i ordre) és a temporada2.json; temporada2_munta.py en
 
     ./temporada2.sh                                          # tots els plans i els dos vídeos
     blender -b -P temporada2.py -- --pla anell [--fotograma N]
+    ./temporada2_bo.sh                                       # el render bo (--bo): Cycles, 24 fps, a sortida/t2-<pla>/
 
 Intro: draga2, sal, anell, pont, marxa. Final: encallada, apaga, comboi, mercat, veu.
 """
@@ -25,12 +26,17 @@ import intro_comu as C  # noqa: E402
 PLA = sys.argv[sys.argv.index('--pla') + 1]
 GUIO = json.load(open(os.path.join(C.HERE, 'temporada2.json'), encoding='utf-8'))
 DUR = next(round(p['dur'] * C.FPS) for v in GUIO.values() for p in v['plans'] if p['id'] == PLA)
-PAS = 4                 # 1 fotograma de cada 4: 6 per segon
+BO = '--bo' in sys.argv         # el render bo: Cycles, tots els fotogrames, a sortida/t2-<pla>/ (temporada2_bo.sh)
+PAS = 1 if BO else 4            # (a l'esborrany, 1 fotograma de cada 4: 6 per segon)
 # (EEVEE no té la llum de rebot de Cycles: cada pla, amb una exposició que deixi veure què hi passa)
+EXPOSICIO_BO = {'sal': -0.7, 'anell': 0.7, 'apaga': 0.7, 'encallada': 0.3, 'comboi': 0.3, 'mercat': 0.5, 'veu': 0.6}
 EXPOSICIO = {'sal': -0.2, 'pont': 0.2, 'mercat': 1.5, 'veu': 1.6, 'apaga': 1.5, 'comboi': 1.3}.get(PLA, 1.0)
 
 # (i amb l'abast de 10.000 km de `camera`, EEVEE no fa els llums petits: als plans amb gent, més curt)
 ABAST = {'pont': 5.0e3, 'mercat': 4.0e4, 'veu': 4.0e4}.get(PLA, 1.0e7)
+if BO:
+    ABAST = 1.0e7
+    EXPOSICIO = EXPOSICIO_BO.get(PLA, 0.0)
 
 
 # ─── Peces ───────────────────────────────────────────────────────────────────
@@ -63,7 +69,9 @@ def estrelles(n=5200, lluny=2.0e5):
         me = bpy.data.meshes.new(f'estrelles{k}')
         bm.to_mesh(me)
         bm.free()
-        me.materials.append(llum_mat(f'estrelles{k}', ('#cfdcff', '#fff2dc', '#ffffff')[k], f))
+        m = llum_mat(f'estrelles{k}', ('#cfdcff', '#fff2dc', '#ffffff')[k], f)
+        m.cycles.emission_sampling = 'NONE'         # (es veuen, però no fan llum: milers de llums serien molt lents)
+        me.materials.append(m)
         o = C._link(bpy.data.objects.new(f'estrelles{k}', me))
         o.visible_shadow = False
 
@@ -240,6 +248,8 @@ def càmera(lens, *ks, talls=()):
     for fc in C._fcurves(c.animation_data.action):
         for k in fc.keyframe_points:
             k.interpolation = 'LINEAR' if len(ks) > 2 else 'BEZIER'
+            if any(b == a + 1 and round(k.co.x) == a for a, b in zip([x[0] for x in ks], [x[0] for x in ks][1:])):
+                k.interpolation = 'CONSTANT'        # (el tall, sense fotogrames entremig: el desenfocament no l'ha de veure)
     return c
 
 
@@ -250,11 +260,21 @@ if PLA == 'draga2':
     espai()
     planeta('aqua', (2600, 15000, -2600), 4300, 'aqua', 'aqua-relleu', '#e8f0ff', 0.8, rot=(0.3, 0.2, 1.0))
     dr, _ = nau('draga')
-    for i in range(16):
+    bpy.context.view_layer.update()
+    deps = bpy.context.evaluated_depsgraph_get()
+    tocs = []
+    for i in range(24):                            # (cada pedaç, ajagut damunt del buc: on el toca un raig de fora a dins)
         random.seed(i)
-        a = random.uniform(1.9, 4.2)
-        caixa(f'pedaç{i}', (math.cos(a) * 79, random.uniform(-200, 220), math.sin(a) * 79), (3, random.uniform(16, 44), random.uniform(14, 34)),
-              mat(f'pedaç{i}', random.choice(('#8a4a32', '#6a6e70', '#b08a2a')), 0.8, 0.3), rot=(0, -a, 0), pare=dr)
+        a, y = random.uniform(1.9, 4.2), random.uniform(-200, 180)
+        u = Vector((math.cos(a), 0, math.sin(a)))
+        toca, on, n, _, o, _ = C.scene.ray_cast(deps, u * 300 + Vector((0, y, 0)), -u)
+        if toca and abs(n.dot(u)) > 0.75 and o.name.startswith(('buc', 'faixa')):
+            tocs.append((i, on, n if n.dot(u) > 0 else -n))
+    for i, on, n in tocs:
+        random.seed(100 + i)
+        c = caixa(f'pedaç{i}', (0, 0, 0), (1.6, random.uniform(14, 34), random.uniform(10, 22)), mat(f'pedaç{i}', random.choice(('#8a4a32', '#6a6e70', '#b08a2a')), 0.8, 0.3), pare=dr)
+        c.location = on
+        c.rotation_euler = n.to_track_quat('X', 'Z').to_euler()
     claus(dr, (1, (0, -330, 0)), (DUR, (0, 380, 0)), recte=True)
     for i, (x, y, z) in enumerate(((-175, 40, -20), (-190, -30, 15), (-165, 150, 30), (150, 260, 50))):
         g, _ = nau('guarda_martell', id_=f'g{i}')
@@ -550,16 +570,28 @@ elif PLA == 'veu':
 else:
     raise SystemExit(f'pla desconegut: {PLA}')
 
-# ─── El render, ràpid ────────────────────────────────────────────────────────
+# ─── El render ────────────────────────────────────────────────────────
 
 s = C.scene
-s.render.engine = 'BLENDER_EEVEE'
-s.eevee.taa_render_samples = 16
-s.render.use_motion_blur = False
 s.view_settings.exposure = EXPOSICIO
-s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = 1280, 536, 50
+s.render.resolution_x, s.render.resolution_y = 1280, 536
 s.frame_start, s.frame_end, s.frame_step = 1, DUR, PAS
-d = os.path.join(C.OUT, 'esborrany', f't2-{PLA}')
+if BO:
+    s.render.engine = 'CYCLES'
+    s.cycles.samples = 24 if C.PROVA else 128 if PLA in ('sal', 'pont', 'mercat', 'veu') else 96
+    s.render.resolution_percentage = 100
+    s.render.use_motion_blur = True
+    s.render.motion_blur_shutter = 0.4
+    s.render.motion_blur_position = 'START'         # (no barreja els dos costats d'un tall)
+    s.render.use_persistent_data = True
+    s.render.use_overwrite = '--continua' not in sys.argv
+    d = os.path.join(C.OUT, f't2-{PLA}')
+else:
+    s.render.engine = 'BLENDER_EEVEE'
+    s.eevee.taa_render_samples = 16
+    s.render.use_motion_blur = False
+    s.render.resolution_percentage = 50
+    d = os.path.join(C.OUT, 'esborrany', f't2-{PLA}')
 os.makedirs(d, exist_ok=True)
 if C.NOMES is not None:
     s.frame_set(C.NOMES)
@@ -567,7 +599,7 @@ if C.NOMES is not None:
     bpy.ops.render.render(write_still=True)
 else:
     for f in os.listdir(d):
-        if f[:4].isdigit():
+        if f[:4].isdigit() and s.render.use_overwrite:
             os.remove(os.path.join(d, f))
     s.render.filepath = os.path.join(d, '')
     bpy.ops.render.render(animation=True)
