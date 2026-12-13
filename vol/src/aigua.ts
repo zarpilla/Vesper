@@ -255,6 +255,11 @@ export function fillFree(tp: Season, ship: { id: string; cls: string }) {
   setTank(tp, ship, capacity(tp, ship));
 }
 
+/** Torna el dipòsit a `tons`, si ara n'hi ha menys (mai no en treu): una missió que es torna a començar. */
+export function refillTo(tp: Season, ship: { id: string; cls: string }, tons: number) {
+  if (tankOf(tp, ship) < tons) setTank(tp, ship, tons);
+}
+
 /**
  * La mànega de la Cantimplora (tasca 1096): mentre hi estàs acoblada, el dipòsit s'omple de franc, ple en `seconds`.
  * Torna si ha posat aigua.

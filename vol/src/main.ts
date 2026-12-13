@@ -29,7 +29,7 @@ import { Input } from './input';
 import { Intro, FINAL, FINAL2 } from './intro';
 import { Presentation, type Shot } from './presentacio';
 import { statsFase, statsJuga, statsMissio } from './estadistiques';
-import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, hoseFill, orbitFill, paintColor, payOf, tankOf, tones, waterOf } from './aigua';
+import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, hoseFill, orbitFill, paintColor, payOf, refillTo, tankOf, tones, waterOf } from './aigua';
 import { delivered, JOBS, loseJob, syncJobs, today } from './encarrecs';
 import { Hose } from './manega';
 import { Train } from './tren';
@@ -1658,6 +1658,7 @@ class Game {
     // (les peces que s'hagin recollit d'un altre intent, al seu lloc: si no, la missió ja les donaria per agafades)
     for (const g of Object.values(this.world.pieces)) g.reset();
     this.missionDef = m;
+    this.waterAtStart(m, place);
     this.missionT0 = this.now;
     this.deaths = this.rescues = this.views = this.capped = this.brokenDown = 0;
     this.siphonShotLine = false;
@@ -1726,6 +1727,22 @@ class Game {
     if (!place || act) this.hud.banner(act ? `${missionName(m)} · ${actName(m, act)}` : missionName(m));
     this.bannerFins = this.now + 3.5;
     this.mission.start(act);
+  }
+
+  /** L'aigua que portaves en començar la missió, per tornar-te-la si la tornes a començar. */
+  private waterStart: { mission: string; ship: string; tons: number } | null = null;
+
+  /**
+   * En començar una missió s'apunta l'aigua del dipòsit; si es torna a començar (`again`: «Torna a començar la missió» i
+   * «Torna-hi»), es recupera la que s'hi havia gastat. No l'omple: reiniciar no ha de ser una manera de tenir-ne de franc.
+   */
+  private waterAtStart(m: Mission, again: boolean) {
+    if (TEST || this.sim || m.simulator || m.corner) return;
+    const n = activeShip(season), w = this.waterStart;
+    if (again && w?.mission === m.id && w.ship === n.id) {
+      refillTo(season, n, w.tons);
+      saveSeasonFlag();
+    } else this.waterStart = { mission: m.id, ship: n.id, tons: tankOf(season, n) };
   }
 
   /** Les naus que fan una ruta soles en aquesta fase: se'n van les d'abans, i surten les noves a l'inici de la ruta. */
