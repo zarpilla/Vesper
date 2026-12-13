@@ -528,6 +528,7 @@ class Game {
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality.spec.pixelRatio));
     this.post = new PostProces(this.renderer);
     this.post.enabled = quality.spec.post;
+    this.post.sun = { scene: this.world.scene, dir: SUN_DIR };
     quality.onChange = () => {
       this.post.enabled = quality.spec.post;
       if (!quality.spec.post) this.post.free();
@@ -536,7 +537,7 @@ class Game {
       this.paintQuality();
     };
     this.weapons = new Weapons(this.world.scene);
-    this.effects = new Effects(this.world.scene);
+    this.effects = new Effects(this.world.scene, (pos, size) => this.post.shock(pos, size));
     this.input = new Input($('game'), { base: $('tbase'), knob: $('tknob'), boost: $('tboost'), act: $('tact'), cruise: $('tcruise'), map: $('tmap'), sting: $('tsting'), strafe: $('tstrafe'), strafeKnob: $('tsknob'), flight: $('tflight'), gas: $('tgas'), gasFill: $('tgasfill') });
 
     this.world.scene.add(this.rutes.group);
@@ -557,6 +558,7 @@ class Game {
       hud: this.hud,
       so: this.so,
       input: this.input,
+      shock: (pos, size) => this.post.shock(pos, size),
       get free() {
         return (!game.missionDef && !TEST) || game.missionDef?.surface?.planet === game.atm.planet;
       },
@@ -3563,10 +3565,25 @@ class Game {
     this.updateHud();
     if (this.draw) {
       const cabin = this.cabinOn ? this.cabin : null;
+      if (this.post.active) this.engineHeat(!!cabin);
       this.post.render(this.world.scene, this.camera, cabin ? (r) => cabin.render(r, this.camera) : undefined);
     }
 
     if (this.mission && this.completedAt !== null && now > this.completedAt + 2 && !this.radio.busy) this.end();
+  }
+
+  /** El gas calent dels motors, per al postprocés (la calor, a postproces.ts). Des de la cabina, els propis no es veuen. */
+  private engineHeat(cabin: boolean) {
+    const back = new THREE.Vector3(), scale = new THREE.Vector3();
+    for (const s of this.ships) {
+      if (!s.alive || !s.obj.visible || (cabin && s === this.player)) continue;
+      back.set(0, 0, 1).applyQuaternion(s.obj.quaternion);
+      for (const e of s.engines) {
+        if (!e.visible) continue;
+        const k = e.getWorldScale(scale).x;
+        this.post.heat.push({ pos: e.getWorldPosition(new THREE.Vector3()), dir: back.clone(), width: k * 0.14, len: k * 1.6 });
+      }
+    }
   }
 
   /** Un so a un lloc de l'espai: la distància a la càmera i el costat (−1 esquerra, 1 dreta). */

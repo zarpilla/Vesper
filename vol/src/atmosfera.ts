@@ -63,6 +63,8 @@ export interface AtmosphereHost {
   readonly how: string;
   follow(dt: number): void;
   shakeIt(k: number): void;
+  /** L'ona d'una explosió, al postprocés (vegeu postproces.ts). */
+  shock(pos: THREE.Vector3, size: number): void;
   stopCruise(reason?: string): void;
   radio(now: number): void;
   /** En tornar a l'espai: l'objectiu de sempre. */
@@ -245,7 +247,7 @@ export class Atmosphere {
     if (this.h.towerFallen() && !this.sup.towerDown) this.sup.knockDown();
     this.ray.reset();
     this.weapons ??= new Weapons(this.sup.scene);
-    this.fx ??= new Effects(this.sup.scene);
+    this.fx ??= new Effects(this.sup.scene, (pos, size) => this.h.shock(pos, size));
     this.weapons.clear();
     this.sup.scene.add(p.obj);
     this.sup.arrival = this.h.arrival();

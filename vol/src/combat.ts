@@ -126,7 +126,8 @@ interface Fx {
 export class Effects {
   private readonly pool: Fx[] = [];
 
-  constructor(scene: THREE.Scene) {
+  /** `onBoom`: cada explosió, per a l'ona del postprocés. */
+  constructor(scene: THREE.Scene, private readonly onBoom?: (pos: THREE.Vector3, size: number) => void) {
     for (let i = 0; i < 160; i++) {
       const m = new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
       const sprite = new THREE.Sprite(m);
@@ -149,6 +150,7 @@ export class Effects {
   }
 
   explosion(pos: THREE.Vector3, size: number) {
+    this.onBoom?.(pos, size);
     this.spawn(pos, '#ffffff', size * 1.2, 0.35, 2.5);
     this.spawn(pos, '#ffb27a', size * 2, 0.9, 2.2);
     this.spawn(pos, '#e0564a', size * 2.6, 1.4, 1.8);
