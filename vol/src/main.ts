@@ -83,6 +83,12 @@ const CANCEL_AWAY = 600;
 
 /** Les roques que tapen un pas i que una missió obre: [missió, lloc]. Un cop feta, el pas queda obert. */
 const OPENED_ROCKS: [string, string][] = [['blocked-pass', 'rovell-plug'], ['miners-lane', 'rovell-slide-a'], ['miners-lane', 'rovell-slide-b']];
+/**
+ * Les roques que encara no hi són: [missió, lloc]. Fins que no s'ha fet la missió, s'han tret (la temporada 1 no veu les
+ * esllavissades que la Kessel deixa a la temporada 2). A les proves d'una missió (?mission=), segons la temporada de la
+ * missió.
+ */
+const LATER_ROCKS: [string, string][] = [['maw', 'rovell-slide-a'], ['maw', 'rovell-slide-b']];
 const TEST_ID = new URLSearchParams(location.search).get('mission');
 // (i, en desenvolupament, els esborranys del dissenyador: game/drafts, vegeu esborranys.ts)
 const TEST = [...MISSIONS, ...DAILY, ...SIMS, ...CORNERS].find((m) => m.id === TEST_ID) ?? draft(TEST_ID);
@@ -1355,6 +1361,7 @@ class Game {
   private resetRocks() {
     this.world.restoreRocks();
     for (const [mission, place] of OPENED_ROCKS) if (season.done.includes(mission)) this.world.clearRocksIn(place);
+    for (const [mission, place] of LATER_ROCKS) if (TEST ? TEST.season === 'breathe' : !season.done.includes(mission)) this.world.clearRocksIn(place);
   }
 
   /**
