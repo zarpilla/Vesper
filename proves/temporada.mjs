@@ -37,6 +37,7 @@ const dump=async()=>p.evaluate(()=>JSON.stringify({season:localStorage.getItem('
 // les converses de l'hangar, fins al final (primera opció)
 const talk=()=>p.evaluate(async()=>{const c=__vesper.converses,said=[],used=new Set();for(let i=0;i<600&&c.active;i++){c.endTyping();const t=document.getElementById('hgradio').innerText.replace(/\s+/g,' ').trim();if(t&&!document.querySelector('#hgrops button')&&said.at(-1)!==t)said.push(t);const bs=[...document.querySelectorAll('#hgrops button')];if(bs.length){const b=bs.find(b=>!used.has(b.textContent))??bs.at(-1);used.add(b.textContent);said.push('  > '+b.textContent);b.click()}else c.tap();await new Promise(r=>setTimeout(r,5));}return said;});
 const hangar=async(st)=>{await p.evaluate((st)=>{const g=__vesper;g.radio.clear();if(g.atm.inside)g.atm.quit();const e=g.stationsNow().find(x=>x[0]===st);if(!e)throw Error('estació tancada '+st);if(e[1].pads[0])g.landAt(e[1].pads[0]);g.openHangar(st)},st);const s=await talk();for(const l of s)console.log('   ['+st+'] '+l);};
+const CONEGUTS=JSON.parse(readFileSync(join(AQUI,'avisos-coneguts.json'),'utf8'));
 let fetes=0;
 for(const id of ORDER.slice(ORDER.indexOf(from))){
  const def=JSON.parse(readFileSync(T+`missions/${id}.json`));const title=JSON.parse(readFileSync(T+`text/ca/missions/${id}.json`)).title;
@@ -58,8 +59,11 @@ for(const id of ORDER.slice(ORDER.indexOf(from))){
    if(g.completedAt!==null||g.returning){back+=10;if(g.state==='end')break;for(let i=0;i<60&&g.state==='game';i++)g.step(1/30,false);
     if(back===120&&g.returning){const st=g.stationsNow().find(x=>x[0]==='fira')[1];const big=g.cls.size==='large';const pl=big?g.world.places[st.near]:null;if(big)g.player.place(pl.pos.clone(),pl.pos.clone().add({x:0,y:0,z:50}));}}
    if(g.state==='choice')g.closeChoice(0)}
-  const s=JSON.parse(AP.estat());return {state:g.state,fase:s.fase,t:s.t,morts:s.morts,minHull:s.minHull,ajudes:s.ajudes.length,returning:g.returning,obj:s.obj,prompt:s.prompt,radio:s.radio.map(x=>x[0]).join(' ')};},id);
+  const s=JSON.parse(AP.estat());return {state:g.state,fase:s.fase,t:s.t,morts:s.morts,minHull:s.minHull,ajudes:s.ajudes.length,returning:g.returning,obj:s.obj,prompt:s.prompt,radio:s.radio.map(x=>x[0]).join(' '),onades:s.onades,perdudes:s.perdudes};},id);
  console.log('  ',JSON.stringify(r));
+ // (onades que no han sortit i línies de ràdio perdudes, tret de les que ja se sap que passen: com a resum.py)
+ for(const [k,motiu] of r.onades??[])if(!CONEGUTS.onades[`${id}/${k}`])console.log(`   AVÍS onada ${k} no ha sortit (${motiu})`);
+ for(const [l,fase,motiu,s] of r.perdudes??[])if(!CONEGUTS.radio[`${id}/${l}`])console.log(`   AVÍS ràdio ${l} (${fase}) perduda (${motiu}, ${s} s)`);
  // (després de l'última, el final de la temporada: el vídeo)
  if(r.state==='intro'&&id===ORDER.at(-1)){fetes++;console.log('   el final de la temporada');break;}
  if(r.state!=='end'){await p.screenshot({path:S+`/story-${id}.png`});break;}

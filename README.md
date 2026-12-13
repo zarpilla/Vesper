@@ -464,7 +464,9 @@ g.closeChoice(0);                                       // tria la primera opci�
 [proves/](proves/) té un pilot automàtic que juga totes les missions sense ningú. **Passeu `proves/tots.sh` abans de
 cada commit gran de Vesper**: les juga totes (uns 25 minuts; si el joc no corre a `localhost:5199`, l'engega) i en
 treu, per a cada missió, si s'acaba, el temps, el buc mínim, les morts i les «ajudes» (quan s'encalla contra un sòlid,
-el pilot es recol·loca). Surt amb error si alguna missió no s'acaba. `proves/tots.sh shipyard maw` en fa unes
+el pilot es recol·loca). Surt amb error si alguna missió no s'acaba. També avisa, sense fallar, de les onades
+que no surten i de les línies de ràdio que es perden a la cua; les que ja se sap que passen, amb el motiu, són a
+`proves/avisos-coneguts.json`. `proves/tots.sh shipyard maw` en fa unes
 quantes, i `proves/juga.sh <missio>` una sola. En prova (`?mission=`), si la nau activa no pot fer la missió, el joc
 n'agafa una que sí.
 
