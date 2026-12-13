@@ -10,6 +10,7 @@ import { PostProces } from './postproces';
 import { boxes, cargoLoad, cargoOf, COMERC, holdOf, loadCargo, returnLent, takeTithe, unloadCargo } from './comerc';
 import { buildBerth, setTollsOff } from './fira';
 import { addNotoriety, notorietyOf, RUTES, Rutes, titheOf, tollGuards, weeksNow, type Corridor } from './rutes';
+import './fonts/lletres.css';
 import './style.css';
 // Primer de tot: el formulari d'informe ha de veure les tecles abans que el joc (i els errors des del principi).
 import { obreInforme, preparaInforme } from './informe';
