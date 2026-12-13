@@ -1,62 +1,34 @@
 {
   "callsign": {
     "lines": [
-      "Bon vol. Ara sí, abans que la Vet t'adopti: com et dic per ràdio?"
+      "Bon vol! Com et dic per ràdio?"
     ],
     "suggest": "Falzia, Brúixola, Llamp, Gavina, Fanal, Pinyol, Mussol, Espiga, Garbí, Tramuntana, Cometa, Ventall, Ruixat, Toll, Núvol, Calamarsa, Boira, Rosada, Pedra, Garsa, Grill, Papallona, Cuca, Rascle, Ortiga, Card, Ble, Rebló, Clau, Rodet, Cogombre, Brot, Cullerot, Didal, Bala, Galleda, Nova, Òrbita, Estel, Halo, Deriva, Eco, Onada, Cullerera, Fura, Esbarzer, Bombolla, Xiscle, Rovelló, Marinada",
     "options": [
       {
-        "text": "«Bessona», com la nau.",
-        "lines": [
-          "Bessona. Clàssic.",
-          "A la Confraria hi ha quatre Bessones. Ara cinc."
-        ]
+        "text": "«Bessona», com la nau."
       },
       {
-        "text": "«Espurna».",
-        "lines": [
-          "Espurna. Que no sigui literal, si us plau."
-        ]
+        "text": "«Espurna»."
       },
       {
-        "text": "«Rovell».",
-        "lines": [
-          "Rovell! Per fi algú amb gust.",
-          "Ho diu perquè ella ho rovella tot."
-        ]
+        "text": "«Rovell»."
       }
-    ]
-  },
-  "callsign-other": {
-    "lines": [
-      "{callsign}. M'agrada. A partir d'ara, per ràdio, ets {callsign}.",
-      "Ho apunto a la caixa. Amb retolador."
     ]
   },
   "gift": {
     "lines": [
-      "Abans de la feina d'avui: de les meves caixes, agafa'n una cosa. Per si de cas.",
-      "Una sola. Tria bé."
+      "I de les meves caixes, agafa'n una cosa. Només una, per si de cas."
     ],
     "options": [
       {
-        "text": "La cinta bona.",
-        "lines": [
-          "Bona tria. Amb cinta bona es tapa un forat al casc. Un de petit."
-        ]
+        "text": "La cinta bona."
       },
       {
-        "text": "El llum de mà.",
-        "lines": [
-          "Per si s'apaga alguna cosa. Últimament s'apaguen moltes coses."
-        ]
+        "text": "El llum de mà."
       },
       {
-        "text": "Un cargol que no és d'enlloc.",
-        "lines": [
-          "...",
-          "T'entenc perfectament."
-        ]
+        "text": "Un cargol que no és d'enlloc."
       }
     ]
   },

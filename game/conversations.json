@@ -336,7 +336,6 @@
       ],
       "input": {
         "state": "callsign",
-        "other": "callsign-other",
         "max": 14
       },
       "options": [
@@ -344,42 +343,24 @@
           "setState": {
             "callsign": "twin"
           },
-          "lines": [
-            "iri",
-            "vet"
-          ],
           "end": true
         },
         {
           "setState": {
             "callsign": "spark"
           },
-          "lines": [
-            "iri"
-          ],
           "end": true
         },
         {
           "setState": {
             "callsign": "rust"
           },
-          "lines": [
-            "vet",
-            "iri"
-          ],
           "end": true
         }
       ]
     },
-    "callsign-other": {
-      "lines": [
-        "iri",
-        "vet"
-      ]
-    },
     "gift": {
       "lines": [
-        "vet",
         "vet"
       ],
       "options": [
@@ -387,28 +368,18 @@
           "setState": {
             "object": "tape"
           },
-          "lines": [
-            "vet"
-          ],
           "end": true
         },
         {
           "setState": {
             "object": "light"
           },
-          "lines": [
-            "vet"
-          ],
           "end": true
         },
         {
           "setState": {
             "object": "screw"
           },
-          "lines": [
-            "vet",
-            "vet"
-          ],
           "end": true
         }
       ]

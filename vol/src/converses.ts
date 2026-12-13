@@ -12,7 +12,7 @@
  *     cosa al joc (`does`), anar a un node (`goTo`), tancar (`end`), o, sense res, tornar a les opcions del mateix node.
  *   - Un node amb `input` no ensenya les opcions: demana un text (l'indicatiu), ja omplert amb una proposta a l'atzar.
  *     Si el text és el d'una opció (el seu `setState`, dit com a states.json), és com triar-la; si no, es guarda tal
- *     qual i es va a `input.other`.
+ *     qual i es va a `input.other` (sense, la conversa s'acaba).
  */
 import dades from '../../game/conversations.json';
 import { character, has, t } from './text';
@@ -40,7 +40,7 @@ export interface Node {
   options?: ConvOption[];
   goTo?: string;
   /** Demana un text per a aquesta clau de l'estat (vegeu a dalt). */
-  input?: { state: string; other: string; max?: number };
+  input?: { state: string; other?: string; max?: number };
 }
 
 export interface When {
@@ -487,7 +487,7 @@ export class Conversations {
     }
   }
 
-  /** La resposta a un `input`: com una opció, si és el text d'una; si no, el valor tal qual i `input.other`. */
+  /** La resposta a un `input`: com una opció, si és el text d'una; si no, el valor tal qual i `input.other` (o s'acaba). */
   answer(nodeId: string, value: string) {
     const n = NODES[nodeId];
     if (!n?.input || this.choosing !== nodeId) return;
@@ -501,7 +501,8 @@ export class Conversations {
     this.choosing = null;
     $('hgrops').replaceChildren();
     this.setState({ [k]: value });
-    this.play(n.input.other);
+    if (n.input.other) this.play(n.input.other);
+    else this.finish();
   }
 
   /** Tria una opció (també ho fan les proves). */

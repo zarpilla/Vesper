@@ -1,62 +1,34 @@
 {
   "callsign": {
     "lines": [
-      "Nice flying. Now, before Vet adopts you: what do I call you on the radio?"
+      "Nice flying! What do I call you on the radio?"
     ],
     "suggest": "Swift, Compass, Bolt, Gull, Lantern, Pip, Owl, Comet, Gale, Ember, Kite, Sparrow, Drizzle, Puddle, Cloud, Hail, Mist, Wren, Magpie, Cricket, Moth, Pebble, Flint, Thistle, Nettle, Wick, Rivet, Spanner, Bobbin, Pickle, Sprout, Ladle, Thimble, Marble, Bucket, Dingo, Nova, Orbit, Quasar, Halo, Drift, Echo, Ripple, Tadpole, Ferret, Bramble, Fizz, Tumble",
     "options": [
       {
-        "text": "“Twin”, like the ship.",
-        "lines": [
-          "Twin. A classic.",
-          "The Guild has four Twins. Five now."
-        ]
+        "text": "“Twin”, like the ship."
       },
       {
-        "text": "“Spark”.",
-        "lines": [
-          "Spark. Not literally, please."
-        ]
+        "text": "“Spark”."
       },
       {
-        "text": "“Rust”.",
-        "lines": [
-          "Rust! At last, someone with taste.",
-          "She says that because everything she touches rusts."
-        ]
+        "text": "“Rust”."
       }
-    ]
-  },
-  "callsign-other": {
-    "lines": [
-      "{callsign}. I like it. From now on, on the radio, you're {callsign}.",
-      "I'm writing it on the box. In marker."
     ]
   },
   "gift": {
     "lines": [
-      "Before today's job: take one thing from my boxes. Just in case.",
-      "Just one. Choose well."
+      "And take one thing from my boxes. Just one, just in case."
     ],
     "options": [
       {
-        "text": "The good tape.",
-        "lines": [
-          "Good choice. Good tape will patch a hole in the hull. A small one."
-        ]
+        "text": "The good tape."
       },
       {
-        "text": "The torch.",
-        "lines": [
-          "In case something goes out. A lot of things have been going out lately."
-        ]
+        "text": "The torch."
       },
       {
-        "text": "A screw that doesn't belong anywhere.",
-        "lines": [
-          "...",
-          "I know exactly what you mean."
-        ]
+        "text": "A screw that doesn't belong anywhere."
       }
     ]
   },
