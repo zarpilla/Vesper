@@ -506,8 +506,7 @@ Com a molt hi ha 3 navegadors de proves oberts alhora, comptant els de totes les
 nuclis): si no queda lloc, [nv.sh](proves/nv.sh) ho diu i s'espera que se'n tanqui un. `NAV_MAX` canvia el límit.
 
 El pilot no busca camins: encara necessita ajudes a la draga (l'hangar), la drassana (el compressor) i la gola
-(rodejar la Draga), i no sempre s'amaga bé de les guardes (a «sis» i a «draga» de vegades no ho aconsegueix en 7
-minuts). Per això una missió que no s'acaba es torna a jugar un cop.
+(rodejar la Draga). Una missió que no s'acaba es torna a jugar un cop.
 
 ## Què falta (per ordre)
 

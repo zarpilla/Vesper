@@ -338,7 +338,7 @@
     "forClean": "Per fer-lo net: menys de {time}.",
     "continue": "Continua volant"
   },
-  "crewShield": "recarrega l'escut",
+  "crewShield": "recarrega l'escut i congela qui et dispara",
   "presentation": {
     "story": "Missió {n}",
     "jobAt": "Encàrrec · {station}",

@@ -338,7 +338,7 @@
     "forClean": "For a clean run: under {time}.",
     "continue": "Keep flying"
   },
-  "crewShield": "recharging your shield",
+  "crewShield": "recharges your shield and freezes whoever shoots you",
   "presentation": {
     "story": "Mission {n}",
     "jobAt": "Job · {station}",

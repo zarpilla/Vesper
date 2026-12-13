@@ -355,6 +355,14 @@ const REST_MAX_MS = 45_000;
 /** Quants segons apaga els motors d'una guarda la picada de l'Iri, i cada quant en pot fer una. */
 const IRI_STING_S = 7;
 const IRI_STING_EVERY = 5;
+/** El raig de la Vet, quan t'escorta: quants segons congela una guarda, cada quant, i fins a quina distància de tu. */
+const VET_RAY_S = 8;
+const VET_RAY_EVERY = 9;
+const VET_RAY_RANGE = 450;
+/** Les guardes que et persegueixen mentre fuges ho deixen al cap d'aquests segons; menys per cada cop que t'han destruït. */
+const CHASE_S = 75;
+const CHASE_LESS = 15;
+const CHASE_MIN = 30;
 /** Fins on fixa el raig paralitzant. */
 const RAY_RANGE = 700;
 
@@ -526,6 +534,10 @@ class Game {
   /** Quan pot tornar a picar l'Iri, i quan va dir l'última picada per ràdio. */
   private iriStingAt = 0;
   private iriLine = -999;
+  /** El raig de la Vet (`vetRay`): quan el pot tornar a fer servir, i quan ho ha dit per ràdio. */
+  private vetRayAt = 0;
+  private vetRayLine = -999;
+  private readonly vetBeam = new RayScanner();
   private last = performance.now();
   private menuT = 0;
   private draw = true;
@@ -1457,7 +1469,8 @@ class Game {
    * t'has amagat. Darrere una roca, en canvi, sí: és el que vol dir amagar-se.
    */
   private searchingNear(s: Ship) {
-    if (!s.alive || !(s.brain instanceof HunterBrain) || s.brain.lost) return false;
+    // (sense motors, congelada o picada, no busca ningú: deixar-la així també és amagar-se'n; tasca 1229)
+    if (!s.alive || !(s.brain instanceof HunterBrain) || s.brain.lost || s.stunned > this.now) return false;
     const d = s.pos.distanceTo(this.player.pos);
     return d < 80 || (d < 300 && this.world.sees(s.pos, this.player.pos));
   }
@@ -1702,6 +1715,9 @@ class Game {
     this.ray.reset();
     this.iriStingAt = 0;
     this.iriLine = -999;
+    this.vetRayAt = 0;
+    this.vetRayLine = this.tiredLine = -999;
+    this.chaseOf = -1;
     this.minHull = 1;
     this.completedAt = null;
     this.returning = false;
@@ -3503,6 +3519,7 @@ class Game {
       this.openChoice(pt.tr, pt.done);
     }
     this.vetSupport(dt);
+    this.tireHunters(dt);
     this.iriSupport();
     this.updateRayFx();
     this.updateBots();
@@ -5743,6 +5760,7 @@ class Game {
         if (b.ship.alive && b.ship.pos.distanceTo(this.player.pos) < 160) b.ship.shield = Math.min(b.ship.spec.shield, b.ship.shield + 14 * dt);
     const vet = this.bots.get('vet')?.ship, p = this.player;
     this.vetCharging = false;
+    if (vet) this.vetRay();
     if (!vet || !vet.alive || !p.alive || p.shield >= p.spec.shield) return;
     if (vet.pos.distanceTo(p.pos) > 160) return;
     this.vetCharging = true;
@@ -5752,6 +5770,67 @@ class Game {
       this.radio.say(['vet-shield'], true);
     }
   }
+
+  /**
+   * La Vet també respon (tasca 1229): si una guarda t'acaba de disparar, li congela els motors amb el raig, de lluny
+   * estant i sense deixar d'escortar-te. Com l'Iri, mai no dispara primer.
+   */
+  private vetRay() {
+    const vet = this.bots.get('vet')!.ship, p = this.player, now = this.now;
+    this.vetBeam.updateBeam(vet.pos.clone().addScaledVector(vet.forward(), 4), now, vet.alive);
+    if (!vet.alive || !p.alive || now < this.vetRayAt || now - this.attacked > 4 || vet.pos.distanceTo(p.pos) > 300) return;
+    let g: Ship | null = null, bd = VET_RAY_RANGE;
+    for (const s of this.ships) {
+      if (!s.alive || s.equip !== 'draga' || s.kind !== 'guard' || s.passive || s.stunned > now || !(s.brain instanceof HunterBrain) || s.brain.lost) continue;
+      const d = s.pos.distanceTo(p.pos);
+      if (d < bd && this.world.sees(vet.pos, s.pos)) (bd = d), (g = s);
+    }
+    if (!g) return;
+    this.vetRayAt = now + VET_RAY_EVERY;
+    g.stunned = now + VET_RAY_S;
+    this.frozen.set(g, g.stunned);
+    this.vetBeam.shoot(this.world.scene, g.pos, now);
+    this.effects.spawn(g.pos, '#dff3ff', 40, 0.9, 1.8);
+    this.soA(g.pos, (d) => this.so.freeze(d));
+    if (now - this.vetRayLine > 50) {
+      this.radio.say([`vet-ray-${this.vetRayLine < 0 ? 1 : 2}`], true);
+      this.vetRayLine = now;
+    }
+  }
+
+  /**
+   * Les guardes que et persegueixen mentre has de fugir i amagar-te (`hidden`) es cansen: van justes de combustible, i al
+   * cap d'una estona de tenir-te al davant ho deixen. Amagar-se continua sent més ràpid, però cap fugida no dura per
+   * sempre. Cada cop que et destrueixen en aquesta fase, es cansen abans.
+   */
+  private tireHunters(dt: number) {
+    const m = this.mission;
+    if (!m || m.done || !this.player.alive || !findCond(this.fq, 'hidden')) return;
+    if (this.chaseOf !== m.phase) {
+      this.chaseOf = m.phase;
+      this.chase = new WeakMap();
+      this.chaseDeaths = this.deaths;
+    }
+    const limit = Math.max(CHASE_MIN, CHASE_S - (this.deaths - this.chaseDeaths) * CHASE_LESS);
+    for (const s of this.ships) {
+      if (!s.alive || !(s.brain instanceof HunterBrain) || s.brain.lost) continue;
+      const k = (this.chase.get(s) ?? 0) + dt;
+      this.chase.set(s, k);
+      // (no totes alhora: cadascuna una mica després de l'altra)
+      if (k < limit + (s.tag % 3) * 5) continue;
+      const pt = this.patrols.get(s);
+      if (pt) this.placePatrol(s, pt);
+      else s.brain = new RetreatBrain(s.pos.clone().sub(this.player.pos).normalize(), this.now);
+      if (this.now - this.tiredLine > 60) {
+        this.tiredLine = this.now;
+        this.radio.say(['kessel-low-fuel'], true);
+      }
+    }
+  }
+  private chase = new WeakMap<Ship, number>();
+  private chaseOf = -1;
+  private chaseDeaths = 0;
+  private tiredLine = -999;
 
   private bump(n: THREE.Vector3, hard: boolean, dmg: number) {
     const p = this.player;
