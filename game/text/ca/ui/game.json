@@ -106,6 +106,7 @@
     "mouse": "{n} · centra el ratolí",
     "center": "Centra el ratolí per girar"
   },
+  "beaconOut": "El far s'ha apagat! Torna-hi",
   "prompt": {
     "noFirstShot": "No disparem primer: només si et disparen",
     "ringFast": "Massa de pressa: l'anell no compta (cal menys de {vmax} m/s). Frena amb S i torna-hi.",
@@ -131,7 +132,7 @@
     "rayFree": "Raig a tota potència: mantén {key} per fixar un blanc",
     "gunsFree": "Canons lliures: dispara amb {key}",
     "gunsShotAt": "Et disparen: respon amb els canons ({key})",
-    "exitBeam": "El raig d'aproximació et treu a fora…",
+    "exitBeam": "El raig d'aproximació et treu a fora: no cal que pilotis",
     "cruise": "Creuer · {key} per sortir-ne"
   },
   "approach": {

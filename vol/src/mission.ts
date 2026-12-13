@@ -443,6 +443,11 @@ export interface Mission {
   show?: { state: string; label?: string }[];
 }
 
+/** Quants segons es queda apagat el far abans que la fase torni a començar. */
+const DARK_S = 4;
+/** Si una onada ja s'havia tapat sencera, quants segons falten per a la següent. */
+const WAVE_SKIP_S = 3;
+
 export interface MissionHost {
   inZone(place: string, who: 'player' | 'anyone'): boolean;
   beaconLight(far: string): number;
@@ -450,6 +455,10 @@ export interface MissionHost {
   spawn(type: string, from: string, tag: number, attitude: 'attack' | 'watch' | 'patrol'): void;
   enemiesAlive(tag: number): number;
   clearEnemies(): void;
+  /** Quantes xucladores s'han tapat des que ha començat la missió. */
+  capped(): number;
+  /** El far s'ha apagat i la fase tornarà a començar: avisa-ho ben clar, `seconds` segons. */
+  beaconOut(seconds: number): void;
   /** Una guarda que caça, a `distance` metres de la jugadora (les onades sense fi). */
   spawnNear(type: string, distance: number, tag: number): void;
   /** Quantes guardes d'aquest intent cacen encara (les que l'han perduda, se'n van). */
@@ -544,6 +553,12 @@ export class MissionRunner {
   private readonly onceFired = new Set<string>();
   /** Quantes vegades s'ha fallat una fase (i s'ha tornat enrere amb `onFail`). */
   fails = 0;
+  /** El far s'ha apagat: els segons que es queda a les fosques abans que la fase torni a començar (null si no). */
+  private dark: number | null = null;
+  /** Les xucladores tapades quan ha començat la fase (el primer intent). */
+  private cappedBefore = 0;
+  /** Les xucladores ja tapades en intents anteriors d'aquesta fase, que encara s'han de descomptar de les onades. */
+  private keepCapped = 0;
   private interactions = new Set<string>();
   /** Els segons que la jugadora ha passat dins de cada lloc de `measure`, aquesta fase. */
   private readonly measures = new Map<string, number>();
@@ -647,6 +662,9 @@ export class MissionRunner {
     this.waitTow = false;
     this.endless = { k: 0, next: this.def.phases[i]?.endless?.first ?? 0 };
     this.duringFired.clear();
+    // (si la fase torna a començar, les xucladores que ja s'havien tapat no tornen)
+    if (!again) this.cappedBefore = this.host.capped();
+    this.keepCapped = this.host.capped() - this.cappedBefore;
     this.interactions.clear();
     this.measures.clear();
     if (this.mustLeave) this.host.leaveFirst(null);
@@ -758,9 +776,23 @@ export class MissionRunner {
     return (this.current?.waves ?? []).every((o, i) => this.wavesSpawned.has(i) || (!!o.when && this.phaseTime >= o.at && !this.test(o.when)));
   }
 
+  /** Torna enrere després d'un error (`onFail`). */
+  private retry(f: Phase) {
+    this.dark = null;
+    this.apply(f.onFail!.effects);
+    const back = this.def.phases.findIndex((x) => x.id === f.onFail!.backTo);
+    this.enter(back >= 0 ? back : this.phase, true);
+    if (f.onFail!.leave && this.host.inZone(f.onFail!.leave, 'player')) this.host.leaveFirst((this.mustLeave = f.onFail!.leave));
+  }
+
   update(dt: number) {
     const f = this.current;
     if (this.done || !f) return;
+    if (this.dark !== null) {
+      this.dark -= dt;
+      if (this.dark <= 0) this.retry(f);
+      return;
+    }
     if (this.waitTow) {
       if (!f.tow || !this.host.towing(f.tow)) return;
       this.waitTow = false;
@@ -776,7 +808,15 @@ export class MissionRunner {
       if (o.when && !this.test(o.when)) return;
       this.wavesSpawned.add(i);
       this.lastWaveAt = this.phaseTime;
-      for (const [type, n] of Object.entries(o.ships)) for (let k = 0; k < n; k++) this.host.spawn(type, o.from, this.run, o.attitude ?? 'attack');
+      let out = 0;
+      for (const [type, n] of Object.entries(o.ships)) {
+        const kept = type === 'siphon' && o.attitude !== 'watch' ? Math.min(n, this.keepCapped) : 0;
+        this.keepCapped -= kept;
+        for (let k = kept; k < n; k++, out++) this.host.spawn(type, o.from, this.run, o.attitude ?? 'attack');
+      }
+      // (una onada que ja s'havia tapat sencera: la següent no es fa esperar)
+      const next = f.waves![i + 1];
+      if (!out && next) this.phaseTime = Math.max(this.phaseTime, next.at - WAVE_SKIP_S);
     });
     const e = f.endless;
     if (e && this.phaseTime >= this.endless.next) {
@@ -801,10 +841,12 @@ export class MissionRunner {
       this.fails++;
       this.host.clearEnemies();
       if (f.onFail.radio) this.host.radio(f.onFail.radio);
-      this.apply(f.onFail.effects);
-      const back = this.def.phases.findIndex((x) => x.id === f.onFail!.backTo);
-      this.enter(back >= 0 ? back : this.phase, true);
-      if (f.onFail.leave && this.host.inZone(f.onFail.leave, 'player')) this.host.leaveFirst((this.mustLeave = f.onFail.leave));
+      // Si s'ha apagat el far, s'ha de veure: es queda una estona a les fosques, i després torna a començar.
+      if ('beaconLight' in f.failWhen) {
+        this.host.setBeaconLight(f.failWhen.beaconLight, 0);
+        this.host.beaconOut(DARK_S);
+        this.dark = DARK_S;
+      } else this.retry(f);
       return;
     }
     // El límit: el cronòmetre corre des del primer anell (o des que comença la fase, si no n'hi ha).

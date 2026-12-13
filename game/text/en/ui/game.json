@@ -106,6 +106,7 @@
     "mouse": "{n} · centre the mouse",
     "center": "Centre the mouse to steer"
   },
+  "beaconOut": "The beacon's gone out! Try again",
   "prompt": {
     "noFirstShot": "We never shoot first: only if they shoot at you",
     "ringFast": "Too fast: the ring doesn't count (you need less than {vmax} m/s). Brake with S and try again.",
@@ -131,7 +132,7 @@
     "rayFree": "Ray at full power: hold {key} to lock a target",
     "gunsFree": "Cannons free: fire with {key}",
     "gunsShotAt": "They're shooting at you: answer with your cannons ({key})",
-    "exitBeam": "The approach beam is pushing you out…",
+    "exitBeam": "The approach beam is taking you out: no need to steer",
     "cruise": "Cruise · {key} to exit"
   },
   "approach": {

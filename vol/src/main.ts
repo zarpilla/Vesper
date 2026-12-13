@@ -1307,7 +1307,10 @@ class Game {
    * En enlairar-se d'una plataforma, el raig d'aproximació treu la nau a poc a poc fins a fora (`cap`), i després et
    * torna els controls, amb poc gas: així no surts disparada contra l'estació.
    */
-  private exit: { cap: THREE.Vector3; t: number } | null = null;
+  private exit: { cap: THREE.Vector3; t: number; mouth: THREE.Vector3 | null } | null = null;
+  /** La sortida d'un moll: a poc a poc fins a passar la boca (m/s), i quants metres enllà et torna els controls. */
+  static readonly EXIT_DOCK_V = 13;
+  static readonly EXIT_OUT = 110;
 
   private takeOff() {
     const a = this.landed, p = this.player, from = season.station;
@@ -1367,7 +1370,7 @@ class Game {
     p.obj.updateMatrixWorld();
     p.obj.position.addScaledVector(pl.up, 2);
     p.vel.copy(pl.up).multiplyScalar(6);
-    this.exit = { cap, t: 0 };
+    this.exit = { cap, t: 0, mouth: outside && mouth ? mouth.mouth.clone() : null };
   }
 
   /** La sortida guiada (vegeu `exit`): la nau va sola cap a fora, a poc a poc. */
@@ -1376,15 +1379,18 @@ class Game {
     if (!s) return;
     s.t += dt;
     const d = p.pos.distanceTo(s.cap);
-    if (!p.alive || this.landed || d < 20 || s.t > 14) {
+    // (al moll d'una estació: quants metres ha passat de la boca, negatiu si encara és a dins)
+    const past = s.mouth ? p.pos.clone().sub(s.mouth).dot(s.cap.clone().sub(s.mouth).normalize()) : null;
+    if (!p.alive || this.landed || d < 20 || (past !== null && past > Game.EXIT_OUT) || s.t > (s.mouth ? 22 : 14)) {
       this.exit = null;
       this.input.throttle = 0.3;
       return;
     }
     steer(p, s.cap, 2);
-    p.controls.throttle = Math.min(1, THREE.MathUtils.clamp(d * 0.3, 12, 35) / p.spec.maxSpeed);
-    p.controls.boost = false;
-    p.controls.fire = false;
+    const v = past === null ? THREE.MathUtils.clamp(d * 0.3, 12, 35) : THREE.MathUtils.clamp(Game.EXIT_DOCK_V + past * 0.25, Game.EXIT_DOCK_V, 30);
+    p.controls.throttle = Math.min(1, v / p.spec.maxSpeed);
+    // (la porta el raig: res del que es premi no la pot desviar cap a la paret)
+    Object.assign(p.controls, { boost: false, fire: false, strafeX: 0, strafeY: 0, steady: false });
   }
 
   /** La nau porta el raig paralitzant (on abans hi havia canons). La Vespa té el fibló. */
@@ -2244,6 +2250,11 @@ class Game {
       hunters: (tag) => this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === tag && ((s.brain instanceof HunterBrain && !s.brain.lost) || s.brain instanceof CutterBrain)).length,
       // (les guardes no compten: no es poden abatre; quan s'acaba la fase, se'n van)
       enemiesAlive: (tag) => this.ships.filter((s) => s.equip === 'draga' && s.alive && s.tag === tag && s.kind !== 'guard' && !s.capped).length,
+      capped: () => this.capped,
+      beaconOut: (seconds) => {
+        this.so.alarm();
+        this.banner(t('ui.game.beaconOut'), seconds);
+      },
       clearEnemies: () => {
         for (const s of this.ships.filter((x) => x.equip === 'draga')) {
           this.effects.spawn(s.pos, '#ff6a5a', 20, 0.6, 1);
@@ -4629,6 +4640,7 @@ class Game {
     // (amb una nau gran, el creuer estira la càrrega, però va més a poc a poc: vegeu `updateTow`)
     if (this.tow?.attached && this.cls.size !== 'large') return t('ui.game.cruise.cable');
     if (this.waterOn() && empty(season, activeShip(season))) return t('ui.game.water.noCruise');
+    if (this.exit) return t('ui.game.prompt.exitBeam');
     if (this.approach || this.landed) return t('ui.game.cruise.beam');
     // (fent veure que ets de la Kessel: el creuer et delataria, tasca 1188)
     if (this.disguiseSpeed) return t('ui.game.cruise.disguise');
@@ -6152,7 +6164,6 @@ class Game {
     this.hud.clock(timed && this.mission ? total : null, this.mission?.clock ?? null);
     const list: Marker[] = [];
     const points: MapPoint[] = [];
-    if (this.missionDef && this.withSiphons(this.missionDef)) list.push({ pos: this.far.ringPos, label: t('places.ferrum-beacon'), cls: 'beacon' });
     const pieces = this.pieces ? this.world.pieces[this.pieces] : undefined;
     if (pieces)
       for (const q of pieces.remaining) {
@@ -6164,6 +6175,11 @@ class Game {
     const scanAt = scan ? this.world.places[scan]?.pos : undefined;
     // (si el destí és l'objecte mateix, o el lloc on és, la marca del destí i prou)
     const going = this.completedAt === null ? this.currentDestination() : null;
+    // (el far que es defensa, si la marca del destí o la de l'anell per reencendre no hi és ja: sortiria el nom dos cops)
+    const beaconLabel = t('places.ferrum-beacon');
+    const beaconMarked = [going, ...(this.mission?.waitingInteractions ?? []).map((id) => ({ pos: this.world.places[id]?.pos, label: t(`places.${id}`) }))]
+      .some((x) => x?.pos && x.label === beaconLabel && x.pos.distanceTo(this.far.ringPos) < 80);
+    if (this.missionDef && this.withSiphons(this.missionDef) && !beaconMarked) list.push({ pos: this.far.ringPos, label: beaconLabel, cls: 'beacon' });
     for (const [id, o] of this.objects)
       if (!(going && going.pos.distanceTo(o.obj.position) < 80) && !(this.tow?.id === id && this.tow.attached) && !(scanAt && o.obj.position.distanceTo(scanAt) < 60 && o.obj.position.distanceTo(p.pos) > this.scanReveal)) {
         list.push({ pos: o.obj.position, label: o.name, cls: 'object' });

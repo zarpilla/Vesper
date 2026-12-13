@@ -130,6 +130,7 @@ export class Hud {
   far(light: number) {
     this.beaconbar.style.width = `${light}%`;
     this.beaconbar.classList.toggle('low', light < 35);
+    this.beaconbar.closest('#beaconbox')?.classList.toggle('out', light < 1);
     this.beaconpct.textContent = `${Math.round(light)}%`;
   }
 
