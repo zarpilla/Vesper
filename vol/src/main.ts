@@ -3089,6 +3089,7 @@ class Game {
       this.camera.position.set(Math.sin(a) * 260, 70 + Math.sin(a * 0.7) * 30, Math.cos(a) * 260);
       this.camera.lookAt(0, 20, 0);
       this.world.update(dt, this.menuT, this.camera);
+      this.post.mood = {};
       if (this.draw) this.post.render(this.world.scene, this.camera);
       return;
     }
@@ -3098,6 +3099,7 @@ class Game {
       if (f.pause || f.fire) this.pres.skip();
       this.presT += dt;
       this.world.update(dt, this.now + this.presT, this.camera);
+      this.post.mood = {};
       if (this.pres.step(dt) && this.draw) this.post.render(this.world.scene, this.camera);
       return;
     }
@@ -3130,6 +3132,7 @@ class Game {
     }
     this.now += dt;
     const now = this.now, p = this.player;
+    this.post.mood = this.mood();
     if (this.atm.inside) {
       // (a la superfície també avança la missió, si és de les que hi baixen)
       if (this.mission && this.completedAt === null) this.mission.update(dt);
@@ -3570,6 +3573,28 @@ class Game {
     }
 
     if (this.mission && this.completedAt !== null && now > this.completedAt + 2 && !this.radio.busy) this.end();
+  }
+
+  /**
+   * On s'és, per al to del postprocés (GRADES, a postproces.ts): a la superfície, el del planeta; a l'espai, el dels
+   * planetes que hi ha a prop (menys fort), el de la tempesta, el de la boira de les rutes i el del cementiri.
+   */
+  private mood(): Record<string, number> {
+    if (this.atm.inside) return { [this.atm.planet]: 1 };
+    const out: Record<string, number> = {}, at = this.player.pos;
+    for (const pl of this.world.planets) {
+      const w = 0.6 * (1 - THREE.MathUtils.smoothstep(at.distanceTo(pl.pos) - pl.r, pl.r * 0.4, pl.r * 3));
+      if (w > 0) out[pl.id] = w;
+    }
+    const gy = this.world.places['graveyard'];
+    if (gy) {
+      const w = 1 - THREE.MathUtils.smoothstep(at.distanceTo(gy.pos), 900, 2200);
+      if (w > 0) out.graveyard = w;
+    }
+    if (this.fogNow > 0) out.fog = this.fogNow;
+    // (la tempesta mana: tapa la resta)
+    if (this.stormK > 0) out.storm = this.stormK * 3;
+    return out;
   }
 
   /** El gas calent dels motors, per al postprocés (la calor, a postproces.ts). Des de la cabina, els propis no es veuen. */
