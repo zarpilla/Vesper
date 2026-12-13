@@ -1,5 +1,5 @@
 {
-  "title": "Avui portes tu la casa",
+  "title": "Avui la pilotes tu",
   "summary": "Primer viatge amb la Cantimplora als teus comandaments: deu caixes de gra del Moll 7 fins a la Fira, el port franc de mig camí d'Aqua. Vuit són l'encàrrec de la Fira, i dues, per a tu. La Cantimplora és lenta i pesant: frena aviat. I al corredor hi ha una cosa nova de la Kessel.",
   "tagline": "La casa de l'Iri i la Vet, i un peatge on no n'hi havia cap.",
   "objectives": {
@@ -12,10 +12,10 @@
   },
   "radio": {
     "iri-ho-call": "{callsign}, la Cantimplora t'espera amarrada a fora del Moll 7. Hi ha deu caixes de gra a la bodega, i a la Fira en volen.",
-    "iri-ho-hello": "Benvinguda al pont. Avui portes tu la casa. Deu caixes de gra per a la Fira.",
+    "iri-ho-hello": "Benvinguda al pont. Avui la Cantimplora la pilotes tu. Deu caixes de gra per a la Fira.",
     "vet-ho-heavy": "Compte, que no és la Bessona. Gira com un armari i frena com dos.",
     "iri-ho-brake": "Si vols parar, comença a frenar ara. No, ara. Ja ho veuràs.",
-    "vet-ho-cruise": "Amb el creuer hi arribem abans. I gastem més aigua. Tu tries: és la teva primera casa.",
+    "vet-ho-cruise": "Amb el creuer hi arribem abans. I gastem més aigua. Tu tries, que avui la pilotes tu.",
     "vet-ho-what": "Iri… què és aquell anell vermell enmig del corredor?",
     "toll-ho-stop": "Nau de la Confraria, aquí el peatge del corredor d'Aqua. Kessel S.A. Atureu-vos dins de l'anell per a l'escaneig.",
     "iri-ho-toll": "Un peatge. Al nostre corredor. Para dins de l'anell, {callsign}: avui no busquem raons.",
@@ -25,7 +25,7 @@
     "iri-ho-later": "Ja ho parlarem. Ara, a la Fira.",
     "vet-ho-fair": "Mira, allà: les llums. Quatre bucs vells, lligats amb cables, i tothom hi ven alguna cosa.",
     "fira-ho-welcome": "Cantimplora, aquí la Fira. Amarreu a fora, que els remolcadors us desaran. Benvinguts.",
-    "iri-ho-done": "Ben portada, {callsign}. La casa sencera, i sis caixes entregades: les altres dues, que la Fira les reclami a la Kessel. Les teves dues són a la bodega.",
+    "iri-ho-done": "Ben portada, {callsign}. La Cantimplora, sencera, i sis caixes entregades: les altres dues, que la Fira les reclami a la Kessel. Les teves dues són a la bodega.",
     "vet-ho-done": "Ara, a l'hangar: canvia-les a la taula, a veure què en treus. Si no te les pren la Kessel, és clar."
   }
 }

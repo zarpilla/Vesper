@@ -213,7 +213,7 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   i un far apagat (`graveyard-light`, tancat fins a «Sal per ferro»); d'allà surt la ruta franca cap a la Fira
   (`convoy-run`).
 - **Les missions 1–5 de la temporada 2** (`season: "toll"`, números 11–15; al tauler, la 1–5: `storyNumber`):
-  «Avui portes tu la casa» (`house`: la Cantimplora, del Moll 7 a la Fira, i el delme al peatge), «Sal» (`salt`: baixar
+  «Avui la pilotes tu» (`house`: la Cantimplora, del Moll 7 a la Fira, i el delme al peatge), «Sal» (`salt`: baixar
   a Aqua, el port i les salines), «Sal per ferro» (`salt-iron`: la sal a Rovell per la ruta llarga), «El far del
   Cementiri» (`graveyard-light`) i «Comboi» (`convoy`: tres Mules de la Bru i el control de la Kessel). Efectes nous:
   `cargo` (caixes a la bodega) i `tithe` (el delme, 1 de cada N; quantes, a l'estat `tithe`). `landSurface` ja accepta
