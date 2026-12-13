@@ -3,6 +3,7 @@
 # carrils, i desa cada partida a branques/<id>.<opció>.txt (ho llegeix `npm run retoca -- --mira <ids>`).
 # Engega (i para en acabar) el seu servidor al port 5198, amb el codi i els esborranys d'ara.
 cd "$(dirname "$0")"; mkdir -p branques
+source ../neteja.sh; neteja 9444 9445 9446 9447
 export PORT_JOC=${PORT_JOC:-5198}
 (cd ../../vol && exec npx vite --port $PORT_JOC --strictPort --config vite.estable.config.ts) > /dev/null 2>&1 &
 V=$!

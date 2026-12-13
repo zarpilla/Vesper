@@ -8,6 +8,7 @@
 # Si la partida no és de la missió que toca (la pàgina no s'ha obert a temps i el pilot ha jugat la que hi havia), es
 # torna a obrir, fins a 3 cops; una que no s'acaba es torna a jugar un cop, com a ../tots.sh.
 cd "$(dirname "$0")"
+source ../neteja.sh; neteja
 # (PARTIDES: la carpeta on van les partides; per defecte, aquesta)
 OUT=${PARTIDES:-.}/partides${PORT_NAV:+-$PORT_NAV}.txt
 IDS=${*:-$(node -e 'console.log(require("./lot.json").filter((r) => r.ok).map((r) => r.id).join(" "))')}

@@ -7,12 +7,11 @@
 # (no és un error del joc, però si en surten de noves, mireu-ho). «AVÍS» = una onada que no ha sortit o una línia de ràdio que
 # s'ha perdut a la cua (no la fa fallar; les que ja se sap que passen, amb el motiu, són a avisos-coneguts.json). Una missió que no s'acaba es torna a jugar un cop.
 cd "$(dirname "$0")"
+source ./neteja.sh; neteja
 MISSIONS=${*:-four-years just-in-case canisters sis rovell ferrum-beacon pass draga shipyard maw boxed-air antennas courier tank sting respirators tortoise-air reef-eyes kessel-tower kessel-vault village-water house salt salt-iron graveyard-light convoy shadow big-hull false-bottom barrier clouds belly rorqual free-route}
 LOG=${TMPDIR:-/tmp}/vesper-partida${PORT_JOC:+-$PORT_JOC}.log
-VITE=
 if ! curl -s -o /dev/null http://localhost:${PORT_JOC:-5199}/; then
   (cd ../vol && exec npx vite --port ${PORT_JOC:-5199} --strictPort > "${TMPDIR:-/tmp}/vesper-vite.log" 2>&1) &
-  VITE=$!
   for i in $(seq 30); do curl -s -o /dev/null http://localhost:${PORT_JOC:-5199}/ && break; sleep 1; done
 fi
 # (700 s de joc com a màxim: «La ruta franca» en dura uns 500)
@@ -20,6 +19,4 @@ fi
 juga() { R=$(./juga.sh "$1" 700); echo "$R" | grep -q 'completed\\":true' || R=$(./juga.sh "$1" 700); echo "$R"; }
 for m in $MISSIONS; do juga "$m"; done | tee "$LOG" | python3 resum.py || { echo "Detall: $LOG"; false; }
 R=$?
-[ -n "$VITE" ] && pkill -P "$VITE" 2>/dev/null; [ -n "$VITE" ] && kill "$VITE" 2>/dev/null
-./nv.sh tanca >/dev/null 2>&1
 exit $R

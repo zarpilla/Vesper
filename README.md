@@ -493,6 +493,10 @@ que no surten i de les línies de ràdio que es perden a la cua; les que ja se s
 quantes, i `proves/juga.sh <missio>` una sola. En prova (`?mission=`), si la nau activa no pot fer la missió, el joc
 n'agafa una que sí.
 
+En sortir (també amb Ctrl-C o un kill), aquests scripts tanquen el navegador i el vite que han engegat
+([neteja.sh](proves/neteja.sh)); per mirar la pàgina després, `NAV_OBERT=1 proves/juga.sh <missio>`. Si res no l'ha
+tancat, el navegador es tanca sol quan fa 10 minuts que no rep cap ordre (`REVISA_INACTIU`, en minuts).
+
 El pilot no busca camins: encara necessita ajudes a la draga (l'hangar), la drassana (el compressor) i la gola
 (rodejar la Draga), i no sempre s'amaga bé de les guardes (a «sis» i a «draga» de vegades no ho aconsegueix en 7
 minuts). Per això una missió que no s'acaba es torna a jugar un cop.

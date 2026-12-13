@@ -4,8 +4,10 @@
 # El pilot (vol/src/pilot.ts, engegat per autopilot.js) llegeix què demana cada fase i en fa la maniobra: hi va, aterra, s'acobla, s'amaga...
 # si s'encalla 4 s contra un sòlid fa una «ajuda» (el teletransporta) i l'apunta a `ajudes`.
 # TRIA=1 ./juga.sh <missio>: a les decisions, agafa la segona opció (per defecte, la primera: 0).
+# En acabar tanca el navegador; per mirar-hi després amb nv.sh, NAV_OBERT=1 ./juga.sh <missio>.
 M=$1; MAX=${2:-420}
 cd "$(dirname "$0")"
+source ./neteja.sh; neteja
 nj() { for i in 1 2 3 4 5; do R=$(timeout 240 ./nv.sh js "$1" 2>/dev/null) && [ -n "$R" ] && { echo "$R"; return 0; }; sleep 3; done; echo ERR; }
 for i in 1 2 3; do timeout 90 ./nv.sh obre "http://localhost:${PORT_JOC:-5199}/?mission=$M" >/dev/null 2>&1 && break; done
 sleep 6

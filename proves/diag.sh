@@ -1,6 +1,7 @@
 #!/bin/bash
 # diag.sh <missio> <segons> <expr js>
 cd "$(dirname "$0")"
+source ./neteja.sh; neteja
 nj() { for i in 1 2 3 4 5; do R=$(timeout 240 ./nv.sh js "$1" 2>/dev/null) && [ -n "$R" ] && { echo "$R"; return 0; }; sleep 3; done; echo ERR; }
 for i in 1 2 3; do timeout 90 ./nv.sh obre "http://localhost:${PORT_JOC:-5199}/?mission=$1" >/dev/null 2>&1 && break; done
 sleep 6
