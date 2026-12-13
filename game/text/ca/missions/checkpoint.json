@@ -3,7 +3,7 @@
   "tagline": "La Kessel ha posat un control a la porta de casa.",
   "summary": "La Kessel ha plantat un control davant de la boia del Moll 7 i no deixa sortir la Tortuga d'en Tomàs, plena d'aigua per a la Cantimplora. Agafa la Vespa, fes la volta per les roques, deixa sense motors les dues guardes del control amb el fibló i acompanya la Tortuga fins al punt d'espera. Sense fer mal a ningú: la Vespa no té canons.",
   "objectives": {
-    "out": "Surt per les roques: vés a l'altra banda de les roques del Moll 7",
+    "out": "Surt per les roques: ves a l'altra banda de les roques del Moll 7",
     "sting": "Deixa sense motors les dues guardes del control amb el fibló",
     "door": "Torna a la boca del Moll 7 pel carril de tornada, el dels anells de les roques",
     "lane": "Acompanya la Tortuga fins al punt d'espera. Que cap patrulla la vegi: pica-les, o fes-te veure i porta-te-les lluny",
@@ -13,7 +13,7 @@
     "moll-pf-call": "{callsign}, aquí el Moll 7. La Kessel ha plantat un control davant de la boia i no deixa sortir la Tortuga. Tenim la Vespa a punt.",
     "tomas-pf-hello": "Porto aigua per a la Cantimplora. La Kessel la vol «mirar»: vol dir quedar-se-la.",
     "vet-pf-sting": "El fibló només apaga motors: no fa mal a ningú.",
-    "vet-pf-there": "Les veig: dues llanternes davant de la boia. Vés-hi per l'esquena.",
+    "vet-pf-there": "Les veig: dues llanternes davant de la boia. Ves-hi per l'esquena.",
     "ga-pf-stop": "Control de la Kessel: la Tortuga no surt. Ens quedem aquí.",
     "vet-pf-one": "Una, quieta. Ara l'altra, abans no es giri.",
     "vet-pf-quiet": "Totes dues, quietes. Torna a la porta pel carril de les roques.",
@@ -24,7 +24,7 @@
     "tomas-pf-half": "Mig camí. Bodega plena i el cor a la gola.",
     "tomas-pf-almost": "Ja veig el punt d'espera. Uns quants segons més.",
     "tomas-pf-seen": "M'han vist! Torno a dins.",
-    "vet-pf-again": "Un altre cop. Aquest cop, vés a les llanternes abans que ell surti.",
+    "vet-pf-again": "Un altre cop. Aquest cop, ves a les llanternes abans que ell surti.",
     "tomas-pf-out": "Fora! Vaig cap a la Cantimplora. Gràcies per fer de porter.",
     "moll-pf-done": "Els del control demanen remolc. Diuen que han tingut una avaria.",
     "vet-pf-done": "Ni una esgarrapada. A ningú. Així m'agraden, les feines."

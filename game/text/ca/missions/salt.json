@@ -5,7 +5,7 @@
   "objectives": {
     "descend": "Baixa a la superfície d'Aqua",
     "port": "Aterra al port d'Aqua: surt al mapa de la superfície",
-    "saltworks": "Vés a les salines i aterra-hi",
+    "saltworks": "Ves a les salines i aterra-hi",
     "load": "Queda't a la plataforma de les salines mentre et carreguen",
     "climb": "Puja a l'espai amb la sal",
     "dock": "Acobla't a la mànega de la Cantimplora sense que la patrulla de la Kessel et vegi"
@@ -17,7 +17,7 @@
     "iri-sa-call": "{callsign}, m'he endut la Cantimplora a l'òrbita d'Aqua. Vine amb una nau petita: avui es baixa.",
     "iri-sa-hello": "La Cantimplora no aterra, i menys aquí. Baixes tu. Nosaltres fem voltes i t'esperem.",
     "vet-sa-white": "Mira-la. Tota blanca. Fa quatre anys, allò era mar.",
-    "vet-sa-sky": "El cel és blanc com la sal. Vés amb compte, que no es veu on s'acaba el terra.",
+    "vet-sa-sky": "El cel és blanc com la sal. Ves amb compte, que no es veu on s'acaba el terra.",
     "port-sa-hello": "Nau de la Confraria, aquí el port d'Aqua. Us veiem. Aterreu al moll, a la plataforma gran.",
     "iri-sa-map": "Si et perds, obre el mapa: hi surten el port, les salines i la bomba.",
     "port-sa-landed": "Benvinguts al port. Fa temps que no ve ningú de la Confraria.",

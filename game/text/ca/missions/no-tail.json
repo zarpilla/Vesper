@@ -5,7 +5,7 @@
   "objectives": {
     "cross": "Porta els filtres a la Cantimplora, al punt d'espera. Les patrulles no disparen, però si et veuen ho anoten",
     "hose": "Acobla't a la mànega de la Cantimplora i queda-t'hi 10 segons mentre passen els filtres",
-    "run": "Allunya't de la Cantimplora i vés a la vora de les roques del Moll 7",
+    "run": "Allunya't de la Cantimplora i ves a la vora de les roques del Moll 7",
     "vanish": "Travessa les roques fins a l'altra banda. Només compta quan fa 10 segons que cap guarda no et veu",
     "home": "Torna pels anells fins al Moll 7 i aterra a la plataforma 2"
   },
@@ -20,7 +20,7 @@
     "vet-nt-nose": "Morro a la mànega, i quieta. Deu segons i som fora.",
     "vet-nt-seen-hose": "Ara t'han vist a la mànega. Ja t'han anotat.",
     "kessel-nt-hose": "Kessel S.A.: la cisterna de la Confraria ha obert la mànega. Identifiqueu la nau que hi era.",
-    "iri-nt-rocks": "Volen saber qui eres. Vés a les roques i perd-t'hi.",
+    "iri-nt-rocks": "Volen saber qui eres. Ves a les roques i perd-t'hi.",
     "vet-nt-tail": "Si a la sortida t'han vist, ara tens una guarda caçadora darrere, i aquesta sí que dispara. Les roques li tallen la vista.",
     "p5-nt-rocks": "Patrulla 5. Reviso les roques del moll. Llanterna encesa.",
     "iri-nt-heart": "Si la llanterna et troba, para entre dues roques i espera que giri.",

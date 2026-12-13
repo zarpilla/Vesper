@@ -3,7 +3,7 @@
   "tagline": "Encara hi passa aigua?",
   "summary": "Una canonada vella de la Confraria portava aigua de la cisterna vella al far mut, i la Mar vol saber si encara funciona. Agafa el Corb marí, obre la vàlvula del far mut (6 segons al seu costat) i després la sortida de la cisterna (8 segons). El que en facis després, ho decidiràs allà.",
   "objectives": {
-    "far": "Vés al far mut i obre la vàlvula vella: 6 segons al seu costat",
+    "far": "Ves al far mut i obre la vàlvula vella: 6 segons al seu costat",
     "source": "Segueix la canonada fins a la cisterna vella i obre-li la sortida: 8 segons al seu costat",
     "decide": "Decideix què fas amb l'aigua",
     "fill": "Torna al far mut i omple el dipòsit al raig: 10 segons al costat de la vàlvula",

@@ -132,8 +132,8 @@
     "rate": "La teva valoració",
     "stars": "{n} de 5",
     "rayValue": "{km} km volant i la resta al raig: uns {water}",
-    "costShort": "No hi arribes amb el dipòsit que portes ({tank}): omple pel camí o vés pel corredor.",
-    "costShortCruise": "En creuer tota l'estona no hi arribes ({tank} al dipòsit): alterna'l, o vés pel corredor."
+    "costShort": "No hi arribes amb el dipòsit que portes ({tank}): omple pel camí o ves pel corredor.",
+    "costShortCruise": "En creuer tota l'estona no hi arribes ({tank} al dipòsit): alterna'l, o ves pel corredor."
   },
   "log": {
     "missionsDone": "{done} de {total} missions fetes",
@@ -250,11 +250,11 @@
   },
   "marks": {
     "heading": "Fites",
-    "hint": "Clica el mapa per posar-hi una fita (fins a {max}); clica-la un altre cop per treure-la. Amb «Vés-hi», el radar i el creuer t'hi porten.",
+    "hint": "Clica el mapa per posar-hi una fita (fins a {max}); clica-la un altre cop per treure-la. Amb «Ves-hi», el radar i el creuer t'hi porten.",
     "hintPad": "Amb la palanca esquerra apuntes; A posa una fita (fins a {max}) o treu la que hi ha. La creu tria la fila de sota: X hi vas (o ho deixes), Y la treus. El nom es canvia amb el teclat.",
     "default": "Fita {n}",
     "name": "Nom de la fita",
-    "go": "Vés-hi",
+    "go": "Ves-hi",
     "going": "Hi vas · deixa-ho",
     "remove": "Treu-la"
   },

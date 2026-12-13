@@ -3,7 +3,7 @@
   "tagline": "Molta aigua, poc temps i una nau que no corre.",
   "summary": "A Moll 7 ha rebentat la canonada de la reserva. Agafa la Tortuga i omple-la a la mànega de la Cantimplora, que està aparcada al punt d'espera. Després aboca l'aigua a tres dipòsits d'emergència que floten fora del moll, en l'ordre que vulguis. La Tortuga no cap a dins del moll. Plena, no passa de 35 m/s, i les bombes del moll només aguanten 180 segons. Si s'assequen abans, no hi ha paga.",
   "objectives": {
-    "fill": "Vés al punt d'espera i acobla't a la mànega de la Cantimplora: 10 segons mentre t'omple els dipòsits",
+    "fill": "Ves al punt d'espera i acobla't a la mànega de la Cantimplora: 10 segons mentre t'omple els dipòsits",
     "pour": "Aboca l'aigua als tres dipòsits de fora del moll (6 segons a cadascun, en l'ordre que vulguis) abans de 180 segons",
     "plug": "Entra pel carril de les roques passant cada anell a menys de 30 m/s, i tapa la boca del moll durant 10 segons"
   },

@@ -1,10 +1,10 @@
 {
   "title": "Els noms dels bucs",
   "tagline": "La Fira vol penjar un llum per cada nau del Cementiri.",
-  "summary": "A cada nau del Cementiri hi vivia algú. La Fira vol penjar-hi un llum amb el seu nom, però els noms s'han esborrat. Vés al cor del Cementiri i a la vora, llegeix les plaques dels bucs, i torna amb la llista. Hi ha ferrallers.",
+  "summary": "A cada nau del Cementiri hi vivia algú. La Fira vol penjar-hi un llum amb el seu nom, però els noms s'han esborrat. Ves al cor del Cementiri i a la vora, llegeix les plaques dels bucs, i torna amb la llista. Hi ha ferrallers.",
   "objectives": {
-    "first": "Vés al cor del Cementiri i llegeix la placa del buc",
-    "second": "Vés a la vora del Cementiri i llegeix l'altra placa, sense que els ferrallers et vegin",
+    "first": "Ves al cor del Cementiri i llegeix la placa del buc",
+    "second": "Ves a la vora del Cementiri i llegeix l'altra placa, sense que els ferrallers et vegin",
     "home": "Torna a la Fira i aterra a la plataforma"
   },
   "actions": {

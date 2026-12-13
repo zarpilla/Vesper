@@ -3,10 +3,10 @@
   "tagline": "On va la guarda que ronda el moll?",
   "summary": "Algunes nits, una guarda de la Kessel ronda Moll 7 i després desapareix. Des de la vora de les roques, mira-la 12 segons sense que la seva llanterna et vegi. Quan marxi, segueix amb l'escàner l'escalfor del seu motor fins on s'ha aturat, i després torna a casa.",
   "objectives": {
-    "watch": "Vés a la vora de les roques i mira la guarda 12 segons. Per acabar, cal que faci 12 segons seguits que la seva llanterna no et veu",
+    "watch": "Ves a la vora de les roques i mira la guarda 12 segons. Per acabar, cal que faci 12 segons seguits que la seva llanterna no et veu",
     "trail": "Segueix l'escalfor del seu motor amb l'escàner: on el senyal puja, ets més a prop",
     "rocks": "L'escalfor entra a les roques: segueix l'escàner fins al cor de les roques",
-    "read": "Vés a la caixa de l'altra banda de les roques i queda-t'hi al costat mentre la Vet la llegeix (10 segons)",
+    "read": "Ves a la caixa de l'altra banda de les roques i queda-t'hi al costat mentre la Vet la llegeix (10 segons)",
     "hide": "Amaga't al cor de les roques fins que faci 12 segons seguits que cap llanterna no et veu",
     "home": "Torna pels anells del carril de tornada i aterra a la plataforma 1 del Moll 7"
   },
