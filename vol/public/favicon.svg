@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- La Falzia des de dalt: casc clar, puntes taronja i cabina verda -->
+  <rect width="32" height="32" rx="6" fill="#07051a"/>
+  <g transform="translate(2.8 1.8) scale(.86) rotate(45 16 16)">
+    <path d="M13.5 27h5l-1 3h-3z" fill="#e8834f"/>
+    <path d="M16 13L30 23v3l-11-1h-6l-11 1v-3z" fill="#cfc4c8"/>
+    <path d="M30 18v8l-4.5-.4v-5.8zM2 18v8l4.5-.4v-5.8z" fill="#e8834f"/>
+    <path d="M16 1l3.5 12v14h-7V13z" fill="#f3ecee"/>
+    <path d="M16 8.5l2 4.5v5h-4v-5z" fill="#1fa587"/>
+  </g>
+</svg>
