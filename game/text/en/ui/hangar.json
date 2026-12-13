@@ -274,7 +274,8 @@
     "more": "Click to continue ▸"
   },
   "water": {
-    "tank": "Tank {tank} of {size}",
+    "tank": "Tank {tank} of {size} ({pct}%)",
+    "topUp": "You arrived with {had} ({pct}%): we added {add} here, free",
     "reserve": "Reserve {reserve}",
     "fill": "Fill the tank: {add} for {cost}",
     "fillFree": "Fill the tank: {add}, {free} free at home",

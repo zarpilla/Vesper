@@ -274,7 +274,8 @@
     "more": "Clic per continuar ▸"
   },
   "water": {
-    "tank": "Dipòsit {tank} de {size}",
+    "tank": "Dipòsit {tank} de {size} ({pct} %)",
+    "topUp": "Has arribat amb {had} ({pct} %): aquí te n'hem posat {add} de franc",
     "reserve": "Reserva {reserve}",
     "fill": "Omple el dipòsit: {add} per {cost}",
     "fillFree": "Omple el dipòsit: {add}, {free} de franc a casa",

@@ -1,5 +1,6 @@
 /** La interfície damunt del 3D: tot és HTML, així es llegeix bé a qualsevol mida i es tradueix fàcil. */
 import * as THREE from 'three';
+import { percent } from './aigua';
 import { t } from './text';
 
 /** Un temps en m:ss. */
@@ -27,6 +28,7 @@ export class Hud {
   private readonly hull = $('b-hull');
   private readonly boost = $('b-turbo');
   private readonly water = $('b-water');
+  private readonly waterPct = $('waterpct');
   private readonly waterRow = $('r-water');
   private readonly speed = $('speed');
   private readonly gas = $('gas');
@@ -115,6 +117,9 @@ export class Hud {
     if (part === null) return;
     this.water.style.width = `${part * 100}%`;
     this.water.classList.toggle('low', part <= 0.1);
+    this.waterPct.classList.toggle('low', part <= 0.1);
+    const pct = `${percent(part)}%`;
+    if (this.waterPct.textContent !== pct) this.waterPct.textContent = pct;
   }
 
   /** L'escàner: el text i com d'a prop (0–1); null l'amaga. `hot`: ja hi ets (o ja s'escolta). */

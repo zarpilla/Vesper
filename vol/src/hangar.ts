@@ -32,7 +32,7 @@ import { MAX_MARKS } from './partida';
 import { mapToWorld, setMapHover, worldToMap } from './mapa';
 import { shipModel, showCargo, wreckLook } from './ships';
 import { character, LANG, t, missionKey } from './text';
-import { burnRate, burns, buyModule, buyPaint, buyUpgrade, capacity, donate, donatedAt, donationLevel, ECONOMY, PAINTS, paintColor, shopAt, fill, fillQuote, fillFree, nextUpgrade, payOf, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf } from './aigua';
+import { burnRate, burns, buyModule, buyPaint, buyUpgrade, capacity, donate, donatedAt, donationLevel, ECONOMY, PAINTS, paintColor, shopAt, fill, fillQuote, fillFree, nextUpgrade, payOf, percent, priceAt, tankOf, tones, UPGRADES, upgradeLevel, waterOf, type TopUp } from './aigua';
 import { JOBS } from './encarrecs';
 import { corridorWay, notorietyOf } from './rutes';
 import { askOf, bidOf, boxes, buildMissing, buildsAt, builtOf, cargoLoad, COMERC, dealProblem, deliverBuild, holdOf, makes, marketOf, MATERIALS, returnLent, trade, tradeOpen, valueOf, type Deal } from './comerc';
@@ -860,13 +860,19 @@ export class Hangar {
 
   // ─── Pintar ──────────────────────────────────────────────────────────────────
 
+  /** L'aigua de franc que t'han posat en arribar (homeTopUp), o null. */
+  topUp: TopUp | null = null;
+
   /** El mèrit, l'aigua (el dipòsit de la nau i la reserva) i, si hi cap més aigua, el botó per omplir el dipòsit. */
   private renderAccount() {
     const tp = this.tp, n = activeShip(tp), box = $('hgaccount');
     const merit = el('div', 'merit', t('ui.hangar.account', { merit: tp.merit }));
-    const water = el('div', 'water', `${t('ui.hangar.water.tank', { tank: tones(tankOf(tp, n), LANG), size: tones(capacity(tp, n), LANG) })} · ${t('ui.hangar.water.reserve', { reserve: tones(waterOf(tp).reserve, LANG) })}`);
+    const water = el('div', 'water', `${t('ui.hangar.water.tank', { tank: tones(tankOf(tp, n), LANG), size: tones(capacity(tp, n), LANG), pct: percent(tankOf(tp, n) / capacity(tp, n)) })} · ${t('ui.hangar.water.reserve', { reserve: tones(waterOf(tp).reserve, LANG) })}`);
     water.title = t('ui.hangar.water.price', { price: priceAt(tp, this.station).toLocaleString(LANG) });
     box.replaceChildren(merit, water);
+    // (l'aigua de franc de l'arribada: si no es diu, sembla que el dipòsit no quadra amb el que deia en vol)
+    const up = this.topUp;
+    if (up?.ship === n.id) box.append(el('div', 'note topup', t('ui.hangar.water.topUp', { had: tones(up.had, LANG), pct: percent(up.had / capacity(tp, n)), add: tones(up.add, LANG) })));
     // (la notorietat amb la Kessel, si en tens: a les barreres t'aturen)
     const noto = notorietyOf(tp);
     if (noto > 0) box.append(el('div', 'noto', t('ui.hangar.notoriety', { n: noto })));

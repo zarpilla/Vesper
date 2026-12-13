@@ -832,7 +832,7 @@ class Game {
       rider.at = station;
       this.equipShip();
     }
-    homeTopUp(season, activeShip(season), station);
+    this.hangar.topUp = homeTopUp(season, activeShip(season), station);
     syncJobs(season, this.world.places);
     // (a la superfície, la posició no és de l'espai: es queda la d'abans)
     if (!STATIONS[station]?.surface) season.pos = [this.player.pos.x, this.player.pos.y, this.player.pos.z];

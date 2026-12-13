@@ -288,12 +288,24 @@ export function orbitFill(tp: Season, ship: { id: string; cls: string }, dt: num
 
 /**
  * El que és de franc en arribar a una estació: a casa, el dipòsit fins a `homeFree`, sempre; a les altres, també, si la
- * reserva no arriba per pagar-ho. Així ningú no es queda mai en terra (i no es deu res).
+ * reserva no arriba per pagar-ho. Així ningú no es queda mai en terra (i no es deu res). Torna amb quanta aigua has
+ * arribat i quanta se n'hi ha posat, per dir-ho a l'hangar; null, si no calia.
  */
-export function homeTopUp(tp: Season, ship: { id: string; cls: string }, station: string) {
+export function homeTopUp(tp: Season, ship: { id: string; cls: string }, station: string): TopUp | null {
   const want = capacity(tp, ship) * (station === ECONOMY.home ? homeFree() : ECONOMY.homeFree), now = tankOf(tp, ship);
-  if (now >= want) return;
-  if (station === ECONOMY.home || waterOf(tp).reserve < (want - now) * priceAt(tp, station)) setTank(tp, ship, want);
+  if (now >= want) return null;
+  if (station !== ECONOMY.home && waterOf(tp).reserve >= (want - now) * priceAt(tp, station)) return null;
+  setTank(tp, ship, want);
+  // (la resta dels valors arrodonits, perquè la suma quadri amb el dipòsit que es veu)
+  const add = round(round(want) - round(now));
+  return add > 0 ? { ship: ship.id, had: now, add } : null;
+}
+
+/** L'aigua de franc que s'ha posat en arribar a una estació (vegeu `homeTopUp`). */
+export interface TopUp {
+  ship: string;
+  had: number;
+  add: number;
 }
 
 /**
@@ -321,6 +333,9 @@ export function earn(tp: Season, v: number) {
   const w = waterOf(tp);
   w.reserve = round(w.reserve + v);
 }
+
+/** La part del dipòsit (0–1) en %, per escriure-la: només és 0 si és buit de debò. */
+export const percent = (part: number) => (part <= 0 ? 0 : Math.max(1, Math.round(part * 100)));
 
 /** Les tones, per escriure-les («3,5 t»). */
 export const tones = (v: number, lang: string) => `${round(v).toLocaleString(lang, { maximumFractionDigits: 1 })} t`;
