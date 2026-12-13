@@ -175,10 +175,12 @@ export class Hud {
       d.className = `mk ${m.cls}${r.at ? '' : ' edge'}`;
       d.style.transform = `translate(${r.x}px, ${r.y}px)`;
       const dist = Math.round(from.distanceTo(m.pos));
-      // A la vora només hi ha lloc per a la fletxa; el nom, només el del far (perquè no s'hi trepitgin).
-      const text = r.at ? t('ui.world.hud.markerDistance', { label: m.label, dist }) : m.cls === 'beacon' ? m.label : '';
+      // A la vora només hi ha lloc per a la fletxa; el nom, només el del far i el de la nau que t'espera (perquè no s'hi trepitgin).
+      const text = r.at ? t('ui.world.hud.markerDistance', { label: m.label, dist }) : m.cls === 'beacon' || m.cls === 'home' ? m.label : '';
       const span = d.lastChild as HTMLElement;
       span.textContent = text;
+      // (a la vora dreta, el nom va a l'esquerra de la marca: a l'altra banda quedaria fora de la pantalla)
+      d.classList.toggle('flip', !r.at && !!text && r.x > w - 48 - text.length * 8);
       let dy = 0;
       if (text) {
         const lw = text.length * 7 + 12;

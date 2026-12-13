@@ -27,7 +27,10 @@ canvas { display: block; width: 100%; height: 100%; }
 .mk.ally i { border-radius: 50%; transform: none; }
 .mk.beacon { color: var(--light); }
 .mk.beacon i { border-radius: 50%; transform: none; width: 20px; height: 20px; left: -10px; top: -10px; }
+.mk.home { color: #ff9a4a; }
+.mk.home i { transform: none; }
 .mk.edge span { opacity: 0.85; }
+.mk.flip span { left: auto; right: 12px; }
 .mk.edge i { width: 10px; height: 10px; left: -5px; top: -5px; }
 
 #crosshair { position: absolute; left: 0; top: 0; }

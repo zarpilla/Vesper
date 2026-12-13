@@ -1655,6 +1655,8 @@ class Game {
     this.prepareScene(m);
     this.removeBots();
     this.resetRocks();
+    // (les peces que s'hagin recollit d'un altre intent, al seu lloc: si no, la missió ja les donaria per agafades)
+    for (const g of Object.values(this.world.pieces)) g.reset();
     this.missionDef = m;
     this.missionT0 = this.now;
     this.deaths = this.rescues = this.views = this.capped = this.brokenDown = 0;
@@ -2940,9 +2942,29 @@ class Game {
     }
     $('menu').classList.add('hidden');
     $('hud').classList.remove('hidden');
+    if (place) this.cleanSlate();
     this.startMission(m, place);
     this.camera.position.copy(this.player.pos).add(new THREE.Vector3(0, 30, 80));
     if (place) this.present(m, () => {});
+  }
+
+  /**
+   * Abans de començar una missió des de l'inici (també «Torna a començar la missió» i «Torna-hi»): fora les guardes i els
+   * trets que quedaven, i la nau, sencera i a l'espai. Les onades d'una missió nova es tornen a comptar des de zero: si hi
+   * quedessin guardes d'abans, semblarien de la fase d'ara i no marxarien (`retire`).
+   */
+  private cleanSlate() {
+    this.atm.quit();
+    for (const s of this.ships.filter((x) => x.equip === 'draga')) this.removeShip(s);
+    this.weapons.clear();
+    this.control = null;
+    this.attacked = this.viewAgo = -999;
+    if (this.capsule) {
+      this.world.scene.remove(this.capsule.mesh);
+      this.capsule = null;
+      this.captured = false;
+    }
+    this.player.revive();
   }
 
   /** El que el joc sap de la partida, per a un informe: on és, què fa i amb què. */
@@ -5911,7 +5933,12 @@ class Game {
         list.push({ pos: r.pos, label: t('ui.game.markers.rock'), cls: 'target' });
         points.push({ pos: r.pos, color: '#ff9a5a' });
       }
-    for (const { ship } of this.parked) points.push({ pos: ship.pos, color: '#e67a28', shape: 'ship', label: ship.name });
+    // (mentre fuges i t'amagues no hi ha destí: la nau que t'espera es marca també a la pantalla, per saber cap on tirar)
+    const fleeing = this.completedAt === null && !going && !!findCond(this.fq, 'hidden');
+    for (const { ship } of this.parked) {
+      points.push({ pos: ship.pos, color: '#e67a28', shape: 'ship', label: ship.name });
+      if (fleeing) list.push({ pos: ship.pos, label: ship.name, cls: 'home' });
+    }
     const destination = going;
     // (si el destí és un blanc, ja hi ha la seva marca: no se n'hi posa una altra al damunt)
     if (this.entranceMark && destination) {
