@@ -213,7 +213,32 @@ function mast(): THREE.Group {
   return g;
 }
 
-const MODELS: Record<string, () => THREE.Group> = { valve, drop, blackbox, radio, beacon, yacht, drones, mast };
+/**
+ * Contenidors de glaç de la Kessel, buidats i abandonats (temporada 2, «On va el glaç»): granats, oberts, amb blocs de
+ * glaç blavós que suren al voltant. Fan uns 30 m d'un cap a l'altre.
+ */
+function icebox(): THREE.Group {
+  const g = new THREE.Group();
+  const kessel = new THREE.MeshStandardMaterial({ color: '#6e1f2a', roughness: 0.6, metalness: 0.5 });
+  const ice = new THREE.MeshStandardMaterial({ color: '#cfe8f4', roughness: 0.2, metalness: 0.05, transparent: true, opacity: 0.85 });
+  for (let k = 0; k < 4; k++) {
+    const a = k * 1.7;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(12, 5, 5), kessel);
+    box.position.set(Math.cos(a) * 8, (k - 1.5) * 3, Math.sin(a) * 8);
+    box.rotation.set(a * 0.4, a, a * 0.3);
+    g.add(box);
+  }
+  for (let k = 0; k < 9; k++) {
+    const a = k * 2.4;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.2, 1.4), ice);
+    b.position.set(Math.cos(a) * (6 + (k % 3) * 4), Math.sin(a * 1.3) * 5, Math.sin(a) * (6 + (k % 3) * 4));
+    b.rotation.set(a, a * 0.7, 0);
+    g.add(b);
+  }
+  return g;
+}
+
+const MODELS: Record<string, () => THREE.Group> = { valve, drop, blackbox, radio, beacon, yacht, drones, mast, icebox };
 
 /** Un objecte per trobar: el model, inclinat i girant a poc a poc, amb una llumeta que parpelleja. */
 export class Find {

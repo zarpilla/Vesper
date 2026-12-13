@@ -32,8 +32,16 @@
     "draga-under-guards": {"pos": [-41100, -420, 37250], "radius": 160},
     "draga-slow": {"pos": [-41342, -444, 36887], "radius": 1450},
     "draga-wide": {"pos": [-41342, -444, 36887], "radius": 900},
-    "draga-aqua-far": {"pos": [-41400, 0, 36300], "radius": 2600}
+    "draga-aqua-far": {"pos": [-41400, 0, 36300], "radius": 2600},
+    "ice-transfer": {"pos": [-38500, 1800, 33500], "radius": 200}
   },
+  "_finds": "El trasbord del glaç (temporada 2, des de «L'ombra»): lluny de les rutes, per sobre d'Aqua, on algunes gavarres passen el glaç a cargues de la Kessel. Hi patrulla un control mentre hi ha peatges (`controls`, `locks`), i hi ha el registre d'una gavarra, la primera prova del fil «On va el glaç» (game/threads/where-ice.json).",
+  "recordings": [
+    {"id": "barge-log", "pos": [-38470, 1830, 33530], "model": "blackbox", "radio": ["kessel-bl-1", "kessel-bl-2", "kessel-bl-3"], "from": "shadow"}
+  ],
+  "controls": [
+    {"id": "ice-patrol", "posts": ["ice-transfer"], "guards": 3, "from": "shadow", "until": "free-route"}
+  ],
   "_models": "El dipòsit de l'òrbita: les naus grosses, que no poden baixar al port, hi carreguen aigua (economia.json, orbitFill; tasca 1190).",
   "models": [
     {"type": "tank", "id": "aqua-tank", "after": "maw", "from": "aqua", "offset": [2750, 420, -560], "faces": "aqua"}
@@ -62,6 +70,17 @@
           "iri-lk-aqua-open"
         ]
       }
+    },
+    {
+      "id": "ice-transfer",
+      "kind": "patrol",
+      "place": "ice-transfer",
+      "warn": 900,
+      "control": "ice-patrol",
+      "from": "shadow",
+      "until": "free-route",
+      "opens": {"ship": "owl"},
+      "radio": {"near": ["vet-lk-ice-1", "iri-lk-ice-2"], "pass": ["vet-lk-ice-pass"], "open": ["iri-lk-ice-open"]}
     }
   ]
 }

@@ -1,0 +1,33 @@
+{
+  "id": "corner-toll",
+  "season": "corner",
+  "number": 0,
+  "corner": {
+    "module": "fast-shield",
+    "gold": 38
+  },
+  "start": {
+    "place": "corner-toll",
+    "facing": "corner-toll-start"
+  },
+  "ship": {
+    "level": 1
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "corner-toll",
+  "phases": [
+    {
+      "id": "rings",
+      "rings": "corner-toll",
+      "doneWhen": {
+        "rings": "corner-toll"
+      }
+    }
+  ],
+  "onEnd": []
+}

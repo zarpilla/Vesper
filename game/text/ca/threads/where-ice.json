@@ -1,0 +1,25 @@
+{
+  "title": "On va el glaç",
+  "proofs": {
+    "barge": {
+      "entry": "El registre d'una gavarra de la Draga: el glaç d'Aqua es passa a carguers de la Kessel en un trasbord amagat, per sobre d'Aqua, i se'n va a les granges de Terra-2.",
+      "hint": "Les gavarres de la Draga no sempre van al corredor. Per sobre d'Aqua, lluny de les rutes, hi ha patrulles: alguna cosa hi guarden."
+    },
+    "crates": {
+      "entry": "Contenidors de glaç buits, de la Kessel, a la banda de Terra-2 del peatge d'Aqua. Una etiqueta: «Granges de Terra-2. Pagat en gra».",
+      "hint": "El glaç acaba a Terra-2. Mira a la banda de Terra-2 del peatge d'Aqua: la Kessel hi deixa el que ja no li serveix."
+    },
+    "tariff": {
+      "entry": "La balisa de la tarifa, a l'arribada de la Fira: el gra de Terra-2 que va cap a Aqua paga el delme al peatge, i el glaç que va cap a Terra-2, no.",
+      "hint": "A l'arribada de la Fira, la Kessel hi té una balisa que canta les tarifes del peatge."
+    }
+  },
+  "count": "{n} de {total} proves",
+  "done": "Resolt: Aqua paga dues vegades el seu mar. I tens una bodega de més (posa-la a la nau, a l'hangar).",
+  "radio": {
+    "iri-wi-1": "Ja ho tenim, {callsign}. La Kessel draga el glaç del mar d'Aqua i el ven a les granges de Terra-2. Les granges el paguen en gra.",
+    "vet-wi-2": "I el gra que va a Aqua passa pel peatge i hi deixa el delme. Aqua paga el seu mar dues vegades: quan l'hi treuen i quan en vol beure.",
+    "iri-wi-3": "Doncs comerç a l'antiga: sal i vidre d'Aqua per gra de Terra-2, per la ruta franca. Sense trasbord i sense delme.",
+    "vet-wi-4": "I per portar-hi més caixes, t'he trobat una bodega de més. És a l'inventari."
+  }
+}

@@ -4,5 +4,22 @@
     "comptadoria-wide": {"pos": [2600, 1800, -8000], "radius": 900},
     "comptadoria-interceptors": {"pos": [2752, 1900, -6207], "radius": 160}
   },
-  "models": [{"type": "counting", "id": "comptadoria", "after": "maw", "pos": [2600, 1800, -8000], "faces": [0, 1500, 0]}]
+  "models": [{"type": "counting", "id": "comptadoria", "after": "maw", "pos": [2600, 1800, -8000], "faces": [0, 1500, 0]}],
+  "_recordings": "Davant de la boca, dins de la zona del pany: la ràdio de servei de la Comptadoria, l'última prova del fil «La guerra de preus» (game/threads/price-war.json).",
+  "recordings": [
+    {"id": "counting-ledger", "pos": [2350, 1880, -7480], "model": "radio", "radio": ["kessel-cl-1", "kessel-cl-2", "kessel-cl-3"], "from": "maw"}
+  ],
+  "_locks": "El pany (vegeu vol/src/panys.ts): si t'hi acostes, la Kessel et pren la nau, tret que hi vagis amb una de les seves (el Martell o el Trencalòs). Després d'«El ventre», la Comptadoria és buida i ja no vigila ningú.",
+  "locks": [
+    {
+      "id": "comptadoria",
+      "kind": "capture",
+      "place": "comptadoria-wide",
+      "radius": 700,
+      "warn": 1250,
+      "from": "maw",
+      "opens": {"ship": ["hammer", "lammergeier"], "done": "belly"},
+      "radio": {"near": ["vet-lk-comptadoria-1", "iri-lk-comptadoria-2"], "pass": ["vet-lk-comptadoria-pass"], "open": ["iri-lk-comptadoria-open"]}
+    }
+  ]
 }

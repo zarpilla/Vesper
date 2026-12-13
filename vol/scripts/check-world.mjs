@@ -127,6 +127,18 @@ for (const id of system.zones) {
   }
 }
 
+// Les troballes, els racons i els controls de la temporada 2 que no hi són fins a una missió (`from`), o fins que se'n fa
+// una altra (`until`, els controls).
+{
+  const missionIds = new Set(jsons('missions').map(([id]) => id));
+  for (const id of system.zones) {
+    const z = zoneFiles.get(id);
+    if (!z) continue;
+    for (const x of [...(z.recordings ?? []), ...(z.sights ?? []), ...(z.corners ?? []), ...(z.controls ?? [])])
+      for (const k of ['from', 'until']) if (x[k] && !missionIds.has(x[k])) fail(`world/${id}.json`, `«${x.id}»: ${k}: la missió no hi és: ${x[k]}`);
+  }
+}
+
 // ─── Els fils del quadern ────────────────────────────────────────────────────
 
 const recordingIds = new Set(system.zones.flatMap((id) => (zoneFiles.get(id)?.recordings ?? []).map((r) => r.id)));
@@ -138,9 +150,9 @@ const moduleIds = new Set(Object.keys(read('fleet.json').modules));
   const missionIds = new Set(jsons('missions').map(([id]) => id));
   for (const [where, l] of lockChecks) {
     const what = `el pany «${l.id}»`;
-    if (l.opens?.ship && !fleetShips.has(l.opens.ship)) fail(where, `${what}: la nau no és a fleet.json: ${l.opens.ship}`);
+    for (const ship of [l.opens?.ship ?? []].flat()) if (!fleetShips.has(ship)) fail(where, `${what}: la nau no és a fleet.json: ${ship}`);
     if (l.opens?.module && !moduleIds.has(l.opens.module)) fail(where, `${what}: el mòdul no és a fleet.json: ${l.opens.module}`);
-    for (const k of ['done', 'from', 'after']) {
+    for (const k of ['done', 'from', 'after', 'until']) {
       const m = k === 'done' ? l.opens?.done : l[k];
       if (m && !missionIds.has(m)) fail(where, `${what}: la missió no hi és: ${m}`);
     }

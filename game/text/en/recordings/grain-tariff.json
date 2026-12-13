@@ -1,0 +1,8 @@
+{
+  "title": "The Aqua toll tariff",
+  "radio": {
+    "toll-gt-1": "Aqua toll, Kessel Corp. All cargo pays the tithe at the barrier, in crates of the same cargo.",
+    "toll-gt-2": "Terra-2 grain bound for Aqua: the tithe is collected in grain. Kessel Corp. resells it at Aqua port at the day's price.",
+    "toll-gt-3": "Ice bound for Terra-2: exempt. Kessel Corp. thanks you for your understanding."
+  }
+}

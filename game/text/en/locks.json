@@ -131,5 +131,48 @@
     "radio": {
       "vet-lk-gl-1": "A lighthouse, here in the middle? It won't light. It's missing bits… and there are bits everywhere here."
     }
+  },
+  "comptadoria": {
+    "name": "The Counting House",
+    "why": "It's the Kessel station where the tolls end up. Get close in a Guild ship and they stop you and take your ship.",
+    "how": "In a Kessel ship (the Hammer, from the Fair, or the Lammergeier) they take you for one of theirs. Otherwise, wait: after “The Belly”, there'll be nothing left to guard.",
+    "prompt": "The Counting House · get closer and Kessel takes your ship",
+    "passPrompt": "The Counting House · in a Kessel ship, they take you for one of theirs",
+    "capture": "Kessel has seen you · leave the Counting House or they'll take your ship · {s}",
+    "open": "The Counting House is empty: without the Treasurer, there's nothing to guard. You can get close.",
+    "radio": {
+      "vet-lk-comptadoria-1": "That maroon thing is the Counting House. If we go in with this ship, we don't come out with this ship.",
+      "iri-lk-comptadoria-2": "In one of their ships, the Hammer or the Lammergeier, they'd take us for locals. In this one, we turn round.",
+      "kessel-lk-comptadoria": "Guild vessel: you are inside the Counting House zone. Cut your engines. Your vessel now belongs to Kessel. Thank you for your cooperation.",
+      "vet-lk-comptadoria-pass": "In this ship we're locals. Nice and slow, and don't look anyone in the eye.",
+      "iri-lk-comptadoria-open": "Without the Treasurer, the Counting House isn't guarding anything. We can get close now, if we have any business there."
+    }
+  },
+  "ice-transfer": {
+    "name": "The ice transfer point",
+    "state": "Guarded",
+    "why": "Above Aqua, far from the routes, Kessel moves the ice from the barges into their freighters. There are patrols with lanterns: if they see you, they hunt you; if they destroy you, they take your ship.",
+    "how": "In the Owl (matte and dark) the lanterns barely see you. In any other ship, go slow and keep your distance; if they see you, run for a station. As long as there are tolls, they'll be there.",
+    "prompt": "The transfer point · patrols with lanterns: don't get caught in the beam",
+    "passPrompt": "The transfer point · in the Owl, the lanterns barely see you",
+    "open": "The transfer point is empty: with no tolls, hiding the ice isn't worth Kessel's while any more.",
+    "radio": {
+      "vet-lk-ice-1": "Lanterns, up here? There's no route here. If they're guarding it, they're hiding something.",
+      "iri-lk-ice-2": "Don't get caught in the beam, {callsign}. In the Owl we'd tiptoe through.",
+      "vet-lk-ice-pass": "In the Owl they can't even see us. Have a look at what they're moving, and home we go.",
+      "iri-lk-ice-open": "Nobody's at the Aqua transfer point any more. With no tolls, hiding the ice doesn't pay."
+    }
+  },
+  "corner-toll": {
+    "name": "The toll towers",
+    "why": "The customs officers at the Aqua toll won't let anyone fly around the towers: only Kessel ships.",
+    "how": "In a Kessel ship they take you for one of theirs: the Hammer (at the Fair, after “A Very Big Hull”) or the Lammergeier.",
+    "prompt": "Customs won't let you fly around the towers · in a Kessel ship, they will",
+    "open": "With no tolls, the towers belong to anyone who wants to fly there. The nook is open.",
+    "radio": {
+      "vet-lk-ctoll-1": "A nook between the toll towers? In this ship, customs would pull us over before the second ring.",
+      "iri-lk-ctoll-2": "In the Hammer or the Lammergeier, though, they'd think we were theirs, doing the rounds.",
+      "vet-lk-ctoll-pass": "In this ship, we're the rounds. Go on, nobody's going to ask us anything."
+    }
   }
 }

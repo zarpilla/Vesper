@@ -44,8 +44,16 @@ export interface LockJ {
   control?: string;
   /** Només és pany després d'aquesta missió (abans, la Kessel no vigila). */
   from?: string;
-  /** Què l'obre: pilotar una nau, portar un mòdul a la nau (o un del mateix tipus), o haver fet una missió. */
-  opens: { ship?: string; module?: string; done?: string };
+  /**
+   * I fins a aquesta: després, la Kessel ja no hi és i el pany és obert per sempre (temporada 2: els que només hi són
+   * mentre hi ha peatges, fins a «La ruta franca»).
+   */
+  until?: string;
+  /**
+   * Què l'obre: pilotar una nau (o una de la llista: la Comptadoria, qualsevol nau de la Kessel), portar un mòdul a la
+   * nau (o un del mateix tipus), o haver fet una missió.
+   */
+  opens: { ship?: string | string[]; module?: string; done?: string };
   /** Després d'aquesta missió, el «com s'obre» del quadern és un altre (`locks.<id>.howAfter`). */
   after?: string;
   /** Després d'aquesta missió, els textos que en tenen variant `…End` diuen aquesta (la Kessel ja se n'ha anat). */
@@ -73,8 +81,8 @@ export function missionGoes(l: LockJ, m: Mission): boolean {
   return mentions(m, ZONE_PLACES.get(l.id) ?? new Set());
 }
 
-/** Si la Kessel ja hi vigila (o el pany ja hi és). */
-export const lockActive = (l: LockJ, s: Season) => !l.from || s.done.includes(l.from);
+/** Si la Kessel ja hi vigila (o el pany ja hi és), i encara hi vigila (`until`). */
+export const lockActive = (l: LockJ, s: Season) => (!l.from || s.done.includes(l.from)) && (!l.until || !s.done.includes(l.until));
 
 /** El mòdul que obre el pany, o un del mateix tipus. */
 const opensWith = (l: LockJ, m: string) => !!l.opens.module && (m === l.opens.module || (!!MODULES[m] && MODULES[m]!.type === MODULES[l.opens.module]?.type));
@@ -83,12 +91,13 @@ const opensWith = (l: LockJ, m: string) => !!l.opens.module && (m === l.opens.mo
 export function passes(l: LockJ, s: Season): boolean {
   if (l.opens.done && s.done.includes(l.opens.done)) return true;
   const a = activeShip(s);
-  if (l.opens.ship && a.cls === l.opens.ship) return true;
+  if (l.opens.ship && [l.opens.ship].flat().includes(a.cls)) return true;
   return !!l.opens.module && a.modules.some((m) => opensWith(l, m));
 }
 
 /** Si s'ha obert per sempre: la missió feta, o el mòdul a la flota o a l'inventari (encara que no el portis). */
 export function opened(l: LockJ, s: Season): boolean {
+  if (l.until && s.done.includes(l.until)) return true;
   if (l.opens.done) return s.done.includes(l.opens.done);
   if (l.opens.module) return [...s.modules, ...s.fleet.flatMap((n) => n.modules)].some((m) => opensWith(l, m));
   return false;
@@ -262,7 +271,8 @@ export class Locks {
       this.h.say([`kessel-lk-${l.id}`], true);
     }
     this.danger.set(l.id, k);
-    if (k < CAPTURE_S) return t('ui.game.lock.capture', { s: Math.ceil(CAPTURE_S - k) });
+    // (el compte enrere diu d'on has de sortir: la Draga, o el del pany, `locks.<id>.capture`)
+    if (k < CAPTURE_S) return t(has(`locks.${l.id}.capture`) ? `locks.${l.id}.capture` : 'ui.game.lock.capture', { s: Math.ceil(CAPTURE_S - k) });
     this.danger.delete(l.id);
     this.h.capture();
     return null;
@@ -288,7 +298,7 @@ export class Locks {
   blocked(kind: 'lighthouse' | 'corner', id: string): string | null {
     const s = this.s();
     const l = LOCKS.find((x) => x.kind === 'ship' && x[kind] === id);
-    if (!l) return null;
+    if (!l || !lockActive(l, s)) return null;
     this.seen(l);
     if (passes(l, s)) {
       this.sayOnce(l, 'pass');

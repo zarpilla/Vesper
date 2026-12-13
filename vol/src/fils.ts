@@ -12,6 +12,7 @@
 import type { Season } from './partida';
 import type { State } from './converses';
 import { shown } from './descobertes';
+import { newModule } from './flota';
 
 export interface Proof {
   id: string;
@@ -50,7 +51,8 @@ export function solveThreads(tp: Season): Thread[] {
   const out = THREADS.filter((th) => !threadSolved(tp, th) && threadOpen(tp, th) && threadProofs(th).every((p) => proofFound(tp, p)));
   for (const th of out) {
     (tp.threads ??= []).push(th.id);
-    if (th.reward?.module) tp.modules.push(th.reward.module);
+    // (si ja el tens, un altre del mateix tipus, com els racons i els objectius)
+    if (th.reward?.module) tp.modules.push(newModule(tp, th.reward.module));
   }
   return out;
 }

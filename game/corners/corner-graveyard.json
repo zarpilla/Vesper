@@ -1,0 +1,33 @@
+{
+  "id": "corner-graveyard",
+  "season": "corner",
+  "number": 0,
+  "corner": {
+    "module": "tuned-engine",
+    "gold": 63
+  },
+  "start": {
+    "place": "corner-graveyard",
+    "facing": "corner-graveyard-start"
+  },
+  "ship": {
+    "level": 1
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "corner-graveyard",
+  "phases": [
+    {
+      "id": "rings",
+      "rings": "corner-graveyard",
+      "doneWhen": {
+        "rings": "corner-graveyard"
+      }
+    }
+  ],
+  "onEnd": []
+}

@@ -1,0 +1,29 @@
+{
+  "title": "The Price War",
+  "proofs": {
+    "tanker": {
+      "entry": "Ramon's log, in an old Guild tanker in the Graveyard: Kessel sold water for less than it cost to haul it, until the Guild couldn't take any more.",
+      "hint": "In the Graveyard, to the west, there's a Guild tanker whose black box is still on."
+    },
+    "panel": {
+      "entry": "The price beacon at the Graveyard entrance: “Kessel water, half price. For ever.” And later, once the Guild was gone, three times the price.",
+      "hint": "At the Graveyard entrance, on the Rust side, there's still a Kessel beacon reading out prices."
+    },
+    "hulk": {
+      "entry": "A Kessel tanker, dead in the Graveyard too, full of water nobody ever sold. Kessel lost money there on purpose.",
+      "hint": "Not every dead ship in the Graveyard belongs to the Guild. Look down low, towards the Fair side."
+    },
+    "ledger": {
+      "entry": "The Counting House service radio: the tolls work like the price war. First, cheap enough that nobody looks for another way; then, everything.",
+      "hint": "Kessel writes everything down at the Counting House, near Helix. There's a service radio by the mouth; but get close and they take your ship, unless it's one of theirs."
+    }
+  },
+  "count": "{n} of {total} clues",
+  "done": "Solved: Kessel had done it all before, with water. And you have a double hull, made of old Guild plating (fit it to your ship, in the hangar).",
+  "radio": {
+    "iri-pw-1": "The Guild didn't lose the price war through bad luck, {callsign}. Kessel sold water for less than it cost, until we couldn't haul a single drop more.",
+    "vet-pw-2": "And once nobody else was left, three times the price. These dead ships were ours. Kessel left theirs here: cheaper than bringing them home.",
+    "iri-pw-3": "The tolls are the same game. That's why the free route has to last: if it's the only way again, the price will go back up.",
+    "vet-pw-4": "I've made you a double hull out of plating from a Guild tanker. Let all this be good for something. It's in the inventory."
+  }
+}

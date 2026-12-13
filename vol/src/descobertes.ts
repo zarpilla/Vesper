@@ -10,7 +10,8 @@
  *     d'un fil (vegeu fils.ts).
  *   - Fars (`lighthouses`): vegeu fars.ts.
  * Les gravacions i les coses vistes poden dependre del que s'ha triat (`when`, valors de l'estat: p. ex. què vas fer
- * d'en Sis); si no hi lliga, no hi són.
+ * d'en Sis); si no hi lliga, no hi són. I, com els fars, les gravacions, les coses vistes, els racons i els controls de
+ * la temporada 2 no hi són fins a una missió (`from`: abans, aquell lloc encara és buit; vegeu `reached`).
  * I el mapa: el que l'escàner ha captat de passada (a menys de `SENSE` metres) i encara no saps què és, hi surt com a
  * «?» (`Season.sensed`); dins la zona d'un far encès, tot el que no has trobat.
  */
@@ -27,9 +28,9 @@ import type { State } from './converses';
 type V3 = [number, number, number];
 interface ZoneFinds {
   drops?: { id: string; pos: V3 }[];
-  recordings?: { id: string; pos: V3; model: string; radio: string[]; when?: State }[];
-  corners?: { id: string; place: string }[];
-  sights?: { id: string; pos: V3; model: string; radius: number; when?: State }[];
+  recordings?: { id: string; pos: V3; model: string; radio: string[]; when?: State; from?: string }[];
+  corners?: { id: string; place: string; from?: string }[];
+  sights?: { id: string; pos: V3; model: string; radius: number; when?: State; from?: string }[];
   lighthouses?: LighthouseJ[];
   controls?: ControlJ[];
   storms?: StormJ[];
@@ -58,6 +59,9 @@ export interface ControlJ {
   guards: number;
   /** Després d'una missió, menys guardes (l'escull de la Gris, després d'«El pas»: tasca 1112). */
   fewer?: { after: string; guards: number };
+  /** Només hi és després de `from` i fins a `until` (el trasbord del glaç d'Aqua: mentre hi ha peatges). */
+  from?: string;
+  until?: string;
 }
 
 /** Una tempesta de pols: cada `every` segons, durant `lasts`, al lloc `place`. Hi tapa la vista i l'escàner. */
@@ -96,7 +100,7 @@ export const SIGHTS = ZONES.flatMap((z) => z.sights ?? []);
 export const CONTROLS = ZONES.flatMap((z) => z.controls ?? []);
 /** Totes les gotes i gravacions, les de l'espai i les de les superfícies (per comptar-les al quadern). */
 export const ALL_DROPS: { id: string }[] = [...DROPS, ...Object.values(SURFACE_FINDS).flatMap((f) => f.drops ?? [])];
-export const ALL_RECORDINGS: { id: string; radio: string[]; when?: State }[] = [...RECORDINGS, ...Object.values(SURFACE_FINDS).flatMap((f) => f.recordings ?? [])];
+export const ALL_RECORDINGS: { id: string; radio: string[]; when?: State; from?: string }[] = [...RECORDINGS, ...Object.values(SURFACE_FINDS).flatMap((f) => f.recordings ?? [])];
 export const STORMS = ZONES.flatMap((z) => z.storms ?? []);
 export const WRECKS = ZONES.flatMap((z) => z.wrecks ?? []);
 /** Totes les naus avariades, les de l'espai i les de les superfícies (per comptar-les al quadern). */
@@ -109,7 +113,11 @@ export const useState = (s: State) => void (STATE = s);
 /** Si una troballa (o una prova d'un fil) hi és, segons el que s'ha triat. */
 export const shown = (x: { when?: State }) => !x.when || Object.entries(x.when).every(([k, v]) => STATE[k] === v);
 
-/** On és ara un control: un dels seus llocs, que canvia a cada missió feta. */
+/** Si una troballa (o un racó, o un control) ja hi és: la missió de `from`, feta. */
+export const reached = (x: { from?: string }, tp: Season) => !x.from || tp.done.includes(x.from);
+/** Si un control vigila ara (entre `from` i `until`). */
+export const controlOn = (c: ControlJ, tp: Season) => reached(c, tp) && (!c.until || !tp.done.includes(c.until));
+
 /**
  * On és ara un control: canvia a cada missió feta; però si un objectiu obert demana escoltar un dels seus llocs, hi és
  * (tasca 1123: «Els que es van quedar»).
@@ -123,7 +131,7 @@ export const controlGuards = (c: ControlJ, tp: Season) => (c.fewer && tp.done.in
 /** Si una tempesta bufa ara (segons el rellotge del joc). */
 export const stormOn = (s: StormJ, now: number) => (now + (s.offset ?? 0)) % s.every < s.lasts;
 export const LIGHTHOUSES = ZONES.flatMap((z) => z.lighthouses ?? []);
-export const CORNER_SPOTS = ZONES.flatMap((z) => z.corners ?? []).map((c) => ({ ...c, mission: CORNERS.find((m) => m.id === c.id)! })).filter((c) => c.mission) as { id: string; place: string; mission: Mission }[];
+export const CORNER_SPOTS = ZONES.flatMap((z) => z.corners ?? []).map((c) => ({ ...c, mission: CORNERS.find((m) => m.id === c.id)! })).filter((c) => c.mission) as { id: string; place: string; from?: string; mission: Mission }[];
 
 /** Fins on capta l'escàner de passada (en metres): les coses petites, i els fars apagats. */
 export const SENSE = 420;

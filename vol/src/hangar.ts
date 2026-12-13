@@ -38,7 +38,7 @@ import { corridorWay, notorietyOf } from './rutes';
 import { askOf, bidOf, boxes, buildMissing, buildsAt, builtOf, cargoLoad, COMERC, dealProblem, deliverBuild, holdOf, makes, marketOf, MATERIALS, returnLent, trade, tradeOpen, valueOf, type Deal } from './comerc';
 import { activeObjectives, followed, needDone, needStep, needTitle, objectiveStep, objectiveTitle, peopleAt, progress, stateOf } from './objectius';
 import { THREADS, proofFound, proofsFound, threadProofs, threadSolved } from './fils';
-import { ALL_DROPS, ALL_RECORDINGS, ALL_WRECKS, CORNER_SPOTS, DROPS_PER_PATCH, dropsFound, dropsLeft, shown, wrecksFound } from './descobertes';
+import { ALL_DROPS, ALL_RECORDINGS, ALL_WRECKS, CORNER_SPOTS, DROPS_PER_PATCH, dropsFound, dropsLeft, reached, shown, wrecksFound } from './descobertes';
 import type { Person } from './objectius';
 import { Person as Figure, SPOTS } from './persones';
 
@@ -471,7 +471,7 @@ export function renderNotebook(box: HTMLElement, tp: Season, changed: () => void
   }
   const heard = ALL_RECORDINGS.filter((r) => tp.recordings?.includes(r.id));
   renderLocks(box, tp);
-  box.append(el('h4', '', t('ui.notebook.recordings', { n: heard.length, total: ALL_RECORDINGS.filter(shown).length })));
+  box.append(el('h4', '', t('ui.notebook.recordings', { n: heard.length, total: ALL_RECORDINGS.filter((r) => shown(r) && reached(r, tp)).length })));
   if (!heard.length) box.append(el('p', 'hgempty', t('ui.notebook.noRecordings')));
   else {
     const ul = el('ul', 'hgneeds hglist2');

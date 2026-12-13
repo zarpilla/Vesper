@@ -1,0 +1,30 @@
+{
+  "id": "price-war",
+  "proofs": [
+    {
+      "id": "tanker",
+      "recording": "guild-tanker"
+    },
+    {
+      "id": "panel",
+      "recording": "price-panel"
+    },
+    {
+      "id": "hulk",
+      "sight": "kessel-hulk"
+    },
+    {
+      "id": "ledger",
+      "recording": "counting-ledger"
+    }
+  ],
+  "conclusion": [
+    "iri-pw-1",
+    "vet-pw-2",
+    "iri-pw-3",
+    "vet-pw-4"
+  ],
+  "reward": {
+    "module": "double-hull"
+  }
+}

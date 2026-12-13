@@ -1,0 +1,27 @@
+{
+  "id": "where-ice",
+  "after": "shadow",
+  "proofs": [
+    {
+      "id": "barge",
+      "recording": "barge-log"
+    },
+    {
+      "id": "crates",
+      "sight": "ice-crates"
+    },
+    {
+      "id": "tariff",
+      "recording": "grain-tariff"
+    }
+  ],
+  "conclusion": [
+    "iri-wi-1",
+    "vet-wi-2",
+    "iri-wi-3",
+    "vet-wi-4"
+  ],
+  "reward": {
+    "module": "extra-hold"
+  }
+}

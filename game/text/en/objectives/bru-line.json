@@ -1,0 +1,53 @@
+{
+  "title": "Bru's Line",
+  "listening": "Listening to the toll · {s} of {total} s",
+  "meet": "Go to the Fair to find Bru",
+  "back": "Go back to the Fair: Bru is waiting",
+  "needs": {
+    "marker": {
+      "title": "The old free-route beacon",
+      "hint": "In the Haze, halfway between the Fair and Aqua. The area is on the map; once there, use the scanner (if the haze lets it).",
+      "carry": "It's on board. Take it to Bru, at the Fair."
+    },
+    "port": {
+      "title": "Talk to Aqua port",
+      "hint": "Go down to Aqua and land at the port."
+    },
+    "toll": {
+      "title": "Listen to the Aqua toll radio",
+      "hint": "At the Aqua toll, off to one side of the barrier. Stay a few hundred metres away, slowly, for 25 seconds."
+    }
+  },
+  "talks": {
+    "open": [
+      "Have you noticed everyone wants to go to Aqua now? Well, I want to go every week. With the Mules, along the free route, without leaving a single crate at the toll.",
+      "A line, like in the old days: one Mule a week, seeds and spare parts out there and salt back here. But I'm missing three things.",
+      "The old route beacon. The Guild had one in the Haze, so nobody got lost there. If it's still there, bring it to me and I'll light it up again.",
+      "Aqua port has to say yes, that they'll take the Mules. Go down and talk to them.",
+      "And when the toll patrols go by. Listen to their radio for a while, from a distance: a Mule is no Owl."
+    ],
+    "wait": [
+      "We're still missing something. It's in your notebook."
+    ],
+    "bring-marker": [
+      "That's the one! It's still blinking, look. The old Guild built things to last.",
+      "I'll put it back in the Haze, and let it guide the Mules."
+    ],
+    "done": [
+      "The beacon, the port and the patrols. I've got my line!",
+      "The first Mule leaves on Monday. Here: a bit of water, and a strong cable, because sometimes a Mule needs a tow.",
+      "Bru's Line: done."
+    ],
+    "port-done": [
+      "Mules from the Fair, every week? Nobody but Kessel has come down here in years.",
+      "Tell Bru yes. We'll take her Mules; they should bring seeds and spare parts, we've got salt and glass to pay for them.",
+      "And they shouldn't go through the toll. Whatever comes that way arrives one crate short."
+    ]
+  },
+  "radio": {
+    "toll-bl-1": "Aqua toll on the rounds. Shift change at six. The barrier's unmanned until half past.",
+    "gb-bl-2": "Half an hour with nobody on the barrier? What if someone comes through?",
+    "toll-bl-3": "Nobody comes through the corridor without paying. And outside it, who'd waste their time? Six o'clock shift, confirmed.",
+    "iri-bl-remind": "{callsign}, Bru is still waiting for what she needs for her line. It's in your notebook."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "La línia de la Bru",
+  "listening": "Escoltant el peatge · {s} de {total} s",
+  "meet": "Vés a la Fira a trobar la Bru",
+  "back": "Torna a la Fira: la Bru t'espera",
+  "needs": {
+    "marker": {
+      "title": "La balisa vella de la ruta franca",
+      "hint": "A la Boira, a mig camí de la Fira i Aqua. Al mapa hi ha la zona; allà, fes servir l'escàner (si la boira el deixa).",
+      "carry": "La portes a bord. Porta-la a la Bru, a la Fira."
+    },
+    "port": {
+      "title": "Parla amb el port d'Aqua",
+      "hint": "Baixa a Aqua i aterra al port."
+    },
+    "toll": {
+      "title": "Escolta la ràdio del peatge d'Aqua",
+      "hint": "Al peatge d'Aqua, a un costat de la barrera. Queda't a uns centenars de metres, a poc a poc, 25 segons."
+    }
+  },
+  "talks": {
+    "open": [
+      "Has vist que ara tothom vol anar a Aqua? Doncs jo hi vull anar cada setmana. Amb les Mules, per la ruta franca, i sense deixar ni una caixa al peatge.",
+      "Una línia, com les d'abans: una Mula cada setmana, amb llavors i recanvis cap allà i sal cap aquí. Però em falten tres coses.",
+      "La balisa vella de la ruta. La Confraria en tenia una a la Boira, perquè ningú no s'hi perdés. Si encara hi és, porta-me-la, que la tornaré a encendre.",
+      "Que el port d'Aqua ens digui que sí, que ens rebrà les Mules. Baixa-hi i parla-hi.",
+      "I quan passen les patrulles del peatge. Escolta la seva ràdio una estona, de lluny, que una Mula no és pas el Mussol."
+    ],
+    "wait": [
+      "Encara ens falta alguna cosa. Ho tens al quadern."
+    ],
+    "bring-marker": [
+      "Aquesta és! Encara fa pampallugues, mira. La Confraria vella feia les coses per durar.",
+      "La tornaré a posar a la Boira, i que hi guiï les Mules."
+    ],
+    "done": [
+      "La balisa, el port i les patrulles. Ja tinc la línia!",
+      "La primera Mula surt dilluns. Té: una mica d'aigua, i un cable fort, que de vegades una Mula s'ha d'estirar.",
+      "La línia de la Bru: fet."
+    ],
+    "port-done": [
+      "Mules de la Fira, cada setmana? Aquí fa anys que només hi baixa la Kessel.",
+      "Digues a la Bru que sí. Li rebrem les Mules; que portin llavors i recanvis, que aquí tenim sal i vidre per pagar-los.",
+      "I que no passin pel peatge. El que arriba d'allà, arriba amb una caixa de menys."
+    ]
+  },
+  "radio": {
+    "toll-bl-1": "Peatge d'Aqua a ronda. Canvi de torn a les sis. La barrera queda sola fins a dos quarts de set.",
+    "gb-bl-2": "Mitja hora sense ningú a la barrera? I si passa algú?",
+    "toll-bl-3": "Pel corredor no passa ningú sense pagar. I per fora, qui hi vol perdre el temps? Torn de les sis, confirmat.",
+    "iri-bl-remind": "{callsign}, la Bru encara espera el que li falta per a la seva línia. Ho tens al quadern."
+  }
+}

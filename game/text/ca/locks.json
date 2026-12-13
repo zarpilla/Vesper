@@ -131,5 +131,48 @@
     "radio": {
       "vet-lk-gl-1": "Un far, aquí al mig? No s'encén. Li falten trossos… i aquí n'hi ha a grapats, de trossos."
     }
+  },
+  "comptadoria": {
+    "name": "La Comptadoria",
+    "why": "És l'estació de la Kessel on van a parar els peatges. Si t'hi acostes amb una nau de la Confraria, t'aturen i et prenen la nau.",
+    "how": "Amb una nau de la Kessel (el Martell, de la Fira, o el Trencalòs) et prenen per una de les seves. Si no, espera: després d'«El ventre», ja no hi haurà res a guardar.",
+    "prompt": "La Comptadoria · si t'hi acostes, la Kessel et pren la nau",
+    "passPrompt": "La Comptadoria · amb una nau de la Kessel, et prenen per una de les seves",
+    "capture": "La Kessel t'ha vist · surt de la Comptadoria o et prendran la nau · {s}",
+    "open": "La Comptadoria és buida: sense el Tresorer, no hi ha res a guardar. T'hi pots acostar.",
+    "radio": {
+      "vet-lk-comptadoria-1": "Allò granat és la Comptadoria. Si hi entrem amb aquesta nau, no en sortim amb aquesta nau.",
+      "iri-lk-comptadoria-2": "Amb una nau seva, el Martell o el Trencalòs, ens prendrien per uns de casa. Amb aquesta, mitja volta.",
+      "kessel-lk-comptadoria": "Nau de la Confraria: és dins la zona de la Comptadoria. Aturi els motors. La seva nau passa a ser propietat de la Kessel. Gràcies per la col·laboració.",
+      "vet-lk-comptadoria-pass": "Amb aquesta nau som de casa. A poc a poc, i no miris ningú als ulls.",
+      "iri-lk-comptadoria-open": "Sense el Tresorer, la Comptadoria ja no guarda res. Ja ens hi podem acostar, si hi tenim res a fer."
+    }
+  },
+  "ice-transfer": {
+    "name": "El trasbord del glaç",
+    "state": "Vigilat",
+    "why": "Per sobre d'Aqua, lluny de les rutes, la Kessel hi passa el glaç de les gavarres als seus carguers. Hi ha patrulles amb llanterna: si et veuen, et cacen; si et destrueixen, et prenen la nau.",
+    "how": "Amb el Mussol (mat i fosc) les llanternes gairebé no et veuen. Amb una altra nau, a poc a poc i de lluny; si et veuen, fuig cap a una estació. Mentre hi hagi peatges, hi seran.",
+    "prompt": "El trasbord · patrulles amb llanterna: que no t'enfoquin",
+    "passPrompt": "El trasbord · amb el Mussol, les llanternes gairebé no et veuen",
+    "open": "El trasbord és buit: sense peatges, a la Kessel ja no li surt a compte amagar el glaç.",
+    "radio": {
+      "vet-lk-ice-1": "Llanternes, aquí dalt? Si no hi passa cap ruta. Si ho vigilen, és que hi amaguen alguna cosa.",
+      "iri-lk-ice-2": "Que no t'enfoquin, {callsign}. Amb el Mussol hi passaríem de puntetes.",
+      "vet-lk-ice-pass": "Amb el Mussol, ni ens veuen. Mira què hi passen, i cap a casa.",
+      "iri-lk-ice-open": "Ja no hi ha ningú al trasbord d'Aqua. Sense peatges, el glaç ja no surt a compte d'amagar-lo."
+    }
+  },
+  "corner-toll": {
+    "name": "Les torres del peatge",
+    "why": "Els duaners del peatge d'Aqua no deixen voltar ningú per les torres: només les naus de la Kessel.",
+    "how": "Amb una nau de la Kessel et prenen per una de les seves: el Martell (a la Fira, després d'«Un buc molt gros») o el Trencalòs.",
+    "prompt": "Els duaners no et deixen voltar per les torres · amb una nau de la Kessel, sí",
+    "open": "Sense peatges, les torres són de qui hi vulgui volar. El racó és obert.",
+    "radio": {
+      "vet-lk-ctoll-1": "Un racó entre les torres del peatge? Amb aquesta nau, els duaners ens farien parar abans del segon anell.",
+      "iri-lk-ctoll-2": "Amb el Martell o el Trencalòs, en canvi, es pensarien que som dels seus, fent la ronda.",
+      "vet-lk-ctoll-pass": "Amb aquesta nau, la ronda som nosaltres. Vinga, que ningú no ens demanarà res."
+    }
   }
 }

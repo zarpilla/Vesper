@@ -80,6 +80,14 @@
         22560
       ],
       "radius": 70
+    },
+    "corner-graveyard": {
+      "pos": [
+        -20600,
+        -900,
+        17720
+      ],
+      "radius": 40
     }
   },
   "models": [
@@ -185,6 +193,76 @@
           20560
         ]
       ]
+    },
+    {
+      "id": "corner-graveyard",
+      "radius": 14,
+      "start": {
+        "place": "corner-graveyard-start",
+        "radius": 30
+      },
+      "points": [
+        [
+          -20809.2,
+          -1001,
+          17936.8
+        ],
+        [
+          -21005.8,
+          -614,
+          18339.9
+        ],
+        [
+          -21315.5,
+          -735,
+          18201.2
+        ],
+        [
+          -21523.3,
+          -1010,
+          18186.0
+        ],
+        [
+          -21878.8,
+          -686,
+          18056.5
+        ],
+        [
+          -22058.9,
+          -944,
+          18079.3
+        ],
+        [
+          -22185.7,
+          -1113,
+          18642.2
+        ],
+        [
+          -21661.8,
+          -808,
+          18489.6
+        ],
+        [
+          -21756.4,
+          -1134,
+          18782.1
+        ],
+        [
+          -21258.6,
+          -1040,
+          18665.7
+        ],
+        [
+          -21015.8,
+          -843,
+          18987.9
+        ],
+        [
+          -20788.2,
+          -870,
+          18804.2
+        ]
+      ]
     }
   ],
   "rocks": [
@@ -266,6 +344,59 @@
           "vet-lk-gl-1"
         ]
       }
+    }
+  ],
+  "_finds": "El que s'hi troba volant (vegeu vol/src/descobertes.ts), tot de la temporada 2 (`from`: no hi és fins a «La gola»): el racó de les naus mortes (game/corners/corner-graveyard.json), i tres proves del fil «La guerra de preus» (game/threads/price-war.json): el diari d'en Ramon en una cisterna de la Confraria vella, la balisa de preus de l'entrada i una cisterna de la Kessel, també morta.",
+  "corners": [
+    {
+      "id": "corner-graveyard",
+      "place": "corner-graveyard",
+      "from": "maw"
+    }
+  ],
+  "recordings": [
+    {
+      "id": "guild-tanker",
+      "pos": [
+        -22470,
+        -740,
+        18520
+      ],
+      "model": "blackbox",
+      "radio": [
+        "ramon-gt-1",
+        "ramon-gt-2",
+        "ramon-gt-3"
+      ],
+      "from": "maw"
+    },
+    {
+      "id": "price-panel",
+      "pos": [
+        -20520,
+        -820,
+        17480
+      ],
+      "model": "beacon",
+      "radio": [
+        "kessel-pp-1",
+        "kessel-pp-2",
+        "kessel-pp-3"
+      ],
+      "from": "maw"
+    }
+  ],
+  "sights": [
+    {
+      "id": "kessel-hulk",
+      "pos": [
+        -21900,
+        -1300,
+        19420
+      ],
+      "model": "yacht",
+      "radius": 160,
+      "from": "maw"
     }
   ]
 }

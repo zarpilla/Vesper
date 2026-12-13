@@ -1,0 +1,8 @@
+{
+  "title": "La tarifa del peatge d'Aqua",
+  "radio": {
+    "toll-gt-1": "Peatge d'Aqua, Kessel S.A. Tota càrrega paga el delme a la barrera, en caixes de la mateixa càrrega.",
+    "toll-gt-2": "Gra de Terra-2 amb destinació a Aqua: el delme es cobra en gra. Kessel S.A. el revèn al port d'Aqua al preu del dia.",
+    "toll-gt-3": "Glaç amb destinació a Terra-2: exempt. Kessel S.A. agraeix la seva comprensió."
+  }
+}

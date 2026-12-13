@@ -1,0 +1,29 @@
+{
+  "title": "La guerra de preus",
+  "proofs": {
+    "tanker": {
+      "entry": "El diari d'en Ramon, en una cisterna de la Confraria vella, al Cementiri: la Kessel venia l'aigua més barata del que costava portar-la, fins que la Confraria no va poder més.",
+      "hint": "Al Cementiri, cap a ponent, hi ha una cisterna de la Confraria amb la caixa negra encara encesa."
+    },
+    "panel": {
+      "entry": "La balisa de preus de l'entrada del Cementiri: «Aigua Kessel, a mig preu. Per sempre». I després, quan la Confraria ja no hi era, el triple.",
+      "hint": "A l'entrada del Cementiri, per la banda de Rovell, encara hi ha una balisa de la Kessel que canta preus."
+    },
+    "hulk": {
+      "entry": "Una cisterna de la Kessel, també morta al Cementiri, plena d'aigua que ningú no va vendre. La Kessel hi perdia diners a posta.",
+      "hint": "No totes les naus mortes del Cementiri són de la Confraria. Mira per sota, cap a la banda de la Fira."
+    },
+    "ledger": {
+      "entry": "La ràdio de servei de la Comptadoria: els peatges es fan com la guerra de preus. Primer, prou barat perquè ningú no busqui un altre camí; després, tot.",
+      "hint": "La Kessel ho apunta tot a la Comptadoria, prop d'Hèlix. Davant de la boca hi ha una ràdio de servei; però, si t'hi acostes, et prenen la nau, si no és de les seves."
+    }
+  },
+  "count": "{n} de {total} proves",
+  "done": "Resolt: la Kessel ja ho havia fet, amb l'aigua. I tens un buc doble, de planxa de la Confraria vella (posa'l a la nau, a l'hangar).",
+  "radio": {
+    "iri-pw-1": "La guerra de preus, la Confraria no la va perdre per mala sort, {callsign}. La Kessel venia l'aigua per sota del que costava, fins que no en vam poder portar ni una gota més.",
+    "vet-pw-2": "I quan ja no hi havia ningú més, el triple. Aquestes naus mortes eren de les nostres. Les de la Kessel, les van deixar aquí: els sortia més barat que tornar-les a casa.",
+    "iri-pw-3": "Els peatges són el mateix joc. Per això la ruta franca ha de durar: si torna a ser l'únic camí, el preu tornarà a pujar.",
+    "vet-pw-4": "T'he fet un buc doble amb planxa d'una cisterna de la Confraria. Que serveixi d'alguna cosa, tot això. És a l'inventari."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "_": "Temporada 2, després d'«Un buc molt gros»: la Bru vol fer una línia de Mules de la Fira a Aqua per la ruta franca, sense passar pel peatge. Cal la balisa vella de la ruta (a la Boira), que el port d'Aqua hi digui que sí i saber quan passen les patrulles del peatge.",
+  "id": "bru-line",
+  "kind": "side",
+  "opens": {
+    "done": [
+      "big-hull"
+    ]
+  },
+  "giver": {
+    "who": "bru",
+    "at": "fira"
+  },
+  "needs": [
+    {
+      "id": "marker",
+      "kind": "find",
+      "item": "beacon",
+      "place": "bru-marker",
+      "zone": "bru-marker-zone",
+      "bring": true
+    },
+    {
+      "id": "port",
+      "kind": "meet",
+      "who": "port",
+      "at": "aqua-port"
+    },
+    {
+      "id": "toll",
+      "kind": "listen",
+      "place": "toll-aqua-listen",
+      "zone": "toll-aqua-listen",
+      "radius": 300,
+      "seconds": 25,
+      "maxSpeed": 30,
+      "heard": [
+        "toll-bl-1",
+        "gb-bl-2",
+        "toll-bl-3"
+      ],
+      "advice": "owl"
+    }
+  ],
+  "talks": {
+    "open": [
+      "bru",
+      "bru",
+      "bru",
+      "bru",
+      "bru"
+    ],
+    "wait": [
+      "bru"
+    ],
+    "bring-marker": [
+      "bru",
+      "bru"
+    ],
+    "done": [
+      "bru",
+      "bru",
+      null
+    ],
+    "port-done": [
+      "port",
+      "port",
+      "port"
+    ]
+  },
+  "reward": {
+    "water": 10,
+    "merit": 3,
+    "module": "long-cable"
+  },
+  "remind": "iri-bl-remind"
+}

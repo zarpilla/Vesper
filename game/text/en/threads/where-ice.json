@@ -1,0 +1,25 @@
+{
+  "title": "Where the Ice Goes",
+  "proofs": {
+    "barge": {
+      "entry": "A Dredge barge's log: Aqua's ice is handed over to Kessel freighters at a hidden transfer point above Aqua, and goes to the farms on Terra-2.",
+      "hint": "The Dredge's barges don't always head for the corridor. Above Aqua, far from the routes, there are patrols: they're guarding something."
+    },
+    "crates": {
+      "entry": "Empty Kessel ice containers on the Terra-2 side of the Aqua toll. A label: “Terra-2 farms. Paid in grain.”",
+      "hint": "The ice ends up on Terra-2. Look on the Terra-2 side of the Aqua toll: Kessel dumps what they don't need there."
+    },
+    "tariff": {
+      "entry": "The tariff beacon on the way into the Fair: Terra-2 grain going to Aqua pays the tithe at the toll, and ice going to Terra-2 doesn't.",
+      "hint": "On the way into the Fair, Kessel has a beacon that reads out the toll's tariffs."
+    }
+  },
+  "count": "{n} of {total} clues",
+  "done": "Solved: Aqua pays twice for its own sea. And you have an extra hold (fit it to your ship, in the hangar).",
+  "radio": {
+    "iri-wi-1": "Got it, {callsign}. Kessel dredges the ice out of Aqua's sea and sells it to the farms on Terra-2. The farms pay in grain.",
+    "vet-wi-2": "And the grain going to Aqua goes through the toll and leaves the tithe there. Aqua pays for its sea twice: when they take it and when it wants a drink.",
+    "iri-wi-3": "Then we trade the old way: Aqua salt and glass for Terra-2 grain, along the free route. No transfer point and no tithe.",
+    "vet-wi-4": "And to carry more crates, I found you an extra hold. It's in the inventory."
+  }
+}

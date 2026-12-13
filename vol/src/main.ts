@@ -59,7 +59,7 @@ import { Cockpit } from './cabina';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
 import { CornerMark, Find } from './troballes';
-import { ALL_DROPS, ALL_WRECKS, CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, SURFACE_FINDS, WRECKS, controlGuards, controlPost, shown, stormOn, useState } from './descobertes';
+import { ALL_DROPS, ALL_WRECKS, CONTROLS, CORNER_SPOTS, DROPS, LIGHTHOUSES, RECORDINGS, SENSE, SENSE_LIGHTHOUSE, SIGHTS, STORMS, SURFACE_FINDS, WRECKS, controlGuards, controlOn, controlPost, reached, shown, stormOn, useState } from './descobertes';
 import type { Pad, Surface } from './superficie';
 import { Lighthouse } from './fars';
 import { Locks, migrateLocks } from './panys';
@@ -4272,7 +4272,7 @@ class Game {
     if (!season.done.includes('canisters') || this.landed || this.state !== 'game') return;
     if (this.updateBounty()) return;
     // (el més proper: si n'hi ha dos a prop, com el de la Gris i el de l'escull, el de l'escull no es tornen a canviar)
-    const near = CONTROLS.map((def) => {
+    const near = CONTROLS.filter((def) => controlOn(def, season)).map((def) => {
       const post = controlPost(def, season), l = this.world.places[post];
       return { def, post, l, d: l ? p.pos.distanceTo(l.pos) : Infinity };
     }).sort((a, b) => a.d - b.d);
@@ -4290,7 +4290,8 @@ class Game {
       for (let k = 0; k < controlGuards(def, season) + more; k++) this.spawn('guard', post, run, 'patrol');
       // (la Vet ho diu el primer cop que en trobes un en aquell lloc)
       // (després de la temporada, la Kessel diu que se'n va, però els controls hi són: tasca 1109)
-      const line = season.objectives?.['kessel-leftovers']?.done ? 'vet-control-hired' : season.done.includes('maw') ? 'vet-control-left' : 'vet-control-near';
+      // (els de la temporada 2, `from`, sí que són de la Kessel)
+      const line = def.from ? 'vet-control-near' : season.objectives?.['kessel-leftovers']?.done ? 'vet-control-hired' : season.done.includes('maw') ? 'vet-control-left' : 'vet-control-near';
       if (!season.sensed?.includes(`ctl:${post}`)) this.radio.say([line]);
       return;
     }
@@ -4324,6 +4325,7 @@ class Game {
   /** Si hi ha un altre control més a prop que el d'ara (`post`, a `d` metres), i prou a prop perquè surti. */
   private nearerControl(post: string, d: number): boolean {
     return CONTROLS.some((def) => {
+      if (!controlOn(def, season)) return false;
       const other = controlPost(def, season), l = this.world.places[other];
       return other !== post && other !== this.quietPost && !!l && this.player.pos.distanceTo(l.pos) < Math.min(CONTROL_NEAR, d);
     });
@@ -4864,7 +4866,7 @@ class Game {
     }
     for (const r of RECORDINGS) {
       const f = this.found.recs.get(r.id)!;
-      f.group.visible = free && shown(r) && !season.recordings?.includes(r.id);
+      f.group.visible = free && shown(r) && reached(r, season) && !season.recordings?.includes(r.id);
       if (!f.group.visible) continue;
       f.update(dt, this.now);
       if (!p.alive || this.landed || p.pos.distanceTo(f.group.position) > 30) continue;
@@ -4882,7 +4884,7 @@ class Game {
     // Les coses vistes: n'hi ha prou d'acostar-s'hi (es queden al món: són restes).
     for (const x of SIGHTS) {
       const f = this.found.sights.get(x.id)!;
-      f.group.visible = shown(x);
+      f.group.visible = shown(x) && reached(x, season);
       if (!f.group.visible) continue;
       f.update(dt, this.now);
       if (!free || !p.alive || season.sights?.includes(x.id) || p.pos.distanceTo(f.group.position) > x.radius) continue;
@@ -4904,8 +4906,8 @@ class Game {
         return true;
       };
       for (const d of DROPS) if (!season.drops?.includes(d.id)) sense(d.id, d.pos, SENSE);
-      for (const r of RECORDINGS) if (shown(r) && !season.recordings?.includes(r.id)) sense(r.id, r.pos, SENSE);
-      for (const x of SIGHTS) if (shown(x) && !season.sights?.includes(x.id)) sense(x.id, x.pos, SENSE);
+      for (const r of RECORDINGS) if (shown(r) && reached(r, season) && !season.recordings?.includes(r.id)) sense(r.id, r.pos, SENSE);
+      for (const x of SIGHTS) if (shown(x) && reached(x, season) && !season.sights?.includes(x.id)) sense(x.id, x.pos, SENSE);
       for (const w of WRECKS) if (!season.wrecks?.includes(w.id)) sense(w.id, w.pos, SENSE);
       for (const lh of this.lighthouses)
         if (!lh.lit && (!lh.def.from || season.done.includes(lh.def.from)) && sense(lh.def.id, lh.group.position, SENSE_LIGHTHOUSE)) {
@@ -4917,8 +4919,8 @@ class Game {
     for (const c of CORNER_SPOTS) {
       const mk = this.found.corners.get(c.id);
       if (!mk) continue;
-      mk.group.visible = free;
-      if (!free) continue;
+      mk.group.visible = free && reached(c, season);
+      if (!mk.group.visible) continue;
       const best = season.corners?.[c.id];
       mk.update(dt, this.now, !!best);
       const d = p.pos.distanceTo(mk.group.position);
@@ -6100,12 +6102,12 @@ class Game {
       else if ((lightShows && clear(pos)) || season.sensed?.includes(id)) finds.push({ pos, kind: 'signal' });
     };
     for (const d of DROPS) add(d.id, new THREE.Vector3(...d.pos), !!season.drops?.includes(d.id), false);
-    for (const r of RECORDINGS) if (shown(r)) add(r.id, new THREE.Vector3(...r.pos), !!season.recordings?.includes(r.id));
-    for (const x of SIGHTS) if (shown(x)) add(x.id, new THREE.Vector3(...x.pos), !!season.sights?.includes(x.id));
+    for (const r of RECORDINGS) if (shown(r) && reached(r, season)) add(r.id, new THREE.Vector3(...r.pos), !!season.recordings?.includes(r.id));
+    for (const x of SIGHTS) if (shown(x) && reached(x, season)) add(x.id, new THREE.Vector3(...x.pos), !!season.sights?.includes(x.id));
     for (const w of WRECKS) add(w.id, new THREE.Vector3(...w.pos), !!season.wrecks?.includes(w.id));
     for (const c of CORNER_SPOTS) {
       const pos = this.world.places[c.place]?.pos;
-      if (!pos) continue;
+      if (!pos || !reached(c, season)) continue;
       if (season.cornersSeen?.includes(c.id)) finds.push({ pos, kind: season.corners?.[c.id] ? 'cornerDone' : 'corner', label: t(missionKey(c.id, 'title')) });
       else if (clear(pos)) finds.push({ pos, kind: 'signal' });
     }
@@ -6115,6 +6117,7 @@ class Game {
     }
     // Els controls de la Kessel: on és ara cadascun, si ja l'has vist allà.
     for (const c of CONTROLS) {
+      if (!controlOn(c, season)) continue;
       const post = controlPost(c, season), l = this.world.places[post];
       if (l && season.sensed?.includes(`ctl:${post}`)) finds.push({ pos: l.pos, kind: 'control', label: t('ui.world.map.control') });
     }

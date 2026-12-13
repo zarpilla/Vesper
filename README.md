@@ -245,6 +245,14 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   comboi per la ruta franca; després, cap peatge cobra). Des de «La gola», la Draga és a Aqua (l'etapa de
   [gris.json](game/world/gris.json)). **Els caçadors de recompenses** (`updateBounty` de main.ts): de «La barrera» a «La
   ruta franca», volant lluny de les estacions, de tant en tant et cacen dos o tres (com un control alarmat).
+- **El món de la temporada 2, fora de la història**: les gravacions, les coses vistes, els racons i els controls poden
+  esperar una missió (`from`, com els fars; els controls, també `until`), i els panys, deixar de ser-ho (`until`: obert
+  per sempre) i obrir-se amb qualsevol nau d'una llista (`opens.ship`). Dos fils: «On va el glaç» (`where-ice`, després
+  de «L'ombra»: el trasbord d'Aqua, els contenidors del peatge i la tarifa de la Fira) i «La guerra de preus»
+  (`price-war`: el Cementiri i la Comptadoria). Un objectiu, «La línia de la Bru» (`bru-line`, a la Fira després d'«Un
+  buc molt gros»). Dos racons: «Les naus mortes» (`corner-graveyard`) i «Les torres» (`corner-toll`, només amb una nau
+  de la Kessel fins a «La ruta franca»). Tres panys: la Comptadoria (`capture`, fins a «El ventre»), el trasbord del
+  glaç (`patrol`, de «L'ombra» a «La ruta franca») i les torres del peatge (`ship`).
 
 ## Models 3D (Blender, fet per la IA)
 

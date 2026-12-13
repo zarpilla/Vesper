@@ -3,5 +3,40 @@
   "models": [
     {"type": "fira", "id": "fira", "after": "maw", "pos": [-16030, 1050, 24500], "faces": [5220, null, 13470]},
     {"type": "toll", "id": "toll-aqua", "after": "maw", "pos": [-4220, 2200, 18380], "faces": [-16030, 1050, 24500]}
+  ],
+  "_places": "corner-toll: el racó de les torres del peatge (darrere la barrera, de cara a Terra-2: el raig del corredor surt per l'altra banda). toll-aqua-listen: on s'escolta la ràdio del peatge, a un costat («La línia de la Bru», game/objectives/bru-line.json). bru-marker: la balisa vella de la ruta franca, a la Boira (el mateix objectiu).",
+  "places": {
+    "corner-toll": {"pos": [-3836.4, 2277.4, 18174.9], "radius": 40},
+    "toll-aqua-listen": {"pos": [-3946, 2351, 18500.9], "radius": 300},
+    "bru-marker": {"pos": [-29000, 500, 25800], "radius": 40},
+    "bru-marker-zone": {"pos": [-29200, 400, 25600], "radius": 900}
+  },
+  "_routes": "El racó de les torres: per sota de l'anell, per fora de cada torre, per sobre i, al final, pel mig de l'anell, de cara a Terra-2.",
+  "routes": [
+    {
+      "id": "corner-toll",
+      "radius": 14,
+      "start": {"place": "corner-toll-start", "radius": 30},
+      "points": [[-4052.7, 2096.3, 18312.4], [-4194.3, 2059.3, 18468.6], [-4259.8, 2150.7, 18577.4], [-4148.4, 2282.5, 18511.8], [-4156.9, 2363, 18401.5], [-4303.2, 2336.1, 18332.3], [-4413.2, 2215.6, 18293.8], [-4285.7, 2109, 18257.9], [-4401.9, 2115.5, 18405.8], [-4290.8, 2193.1, 18416.7], [-4096.2, 2212.1, 18315.8]]
+    }
+  ],
+  "_finds": "Del fil «On va el glaç» (game/threads/where-ice.json), després de «L'ombra»: contenidors de glaç buits a la banda de Terra-2 del peatge, i la balisa de la tarifa a l'arribada de la Fira.",
+  "corners": [{"id": "corner-toll", "place": "corner-toll", "from": "maw"}],
+  "recordings": [
+    {"id": "grain-tariff", "pos": [-15300, 1250, 24000], "model": "beacon", "radio": ["toll-gt-1", "toll-gt-2", "toll-gt-3"], "from": "shadow"}
+  ],
+  "sights": [
+    {"id": "ice-crates", "pos": [-3726, 2106.7, 17897.8], "model": "icebox", "radius": 120, "from": "shadow"}
+  ],
+  "_locks": "El racó de les torres, només amb una nau de la Kessel (el Martell o el Trencalòs): amb una altra, els duaners del peatge no et deixen voltar per les torres. Mentre hi ha peatges (`until`).",
+  "locks": [
+    {
+      "id": "corner-toll",
+      "kind": "ship",
+      "corner": "corner-toll",
+      "until": "free-route",
+      "opens": {"ship": ["hammer", "lammergeier"]},
+      "radio": {"near": ["vet-lk-ctoll-1", "iri-lk-ctoll-2"], "pass": ["vet-lk-ctoll-pass"]}
+    }
   ]
 }
