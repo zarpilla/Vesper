@@ -1,0 +1,44 @@
+{
+  "title": "Probes Above the Dust",
+  "tagline": "Three silent probes and a vein to find.",
+  "summary": "The mines hung three probes above Ferrum to look for a new vein from up high, and the dust storm has eaten their radios: they're off the radar. Find them with the scanner, stay 6 seconds beside each one so Vet can copy the readings, and take them down to the mines.",
+  "objectives": {
+    "first": "Find the first probe with the scanner (the fuller the bar, the closer) and stay 6 seconds beside it",
+    "second": "Find the second probe with the scanner and stay 6 seconds beside it",
+    "third": "Find the third probe with a choked engine (no boost or cruise, 40 m/s at most) and stay 6 seconds beside it",
+    "descend": "Go down to Ferrum with the choked engine",
+    "mines": "Land at the mines and hand over the readings"
+  },
+  "actions": {
+    "first": "Vet copies the readings",
+    "second": "Vet copies the readings",
+    "third": "Vet copies the readings"
+  },
+  "objects": {
+    "probe1": {
+      "name": "The first probe",
+      "phrase": "the probe"
+    },
+    "probe2": {
+      "name": "The second probe",
+      "phrase": "the probe"
+    },
+    "probe3": {
+      "name": "The third probe",
+      "phrase": "the probe"
+    }
+  },
+  "radio": {
+    "miner-vp-call": "Pod 3 to {callsign}. We've lost three probes above the mines. They're not far, but we can't see them. Come up, if you can.",
+    "miner-vp-hello": "We hung them above the dust to look for iron from up high. The storm ate their radios, but they still whistle: the scanner can hear them.",
+    "vet-vp-bar": "Watch the scanner bar: if it fills, you're getting closer. Once you can see the probe, you're nearly there.",
+    "vet-vp-first": "Readings copied. One of three.",
+    "miner-vp-vein": "The first one says iron to the east, and lots of it. If the other two agree, we dig that way tomorrow.",
+    "vet-vp-choke": "Oh. The second one was inside the dust cloud the pit spits out, and it's got into our filter. The engine's choking: no boost, no cruise, and 40 at most.",
+    "vet-vp-air": "Once we're in Ferrum's air, the filter will clear by itself. Until then, patience.",
+    "vet-vp-third": "All three. Now down we go, the mines are waiting.",
+    "vet-vp-breathe": "Hear that? The engine's breathing again.",
+    "miner-vp-where": "The mines are the headframes, west of the pit. Land there, we're coming for the readings.",
+    "miner-vp-done": "All three say the same: iron to the east, and not deep. Your share's in the reserve, {callsign}."
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "id": "half-flow",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "terra2-farms",
+  "requires": {
+    "missions": [
+      "salt-iron"
+    ]
+  },
+  "family": "repair",
+  "length": "medium",
+  "minutes": [
+    3,
+    4
+  ],
+  "difficulty": 2,
+  "meet": "terra2-orbit",
+  "call": [
+    "farm-hf-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "terra2-orbit",
+    "facing": "terra2",
+    "radio": [
+      "farm-hf-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "terra2-orbit",
+  "surface": {
+    "planet": "terra2",
+    "weather": "dry",
+    "arrive": {
+      "from": [
+        1800,
+        1800,
+        1200
+      ],
+      "look": "terra2-well"
+    }
+  },
+  "phases": [
+    {
+      "id": "descend",
+      "doneWhen": {
+        "surface": "terra2"
+      }
+    },
+    {
+      "id": "well",
+      "during": [
+        {
+          "at": 14,
+          "radio": [
+            "vet-hf-arms"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "landSurface": "terra2-well"
+          },
+          "radio": [
+            "vet-hf-landed"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "terra2-well",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-hf-half"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "choice": {
+        "options": [
+          {
+            "radio": [
+              "farm-hf-fields"
+            ],
+            "goTo": "fields"
+          },
+          {
+            "radio": [
+              "farm-hf-seedlings"
+            ],
+            "goTo": "greenhouses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fields",
+      "during": [
+        {
+          "at": 20,
+          "radio": [
+            "vet-hf-fields"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "village",
+        "seconds": 8
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "farm-hf-turning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greenhouses",
+      "during": [
+        {
+          "at": 20,
+          "radio": [
+            "vet-hf-greenhouses"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "terra2-greenhouses",
+        "seconds": 8
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "farm-hf-drinking"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "farm-hf-done"
+      ]
+    }
+  ]
+}

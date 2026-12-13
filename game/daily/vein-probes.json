@@ -1,0 +1,190 @@
+{
+  "id": "vein-probes",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "ferrum-mines",
+  "requires": {
+    "missions": [
+      "big-hull"
+    ]
+  },
+  "family": "measure",
+  "length": "medium",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 4,
+  "meet": "mines-high",
+  "call": [
+    "miner-vp-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "mines-high",
+    "facing": "mines-scan3",
+    "radio": [
+      "miner-vp-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "mines-high",
+  "surface": {
+    "planet": "ferrum",
+    "weather": "dry",
+    "arrive": {
+      "from": [
+        -900,
+        1500,
+        -300
+      ],
+      "look": "village"
+    }
+  },
+  "objects": [
+    {
+      "id": "probe1",
+      "model": "capsule",
+      "place": "mines-scan3"
+    },
+    {
+      "id": "probe2",
+      "model": "capsule",
+      "place": "mines-scan2"
+    },
+    {
+      "id": "probe3",
+      "model": "capsule",
+      "place": "mines-scan1"
+    }
+  ],
+  "phases": [
+    {
+      "id": "first",
+      "scan": "mines-scan3",
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "vet-vp-bar"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "mines-scan3",
+        "seconds": 6
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-vp-first"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "scan": "mines-scan2",
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "miner-vp-vein"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "mines-scan2",
+        "seconds": 6
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-vp-choke"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "scan": "mines-scan1",
+      "breakdown": {
+        "maxSpeed": 40
+      },
+      "during": [
+        {
+          "at": 14,
+          "radio": [
+            "vet-vp-air"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "mines-scan1",
+        "seconds": 6
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-vp-third"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "descend",
+      "breakdown": {
+        "maxSpeed": 40
+      },
+      "doneWhen": {
+        "surface": "ferrum"
+      }
+    },
+    {
+      "id": "mines",
+      "during": [
+        {
+          "at": 3,
+          "radio": [
+            "vet-vp-breathe"
+          ],
+          "once": true
+        },
+        {
+          "at": 12,
+          "radio": [
+            "miner-vp-where"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "village",
+        "seconds": 4
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "miner-vp-done"
+      ]
+    }
+  ]
+}

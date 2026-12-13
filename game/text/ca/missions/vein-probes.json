@@ -1,0 +1,44 @@
+{
+  "title": "Sondes sobre la pols",
+  "tagline": "Tres sondes callades i una veta per trobar.",
+  "summary": "Les mines van penjar tres sondes per sobre de Ferrum per buscar una veta nova des de dalt, i la tempesta de pols els ha menjat la ràdio: ja no surten al radar. Busca-les amb l'escàner, queda't 6 segons al costat de cada una perquè la Vet en copiï les lectures i baixa-les a les mines.",
+  "objectives": {
+    "first": "Busca la primera sonda amb l'escàner (com més plena la barra, més a prop) i queda't 6 segons al seu costat",
+    "second": "Busca la segona sonda amb l'escàner i queda't 6 segons al seu costat",
+    "third": "Busca la tercera sonda amb el motor ofegat (sense turbo ni creuer, a 40 m/s com a molt) i queda't 6 segons al seu costat",
+    "descend": "Baixa a Ferrum amb el motor ofegat",
+    "mines": "Aterra a les mines i porta-hi les lectures"
+  },
+  "actions": {
+    "first": "La Vet copia les lectures",
+    "second": "La Vet copia les lectures",
+    "third": "La Vet copia les lectures"
+  },
+  "objects": {
+    "probe1": {
+      "name": "La primera sonda",
+      "phrase": "la sonda"
+    },
+    "probe2": {
+      "name": "La segona sonda",
+      "phrase": "la sonda"
+    },
+    "probe3": {
+      "name": "La tercera sonda",
+      "phrase": "la sonda"
+    }
+  },
+  "radio": {
+    "miner-vp-call": "Càpsula 3 a {callsign}. Hem perdut tres sondes per sobre de les mines. No són lluny, però no les veiem. Puja-hi, si pots.",
+    "miner-vp-hello": "Les vam penjar per sobre de la pols per buscar ferro des de dalt. La tempesta els ha menjat la ràdio, però encara xiulen: l'escàner les sent.",
+    "vet-vp-bar": "Mira la barra de l'escàner: si s'omple, t'hi acostes. Quan vegis la sonda, ja gairebé hi seràs.",
+    "vet-vp-first": "Lectures copiades. Una de tres.",
+    "miner-vp-vein": "La primera diu ferro a l'est, i molt. Si les altres dues hi estan d'acord, demà cavem cap allà.",
+    "vet-vp-choke": "Ai. La segona era dins del núvol de pols que escup la fossa, i ens n'ha entrat al filtre. El motor s'ofega: res de turbo ni de creuer, i a 40 com a molt.",
+    "vet-vp-air": "Quan entrem a l'aire de Ferrum, el filtre es buidarà sol. Fins llavors, paciència.",
+    "vet-vp-third": "Les tres. Ara, avall, que les mines esperen.",
+    "vet-vp-breathe": "Sents? El motor torna a respirar.",
+    "miner-vp-where": "Les mines són els castellets, a l'oest de la fossa. Aterra-hi, que ja venim a buscar les lectures.",
+    "miner-vp-done": "Les tres diuen el mateix: ferro a l'est, i a poca fondària. La teva part, a la reserva, {callsign}."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Mitja Bassa",
+  "tagline": "La bomba s'ha aturat, i els braços de reg no giren.",
+  "summary": "La bomba de la Bassa, el dipòsit d'on surt l'aigua dels camps, s'ha aturat aquesta nit, i els braços de reg ja no giren. Baixa a Terra-2, aterra a la Bassa i deixa que la Vet hi posi mà (10 segons). El que vingui després, ho decidiràs allà.",
+  "objectives": {
+    "descend": "Baixa a Terra-2",
+    "well": "Aterra a la Bassa i espera que la Vet engegui la bomba (10 segons)",
+    "decide": "Decideix cap on va l'aigua",
+    "fields": "Aterra a les granges i obre-hi la vàlvula dels camps (8 segons)",
+    "greenhouses": "Aterra als hivernacles i obre-hi la vàlvula (8 segons)"
+  },
+  "actions": {
+    "well": "La Vet engega la bomba",
+    "fields": "Obres la vàlvula dels camps",
+    "greenhouses": "Obres la vàlvula dels hivernacles"
+  },
+  "choices": {
+    "decide": {
+      "question": "La bomba només dona aigua per a un ramal. Cap on la vols?",
+      "options": {
+        "0": "Als camps verds de les granges: la collita d'aquest any",
+        "1": "Als hivernacles: els planters de l'any que ve"
+      }
+    }
+  },
+  "radio": {
+    "farm-hf-call": "{callsign}, aquí les granges. La bomba de la Bassa s'ha aturat aquesta nit, i sense bomba no hi ha reg. Ens dones un cop de mà?",
+    "farm-hf-hello": "La Bassa és al nord-est, al cap de la canonada. Segueix el tub i la trobaràs.",
+    "vet-hf-arms": "Mira els camps: els braços de reg, quiets. Amb aquesta calor, un dia sense aigua ja es nota.",
+    "vet-hf-landed": "Ja hi som. Dona'm deu segons i una clau anglesa.",
+    "vet-hf-half": "Ja gira, però l'impulsor és esquerdat: fins que en portin un de nou de Ferrum, només dona per a un ramal.",
+    "farm-hf-fields": "Els camps, doncs. Aquest any menjarem, i l'any que ve ja ho veurem. La vàlvula és a les granges, al peu de les sitges.",
+    "farm-hf-seedlings": "Els hivernacles, doncs. Perdrem uns quants camps, però l'any que ve tindrem què sembrar. La vàlvula és allà mateix.",
+    "vet-hf-fields": "Els cercles verds són els que tenen set. Els daurats ja són segats: aquests, ni se n'adonaran.",
+    "vet-hf-greenhouses": "A dins dels hivernacles hi ha milers de planters en safates. Si se'ls mira prou, es veuen créixer. Diuen.",
+    "farm-hf-turning": "Els braços tornen a girar. Des d'aquí sembla que els camps respirin.",
+    "farm-hf-drinking": "L'aigua ja arriba als hivernacles. Els planters beuen com criatures.",
+    "farm-hf-done": "La teva part, a la reserva, {callsign}. Quan arribi l'impulsor, ja us tornarem a trucar."
+  }
+}

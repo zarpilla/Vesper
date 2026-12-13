@@ -3175,6 +3175,12 @@ class Game {
     if (this.atm.inside) {
       // (a la superfície també avança la missió, si és de les que hi baixen)
       if (this.mission && this.completedAt === null) this.mission.update(dt);
+      // (i s'hi pot decidir: la decisió s'obre quan la ràdio calla, com a l'espai)
+      if (this.pendingChoice && !this.radio.busy) {
+        const pt = this.pendingChoice;
+        this.pendingChoice = null;
+        this.openChoice(pt.tr, pt.done);
+      }
       this.cargoStep();
       this.flightStep();
       // (i s'hi pot acabar: de tornada, a la plataforma de la vila)

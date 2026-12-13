@@ -1,0 +1,40 @@
+{
+  "title": "Half a Reservoir",
+  "tagline": "The pump has stopped, and the irrigation arms are standing still.",
+  "summary": "The pump at the Reservoir, the tank the fields get their water from, stopped last night, and the irrigation arms have stopped turning. Go down to Terra-2, land at the Reservoir and let Vet have a look (10 seconds). What comes after, you'll decide there.",
+  "objectives": {
+    "descend": "Go down to Terra-2",
+    "well": "Land at the Reservoir and wait while Vet starts the pump (10 seconds)",
+    "decide": "Decide where the water goes",
+    "fields": "Land at the farms and open the fields' valve there (8 seconds)",
+    "greenhouses": "Land at the greenhouses and open the valve there (8 seconds)"
+  },
+  "actions": {
+    "well": "Vet starts the pump",
+    "fields": "You open the fields' valve",
+    "greenhouses": "You open the greenhouses' valve"
+  },
+  "choices": {
+    "decide": {
+      "question": "The pump only gives enough water for one branch. Where do you want it?",
+      "options": {
+        "0": "To the green fields at the farms: this year's harvest",
+        "1": "To the greenhouses: next year's seedlings"
+      }
+    }
+  },
+  "radio": {
+    "farm-hf-call": "{callsign}, the farms here. The pump at the Reservoir stopped last night, and no pump means no irrigation. Can you give us a hand?",
+    "farm-hf-hello": "The Reservoir's to the north-east, at the end of the pipe. Follow the pipe and you'll find it.",
+    "vet-hf-arms": "Look at the fields: the irrigation arms, standing still. In this heat, one day without water already shows.",
+    "vet-hf-landed": "Here we are. Give me ten seconds and an adjustable spanner.",
+    "vet-hf-half": "It's turning, but the impeller's cracked: until they bring a new one from Ferrum, it only gives enough for one branch.",
+    "farm-hf-fields": "The fields, then. We'll eat this year, and next year we'll see. The valve's at the farms, at the foot of the silos.",
+    "farm-hf-seedlings": "The greenhouses, then. We'll lose a few fields, but next year we'll have something to sow. The valve's right there.",
+    "vet-hf-fields": "The green circles are the thirsty ones. The golden ones are already cut: they won't even notice.",
+    "vet-hf-greenhouses": "Inside the greenhouses there are thousands of seedlings in trays. If you stare long enough, you can see them grow. So they say.",
+    "farm-hf-turning": "The arms are turning again. From here it looks as if the fields were breathing.",
+    "farm-hf-drinking": "The water's reaching the greenhouses. The seedlings are drinking like babies.",
+    "farm-hf-done": "Your share's in the reserve, {callsign}. When the impeller arrives, we'll call you again."
+  }
+}
