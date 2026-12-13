@@ -131,11 +131,19 @@
             "vet-ho-fair"
           ],
           "once": true
+        },
+        {
+          "when": {
+            "zone": "fira-near",
+            "who": "player"
+          },
+          "radio": [
+            "fira-ho-welcome"
+          ]
         }
       ],
       "doneWhen": {
-        "zone": "fira-near",
-        "who": "player"
+        "moor": "fira-near"
       },
       "end": true
     }
@@ -143,7 +151,6 @@
   "onEnd": [
     {
       "radio": [
-        "fira-ho-welcome",
         "iri-ho-done",
         "vet-ho-done"
       ]

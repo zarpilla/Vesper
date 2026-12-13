@@ -152,7 +152,8 @@
   },
   "mooring": {
     "brake": "{station} · frena per amarrar-te (menys de 15)",
-    "moor": "{station} · {how} per amarrar-te i anar a l'hangar"
+    "moor": "{station} · {how} per amarrar-te i anar a l'hangar",
+    "deliver": "{station} · {how} per amarrar-te i entregar la càrrega"
   },
   "landing": {
     "landing": "Aterrant…",

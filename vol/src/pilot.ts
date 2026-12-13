@@ -87,7 +87,7 @@ const clamp = (v: number, a = -1, b = 1) => Math.max(a, Math.min(b, v));
 const PASSIVE = ['hidden', 'time', 'arrived', 'wavesDone', 'spotted', 'lost', 'hull'] as const;
 const isPassive = (c: Cond) => PASSIVE.some((k) => k in c) || ('not' in c && !('hidden' in c.not) && !('zone' in c.not));
 /** Condicions que, un cop complertes, demanen quedar-s'hi (si alhora cal amagar-se o esperar, no s'ha de marxar). */
-const POSITIONAL = ['zone', 'measure', 'land', 'dock', 'towing'] as const;
+const POSITIONAL = ['zone', 'measure', 'land', 'moor', 'dock', 'towing'] as const;
 const isPositional = (c: Cond) => POSITIONAL.some((k) => k in c);
 
 export class Pilot {
@@ -172,6 +172,10 @@ export class Pilot {
       // (la plataforma d'aquell lloc: la que en queda més a prop, que el raig estira cap a la més propera)
       const pad = Object.values(v.world.pads).sort((a, b) => a.pos.distanceTo(l.pos) - b.pos.distanceTo(l.pos))[0];
       return { k: 'land', pos: pad && pad.pos.distanceTo(l.pos) < l.radius ? pad.pos : l.pos, speed: c.speed ?? 8 };
+    }
+    if ('moor' in c) {
+      const l = v.world.places[c.moor];
+      return l ? { k: 'interact', pos: l.pos, radius: l.radius } : null;
     }
     if ('dock' in c) {
       const h = v.hoses.get(c.dock);

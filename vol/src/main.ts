@@ -2084,6 +2084,8 @@ class Game {
    * gran, amarrar-s'hi). Fins aleshores la missió no s'acaba (ni es cobra).
    */
   private returning = false;
+  /** L'estació on una nau grossa s'ha amarrat per entregar o cobrar (després del resum, s'obre l'hangar). */
+  private mooredAt: string | null = null;
 
   private removeBots() {
     for (const b of this.bots.values()) this.removeShip(b.ship);
@@ -2116,6 +2118,7 @@ class Game {
     for (const g of Object.values(this.world.pieces)) g.group.visible = false;
     this.completedAt = null;
     this.returning = false;
+    this.mooredAt = null;
     // (si s'és aterrada en una plataforma, s'hi continua: p. ex. en acabar una missió al far)
     this.approach = false;
     this.control = null;
@@ -2237,11 +2240,11 @@ class Game {
         this.leavePlace = id;
       },
       completed: () => {
-        // Ja a una base (aterrada a una estació, també la de la vila a la superfície, o acabada d'acoblar a la
+        // Ja a una base (aterrada o amarrada a una estació, també la de la vila a la superfície, o acabada d'acoblar a la
         // Cantimplora): s'acaba ara i es cobra aquí. Si no, cal tornar-hi (tasca 1105).
         const done = this.mission?.current?.doneWhen;
         // (tornant-hi des del diari, tampoc: s'acaba aquí, i el temps també)
-        const toBase = this.landedStation() || findCond(done, 'dock') || this.missionDef?.simulator || this.missionDef?.corner || this.sim?.replay;
+        const toBase = this.landedStation() || this.mooredAt || findCond(done, 'dock') || this.missionDef?.simulator || this.missionDef?.corner || this.sim?.replay;
         if (toBase) return this.finishMission();
         this.returning = true;
         // (si just t'havies enlairat d'una estació, la plataforma et torna a agafar de seguida: ara hi has de tornar)
@@ -2278,6 +2281,7 @@ class Game {
         const l = this.world.places[id];
         return !!l && this.player.alive && this.player.pos.distanceTo(l.pos) < l.radius && this.player.speed < vel;
       },
+      moored: (id) => this.mooredAt !== null && STATIONS[this.mooredAt]?.near === id,
       docked: (ship) => this.hoses.get(ship)?.attached ?? 0,
       hidden: () => this.now - this.lastSeen,
       stunned: () => this.stunned,
@@ -2294,6 +2298,7 @@ class Game {
         if (this.mission && !TEST) statsFase(statsId(this.mission.def), this.mission.phase);
         this.lastSeen = this.now;
         this.stunned = 0;
+        this.mooredAt = null;
         this.radio.dropStale();
         this.retire(run, all);
       },
@@ -2528,7 +2533,7 @@ class Game {
     // (si cal aterrar, la guia s'espera per sobre de la plataforma, no a sobre)
     const pl = findCond(c, 'land') ? this.world.pads[findCond(c, 'land')!.land] : undefined;
     if (pl) return pl.pos.clone().addScaledVector(pl.up, 40);
-    const id = this.mission?.measure?.place ?? findCond(c, 'zone')?.zone ?? findCond(c, 'land')?.land;
+    const id = this.mission?.measure?.place ?? findCond(c, 'zone')?.zone ?? findCond(c, 'land')?.land ?? findCond(c, 'moor')?.moor;
     return id ? (this.world.places[id]?.pos ?? null) : null;
   }
 
@@ -3945,11 +3950,14 @@ class Game {
    */
   private mooring(active: boolean): string | null {
     const p = this.player;
-    if ((TEST && !this.returning) || this.cls.size !== 'large' || !p.alive || this.state !== 'game') return null;
+    // (la fase demana amarrar-se a una estació: allà no s'anul·la res, s'hi entrega)
+    const wanted = this.mission && !this.returning && this.completedAt === null ? findCond(this.fq, 'moor')?.moor : undefined;
+    if ((TEST && !this.returning && !wanted) || this.cls.size !== 'large' || !p.alive || this.state !== 'game' || this.completedAt !== null) return null;
     for (const [id, e] of this.stationsNow()) {
       const l = e.surface ? undefined : this.world.places[e.near];
       if (!l || p.pos.distanceTo(l.pos) > l.radius) continue;
-      const cancels = !!this.mission && !this.returning;
+      const deliver = !!wanted && e.near === wanted;
+      const cancels = !!this.mission && !this.returning && !deliver;
       if (cancels && !this.cancelsAt(id)) continue;
       if (p.speed > 15) return t('ui.game.mooring.brake', { station: stationName(id) });
       if (active) {
@@ -3957,12 +3965,15 @@ class Game {
         p.vel.set(0, 0, 0);
         this.input.throttle = 0;
         this.so.land();
-        if (this.returning) this.finishMission();
-        else if (cancels) this.cancelMission(id);
+        if (deliver) this.mooredAt = id;
+        else if (this.returning) {
+          this.mooredAt = id;
+          this.finishMission();
+        } else if (cancels) this.cancelMission(id);
         else this.openHangar(id);
         return null;
       }
-      return t(cancels ? 'ui.game.cancel.moor' : 'ui.game.mooring.moor', { station: stationName(id), how: this.how });
+      return t(cancels ? 'ui.game.cancel.moor' : deliver ? 'ui.game.mooring.deliver' : 'ui.game.mooring.moor', { station: stationName(id), how: this.how });
     }
     return null;
   }
@@ -4052,6 +4063,12 @@ class Game {
   }
 
   /** L'estació on la nau és aterrada (una plataforma de l'espai, o la de la vila a la superfície), o null. */
+  /** L'estació on s'ha amarrat per acabar la missió, si encara hi és a les rodalies. */
+  private mooredStation(): string | null {
+    const l = this.mooredAt ? this.world.places[STATIONS[this.mooredAt]?.near ?? ''] : undefined;
+    return l && this.player.alive && this.player.pos.distanceTo(l.pos) < l.radius ? this.mooredAt : null;
+  }
+
   private landedStation(): string | null {
     if (this.landed) return stationOfPad(this.landed.id);
     return this.atm.sup?.onPad ? this.surfaceStation() : null;
@@ -5188,7 +5205,7 @@ class Game {
       if (rs[0]) return { pos: rs[0].pos, label: t('ui.game.dest.plugRocks', { n: rs.length }) };
     }
     // (la mesura que falta: amb més d'una, en acabar-ne una la marca passa a la següent)
-    const id = findCond(fq, 'land')?.land ?? this.mission?.measure?.place ?? (findCond(fq, 'zone')?.who === 'player' ? findCond(fq, 'zone')?.zone : undefined);
+    const id = findCond(fq, 'land')?.land ?? findCond(fq, 'moor')?.moor ?? this.mission?.measure?.place ?? (findCond(fq, 'zone')?.who === 'player' ? findCond(fq, 'zone')?.zone : undefined);
     if (id && this.world.places[id] && !this.objects.has(id)) return { pos: this.world.places[id]!.pos, label: t(`places.${id}`) };
     if (id && this.objects.has(id)) return { pos: this.objects.get(id)!.obj.position, label: this.objects.get(id)!.name };
     return null;
@@ -6344,7 +6361,7 @@ class Game {
       fs.append(a, b);
     }
     const next = nextStory(season);
-    const est = TEST ? null : this.landedStation();
+    const est = TEST ? null : (this.landedStation() ?? this.mooredStation());
     $('next').classList.toggle('hidden', !!TEST);
     $('retry').classList.add('hidden');
     $('nextsim').classList.add('hidden');
@@ -6510,7 +6527,9 @@ class Game {
       return;
     }
     $('hud').classList.remove('hidden');
+    const moored = this.mooredStation();
     this.startTrip(this.acceptedMission);
+    if (moored) this.openHangar(moored);
   }
 }
 

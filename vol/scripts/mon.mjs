@@ -157,7 +157,7 @@ export function routeLength(w, id) {
 }
 
 /** Les claus de les missions que són llocs, rutes, peces, fars, plataformes. */
-const PLACE_KEYS = new Set(['place', 'facing', 'respawn', 'meet', 'near', 'zone', 'from', 'interaction', 'measure', 'land', 'dock']);
+const PLACE_KEYS = new Set(['place', 'facing', 'respawn', 'meet', 'near', 'zone', 'from', 'interaction', 'measure', 'land', 'moor', 'dock']);
 
 /** Que tot el que esmenta una missió (llocs, rutes, peces, fars, estacions) hi sigui. */
 export function checkMissionRefs(where, m, w, fail) {

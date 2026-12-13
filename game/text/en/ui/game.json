@@ -152,7 +152,8 @@
   },
   "mooring": {
     "brake": "{station} · brake to moor (below 15)",
-    "moor": "{station} · {how} to moor and go to the hangar"
+    "moor": "{station} · {how} to moor and go to the hangar",
+    "deliver": "{station} · {how} to moor and deliver the cargo"
   },
   "landing": {
     "landing": "Landing…",
