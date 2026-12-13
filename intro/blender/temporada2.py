@@ -27,7 +27,10 @@ GUIO = json.load(open(os.path.join(C.HERE, 'temporada2.json'), encoding='utf-8')
 DUR = next(round(p['dur'] * C.FPS) for v in GUIO.values() for p in v['plans'] if p['id'] == PLA)
 PAS = 4                 # 1 fotograma de cada 4: 6 per segon
 # (EEVEE no té la llum de rebot de Cycles: cada pla, amb una exposició que deixi veure què hi passa)
-EXPOSICIO = {'sal': -0.2, 'pont': 0.2, 'mercat': 2.1, 'veu': 1.6, 'apaga': 1.5, 'comboi': 1.3}.get(PLA, 1.0)
+EXPOSICIO = {'sal': -0.2, 'pont': 0.2, 'mercat': 1.5, 'veu': 1.6, 'apaga': 1.5, 'comboi': 1.3}.get(PLA, 1.0)
+
+# (i amb l'abast de 10.000 km de `camera`, EEVEE no fa els llums petits: als plans amb gent, més curt)
+ABAST = {'pont': 5.0e3, 'mercat': 4.0e4, 'veu': 4.0e4}.get(PLA, 1.0e7)
 
 
 # ─── Peces ───────────────────────────────────────────────────────────────────
@@ -231,6 +234,7 @@ def vaixell(L, lloc, gir, inclinat):
 def càmera(lens, *ks, talls=()):
     """La càmera: (fotograma, on és, on mira). Dues claus seguides fan un tall."""
     c = camera(lens)
+    c.data.clip_end = ABAST
     for f, p, q in ks:
         mira(c, p, q, f)
     for fc in C._fcurves(c.animation_data.action):
@@ -325,11 +329,11 @@ elif PLA == 'pont':
         ns[k].arrel.location = (0, 500, 0)
     llum('farcit2', (2, 30, 14), 9000, '#ffe0c0', 14, 'AREA', mira=(-3, 46, 0))
     TALL = 157
-    IRI, VET, PARA, NAU = (-3.4, 43.0), (-1.7, 42.4), (-2.0, 45.6), (-14, 56, 6)
-    ci = P.Cos('iri', IRI, cap_a(IRI, (-1.6, 46)))
-    cv = P.Cos('vet', VET, cap_a(VET, (-3.2, 46)))
-    cp = P.Cos('pilot', PARA, cap_a(PARA, (-2.6, 42)))
-    cp.fes(-20, [('f_walk_self-assured_xy', 1, 37, 3), ('f_walk_stop_xy', 1, 54), ('f_hold_bag_idle_01', 40, 260)], camina=True)
+    IRI, VET, PARA, NAU = (-3.9, 42.6), (-2.3, 42.2), (-0.4, 44.6), (-14, 56, 6)
+    ci = P.Cos('iri', IRI, cap_a(IRI, PARA))
+    cv = P.Cos('vet', VET, cap_a(VET, PARA))
+    cp = P.Cos('pilot', PARA, cap_a(PARA, (-2.6, 43.4)))      # (ve de la dreta, de costat a la càmera: se la veu caminar)
+    cp.fes(-40, [('f_walk_self-assured_xy', 1, 37, 4), ('f_walk_stop_xy', 1, 54), ('f_hold_bag_idle_01', 40, 260)], camina=True)
     cp.posa_a_terra()
     ci.fes(1, [('f_gestic_talk_neutral_02', 1, 80), ('f_gestic_listen_accept_02', 5, 50), ('f_gestic_presentation_left_01', 1, 170), ('f_gestic_listen_neutral_01', 40, 120)])
     cv.fes(1, [('f_gestic_listen_neutral_01', 300, 400), ('f_gestic_listen_accept_02', 5, 64), ('f_gestic_listen_neutral_01', 420, 600)])
@@ -345,7 +349,7 @@ elif PLA == 'pont':
     complements(ci, cv, cp)
     amaga(cp, (1, True), (TALL, False))
     amaga(cp2, (1, False), (TALL, True))
-    càmera(26, (1, (-17, 6, 9.5), (0, 56, 2.5)), (TALL - 1, (-14, 13, 7.5), (-2, 54, 2.6)), (TALL, (13, 25, 1.5), (-9, 56, 5.2)), (DUR, (12, 26.5, 1.4), (-10, 56, 6.0)))
+    càmera(26, (1, (-9, 17, 5.6), (-2, 54, 3.4)), (TALL - 1, (-8, 20, 4.8), (-3.5, 54, 3.6)), (TALL, (13, 25, 1.5), (-9, 56, 5.2)), (DUR, (12, 26.5, 1.4), (-10, 56, 6.0)))
 
 elif PLA == 'marxa':
     # La Cantimplora, amb la Bessona a sobre, passa per damunt de la càmera i se'n va; lluny, l'anell vermell s'encén.
@@ -458,7 +462,7 @@ elif PLA == 'mercat':
     # sal, i l'Iri parla amb la Bru. Gent que passa.
     import persones as P
     ns = escenari('hangars.py', 'fira')
-    estrelles()
+    estrelles(lluny=1.6e4)
     llum('farcit2', (22, -14, 12), 9000, '#ffd8b0', 12, 'AREA', mira=(25, 4, 1))
     ns['model_mida']('bessona', 12, (-3, 6, 0), (0, 0, math.radians(200)))
     for i, (x, y) in enumerate(((18.6, 2.4), (19.2, 2.5), (21.4, 2.4))):
@@ -483,7 +487,7 @@ elif PLA == 'mercat':
     cj = quiet('juana', JUANA, VET, [('f_gestic_listen_neutral_01', 300, 400), ('f_gestic_presentation_right_01', 1, 230)])
     ci = quiet('iri', IRI, BRU, [('f_gestic_listen_neutral_02', 1, 320)])
     cb = quiet('bru', BRU, IRI, [('f_gestic_talk_neutral_01', 1, 320)])
-    cp = passeja('pilot', (13.5, -6.5), (25, -3.4), 'f_walk_self-assured_xy', 37, 9)
+    cp = passeja('pilot', (8.5, -4.5), (20, -3.2), 'f_walk_self-assured_xy', 37, 9)
     ci.mira([(1, cb), (100, cp), (160, cb)])
     funcio('moll.py', 'complements')(ci, cv, cp)
     passeja('fira1', (40, 1.5), (26, 6.6), 'f_walk_stroll_01_xy', 43, 8)
@@ -491,13 +495,13 @@ elif PLA == 'mercat':
     passeja('fira3', (41, 14.5), (24, 15), 'm_walk_stroll_01_xy', 48, 7)
     quiet('fira4', (34.4, 5.6), (34, 9), [('m_gestic_listen_neutral_01', 1, 320)])
     quiet('pilot2', (45, -1.4), (46, 3), [('f_gestic_talk_neutral_01', 300, 620)])
-    càmera(28, (1, (7, -25, 10.5), (25, 5, 1.0)), (DUR, (13, -23, 8.0), (27, 5, 1.4)))
+    càmera(24, (1, (9, -26, 10.0), (13, 5, 1.6)), (DUR, (12, -24, 8.0), (15, 5, 2.0)))        # (a l'esquerra, la Bessona)
 
 elif PLA == 'veu':
     # De nit, a la vora de la coberta: dues siluetes petites assegudes en caixes, la ràdio que fa pampallugues i Hèlix.
     import persones as P
     ns = escenari('hangars.py', 'fira')
-    estrelles()
+    estrelles(lluny=1.6e4)
     for o in C.scene.objects:
         if o.type == 'LIGHT':
             o.data.energy *= 0.22
@@ -526,7 +530,7 @@ elif PLA == 'veu':
         on = not on
     força(lm, *ks)
     for f, v in ks:
-        pl.data.energy = v * 9
+        pl.data.energy = v * 4
         pl.data.keyframe_insert('energy', frame=f)
     ci = P.Cos('iri', IRI, cap_a(IRI, (-20.6, 60)))
     cv = P.Cos('vet', VET, cap_a(VET, (-20.2, 60)))
@@ -538,9 +542,9 @@ elif PLA == 'veu':
     ci.mira([(1, (-30, 80, 2)), (32, radio), (112, HELIX)])
     cv.mira([(1, (-5, 80, 2)), (26, radio), (84, ci), (128, HELIX)])
     funcio('moll.py', 'complements')(ci, cv)
-    llum('contra', (-14.5, 44.5, 4), 1500, '#ffb27a', 3, 'AREA', mira=(-20, 41, 0.9))     # (la llum d'Hèlix)
-    llum('contra2', (-26, 43.5, 4), 700, '#9ab8e8', 3, 'AREA', mira=(-20, 41, 0.9))
-    llum('esquena', (-20, 30, 6), 500, '#8aa0d0', 4, 'AREA', mira=(-20, 41, 0.6))
+    llum('contra', (-14.5, 44.5, 4), 900, '#ffb27a', 3, 'AREA', mira=(-20, 41, 0.9))     # (la llum d'Hèlix)
+    llum('contra2', (-26, 43.5, 4), 350, '#9ab8e8', 3, 'AREA', mira=(-20, 41, 0.9))
+    llum('esquena', (-20, 30, 6), 260, '#8aa0d0', 4, 'AREA', mira=(-20, 41, 0.6))
     càmera(40, (1, (-20.6, 23.5, 2.3), (-19.6, 42, 2.5)), (DUR, (-20.8, 20.5, 2.0), (-19.2, 42, 3.4)))
 
 else:
