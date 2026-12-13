@@ -26,7 +26,7 @@ import { Hangar, renderLog } from './hangar';
 import { Hud } from './hud';
 import type { Marker } from './hud';
 import { Input } from './input';
-import { Intro, FINAL, FINAL2 } from './intro';
+import { Intro, INTRO2, FINAL, FINAL2 } from './intro';
 import { Presentation, type Shot } from './presentacio';
 import { statsFase, statsJuga, statsMissio } from './estadistiques';
 import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, hoseFill, orbitFill, paintColor, payOf, refillTo, tankOf, tones, waterOf } from './aigua';
@@ -363,6 +363,9 @@ const ROLES: Record<string, string> = Object.fromEntries(['pilot', 'decoy', 'shi
 const CAP = ['vet-cap-1', 'iri-cap-2', 'vet-cap-3', 'iri-cap-4'];
 /** Els planetes on no es pot baixar, i qui diu per què (per ràdio, el primer cop que t'hi acostes). */
 const NO_LANDING: Record<string, string> = { helix: 'iri-no-land-helix', gris: 'vet-no-land-gris', ferrum: 'iri-no-land-ferrum', terra2: 'vet-no-land-terra2' };
+/** La primera missió de la temporada 2: en enlairar-te per fer-la, surt la intro de la temporada. */
+const SEASON2_FIRST = 'house';
+
 /** Els que a la temporada 2 sí que tenen on baixar. */
 const LANDS_LATER = ['ferrum', 'terra2'];
 
@@ -943,6 +946,22 @@ class Game {
       this.landed = null;
       saveSeasonFlag();
       return this.fly(m, true);
+    }
+    // La primera de la temporada 2: la intro (un cop), que acaba amb la Cantimplora sortint del Moll 7.
+    if (m?.id === SEASON2_FIRST && !season.intro2Seen && !season.done.includes(SEASON2_FIRST)) {
+      season.intro2Seen = true;
+      saveSeasonFlag();
+      $('introvoice2').classList.remove('hidden');
+      $('hud').classList.add('hidden');
+      this.state = 'intro';
+      this.so.continuous(null);
+      this.intro.play(() => {
+        $('hud').classList.remove('hidden');
+        this.state = 'game';
+        this.input.reset();
+        this.present(m, () => this.takeOff());
+      }, INTRO2);
+      return;
     }
     // Una missió acceptada: abans d'enlairar-se, on és i què hi ha.
     if (m && !this.atm.inside) return this.present(m, () => this.takeOff());
@@ -2641,6 +2660,12 @@ class Game {
     $('introvoice').addEventListener('click', () => {
       $('menu').classList.add('hidden');
       this.intro.play(() => $('menu').classList.remove('hidden'));
+    });
+    // La de la temporada 2, si ja s'ha vist (o si es va començar la temporada abans que hi fos).
+    $('introvoice2').classList.toggle('hidden', TEST !== null || !(season.intro2Seen || season.done.includes(SEASON2_FIRST)));
+    $('introvoice2').addEventListener('click', () => {
+      $('menu').classList.add('hidden');
+      this.intro.play(() => $('menu').classList.remove('hidden'), INTRO2);
     });
     // I el final de la temporada, si ja s'ha vist.
     $('finalvoice').classList.toggle('hidden', TEST !== null || !season.finalSeen);

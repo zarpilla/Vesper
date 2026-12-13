@@ -39,7 +39,8 @@
     "test": "Prova una missió sola",
     "missions": "Missions",
     "language": "Idioma",
-    "final2": "Mira el final de la temporada 2"
+    "final2": "Mira el final de la temporada 2",
+    "intro2": "Mira la intro de la temporada 2"
   },
   "intro": {
     "skip": "Salta la intro ›",

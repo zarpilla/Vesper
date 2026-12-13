@@ -39,7 +39,8 @@
     "test": "Try a single mission",
     "missions": "Missions",
     "language": "Language",
-    "final2": "Watch the season 2 ending"
+    "final2": "Watch the season 2 ending",
+    "intro2": "Watch the season 2 intro"
   },
   "intro": {
     "skip": "Skip the intro ›",

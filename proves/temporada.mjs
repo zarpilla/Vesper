@@ -24,7 +24,7 @@ const saved=process.argv[3]?readFileSync(process.argv[3],'utf8'):null;
 await ctx.addInitScript(({T1,saved,SEEN})=>{ if(localStorage.getItem('vesper.season'))return;
  if(saved){const d=JSON.parse(saved);localStorage.setItem('vesper.season',d.season);localStorage.setItem('vesper.state',d.state);return}
  localStorage.setItem('vesper.lang','ca');
- localStorage.setItem('vesper.season',JSON.stringify({next:11,done:T1,merit:20,modules:[],fleet:[{id:'n1',cls:'gull',at:null,modules:[]}],active:'n1',accepted:null,station:'moll7',log:[],finalSeen:true,presented:[],converses:SEEN}));
+ localStorage.setItem('vesper.season',JSON.stringify({next:11,done:T1,merit:20,modules:[],fleet:[{id:'n1',cls:'gull',at:null,modules:[]}],active:'n1',accepted:null,station:'moll7',log:[],finalSeen:true,intro2Seen:true,presented:[],converses:SEEN}));
  localStorage.setItem('vesper.state',JSON.stringify({callsign:'Prova'}));},{T1,saved,SEEN});
 const p=await ctx.newPage();
 p.on('pageerror',e=>console.log('  PAGEERROR',e.message.slice(0,300)));

@@ -360,6 +360,21 @@ amb poques mostres, a `sortida/esborrany/<pla>/`; `munta.py --final --esborrany`
 - La música: `python3 intro/musica_final.py` → `game/final/final.ogg` (els instruments i el tema de la intro).
 - El text de la narradora: `game/text/<idioma>/final.json`; a quin pla va, `FINAL` a [vol/src/intro.ts](vol/src/intro.ts).
 
+### La intro i el final de la temporada 2
+
+La intro (38 s) surt un cop, en enlairar-te del Moll 7 per a la primera missió (`intro2Seen` a la partida), i el final
+(40 s), en acabar «La ruta franca» (`final2Seen`): el vídeo acaba amb la ràdio, que hi diu el senyal d'Hèlix, i després
+van el títol i els crèdits. Saltar el final porta a la ràdio; saltar un altre cop, a la Fira. Tots dos es poden tornar a
+mirar des del menú.
+
+- Els plans: [temporada2.py](intro/blender/temporada2.py); el guió, [temporada2.json](intro/blender/temporada2.json).
+  Esborrany, `temporada2.sh`; el render bo, `temporada2_bo.sh` (unes **dues hores** amb una RTX 3060).
+- El vídeo: `python3 intro/blender/temporada2_munta.py --bo` deixa `t2-intro-net.mp4` i `t2-final-net.mp4` (amb el
+  `.json` dels plans) a `intro/blender/sortida/bo/`; es copien a `game/intro2/intro2.*` i `game/final2/final2.*`.
+- La música: la intro fa servir la de la temporada 1; el final, `python3 intro/musica_final2.py` → `game/final2/final2.ogg`.
+- Els textos: `game/text/<idioma>/intro2.json` i `final2.json`; a quin pla van, `INTRO2` i `FINAL2` a
+  [vol/src/intro.ts](vol/src/intro.ts).
+
 ## La presentació de cada missió
 
 Abans de cada missió (i dels reptes del simulador), uns 5 segons de càmera ([presentacio.ts](vol/src/presentacio.ts)): un

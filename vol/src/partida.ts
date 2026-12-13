@@ -149,6 +149,8 @@ export interface Season {
   wrecks?: string[];
   /** Ja s'ha vist el vídeo del final de la temporada (surt un cop, en acabar «La gola»; després, des del menú). */
   finalSeen?: boolean;
+  /** Ja s'ha vist la intro de la temporada 2 (surt un cop, en enlairar-te per a la primera missió). */
+  intro2Seen?: boolean;
   /** El mateix, el de la temporada 2 (en acabar «La ruta franca»). */
   final2Seen?: boolean;
   /** La nau (l'id) que ha tornat tocada d'una missió: la Vet l'arregla i pregunta si hi posa un pedaç. */

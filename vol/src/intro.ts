@@ -4,6 +4,7 @@
  * intros d'Aigua Verne i Ni un ou. El text és a game/text (`intro.*`, `final.*`) i diu en quin pla surt (el .json de
  * cada vídeo: quan comença i acaba cada pla). La música (el .ogg, la fan intro/musica.py i intro/musica_final.py a
  * mida dels plans) va amb el vídeo, i continua sota el títol del final. Es pot saltar (Esc, Espai, o el botó).
+ * Els de la temporada 2 surten d'intro/blender/temporada2.py i temporada2_munta.py --bo (game/intro2 i game/final2).
  */
 import introUrl from '../../game/intro/intro.mp4?url';
 import introJson from '../../game/intro/intro.json';
@@ -11,10 +12,11 @@ import musicUrl from '../../game/intro/intro.ogg?url';
 import finalUrl from '../../game/final/final.mp4?url';
 import finalJson from '../../game/final/final.json';
 import finalMusicUrl from '../../game/final/final.ogg?url';
-import encallada from '../../game/final2/encallada.jpg?url';
-import apaga from '../../game/final2/apaga.jpg?url';
-import comboi from '../../game/final2/comboi.jpg?url';
-import mercat from '../../game/final2/mercat.jpg?url';
+import intro2Url from '../../game/intro2/intro2.mp4?url';
+import intro2Json from '../../game/intro2/intro2.json';
+import final2Url from '../../game/final2/final2.mp4?url';
+import final2Json from '../../game/final2/final2.json';
+import final2MusicUrl from '../../game/final2/final2.ogg?url';
 import { character, t } from './text';
 
 interface Shot {
@@ -25,16 +27,15 @@ interface Shot {
 
 /** Un vídeo amb text: les línies diuen en quin pla, quan (segons des que comença el pla) i quant duren. */
 interface Film {
-  /** El vídeo; si no n'hi ha, `images`: una imatge quieta per a cada pla, amb un moviment lent. */
-  video?: string;
-  images?: Record<string, string>;
+  video: string;
   /** Els crèdits de després del títol (claus de text: els noms de sota de cada feina van amb «.1»). */
   credits?: string[];
-  /** L'últim missatge: sol, damunt del negre, amb el soroll d'una ràdio (qui parla i què diu). */
-  message?: { who: string; lines: string[] };
+  /** El pla on parla una ràdio: se'n sent el soroll (la música ja hi va molt fluixa), i saltar hi porta (que el missatge no es perdi). */
+  radio?: string;
   music: string;
   shots: { duration: number; shots: Shot[] };
-  lines: { shot: string; a: number; lasts: number; text: string }[];
+  /** `who`: qui ho diu, si és per ràdio i no la narradora. */
+  lines: { shot: string; a: number; lasts: number; text: string; who?: string }[];
   /** Les claus del títol de després (el títol i la línia de sota) i del botó de saltar. */
   title: string;
   season: string;
@@ -74,35 +75,46 @@ export const FINAL: Film = {
   skip: 'ui.page.intro.skipFinal',
 };
 
+/** La intro de la temporada 2, en enlairar-te per a «Avui la pilotes tu», la primera missió (i des del menú). */
+export const INTRO2: Film = {
+  video: intro2Url,
+  music: musicUrl,
+  shots: intro2Json,
+  lines: [
+    { shot: 'draga2', a: 0.8, lasts: 4.8, text: 'intro2.1' },
+    { shot: 'sal', a: 0.8, lasts: 5.2, text: 'intro2.2' },
+    { shot: 'anell', a: 0.8, lasts: 6.1, text: 'intro2.3' },
+    { shot: 'pont', a: 0.8, lasts: 4.4, text: 'intro2.4' },
+    { shot: 'pont', a: 6.2, lasts: 4.0, text: 'intro2.5' },
+  ],
+  title: 'intro2.title',
+  season: 'intro2.season',
+  skip: 'ui.page.intro.skip',
+};
+
 /**
- * El final de la temporada 2, en acabar «La ruta franca» (i des del menú; tasca 1201): quatre imatges, el títol, els
- * crèdits i, sol, el senyal d'Hèlix. Els plans i els textos són els mateixos que els de l'esborrany del vídeo
- * (intro/blender/temporada2.json): si el vídeo arriba, només cal canviar `images` per `video` i els temps dels plans.
+ * El final de la temporada 2, en acabar «La ruta franca» (i des del menú; tasca 1201): el vídeo, que acaba amb la ràdio
+ * i el senyal d'Hèlix, el títol i els crèdits.
  */
 export const FINAL2: Film = {
-  images: { encallada, apaga, comboi, mercat },
-  music: finalMusicUrl,
-  shots: {
-    duration: 23,
-    shots: [
-      { id: 'encallada', t0: 0, t1: 5.5 },
-      { id: 'apaga', t0: 5.5, t1: 10.5 },
-      { id: 'comboi', t0: 10.5, t1: 16 },
-      { id: 'mercat', t0: 16, t1: 23 },
-    ],
-  },
+  video: final2Url,
+  music: final2MusicUrl,
+  shots: final2Json,
   lines: [
-    { shot: 'encallada', a: 0.7, lasts: 4.5, text: 'final2.1' },
-    { shot: 'apaga', a: 0.4, lasts: 4.3, text: 'final2.2' },
-    { shot: 'comboi', a: 0.4, lasts: 4.8, text: 'final2.3' },
-    { shot: 'mercat', a: 0.4, lasts: 2.8, text: 'final2.4' },
-    { shot: 'mercat', a: 3.5, lasts: 3.2, text: 'final2.5' },
+    { shot: 'encallada', a: 0.8, lasts: 5.0, text: 'final2.1' },
+    { shot: 'apaga', a: 0.8, lasts: 5.5, text: 'final2.2' },
+    { shot: 'comboi', a: 0.8, lasts: 6.0, text: 'final2.3' },
+    { shot: 'mercat', a: 0.8, lasts: 3.4, text: 'final2.4' },
+    { shot: 'mercat', a: 5.2, lasts: 3.6, text: 'final2.5' },
+    { shot: 'veu', a: 1.0, lasts: 2.7, text: 'final2.helix.1', who: 'helix' },
+    { shot: 'veu', a: 4.0, lasts: 2.4, text: 'final2.helix.2', who: 'helix' },
+    { shot: 'veu', a: 6.7, lasts: 2.7, text: 'final2.helix.3', who: 'helix' },
   ],
   title: 'final2.title',
   season: 'final2.season',
   skip: 'ui.page.intro.skipFinal',
   credits: ['final2.credits.game', 'final2.credits.world', 'final2.credits.tools', 'final2.credits.thanks'],
-  message: { who: 'helix', lines: ['final2.helix.1', 'final2.helix.2', 'final2.helix.3'] },
+  radio: 'veu',
 };
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
@@ -120,14 +132,11 @@ export class Intro {
   private finished = false;
   private onEnd: () => void = () => {};
   private film: Film = INTRO;
-  private readonly slides = $('introslides');
   private readonly credits = $('introcredits');
-  private readonly signal = $('introsignal');
-  /** On és el film, si va amb imatges (segons), i l'últim pas (ms). */
-  private clock = 0;
-  private lastTick = 0;
-  /** Per on va: el film (i el títol), els crèdits, o el missatge. */
-  private stage: 'film' | 'credits' | 'message' = 'film';
+  /** Per on va: el film, o el títol i els crèdits. */
+  private stage: 'film' | 'end' = 'film';
+  /** Ja ha començat el pla de la ràdio (`Film.radio`). */
+  private onAir = false;
   private timers: number[] = [];
 
   /** Fa la intro (o un altre vídeo: el final); `end` es crida quan s'acaba o se salta. */
@@ -143,22 +152,9 @@ export class Intro {
     $('introtitlep').textContent = t(film.season);
     $('introskip').textContent = t(film.skip);
     this.stage = 'film';
-    this.clock = this.lastTick = 0;
+    this.onAir = false;
     this.credits.classList.remove('on');
-    this.signal.classList.remove('on');
-    this.video.classList.toggle('hidden', !film.video);
-    this.slides.classList.toggle('hidden', !film.images);
-    this.slides.replaceChildren(
-      ...Object.entries(film.images ?? {}).map(([id, src]) => {
-        const i = new Image();
-        i.src = src;
-        i.alt = '';
-        i.dataset.id = id;
-        return i;
-      }),
-    );
-    if (film.video) this.startVideo(film.video);
-    else this.video.removeAttribute('src');
+    this.startVideo(film.video);
     document.addEventListener('visibilitychange', this.onVisible);
     this.so();
     addEventListener('keydown', this.onKey);
@@ -179,10 +175,22 @@ export class Intro {
     this.video.onerror = () => this.endTitle();
   }
 
-  /** Saltar: al missatge del final, si n'hi ha (que no es perdi), i si no, al joc. */
+  /** Saltar: al missatge per ràdio del final, si encara no ha sortit (que no es perdi), i si no, al joc. */
   private skip() {
-    if (this.film.message && this.stage !== 'message') this.showMessage();
+    const radio = this.radioShot();
+    if (this.stage === 'film' && radio && !this.onAir && this.video.readyState > 0) this.video.currentTime = radio.t0 + 0.7;
     else this.finish();
+  }
+
+  private radioShot() {
+    return this.film.shots.shots.find((x) => x.id === this.film.radio);
+  }
+
+  /** Comença el pla de la ràdio: se sent el soroll fins que s'acaba el pla. */
+  private goOnAir(left: number) {
+    this.onAir = true;
+    $('introskip').textContent = t('ui.page.intro.skipMessage');
+    this.static(left);
   }
 
   private readonly onKey = (e: KeyboardEvent) => {
@@ -193,43 +201,41 @@ export class Intro {
   };
 
   private readonly onVisible = () => {
-    if (!this.finished && this.film.video && document.visibilityState === 'visible' && this.video.paused && !this.video.ended) void this.video.play().catch(() => {});
+    if (!this.finished && document.visibilityState === 'visible' && this.video.paused && !this.video.ended) void this.video.play().catch(() => {});
   };
 
   private readonly tick = () => {
     if (this.finished) return;
-    const now = performance.now(), film = this.film;
-    // (amb imatges, el rellotge del film és el de la pàgina; amb la pestanya amagada, s'atura)
-    if (film.images) this.clock += Math.min(0.1, this.lastTick ? (now - this.lastTick) / 1000 : 0);
-    this.lastTick = now;
-    const tt = film.images ? this.clock : this.video.currentTime;
-    if (film.images) {
-      const cur = film.shots.shots.find((x) => tt >= x.t0 && tt < x.t1)?.id;
-      for (const i of this.slides.children) (i as HTMLElement).classList.toggle('on', (i as HTMLElement).dataset.id === cur);
-      if (tt >= film.shots.duration) return this.endTitle();
-    }
-    if (film.video && this.video.paused && !this.video.ended && performance.now() - this.retry > 1000) {
+    const tt = this.video.currentTime;
+    if (this.video.paused && !this.video.ended && performance.now() - this.retry > 1000) {
       this.retry = performance.now();
       void this.video.play().catch(() => {});
     }
-    const plans = this.film.shots.shots;
-    let text = '';
+    const plans = this.film.shots.shots, radio = this.radioShot();
+    if (radio && !this.onAir && tt >= radio.t0 + 0.4) this.goOnAir(radio.t1 - tt);
+    let text = '', who = '';
     for (const l of this.film.lines) {
       const p = plans.find((x) => x.id === l.shot);
       if (!p) continue;
       const t0 = p.t0 + l.a;
-      if (tt >= t0 && tt < t0 + l.lasts) text = t(l.text);
+      if (tt >= t0 && tt < t0 + l.lasts) [text, who] = [t(l.text), l.who ?? ''];
     }
     if (text !== this.sub.dataset.text) {
       this.sub.dataset.text = text;
-      if (text) this.sub.textContent = text;
+      if (text) {
+        this.sub.textContent = text;
+        this.sub.classList.toggle('radio', !!who);
+        if (who) {
+          const b = document.createElement('b');
+          b.textContent = character(who)?.name ?? who;
+          this.sub.prepend(b);
+        }
+      }
       this.sub.classList.toggle('on', !!text);
     }
     // La música va amb el vídeo: si el vídeo s'atura, s'atura; si se'n separa, s'hi torna a posar.
     const m = this.music;
-    if (film.images) {
-      if (m?.paused && tt < 1) void m.play().catch(() => {});
-    } else if (m && !this.video.ended) {
+    if (m && !this.video.ended) {
       if (this.video.paused) {
         if (!m.paused) m.pause();
       } else if (m.paused || Math.abs(m.currentTime - tt) > 0.3) {
@@ -259,8 +265,8 @@ export class Intro {
   /** El títol, damunt del negre; després, el joc. */
   private endTitle() {
     if (this.finished || this.stage !== 'film') return;
+    this.stage = 'end';
     cancelAnimationFrame(this.raf);
-    for (const i of this.slides.children) i.classList.remove('on');
     this.sub.classList.remove('on');
     this.title.classList.add('on');
     // La música ja hi porta el cop i l'acord del títol; si el vídeo no ha anat, que en soni el final.
@@ -286,7 +292,6 @@ export class Intro {
 
   /** Els crèdits: cada feina i qui l'ha feta, damunt del negre. */
   private showCredits() {
-    this.stage = 'credits';
     this.title.classList.remove('on');
     this.credits.replaceChildren(
       ...(this.film.credits ?? []).flatMap((k) => {
@@ -298,38 +303,7 @@ export class Intro {
     );
     this.later(() => this.credits.classList.add('on'), 900);
     this.later(() => this.credits.classList.remove('on'), 10500);
-    this.later(() => (this.film.message ? this.showMessage() : this.finish()), 12000);
-  }
-
-  /** El missatge: sol, damunt del negre. Una línia darrere l'altra, amb el soroll d'una ràdio que no s'agafa bé. */
-  private showMessage() {
-    this.clearTimers();
-    cancelAnimationFrame(this.raf);
-    this.stage = 'message';
-    for (const i of this.slides.children) i.classList.remove('on');
-    this.sub.classList.remove('on');
-    this.title.classList.remove('on');
-    this.credits.classList.remove('on');
-    $('introskip').textContent = t('ui.page.intro.skipMessage');
-    const ctx = this.ctx, m = this.music;
-    if (ctx && this.master) this.master.gain.setTargetAtTime(0, ctx.currentTime, 0.5);
-    this.later(() => m?.pause(), 1500);
-    const { who, lines } = this.film.message!;
-    const h = document.createElement('b');
-    h.textContent = character(who)?.name ?? who;
-    const ps = lines.map((k) => {
-      const p = document.createElement('p');
-      p.textContent = t(k);
-      return p;
-    });
-    this.signal.replaceChildren(h, ...ps);
-    this.later(() => {
-      this.signal.classList.add('on');
-      this.static(3.2 * lines.length + 3);
-    }, 2200);
-    ps.forEach((p, i) => this.later(() => p.classList.add('on'), 3200 + i * 3200));
-    this.later(() => this.signal.classList.remove('on'), 3200 + lines.length * 3200 + 2600);
-    this.later(() => this.finish(), 3200 + lines.length * 3200 + 4200);
+    this.later(() => this.finish(), 12000);
   }
 
   /** El soroll d'una ràdio lluny: ve i se'n va, uns segons. */
