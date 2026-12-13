@@ -1,0 +1,198 @@
+{
+  "id": "wanted",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "barrier"
+    ]
+  },
+  "family": "decoy",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 4,
+  "meet": "moll7-rocks-far",
+  "call": [
+    "moll-wd-call",
+    "bru-wd-wait"
+  ],
+  "presentation": {
+    "place": "moll7-hunters",
+    "size": 500
+  },
+  "start": {
+    "place": "moll7-rocks-far",
+    "facing": "moll7-hunters",
+    "radio": [
+      "moll-wd-hello"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "maxSize": "small"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "moll7-rocks-far",
+  "phases": [
+    {
+      "id": "show",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard-chaser": 1,
+            "guard-sentry": 1
+          },
+          "from": "moll7-hunters",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 9,
+          "radio": [
+            "hunter-wd-wait"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "time": 15
+          },
+          {
+            "not": {
+              "hidden": 2
+            }
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "hunter-wd-seen",
+            "bru-wd-go"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lure",
+      "movers": [
+        {
+          "id": "mule",
+          "ship": "mule",
+          "team": "junta",
+          "route": "moll7-in",
+          "throttle": 0.5,
+          "pilot": "bru"
+        }
+      ],
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "vet-wd-away"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "spotted": "mule"
+      },
+      "onFail": {
+        "radio": [
+          "hunter-wd-mule",
+          "bru-wd-back"
+        ],
+        "backTo": "show"
+      },
+      "doneWhen": {
+        "arrived": "mule"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "bru-wd-in",
+            "vet-wd-lose"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lose",
+      "retreatAll": true,
+      "waves": [
+        {
+          "at": 6,
+          "ships": {
+            "guard-chaser": 1,
+            "guard-sentry": 1
+          },
+          "from": "moll7-hunters",
+          "attitude": "attack"
+        }
+      ],
+      "during": [
+        {
+          "at": 7,
+          "radio": [
+            "hunter-wd-again"
+          ],
+          "once": true
+        },
+        {
+          "at": 40,
+          "radio": [
+            "vet-wd-tired"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "any": [
+          {
+            "hidden": 10
+          },
+          {
+            "all": [
+              {
+                "time": 60
+              },
+              {
+                "zone": "moll7-rocks",
+                "who": "player"
+              }
+            ]
+          }
+        ]
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "hunter-wd-lost",
+        "moll-wd-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3,
+        "module": "mint-shield"
+      }
+    }
+  ]
+}

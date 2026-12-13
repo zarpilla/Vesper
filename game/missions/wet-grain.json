@@ -1,0 +1,162 @@
+{
+  "id": "wet-grain",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "terra2-farms",
+  "requires": {
+    "missions": [
+      "house"
+    ]
+  },
+  "family": "courier",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 3,
+  "meet": "terra2-orbit",
+  "call": [
+    "farm-wg-call"
+  ],
+  "callReady": [
+    "farm-wg-ready"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "terra2-orbit",
+    "facing": "terra2",
+    "radio": [
+      "farm-wg-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "cargo"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "terra2-orbit",
+  "surface": {
+    "planet": "terra2",
+    "weather": "dry"
+  },
+  "phases": [
+    {
+      "id": "load",
+      "action": "load",
+      "during": [
+        {
+          "at": 28,
+          "radio": [
+            "farm-wg-hot"
+          ],
+          "once": true
+        },
+        {
+          "at": 75,
+          "radio": [
+            "vet-wg-fields"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "landSurface": "village"
+          },
+          "radio": [
+            "farm-wg-landed"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "village",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "cargo": {
+            "grain": 6
+          }
+        },
+        {
+          "radio": [
+            "farm-wg-go"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dryer",
+      "load": 1.4,
+      "limit": {
+        "seconds": 100,
+        "radio": [
+          "moll-wg-late"
+        ]
+      },
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "vet-wg-heavy"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "not": {
+              "surface": "terra2"
+            }
+          },
+          "radio": [
+            "moll-wg-pad"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "not": {
+              "surface": "terra2"
+            }
+          },
+          {
+            "land": "moll7-pad1"
+          }
+        ]
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "unload": {
+        "grain": 0
+      }
+    },
+    {
+      "radio": [
+        "moll-wg-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2,
+        "module": "long-turbo"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Se'n busca",
+  "tagline": "La Kessel paga pel teu nom, i a la porta de casa hi ha qui el vol cobrar.",
+  "summary": "Dos caçadors de la Fira esperen davant del Moll 7: saben que tard o d'hora hi tornaràs. La Mula de la Bru ha d'entrar al moll, i si la veuen, la pararan per buscar-te a dins. Fes d'esquer: deixa't veure i emporta-te'ls lluny del camí de la Mula fins que sigui dins. Mai no disparem primer.",
+  "objectives": {
+    "show": "Acosta't a la porta del Moll 7 i deixa que els caçadors et vegin",
+    "lure": "Emporta't els caçadors lluny del camí de la Mula fins que sigui dins del moll. Si veuen la Mula, la paren",
+    "lose": "Els caçadors tornen a sortir de la porta del moll: perd-los entre les roques (10 segons sense que et vegin), o aguanta-hi fins que es cansin (60 segons)"
+  },
+  "radio": {
+    "moll-wd-call": "{callsign}, aquí el Moll 7. Tenim visites a la porta, i et busquen a tu.",
+    "moll-wd-hello": "Dos caçadors de la Fira, plantats davant de la boca. No fan res: esperen que tornis a casa.",
+    "bru-wd-wait": "Aquí la Bru, al punt d'espera, amb la Mula plena. Si m'aturen, me la buidaran per veure si hi ets.",
+    "hunter-wd-wait": "Tard o d'hora tothom torna a casa. Nosaltres tenim temps; la Kessel, diners.",
+    "hunter-wd-seen": "Allà! És ella. Anem, que la recompensa no s'esperarà!",
+    "bru-wd-go": "Ja et segueixen. Entro!",
+    "vet-wd-away": "Porta-te'ls lluny del camí de la Bru. Que et vegin prou per seguir-te, però no tant com per tocar-te.",
+    "bru-wd-in": "Soc a dins! La Mula i el que porta.",
+    "vet-wd-lose": "Han anat a la boca a mirar-se la Mula, i el moll no els deixa entrar. Ara aniran per tu: cap a les roques!",
+    "vet-wd-tired": "Aguanta entre les roques! Cobren per feina feta, no per hores: d'aquí a no res es cansaran.",
+    "hunter-wd-again": "La Mula és a dins, i ella no. Anem a buscar-la, que no anirà gaire lluny.",
+    "hunter-wd-mule": "Ep, una Mula a la porta. Atura't, Mula: inspecció.",
+    "bru-wd-back": "M'han vist! Torno al punt d'espera. Torna-ho a provar, {callsign}.",
+    "hunter-wd-lost": "Prou per avui. Tornarem, {callsign}. La Kessel paga cada setmana.",
+    "moll-wd-done": "Ja són fora. La Mula és a dins i tu ets sencera: avui, la casa guanya."
+  }
+}

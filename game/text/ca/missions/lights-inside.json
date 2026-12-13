@@ -1,0 +1,30 @@
+{
+  "title": "Llums a dins",
+  "tagline": "Al Cementiri, una llumeta que parpelleja a mà.",
+  "summary": "Una colla de desballestadors de la Fira fa dos dies que no contesta: van entrar al Cementiri i no n'han sortit. Agafa la Cigonya, troba'ls amb l'escàner entre les naus mortes, passa'ls aire i treu la seva càpsula per la sortida de la banda de la Fira, on una Mula els passarà a buscar.",
+  "objectives": {
+    "search": "Busca la càpsula dels desballestadors amb l'escàner: com més ple, més a prop",
+    "air": "Queda't al costat de la càpsula mentre la Cigonya li passa aire",
+    "tow": "Enganxa la càpsula ({how}) i porta-la a la sortida del Cementiri. Si els furgadors et veuen, et tallaran el cable: torna-la a enganxar"
+  },
+  "objects": {
+    "pod": {
+      "name": "La càpsula dels desballestadors",
+      "phrase": "la càpsula"
+    }
+  },
+  "radio": {
+    "control-li-call": "{callsign}, aquí Control. A la Fira busquen una colla de desballestadors que va entrar al Cementiri. Tenim una Cigonya per a tu.",
+    "control-li-hello": "Fa dos dies que no contesten. Si encara hi són, l'aire se'ls ha d'estar acabant.",
+    "vet-li-lights": "L'altre dia et vaig dir que les llumetes vermelles no eren ningú. Avui, mira-les bé.",
+    "vet-li-scan": "L'escàner busca calor de motor. Prova una direcció: si la barra puja, continua; si baixa, gira.",
+    "control-li-hint": "La Fira diu que treballaven a ponent del cor del Cementiri, a les naus més grosses.",
+    "vet-li-found": "Aquesta llum no és una bateria: s'encén i s'apaga a mà. Hi ha algú!",
+    "fira-li-knock": "Aquí la Fira, a través de la Cigonya… Piquen al vidre! Són tres, i diuen que ens afanyem, que l'aire ja se'ls ha acabat.",
+    "vet-li-breathe": "Ja respiren. Però la càpsula no té motor: enganxa-la i surt per la banda de la Fira. A poc a poc, que dins hi ha gent.",
+    "vet-li-scavengers": "Furgadors de la Kessel! Si et veuen, et tallaran el cable per quedar-se la càpsula. Passa per darrere de les naus mortes.",
+    "fira-li-names": "Aquí la Fira. Són la Nuri, en Pau i l'Ot. L'Ot diu que no l'havien rescatat mai, i que no li agrada.",
+    "fira-li-done": "Ja els tenim! La Mula se'ls emporta. Tots tres demanen el mateix: aigua i dormir.",
+    "vet-li-done": "Llums a dins. La pròxima vegada, aniré a mirar totes les llumetes."
+  }
+}

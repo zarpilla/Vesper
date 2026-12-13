@@ -1,0 +1,30 @@
+{
+  "title": "Lights Inside",
+  "tagline": "In the Graveyard, a little light that blinks by hand.",
+  "summary": "A Fair salvage crew hasn't answered for two days: they went into the Graveyard and never came out. Take the Stork, find them with the scanner among the dead ships, give them air and take their pod out through the exit on the Fair side, where a Mule will pick them up.",
+  "objectives": {
+    "search": "Look for the salvage crew's pod with the scanner: the fuller, the closer",
+    "air": "Stay by the pod while the Stork passes it air",
+    "tow": "Hook the pod ({how}) and take it to the Graveyard exit. If the scrappers see you, they'll cut your cable: hook it up again"
+  },
+  "objects": {
+    "pod": {
+      "name": "The salvage crew's pod",
+      "phrase": "the pod"
+    }
+  },
+  "radio": {
+    "control-li-call": "{callsign}, Control here. The Fair is looking for a salvage crew who went into the Graveyard. We've got a Stork for you.",
+    "control-li-hello": "They haven't answered for two days. If they're still in there, their air must be running out.",
+    "vet-li-lights": "The other day I told you the little red lights were nobody. Today, look at them properly.",
+    "vet-li-scan": "The scanner looks for engine heat. Try a direction: if the bar rises, keep going; if it drops, turn.",
+    "control-li-hint": "The Fair says they were working west of the heart of the Graveyard, on the biggest ships.",
+    "vet-li-found": "That light isn't a battery: it's going on and off by hand. There's someone there!",
+    "fira-li-knock": "The Fair here, through the Stork… They're knocking on the glass! There are three of them, and they say hurry, their air's gone.",
+    "vet-li-breathe": "They're breathing. But the pod has no engine: hook it and go out on the Fair side. Gently, there are people inside.",
+    "vet-li-scavengers": "Kessel scrappers! If they see you, they'll cut your cable to keep the pod. Go round behind the dead ships.",
+    "fira-li-names": "The Fair here. They're Nuri, Pau and Ot. Ot says he's never been rescued before, and he doesn't like it.",
+    "fira-li-done": "We've got them! The Mule's taking them. All three are asking for the same thing: water and sleep.",
+    "vet-li-done": "Lights inside. Next time, I'm checking every little light."
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "id": "no-tithe",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "terra2-farms",
+  "requires": {
+    "missions": [
+      "false-bottom"
+    ]
+  },
+  "family": "stealth",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 3,
+  "meet": "terra2-orbit",
+  "call": [
+    "farm-sd-call"
+  ],
+  "callReady": [
+    "farm-sd-ready"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "terra2-orbit",
+    "facing": "terra2",
+    "radio": [
+      "farm-sd-hello"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "hammer"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "terra2-orbit",
+  "surface": {
+    "planet": "terra2",
+    "weather": "dry"
+  },
+  "phases": [
+    {
+      "id": "load",
+      "action": "load",
+      "during": [
+        {
+          "at": 30,
+          "radio": [
+            "vet-sd-why"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "landSurface": "village"
+          },
+          "radio": [
+            "farm-sd-landed"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "village",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "farm-sd-loaded"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "respawn": "terra2-orbit",
+      "during": [
+        {
+          "at": 25,
+          "radio": [
+            "iri-sd-kessel"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "not": {
+              "surface": "terra2"
+            }
+          },
+          {
+            "zone": "toll-aqua-before",
+            "who": "player"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-sd-slow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toll",
+      "disguise": 35,
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "toll-aqua-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 2,
+          "radio": [
+            "toll-sd-hail"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "toll-aqua",
+            "seconds": 2
+          },
+          "radio": [
+            "toll-sd-scan"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "toll-aqua",
+            "seconds": 9
+          },
+          "radio": [
+            "toll-sd-pass",
+            "iri-sd-calm"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "toll-sd-caught",
+          "iri-sd-again"
+        ],
+        "backTo": "toll",
+        "leave": "toll-aqua-wide"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "toll-aqua",
+            "seconds": 9
+          },
+          {
+            "not": {
+              "zone": "toll-aqua-wide",
+              "who": "player"
+            }
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-sd-out"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fair",
+      "retreatAll": true,
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "vet-sd-tithe"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "fira-near",
+        "who": "player"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-sd-done",
+        "farm-sd-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3,
+        "module": "gyroscope"
+      }
+    }
+  ]
+}

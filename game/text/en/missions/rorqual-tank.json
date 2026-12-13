@@ -1,0 +1,27 @@
+{
+  "title": "The Rorqual's Tank",
+  "tagline": "A whole water tank, and too many people who want it.",
+  "summary": "The Rorqual needs a water tank, and Vet has found a whole one in the Graveyard, in the stern of a dead freighter at the far end. It's too heavy for a normal cable: in the Beetle, hook it and slowly cross the Graveyard to the exit, where Iri is waiting with the Canteen to take it to the Fair.",
+  "objectives": {
+    "find": "Cross the Graveyard to the dead freighter's tank",
+    "drag": "Hook the tank ({how}) and take it to the heart of the Graveyard. If the scrappers see you, they'll cut your cable: hook it up again",
+    "exit": "Take the tank to the Graveyard exit, where the Canteen is waiting. If they see you, they'll cut your cable: hook it up again"
+  },
+  "objects": {
+    "tank": {
+      "name": "The freighter's tank",
+      "phrase": "the tank"
+    }
+  },
+  "radio": {
+    "vet-rt-call": "{callsign}, the Rorqual needs a water tank, and there's a whole one in the Graveyard. Bring a Beetle.",
+    "vet-rt-hello": "It's in the stern of a freighter, at the west end. Covered in dust and in one piece, which is what counts.",
+    "vet-rt-where": "Go past the heart of the Graveyard and keep heading west. If you see a ship broken in two, you're there.",
+    "vet-rt-found": "This is it. Look at the belly on it! It holds ten tonnes of water. Hook it on the strong cable, and don't expect to go fast: with that behind her, the Beetle won't do more than 30 m/s, and no boost.",
+    "vet-rt-scavengers": "Scrappers, and they saw us coming. A tank like this is worth a lot: if they see you, they'll cut your cable. Slip away between the ships.",
+    "iri-rt-more": "Iri here, at the exit with the Canteen. Careful: there are two more between the heart and me, picking at a hull.",
+    "vet-rt-ribs": "Once the Rorqual has a tank, she'll carry water and containers at once. Kessel won't know until they see her go by.",
+    "iri-rt-done": "Got it on the big cable. Off to the Fair, and slowly: it weighs more than you and me put together.",
+    "vet-rt-done": "One piece fewer. The Rorqual has a belly for water now."
+  }
+}

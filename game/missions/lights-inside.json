@@ -1,0 +1,174 @@
+{
+  "id": "lights-inside",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "graveyard-light"
+    ]
+  },
+  "family": "people",
+  "length": "short",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 2,
+  "meet": "graveyard-edge",
+  "call": [
+    "control-li-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "graveyard-edge",
+    "facing": "graveyard-heart",
+    "radio": [
+      "control-li-hello",
+      "vet-li-lights"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "heal"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "pod",
+      "model": "capsule",
+      "place": "graveyard-crew"
+    }
+  ],
+  "respawn": "graveyard-edge",
+  "phases": [
+    {
+      "id": "search",
+      "scan": "graveyard-crew",
+      "during": [
+        {
+          "at": 30,
+          "radio": [
+            "vet-li-scan"
+          ],
+          "once": true
+        },
+        {
+          "at": 70,
+          "radio": [
+            "control-li-hint"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "graveyard-crew",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-li-found"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "air",
+      "action": "air",
+      "during": [
+        {
+          "at": 7,
+          "radio": [
+            "fira-li-knock"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "graveyard-crew",
+        "seconds": 12
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-li-breathe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tow",
+      "tow": "pod",
+      "cutTow": true,
+      "waves": [
+        {
+          "at": 4,
+          "ships": {
+            "guard": 2
+          },
+          "from": "graveyard-scavengers",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 5,
+          "radio": [
+            "vet-li-scavengers"
+          ],
+          "once": true
+        },
+        {
+          "at": 26,
+          "radio": [
+            "fira-li-names"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "graveyard-exit",
+            "who": "player"
+          },
+          {
+            "towing": "pod"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "hide": "pod"
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-li-done",
+        "vet-li-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2,
+        "module": "new-ribs"
+      }
+    }
+  ]
+}

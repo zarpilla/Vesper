@@ -1,5 +1,5 @@
 {
-  "_": "Terra-2: el Moll 7, la base, on comença tot. Davant de la boca, la boia i el punt d'espera; a l'esquerra, un camp de roques (per als encàrrecs del moll), apartat del camí cap als altres llocs.",
+  "_": "Terra-2: el Moll 7, la base, on comença tot. Davant de la boca, la boia i el punt d'espera; a l'esquerra, un camp de roques (per als encàrrecs del moll), apartat del camí cap als altres llocs. Temporada 2: l'òrbita de Terra-2 (d'on es baixa a les granges), i on esperen els caçadors al camí de la Mula (moll7-hunters, la ruta moll7-in, de darrere del punt d'espera fins a la boca).",
   "places": {
     "moll7-rocks": { "pos": [3460, 3130, 13870], "radius": 300 },
     "moll7-rocks-edge": { "pos": [3790, 3120, 13850], "radius": 50 },
@@ -9,7 +9,9 @@
     "moll7-wait": { "pos": [5220, 3130, 13470], "radius": 70 },
     "moll7-buoy": { "pos": [4420, 3060, 13100], "radius": 60 },
     "moll7-guards": { "pos": [4900, 3180, 12980], "radius": 130 },
-    "terra2": { "from": "terra2", "offset": [0, 0, 0], "radius": 1500 }
+    "terra2": { "from": "terra2", "offset": [0, 0, 0], "radius": 1500 },
+    "terra2-orbit": { "from": "terra2", "offset": [-900, 300, -2300], "radius": 200 },
+    "moll7-hunters": { "pos": [4800, 3115, 13580], "radius": 130 }
   },
   "models": [
     {
@@ -23,7 +25,8 @@
   ],
   "routes": [
     { "id": "moll7-lane", "points": [[4445, 3096, 13960], [4500, 3100, 13800], [4640, 3110, 13670], [4810, 3120, 13580], [5010, 3130, 13520], [5220, 3130, 13470]] },
-    { "id": "moll7-return", "points": [[3880, 3120, 13830], [4060, 3110, 13790], [4240, 3100, 13820], [4370, 3096, 13890], [4441, 3096, 13980]] }
+    { "id": "moll7-return", "points": [[3880, 3120, 13830], [4060, 3110, 13790], [4240, 3100, 13820], [4370, 3096, 13890], [4441, 3096, 13980]] },
+    { "id": "moll7-in", "points": [[5600, 3140, 13380], [5220, 3130, 13470], [5010, 3130, 13520], [4810, 3120, 13580], [4640, 3110, 13670], [4500, 3100, 13800], [4445, 3096, 13960]] }
   ],
   "rocks": [
     {

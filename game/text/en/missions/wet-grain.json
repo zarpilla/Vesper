@@ -1,0 +1,22 @@
+{
+  "title": "Wet Grain",
+  "tagline": "Freshly cut grain waits for no one.",
+  "summary": "The farms cut their grain at dawn, and it's wet: if it isn't dried soon, it heats up and spoils. Fly a Mule down to the farms, load six crates and take them to the dryer at Dock 7, pad 1. From the moment your hold is full, the clock is running: arrive late and there's no pay.",
+  "objectives": {
+    "load": "Land on the pad at the Terra-2 farms and wait while they load the grain",
+    "dryer": "Take the grain to the dryer: land at Dock 7 (pad 1) within 100 seconds"
+  },
+  "radio": {
+    "farm-wg-call": "{callsign}, the farms here. We cut at dawn and the grain is wet: it dries today or it's lost. We need a Mule.",
+    "farm-wg-ready": "{callsign}, the farms here. We can see you've got a Mule: come down, the grain's wet and it won't wait.",
+    "farm-wg-hello": "Head for the silos, in the middle of the round fields. The golden ones are already cut.",
+    "farm-wg-hot": "Wet grain heats up on its own, like hay. In the morning it smells of bread; by evening, of muck.",
+    "vet-wg-fields": "Look at the fields: every circle is an irrigation arm going round. They buy the water from Kessel, drop by drop.",
+    "farm-wg-landed": "Got you. Open the hold: it's six crates.",
+    "farm-wg-go": "Loaded! The dryer's at Dock 7. From now on you've got 100 seconds before the grain starts to stew.",
+    "vet-wg-heavy": "Wet grain weighs like lead. The Mule will complain on the climb: let her complain, and don't ease off.",
+    "moll-wg-pad": "Dock 7 to the Mule: the dryer's on pad 1. Come straight in, there's no time for manoeuvres.",
+    "moll-wg-late": "Too late: this grain's already stewing. We'll dry it for the hens anyway, but I can't pay you. Try again from the board if you want paying.",
+    "moll-wg-done": "Six crates in the dryer, in good time. This winter there'll be bread at Dock 7."
+  }
+}

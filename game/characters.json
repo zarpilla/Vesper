@@ -70,5 +70,8 @@
   },
   "helix": {
     "color": "#9ad0ff"
+  },
+  "farm": {
+    "color": "#d8c070"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "_": "Temporada 2: el Cementiri, el camp de naus mortes entre Ferrum i Aqua (de la guerra de preus d'abans), amb el far apagat de la Confraria vella al mig. Per la banda de Rovell s'hi entra (graveyard-edge); per la de la Fira se'n surt (graveyard-exit), i d'allà surt la ruta franca nova cap a la Fira (convoy-run, fins a convoy-mid, passat el control de la Kessel de convoy-customs; i convoy-run-2, fins a tocar de la Fira).",
+  "_": "Temporada 2: el Cementiri, el camp de naus mortes entre Ferrum i Aqua (de la guerra de preus d'abans), amb el far apagat de la Confraria vella al mig. Per la banda de Rovell s'hi entra (graveyard-edge); per la de la Fira se'n surt (graveyard-exit), i d'allà surt la ruta franca nova cap a la Fira (convoy-run, fins a convoy-mid, passat el control de la Kessel de convoy-customs; i convoy-run-2, fins a tocar de la Fira). Als encàrrecs de Rovell (temporada 2): la càpsula dels desballestadors (graveyard-crew) i el dipòsit per al Rorqual (graveyard-tank), entre les naus mortes, i on ronden més furgadors, entre el cor i la sortida (graveyard-mid).",
   "places": {
     "rorqual-hull": {
       "pos": [
@@ -112,6 +112,30 @@
         17720
       ],
       "radius": 40
+    },
+    "graveyard-crew": {
+      "pos": [
+        -21700,
+        -850,
+        18700
+      ],
+      "radius": 60
+    },
+    "graveyard-tank": {
+      "pos": [
+        -22000,
+        -900,
+        18600
+      ],
+      "radius": 80
+    },
+    "graveyard-mid": {
+      "pos": [
+        -21100,
+        -700,
+        19100
+      ],
+      "radius": 120
     }
   },
   "models": [

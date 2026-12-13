@@ -1,0 +1,35 @@
+{
+  "title": "Sense delme",
+  "tagline": "El gra de les granges, pel peatge, sense deixar-hi res.",
+  "summary": "El port d'Aqua compra gra de les granges, però al peatge d'Aqua la Kessel se'n queda una part, i a les granges ja no els surt a compte. Amb un Martell de la Fira, baixa a les granges a carregar el doble fons, passa l'escàner del peatge fent veure que ets de la Kessel (a poc a poc, sense turbo) i porta el gra a la Fira.",
+  "objectives": {
+    "load": "Aterra a la plataforma de les granges i espera que t'omplin el doble fons",
+    "go": "Puja a l'espai i vola fins al peatge d'Aqua, per la banda de Terra-2",
+    "toll": "Passa per l'escàner del peatge fent veure que ets de la Kessel (a poc a poc, sense turbo), i allunya't del peatge igual de tranquil·la",
+    "fair": "Porta el gra a la Fira"
+  },
+  "actions": {
+    "load": "T'omplen el doble fons de gra",
+    "toll": "L'escàner revisa el Martell"
+  },
+  "radio": {
+    "farm-sd-call": "{callsign}, aquí les granges. El port d'Aqua ens compra gra, però al peatge ens en prenen una part, i cada cop més gran. Tens un Martell?",
+    "farm-sd-ready": "{callsign}, aquí les granges. Ja veiem el Martell: baixa, que tenim el gra a punt i el doble fons per omplir.",
+    "farm-sd-hello": "Baixa a les sitges. Ningú de la Kessel aterra mai a les granges: avui, un Martell. Els veïns en parlaran tot l'any.",
+    "vet-sd-why": "Amb el que la Kessel es queda al peatge, aquí paguen l'aigua dels camps. Paguen l'aigua amb el gra que els prenen.",
+    "farm-sd-landed": "No et moguis: el doble fons s'omple per sota.",
+    "farm-sd-loaded": "Ple fins a dalt. Per sobre, la bodega buida, com un Martell que torna de servei.",
+    "iri-sd-kessel": "Al peatge, ets de la Kessel. A poc a poc, sense turbo, i sense saludar.",
+    "vet-sd-slow": "Ja hi som. Afluixa i passa per l'anell. I quan acabin, no corris: qui corre, amaga alguna cosa.",
+    "toll-sd-hail": "Martell, aquí el peatge d'Aqua. Passeu per l'escàner. Velocitat de maniobra.",
+    "toll-sd-scan": "Escanejant… Martell de servei. Origen: Terra-2. Bodega: buida.",
+    "toll-sd-pass": "Tot correcte. Bon servei, Martell.",
+    "iri-sd-calm": "Ara, el més difícil: allunya't a poc a poc, com si t'avorrissis. Fins que el peatge quedi enrere.",
+    "toll-sd-caught": "Martell, no responeu al protocol. Atureu-vos per a inspecció. Guardes, intercepteu.",
+    "iri-sd-again": "T'han vist córrer. Allunya't, deixa que es calmin i torna-hi, aquest cop sense pressa.",
+    "vet-sd-out": "Fora! Ja pots córrer tant com vulguis: cap a la Fira.",
+    "vet-sd-tithe": "El que la Kessel s'hauria quedat al peatge, avui arriba sencer a la Fira. Les granges ho notaran.",
+    "fira-sd-done": "Aquí la Fira. Gra de Terra-2, i sense delme? El port d'Aqua el passa a buscar demà.",
+    "farm-sd-done": "Doncs aquest mes, l'aigua dels camps la paga la Kessel. Gràcies, {callsign}."
+  }
+}

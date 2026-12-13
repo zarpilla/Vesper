@@ -1,0 +1,22 @@
+{
+  "title": "Gra humit",
+  "tagline": "El gra acabat de segar no espera ningú.",
+  "summary": "A les granges han segat de matinada i el gra és humit: si no l'asseques aviat, s'escalfa i es fa malbé. Baixa a les granges amb una Mula, carrega'n sis caixes i porta-les a l'assecador del Moll 7, a la plataforma 1. Des que tens la bodega plena, hi ha temps comptat: si hi arribes tard, no hi ha paga.",
+  "objectives": {
+    "load": "Aterra a la plataforma de les granges de Terra-2 i espera que et carreguin el gra",
+    "dryer": "Porta el gra a l'assecador: aterra al Moll 7 (plataforma 1) en menys de 100 segons"
+  },
+  "radio": {
+    "farm-wg-call": "{callsign}, aquí les granges. Hem segat de matinada i el gra és humit: o s'asseca avui o es perd. Necessitem una Mula.",
+    "farm-wg-ready": "{callsign}, aquí les granges. Ja veiem que portes una Mula: baixa, que el gra és humit i no espera.",
+    "farm-wg-hello": "Baixa cap a les sitges, al mig dels camps rodons. Els daurats ja són segats.",
+    "farm-wg-hot": "El gra humit s'escalfa sol, com el fenc. Al matí fa olor de pa; al vespre, de femer.",
+    "vet-wg-fields": "Mira els camps: cada cercle és un braç de reg que gira. L'aigua la compren a la Kessel, gota a gota.",
+    "farm-wg-landed": "Ja et tenim. Obre la bodega, que són sis caixes.",
+    "farm-wg-go": "Carregada! L'assecador és al Moll 7. Des d'ara tens 100 segons abans que el gra comenci a bullir.",
+    "vet-wg-heavy": "El gra mullat pesa com plom. La Mula protestarà en pujar: deixa-la protestar i no afluixis.",
+    "moll-wg-pad": "Moll 7 a la Mula: l'assecador és a la plataforma 1. Entra de cara, que no tenim temps de maniobres.",
+    "moll-wg-late": "Massa tard: aquest gra ja bull. L'assecarem igualment per a les gallines, però no et puc pagar. Torna-hi des del tauler si vols cobrar.",
+    "moll-wg-done": "Sis caixes a l'assecador, ben a temps. Aquest hivern, al Moll 7 hi haurà pa."
+  }
+}

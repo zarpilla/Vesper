@@ -1,0 +1,27 @@
+{
+  "title": "El dipòsit del Rorqual",
+  "tagline": "Un dipòsit d'aigua sencer, i massa gent que el vol.",
+  "summary": "Al Rorqual li falta el dipòsit d'aigua, i la Vet n'ha trobat un de sencer al Cementiri, a la popa d'un carguer mort, a l'altra punta. Pesa massa per a un cable normal: amb l'Escarabat, enganxa'l i travessa a poc a poc el Cementiri fins a la sortida, on l'Iri l'espera amb la Cantimplora per endur-se'l a la Fira.",
+  "objectives": {
+    "find": "Travessa el Cementiri fins al dipòsit del carguer mort",
+    "drag": "Enganxa el dipòsit ({how}) i porta'l fins al cor del Cementiri. Si els furgadors et veuen, et tallaran el cable: torna'l a enganxar",
+    "exit": "Porta el dipòsit a la sortida del Cementiri, on t'espera la Cantimplora. Si et veuen, et tallaran el cable: torna'l a enganxar"
+  },
+  "objects": {
+    "tank": {
+      "name": "El dipòsit del carguer",
+      "phrase": "el dipòsit"
+    }
+  },
+  "radio": {
+    "vet-rt-call": "{callsign}, al Rorqual li falta un dipòsit d'aigua, i al Cementiri n'hi ha un de sencer. Porta un Escarabat.",
+    "vet-rt-hello": "És a la popa d'un carguer, a la punta de ponent. Ple de pols i sencer, que és el que compta.",
+    "vet-rt-where": "Passa pel costat del cor del Cementiri i continua cap a ponent. Si veus una nau partida en dos, ja hi ets.",
+    "vet-rt-found": "Aquí és. Mira quina panxa! Hi caben deu tones d'aigua. Enganxa'l amb el cable fort, i no esperis córrer: amb això al darrere, l'Escarabat no passarà de 30 m/s, i sense turbo.",
+    "vet-rt-scavengers": "Furgadors, i ens han vist venir. Un dipòsit així val molt: si et veuen, et tallaran el cable. Fes-te fonedissa entre les naus.",
+    "iri-rt-more": "Aquí l'Iri, a la sortida amb la Cantimplora. Compte: n'hi ha dos més entre el cor i jo, remenant un buc.",
+    "vet-rt-ribs": "Quan el Rorqual tingui dipòsit, podrà portar aigua i contenidors alhora. La Kessel no ho sabrà fins que el vegi passar.",
+    "iri-rt-done": "Ja el tinc al cable gros. Cap a la Fira, i a poc a poc: pesa més que tu i jo juntes.",
+    "vet-rt-done": "Un tros menys. El Rorqual ja té ventre per a l'aigua."
+  }
+}

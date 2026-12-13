@@ -1,0 +1,35 @@
+{
+  "title": "No Tithe",
+  "tagline": "Grain from the farms, through the toll, leaving nothing behind.",
+  "summary": "Aqua port buys grain from the farms, but at the Aqua toll Kessel keeps a share, and the farms can't make it pay any more. In a Hammer from the Fair, fly down to the farms to fill the false bottom, go through the toll scanner pretending to be Kessel (slowly, no boost) and take the grain to the Fair.",
+  "objectives": {
+    "load": "Land on the farms' pad and wait while they fill the false bottom",
+    "go": "Climb into space and fly to the Aqua toll, on the Terra-2 side",
+    "toll": "Go through the toll scanner pretending to be Kessel (slowly, no boost), and leave the toll just as calmly",
+    "fair": "Take the grain to the Fair"
+  },
+  "actions": {
+    "load": "They're filling the false bottom with grain",
+    "toll": "The scanner is checking the Hammer"
+  },
+  "radio": {
+    "farm-sd-call": "{callsign}, the farms here. Aqua port buys our grain, but at the toll they take a share, and a bigger one every time. Have you got a Hammer?",
+    "farm-sd-ready": "{callsign}, the farms here. We can see the Hammer: come down, the grain's ready and the false bottom's waiting.",
+    "farm-sd-hello": "Head down to the silos. Nobody from Kessel ever lands at the farms: today, a Hammer. The neighbours will talk about it all year.",
+    "vet-sd-why": "With what Kessel keeps at the toll, the farms pay for the water for their fields. They pay for the water with the grain that's taken from them.",
+    "farm-sd-landed": "Don't move: the false bottom fills from underneath.",
+    "farm-sd-loaded": "Full to the top. And on top, an empty hold, like a Hammer coming back from duty.",
+    "iri-sd-kessel": "At the toll, you're Kessel. Slowly, no boost, and no waving.",
+    "vet-sd-slow": "Here we are. Ease off and go through the ring. And when they're done, don't rush: people who rush are hiding something.",
+    "toll-sd-hail": "Hammer, Aqua toll here. Go through the scanner. Manoeuvring speed.",
+    "toll-sd-scan": "Scanning… Hammer on duty. Origin: Terra-2. Hold: empty.",
+    "toll-sd-pass": "All in order. Good service, Hammer.",
+    "iri-sd-calm": "Now the hard part: move away slowly, as if you were bored. Until the toll is behind you.",
+    "toll-sd-caught": "Hammer, you're not following protocol. Stop for inspection. Guards, intercept.",
+    "iri-sd-again": "They saw you rush. Get away, let them calm down and go back, without hurrying this time.",
+    "vet-sd-out": "Out! Now you can go as fast as you like: to the Fair.",
+    "vet-sd-tithe": "What Kessel would have kept at the toll gets to the Fair whole today. The farms will feel it.",
+    "fira-sd-done": "The Fair here. Terra-2 grain, and no tithe? Aqua port will pick it up tomorrow.",
+    "farm-sd-done": "Then this month, Kessel pays for the water in our fields. Thank you, {callsign}."
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "id": "rorqual-tank",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "big-hull"
+    ]
+  },
+  "family": "tow",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 4,
+  "meet": "graveyard-edge",
+  "call": [
+    "vet-rt-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "graveyard-edge",
+    "facing": "graveyard-heart",
+    "radio": [
+      "vet-rt-hello"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "needs": [
+      "strong-tow"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "parked": [
+    {
+      "ship": "cantimplora",
+      "place": "graveyard-exit",
+      "facing": "fira"
+    }
+  ],
+  "objects": [
+    {
+      "id": "tank",
+      "model": "tank",
+      "place": "graveyard-tank"
+    }
+  ],
+  "respawn": "graveyard-edge",
+  "phases": [
+    {
+      "id": "find",
+      "during": [
+        {
+          "at": 10,
+          "radio": [
+            "vet-rt-where"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "graveyard-tank",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-rt-found"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drag",
+      "tow": "tank",
+      "cutTow": true,
+      "breakdown": {
+        "maxSpeed": 30
+      },
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "graveyard-scavengers",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 4,
+          "radio": [
+            "vet-rt-scavengers"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "graveyard-heart",
+            "who": "player"
+          },
+          {
+            "towing": "tank"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "iri-rt-more"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "tow": "tank",
+      "cutTow": true,
+      "breakdown": {
+        "maxSpeed": 30
+      },
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "graveyard-mid",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 18,
+          "radio": [
+            "vet-rt-ribs"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "graveyard-exit",
+            "who": "player"
+          },
+          {
+            "towing": "tank"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "hide": "tank"
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "iri-rt-done",
+        "vet-rt-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3,
+        "module": "double-hook"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Wanted",
+  "tagline": "Kessel pays for your name, and there's someone at the front door who wants to collect.",
+  "summary": "Two hunters from the Fair are waiting outside Dock 7: they know you'll come home sooner or later. Bru's Mule has to get into the dock, and if they see her, they'll stop her to search her for you. Be the decoy: let yourself be seen and draw them away from the Mule's path until she's inside. We never shoot first.",
+  "objectives": {
+    "show": "Go up to the Dock 7 entrance and let the hunters see you",
+    "lure": "Draw the hunters away from the Mule's path until she's inside the dock. If they see the Mule, they'll stop her",
+    "lose": "The hunters are coming out of the dock entrance again: lose them among the rocks (10 seconds without being seen), or hold out there until they tire (60 seconds)"
+  },
+  "radio": {
+    "moll-wd-call": "{callsign}, Dock 7 here. We've got visitors at the door, and they're looking for you.",
+    "moll-wd-hello": "Two hunters from the Fair, parked outside the entrance. They're not doing anything: they're waiting for you to come home.",
+    "bru-wd-wait": "Bru here, at the holding point, with a full Mule. If they stop me, they'll empty her to see if you're inside.",
+    "hunter-wd-wait": "Sooner or later everyone comes home. We've got time; Kessel's got money.",
+    "hunter-wd-seen": "There! That's her. Come on, the reward won't wait!",
+    "bru-wd-go": "They're on you. I'm going in!",
+    "vet-wd-away": "Draw them away from Bru's path. Let them see enough of you to follow, but not enough to hit you.",
+    "bru-wd-in": "I'm in! The Mule and everything in her.",
+    "vet-wd-lose": "They went to the entrance to look at the Mule, and the dock won't let them in. Now they'll come for you: to the rocks!",
+    "vet-wd-tired": "Hold out among the rocks! They're paid by the job, not by the hour: they'll tire any moment now.",
+    "hunter-wd-again": "The Mule's inside, and she isn't. Let's go and find her: she won't have gone far.",
+    "hunter-wd-mule": "Hey, a Mule at the door. Stop, Mule: inspection.",
+    "bru-wd-back": "They've seen me! I'm going back to the holding point. Try again, {callsign}.",
+    "hunter-wd-lost": "That's enough for today. We'll be back, {callsign}. Kessel pays every week.",
+    "moll-wd-done": "They're gone. The Mule's inside and you're in one piece: today, home wins."
+  }
+}
