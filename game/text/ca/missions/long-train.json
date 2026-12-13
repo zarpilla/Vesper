@@ -1,0 +1,23 @@
+{
+  "title": "El tren llarg",
+  "tagline": "Vuit contenidors per a Rovell, i la Kessel amb les tisores.",
+  "summary": "La Fira envia a Rovell vuit contenidors de gra i vidre, i a l'altra banda del Cementiri els esperen les Mules dels miners. Porta'ls amb el Rorqual per la ruta franca i per la vora del Cementiri. La Kessel en voldrà tallar els cables: la Bru vola al teu costat amb l'Escarabat i adorm les que s'hi acostin. Si en perds més de tres, tornem a començar.",
+  "objectives": {
+    "run": "Porta el tren de vuit contenidors per la ruta franca fins a mig camí del Cementiri. No en perdis més de tres",
+    "control": "Passa per davant del control de la Kessel i porta el tren fins a la sortida del Cementiri. Si les llanternes et veuen, vindran a tallar cables. No en perdis més de tres",
+    "edge": "Vorejant el Cementiri, porta el tren fins a l'altra banda, on t'esperen les Mules de Rovell. Compte amb els revolts: el tren talla per dins. No en perdis més de tres"
+  },
+  "radio": {
+    "fira-lt-call": "{callsign}, aquí la Fira. Tenim vuit contenidors per als miners de Rovell, i només una nau on hi caben tots.",
+    "fira-lt-hello": "Gra de Terra-2 i vidre d'Aqua. Les Mules de Rovell t'esperen a l'altra banda del Cementiri.",
+    "bru-lt-plan": "Jo vaig al teu costat amb l'Escarabat. Tu no frenis, i de les tisores ja me n'encarrego jo.",
+    "vet-lt-scissors": "Ja hi són: guardes amb tisores. A tu no et volen: volen l'últim contenidor.",
+    "bru-lt-cut": "Ens n'han pres un! Que no en pesquin cap més.",
+    "fira-lt-lost": "N'hem perdut massa. Tornem a carregar el tren, i tornem-hi.",
+    "toll-lt-stop": "Control de la Kessel. Tren de contenidors, atureu-vos per inspecció i pagueu el delme.",
+    "bru-lt-control": "Delme, diu. Aquesta ruta és franca. Passa-hi per davant i no t'aturis.",
+    "control-lt-done": "Control de Rovell. Vuit contenidors esperats, i aquí els tenim. Les Mules ja els carreguen.",
+    "fira-lt-done": "Un tren sencer per una ruta franca. Això, fa un any, no ho hauria fet ningú. Té: ganxos per a la bodega.",
+    "bru-lt-edge": "Ara, per la vora del Cementiri, i els revolts ben oberts, que el tren talla per dins."
+  }
+}

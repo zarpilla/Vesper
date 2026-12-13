@@ -1,0 +1,188 @@
+{
+  "id": "toll-ear",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "fira",
+  "requires": {
+    "missions": [
+      "salt-iron"
+    ]
+  },
+  "family": "stealth",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 3,
+  "meet": "toll-rovell-start",
+  "call": [
+    "fira-te-call"
+  ],
+  "presentation": {
+    "place": "toll-rovell",
+    "size": 900
+  },
+  "start": {
+    "place": "toll-rovell-start",
+    "facing": "toll-rovell-ear",
+    "radio": [
+      "fira-te-hello",
+      "vet-te-plan"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "toll-rovell-start",
+  "phases": [
+    {
+      "id": "sneak",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "toll-rovell-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "vet-te-seen"
+        ],
+        "backTo": "sneak"
+      },
+      "doneWhen": {
+        "zone": "toll-rovell-ear",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-te-here"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "action": "observe",
+      "respawn": "toll-rovell-start",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "toll-rovell-guards",
+          "attitude": "patrol"
+        },
+        {
+          "at": 12,
+          "ships": {
+            "guard": 2
+          },
+          "from": "toll-rovell-shift",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "when": {
+            "measure": "toll-rovell-ear",
+            "seconds": 3
+          },
+          "radio": [
+            "toll-te-1",
+            "toll-te-2"
+          ],
+          "once": true
+        },
+        {
+          "at": 13,
+          "radio": [
+            "vet-te-shift"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "toll-rovell-ear",
+            "seconds": 17
+          },
+          "radio": [
+            "toll-te-3",
+            "toll-te-4"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "vet-te-seen"
+        ],
+        "backTo": "listen",
+        "leave": "toll-rovell-ear"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "toll-rovell-ear",
+            "seconds": 28
+          },
+          {
+            "radioQuiet": true
+          },
+          {
+            "hidden": 5
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-te-got"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "doneWhen": {
+        "land": "station-pad1"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "control-te-done",
+        "fira-te-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2,
+        "module": "lights-out"
+      }
+    }
+  ]
+}

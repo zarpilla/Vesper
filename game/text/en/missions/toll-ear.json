@@ -1,0 +1,28 @@
+{
+  "title": "An Ear on the Toll",
+  "tagline": "At the Rust toll they talk too much on the radio.",
+  "summary": "The Mules taking salt to Rust by the long route would like to know when the shift changes at the Rust toll. The Fair says the customs officers tell each other everything on the radio. Hide in the rocks beside the toll, listen to them without being seen, and take it to Rust Station.",
+  "objectives": {
+    "sneak": "Reach the rocks beside the Rust toll without any searchlight seeing you",
+    "listen": "Listen to the toll's radio from the rocks for 28 seconds, and go 5 seconds without a searchlight seeing you. If they see you, they raise the alarm",
+    "home": "Take it to Rust Station and land on the pad"
+  },
+  "actions": {
+    "listen": "Listening to the toll's radio"
+  },
+  "radio": {
+    "fira-te-call": "{callsign}, this is the Fair. The salt Mules want to get past Rust without leaving half behind. Will you be our ear?",
+    "fira-te-hello": "The Rust customs officers get bored, and when they're bored they talk. Listen to them.",
+    "vet-te-plan": "There are some rocks beside the toll. You can hear them from there. Until then, don't let them see you.",
+    "vet-te-seen": "They've seen you. Get away, let them forget about you, and try again.",
+    "vet-te-here": "We're there. Tuck in and don't move: let the toll's radio do the talking.",
+    "toll-te-1": "Rust toll to Counting House. Nothing to report. Two iron ships, tithe collected.",
+    "toll-te-2": "Counting House to Rust. Received. The relief is on its way: shift change at three, as always.",
+    "vet-te-shift": "Here comes the relief, and it'll pass right by the rocks. Keep still and well tucked in.",
+    "toll-te-3": "Rust. During the change, the scanner shuts down to recalibrate. Three minutes, as always.",
+    "toll-te-4": "Three minutes. And nobody hears about it, you know what the Fair is like.",
+    "vet-te-got": "At three, and three minutes blind. We've got it. Let's go and tell Rust.",
+    "control-te-done": "Rust Control. At three, and three minutes with no scanner. We'll tell every salt Mule.",
+    "fira-te-done": "We know what the Fair is like: we listen. Here, for next time: Lights Out."
+  }
+}

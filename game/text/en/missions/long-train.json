@@ -1,0 +1,23 @@
+{
+  "title": "The Long Train",
+  "tagline": "Eight containers for Rust, and Kessel with the scissors.",
+  "summary": "The Fair is sending eight containers of grain and glass to Rust, and the miners' Mules are waiting for them on the far side of the Graveyard. Take them in the Rorqual along the free route and round the edge of the Graveyard. Kessel will want to cut the cables: Bru flies beside you in the Beetle and puts to sleep any that come close. Lose more than three, and we start again.",
+  "objectives": {
+    "run": "Take the train of eight containers along the free route to halfway to the Graveyard. Don't lose more than three",
+    "control": "Go past the Kessel checkpoint and take the train to the Graveyard exit. If the searchlights see you, they'll come to cut cables. Don't lose more than three",
+    "edge": "Skirting the Graveyard, take the train to the far side, where the Rust Mules are waiting. Watch the bends: the train cuts the corner. Don't lose more than three"
+  },
+  "radio": {
+    "fira-lt-call": "{callsign}, this is the Fair. We've got eight containers for the Rust miners, and only one ship that fits them all.",
+    "fira-lt-hello": "Grain from Terra-2 and glass from Aqua. The Rust Mules are waiting for you on the far side of the Graveyard.",
+    "bru-lt-plan": "I'll fly beside you in the Beetle. You don't brake, and I'll deal with the scissors.",
+    "vet-lt-scissors": "Here they are: guards with scissors. They don't want you: they want the last container.",
+    "bru-lt-cut": "They've taken one! Don't let them fish out any more.",
+    "fira-lt-lost": "We've lost too many. Let's load the train again and have another go.",
+    "toll-lt-stop": "Kessel checkpoint. Container train, stop for inspection and pay the tithe.",
+    "bru-lt-control": "Tithe, they say. This route is free. Go right past them and don't stop.",
+    "control-lt-done": "Rust Control. Eight containers expected, and here they are. The Mules are loading them now.",
+    "fira-lt-done": "A whole train along a free route. A year ago nobody would have done that. Here: hooks for your hold.",
+    "bru-lt-edge": "Now round the edge of the Graveyard, and take the bends wide: the train cuts the corner."
+  }
+}

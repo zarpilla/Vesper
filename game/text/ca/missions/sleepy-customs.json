@@ -1,0 +1,22 @@
+{
+  "title": "Duaners adormits",
+  "tagline": "Una Mula de gra, quatre llanternes i un fibló.",
+  "summary": "La Bru surt de la Fira amb una Mula de gra per als miners de Rovell, i la Kessel ha posat duaners a la sortida, a esperar-la. Si la veuen, la fan tornar. Vola-hi al davant amb la Vespa i deixa sense motors almenys dos duaners amb el fibló: una guarda picada no veu res, i el fibló no fa mal a ningú.",
+  "objectives": {
+    "escort": "Acompanya la Mula de la Bru fins a la ruta llarga sense que cap llanterna la vegi. Deixa sense motors almenys dos duaners amb el fibló",
+    "home": "Torna a la Fira i aterra a la plataforma"
+  },
+  "radio": {
+    "bru-dz-call": "{callsign}, soc la Bru. Porto gra als de Rovell, i a la sortida de la Fira m'esperen duaners. Tens la Vespa a punt?",
+    "bru-dz-hello": "Jo surto recta i a poc a poc, com sempre. Tu vés al davant i fes-los fer una becaina.",
+    "vet-dz-plan": "Per la cua, que és on no miren. Una picada i, durant deu segons, ni motors ni llanterna.",
+    "toll-dz-hail": "Control mòbil de la Kessel. Tota nau de càrrega que surti de la Fira s'atura per inspecció.",
+    "bru-dz-snore": "Mira-la, com va a la deriva. Si fos meva, li posaria una manta.",
+    "vet-dz-more": "Més endavant n'hi ha dos més. Les picades no duren: no te n'adormis cap massa d'hora.",
+    "toll-dz-caught": "Mula de la Confraria, us hem vist. Torneu a la Fira per inspecció.",
+    "bru-dz-back": "M'han vist! Torno enrere i ho tornem a provar. El gra no es fa malbé. Jo, una mica.",
+    "bru-dz-through": "Ja soc a la ruta llarga, i ningú m'ha mirat la bodega. Gràcies, {callsign}!",
+    "toll-dz-name": "Aquí el control. Una Vespa ens ha deixat sense motors. L'indicatiu, apuntat.",
+    "fira-dz-done": "Ara la Kessel et coneix una mica més. Doncs que et coneguin anant de pressa: té, injectors nous."
+  }
+}

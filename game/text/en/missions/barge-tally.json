@@ -1,0 +1,38 @@
+{
+  "title": "Counting Barges",
+  "tagline": "How much ice does the Dredge take? Kessel say not much.",
+  "summary": "At the Fair, Aqua ice sells for its weight in gold, because Kessel say the Dredge hardly gets any. The Fair doesn't believe it. In the Lammergeier, above Aqua's clouds: count the barges leaving the Dredge without being seen, then read their loading ledger up close, passing yourself off as Kessel.",
+  "objectives": {
+    "lookout": "Go to the lookout above the barges' route and count them for 10 seconds. Don't let any barge see you: now and then they look back",
+    "second": "Get ahead of the barges to the second lookout, near the corridor mouth, and count them again for 10 seconds. Don't let them see you",
+    "ledger": "Get close to the ledger buoy beside the Dredge and read it for 10 seconds, passing yourself off as Kessel: near the Dredge, under 62 m/s, and near the guards, under 40 m/s and no boost",
+    "away": "Get away from the Dredge, without rushing until you're well clear"
+  },
+  "actions": {
+    "lookout": "Counting barges",
+    "second": "Counting barges",
+    "ledger": "Reading the loading ledger"
+  },
+  "objects": {
+    "buoy": {
+      "name": "The ledger buoy",
+      "phrase": "the ledger buoy"
+    }
+  },
+  "radio": {
+    "fira-bt-call": "{callsign}, this is the Fair. Kessel say there's no ice on Aqua. We'd like to count it. Have you got the Lammergeier?",
+    "fira-bt-hello": "If there's not much, we pay dear. If there's lots, someone's cheating us. Count.",
+    "vet-bt-plan": "The barges leave the Dredge and climb above the clouds. From up there they're easy to count.",
+    "vet-bt-barges": "Here they come. They carry searchlights, and now and then they turn to look back. Stay off their route.",
+    "vet-bt-count": "One, two... Both loaded to the brim. And Kessel say one half-empty barge goes out a day.",
+    "iri-bt-seen": "They've seen you. Get away, let them calm down, and we'll try again.",
+    "vet-bt-ledger": "Now the ledger: the buoy beside the Dredge, where they log every barge. You're Kessel there: slowly.",
+    "iri-bt-slow": "You're near the Dredge now. Slowly and no boost: here only people running away rush.",
+    "kessel-bt-1": "Dredge. Barges this week: forty, full. For the Fair, we're declaring twelve.",
+    "kessel-bt-2": "The rest go to Terra-2, at three times the price. Let the Fair keep paying for its hunger.",
+    "vet-bt-three": "Forty, and they say twelve. We've got it, read properly. Now, out of here without rushing.",
+    "fira-bt-done": "Forty barges, and they say twelve! Now we know who's cheating us, and by how much. Here, a cold boost, like the ice.",
+    "vet-bt-next": "Two. Now the second lookout, further down: let's see where they go. Overtake them wide, not along their route.",
+    "vet-bt-corridor": "They're heading for the corridor mouth. Towards Terra-2, not the Fair."
+  }
+}

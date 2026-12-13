@@ -9,11 +9,16 @@
     "salt-iron-rocks": {"pos": [-2684, -14, 5957], "radius": 620},
     "salt-iron-guards": {"pos": [-2600, 20, 5700], "radius": 320},
     "salt-iron-through": {"pos": [-2000, -70, 5000], "radius": 260},
-    "rovell-wide": {"pos": [-350, -200, 2714], "radius": 500}
+    "rovell-wide": {"pos": [-350, -200, 2714], "radius": 500},
+    "toll-rovell-start": {"pos": [-6250, -100, -1300], "radius": 150},
+    "toll-rovell-ear": {"pos": [-4857, -281, 484], "radius": 110},
+    "toll-rovell-shift": {"pos": [-4637, -221, 769], "radius": 130},
+    "toll-rovell-wide": {"pos": [-4490, -281, 959], "radius": 1300}
   },
-  "_rocks": "Unes roques a la ruta llarga de la Fira a Rovell: la Kessel hi amaga una patrulla, i s'hi pot passar a cobert («Sal per ferro»).",
+  "_rocks": "Unes roques a la ruta llarga de la Fira a Rovell: la Kessel hi amaga una patrulla, i s'hi pot passar a cobert («Sal per ferro»). I unes quantes a tocar del peatge de Rovell, per escoltar-ne la ràdio d'amagat («L'orella del peatge»).",
   "rocks": [
-    {"type": "cluster", "count": 60, "place": "salt-iron-rocks", "flatten": 0.5, "seed": 7171, "avoid": [{"place": "salt-iron-through", "r": 160}], "big": {"chance": 0.4, "min": 18, "range": 26}, "small": {"min": 6, "range": 12}}
+    {"type": "cluster", "count": 60, "place": "salt-iron-rocks", "flatten": 0.5, "seed": 7171, "avoid": [{"place": "salt-iron-through", "r": 160}], "big": {"chance": 0.4, "min": 18, "range": 26}, "small": {"min": 6, "range": 12}},
+    {"type": "cluster", "count": 14, "place": "toll-rovell-ear", "flatten": 0.5, "seed": 5151, "avoid": [{"place": "toll-rovell-ear", "r": 35}], "big": {"chance": 0.5, "min": 16, "range": 14}, "small": {"min": 6, "range": 8}}
   ],
   "models": [
     {"type": "toll", "id": "toll-ferrum", "after": "maw", "pos": [3426, 2589, 11616], "faces": [-1062, 282, 767]},

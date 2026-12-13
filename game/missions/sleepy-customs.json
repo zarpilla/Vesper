@@ -1,0 +1,158 @@
+{
+  "id": "sleepy-customs",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "fira",
+  "requires": {
+    "missions": [
+      "convoy"
+    ]
+  },
+  "family": "sting",
+  "length": "short",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 3,
+  "meet": "fira-outside",
+  "call": [
+    "bru-dz-call"
+  ],
+  "presentation": {
+    "place": "bru-customs1",
+    "size": 700
+  },
+  "start": {
+    "place": "fira-outside",
+    "facing": "bru-customs1",
+    "radio": [
+      "bru-dz-hello",
+      "vet-dz-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "wasp"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "fira-outside",
+  "phases": [
+    {
+      "id": "escort",
+      "movers": [
+        {
+          "id": "mule",
+          "ship": "mule",
+          "team": "junta",
+          "route": "bru-run",
+          "throttle": 0.9,
+          "pilot": "bru"
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "bru-customs1",
+          "attitude": "patrol"
+        },
+        {
+          "at": 24,
+          "ships": {
+            "guard": 2
+          },
+          "from": "bru-customs2",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 9,
+          "radio": [
+            "toll-dz-hail"
+          ],
+          "once": true
+        },
+        {
+          "at": 25,
+          "radio": [
+            "vet-dz-more"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "stunned": 1
+          },
+          "radio": [
+            "bru-dz-snore"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "spotted": "mule"
+      },
+      "onFail": {
+        "radio": [
+          "toll-dz-caught",
+          "bru-dz-back"
+        ],
+        "backTo": "escort"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "arrived": "mule"
+          },
+          {
+            "stunned": 2
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "bru-dz-through",
+            "toll-dz-name"
+          ]
+        },
+        {
+          "notoriety": 1
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "doneWhen": {
+        "land": "fira-pad1"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-dz-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3,
+        "module": "fresh-injectors"
+      }
+    }
+  ]
+}

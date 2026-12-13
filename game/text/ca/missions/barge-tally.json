@@ -1,0 +1,38 @@
+{
+  "title": "Comptar gavarres",
+  "tagline": "Quant glaç treu la Draga? La Kessel diu que poc.",
+  "summary": "A la Fira, el glaç d'Aqua es paga a preu d'or, perquè la Kessel diu que la Draga en treu poc. Els de la Fira no s'ho creuen. Amb el Trencalòs, per sobre dels núvols d'Aqua: compta les gavarres que surten de la Draga sense que et vegin, i després llegeix-ne el registre de càrrega de prop, fent veure que ets de la Kessel.",
+  "objectives": {
+    "lookout": "Vés al mirador de sobre la ruta de les gavarres i compta-les 10 segons. Que cap gavarra et vegi: de tant en tant miren enrere",
+    "second": "Avança't a les gavarres fins al segon mirador, a prop de la boca del corredor, i torna-les a comptar 10 segons. Que no et vegin",
+    "ledger": "Acosta't a la boia del registre, al costat de la Draga, i llegeix-lo 10 segons fent veure que ets de la Kessel: a prop de la Draga, a menys de 62 m/s, i a prop de les guardes, a menys de 40 m/s i sense turbo",
+    "away": "Allunya't de la Draga, sense córrer fins que en siguis lluny"
+  },
+  "actions": {
+    "lookout": "Comptes gavarres",
+    "second": "Comptes gavarres",
+    "ledger": "Llegeixes el registre de càrrega"
+  },
+  "objects": {
+    "buoy": {
+      "name": "La boia del registre",
+      "phrase": "la boia del registre"
+    }
+  },
+  "radio": {
+    "fira-bt-call": "{callsign}, aquí la Fira. La Kessel diu que a Aqua no hi ha glaç. Ens agradaria comptar-lo. Tens el Trencalòs?",
+    "fira-bt-hello": "Si n'hi ha poc, el paguem car. Si n'hi ha molt, algú ens enganya. Compta.",
+    "vet-bt-plan": "Les gavarres surten de la Draga i pugen per sobre dels núvols. Des de dalt es compten bé.",
+    "vet-bt-barges": "Ja surten. Porten llanterna, i de tant en tant es giren a mirar enrere. No et posis a la seva ruta.",
+    "vet-bt-count": "Una, dues... Les dues van carregades fins dalt. I la Kessel diu que avui en surt una de mig buida.",
+    "iri-bt-seen": "T'han vist. Allunya't, deixa que es calmin, i tornem-hi.",
+    "vet-bt-ledger": "Ara el registre: la boia del costat de la Draga, on apunten cada gavarra. Hi vas de la Kessel: a poc a poc.",
+    "iri-bt-slow": "Ja ets a prop de la Draga. A poc a poc i res de turbo: aquí només corre qui fuig.",
+    "kessel-bt-1": "Draga. Gavarres de la setmana: quaranta, plenes. Per a la Fira, en declarem dotze.",
+    "kessel-bt-2": "La resta, a Terra-2, al triple. Que la Fira continuï pagant la gana.",
+    "vet-bt-three": "Quaranta i en diuen dotze. Ja ho tenim, i ben llegit. Ara, fora d'aquí sense córrer.",
+    "fira-bt-done": "Quaranta gavarres, i en diuen dotze! Ara ja sabem qui ens enganya, i quant. Té, un turbo fred, com el glaç.",
+    "vet-bt-next": "Dues. Ara, al segon mirador, més avall: a veure on van. Avança-les de lluny, no per la seva ruta.",
+    "vet-bt-corridor": "Van cap a la boca del corredor. Cap a Terra-2, no cap a la Fira."
+  }
+}

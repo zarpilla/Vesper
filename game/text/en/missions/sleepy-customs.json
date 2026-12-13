@@ -1,0 +1,22 @@
+{
+  "title": "Sleeping Customs",
+  "tagline": "A Mule of grain, four searchlights and a sting.",
+  "summary": "Bru is leaving the Fair with a Mule of grain for the Rust miners, and Kessel have put customs officers at the way out, waiting for her. If they see her, they'll turn her back. Fly ahead in the Wasp and leave at least two customs officers without engines with your sting: a stung guard can't see a thing, and the sting hurts nobody.",
+  "objectives": {
+    "escort": "Take Bru's Mule out to the long route without any searchlight seeing her. Leave at least two customs officers without engines with your sting",
+    "home": "Go back to the Fair and land on the pad"
+  },
+  "radio": {
+    "bru-dz-call": "{callsign}, it's Bru. I'm taking grain to the Rust lot, and there are customs officers waiting outside the Fair. Is your Wasp ready?",
+    "bru-dz-hello": "I'll go out straight and slow, as always. You go ahead and give them a little nap.",
+    "vet-dz-plan": "From behind, where they don't look. One sting and, for ten seconds, no engines and no searchlight.",
+    "toll-dz-hail": "Kessel mobile checkpoint. All cargo ships leaving the Fair must stop for inspection.",
+    "bru-dz-snore": "Look at her, drifting along. If she were mine, I'd tuck a blanket round her.",
+    "vet-dz-more": "There are two more further on. Stings don't last: don't send any of them to sleep too early.",
+    "toll-dz-caught": "Guild Mule, we've seen you. Return to the Fair for inspection.",
+    "bru-dz-back": "They've seen me! I'm turning back and we'll try again. The grain won't spoil. I might, a bit.",
+    "bru-dz-through": "I'm on the long route, and nobody's looked in my hold. Thanks, {callsign}!",
+    "toll-dz-name": "Checkpoint here. A Wasp has left us without engines. Callsign noted.",
+    "fira-dz-done": "Now Kessel know you a bit better. Then let them know you going fast: here, fresh injectors."
+  }
+}

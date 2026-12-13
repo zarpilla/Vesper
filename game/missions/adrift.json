@@ -1,0 +1,169 @@
+{
+  "id": "adrift",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "fira",
+  "requires": {
+    "missions": [
+      "salt"
+    ]
+  },
+  "family": "tow",
+  "length": "short",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 2,
+  "meet": "fira-outside",
+  "call": [
+    "fira-ad-call"
+  ],
+  "presentation": {
+    "place": "adrift-crate1",
+    "size": 400
+  },
+  "start": {
+    "place": "fira-outside",
+    "facing": "adrift-crate1",
+    "radio": [
+      "fira-ad-hello",
+      "vet-ad-plan"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "tow"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "crate1",
+      "model": "tank",
+      "place": "adrift-crate1",
+      "until": "second"
+    },
+    {
+      "id": "crate2",
+      "model": "tank",
+      "place": "adrift-crate2"
+    }
+  ],
+  "respawn": "fira-outside",
+  "phases": [
+    {
+      "id": "first",
+      "tow": "crate1",
+      "during": [
+        {
+          "when": {
+            "towing": "crate1"
+          },
+          "radio": [
+            "vet-ad-hooked"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "fira-near",
+            "who": "player"
+          },
+          {
+            "towing": "crate1"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "hide": "crate1"
+        },
+        {
+          "radio": [
+            "fira-ad-one"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "tow": "crate2",
+      "waves": [
+        {
+          "at": 6,
+          "ships": {
+            "guard": 2
+          },
+          "from": "adrift-customs",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "toll-ad-ours"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "towing": "crate2"
+          },
+          "radio": [
+            "fira-ad-law",
+            "toll-ad-noted"
+          ],
+          "once": true
+        }
+      ],
+      "limit": {
+        "seconds": 150,
+        "radio": [
+          "fira-ad-late"
+        ]
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "fira-near",
+            "who": "player"
+          },
+          {
+            "towing": "crate2"
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "hide": "crate2"
+        }
+      ],
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-ad-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2,
+        "module": "quick-winch"
+      }
+    }
+  ]
+}

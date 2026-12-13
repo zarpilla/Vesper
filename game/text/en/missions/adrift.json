@@ -1,0 +1,31 @@
+{
+  "title": "Adrift",
+  "tagline": "Kessel take their tithe, and throw out what they don't want.",
+  "summary": "At the new Aqua toll, Kessel took two tanks from a Fair ship as tithe. They thought it was air; it was water, so they threw them into the corridor. Now they're drifting right by the Fair. Hook them to your cable and bring them to the Fair, one after the other.",
+  "objectives": {
+    "first": "Hook the first tank ({how}) and tow it to the Fair",
+    "second": "Hook the second tank ({how}) and bring it to the Fair within 150 seconds: Kessel are sending a tug. The customs officers will follow you, but they won't shoot"
+  },
+  "objects": {
+    "crate1": {
+      "name": "First tank",
+      "phrase": "the first tank"
+    },
+    "crate2": {
+      "name": "Second tank",
+      "phrase": "the second tank"
+    }
+  },
+  "radio": {
+    "fira-ad-call": "{callsign}, this is the Fair. Kessel have thrown two of our tanks into the corridor, and they're still drifting. Shall we fetch them?",
+    "fira-ad-hello": "They kept them as tithe at the new toll. Thought they were air. They were water.",
+    "vet-ad-plan": "And the water isn't theirs, and they don't want it. We do. The first one's just ahead, by the beam.",
+    "vet-ad-hooked": "Hooked. Now, no rush: a full tank weighs more than you do.",
+    "fira-ad-one": "One! The other's on the far side of the corridor. And hurry: Kessel are sending a tug.",
+    "toll-ad-ours": "Guild ship. That tank is the property of Kessel Corp. Do not touch it.",
+    "fira-ad-law": "Free port law: whatever Kessel throw away belongs to whoever picks it up. And we all saw it.",
+    "toll-ad-noted": "Noted. We'll follow you to the Fair.",
+    "fira-ad-late": "Too late: the Kessel tug has taken it. Come back, there's nothing to collect today.",
+    "fira-ad-done": "Two tanks of water and two customs officers with long faces. Here: a new winch for your cable."
+  }
+}

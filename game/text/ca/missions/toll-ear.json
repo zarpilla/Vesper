@@ -1,0 +1,28 @@
+{
+  "title": "L'orella del peatge",
+  "tagline": "Al peatge de Rovell parlen massa per ràdio.",
+  "summary": "Les Mules que porten sal a Rovell per la ruta llarga voldrien saber quan és el canvi de torn al peatge de Rovell. La Fira diu que els duaners s'ho expliquen tot per ràdio. Amaga't a les roques del costat del peatge, escolta'ls sense que et vegin, i porta-ho a l'Estació Rovell.",
+  "objectives": {
+    "sneak": "Arriba a les roques del costat del peatge de Rovell sense que cap llanterna et vegi",
+    "listen": "Escolta la ràdio del peatge des de les roques 28 segons, i que faci 5 segons que cap llanterna no et veu. Si et veuen, donen l'alarma",
+    "home": "Porta-ho a l'Estació Rovell i aterra a la plataforma"
+  },
+  "actions": {
+    "listen": "Escoltes la ràdio del peatge"
+  },
+  "radio": {
+    "fira-te-call": "{callsign}, aquí la Fira. Les Mules de la sal volen passar per Rovell sense deixar-hi la meitat. Ens fas d'orella?",
+    "fira-te-hello": "Els duaners de Rovell s'avorreixen, i quan s'avorreixen parlen. Escolta'ls.",
+    "vet-te-plan": "Al costat del peatge hi ha unes roques. Des d'allà se'ls sent. Fins allà, que no et vegin.",
+    "vet-te-seen": "T'han vist. Allunya't, deixa que s'oblidin de tu, i torna-hi.",
+    "vet-te-here": "Ja hi som. Arrecera't i no et moguis: la ràdio del peatge, que parli ella.",
+    "toll-te-1": "Peatge de Rovell a Comptadoria. Sense novetats. Dues naus de ferro, delme cobrat.",
+    "toll-te-2": "Comptadoria a Rovell. Rebut. El relleu ja ha sortit: canvi de torn a les tres, com sempre.",
+    "vet-te-shift": "Ja arriba el relleu, i passarà a tocar de les roques. Quieta i ben arrecerada.",
+    "toll-te-3": "Rovell. Durant el canvi, l'escàner s'apaga per calibrar. Tres minuts, com sempre.",
+    "toll-te-4": "Tres minuts. I que no se n'assabenti ningú, que ja sabeu com és la Fira.",
+    "vet-te-got": "A les tres, i tres minuts a cegues. Ja ho tenim. Anem a dir-ho a Rovell.",
+    "control-te-done": "Control de Rovell. A les tres, i tres minuts sense escàner. Ho direm a totes les Mules de la sal.",
+    "fira-te-done": "Ja ho sabem, com és la Fira: escoltem. Té, per a la propera vegada: llums apagats."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "title": "A la deriva",
+  "tagline": "La Kessel cobra el delme, i el que no vol ho llença.",
+  "summary": "Al peatge nou d'Aqua, la Kessel va prendre de delme dos dipòsits a una nau de la Fira. Es pensaven que eren d'aire; eren d'aigua, i els van llençar al corredor. Ara suren a tocar de la Fira. Enganxa'ls al cable i porta'ls a la Fira, un després de l'altre.",
+  "objectives": {
+    "first": "Enganxa el primer dipòsit ({how}) i remolca'l fins a la Fira",
+    "second": "Enganxa el segon dipòsit ({how}) i porta'l a la Fira abans de 150 segons, que la Kessel hi envia un remolcador. Els duaners et seguiran, però no disparen"
+  },
+  "objects": {
+    "crate1": {
+      "name": "Primer dipòsit",
+      "phrase": "el primer dipòsit"
+    },
+    "crate2": {
+      "name": "Segon dipòsit",
+      "phrase": "el segon dipòsit"
+    }
+  },
+  "radio": {
+    "fira-ad-call": "{callsign}, aquí la Fira. La Kessel ens ha llençat dos dipòsits al corredor, i encara suren. Els anem a buscar?",
+    "fira-ad-hello": "Se'ls van quedar de delme al peatge nou. Es pensaven que eren d'aire. Eren d'aigua.",
+    "vet-ad-plan": "I l'aigua no és seva, i no la volen. Nosaltres sí. El primer és allà davant, al costat del raig.",
+    "vet-ad-hooked": "Enganxat. Ara, sense presses: un dipòsit ple pesa més que tu.",
+    "fira-ad-one": "Un! L'altre és a l'altra banda del corredor. I corre: la Kessel hi envia un remolcador.",
+    "toll-ad-ours": "Nau de la Confraria. Aquest dipòsit és propietat de Kessel S.A. No el toqueu.",
+    "fira-ad-law": "Llei del port franc: el que la Kessel llença, és de qui ho recull. I ho hem vist tots.",
+    "toll-ad-noted": "Anotat. Us seguim fins a la Fira.",
+    "fira-ad-late": "Massa tard: el remolcador de la Kessel se l'ha endut. Torna, que avui no hi ha res a cobrar.",
+    "fira-ad-done": "Dos dipòsits d'aigua i dos duaners amb un pam de nas. Té: un torn nou per al cable."
+  }
+}

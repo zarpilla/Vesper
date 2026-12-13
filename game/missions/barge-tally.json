@@ -1,0 +1,330 @@
+{
+  "id": "barge-tally",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "fira",
+  "requires": {
+    "missions": [
+      "clouds"
+    ]
+  },
+  "family": "stealth",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 4,
+  "meet": "tally-start",
+  "call": [
+    "fira-bt-call"
+  ],
+  "presentation": {
+    "place": "draga-aqua",
+    "size": 1400
+  },
+  "start": {
+    "place": "tally-start",
+    "facing": "tally-lookout",
+    "radio": [
+      "fira-bt-hello",
+      "vet-bt-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "lammergeier"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "buoy",
+      "model": "depot",
+      "place": "tally-buoy",
+      "facing": "draga-aqua"
+    }
+  ],
+  "respawn": "tally-start",
+  "phases": [
+    {
+      "id": "lookout",
+      "action": "observe",
+      "movers": [
+        {
+          "id": "barge1",
+          "ship": "siphon",
+          "team": "draga",
+          "route": "barge-run",
+          "throttle": 0.8,
+          "watch": 2
+        },
+        {
+          "id": "barge2",
+          "ship": "siphon",
+          "team": "draga",
+          "route": "barge-run",
+          "throttle": 0.8,
+          "watch": 2,
+          "gap": 260,
+          "side": 40
+        }
+      ],
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "vet-bt-barges"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "tally-lookout",
+            "seconds": 4
+          },
+          "radio": [
+            "vet-bt-count"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "spotted": "barge1"
+          },
+          {
+            "spotted": "barge2"
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "iri-bt-seen"
+        ],
+        "backTo": "lookout"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "tally-lookout",
+            "seconds": 10
+          },
+          {
+            "radioQuiet": true
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-bt-next"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "action": "observe",
+      "movers": [
+        {
+          "id": "barge1",
+          "ship": "siphon",
+          "team": "draga",
+          "route": "barge-run",
+          "throttle": 0.8,
+          "watch": 2,
+          "keep": true
+        },
+        {
+          "id": "barge2",
+          "ship": "siphon",
+          "team": "draga",
+          "route": "barge-run",
+          "throttle": 0.8,
+          "watch": 2,
+          "gap": 260,
+          "side": 40,
+          "keep": true
+        }
+      ],
+      "during": [
+        {
+          "when": {
+            "measure": "tally-lookout2",
+            "seconds": 3
+          },
+          "radio": [
+            "vet-bt-corridor"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "spotted": "barge1"
+          },
+          {
+            "spotted": "barge2"
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "iri-bt-seen"
+        ],
+        "backTo": "lookout"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "tally-lookout2",
+            "seconds": 10
+          },
+          {
+            "radioQuiet": true
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-bt-ledger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "action": "observe",
+      "disguise": 40,
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "draga-aqua-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "when": {
+            "zone": "draga-slow",
+            "who": "player"
+          },
+          "radio": [
+            "iri-bt-slow"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "tally-ledger",
+            "seconds": 2
+          },
+          "radio": [
+            "kessel-bt-1",
+            "kessel-bt-2"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "alarm": true
+          },
+          {
+            "all": [
+              {
+                "zone": "draga-wide",
+                "who": "player"
+              },
+              {
+                "faster": 62
+              }
+            ]
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "iri-bt-seen"
+        ],
+        "backTo": "ledger",
+        "leave": "draga-wide"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "measure": "tally-ledger",
+            "seconds": 10
+          },
+          {
+            "radioQuiet": true
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-bt-three"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "away",
+      "disguise": 40,
+      "failWhen": {
+        "all": [
+          {
+            "zone": "draga-wide",
+            "who": "player"
+          },
+          {
+            "faster": 62
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "iri-bt-seen"
+        ],
+        "backTo": "away",
+        "leave": "draga-wide"
+      },
+      "doneWhen": {
+        "not": {
+          "zone": "draga-aqua-far",
+          "who": "player"
+        }
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-bt-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3,
+        "module": "cold-turbo"
+      }
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "id": "long-train",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "fira",
+  "requires": {
+    "missions": [
+      "rorqual"
+    ]
+  },
+  "family": "escort",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 4,
+  "meet": "fira-outside",
+  "call": [
+    "fira-lt-call"
+  ],
+  "presentation": {
+    "place": "fira",
+    "size": 900
+  },
+  "start": {
+    "place": "fira-outside",
+    "facing": "convoy-mid",
+    "radio": [
+      "fira-lt-hello",
+      "bru-lt-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "rorqual"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    },
+    {
+      "role": "helper",
+      "bot": "bru"
+    }
+  ],
+  "respawn": "fira-outside",
+  "phases": [
+    {
+      "id": "run",
+      "endless": {
+        "first": 20,
+        "every": 40,
+        "min": 30,
+        "faster": 5,
+        "grow": 3,
+        "max": 2,
+        "distance": 1400,
+        "types": [
+          {
+            "at": 0,
+            "type": "guard-chaser"
+          }
+        ]
+      },
+      "during": [
+        {
+          "at": 0,
+          "effects": [
+            {
+              "train": 8
+            }
+          ],
+          "once": true
+        },
+        {
+          "at": 22,
+          "radio": [
+            "vet-lt-scissors"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "not": {
+              "cars": 8
+            }
+          },
+          "radio": [
+            "bru-lt-cut"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "not": {
+          "cars": 5
+        }
+      },
+      "onFail": {
+        "radio": [
+          "fira-lt-lost"
+        ],
+        "effects": [
+          {
+            "train": 8
+          }
+        ],
+        "backTo": "run"
+      },
+      "doneWhen": {
+        "zone": "convoy-mid",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "toll-lt-stop",
+            "bru-lt-control"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "respawn": "convoy-mid",
+      "endless": {
+        "first": 15,
+        "every": 40,
+        "min": 30,
+        "faster": 5,
+        "grow": 3,
+        "max": 2,
+        "distance": 1400,
+        "types": [
+          {
+            "at": 0,
+            "type": "guard-chaser"
+          }
+        ]
+      },
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "convoy-customs",
+          "attitude": "patrol"
+        }
+      ],
+      "failWhen": {
+        "not": {
+          "cars": 5
+        }
+      },
+      "onFail": {
+        "radio": [
+          "fira-lt-lost"
+        ],
+        "effects": [
+          {
+            "train": 8
+          }
+        ],
+        "backTo": "control"
+      },
+      "doneWhen": {
+        "zone": "graveyard-exit",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "bru-lt-edge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "respawn": "graveyard-exit",
+      "endless": {
+        "first": 10,
+        "every": 40,
+        "min": 30,
+        "faster": 5,
+        "grow": 3,
+        "max": 2,
+        "distance": 1400,
+        "types": [
+          {
+            "at": 0,
+            "type": "guard-chaser"
+          }
+        ]
+      },
+      "failWhen": {
+        "not": {
+          "cars": 5
+        }
+      },
+      "onFail": {
+        "radio": [
+          "fira-lt-lost"
+        ],
+        "effects": [
+          {
+            "train": 8
+          }
+        ],
+        "backTo": "edge"
+      },
+      "doneWhen": {
+        "zone": "graveyard-edge",
+        "who": "player"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "control-lt-done",
+        "fira-lt-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 4,
+        "module": "cargo-hooks"
+      }
+    }
+  ]
+}
