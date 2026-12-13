@@ -1,0 +1,23 @@
+{
+  "title": "Gran Wants to Fly",
+  "tagline": "Ninety years old, never flown, and the farms seen from above.",
+  "summary": "Bru's gran lives at the greenhouses and has never flown. Today she wants to see the fields from above, and then go down to the farms for lunch. Pick her up and take her to the farms, never going faster than 60 m/s: if you rush, she gets frightened.",
+  "objectives": {
+    "descend": "Go down to Terra-2",
+    "pickup": "Land at the greenhouses and wait while Bru's gran comes aboard",
+    "ride": "Take Gran to the farms and land there. Never go faster than 60 m/s"
+  },
+  "actions": {
+    "pickup": "Gran comes aboard, slowly"
+  },
+  "radio": {
+    "bru-gr-call": "{callsign}, my gran wants to fly. She's ninety and says if it isn't now, it'll be never.",
+    "bru-gr-hello": "She lives at the greenhouses. Pick her up there and bring her to the farms for lunch. And slowly, right? No turbo.",
+    "vet-gr-seat": "I've given her my cushion. And a blanket. And another blanket.",
+    "bru-gr-aboard": "She says she's aboard, and if there's anything to look at, she wants to see it. Take it easy.",
+    "bru-gr-fields": "She says from up there the fields look like coins. The golden ones are wheat; the green ones, not yet.",
+    "bru-gr-story": "She says when she was young there was nothing here, and they carried water in buckets. Now they carry it in ships. She says it's the same, only noisier.",
+    "bru-gr-scared": "Too fast! Gran says not like that. Take her back to the greenhouses to calm down, and we'll try again.",
+    "bru-gr-done": "She says she'll fly again. She says tomorrow. Your share's in the reserve, {callsign}. And a place at the table."
+  }
+}

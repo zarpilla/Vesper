@@ -272,7 +272,15 @@ export class Pilot {
     if (!p.alive) return f;
     const g = (this.goal = this.plan());
     this.aim = null;
-    if (g.k === 'surface') return this.surfaceFrame(f);
+    if (g.k === 'surface') {
+      // (a la superfície també: on córrer es paga, `faster`, a poc a poc)
+      const s = this.surfaceFrame(f), limit = this.limit();
+      if (limit !== null && !v.surface()!.grounded) {
+        s.boost = false;
+        s.throttle = Math.min(s.throttle, this.gas(limit));
+      }
+      return s;
+    }
     // (aterrada a una altra plataforma de la que toca, de passada: també cal enlairar-se)
     if (v.landed && (g.k !== 'land' || p.pos.distanceTo(g.pos) > 12)) {
       // Aterrada i cal anar a una altra banda: enlairar-se. (El joc s'enlaira quan el gas puja per sobre del que hi
@@ -790,7 +798,8 @@ export class Pilot {
     f.yaw = clamp(Math.atan2(h.dot(right), h.dot(fwd)) * 2);
     f.roll = clamp(right.y * 2.5);
     f.throttle = dxz < 22 ? 0 : clamp(dxz / 600, 0.06, 0.3);
-    f.pitch = dxz > 60 ? clamp((50 - alt) / 30) : alt > 12 ? -0.6 : 0;
+    // (amb pendent, no de cop a 50 m: una plataforma al fons d'un forat, com la de la fossa de Ferrum, té parets al voltant)
+    f.pitch = dxz > 60 ? clamp((50 + (dxz - 60) * 0.6 - alt) / 30) : alt > 12 ? -0.6 : 0;
     f.interact = this.pulse;
     return f;
   }

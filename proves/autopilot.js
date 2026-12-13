@@ -76,7 +76,9 @@ window.AP = (() => {
     const aim = pilot.aim;
     // (davant d'un blanc o d'una xucladora s'hi atura expressament, a uns 70 m)
     const aprop = ['attack', 'siphon'].includes(pilot.goal.k) ? 110 : 45;
-    if (!p.alive || g.state !== 'game' || g.landed || !aim || p.speed >= 4 || aim.distanceTo(p.pos) <= aprop) {
+    // (a la superfície, a sobre de la plataforma, baixant a poc a poc: no és encallada, encara que sigui al fons d'un forat)
+    const sobre = !!aim && g.atm.inside && Math.hypot(aim.x - p.pos.x, aim.z - p.pos.z) <= aprop;
+    if (!p.alive || g.state !== 'game' || g.landed || !aim || p.speed >= 4 || sobre || aim.distanceTo(p.pos) <= aprop) {
       st.encallat = 0;
       return;
     }

@@ -1,0 +1,23 @@
+{
+  "title": "Del fons de la fossa",
+  "tagline": "La cinta s'ha aturat, i les mines tenen gana.",
+  "summary": "La cinta que puja el mineral de la fossa fins a les mines s'ha aturat, i a les mines no poden esperar que l'arreglin: hi ha ferro a fer per a la drassana de la Fira. Baixa a Ferrum, aterra al fons de la fossa, deixa que et carreguin i porta el mineral a les mines. Pesa molt: sortir de la fossa costa.",
+  "objectives": {
+    "descend": "Baixa a Ferrum",
+    "pit": "Aterra al fons de la fossa i espera que et carreguin el mineral",
+    "mines": "Porta el mineral a les mines i aterra-hi: la nau pesa molt"
+  },
+  "actions": {
+    "pit": "Et carreguen el mineral",
+    "mines": "A les mines descarreguen el mineral"
+  },
+  "radio": {
+    "control-po-call": "{callsign}, aquí Rovell. Les mines demanen una nau: la cinta de la fossa s'ha aturat i les foneries s'apaguen.",
+    "control-po-hello": "La fossa és un forat amb graons. Baixa graó a graó fins a la plataforma del fons.",
+    "vet-po-steps": "Set graons. Qui els va fer devia tenir molta paciència, o una pala molt grossa.",
+    "control-po-load": "Quieta, que ja hi tiren el mineral. Més del que voldries.",
+    "vet-po-heavy": "Uf. Ara la nau sembla un roc. Surt de la fossa amb gas, i no t'aturis a mirar.",
+    "control-po-belt": "Diuen les mines que la cinta tornarà a anar demà. O demà passat. A les mines, demà vol dir quan sigui.",
+    "control-po-done": "Mineral a les mines, i les xemeneies tornen a fumar. La teva part, a la reserva, {callsign}."
+  }
+}

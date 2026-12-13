@@ -1,0 +1,19 @@
+{
+  "title": "Make Them Follow",
+  "tagline": "The Fair wants to get past the checkpoint. It just needs the checkpoint to look the other way.",
+  "summary": "Six Fair boats want to get past the Kessel checkpoint on the free route without paying or explaining themselves. Get close to the checkpoint, let yourself be seen and lead the patrols away to the Graveyard. Then lose them there.",
+  "objectives": {
+    "show": "Get close to the Kessel checkpoint and let the patrols see you",
+    "lose": "Lead the patrols to the Graveyard and hide in its heart, among the dead ships: 10 seconds without being seen",
+    "home": "Go back to the Fair and land on the pad"
+  },
+  "radio": {
+    "fira-mb-call": "{callsign}, we've got six loaded boats halfway along, and the Kessel checkpoint in the way. We need someone to be looked at.",
+    "fira-mb-hello": "You get yourself seen. When the patrols go after you, the boats slip past behind them.",
+    "vet-mb-run": "They're on your tail! Head for the Graveyard: there are more dead ships there than eyes.",
+    "fira-mb-passing": "The boats are going through! Nobody's looking. Keep going, keep going.",
+    "iri-mb-heart": "Into the heart, among the big hulls. Keep still, and let them get bored.",
+    "toll-mb-lost": "Checkpoint to patrols: we've lost it. Back to your posts.",
+    "fira-mb-done": "Six boats at the Fair, and not a crate missing. Your share's in the reserve."
+  }
+}

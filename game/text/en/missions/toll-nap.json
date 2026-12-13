@@ -1,0 +1,19 @@
+{
+  "title": "Nap Time at the Toll",
+  "tagline": "Two guards without engines collect no tithe.",
+  "summary": "Bru is taking grain from the farms to Ferrum, and at the Ferrum toll they'll take one crate in five. In the Wasp, get close to the two guards circling it and knock out their engines with the sting: that's all the time Bru needs to get through. Then go down to the farms.",
+  "objectives": {
+    "sting": "Get close to the two guards at the Ferrum toll and knock out their engines with the sting",
+    "descend": "Go down to Terra-2",
+    "home": "Land at the farms"
+  },
+  "radio": {
+    "bru-tn-call": "{callsign}, it's Bru. I've got the Mule full of grain for Ferrum, and the toll in the way. Will you do me a favour with the Wasp?",
+    "bru-tn-hello": "Two guards are circling the toll. If you knock out their engines, I get through without paying. It doesn't hurt them: they just have a nap.",
+    "vet-tn-how": "From behind and up close: the sting doesn't reach very far.",
+    "iri-tn-one": "One's having a nap. One to go.",
+    "bru-tn-pass": "Now! I'm going, full throttle, not that the Mule has much.",
+    "bru-tn-through": "Through! They didn't even look! Come down to the farms and we'll celebrate.",
+    "bru-tn-done": "All the grain on its way to Ferrum, and not a crate for Kessel. Your share's in the reserve, {callsign}."
+  }
+}

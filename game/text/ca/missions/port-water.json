@@ -1,0 +1,22 @@
+{
+  "title": "Aigua per a un mar sec",
+  "tagline": "El port d'Aqua viu de la sal. L'aigua, l'ha de comprar.",
+  "summary": "Al port d'Aqua l'aigua arriba a gotes per la Canonada, i no n'hi ha prou. La Cantimplora n'ha portat a l'òrbita: omple't els dipòsits a la mànega, baixa carregada i aterra al port, on te la descarregaran. Pesa: baixa amb compte.",
+  "objectives": {
+    "fill": "Acobla't a la mànega de la Cantimplora i espera que t'omplin els dipòsits",
+    "descend": "Baixa a Aqua amb l'aigua: la nau pesa",
+    "port": "Aterra al port d'Aqua i espera que et descarreguin l'aigua"
+  },
+  "actions": {
+    "fill": "T'omplen els dipòsits d'aigua",
+    "port": "Al port descarreguen l'aigua"
+  },
+  "radio": {
+    "port-pw-call": "{callsign}, aquí el port. La Canonada fa el que pot, i el que pot és poc. La Cantimplora ens n'ha portat a dalt.",
+    "iri-pw-hello": "La Cantimplora és aquí al costat, quieta. Acobla't a la mànega i t'omplo fins dalt.",
+    "iri-pw-full": "Plena. Ara baixa a poc a poc: l'aigua pesa més que la sal.",
+    "vet-pw-white": "Mira on era el mar. Hi cabria la Cantimplora mil vegades, i encara sobraria sal.",
+    "port-pw-landed": "Ja et veiem! Quieta, que hi enganxem les mànegues.",
+    "port-pw-done": "Aigua al port d'Aqua. Els vells diuen que fa olor de mar; els joves no ho saben. La teva part, a la reserva, {callsign}."
+  }
+}

@@ -48,6 +48,18 @@
       "after": "salt",
       "start": "aqua-orbit",
       "measure": ["aqua-tank", "shadow-rocks", "salt-patrol"]
+    },
+    "terra2-farms": {
+      "who": "bru",
+      "after": "salt",
+      "start": "moll7-near",
+      "measure": ["moll7-buoy", "moll7-rocks-edge", "moll7-wait"]
+    },
+    "ferrum-mines": {
+      "who": "control",
+      "after": "salt",
+      "start": "station-outside",
+      "measure": ["old-cistern", "deaf-capsule", "mule-end"]
     }
   }
 }

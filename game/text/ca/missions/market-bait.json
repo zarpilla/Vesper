@@ -1,0 +1,19 @@
+{
+  "title": "Que et segueixin",
+  "tagline": "La Fira vol passar el control. Només cal que el control miri cap a una altra banda.",
+  "summary": "Sis barques de la Fira volen passar el control de la Kessel, a la ruta franca, sense pagar ni donar explicacions. Acosta't al control, fes-te veure i emporta't les patrulles fins al Cementiri. Allà, perd-les.",
+  "objectives": {
+    "show": "Acosta't al control de la Kessel i fes que les patrulles et vegin",
+    "lose": "Emporta't les patrulles fins al Cementiri i amaga't al cor, entre les naus mortes: 10 segons sense que et vegin",
+    "home": "Torna a la Fira i aterra a la plataforma"
+  },
+  "radio": {
+    "fira-mb-call": "{callsign}, tenim sis barques carregades a mig camí, i el control de la Kessel al mig. Ens cal que algú es faci mirar.",
+    "fira-mb-hello": "Tu fes-te veure. Quan les patrulles et persegueixin, les barques passaran pel darrere.",
+    "vet-mb-run": "Ja et segueixen! Cap al Cementiri: allà hi ha més naus mortes que ulls.",
+    "fira-mb-passing": "Les barques ja passen! Ningú no les mira. Continua, continua.",
+    "iri-mb-heart": "Al cor, entre els bucs grossos. Quieta, i deixa que s'avorreixin.",
+    "toll-mb-lost": "Control a patrulles: l'hem perduda. Torneu al lloc.",
+    "fira-mb-done": "Sis barques a la Fira, i cap caixa de menys. La teva part, a la reserva."
+  }
+}

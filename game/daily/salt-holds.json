@@ -1,0 +1,112 @@
+{
+  "id": "salt-holds",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "aqua-port",
+  "requires": {
+    "missions": [
+      "free-route"
+    ]
+  },
+  "family": "measure",
+  "length": "medium",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 1,
+  "meet": "aqua-orbit",
+  "call": [
+    "port-sh-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "aqua-orbit",
+    "facing": "aqua",
+    "radio": [
+      "port-sh-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "aqua-orbit",
+  "surface": {
+    "planet": "aqua",
+    "weather": "dry",
+    "arrive": {
+      "from": [
+        -1400,
+        2200,
+        1200
+      ],
+      "look": "aqua-dredge"
+    }
+  },
+  "phases": [
+    {
+      "id": "descend",
+      "doneWhen": {
+        "surface": "aqua"
+      }
+    },
+    {
+      "id": "head",
+      "during": [
+        {
+          "when": {
+            "landSurface": "aqua-dredge"
+          },
+          "radio": [
+            "vet-sh-there"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "aqua-dredge",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-sh-done"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "during": [
+        {
+          "at": 14,
+          "radio": [
+            "port-sh-home"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "village"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "port-sh-done"
+      ]
+    }
+  ]
+}

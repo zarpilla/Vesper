@@ -1,0 +1,23 @@
+{
+  "title": "The Free Route Race",
+  "tagline": "Now the way belongs to everyone, the Fair races on it.",
+  "summary": "With no tolls, the free route belongs to whoever flies it, and the Fair celebrates the only way it knows: with a race. Bru has entered with a Swift that isn't hers. Two legs: from the Graveyard to halfway, and from halfway to the Fair. Fly through every ring before she does.",
+  "objectives": {
+    "line": "Go to the Graveyard exit: the starting line is there",
+    "heat1": "First leg: fly through every ring to halfway before Bru",
+    "line2": "Get on the halfway line, on the free route",
+    "heat2": "Second leg: fly through every ring to the Fair before Bru",
+    "home": "Land on the Fair's pad"
+  },
+  "radio": {
+    "fira-rc-call": "{callsign}, the Fair here! Today it's the first free route race, and we're short of a Guild pilot.",
+    "bru-rc-hello": "Hi! I'm your rival. The Swift's on loan, so if I lose, it's the Swift's fault.",
+    "fira-rc-go": "Pilots on the line... Go!",
+    "bru-rc-won1": "First! Back to the line, I'll wait. I'm in no hurry. Well, a bit.",
+    "bru-rc-half": "That leg's yours. But it's the last one that counts, right?",
+    "fira-rc-go2": "Second leg, from halfway... Go!",
+    "bru-rc-won2": "I win! Back to halfway and let's go again, that wasn't fair. On you, I mean.",
+    "fira-rc-won": "The Guild wins! Bru says the Swift pulls to the left.",
+    "fira-rc-done": "The first free route race, and nobody paid a thing to get through. Your share's in the reserve."
+  }
+}

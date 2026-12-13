@@ -1,0 +1,155 @@
+{
+  "id": "fair-race",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "fira",
+  "requires": {
+    "missions": [
+      "free-route"
+    ]
+  },
+  "family": "race",
+  "length": "short",
+  "minutes": [
+    2,
+    3
+  ],
+  "difficulty": 3,
+  "meet": "graveyard-exit",
+  "call": [
+    "fira-rc-call"
+  ],
+  "presentation": {
+    "place": "graveyard-exit",
+    "size": 600
+  },
+  "start": {
+    "place": "graveyard-heart",
+    "facing": "graveyard-exit",
+    "radio": [
+      "bru-rc-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "small"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "graveyard-exit",
+  "phases": [
+    {
+      "id": "line",
+      "doneWhen": {
+        "zone": "graveyard-exit",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "fira-rc-go"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat1",
+      "rings": "convoy-run",
+      "movers": [
+        {
+          "id": "rival",
+          "ship": "swift",
+          "team": "junta",
+          "route": "convoy-run",
+          "throttle": 0.75,
+          "pilot": "bru"
+        }
+      ],
+      "failWhen": {
+        "arrived": "rival"
+      },
+      "onFail": {
+        "radio": [
+          "bru-rc-won1"
+        ],
+        "backTo": "line"
+      },
+      "doneWhen": {
+        "rings": "convoy-run"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "bru-rc-half"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "line2",
+      "doneWhen": {
+        "zone": "convoy-mid",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "fira-rc-go2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat2",
+      "rings": "convoy-run-2",
+      "movers": [
+        {
+          "id": "rival",
+          "ship": "swift",
+          "team": "junta",
+          "route": "convoy-run-2",
+          "throttle": 0.75,
+          "pilot": "bru"
+        }
+      ],
+      "failWhen": {
+        "arrived": "rival"
+      },
+      "onFail": {
+        "radio": [
+          "bru-rc-won2"
+        ],
+        "backTo": "line2"
+      },
+      "doneWhen": {
+        "rings": "convoy-run-2"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "fira-rc-won"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "doneWhen": {
+        "land": "fira-pad1"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-rc-done"
+      ]
+    }
+  ]
+}

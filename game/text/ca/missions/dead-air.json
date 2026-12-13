@@ -1,0 +1,23 @@
+{
+  "title": "L'aire dels morts",
+  "tagline": "La Kessel xucla fins i tot els dipòsits del Cementiri.",
+  "summary": "Als dipòsits de les naus mortes del Cementiri encara hi queda aire vell, i la Kessel hi ha enganxat bombes de xuclar: diu que és seu. Són màquines, no hi ha ningú a dins. Rebenta-les totes tres amb els canons i aterra a la Fira, que és a prop. Pels volts hi ronden ferrallers.",
+  "objectives": {
+    "pumps": "Rebenta les tres bombes de xuclar de la Kessel: a la sortida, al cor i a la vora del Cementiri",
+    "home": "Torna per la ruta franca i aterra a la Fira, que és l'estació més a prop"
+  },
+  "targets": {
+    "pump-exit": "Bomba de la sortida",
+    "pump-heart": "Bomba del cor",
+    "pump-edge": "Bomba de la vora"
+  },
+  "radio": {
+    "control-da-call": "{callsign}, aquí Rovell. Al Cementiri hi ha llums vermells nous, i no són nostres. Hi vas a mirar?",
+    "control-da-hello": "Bombes de xuclar, enganxades als dipòsits dels bucs. La Kessel s'emporta l'aire vell dels morts. Són màquines: rebenta-les.",
+    "vet-da-first": "Una! Aquest aire fa olor de tancat, però és el que respiren els de la Fira quan venen a buscar peces.",
+    "kessel-da-guards": "Kessel S.A. a les patrulles: l'aire dels dipòsits abandonats és de la companyia. Tots al Cementiri.",
+    "iri-da-two": "Dues. Si les patrulles et veuen, posa un buc entre tu i elles: els trets no el travessen.",
+    "vet-da-quiet": "Ja no xucla res. Ara ves cap a la Fira, que és més a prop que casa.",
+    "control-da-done": "Tres bombes menys, i els morts, tranquils. La Fira et paga de part nostra: l'aigua, a la reserva, {callsign}."
+  }
+}

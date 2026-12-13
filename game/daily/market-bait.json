@@ -1,0 +1,149 @@
+{
+  "id": "market-bait",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "fira",
+  "requires": {
+    "missions": [
+      "convoy"
+    ],
+    "before": [
+      "free-route"
+    ]
+  },
+  "family": "decoy",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 4,
+  "meet": "convoy-chase",
+  "call": [
+    "fira-mb-call"
+  ],
+  "presentation": {
+    "place": "convoy-customs",
+    "size": 500
+  },
+  "start": {
+    "place": "convoy-chase",
+    "facing": "convoy-customs",
+    "radio": [
+      "fira-mb-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "convoy-chase",
+  "phases": [
+    {
+      "id": "show",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "convoy-customs",
+          "attitude": "patrol"
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "time": 15
+          },
+          {
+            "not": {
+              "hidden": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lose",
+      "retreatAll": true,
+      "respawn": "convoy-mid",
+      "waves": [
+        {
+          "at": 5,
+          "ships": {
+            "guard": 2
+          },
+          "from": "convoy-customs",
+          "attitude": "attack"
+        }
+      ],
+      "during": [
+        {
+          "at": 13,
+          "radio": [
+            "vet-mb-run"
+          ],
+          "once": true
+        },
+        {
+          "at": 22,
+          "radio": [
+            "fira-mb-passing"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "zone": "graveyard-heart",
+            "who": "player"
+          },
+          "radio": [
+            "iri-mb-heart"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "graveyard-heart",
+            "who": "player"
+          },
+          {
+            "hidden": 10
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "toll-mb-lost"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "doneWhen": {
+        "land": "fira-pad1"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-mb-done"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Dead Men's Air",
+  "tagline": "Kessel is draining even the Graveyard's tanks.",
+  "summary": "The tanks of the dead ships in the Graveyard still hold some old air, and Kessel has hooked suction pumps onto them: they say it's theirs. They're machines, with nobody inside. Blow up all three with your cannons and land at the Fair, which is close by. There are scavengers about.",
+  "objectives": {
+    "pumps": "Blow up Kessel's three suction pumps: at the exit, in the heart and at the edge of the Graveyard",
+    "home": "Head back along the free route and land at the Fair, the nearest station"
+  },
+  "targets": {
+    "pump-exit": "Exit pump",
+    "pump-heart": "Heart pump",
+    "pump-edge": "Edge pump"
+  },
+  "radio": {
+    "control-da-call": "{callsign}, Rust here. There are new red lights in the Graveyard, and they're not ours. Will you take a look?",
+    "control-da-hello": "Suction pumps, stuck onto the hulls' tanks. Kessel is taking the dead men's old air. They're machines: blow them up.",
+    "vet-da-first": "One! This air smells stale, but it's what the Fair folk breathe when they come out here for parts.",
+    "kessel-da-guards": "Kessel S.A. to all patrols: the air in abandoned tanks belongs to the company. Everyone to the Graveyard.",
+    "iri-da-two": "Two. If the patrols spot you, put a hull between you and them: shots don't go through.",
+    "vet-da-quiet": "Nothing's sucking any more. Now head for the Fair: it's closer than home.",
+    "control-da-done": "Three pumps fewer, and the dead left in peace. The Fair pays you on our behalf: the water's in your reserve, {callsign}."
+  }
+}

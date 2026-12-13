@@ -1,0 +1,23 @@
+{
+  "title": "La cursa de la ruta franca",
+  "tagline": "Ara que el camí és de tothom, la Fira hi fa curses.",
+  "summary": "Sense peatges, la ruta franca és de qui hi passa, i la Fira ho celebra com sap: amb una cursa. La Bru s'hi ha apuntat amb una Falzia que no és seva. Dos trams: del Cementiri a mig camí, i de mig camí a la Fira. Passa tots els anells abans que ella.",
+  "objectives": {
+    "line": "Ves a la sortida del Cementiri: allà hi ha la línia de sortida",
+    "heat1": "Primer tram: passa tots els anells fins a mig camí abans que la Bru",
+    "line2": "Posa't a la línia de mig camí, a la ruta franca",
+    "heat2": "Segon tram: passa tots els anells fins a la Fira abans que la Bru",
+    "home": "Aterra a la plataforma de la Fira"
+  },
+  "radio": {
+    "fira-rc-call": "{callsign}, aquí la Fira! Avui fem la primera cursa de la ruta franca, i ens falta un pilot de la Confraria.",
+    "bru-rc-hello": "Hola! Soc la teva rival. La Falzia me la deixen, així que si perdo, la culpa és seva.",
+    "fira-rc-go": "Pilots a la línia... Ja!",
+    "bru-rc-won1": "Primera! Torna a la línia, que t'espero. No tinc pressa. Bé, una mica.",
+    "bru-rc-half": "Aquest tram és teu. Però el que compta és l'últim, oi?",
+    "fira-rc-go2": "Segon tram, des de mig camí... Ja!",
+    "bru-rc-won2": "Guanyo jo! Torna a mig camí i tornem-hi, que això no ha estat just. Per a tu, vull dir.",
+    "fira-rc-won": "Guanya la Confraria! La Bru diu que la Falzia tira cap a l'esquerra.",
+    "fira-rc-done": "La primera cursa de la ruta franca, i ningú no ha pagat res per passar. La teva part, a la reserva."
+  }
+}

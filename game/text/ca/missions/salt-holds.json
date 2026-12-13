@@ -1,0 +1,21 @@
+{
+  "title": "Encara aguanta?",
+  "tagline": "La Draga és encallada a la sal. El port vol saber si s'hi quedarà.",
+  "summary": "Des que vas obrir les comportes, la Draga és lligada al capçal de la draga de sal, i la sal se'l menja. El port d'Aqua vol saber si aguanta. Baixa al fons del mar, aterra a la draga de sal i deixa que la Vet ho mesuri. Després, torna al port.",
+  "objectives": {
+    "descend": "Baixa a la superfície d'Aqua",
+    "head": "Aterra a la draga de sal, al fons del mar, i espera que la Vet mesuri la sal",
+    "home": "Torna al port d'Aqua i aterra-hi"
+  },
+  "actions": {
+    "head": "La Vet mesura la sal del capçal"
+  },
+  "radio": {
+    "port-sh-call": "{callsign}, la Draga fa dies que no es mou. Però al port hi ha qui no dormirà fins que algú ho miri de prop.",
+    "port-sh-hello": "Al fons del mar, on hi ha la draga de sal. Si la sal s'esquerda, la Draga tornarà a sortir.",
+    "vet-sh-there": "Motors aturats. Deixa'm clavar la vareta... Dura com una pedra.",
+    "vet-sh-done": "Vint pams de sal, i cada dia més. Aquesta Draga ja no va enlloc.",
+    "port-sh-home": "Al port ja ho diuen per la ràdio: la Draga, encallada per sempre. Vine, que et volen convidar.",
+    "port-sh-done": "Aquesta nit dormirem tots. La teva part, a la reserva. I gràcies, {callsign}."
+  }
+}

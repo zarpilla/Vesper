@@ -1,0 +1,118 @@
+{
+  "id": "gran-ride",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "terra2-farms",
+  "requires": {
+    "missions": [
+      "barrier"
+    ]
+  },
+  "family": "people",
+  "length": "medium",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 2,
+  "meet": "moll7-near",
+  "call": [
+    "bru-gr-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "moll7-near",
+    "facing": "terra2",
+    "radio": [
+      "bru-gr-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "moll7-near",
+  "surface": {
+    "planet": "terra2",
+    "weather": "dry",
+    "arrive": {
+      "from": [
+        -3000,
+        2000,
+        1400
+      ],
+      "look": "terra2-greenhouses"
+    }
+  },
+  "phases": [
+    {
+      "id": "descend",
+      "doneWhen": {
+        "surface": "terra2"
+      }
+    },
+    {
+      "id": "pickup",
+      "doneWhen": {
+        "landSurface": "terra2-greenhouses",
+        "seconds": 6
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-gr-seat",
+            "bru-gr-aboard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ride",
+      "during": [
+        {
+          "at": 20,
+          "radio": [
+            "bru-gr-fields"
+          ],
+          "once": true
+        },
+        {
+          "at": 55,
+          "radio": [
+            "bru-gr-story"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "faster": 60
+      },
+      "onFail": {
+        "radio": [
+          "bru-gr-scared"
+        ],
+        "backTo": "pickup"
+      },
+      "doneWhen": {
+        "landSurface": "village"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "bru-gr-done"
+      ]
+    }
+  ]
+}

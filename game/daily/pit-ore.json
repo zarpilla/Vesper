@@ -1,0 +1,121 @@
+{
+  "id": "pit-ore",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "ferrum-mines",
+  "requires": {
+    "missions": [
+      "big-hull"
+    ]
+  },
+  "family": "courier",
+  "length": "medium",
+  "minutes": [
+    3,
+    4
+  ],
+  "difficulty": 3,
+  "meet": "station-outside",
+  "call": [
+    "control-po-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "station-outside",
+    "facing": "ferrum",
+    "radio": [
+      "control-po-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "station-outside",
+  "surface": {
+    "planet": "ferrum",
+    "weather": "dry",
+    "arrive": {
+      "from": [
+        2000,
+        2000,
+        800
+      ],
+      "look": "ferrum-pit"
+    }
+  },
+  "phases": [
+    {
+      "id": "descend",
+      "doneWhen": {
+        "surface": "ferrum"
+      }
+    },
+    {
+      "id": "pit",
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "vet-po-steps"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "landSurface": "ferrum-pit"
+          },
+          "radio": [
+            "control-po-load"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "ferrum-pit",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-po-heavy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mines",
+      "load": 1.5,
+      "during": [
+        {
+          "at": 40,
+          "radio": [
+            "control-po-belt"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "village",
+        "seconds": 6
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "control-po-done"
+      ]
+    }
+  ]
+}

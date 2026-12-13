@@ -1,0 +1,22 @@
+{
+  "title": "Water for a Dry Sea",
+  "tagline": "Aqua port lives on salt. Water, it has to buy.",
+  "summary": "At Aqua port, water comes down the Pipeline drop by drop, and it isn't enough. The Canteen has brought some to orbit: fill your tanks at the hose, take the load down and land at the port, where they'll unload it. It's heavy: go down carefully.",
+  "objectives": {
+    "fill": "Dock with the Canteen's hose and wait while they fill your tanks",
+    "descend": "Go down to Aqua with the water: the ship is heavy",
+    "port": "Land at Aqua port and wait while they unload the water"
+  },
+  "actions": {
+    "fill": "Filling your water tanks",
+    "port": "The port is unloading the water"
+  },
+  "radio": {
+    "port-pw-call": "{callsign}, port here. The Pipeline does what it can, and what it can is not much. The Canteen's brought us some up top.",
+    "iri-pw-hello": "The Canteen's right here beside you, holding still. Dock with the hose and I'll fill you to the brim.",
+    "iri-pw-full": "Full. Now go down slowly: water weighs more than salt.",
+    "vet-pw-white": "Look where the sea used to be. You could fit the Canteen in it a thousand times and still have salt to spare.",
+    "port-pw-landed": "We can see you! Hold still while we hook up the hoses.",
+    "port-pw-done": "Water at Aqua port. The old folk say it smells of the sea; the young ones wouldn't know. Your share's in the reserve, {callsign}."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "L'àvia vol volar",
+  "tagline": "Noranta anys, cap vol, i les granges vistes des de dalt.",
+  "summary": "L'àvia de la Bru viu als hivernacles i no ha volat mai. Avui vol veure els camps des de dalt, i després baixar a dinar a les granges. Ves-la a buscar i porta-la a les granges, sense passar mai de 60 m/s: si corres, s'espanta.",
+  "objectives": {
+    "descend": "Baixa a Terra-2",
+    "pickup": "Aterra als hivernacles i espera que l'àvia de la Bru pugi a bord",
+    "ride": "Porta l'àvia a les granges i aterra-hi. No passis mai de 60 m/s"
+  },
+  "actions": {
+    "pickup": "L'àvia puja a bord, a poc a poc"
+  },
+  "radio": {
+    "bru-gr-call": "{callsign}, la meva àvia vol volar. Té noranta anys i diu que, si no és ara, no serà mai.",
+    "bru-gr-hello": "Viu als hivernacles. Recull-la allà i porta-la a les granges, a dinar. I a poc a poc, eh? Res de turbo.",
+    "vet-gr-seat": "Li he posat el meu coixí. I una manta. I una altra manta.",
+    "bru-gr-aboard": "Diu que ja és a bord, i que si hi ha res per mirar, ho vol veure. Ves tranquil·la.",
+    "bru-gr-fields": "Diu que d'allà dalt els camps semblen monedes. Les daurades són de blat; les verdes, encara no.",
+    "bru-gr-story": "Diu que quan era jove aquí no hi havia res, i que l'aigua la portaven en cubells. Ara la porten en naus. Diu que és el mateix, però amb més soroll.",
+    "bru-gr-scared": "Massa de pressa! L'àvia diu que així no. Torna-la als hivernacles, que s'assereni, i tornem-hi.",
+    "bru-gr-done": "Diu que tornarà a volar. Diu que demà. La teva part, a la reserva, {callsign}. I un plat a taula."
+  }
+}

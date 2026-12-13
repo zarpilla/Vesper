@@ -1,0 +1,21 @@
+{
+  "title": "Still Holding?",
+  "tagline": "The Dredge is stuck fast in the salt. The port wants to know it'll stay there.",
+  "summary": "Ever since you opened the gates, the Dredge has been tied to the head of the salt dredge, and the salt is swallowing it. Aqua port wants to know if it's holding. Go down to the sea floor, land on the salt dredge and let Vet measure it. Then come back to port.",
+  "objectives": {
+    "descend": "Go down to Aqua's surface",
+    "head": "Land on the salt dredge, on the sea floor, and wait while Vet measures the salt",
+    "home": "Go back to Aqua port and land"
+  },
+  "actions": {
+    "head": "Vet measures the salt round the head"
+  },
+  "radio": {
+    "port-sh-call": "{callsign}, the Dredge hasn't moved for days. But some folk at the port won't sleep until someone's had a close look.",
+    "port-sh-hello": "Down on the sea floor, where the salt dredge is. If the salt cracks, the Dredge will get out again.",
+    "vet-sh-there": "Engines off. Let me push the rod in... Hard as stone.",
+    "vet-sh-done": "Twenty spans of salt, and more every day. That Dredge isn't going anywhere.",
+    "port-sh-home": "They're already saying it on the port radio: the Dredge, stuck for good. Come on, they want to buy you a drink.",
+    "port-sh-done": "We'll all sleep tonight. Your share's in the reserve. And thank you, {callsign}."
+  }
+}

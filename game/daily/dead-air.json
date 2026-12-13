@@ -1,0 +1,154 @@
+{
+  "id": "dead-air",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "graveyard-light"
+    ],
+    "before": [
+      "free-route"
+    ]
+  },
+  "family": "guns",
+  "length": "medium",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 3,
+  "meet": "graveyard-exit",
+  "call": [
+    "control-da-call"
+  ],
+  "presentation": {
+    "place": "graveyard",
+    "size": 1200
+  },
+  "start": {
+    "place": "graveyard-exit",
+    "facing": "graveyard-heart",
+    "radio": [
+      "control-da-hello"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "needs": [
+      "cannons"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "weapons": true,
+  "targets": [
+    {
+      "id": "pump-exit",
+      "place": "graveyard-pump-exit",
+      "hp": 200,
+      "radius": 14,
+      "model": "bomb",
+      "facing": "graveyard-heart"
+    },
+    {
+      "id": "pump-heart",
+      "place": "graveyard-pump-heart",
+      "hp": 200,
+      "radius": 14,
+      "model": "bomb",
+      "facing": "graveyard-exit",
+      "move": {
+        "amp": [
+          35,
+          10,
+          35
+        ],
+        "period": 14
+      }
+    },
+    {
+      "id": "pump-edge",
+      "place": "graveyard-pump-edge",
+      "hp": 200,
+      "radius": 14,
+      "model": "bomb",
+      "facing": "graveyard-heart"
+    }
+  ],
+  "respawn": "graveyard-exit",
+  "phases": [
+    {
+      "id": "pumps",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "graveyard-scavengers",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "when": {
+            "destroyed": "pump",
+            "atLeast": 1
+          },
+          "radio": [
+            "vet-da-first"
+          ],
+          "once": true
+        },
+        {
+          "at": 6,
+          "radio": [
+            "kessel-da-guards"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "destroyed": "pump",
+            "atLeast": 2
+          },
+          "radio": [
+            "iri-da-two"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "destroyed": "pump"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-da-quiet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "retreatAll": true,
+      "doneWhen": {
+        "land": "fira-pad1"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "control-da-done"
+      ]
+    }
+  ]
+}

@@ -41,6 +41,30 @@
       ],
       "radius": 150
     },
+    "graveyard-pump-exit": {
+      "pos": [
+        -20798,
+        -626,
+        19374
+      ],
+      "radius": 30
+    },
+    "graveyard-pump-heart": {
+      "pos": [
+        -21280,
+        -860,
+        18530
+      ],
+      "radius": 30
+    },
+    "graveyard-pump-edge": {
+      "pos": [
+        -20713,
+        -857,
+        17699
+      ],
+      "radius": 30
+    },
     "convoy-customs": {
       "pos": [
         -18969,
