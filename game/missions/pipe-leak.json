@@ -1,0 +1,163 @@
+{
+  "id": "pipe-leak",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "aqua-port",
+  "requires": {
+    "missions": [
+      "salt-iron"
+    ]
+  },
+  "family": "repair",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 2,
+  "meet": "aqua-orbit",
+  "call": [
+    "port-pl-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "aqua-orbit",
+    "facing": "aqua",
+    "radio": [
+      "port-pl-hello",
+      "vet-pl-kit"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "aqua-orbit",
+  "surface": {
+    "planet": "aqua",
+    "weather": "dry",
+    "arrive": {
+      "from": [
+        2550,
+        900,
+        0
+      ],
+      "look": "aqua-valve1"
+    }
+  },
+  "phases": [
+    {
+      "id": "descend",
+      "doneWhen": {
+        "surface": "aqua"
+      }
+    },
+    {
+      "id": "valve1",
+      "action": "measure",
+      "load": 1.5,
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "port-pl-count"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "aqua-valve1",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-pl-one"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valve2",
+      "action": "measure",
+      "load": 1.5,
+      "doneWhen": {
+        "landSurface": "aqua-valve2",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-pl-two"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valve3",
+      "action": "measure",
+      "load": 1.5,
+      "during": [
+        {
+          "when": {
+            "landSurface": "aqua-valve3",
+            "seconds": 2
+          },
+          "radio": [
+            "vet-pl-meter"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "aqua-valve3",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "port-pl-kessel",
+            "vet-pl-off"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "during": [
+        {
+          "at": 16,
+          "radio": [
+            "port-pl-flow"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "village"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "port-pl-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2
+      }
+    }
+  ]
+}

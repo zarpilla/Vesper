@@ -1,0 +1,30 @@
+{
+  "title": "L'escletxa",
+  "tagline": "Una vàlvula de les d'abans, al mig d'un nus de naus mortes.",
+  "summary": "A l'oest del cor del Cementiri hi ha un nus de bucs lligats on no hi cap cap nau. Al mig, una cisterna vella de la Confraria encara té la vàlvula de bronze que la Vet busca per a la mànega de la Cantimplora. Entra-hi amb la Llavor per les escletxes, a poc a poc (els anells, a més de 30 m/s, no compten), i treu-la'n.",
+  "objectives": {
+    "in": "Entra al nus per les escletxes: passa els anells a menys de 30 m/s. Si el buc baixa del 80%, torna a començar",
+    "valve": "Queda't al costat de la cisterna vella mentre la Llavor descargola la vàlvula",
+    "out": "Surt del nus pels anells del nord, a menys de 30 m/s, sense que les llanternes dels furgadors et vegin",
+    "exit": "Ves a la sortida del Cementiri"
+  },
+  "actions": {
+    "valve": "La Llavor descargola la vàlvula"
+  },
+  "radio": {
+    "vet-ng-call": "{callsign}, la mànega de la Cantimplora perd per la vàlvula, i d'aquestes ja no en fa ningú. Al Cementiri n'hi ha una. Vine amb la Llavor.",
+    "control-ng-hello": "Aquí Rovell. Al nus del Cementiri no hi hem entrat mai: les naus hi queden encallades. Va, tu tens la petita.",
+    "vet-ng-plan": "Al mig del nus hi ha una cisterna de la Confraria vella. La vàlvula és de bronze; la cisterna, de ningú.",
+    "vet-ng-knot": "Mira-te'l: vint naus lligades amb els seus propis cables. Entra per baix, per on et marco.",
+    "vet-ng-slow": "A poc a poc. Aquí dins, cada fregada es paga.",
+    "vet-ng-scrape": "Massa fregades. Surt, respira, i torna a entrar. Ja et dic jo on toques.",
+    "vet-ng-tanker": "Ja hi ets. Atura't al costat del ventre de la cisterna, i no toquis res que no sigui la vàlvula.",
+    "vet-ng-bronze": "Bronze de debò, i amb el segell de la Confraria vella. Gira-la a l'esquerra. A l'altra esquerra.",
+    "control-ng-scavengers": "Rovell a la Llavor: furgadors de la Kessel entrant pel sud del Cementiri. Venen al nus.",
+    "vet-ng-north": "Doncs sortim pel nord. Hi ha una altra escletxa, més estreta. Ja la tinc marcada.",
+    "vet-ng-lanterns": "Les llanternes són al sud. Entre els bucs no et veuen; quan surtis, no t'hi giris.",
+    "vet-ng-again": "Fregada o llanterna, tant fa: torna al mig de la cisterna i torna a sortir.",
+    "vet-ng-hose": "Fora. La vàlvula fa més anys que tu i jo juntes, i aguantarà més que la mànega.",
+    "control-ng-done": "Rovell rep la vàlvula. La Vet diu que la Cantimplora ja no perdrà ni una gota. La teva part, a la reserva."
+  }
+}

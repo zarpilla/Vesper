@@ -3,5 +3,10 @@
     "marker": "Caixa",
     "taken": "Caixa {n} de {total}",
     "row": "Caixes per a la Juana"
+  },
+  "trader-cargo": {
+    "marker": "Bala",
+    "taken": "Bala {n} de {total}",
+    "row": "Bales per al marxant"
   }
 }

@@ -1,6 +1,6 @@
 {
   "_": "Temporada 2: la Fira (el port franc fet amb bucs vells, a mig camí de Terra-2 i Aqua) i el primer peatge de la Kessel, al corredor de Terra-2 a Aqua. Tots dos es fan amb peces que ja hi ha (vegeu vol/src/fira.ts): la Fira crea fira, fira-pad1, fira-outside i fira-near; el peatge, toll-aqua, toll-aqua-before, toll-aqua-after i toll-aqua-guards.",
-  "_places": "Els encàrrecs de la Fira (temporada 2): els dipòsits que la Kessel va llençar al corredor d'Aqua («A la deriva»), i la ruta de la Mula de la Bru cap a la ruta llarga, amb els duaners que l'esperen («Duaners adormits»). corner-toll: el racó de les torres del peatge (darrere la barrera, de cara a Terra-2: el raig del corredor surt per l'altra banda). toll-aqua-listen: on s'escolta la ràdio del peatge, a un costat («La línia de la Bru», game/objectives/bru-line.json). bru-marker: la balisa vella de la ruta franca, a la Boira (el mateix objectiu).",
+  "_places": "Els encàrrecs de la Fira (temporada 2): els dipòsits que la Kessel va llençar al corredor d'Aqua («A la deriva»), i la ruta de la Mula de la Bru cap a la ruta llarga, amb els duaners que l'esperen («Duaners adormits»). corner-toll: el racó de les torres del peatge (darrere la barrera, de cara a Terra-2: el raig del corredor surt per l'altra banda). toll-aqua-listen: on s'escolta la ràdio del peatge, a un costat («La línia de la Bru», game/objectives/bru-line.json). bru-marker: la balisa vella de la ruta franca, a la Boira (el mateix objectiu). trader-*: la càrrega d'un marxant que va topar amb l'anell del peatge, escampada a la banda de Terra-2, i la ruta de la gavarra de la Kessel que la ve a buscar («Teles a l'anell»). defector-*: la càpsula d'un duaner de la Kessel que vol plegar, al nord de la Fira, i on el busquen («Canviar de bàndol»). haze-*: la ruta de la Mula de l'aigua per dins de la Boira i la sortida cap a Aqua («La Mula a la Boira»).",
   "places": {
     "adrift-crate1": {"pos": [-13819, 1478, 25556], "radius": 60},
     "adrift-crate2": {"pos": [-16675, 594, 27132], "radius": 60},
@@ -11,9 +11,22 @@
     "corner-toll": {"pos": [-3836.4, 2277.4, 18174.9], "radius": 40},
     "toll-aqua-listen": {"pos": [-3946, 2351, 18500.9], "radius": 300},
     "bru-marker": {"pos": [-29000, 500, 25800], "radius": 40},
-    "bru-marker-zone": {"pos": [-29200, 400, 25600], "radius": 900}
+    "bru-marker-zone": {"pos": [-29200, 400, 25600], "radius": 900},
+    "trader-spill": {"pos": [-3350, 2264, 18434], "radius": 500},
+    "trader-start": {"pos": [-3100, 2284, 17984], "radius": 60},
+    "defector-pod": {"pos": [-14600, 1900, 26900], "radius": 40},
+    "defector-search": {"pos": [-14100, 2050, 27500], "radius": 200},
+    "defector-wide": {"pos": [-14600, 1900, 26900], "radius": 1300},
+    "haze-meet": {"pos": [-27800, 390, 25190], "radius": 120},
+    "haze-patrol": {"pos": [-29350, 300, 25550], "radius": 260},
+    "haze-hunters": {"pos": [-31900, 200, 26700], "radius": 150},
+    "haze-edge": {"pos": [-30400, 180, 26250], "radius": 80}
   },
+  "pieces": [{"id": "trader-cargo", "count": 8, "around": "trader-spill", "spread": 480, "seed": 2612}],
   "routes": [
+    {"id": "tug-run", "points": [[-1850, 2460, 19960], [-2850, 2330, 18980], [-3350, 2264, 18434]]},
+    {"id": "haze-run", "points": [[-27926, 384, 25185], [-28700, 350, 25150], [-29423, 300, 25400], [-30000, 220, 25900], [-30543, 140, 26407]]},
+    {"id": "haze-out", "points": [[-30543, 140, 26407], [-31100, 60, 26960], [-31700, -20, 27560]]},
     {"id": "bru-run", "points": [[-15511, 1075, 24179], [-14811, 1020, 23207], [-14112, 965, 22235], [-13412, 909, 21263]]},
     {
       "id": "corner-toll",

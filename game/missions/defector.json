@@ -1,0 +1,295 @@
+{
+  "id": "defector",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "fira",
+  "requires": {
+    "missions": [
+      "false-bottom"
+    ],
+    "before": [
+      "free-route"
+    ]
+  },
+  "family": "people",
+  "length": "medium",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 3,
+  "meet": "fira-outside",
+  "call": [
+    "fira-df-call"
+  ],
+  "presentation": {
+    "place": "defector-pod",
+    "size": 300
+  },
+  "start": {
+    "place": "fira-near",
+    "facing": "defector-pod",
+    "radio": [
+      "fira-df-hello",
+      "ga-df-signal"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "needs": [
+      "tow"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "objects": [
+    {
+      "id": "pod",
+      "model": "capsule",
+      "place": "defector-pod"
+    }
+  ],
+  "respawn": "fira-outside",
+  "phases": [
+    {
+      "id": "reach",
+      "action": "measure",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "defector-search",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 14,
+          "radio": [
+            "vet-df-lanterns"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "defector-pod",
+            "seconds": 1
+          },
+          "radio": [
+            "ga-df-talk"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "gb-df-seen",
+          "vet-df-again"
+        ],
+        "backTo": "reach",
+        "leave": "defector-wide"
+      },
+      "doneWhen": {
+        "measure": "defector-pod",
+        "seconds": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "ga-df-ask"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "choice": {
+        "options": [
+          {
+            "setState": {
+              "defector": "fira"
+            },
+            "radio": [
+              "vet-df-fira"
+            ],
+            "goTo": "tow"
+          },
+          {
+            "setState": {
+              "defector": "inside"
+            },
+            "radio": [
+              "ga-df-stay"
+            ],
+            "goTo": "slip"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tow",
+      "tow": "pod",
+      "waves": [
+        {
+          "at": 8,
+          "ships": {
+            "guard": 2
+          },
+          "from": "defector-search",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "gb-df-where"
+          ],
+          "once": true
+        },
+        {
+          "at": 30,
+          "radio": [
+            "ga-df-window"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "gb-df-seen",
+          "vet-df-again"
+        ],
+        "backTo": "tow"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "fira-near",
+            "who": "player"
+          },
+          {
+            "towing": "pod"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "hide": "pod"
+        },
+        {
+          "notoriety": 1
+        },
+        {
+          "radio": [
+            "fira-df-asylum",
+            "kessel-df-missing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slip",
+      "waves": [
+        {
+          "at": 4,
+          "ships": {
+            "guard": 2
+          },
+          "from": "defector-search",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 7,
+          "radio": [
+            "gb-df-found"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "ga-df-blown",
+          "vet-df-again"
+        ],
+        "backTo": "slip"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "not": {
+              "zone": "defector-wide",
+              "who": "player"
+            }
+          },
+          {
+            "time": 15
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "ga-df-cover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "during": [
+        {
+          "at": 10,
+          "radio": [
+            "ga-df-shift"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "land": "fira-pad1"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "iri-df-inside"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-df-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3,
+        "module": "lights-out"
+      }
+    }
+  ]
+}

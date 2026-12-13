@@ -1,0 +1,52 @@
+{
+  "title": "Changing Sides",
+  "tagline": "A Kessel customs officer wants out. Now we just need to decide where.",
+  "summary": "A customs officer from the Aqua toll has bailed out in his pod north of the Fair, and he's asking on the radio for someone from the Guild. His colleagues are already looking for him. Get there without the searchlights seeing you, hear what he wants, and decide what to do with him.",
+  "objectives": {
+    "reach": "Reach the customs officer's pod without the searchlights seeing you, and stay beside it while you talk",
+    "choose": "Decide what to do with the customs officer",
+    "tow": "Hook the pod ({how}) and bring it to the Fair without the searchlights seeing you",
+    "slip": "Leave the pod where they'll find it and get away without being seen",
+    "home": "Fly back to the Fair and land"
+  },
+  "actions": {
+    "reach": "You talk on the short-range radio"
+  },
+  "objects": {
+    "pod": {
+      "name": "The customs officer's pod",
+      "phrase": "the customs officer's pod"
+    }
+  },
+  "radio": {
+    "fira-df-call": "{callsign}, this is the Fair. A Kessel customs officer has bailed out in his pod north of here, and he's asking for us. Will you go?",
+    "fira-df-hello": "Says he's done with the toll. Could be true. Could be a trap.",
+    "ga-df-signal": "Guild? I'm in the pod, to the north. Come in slowly: my colleagues are looking for me with their searchlights.",
+    "vet-df-lanterns": "Two searchlights, behind the pod. Go round them, low.",
+    "ga-df-talk": "Is that you? Don't come any closer. Listen.",
+    "gb-df-seen": "Toll to patrol: Guild ship beside the pod! Move away, Guild.",
+    "vet-df-again": "They've seen you. Back off and go in again where they aren't looking.",
+    "ga-df-ask": "Four years collecting a tithe that belongs to nobody. That's enough. But if I quit, let it be for something. Your call.",
+    "vet-df-fira": "You're taking him, then. Hook the pod, the Fair's waiting with a blanket.",
+    "ga-df-stay": "All right. I'll stay. I'll say my pod broke down, and I'll pass you the toll shifts. Now go.",
+    "gb-df-where": "Patrol to toll: the pod has moved. Somebody's hooked it.",
+    "ga-df-window": "I'd never seen the Fair from outside the barrier. It's uglier than in the pictures. I like it.",
+    "fira-df-asylum": "Welcome to the Fair, customs officer. Here nobody asks where anyone's from. But you've already told us.",
+    "kessel-df-missing": "Kessel Corp. reports that an employee has had an accident. Any information on the ship that picked him up will be rewarded.",
+    "gb-df-found": "Patrol to toll: we've got the pod. Our man's fine, but he says he doesn't remember a thing.",
+    "ga-df-blown": "They heard me talking to you! Go, I can still fix this.",
+    "ga-df-cover": "They've got me. Nothing happened here, Guild.",
+    "ga-df-shift": "Night shift at the Aqua toll: two searchlights, and the one on the left takes a nap. You didn't hear it from me.",
+    "iri-df-inside": "A friend inside the toll. Let's hope they never find out.",
+    "fira-df-done": "Either way, the toll has one customs officer fewer. Here's your share, and a module for flying with your lights off."
+  },
+  "choices": {
+    "choose": {
+      "question": "The customs officer wants out. What do you do with him?",
+      "options": [
+        "Take him to the Fair: he'll be safe, but Kessel will know you better",
+        "Leave him where they'll find him: you keep your cover, and he passes you the toll shifts"
+      ]
+    }
+  }
+}

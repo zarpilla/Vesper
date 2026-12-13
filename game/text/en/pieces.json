@@ -3,5 +3,10 @@
     "marker": "Crate",
     "taken": "Crate {n} of {total}",
     "row": "Crates for Juana"
+  },
+  "trader-cargo": {
+    "marker": "Bale",
+    "taken": "Bale {n} of {total}",
+    "row": "Bales for the trader"
   }
 }

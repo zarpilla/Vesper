@@ -1,0 +1,52 @@
+{
+  "title": "Canviar de bàndol",
+  "tagline": "Un duaner de la Kessel vol plegar. Ara només falta saber on.",
+  "summary": "Un duaner del peatge d'Aqua ha saltat amb la càpsula al nord de la Fira i demana per ràdio que algú de la Confraria hi vagi. Els seus companys ja el busquen. Arriba-hi sense que et vegin les llanternes, escolta què vol i decideix què en fas.",
+  "objectives": {
+    "reach": "Arriba a la càpsula del duaner sense que et vegin les llanternes, i queda-t'hi al costat mentre parleu",
+    "choose": "Decideix què en fas, del duaner",
+    "tow": "Enganxa la càpsula ({how}) i porta-la a la Fira sense que et vegin les llanternes",
+    "slip": "Deixa la càpsula on la troben i allunya't sense que et vegin",
+    "home": "Torna a la Fira i aterra-hi"
+  },
+  "actions": {
+    "reach": "Parleu per la ràdio curta"
+  },
+  "objects": {
+    "pod": {
+      "name": "La càpsula del duaner",
+      "phrase": "la càpsula del duaner"
+    }
+  },
+  "radio": {
+    "fira-df-call": "{callsign}, aquí la Fira. Un duaner de la Kessel ha saltat amb la càpsula al nord d'aquí, i demana per nosaltres. Hi vas?",
+    "fira-df-hello": "Diu que no en vol saber res més, del peatge. Pot ser veritat. Pot ser una trampa.",
+    "ga-df-signal": "Confraria? Soc a la càpsula, al nord. Veniu a poc a poc: els meus companys em busquen amb les llanternes.",
+    "vet-df-lanterns": "Dues llanternes, al darrere de la càpsula. Rodeja-les per baix.",
+    "ga-df-talk": "Ets tu? No t'atansis més. Escolta'm.",
+    "gb-df-seen": "Peatge a patrulla: nau de la Confraria al costat de la càpsula! Allunya't d'aquí, Confraria.",
+    "vet-df-again": "T'han vist. Allunya't i torna-hi per on no mirin.",
+    "ga-df-ask": "Quatre anys cobrant un delme que no és de ningú. Ja n'hi ha prou. Però si plego, que sigui per alguna cosa. Tu dius.",
+    "vet-df-fira": "Te l'emportes, doncs. Enganxa-la, que la Fira ja t'espera amb una manta.",
+    "ga-df-stay": "D'acord. Em quedo. Diré que se m'ha espatllat la càpsula, i us passaré els torns del peatge. Ara, marxa.",
+    "gb-df-where": "Patrulla a peatge: la càpsula s'ha mogut. Algú l'ha enganxada.",
+    "ga-df-window": "Mai havia vist la Fira des de fora de la barrera. És més lletja que a les fotos. M'agrada.",
+    "fira-df-asylum": "Benvingut a la Fira, duaner. Aquí no es pregunta d'on ve ningú. Però tu ja ens ho has dit.",
+    "kessel-df-missing": "Kessel S.A. comunica que un empleat ha patit un accident. Qualsevol informació sobre la nau que el va recollir serà recompensada.",
+    "gb-df-found": "Patrulla a peatge: tenim la càpsula. El duaner està bé, però diu que no recorda res.",
+    "ga-df-blown": "M'han sentit parlar amb tu! Ves-te'n, que encara ho puc arreglar.",
+    "ga-df-cover": "Ja em tenen. Aquí no ha passat res, Confraria.",
+    "ga-df-shift": "Torn de nit al peatge d'Aqua: dues llanternes, i la de l'esquerra fa la migdiada. No m'ho has sentit dir.",
+    "iri-df-inside": "Un amic a dins del peatge. Esperem que no se n'adonin mai.",
+    "fira-df-done": "Sigui com sigui, el peatge té un duaner menys. Té, la teva part, i un mòdul per volar sense llums."
+  },
+  "choices": {
+    "choose": {
+      "question": "El duaner vol plegar. Què en fas?",
+      "options": [
+        "Te l'emportes a la Fira: estarà fora de perill, però la Kessel et coneixerà més",
+        "El deixes on el troben: guardes la tapadora, i ell et passa els torns del peatge"
+      ]
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": "ring-bales",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "fira",
+  "requires": {
+    "missions": [
+      "house"
+    ],
+    "before": [
+      "free-route"
+    ]
+  },
+  "family": "pieces",
+  "length": "medium",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 2,
+  "meet": "trader-start",
+  "call": [
+    "fira-rb-call"
+  ],
+  "presentation": {
+    "place": "trader-spill",
+    "size": 600
+  },
+  "start": {
+    "place": "trader-start",
+    "facing": "trader-spill",
+    "radio": [
+      "fira-rb-hello",
+      "vet-rb-plan"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "trader-start",
+  "phases": [
+    {
+      "id": "grab",
+      "pieces": "trader-cargo",
+      "movers": [
+        {
+          "id": "barge",
+          "ship": "siphon",
+          "team": "draga",
+          "route": "tug-run",
+          "throttle": 0.5
+        }
+      ],
+      "during": [
+        {
+          "at": 18,
+          "radio": [
+            "toll-rb-ours"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "pieces": "trader-cargo",
+            "atLeast": 5
+          },
+          "radio": [
+            "fira-rb-half"
+          ],
+          "once": true
+        },
+        {
+          "at": 42,
+          "radio": [
+            "vet-rb-barge"
+          ]
+        }
+      ],
+      "failWhen": {
+        "arrived": "barge"
+      },
+      "onFail": {
+        "radio": [
+          "toll-rb-net",
+          "vet-rb-again"
+        ],
+        "backTo": "grab"
+      },
+      "doneWhen": {
+        "pieces": "trader-cargo",
+        "atLeast": 7
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "fira-rb-seven"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deliver",
+      "during": [
+        {
+          "at": 20,
+          "radio": [
+            "fira-rb-price"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "land": "fira-pad1"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-rb-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2
+      }
+    }
+  ]
+}

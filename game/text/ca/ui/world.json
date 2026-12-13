@@ -62,7 +62,10 @@
       "terra2-well": "La Bassa",
       "aqua-dredge": "La draga de sal",
       "aqua-shelter": "Les cúpules dels salers",
-      "aqua-brine": "La bomba de salmorra"
+      "aqua-brine": "La bomba de salmorra",
+      "aqua-valve1": "La primera caseta de vàlvules",
+      "aqua-valve2": "La segona caseta de vàlvules",
+      "aqua-valve3": "La tercera caseta de vàlvules"
     }
   },
   "map": {

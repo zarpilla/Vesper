@@ -1,0 +1,22 @@
+{
+  "title": "Teles a l'anell",
+  "tagline": "Un marxant, un anell que no hi era i vuit bales de tela a la deriva.",
+  "summary": "Un marxant de teles venia de Terra-2 cap a la Fira i no sabia que la Kessel havia tancat el corredor amb un anell. Hi ha topat, i la bodega se li ha obert: vuit bales de tela suren a la banda de Terra-2 del peatge d'Aqua. Recull-ne almenys set i porta-les a la Fira.",
+  "objectives": {
+    "grab": "Recull almenys set bales de tela (passa-hi a tocar) abans que hi arribi la gavarra de la Kessel",
+    "deliver": "Porta les bales a la Fira i aterra-hi"
+  },
+  "radio": {
+    "fira-rb-call": "{callsign}, aquí la Fira. Un marxant de teles ha topat amb l'anell nou del peatge d'Aqua. Ell està bé; la càrrega, escampada.",
+    "fira-rb-hello": "Són vuit bales de tela de Terra-2. En farem veles i tendals. Amb set, ja ens apanyem.",
+    "vet-rb-plan": "Passa-hi a tocar i les enganxo jo. No cal frenar gaire: la tela no es trenca.",
+    "toll-rb-ours": "Peatge d'Aqua. Càrrega abandonada dins del perímetre: propietat de Kessel S.A. Hi enviem una gavarra.",
+    "fira-rb-half": "Cinc! El marxant ja fa comptes: diu que amb set, encara hi guanya.",
+    "vet-rb-barge": "La gavarra ja és a prop. Les que quedin lluny, deixa-les.",
+    "toll-rb-net": "Gavarra a peatge: la xarxa no aguanta tanta tela. Les deixo anar i torno a fer la passada.",
+    "vet-rb-again": "Ho has sentit? Les torna a llençar. Torna-hi abans que faci la segona passada.",
+    "fira-rb-seven": "Set bales! Porta-les cap aquí, que el marxant ja munta la parada.",
+    "fira-rb-price": "Diu el marxant que aquesta tela, ara, val el doble: és l'única que ha passat el peatge sense pagar.",
+    "fira-rb-done": "Set bales a la Fira, i veles noves per a tothom. Té, la teva part."
+  }
+}

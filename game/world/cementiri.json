@@ -1,5 +1,5 @@
 {
-  "_": "Temporada 2: el Cementiri, el camp de naus mortes entre Ferrum i Aqua (de la guerra de preus d'abans), amb el far apagat de la Confraria vella al mig. Per la banda de Rovell s'hi entra (graveyard-edge); per la de la Fira se'n surt (graveyard-exit), i d'allà surt la ruta franca nova cap a la Fira (convoy-run, fins a convoy-mid, passat el control de la Kessel de convoy-customs; i convoy-run-2, fins a tocar de la Fira). Als encàrrecs de Rovell (temporada 2): la càpsula dels desballestadors (graveyard-crew) i el dipòsit per al Rorqual (graveyard-tank), entre les naus mortes, i on ronden més furgadors, entre el cor i la sortida (graveyard-mid).",
+  "_": "Temporada 2: el Cementiri, el camp de naus mortes entre Ferrum i Aqua (de la guerra de preus d'abans), amb el far apagat de la Confraria vella al mig. Per la banda de Rovell s'hi entra (graveyard-edge); per la de la Fira se'n surt (graveyard-exit), i d'allà surt la ruta franca nova cap a la Fira (convoy-run, fins a convoy-mid, passat el control de la Kessel de convoy-customs; i convoy-run-2, fins a tocar de la Fira). Als encàrrecs de Rovell (temporada 2): la càpsula dels desballestadors (graveyard-crew) i el dipòsit per al Rorqual (graveyard-tank), entre les naus mortes, i on ronden més furgadors, entre el cor i la sortida (graveyard-mid). El nus (graveyard-knot): un embull de bucs lligats, a l'oest del cor, on només hi passa una nau petita; knot-in i knot-out hi entren i en surten per les escletxes, i al mig hi ha la cisterna vella de la vàlvula (knot-valve; «L'escletxa»).",
   "places": {
     "rorqual-hull": {
       "pos": [
@@ -136,6 +136,18 @@
         19100
       ],
       "radius": 120
+    },
+    "knot-start": {
+      "pos": [-22050, -945, 18700],
+      "radius": 40
+    },
+    "knot-valve": {
+      "pos": [-22050, -974, 19080],
+      "radius": 12
+    },
+    "knot-scavengers": {
+      "pos": [-22050, -950, 18560],
+      "radius": 150
     }
   },
   "models": [
@@ -164,9 +176,31 @@
           "r": 260
         }
       ]
+    },
+    {
+      "type": "graveyard",
+      "id": "graveyard-knot",
+      "after": "maw",
+      "pos": [
+        -22050,
+        -980,
+        19080
+      ],
+      "count": 22,
+      "spread": 170
     }
   ],
   "routes": [
+    {
+      "id": "knot-in",
+      "radius": 8,
+      "points": [[-22050, -962, 18780], [-22056, -974, 18882], [-22056, -974, 18924], [-22056, -974, 18966], [-22056, -974, 19008], [-22056, -974, 19050]]
+    },
+    {
+      "id": "knot-out",
+      "radius": 8,
+      "points": [[-22068, -962, 19116], [-22086, -962, 19152], [-22092, -962, 19194], [-22092, -962, 19236], [-22092, -962, 19278], [-22074, -962, 19314], [-21960, -935, 19400], [-21800, -900, 19460]]
+    },
     {
       "id": "convoy-run",
       "points": [

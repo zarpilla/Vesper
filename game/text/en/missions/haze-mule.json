@@ -1,0 +1,24 @@
+{
+  "title": "A Mule in the Haze",
+  "tagline": "Water for the port, a slow Mule and half the system looking for the Treasurer.",
+  "summary": "Since we took the Treasurer, Kessel have been turning everything upside down. Bru is taking a Mule of water to Aqua port through the Haze, where radar is blind. Fly with her in the Stork, with Iri: if the searchlights see the Mule, they'll send her back. The Stork recharges Iri's shield while she flies near you.",
+  "objectives": {
+    "fog": "Escort Bru's Mule through the Haze. The searchlights mustn't see her: if need be, let them see you instead",
+    "edge": "Hold on until the Mule is out of the Haze. If the hull drops below 35%, start again"
+  },
+  "radio": {
+    "port-hm-call": "{callsign}, this is the port. Bru's bringing us water through the Haze, and Kessel have patrols there. Will you bring her in whole? Come in the Stork.",
+    "bru-hm-hello": "One Mule full of water, and me in it. In the Haze the radar can't see us. The searchlights can, if we're close.",
+    "iri-hm-plan": "I'm coming with you. If they shoot at you, I'll sting them; and you, in the Stork, keep my shield up. You look after me, I'll look after you.",
+    "vet-hm-fog": "Searchlights in the middle of the Haze. They're looking for the Treasurer, and for whatever else turns up.",
+    "bru-hm-water": "Not a drop for Kessel. This Mule has never paid a tithe and she won't start today.",
+    "ga-hm-stop": "Guild Mule, stop! Inspection. Turn back, we want a look at your hold.",
+    "bru-hm-back": "They've seen me. Back to the edge of the Haze, and we'll try another way.",
+    "hunter-hm-edge": "A Mule coming out, and a Stork alongside. Who knows, maybe they're with the Treasurer crowd!",
+    "iri-hm-mine": "Hunters! They're shooting at the Stork: stay close to me, I'll sting them.",
+    "hunter-hm-bounty": "Kessel pay well for any lead on the Treasurer. And that Stork is a lead.",
+    "iri-hm-hurt": "You look like a sieve. Back we go, we'll get your shield up and try again.",
+    "bru-hm-out": "Out of the Haze, and Aqua straight ahead! From here to the port, I'll manage on my own.",
+    "port-hm-done": "Water at the port, and Bru with a grin too big for her Mule. Here's your share, and a new shield for next time."
+  }
+}

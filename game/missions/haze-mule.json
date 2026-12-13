@@ -1,0 +1,196 @@
+{
+  "id": "haze-mule",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "aqua-port",
+  "requires": {
+    "missions": [
+      "belly"
+    ],
+    "before": [
+      "free-route"
+    ]
+  },
+  "family": "escort",
+  "length": "medium",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 4,
+  "meet": "haze-meet",
+  "call": [
+    "port-hm-call"
+  ],
+  "presentation": {
+    "place": "haze-patrol",
+    "size": 900
+  },
+  "start": {
+    "place": "haze-meet",
+    "facing": "haze-patrol",
+    "radio": [
+      "bru-hm-hello",
+      "iri-hm-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "needs": [
+      "heal"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    },
+    {
+      "role": "helper",
+      "bot": "iri"
+    }
+  ],
+  "respawn": "haze-meet",
+  "phases": [
+    {
+      "id": "fog",
+      "movers": [
+        {
+          "id": "mule",
+          "ship": "mule",
+          "team": "junta",
+          "route": "haze-run",
+          "throttle": 0.75,
+          "pilot": "bru"
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "haze-patrol",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "vet-hm-fog"
+          ],
+          "once": true
+        },
+        {
+          "at": 50,
+          "radio": [
+            "bru-hm-water"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "spotted": "mule"
+      },
+      "onFail": {
+        "radio": [
+          "ga-hm-stop",
+          "bru-hm-back"
+        ],
+        "backTo": "fog"
+      },
+      "doneWhen": {
+        "arrived": "mule"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "hunter-hm-edge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "movers": [
+        {
+          "id": "mule",
+          "ship": "mule",
+          "team": "junta",
+          "route": "haze-out",
+          "throttle": 0.75,
+          "pilot": "bru",
+          "keep": true
+        }
+      ],
+      "respawn": "haze-edge",
+      "waves": [
+        {
+          "at": 3,
+          "ships": {
+            "guard-chaser": 2
+          },
+          "from": "haze-hunters",
+          "attitude": "attack"
+        }
+      ],
+      "during": [
+        {
+          "at": 5,
+          "radio": [
+            "iri-hm-mine"
+          ],
+          "once": true
+        },
+        {
+          "at": 18,
+          "radio": [
+            "hunter-hm-bounty"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "hull": 0.35
+      },
+      "onFail": {
+        "radio": [
+          "iri-hm-hurt"
+        ],
+        "effects": [
+          {
+            "repair": 1
+          }
+        ],
+        "backTo": "edge"
+      },
+      "doneWhen": {
+        "arrived": "mule"
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "radio": [
+            "bru-hm-out"
+          ]
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "port-hm-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3,
+        "module": "layered-shield"
+      }
+    }
+  ]
+}

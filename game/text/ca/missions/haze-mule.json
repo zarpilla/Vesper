@@ -1,0 +1,24 @@
+{
+  "title": "La Mula a la Boira",
+  "tagline": "Aigua per al port, una Mula lenta i mig sistema buscant el Tresorer.",
+  "summary": "Des que tenim el Tresorer, la Kessel ho remena tot. La Bru porta una Mula d'aigua per al port d'Aqua per dins de la Boira, on el radar no hi veu. Vola-hi amb la Cigonya i amb l'Iri: si les llanternes veuen la Mula, la fan tornar. La Cigonya torna l'escut a l'Iri quan vola a prop teu.",
+  "objectives": {
+    "fog": "Acompanya la Mula de la Bru per dins de la Boira. Que les llanternes no la vegin: si cal, fes-te veure tu",
+    "edge": "Aguanta fins que la Mula surti de la Boira. Si el buc baixa del 35%, torna a començar"
+  },
+  "radio": {
+    "port-hm-call": "{callsign}, aquí el port. La Bru ens porta aigua per la Boira, i la Kessel hi té patrulles. Ens la portes sencera? Vine amb la Cigonya.",
+    "bru-hm-hello": "Una Mula plena d'aigua, i jo a dins. A la Boira no ens veu el radar. Les llanternes, si ens tenen a tocar, sí.",
+    "iri-hm-plan": "Jo vaig amb tu. Si et disparen, les pico; i tu, amb la Cigonya, em tornes l'escut. Tu cuida'm, que jo et cuido.",
+    "vet-hm-fog": "Llanternes al mig de la Boira. Busquen el Tresorer, i el que trobin.",
+    "bru-hm-water": "Ni una gota per a la Kessel. Aquesta Mula no ha pagat mai un delme i no començarà avui.",
+    "ga-hm-stop": "Mula de la Confraria, atura't! Inspecció. Torna enrere, que et volem veure la bodega.",
+    "bru-hm-back": "M'han vist. Tornem a l'entrada de la Boira i ho provem per un altre costat.",
+    "hunter-hm-edge": "Allà surt una Mula, i una Cigonya al costat. Qui sap si són de la colla del Tresorer!",
+    "iri-hm-mine": "Caçadores! Disparen a la Cigonya: queda't a prop meu, que jo les pico.",
+    "hunter-hm-bounty": "La Kessel paga bé qualsevol pista del Tresorer. I la Cigonya és pista.",
+    "iri-hm-hurt": "Estàs feta un colador. Tornem enrere, et refem l'escut i ho tornem a provar.",
+    "bru-hm-out": "Fora de la Boira, i Aqua al davant! D'aquí al port, ja hi vaig sola.",
+    "port-hm-done": "Aigua al port, i la Bru amb un somriure que no li cap a la Mula. Té, la teva part, i un escut nou per a la propera."
+  }
+}

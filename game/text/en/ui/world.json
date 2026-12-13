@@ -62,7 +62,10 @@
       "terra2-well": "The Reservoir",
       "aqua-dredge": "The salt dredge",
       "aqua-shelter": "The salters' domes",
-      "aqua-brine": "The brine pump"
+      "aqua-brine": "The brine pump",
+      "aqua-valve1": "The first valve house",
+      "aqua-valve2": "The second valve house",
+      "aqua-valve3": "The third valve house"
     }
   },
   "map": {

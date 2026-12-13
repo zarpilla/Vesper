@@ -1,0 +1,30 @@
+{
+  "title": "La Canonada perd",
+  "tagline": "Al port arriba menys aigua de la que surt de la bomba. Per algun lloc es perd.",
+  "summary": "El port d'Aqua compta l'aigua que surt de l'estació de bombament i la que arriba al moll, i no quadra. Al llarg de la Canonada hi ha tres casetes de vàlvules: baixa a la superfície, aterra a cada una perquè la Vet hi miri i torna al port. Portes el material de segellar, i pesa: la nau baixa més de pressa i li costa més pujar.",
+  "objectives": {
+    "descend": "Baixa a la superfície d'Aqua",
+    "valve1": "Aterra a la primera caseta de vàlvules, al costat de la Canonada, i espera que la Vet hi miri",
+    "valve2": "Aterra a la segona caseta de vàlvules i espera que la Vet hi miri",
+    "valve3": "Aterra a la tercera caseta de vàlvules i espera que la Vet hi miri",
+    "back": "Torna al port d'Aqua i aterra-hi"
+  },
+  "actions": {
+    "valve1": "La Vet mira les juntes",
+    "valve2": "La Vet mira les juntes",
+    "valve3": "La Vet desmunta una cosa que no és nostra"
+  },
+  "radio": {
+    "port-pl-call": "{callsign}, aquí el port. L'aigua no quadra: en surt més de la bomba que no n'arriba aquí. Ens ajudes a buscar on es perd?",
+    "port-pl-hello": "Hi ha tres casetes de vàlvules al llarg de la Canonada. Si perd, perd en una d'aquestes.",
+    "vet-pl-kit": "Porto massilla, juntes i dues claus angleses. Tot plegat pesa com un mort: aterra amb compte.",
+    "port-pl-count": "Cada matí comptem les tones que surten i les que arriben. Fa una setmana que en falten tres.",
+    "vet-pl-one": "Aquesta degotava una mica per la junta. Ja està. Però per un degoteig no se'n van tres tones.",
+    "vet-pl-two": "Seca com un os. No és aquí.",
+    "vet-pl-meter": "Ep. Aquí hi ha una cosa que no és nostra: un comptador enganxat al tub, amb el logo de la Kessel. I una derivació.",
+    "port-pl-kessel": "La Kessel? Si no té els drets de l'aigua!",
+    "vet-pl-off": "Ni els drets ni el comptador: me l'emporto. La derivació, tapada. Torna al port, que pesem menys.",
+    "port-pl-flow": "Ja ho noto: el moll rep l'aigua que toca. Ves comptant: tres tones al dia són molta set.",
+    "port-pl-done": "Les tres tones, a casa. I el comptador de la Kessel, a la paret del port, perquè tothom el vegi. La teva part, a la reserva."
+  }
+}

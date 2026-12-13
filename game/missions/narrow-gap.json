@@ -1,0 +1,211 @@
+{
+  "id": "narrow-gap",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "convoy"
+    ]
+  },
+  "family": "courier",
+  "length": "medium",
+  "minutes": [
+    3,
+    4
+  ],
+  "difficulty": 4,
+  "meet": "graveyard-edge",
+  "call": [
+    "vet-ng-call"
+  ],
+  "presentation": {
+    "place": "knot-start",
+    "size": 400
+  },
+  "start": {
+    "place": "graveyard-edge",
+    "facing": "knot-start",
+    "radio": [
+      "control-ng-hello",
+      "vet-ng-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "classes": [
+      "seed"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "graveyard-edge",
+  "phases": [
+    {
+      "id": "in",
+      "rings": "knot-in",
+      "maxSpeed": 30,
+      "respawn": "knot-start",
+      "during": [
+        {
+          "at": 14,
+          "radio": [
+            "vet-ng-knot"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "rings": "knot-in",
+            "atLeast": 2
+          },
+          "radio": [
+            "vet-ng-slow"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "hull": 0.8
+      },
+      "onFail": {
+        "radio": [
+          "vet-ng-scrape"
+        ],
+        "effects": [
+          {
+            "repair": 1
+          }
+        ],
+        "backTo": "in"
+      },
+      "doneWhen": {
+        "rings": "knot-in"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-ng-tanker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valve",
+      "action": "valve",
+      "during": [
+        {
+          "when": {
+            "measure": "knot-valve",
+            "seconds": 2
+          },
+          "radio": [
+            "vet-ng-bronze"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "measure": "knot-valve",
+        "seconds": 14
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "control-ng-scavengers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "rings": "knot-out",
+      "maxSpeed": 30,
+      "respawn": "knot-valve",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "knot-scavengers",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 3,
+          "radio": [
+            "vet-ng-north"
+          ],
+          "once": true
+        },
+        {
+          "at": 14,
+          "radio": [
+            "vet-ng-lanterns"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "hull": 0.8
+          },
+          {
+            "alarm": true
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "vet-ng-again"
+        ],
+        "effects": [
+          {
+            "repair": 1
+          }
+        ],
+        "backTo": "out"
+      },
+      "doneWhen": {
+        "rings": "knot-out"
+      }
+    },
+    {
+      "id": "exit",
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "vet-ng-hose"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "graveyard-exit",
+        "who": "player"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "control-ng-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2
+      }
+    }
+  ]
+}

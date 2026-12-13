@@ -1,0 +1,30 @@
+{
+  "title": "The Gap",
+  "tagline": "An old-style valve, in the middle of a knot of dead ships.",
+  "summary": "West of the heart of the Graveyard there's a knot of lashed-together hulls that no ship fits into. In the middle, an old Guild tanker still has the bronze valve Vet is after for the Canteen's hose. Go in with the Seed through the gaps, slowly (rings passed faster than 30 m/s don't count), and bring it out.",
+  "objectives": {
+    "in": "Get into the knot through the gaps: pass the rings below 30 m/s. If the hull drops below 80%, start again",
+    "valve": "Stay beside the old tanker while the Seed unscrews the valve",
+    "out": "Leave the knot through the northern rings, below 30 m/s, without the scavengers' searchlights seeing you",
+    "exit": "Fly to the Graveyard exit"
+  },
+  "actions": {
+    "valve": "The Seed unscrews the valve"
+  },
+  "radio": {
+    "vet-ng-call": "{callsign}, the Canteen's hose is leaking at the valve, and nobody makes those any more. There's one in the Graveyard. Bring the Seed.",
+    "control-ng-hello": "Rust here. We've never been inside the Graveyard knot: ships get stuck in there. Go on, you've got the little one.",
+    "vet-ng-plan": "In the middle of the knot there's an old Guild tanker. The valve is bronze; the tanker belongs to nobody.",
+    "vet-ng-knot": "Look at it: twenty ships tied up in their own cables. Go in from below, where I'm marking.",
+    "vet-ng-slow": "Slowly. In here, every scrape costs you.",
+    "vet-ng-scrape": "Too many scrapes. Back out, breathe, and go in again. I'll tell you where you're touching.",
+    "vet-ng-tanker": "You're there. Stop beside the tanker's belly, and touch nothing but the valve.",
+    "vet-ng-bronze": "Real bronze, with the old Guild's seal. Turn it left. The other left.",
+    "control-ng-scavengers": "Rust to the Seed: Kessel scavengers coming into the Graveyard from the south. They're heading for the knot.",
+    "vet-ng-north": "Then we leave by the north. There's another gap, narrower. I've marked it.",
+    "vet-ng-lanterns": "The searchlights are to the south. Among the hulls they can't see you; once you're out, don't turn back.",
+    "vet-ng-again": "Scrape or searchlight, same thing: back to the tanker and out again.",
+    "vet-ng-hose": "Out. That valve is older than the two of us put together, and it'll outlast the hose.",
+    "control-ng-done": "Rust has the valve. Vet says the Canteen won't lose another drop. Your share's in the reserve."
+  }
+}

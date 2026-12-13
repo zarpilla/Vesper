@@ -1,0 +1,22 @@
+{
+  "title": "Cloth on the Ring",
+  "tagline": "A trader, a ring that wasn't there and eight bales of cloth adrift.",
+  "summary": "A cloth trader was flying from Terra-2 to the Fair and didn't know Kessel had closed the corridor with a ring. He hit it, and his hold burst open: eight bales of cloth are drifting on the Terra-2 side of the Aqua toll. Collect at least seven and bring them to the Fair.",
+  "objectives": {
+    "grab": "Collect at least seven bales of cloth (fly right through them) before the Kessel barge gets there",
+    "deliver": "Bring the bales to the Fair and land"
+  },
+  "radio": {
+    "fira-rb-call": "{callsign}, this is the Fair. A cloth trader has hit the new ring at the Aqua toll. He's fine; his cargo is all over the place.",
+    "fira-rb-hello": "Eight bales of Terra-2 cloth. We'll make sails and awnings out of them. Seven will do.",
+    "vet-rb-plan": "Fly right through them and I'll hook them. No need to brake much: cloth doesn't break.",
+    "toll-rb-ours": "Aqua toll. Abandoned cargo inside the perimeter: property of Kessel Corp. A barge is on its way.",
+    "fira-rb-half": "Five! The trader's already doing sums: he says with seven he still turns a profit.",
+    "vet-rb-barge": "The barge is close now. Leave the ones that are far off.",
+    "toll-rb-net": "Barge to toll: the net won't hold this much cloth. Letting it go and making another pass.",
+    "vet-rb-again": "Hear that? She's throwing them back out. Go again before her second pass.",
+    "fira-rb-seven": "Seven bales! Bring them over, the trader's already setting up his stall.",
+    "fira-rb-price": "The trader says this cloth is worth double now: it's the only lot that got through the toll without paying.",
+    "fira-rb-done": "Seven bales at the Fair, and new sails for everyone. Here's your share."
+  }
+}

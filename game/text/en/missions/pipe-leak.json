@@ -1,0 +1,30 @@
+{
+  "title": "The Pipeline Leaks",
+  "tagline": "Less water reaches the port than leaves the pump. Somewhere, it's getting lost.",
+  "summary": "Aqua port counts the water that leaves the pumping station and the water that reaches the quay, and the numbers don't match. There are three valve houses along the Pipeline: go down to the surface, land at each one so Vet can take a look, and fly back to the port. You're carrying the sealing kit, and it's heavy: the ship drops faster and climbs harder.",
+  "objectives": {
+    "descend": "Go down to the surface of Aqua",
+    "valve1": "Land at the first valve house, beside the Pipeline, and wait while Vet takes a look",
+    "valve2": "Land at the second valve house and wait while Vet takes a look",
+    "valve3": "Land at the third valve house and wait while Vet takes a look",
+    "back": "Fly back to Aqua port and land"
+  },
+  "actions": {
+    "valve1": "Vet checks the seals",
+    "valve2": "Vet checks the seals",
+    "valve3": "Vet takes off something that isn't ours"
+  },
+  "radio": {
+    "port-pl-call": "{callsign}, this is the port. The water doesn't add up: more leaves the pump than gets here. Will you help us find where it's going?",
+    "port-pl-hello": "There are three valve houses along the Pipeline. If it leaks, it leaks at one of them.",
+    "vet-pl-kit": "I've got sealant, gaskets and two spanners. Altogether it weighs a ton: land carefully.",
+    "port-pl-count": "Every morning we count the tonnes that leave and the tonnes that arrive. For a week now, three have gone missing.",
+    "vet-pl-one": "This one was dripping a little at the seal. Done. But a drip doesn't lose you three tonnes.",
+    "vet-pl-two": "Dry as a bone. It's not here.",
+    "vet-pl-meter": "Hang on. There's something here that isn't ours: a meter clamped to the pipe, with the Kessel logo. And a branch line.",
+    "port-pl-kessel": "Kessel? They don't even own the water rights!",
+    "vet-pl-off": "Nor the meter now: I'm taking it. Branch line sealed. Back to the port, we're lighter.",
+    "port-pl-flow": "I can feel it already: the quay's getting the water it should. Do the maths: three tonnes a day is a lot of thirst.",
+    "port-pl-done": "Three tonnes back home. And the Kessel meter goes on the port wall, for everyone to see. Your share's in the reserve."
+  }
+}
