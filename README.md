@@ -502,6 +502,9 @@ En sortir (també amb Ctrl-C o un kill), aquests scripts tanquen el navegador i 
 ([neteja.sh](proves/neteja.sh)); per mirar la pàgina després, `NAV_OBERT=1 proves/juga.sh <missio>`. Si res no l'ha
 tancat, el navegador es tanca sol quan fa 10 minuts que no rep cap ordre (`REVISA_INACTIU`, en minuts).
 
+Com a molt hi ha 3 navegadors de proves oberts alhora, comptant els de totes les sessions (cadascun gasta uns 2 GB i 5
+nuclis): si no queda lloc, [nv.sh](proves/nv.sh) ho diu i s'espera que se'n tanqui un. `NAV_MAX` canvia el límit.
+
 El pilot no busca camins: encara necessita ajudes a la draga (l'hangar), la drassana (el compressor) i la gola
 (rodejar la Draga), i no sempre s'amaga bé de les guardes (a «sis» i a «draga» de vegades no ho aconsegueix en 7
 minuts). Per això una missió que no s'acaba es torna a jugar un cop.
