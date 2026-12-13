@@ -1,0 +1,38 @@
+{
+  "title": "La veu de la Mar",
+  "tagline": "La ràdio del far no passa el peatge. Per fora, potser sí.",
+  "summary": "Des que hi ha el peatge de Rovell, la ràdio del far de Ferrum no arriba a la Fira: l'escàner de la barrera se la menja. La Mar la vol fer passar per fora, amb tres boies repetidores. Amb una nau petita, deixa-les als tres punts del camí, al voltant del peatge. Les patrulles de la barrera escombren el camí amb les llanternes: si et veuen, aquella boia es torna a començar.",
+  "objectives": {
+    "first": "Deixa el primer repetidor al seu punt, al camí del peatge",
+    "second": "Deixa el segon repetidor, a prop de la patrulla del peatge, sense que et vegi",
+    "third": "Deixa el tercer repetidor, ja passat el peatge, sense que les patrulles et vegin",
+    "fetch": "Torna al segon repetidor i recull-lo sense que la patrulla et vegi",
+    "move": "Porta el segon repetidor al seu lloc nou, més amunt i fora de l'escombrada, sense que et vegin",
+    "test": "Queda't 12 segons al costat del repetidor nou mentre la Mar prova l'enllaç, sense que la patrulla et vegi"
+  },
+  "actions": {
+    "first": "per deixar el repetidor",
+    "second": "per deixar el repetidor",
+    "third": "per deixar el repetidor",
+    "fetch": "per recollir el repetidor",
+    "move": "per deixar el repetidor",
+    "test": "La Mar prova l'enllaç"
+  },
+  "radio": {
+    "mar-rb-call": "{callsign}, aquí la Mar, des del far. La meva ràdio ja no arriba a la Fira: el peatge de Rovell se la menja. Tinc tres boies repetidores i cap pilot. Tu en tens una, de nau petita?",
+    "mar-rb-hello": "Les boies ja són a bord. Tres punts: un abans del peatge, un al costat i un a l'altra banda. Els tens marcats.",
+    "vet-rb-plan": "Una boia cada vegada, i sense presses. Si la barrera ens sent, no ens deixarà ni el soroll.",
+    "vet-rb-toll": "Aquell anell vermell és el peatge. La cortina que puja i baixa és l'escàner: no hi passa ni una ona de la Confraria.",
+    "mar-rb-one": "La primera ja xiula. Ara la segona, que és la que fa mal: a tocar de la patrulla.",
+    "vet-rb-lanterns": "Dues guardes fent voltes amb la llanterna. Mira cap on miren: pel darrere no veuen res.",
+    "vet-rb-seen": "T'han vist! Allunya't de la boia i torna-hi quan les llanternes mirin cap a una altra banda.",
+    "mar-rb-two": "Dues de tres. Ara l'última, a l'altra banda del peatge: d'allà ja es veu la Fira.",
+    "toll-rb-echo": "Peatge de Rovell a les patrulles: tenim un eco a la banda de la Confraria, a tocar de la barrera. Obriu l'escombrada.",
+    "mar-rb-move": "Les tres boies parlen, però ens han sentit! El segon repetidor és massa a prop de la barrera: el trobaran. Ves a buscar-lo i puja'l més amunt, fora de l'escombrada.",
+    "vet-rb-wide": "Ara fan voltes més grans, i el segon repetidor hi queda just a la vora. Compte quan passin.",
+    "vet-rb-got": "El tens. Ara, al lloc nou: el tens marcat. No corris, que la patrulla encara hi és.",
+    "mar-rb-test": "Repetidor dos, al lloc nou. No te'n moguis, que l'afino. Fira, Fira, aquí el far de Ferrum. Em sents?",
+    "fira-rb-hear": "Far de Ferrum, aquí la Fira! Fa setmanes que no us sentíem. Us sentim com si fóssiu a la barra del costat.",
+    "mar-rb-done": "Ens sentim! Torna quan vulguis, {callsign}: avui el far torna a tenir veu."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Before the Dust",
+  "tagline": "Three seedbeds, a dust front and full tanks.",
+  "summary": "A dust front is coming in from the west, and when it passes it smothers the farms' seedbeds for days. Before it does, they need a good soaking. Go down to the farms, fill your tanks at the Reservoir and land on the three seedbeds, one after another: at each one you unload part of the water. You have 60 seconds to reach each seedbed and water it; if the dust gets there first, there's no pay.",
+  "objectives": {
+    "descend": "Go down to the Terra-2 farms",
+    "fill": "Land at the Reservoir and wait while they fill your tanks",
+    "bed1": "Land on the old seedbed and water it, within 60 seconds",
+    "bed2": "Land on the long seedbed and water it, within 60 seconds",
+    "bed3": "Land on the new seedbed and water it, within 60 seconds"
+  },
+  "actions": {
+    "bed1": "Watering the seedbed",
+    "bed2": "Watering the seedbed",
+    "bed3": "Watering the seedbed"
+  },
+  "radio": {
+    "farm-df-call": "{callsign}, the farms here. There's a dust front coming from the west, and the seedbeds are dry. If we don't water them now, once the dust has passed there'll be nothing left to water.",
+    "farm-df-hello": "Head down to the Reservoir, where the pipe ends. The seedbeds are round about.",
+    "vet-df-dust": "The dust's coming from the west. It's in no hurry, but it doesn't stop.",
+    "farm-df-well": "At the Reservoir we'll fill your tanks to the brim. Water we've paid for: don't spill a drop.",
+    "farm-df-filling": "You're down. Eight seconds and you're full.",
+    "farm-df-go": "Full! The old seedbed first: it's marked. From now on, 60 seconds for each seedbed.",
+    "vet-df-heavy": "With all that water, she drops like a stone. Brake before you get there: the pad's small.",
+    "farm-df-one": "Watered! Now the long seedbed. You'll be lighter.",
+    "farm-df-closer": "The dust's at the silos already. We want the long one soaked before it gets here.",
+    "farm-df-two": "Two of three. The last one, the new seedbed.",
+    "vet-df-light": "You're hardly carrying any water now: she's light again, and you needn't brake so early.",
+    "farm-df-late": "The dust beat us: this seedbed's buried and we can't water it. I can't pay you. Try again from the board.",
+    "farm-df-done": "Three seedbeds watered, and the dust on top of us. In a week, when it clears, there'll be shoots.",
+    "vet-df-done": "And all with water Kessel sold us. At least it went where it should."
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "alena-hose",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "village",
+  "requires": {
+    "missions": [
+      "salt"
+    ]
+  },
+  "family": "water",
+  "length": "medium",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 2,
+  "meet": "tebia-hose-start",
+  "call": [
+    "berta-ah-call"
+  ],
+  "presentation": {
+    "place": "tebia-hose",
+    "size": 260
+  },
+  "start": {
+    "place": "tebia-hose-start",
+    "facing": "tebia-hose",
+    "radio": [
+      "iri-ah-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "cargo"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "tebia-hose-start",
+  "surface": {
+    "planet": "tebia",
+    "weather": "dry"
+  },
+  "parked": [
+    {
+      "ship": "cantimplora",
+      "place": "tebia-hose",
+      "facing": "lluna-tebia"
+    }
+  ],
+  "phases": [
+    {
+      "id": "fill",
+      "action": "fill",
+      "during": [
+        {
+          "at": 4,
+          "radio": [
+            "vet-ah-wide"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "dock": "cantimplora",
+        "seconds": 12
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "iri-ah-full"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "descend",
+      "load": 1.5,
+      "waves": [
+        {
+          "at": 2,
+          "ships": {
+            "guard": 2
+          },
+          "from": "tebia-hose-watch",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 5,
+          "radio": [
+            "toll-ah-look"
+          ],
+          "once": true
+        },
+        {
+          "at": 12,
+          "radio": [
+            "iri-ah-sky"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "surface": "tebia"
+          },
+          "radio": [
+            "vet-ah-heavy"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "surface": "tebia"
+      }
+    },
+    {
+      "id": "land",
+      "action": "pour",
+      "load": 1.5,
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "berta-ah-see"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "landSurface": "village"
+          },
+          "radio": [
+            "berta-ah-landed"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "village",
+        "seconds": 10
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "berta-ah-done",
+        "iri-ah-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2
+      }
+    }
+  ]
+}

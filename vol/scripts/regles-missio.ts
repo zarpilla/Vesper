@@ -415,7 +415,7 @@ function draftRules(m: MissionJson, w: World, opts: CheckOptions, cs: Record<str
     const tx = opts.texts![lang] as { objectives?: Record<string, string> };
     for (const f of m.phases) {
       const o = tx.objectives?.[f.id];
-      if (o && UNSEEN.test(o) && !/"hidden"|"spotted"|"not"/.test(JSON.stringify(f.doneWhen ?? {}) + JSON.stringify(f.failWhen ?? {}))) error(`objectives.${f.id} (${lang}) diu que no t'han de veure, però la fase no ho comprova (cap «hidden», «spotted» ni «failWhen»): o ho fa complir, o no ho diguis`);
+      if (o && UNSEEN.test(o) && !/"hidden"|"spotted"|"alarm"|"not"/.test(JSON.stringify(f.doneWhen ?? {}) + JSON.stringify(f.failWhen ?? {}))) error(`objectives.${f.id} (${lang}) diu que no t'han de veure, però la fase no ho comprova (cap «hidden», «spotted», «alarm» ni «failWhen»): o ho fa complir, o no ho diguis`);
     }
   }
   // El català.

@@ -1,0 +1,25 @@
+{
+  "title": "La via dels miners",
+  "tagline": "La Kessel va perdre la barrera, i ens va deixar la runa.",
+  "summary": "Quan va caure la barrera de Ferrum, la Kessel es va venjar a la seva manera: va tirar roca a la via per on els miners baixen de Rovell a les mines. Hi ha dues tarteres. Amb l'Escarabat, trenca-les. Les guardes que queden al peatge de Rovell vindran a mirar-s'ho; només miren.",
+  "objectives": {
+    "upper": "Trenca les roques de la tartera de dalt amb els canons de l'Escarabat",
+    "lower": "Trenca les roques de la tartera de baix abans que hi arribi la Mula dels miners",
+    "through": "Acompanya la Mula dels miners fins a les mines"
+  },
+  "radio": {
+    "control-mn-call": "{callsign}, aquí el Control de Rovell. La via dels miners és tapada de roca, i la roca és de la Kessel. Ens cal un Escarabat i algú que el sàpiga fer petar.",
+    "control-mn-hello": "Dues tarteres a la via de les mines, una a dalt i una a baix. Comença per la de dalt.",
+    "vet-mn-beetle": "Els canons de l'Escarabat són de debò: trenquen roca. A les guardes, ni un tret, eh?",
+    "toll-mn-watch": "Peatge de Rovell a la nau de la Confraria. Us estem mirant. Aquesta roca era un regal.",
+    "vet-mn-ignore": "Que mirin. Des que han perdut la barrera de Ferrum i el Tresorer, mirar és l'única cosa que els queda.",
+    "control-mn-upper": "Dalt, net! Ara la de baix, i afanya't: els miners no s'han volgut esperar.",
+    "control-mn-coming": "La Mula dels miners ja és a la via, a poc a poc. Si arriba a la tartera de baix i encara és tapada, haurà de tornar enrere.",
+    "toll-mn-bet": "Peatge de Rovell. Hi apostem una caixa: la Mula arriba abans.",
+    "control-mn-stop": "La Mula ha arribat a la roca i ha hagut de parar. Tornen a sortir de l'estació: acaba la feina abans que tornin a ser-hi.",
+    "control-mn-clear": "Via neta! Mula dels miners, endavant. {callsign}, acompanya-la fins a baix.",
+    "toll-mn-leave": "Peatge de Rovell a les patrulles. Torneu a la barrera. Aquí no hi ha res a cobrar.",
+    "vet-mn-done": "Se'n van. La primera vegada que veig una guarda de la Kessel perdent una aposta.",
+    "control-mn-done": "La Mula ja és a les mines. Des d'avui, la via és dels miners una altra vegada. Gràcies, {callsign}."
+  }
+}

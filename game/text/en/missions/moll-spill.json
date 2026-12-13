@@ -1,0 +1,30 @@
+{
+  "title": "Seed Adrift",
+  "tagline": "Ten sacks of seed, all heading for the rocks.",
+  "summary": "One of Bru's pods, full of sacks of seed for the Fair, was leaving Dock 7 when its hatch burst open. The pod has ended up in the heart of the rocks, and the sacks are still heading there, faster and faster. Pick up at least eight before they're lost, then tow the pod out from among the rocks and bring it out in front of the dock.",
+  "objectives": {
+    "sacks": "Pick up at least eight sacks of seed before they reach the rocks. If three are lost, you start again",
+    "pod": "Fetch Bru's pod from the heart of the rocks, hook it ({how}) and tow it out to the front of Dock 7"
+  },
+  "objects": {
+    "pod": {
+      "name": "Bru's pod",
+      "phrase": "Bru's pod"
+    }
+  },
+  "radio": {
+    "moll-sp-call": "{callsign}, Dock 7 here. A pod's burst open at the dock mouth and the seed's heading for the rocks. We need a ship with a tow, now.",
+    "moll-sp-hello": "The sacks are in front of you. Nothing's pushing them: they were heading for the rocks with the pod, and they still are.",
+    "bru-sp-seed": "That's the whole season's seed, for the Fair! If it hits the rocks, it bursts and we'll never find it.",
+    "vet-sp-faster": "The closer they get to the rocks, the faster they go: start with the nearest ones.",
+    "bru-sp-half": "Four! That's half a field to sow.",
+    "bru-sp-one": "One's burst on the rock. Let's not lose many more, eh?",
+    "bru-sp-lost": "Too many sacks on the rocks. The dock has spares: go again from the start, they're throwing them out again.",
+    "bru-sp-sacks": "Eight sacks saved. Now the pod, that's mine too.",
+    "vet-sp-pod": "She's in the heart of the rocks. Go in the way she went in, and come out the same way.",
+    "bru-sp-name": "That pod's called Blind Hen. Don't ask.",
+    "bru-sp-done": "Thanks, {callsign}. This seed is going to the Fair: not to the rocks, and not to Kessel.",
+    "vet-sp-rocks": "With the pod on the cable, turn wide: there isn't much room among the rocks.",
+    "moll-sp-done": "Pod clear of the rocks, seed inside. We'll close her up again."
+  }
+}

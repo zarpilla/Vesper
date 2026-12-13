@@ -1,0 +1,25 @@
+{
+  "title": "The Miners' Lane",
+  "tagline": "Kessel lost the barrier, and left us the rubble.",
+  "summary": "When the Ferrum barrier fell, Kessel took revenge their own way: they dumped rock in the lane the miners use to go down from Rust to the mines. There are two rockslides. In the Beetle, break them up. The guards still at the Rust toll will come and watch; they only watch.",
+  "objectives": {
+    "upper": "Break up the rocks of the upper rockslide with the Beetle's cannons",
+    "lower": "Break up the rocks of the lower rockslide before the miners' Mule gets there",
+    "through": "Escort the miners' Mule down to the mines"
+  },
+  "radio": {
+    "control-mn-call": "{callsign}, Rust Control here. The miners' lane is blocked with rock, and the rock is Kessel's. We need a Beetle and someone who knows how to blow it.",
+    "control-mn-hello": "Two rockslides on the lane to the mines, one up top and one below. Start with the upper one.",
+    "vet-mn-beetle": "The Beetle's cannons are real: they break rock. Not a shot at the guards, mind.",
+    "toll-mn-watch": "Rust toll to the Guild ship. We're watching you. That rock was a present.",
+    "vet-mn-ignore": "Let them watch. Since they lost the Ferrum barrier and the Treasurer, watching's all they've got left.",
+    "control-mn-upper": "Upper one clear! Now the lower one, and hurry: the miners wouldn't wait.",
+    "control-mn-coming": "The miners' Mule is on the lane, slowly. If she reaches the lower rockslide while it's still blocked, she'll have to turn back.",
+    "toll-mn-bet": "Rust toll. We'll bet you a crate: the Mule gets there first.",
+    "control-mn-stop": "The Mule reached the rock and had to stop. They're setting off from the station again: finish the job before they're back.",
+    "control-mn-clear": "Lane clear! Miners' Mule, go ahead. {callsign}, see her down.",
+    "toll-mn-leave": "Rust toll to patrols. Back to the barrier. Nothing to collect here.",
+    "vet-mn-done": "They're off. First time I've seen a Kessel guard lose a bet.",
+    "control-mn-done": "The Mule's at the mines. From today, the lane belongs to the miners again. Thanks, {callsign}."
+  }
+}

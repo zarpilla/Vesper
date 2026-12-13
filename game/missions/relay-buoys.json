@@ -1,0 +1,265 @@
+{
+  "id": "relay-buoys",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "beacon",
+  "requires": {
+    "missions": [
+      "house"
+    ]
+  },
+  "family": "stealth",
+  "length": "medium",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 3,
+  "meet": "relay-start",
+  "call": [
+    "mar-rb-call"
+  ],
+  "presentation": {
+    "place": "toll-rovell",
+    "size": 900
+  },
+  "start": {
+    "place": "relay-start",
+    "facing": "relay-1",
+    "radio": [
+      "mar-rb-hello",
+      "vet-rb-plan"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "small"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "relay-start",
+  "phases": [
+    {
+      "id": "first",
+      "action": "observe",
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "vet-rb-toll"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "interaction": "relay-1"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-rb-one",
+            "vet-rb-lanterns"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "action": "observe",
+      "respawn": "relay-1",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "relay-sweep",
+          "attitude": "patrol"
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "vet-rb-seen"
+        ],
+        "backTo": "second",
+        "leave": "relay-2"
+      },
+      "doneWhen": {
+        "interaction": "relay-2"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-rb-two"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "action": "observe",
+      "respawn": "relay-2",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "relay-sweep2",
+          "attitude": "patrol"
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "vet-rb-seen"
+        ],
+        "backTo": "third",
+        "leave": "relay-3"
+      },
+      "doneWhen": {
+        "interaction": "relay-3"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "toll-rb-echo",
+            "mar-rb-move"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fetch",
+      "action": "observe",
+      "respawn": "relay-3",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "relay-sweep-wide",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "vet-rb-wide"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "vet-rb-seen"
+        ],
+        "backTo": "fetch",
+        "leave": "relay-2"
+      },
+      "doneWhen": {
+        "interaction": "relay-2"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-rb-got"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "action": "observe",
+      "respawn": "relay-3",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "relay-sweep-wide",
+          "attitude": "patrol"
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "vet-rb-seen"
+        ],
+        "backTo": "move",
+        "leave": "relay-2b"
+      },
+      "doneWhen": {
+        "interaction": "relay-2b"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "mar-rb-test"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "action": "measure",
+      "respawn": "relay-3",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "relay-sweep-wide",
+          "attitude": "patrol"
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "vet-rb-seen"
+        ],
+        "backTo": "test",
+        "leave": "relay-2b"
+      },
+      "doneWhen": {
+        "measure": "relay-2b",
+        "seconds": 12
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "fira-rb-hear",
+        "mar-rb-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2
+      }
+    }
+  ]
+}

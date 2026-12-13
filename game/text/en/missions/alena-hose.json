@@ -1,0 +1,23 @@
+{
+  "title": "Water the Long Way Round",
+  "tagline": "Water for Alena, without going through the toll.",
+  "summary": "It hasn't rained in Alena for weeks, and the water from Rust goes through the toll: Kessel keep a share and the rest comes dear. The Canteen has brought some the long way, with no tolls, and is waiting in orbit round Tepid. In a Mule, couple to the hose, fill the tanks and take the water down to the Alena pad.",
+  "objectives": {
+    "fill": "Couple to the Canteen's hose and wait while they fill your tanks (12 seconds)",
+    "descend": "Go down to the Tepid Moon with the Mule full",
+    "land": "Land on the Alena pad and wait while they unload the water"
+  },
+  "radio": {
+    "berta-ah-call": "{callsign}, Berta here, in Alena. It hasn't rained for weeks, and the water from Rust pays toll now. Iri says she's bringing some the long way round. Will you fly it down in a Mule?",
+    "iri-ah-hello": "We're in orbit, hose out. This water's never seen a toll: it came the long way round.",
+    "vet-ah-wide": "The Mule has a broad nose. Come in straight and slow, like at home.",
+    "iri-ah-full": "Full to the brim. She's heavy now: go down carefully and don't lose a drop.",
+    "toll-ah-look": "Rust toll to the Guild Mule. That water hasn't been through the barrier. Where's it from?",
+    "iri-ah-sky": "From home. Kessel bought the corridors, not the sky. Let them look: looking's free.",
+    "vet-ah-heavy": "With full tanks, the Mule drops faster. Brake early, not over the pad.",
+    "berta-ah-see": "We can see you, over the dry river! The pad's right by the houses.",
+    "berta-ah-landed": "You're down! Opening the sluices: ten seconds and it's in the cistern.",
+    "berta-ah-done": "Water in the cistern, and no toll. Alena's watering today.",
+    "iri-ah-done": "And Kessel watching from up there. Some days go well."
+  }
+}

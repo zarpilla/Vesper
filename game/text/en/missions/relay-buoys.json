@@ -1,0 +1,38 @@
+{
+  "title": "Mar's Voice",
+  "tagline": "The lighthouse radio can't get past the toll. Round it, maybe.",
+  "summary": "Since the Rust toll went up, the Ferrum lighthouse's radio no longer reaches the Fair: the barrier's scanner swallows it. Mar wants to send it round the outside, with three relay buoys. In a small ship, drop them at the three points along the way, around the toll. The barrier's patrols sweep the way with their searchlights: if they see you, that buoy starts again.",
+  "objectives": {
+    "first": "Drop the first relay at its point, on the way to the toll",
+    "second": "Drop the second relay, close to the toll patrol, without being seen",
+    "third": "Drop the third relay, past the toll, without the patrols seeing you",
+    "fetch": "Go back to the second relay and pick it up without the patrol seeing you",
+    "move": "Take the second relay to its new spot, higher up and out of the sweep, without being seen",
+    "test": "Stay by the new relay for 12 seconds while Mar tests the link, without the patrol seeing you"
+  },
+  "actions": {
+    "first": "to drop the relay",
+    "second": "to drop the relay",
+    "third": "to drop the relay",
+    "fetch": "to pick up the relay",
+    "move": "to drop the relay",
+    "test": "Mar is testing the link"
+  },
+  "radio": {
+    "mar-rb-call": "{callsign}, Mar here, from the lighthouse. My radio doesn't reach the Fair any more: the Rust toll swallows it. I've got three relay buoys and no pilot. Have you got a small ship?",
+    "mar-rb-hello": "The buoys are aboard. Three points: one before the toll, one beside it and one on the far side. They're marked.",
+    "vet-rb-plan": "One buoy at a time, and no hurry. If the barrier hears us, it won't even leave us the static.",
+    "vet-rb-toll": "That red ring is the toll. The curtain going up and down is the scanner: not one Guild wave gets through it.",
+    "mar-rb-one": "The first one's whistling. Now the second, the nasty one: right next to the patrol.",
+    "vet-rb-lanterns": "Two guards going round with searchlights. Watch where they're looking: they see nothing behind them.",
+    "vet-rb-seen": "They've seen you! Get away from the buoy and go back when the searchlights are looking elsewhere.",
+    "mar-rb-two": "Two of three. Now the last one, on the far side of the toll: from there you can see the Fair.",
+    "toll-rb-echo": "Rust toll to patrols: we've got an echo on the Guild band, right by the barrier. Widen the sweep.",
+    "mar-rb-move": "All three buoys are talking, but they've heard us! The second relay is too close to the barrier: they'll find it. Go and fetch it and move it higher up, out of the sweep.",
+    "vet-rb-wide": "They're going round wider now, and the second relay sits right on the edge. Careful when they pass.",
+    "vet-rb-got": "Got it. Now to the new spot: it's marked. Don't rush, the patrol's still there.",
+    "mar-rb-test": "Relay two, in its new spot. Don't move, I'm tuning it. Fair, Fair, this is the Ferrum lighthouse. Do you hear me?",
+    "fira-rb-hear": "Ferrum lighthouse, the Fair here! We haven't heard you in weeks. You sound like you're at the next bar.",
+    "mar-rb-done": "We can hear each other! Come back whenever you like, {callsign}: today the lighthouse has a voice again."
+  }
+}

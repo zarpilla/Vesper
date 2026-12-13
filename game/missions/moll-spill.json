@@ -1,0 +1,168 @@
+{
+  "id": "moll-spill",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "moll7",
+  "requires": {
+    "missions": [
+      "graveyard-light"
+    ]
+  },
+  "family": "pieces",
+  "length": "medium",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 3,
+  "meet": "moll7-outside",
+  "call": [
+    "moll-sp-call"
+  ],
+  "presentation": {
+    "place": "moll7-spill",
+    "size": 500
+  },
+  "start": {
+    "place": "moll7-outside",
+    "facing": "moll7-spill",
+    "radio": [
+      "moll-sp-hello",
+      "bru-sp-seed"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "needs": [
+      "tow"
+    ],
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "moll7-outside",
+  "objects": [
+    {
+      "id": "pod",
+      "model": "capsule",
+      "place": "moll7-pod"
+    }
+  ],
+  "phases": [
+    {
+      "id": "sacks",
+      "pieces": "moll7-spill",
+      "drift": {
+        "toward": "moll7-rocks-edge",
+        "speed": 5
+      },
+      "during": [
+        {
+          "at": 10,
+          "radio": [
+            "vet-sp-faster"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "pieces": "moll7-spill",
+            "atLeast": 4
+          },
+          "radio": [
+            "bru-sp-half"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "lost": "moll7-spill",
+            "atLeast": 1
+          },
+          "radio": [
+            "bru-sp-one"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "lost": "moll7-spill",
+        "atLeast": 3
+      },
+      "onFail": {
+        "radio": [
+          "bru-sp-lost"
+        ],
+        "backTo": "sacks"
+      },
+      "doneWhen": {
+        "pieces": "moll7-spill",
+        "atLeast": 8
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "bru-sp-sacks",
+            "vet-sp-pod"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pod",
+      "tow": "pod",
+      "towCruise": 35,
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "vet-sp-rocks"
+          ],
+          "once": true
+        },
+        {
+          "at": 24,
+          "radio": [
+            "bru-sp-name"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "moll7-outside",
+            "who": "player"
+          },
+          {
+            "towing": "pod"
+          }
+        ]
+      },
+      "end": true,
+      "onEnd": [
+        {
+          "hide": "pod"
+        }
+      ]
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "moll-sp-done",
+        "bru-sp-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2
+      }
+    }
+  ]
+}

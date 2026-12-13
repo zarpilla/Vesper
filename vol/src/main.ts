@@ -82,7 +82,7 @@ const FREE_BURN = 0.85;
 const CANCEL_AWAY = 600;
 
 /** Les roques que tapen un pas i que una missió obre: [missió, lloc]. Un cop feta, el pas queda obert. */
-const OPENED_ROCKS: [string, string][] = [['blocked-pass', 'rovell-plug']];
+const OPENED_ROCKS: [string, string][] = [['blocked-pass', 'rovell-plug'], ['miners-lane', 'rovell-slide-a'], ['miners-lane', 'rovell-slide-b']];
 const TEST_ID = new URLSearchParams(location.search).get('mission');
 // (i, en desenvolupament, els esborranys del dissenyador: game/drafts, vegeu esborranys.ts)
 const TEST = [...MISSIONS, ...DAILY, ...SIMS, ...CORNERS].find((m) => m.id === TEST_ID) ?? draft(TEST_ID);

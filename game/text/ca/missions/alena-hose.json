@@ -1,0 +1,23 @@
+{
+  "title": "L'aigua de la volta llarga",
+  "tagline": "L'aigua d'Alena, sense passar pel peatge.",
+  "summary": "A Alena fa setmanes que no plou, i l'aigua que ve de Rovell passa pel peatge: la Kessel se'n queda una part i la resta surt cara. La Cantimplora l'ha portada per la ruta llarga, sense peatges, i s'espera a l'òrbita de la Tèbia. Amb una Mula, acobla't a la mànega, omple els dipòsits i baixa l'aigua a la plataforma d'Alena.",
+  "objectives": {
+    "fill": "Acobla't a la mànega de la Cantimplora i espera que t'omplin els dipòsits (12 segons)",
+    "descend": "Baixa a la Lluna Tèbia amb la Mula plena",
+    "land": "Aterra a la plataforma d'Alena i espera que hi descarreguin l'aigua"
+  },
+  "radio": {
+    "berta-ah-call": "{callsign}, aquí la Berta, a Alena. Fa setmanes que no plou, i l'aigua de Rovell ara paga peatge. L'Iri diu que en porta per la volta llarga. Ens la baixes amb una Mula?",
+    "iri-ah-hello": "Som a l'òrbita, amb la mànega fora. Aquesta aigua no ha vist cap peatge: ha fet la volta per la ruta llarga.",
+    "vet-ah-wide": "La Mula és ampla de morro. Entra recta i a poc a poc, com a casa.",
+    "iri-ah-full": "Plena fins dalt. Ara pesa: baixa amb compte i no perdis ni una gota.",
+    "toll-ah-look": "Peatge de Rovell a la Mula de la Confraria. Aquesta aigua no ha passat per la barrera. D'on surt?",
+    "iri-ah-sky": "De casa nostra. La Kessel va comprar els corredors, no el cel. Que mirin, que mirar no costa res.",
+    "vet-ah-heavy": "Amb els dipòsits plens, la Mula cau més de pressa. Frena abans, no a sobre de la plataforma.",
+    "berta-ah-see": "Ja et veiem, a sobre del riu sec! La plataforma és a tocar de les cases.",
+    "berta-ah-landed": "Ja hi ets! Obrim les comportes: deu segons i la tenim a la cisterna.",
+    "berta-ah-done": "Aigua a la cisterna, i sense peatge. Avui a Alena es rega.",
+    "iri-ah-done": "I la Kessel mirant des de dalt. Hi ha dies que surten bé."
+  }
+}

@@ -8,5 +8,10 @@
     "marker": "Bala",
     "taken": "Bala {n} de {total}",
     "row": "Bales per al marxant"
+  },
+  "moll7-spill": {
+    "marker": "Sac",
+    "taken": "Sac {n} de {total}",
+    "row": "Sacs de llavor salvats"
   }
 }

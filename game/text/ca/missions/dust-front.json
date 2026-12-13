@@ -1,0 +1,33 @@
+{
+  "title": "Abans de la pols",
+  "tagline": "Tres planters, un front de pols i els dipòsits plens.",
+  "summary": "Ve un front de pols de ponent, i quan passa tapa els planters de les granges durant dies. Abans, s'han de regar a fons. Baixa a les granges, omple els dipòsits a la Bassa i aterra als tres planters, un rere l'altre: a cada un hi descarregues una part de l'aigua. Tens 60 segons per arribar a cada planter i regar-lo; si la pols t'hi guanya, no hi ha paga.",
+  "objectives": {
+    "descend": "Baixa a les granges de Terra-2",
+    "fill": "Aterra a la Bassa i espera que t'omplin els dipòsits",
+    "bed1": "Aterra al planter vell i rega'l, abans de 60 segons",
+    "bed2": "Aterra al planter llarg i rega'l, abans de 60 segons",
+    "bed3": "Aterra al planter nou i rega'l, abans de 60 segons"
+  },
+  "actions": {
+    "bed1": "Reguen el planter",
+    "bed2": "Reguen el planter",
+    "bed3": "Reguen el planter"
+  },
+  "radio": {
+    "farm-df-call": "{callsign}, aquí les granges. Ve un front de pols de ponent, i els planters estan secs. Si no els reguem ara, quan passi la pols ja no hi haurà res a regar.",
+    "farm-df-hello": "Baixa cap a la Bassa, on s'acaba la canonada. Els planters són al voltant.",
+    "vet-df-dust": "La pols ve de ponent. No té pressa, però no s'atura.",
+    "farm-df-well": "A la Bassa t'omplirem els dipòsits a vessar. Aigua que hem pagat, que no se'n perdi ni una gota.",
+    "farm-df-filling": "Ja hi ets. Vuit segons i vas plena.",
+    "farm-df-go": "Plena! Primer el planter vell: el tens marcat. Des d'ara, 60 segons per a cada planter.",
+    "vet-df-heavy": "Amb tanta aigua, la nau cau com una pedra. Frena abans d'arribar-hi, que la plataforma és petita.",
+    "farm-df-one": "Regat! Ara el planter llarg. Ja pesaràs menys.",
+    "farm-df-closer": "La pols ja és a les sitges. Volem el llarg ben xop, abans que hi arribi.",
+    "farm-df-two": "Dos de tres. L'últim, el planter nou.",
+    "vet-df-light": "Ja gairebé no portes aigua: la nau torna a ser lleugera, i ara no cal frenar tan aviat.",
+    "farm-df-late": "La pols ens ha guanyat: aquest planter queda colgat i no el podem regar. No et puc pagar. Torna-hi des del tauler.",
+    "farm-df-done": "Tres planters regats, i la pols a sobre. D'aquí a una setmana, quan s'aclareixi, hi haurà brot.",
+    "vet-df-done": "I tot amb aigua que la Kessel ens va vendre. Almenys ha anat on havia d'anar."
+  }
+}

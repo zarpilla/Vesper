@@ -1,0 +1,193 @@
+{
+  "id": "miners-lane",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "rovell",
+  "requires": {
+    "missions": [
+      "rorqual"
+    ]
+  },
+  "family": "guns",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 4,
+  "meet": "station-outside",
+  "call": [
+    "control-mn-call"
+  ],
+  "presentation": {
+    "place": "rovell-slide-a",
+    "size": 300
+  },
+  "start": {
+    "place": "station-outside",
+    "facing": "rovell-slide-a",
+    "radio": [
+      "control-mn-hello",
+      "vet-mn-beetle"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "needs": [
+      "guns"
+    ]
+  },
+  "weapons": true,
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "station-outside",
+  "phases": [
+    {
+      "id": "upper",
+      "waves": [
+        {
+          "at": 4,
+          "ships": {
+            "guard": 2
+          },
+          "from": "rovell-slide-watch",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "toll-mn-watch"
+          ],
+          "once": true
+        },
+        {
+          "at": 18,
+          "radio": [
+            "vet-mn-ignore"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "clearRocks": "rovell-slide-a"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "control-mn-upper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lower",
+      "movers": [
+        {
+          "id": "miners",
+          "ship": "mule",
+          "team": "junta",
+          "route": "rovell-miners",
+          "throttle": 0.3
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "rovell-slide-watch",
+          "attitude": "watch"
+        }
+      ],
+      "during": [
+        {
+          "at": 3,
+          "radio": [
+            "control-mn-coming"
+          ],
+          "once": true
+        },
+        {
+          "at": 18,
+          "radio": [
+            "toll-mn-bet"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "arrived": "miners"
+      },
+      "onFail": {
+        "radio": [
+          "control-mn-stop"
+        ],
+        "backTo": "lower"
+      },
+      "doneWhen": {
+        "clearRocks": "rovell-slide-b"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "control-mn-clear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "through",
+      "retreatAll": true,
+      "movers": [
+        {
+          "id": "miners",
+          "ship": "mule",
+          "team": "junta",
+          "route": "rovell-miners-on",
+          "throttle": 0.4,
+          "keep": true
+        }
+      ],
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "toll-mn-leave"
+          ],
+          "once": true
+        },
+        {
+          "at": 16,
+          "radio": [
+            "vet-mn-done"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "arrived": "miners"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "control-mn-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3
+      }
+    }
+  ]
+}

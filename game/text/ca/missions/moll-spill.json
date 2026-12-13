@@ -1,0 +1,30 @@
+{
+  "title": "Llavor a la deriva",
+  "tagline": "Deu sacs de llavor, i tots van cap a les roques.",
+  "summary": "Una càpsula de la Bru, plena de sacs de llavor per a la Fira, sortia del Moll 7 quan se li ha obert la trapa. La càpsula ha anat a parar al cor de les roques, i els sacs hi continuen anant, cada vegada més de pressa. Recull-ne almenys vuit abans que s'hi perdin, i després treu la càpsula d'entre les roques amb el remolc i porta-la davant del moll.",
+  "objectives": {
+    "sacks": "Recull almenys vuit sacs de llavor abans que arribin a les roques. Si se'n perden tres, es torna a començar",
+    "pod": "Ves a buscar la càpsula de la Bru al cor de les roques, enganxa-la ({how}) i treu-la fins a fora del Moll 7"
+  },
+  "objects": {
+    "pod": {
+      "name": "La càpsula de la Bru",
+      "phrase": "la càpsula de la Bru"
+    }
+  },
+  "radio": {
+    "moll-sp-call": "{callsign}, aquí el Moll 7. Se'ns ha obert una càpsula a la boca del moll i la llavor se'n va cap a les roques. Necessitem una nau amb remolc, ara.",
+    "moll-sp-hello": "Els sacs són davant teu. No els empeny res: anaven cap a les roques amb la càpsula, i hi continuen anant.",
+    "bru-sp-seed": "És la llavor de tota la temporada, per a la Fira! Si arriba a les roques, s'esbotza i ja no la trobarem.",
+    "vet-sp-faster": "Com més a prop de les roques, més de pressa van: comença pels que hi són més a prop.",
+    "bru-sp-half": "Quatre! Ja tenim per sembrar mig camp.",
+    "bru-sp-one": "Un s'ha esbotzat contra la roca. No en perdem gaires més, eh?",
+    "bru-sp-lost": "Massa sacs a les roques. El moll en té de recanvi: torna-hi des del principi, que els tornen a llençar.",
+    "bru-sp-sacks": "Vuit sacs salvats. Ara la càpsula, que també és meva.",
+    "vet-sp-pod": "És al cor de les roques. Entra-hi pel forat per on ha entrat ella, i surt-ne pel mateix camí.",
+    "bru-sp-name": "Aquesta càpsula es diu Gallina Cega. No m'ho preguntis.",
+    "bru-sp-done": "Gràcies, {callsign}. Aquesta llavor va a la Fira: ni a les roques ni a la Kessel.",
+    "vet-sp-rocks": "Amb la càpsula al cable, gira ample: entre les roques no hi ha gaire lloc.",
+    "moll-sp-done": "Càpsula fora de les roques, i la llavor a dins. Ja la tornem a tancar."
+  }
+}

@@ -29,7 +29,10 @@
   "village": {"pos": [800, null, -400], "plateau": [70, 160], "padRadius": 24},
   "pads": [
     {"id": "terra2-greenhouses", "kind": "greenhouse", "pos": [-3500, 2500], "plateau": [60, 150], "padRadius": 20},
-    {"id": "terra2-well", "kind": "pump", "pos": [4500, 4800], "plateau": [60, 140], "padRadius": 20}
+    {"id": "terra2-well", "kind": "pump", "pos": [4500, 4800], "plateau": [60, 140], "padRadius": 20},
+    {"id": "terra2-bed-1", "kind": "greenhouse", "pos": [3200, 5400], "plateau": [50, 130], "padRadius": 18, "secret": true},
+    {"id": "terra2-bed-2", "kind": "greenhouse", "pos": [3800, 6800], "plateau": [50, 130], "padRadius": 18, "secret": true},
+    {"id": "terra2-bed-3", "kind": "greenhouse", "pos": [5600, 6300], "plateau": [50, 130], "padRadius": 18, "secret": true}
   ],
   "pipes": [{"points": [[4440, 4700], [3500, 3200], [2200, 1200], [1000, -250]], "radius": 1.6}],
   "arrive": [800, 2200, -8500],

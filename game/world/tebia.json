@@ -20,7 +20,10 @@
     "shipyard-tebia": {"pos": [2022.7, 662.3, -4784.8], "radius": 400},
     "tebia-reef": {"pos": [3169.2, 669.2, -5153.8], "radius": 450},
     "tebia-reef-entrance": {"pos": [3453.5, 673.5, -5636.2], "radius": 150},
-    "tebia-cantimplora": {"pos": [3555.0, 675.0, -5808.5], "radius": 80}
+    "tebia-cantimplora": {"pos": [3555.0, 675.0, -5808.5], "radius": 80},
+    "tebia-hose": {"from": "tebia", "offset": [700, 800, 900], "radius": 80},
+    "tebia-hose-start": {"from": "tebia", "offset": [500, 1150, 1200], "radius": 60},
+    "tebia-hose-watch": {"from": "tebia", "offset": [1300, 900, 300], "radius": 150}
   },
   "pieces": [{"id": "siphon-crates", "count": 7, "around": "siphon-crates", "spread": 170, "seed": 4711}],
   "siphons": [{"pos": [1300, 900, -2300], "target": "tebia"}],

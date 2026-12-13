@@ -8,5 +8,10 @@
     "marker": "Bale",
     "taken": "Bale {n} of {total}",
     "row": "Bales for the trader"
+  },
+  "moll7-spill": {
+    "marker": "Sack",
+    "taken": "Sack {n} of {total}",
+    "row": "Sacks of seed saved"
   }
 }
