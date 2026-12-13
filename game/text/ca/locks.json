@@ -23,7 +23,7 @@
     "name": "L'escull de la Gris",
     "state": "Vigilat",
     "why": "La Kessel hi ha posat patrulles amb llanterna. Si et veuen, avisen i et cacen; si et destrueixen, et prenen la nau.",
-    "how": "Amb el Mussol (mat i fosc) les llanternes gairebé no et veuen: hi passes de puntetes. Amb una altra nau, posa roques entremig; si et veuen, fuig cap a una estació.",
+    "how": "Amb el Mussol (mat i fosc) les llanternes gairebé no et veuen: hi passes de puntetes. Amb una altra nau, passa per darrere les roques; si et veuen, fuig cap a una estació.",
     "howAfter": "Després d'«El pas» hi ha menys patrulles. Amb el Mussol encara hi passes de puntetes.",
     "prompt": "Escull de la Gris · patrulles amb llanterna: amaga't entre les roques",
     "passPrompt": "Escull de la Gris · amb el Mussol, les llanternes gairebé no et veuen",

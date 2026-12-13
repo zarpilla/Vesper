@@ -23,7 +23,7 @@
     "name": "The Grey Moon reef",
     "state": "Guarded",
     "why": "Kessel has put patrols with lanterns there. If they see you, they call it in and hunt you; if they destroy you, they take your ship.",
-    "how": "In the Owl (matte and dark) the lanterns barely see you: you tiptoe through. In any other ship, keep rocks between you; if they see you, run for a station.",
+    "how": "In the Owl (matte and dark) the lanterns barely see you: you tiptoe through. In any other ship, keep behind the rocks; if they see you, run for a station.",
     "howAfter": "After “The Pass” there are fewer patrols. In the Owl you still tiptoe through.",
     "prompt": "Grey Moon reef · patrols with lanterns: hide among the rocks",
     "passPrompt": "Grey Moon reef · in the Owl, the lanterns barely see you",

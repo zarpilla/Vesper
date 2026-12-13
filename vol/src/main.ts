@@ -3568,7 +3568,8 @@ class Game {
       // (una guarda que et busca a prop, encara que no et vegi, no deixa comptar: cal allunyar-se'n)
       const near = this.ships.some((s) => s.equip === 'draga' && this.searchingNear(s));
       if (this.now - this.viewAgo < 1) {
-        warning = t('ui.game.prompt.seen');
+        // (si et disparen i portes el raig, també es diu: de molt a prop, amb les roques soles costa que et perdin)
+        warning = this.canFire && this.hasRay ? t('ui.game.prompt.seenRay', { key: t(`ui.game.keys.fire.${this.input.device}`) }) : t('ui.game.prompt.seen');
         red = true;
       } else if (near) warning = t('ui.game.prompt.searchedNear');
       else if (hunting || seen < am.hidden)

@@ -4,7 +4,7 @@
   "tagline": "La Draga vol apagar el far.",
   "objectives": {
     "arrive": "Vola fins al far de Ferrum, el llum verd",
-    "cap": "Tapa les xucladores: acosta-t'hi, apunta-la i mantén el clic (o G). Si les guardes et disparen, congela-les amb el raig (mantén el clic i deixa'l anar), o posa roques entremig",
+    "cap": "Tapa les xucladores: acosta-t'hi, apunta-la i mantén el clic (o G). Si les guardes et disparen, congela-les amb el raig (mantén el clic i deixa'l anar), o amaga't darrere una roca",
     "light": "Acosta't a l'anell del far i reencén-lo",
     "land": "Aterra a la plataforma del far"
   },
@@ -18,7 +18,7 @@
     "kessel-good-morning": "Bon dia, pilots. Us parla Kessel S.A. Aquest far crema aire propietat de Kessel S.A.",
     "kessel-audit": "No és res personal. És una auditoria.",
     "iri-audit": "Doncs l'auditem a taps.",
-    "vet-stinging": "I ara guardes, que disparen. Posa roques entremig: jo et recarrego l'escut, i l'Iri les pica.",
+    "vet-stinging": "I ara guardes, que disparen. Amaga't darrere una roca: jo et recarrego l'escut, i l'Iri les pica.",
     "iri-vesper": "Vesper vol dir eixam de vespes. Les vespes no disparen: piquen on fa mal.",
     "vet-half-gas": "El far és a mig gas! Les xucladores primer: tapa-les!",
     "iri-off": "S'ha apagat. Tranquil·la: la Vet l'engega i tornem-hi.",

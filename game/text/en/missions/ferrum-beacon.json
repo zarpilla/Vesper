@@ -4,7 +4,7 @@
   "tagline": "The Dredge wants the lighthouse dark.",
   "objectives": {
     "arrive": "Fly to the Ferrum lighthouse, the green light",
-    "cap": "Plug the siphons: get close, aim and hold the click (or G). If the guards shoot at you, freeze them with the ray (hold the click and let go), or put rocks in between",
+    "cap": "Plug the siphons: get close, aim and hold the click (or G). If the guards shoot at you, freeze them with the ray (hold the click and let go), or hide behind a rock",
     "light": "Get close to the lighthouse ring and relight it",
     "land": "Land on the lighthouse pad"
   },
@@ -18,7 +18,7 @@
     "kessel-good-morning": "Good morning, pilots. This is Kessel Corp. This lighthouse is burning air that is the property of Kessel Corp.",
     "kessel-audit": "It's nothing personal. It's an audit.",
     "iri-audit": "Then we'll audit them with plugs.",
-    "vet-stinging": "And now guards, and they shoot. Put rocks in between: I'll recharge your shield, and Iri will sting them.",
+    "vet-stinging": "And now guards, and they shoot. Hide behind a rock: I'll recharge your shield, and Iri will sting them.",
     "iri-vesper": "Vesper means a swarm of wasps. Wasps don't shoot: they sting where it hurts.",
     "vet-half-gas": "The lighthouse is at half power! The siphons first: plug them!",
     "iri-off": "It's gone out. Don't worry: Vet will start it up again and we'll have another go.",
