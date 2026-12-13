@@ -64,7 +64,7 @@ proves del simulador que calen per a la llicència, `license`); els comptes, a [
 | Escarabat (3 h) | Rovell | Remolcador i trencaroques | Remolc fort (gairebé no frena), canons de debò: avarien guardes i trenquen màquines i roques (no té raig) |
 | Corb marí | Far | L'arrossegador de la Vet: coberta, torn i mànega (la missió 2 es fa amb ell) | Remolc, raig paralitzant |
 | Vespa (6 h) | Moll 7 | La que pica | Fibló: apaga motors, no destrueix |
-| Tortuga (8 h) | Moll 7 | La nau gran: no cap a les plataformes, s'amarra a fora (`E`) | Bodega enorme, mànega |
+| Tortuga (8 h) | Moll 7 | La nau gran: no cap a les plataformes, s'amarra a fora, a l'anell de llums | Bodega enorme, mànega |
 | Trencalòs | Rovell | La nau de la Kessel que puja per sobre dels núvols. Te l'endus avariada de l'Escuma a «On dormen els diners» (l'Iri ve a ajudar-te); a l'hangar, sense plaques ni vidre (`wreck` a stations.json), i no es pot pilotar fins a la temporada 2 | Per sobre dels núvols |
 | Martell | — | Un cap de patrulla de la Kessel (el model de la guarda), que només es té rescatant-lo avariat. Es pinta el granat clar (`paintMat`) | Raig paralitzant, remolc |
 
@@ -162,7 +162,10 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   aterra amb el **raig d'aproximació**: quan la fase demana aterrar i ets a menys de 260 m, una columna de llum puja de
   la plataforma, la velocitat màxima baixa a mesura que t'hi acostes (sense turbo ni creuer), i si l'encares (i no hi ha
   res entremig) el raig t'hi estira. En tocar-la a poc a poc, la nau s'hi posa i s'hi queda fins que fas gas. Les
-  missions que acaben en un far o una estació acaben aterrant-hi. La Cantimplora no et fica a dins: deixa anar una **mànega de repostatge** ([manega.ts](vol/src/manega.ts))
+  missions que acaben en un far o una estació acaben aterrant-hi. Les naus grosses (Tortuga, Cantimplora) no caben a les
+  plataformes: cada estació té a fora un **anell de llums** (`buildBerth`, `berthOf` a main.ts), que només es veu si en
+  portes una, amb un raig més ample i de més lluny (420 m); en tocar-lo, la nau s'amarra sola i s'obre l'hangar, com
+  a la T1. La Cantimplora no et fica a dins: deixa anar una **mànega de repostatge** ([manega.ts](vol/src/manega.ts))
   amb una cistella, i cal ficar-hi el morro a poc a poc i alineat, aturada o en vol.
 - **El so** ([so.ts](vol/src/so.ts)): tot sintetitzat amb Web Audio, sense fitxers. El motor segueix el gas i la
   velocitat; el turbo, el creuer i l'aire de la mànega tenen el seu so; quan una guarda et busca a prop, batega un to
@@ -208,7 +211,7 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
 - **La Fira, el peatge i el Cementiri** (temporada 2, [game/world/fira.json](game/world/fira.json) i
   [cementiri.json](game/world/cementiri.json)): es fan amb peces que ja hi ha ([fira.ts](vol/src/fira.ts), models
   `fira`, `toll` i `graveyard`). La Fira és un port franc de bucs vells lligats, a mig camí de Terra-2 i Aqua, i una
-  estació (`fira`: hangar amb fons de Blender, pla `fira`, i taula de canvi). El peatge d'Aqua és la barrera de la
+  estació (`fira`: tres plataformes, hangar amb fons de Blender, pla `fira`, i taula de canvi). El peatge d'Aqua és la barrera de la
   Kessel al corredor (un anell granat amb l'escàner). El Cementiri, entre Ferrum i Aqua: bucs morts entre roques, peces
   i un far apagat (`graveyard-light`, tancat fins a «Sal per ferro»); d'allà surt la ruta franca cap a la Fira
   (`convoy-run`).
@@ -219,7 +222,7 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   `cargo` (caixes a la bodega) i `tithe` (el delme, 1 de cada N; quantes, a l'estat `tithe`). `landSurface` ja accepta
   qualsevol plataforma d'una superfície (`aqua-saltworks`), i el pilot automàtic hi va.
 - **La nau de bord, el corredor, la Boira i la Cua** (temporada 2): en sortir d'una estació amb la Cantimplora, s'hi
-  puja una nau petita teva d'allà (`at: "aboard"`); quieta i lluny de les estacions, G per sortir-ne (la Cantimplora es
+  puja una nau petita teva d'allà (`at: "aboard"`); quieta i a més de 1.200 m de qualsevol estació, G per sortir-ne (a prop, el canvi de nau es fa a l'hangar) (la Cantimplora es
   queda a l'espai, `at: "adrift"` i `Season.mothership`), i G a tocar per tornar a bord. El corredor de la Kessel, la
   Boira i la Cua són a [game/rutes.json](game/rutes.json) i [rutes.ts](vol/src/rutes.ts) (el que fan, a `updateRide`,
   `fogNow` i `cometWarning` de main.ts): només en vol lliure, després de «La gola». Els fons d'hangar poden tenir

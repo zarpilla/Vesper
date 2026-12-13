@@ -46,8 +46,6 @@ export interface PilotView {
   readonly rayLock: boolean;
   /** Aterrada a una plataforma de l'espai. */
   readonly landed: boolean;
-  /** Una nau grossa: no cap a les plataformes, s'amarra a fora. */
-  readonly large: boolean;
   /** Hi ha una decisió oberta (es tria la primera opció). */
   readonly choosing: boolean;
   /** On marca el HUD que cal anar (la mateixa marca que veu la jugadora). */
@@ -178,7 +176,7 @@ export class Pilot {
     if ('berth' in c) {
       const d = v.destination();
       if (!d) return { k: 'wait' };
-      return v.large ? { k: 'interact', pos: d.pos, radius: 60 } : { k: 'land', pos: d.pos, speed: 8 };
+      return { k: 'land', pos: d.pos, speed: 8 };
     }
     if ('dock' in c) {
       const h = v.hoses.get(c.dock);
@@ -582,8 +580,6 @@ export class Pilot {
     // (a menys de la velocitat que demana la plataforma quan s'hi arriba)
     if (!this.detour) f.throttle = Math.min(f.throttle, this.gas(Math.max(1.5, speed * 0.6) + Math.max(0, d - 8) * 0.35));
     f.boost = f.boost && d > 400;
-    // (feta la feina, les naus que no caben a la plataforma s'amarren a fora: a poc a poc i amb E)
-    if (v.mission?.done && p.speed < 15) f.interact = this.pulse;
   }
 
   /** La mànega (es mou): entrar-hi per darrere, encarada com la mànega, a la velocitat de la nau i una mica més. */

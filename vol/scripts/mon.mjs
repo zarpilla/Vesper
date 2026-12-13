@@ -63,8 +63,8 @@ export function loadWorld(fail = () => {}) {
       for (let k = 1; k <= 4; k++) for (const s of ['door', 'hangar']) add(places, `${m.id}-${s}${k}`, where);
       add(routes, m.id, where);
     } else if (m.type === 'fira') {
-      for (const s of ['', '-pad1', '-near', '-outside']) add(places, m.id + s, where);
-      add(pads, `${m.id}-pad1`, where);
+      for (const s of ['', '-pad1', '-pad2', '-pad3', '-near', '-outside']) add(places, m.id + s, where);
+      for (const k of [1, 2, 3]) add(pads, `${m.id}-pad${k}`, where);
     } else if (m.type === 'graveyard' || m.type === 'tank') {
       add(places, m.id, where);
     } else if (m.type === 'toll') {

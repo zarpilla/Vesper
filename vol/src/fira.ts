@@ -2,8 +2,9 @@
  * Els llocs nous de la temporada 2 que es fan amb peces que ja hi ha (sense model de Blender propi):
  *
  * - **La Fira**: un port franc fet amb bucs vells lligats, a mig camí de Terra-2 i Aqua. Bucs de naus de la flota (la
- *   Tortuga, la Mula, la Cantimplora) fets grans, lligats amb cables a una plataforma del mig, que és on s'aterra (i
- *   s'obre l'hangar), i garlandes de llums de colors. Les naus grans s'hi amarren a fora (`<id>-near`).
+ *   Tortuga, la Mula, la Cigonya, el Corb) fets grans, lligats amb cables a una plataforma del mig, que és on s'aterra
+ *   (i s'obre l'hangar), amb dues plataformes més petites als costats, i garlandes de llums de colors. Les naus grans
+ *   s'hi amarren a fora (`<id>-near`). (Cap buc de Cantimplora: n'hi ha una de sola, i és la de l'Iri i la Vet.)
  * - **Els peatges**: les barreres de la Kessel als corredors. Dues torres granat, un anell entre totes dues amb llums
  *   vermells i la cortina de l'escàner, que puja i baixa.
  *
@@ -69,18 +70,20 @@ export interface Built {
 
 /** Els bucs de la Fira: quin model, on (al voltant de la plataforma), com de gran i com gira. */
 const HULLS: { model: ModelName; at: [number, number, number]; scale: number; yaw: number; roll: number; tint: string }[] = [
-  { model: 'cantimplora', at: [-210, 10, 40], scale: 5, yaw: 0.3, roll: 0.15, tint: '#6b4a3a' },
+  { model: 'stork', at: [-210, 10, 40], scale: 9, yaw: 0.3, roll: 0.15, tint: '#6b4a3a' },
   { model: 'tortoise', at: [190, -20, 60], scale: 6, yaw: -0.5, roll: -0.2, tint: '#556070' },
-  { model: 'tortoise', at: [40, 30, -230], scale: 5, yaw: 1.4, roll: 0.3, tint: '#6a5a48' },
+  { model: 'tortoise', at: [100, 30, -235], scale: 5, yaw: 1.4, roll: 0.3, tint: '#6a5a48' },
   { model: 'mule', at: [-120, -60, -170], scale: 9, yaw: 2.2, roll: 0.5, tint: '#4d5c52' },
   { model: 'mule', at: [130, 70, 220], scale: 8, yaw: -2.6, roll: -0.4, tint: '#5f4b58' },
-  { model: 'cantimplora', at: [-60, -40, 250], scale: 4, yaw: -1.2, roll: 0.25, tint: '#4a5466' },
+  { model: 'cormorant', at: [-60, -40, 250], scale: 9, yaw: -1.2, roll: 0.25, tint: '#4a5466' },
 ];
+/** Les plataformes petites, als costats de la del mig (entre cable i cable dels bucs): on són. */
+const SIDE_PADS: [number, number, number][] = [[-102, -4, -41], [94, -4, -57]];
 const FAIR_LIGHTS = ['#ffd166', '#ff8a4a', '#7ef0d0', '#f4a6ff', '#ffffff'];
 
 /**
  * La Fira: `pos`, el centre (la plataforma); `fwd`, cap on mira la boca (per on s'hi arriba). Crea `<id>` (el lloc),
- * `<id>-pad1` (la plataforma de l'hangar), `<id>-near` (on s'amarren les naus grans) i `<id>-outside`.
+ * `<id>-pad1` (la plataforma del mig), `<id>-pad2` i `-pad3` (les dels costats), `<id>-near` (on s'amarren les naus grans) i `<id>-outside`.
  */
 export function buildFira(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): Built {
   const g = new THREE.Group();
@@ -100,6 +103,27 @@ export function buildFira(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): B
     g.add(s);
   }
   colBox(g, 'deck', v(0, 0, 0), v(36, 4, 36));
+  // Les dels costats, més petites, unides a la del mig amb una passarel·la.
+  SIDE_PADS.forEach(([x, y, z], i) => {
+    const at = v(x, y, z), far = Math.hypot(x, z);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(20, 23, 6, 22), paint('#4a4552', 0.85, 0.4));
+    disc.position.copy(at);
+    g.add(disc);
+    const edge = new THREE.Mesh(new THREE.TorusGeometry(18, 0.7, 6, 36), new THREE.MeshBasicMaterial({ color: '#7ef0d0' }));
+    edge.rotation.x = Math.PI / 2;
+    edge.position.copy(at).add(v(0, 3.2, 0));
+    g.add(edge);
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2, s = glowSprite('#7ef0d0', 5, 0.9);
+      s.position.copy(at).add(v(Math.cos(a) * 19.5, 4, Math.sin(a) * 19.5));
+      g.add(s);
+    }
+    const walk = new THREE.Mesh(new THREE.BoxGeometry(7, 2.5, far - 52), paint('#3a3542', 0.9, 0.5));
+    walk.position.set(x * 0.57, y * 0.57, z * 0.57);
+    walk.rotation.y = Math.atan2(x, z);
+    g.add(walk);
+    colBox(g, `side${i}`, at, v(20, 3, 20));
+  });
   // Sota la plataforma, un dipòsit vell (el «magatzem») i un pal amb el rètol de llums.
   const tank = new THREE.Mesh(new THREE.SphereGeometry(30, 14, 10), paint('#5a4a40', 0.9, 0.35));
   tank.position.set(0, -40, 0);
@@ -128,7 +152,7 @@ export function buildFira(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): B
       box.rotation.y = h.yaw;
       g.add(box);
     }
-    const r = h.model === 'mule' ? 9 * h.scale : 14 * h.scale;
+    const r = h.model === 'tortoise' ? 14 * h.scale : 9 * h.scale;
     colSphere(g, `hull${i}`, at, r * 0.75);
     anchors.push(at);
     // (un cable a la plataforma, des de la vora del buc que mira cap al mig)
@@ -164,11 +188,32 @@ export function buildFira(id: string, pos: THREE.Vector3, fwd: THREE.Vector3): B
     places: {
       [id]: { pos: pos.clone(), radius: 450 },
       [`${id}-pad1`]: { pos: w(0, 4.5, 0), radius: 8 },
+      ...Object.fromEntries(SIDE_PADS.map(([x, y, z], i) => [`${id}-pad${i + 2}`, { pos: w(x, y + 3.5, z), radius: 8 }])),
       [`${id}-outside`]: { pos: pos.clone().addScaledVector(f, 260).add(v(0, 30, 0)), radius: 80 },
       [`${id}-near`]: { pos: pos.clone().addScaledVector(f, 520).add(v(0, 30, 0)), radius: 200 },
     },
-    pads: { [`${id}-pad1`]: { pos: w(0, 4.5, 0), up } },
+    pads: { [`${id}-pad1`]: { pos: w(0, 4.5, 0), up }, ...Object.fromEntries(SIDE_PADS.map(([x, y, z], i) => [`${id}-pad${i + 2}`, { pos: w(x, y + 3.5, z), up: up.clone() }])) },
   };
+}
+
+/** L'amarratge d'una estació, per a les naus grosses: un anell de llums de menta (sense col·lisió) amb quatre balises. */
+export function buildBerth(): THREE.Group {
+  const g = new THREE.Group();
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(58, 1, 6, 64), new THREE.MeshBasicMaterial({ color: '#7ef0d0' }));
+  ring.rotation.x = Math.PI / 2;
+  g.add(ring);
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2, big = i % 4 === 0;
+    const s = glowSprite('#7ef0d0', big ? 22 : 8, 0.9);
+    s.position.set(Math.cos(a) * 58, big ? 8 : 0, Math.sin(a) * 58);
+    g.add(s);
+    if (big) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 2.4, 16, 6), paint('#4a4552', 0.85, 0.4));
+      post.position.set(Math.cos(a) * 58, 0, Math.sin(a) * 58);
+      g.add(post);
+    }
+  }
+  return g;
 }
 
 /**

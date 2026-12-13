@@ -66,7 +66,7 @@
   },
   "return": {
     "banner": "Job done: head back to a station",
-    "large": "Job done. Head back to a station and moor (brake nearby and {how}) to get paid. Tab for the map",
+    "large": "Job done. Head back to a station and moor at the ring of lights outside to get paid. Tab for the map",
     "small": "Job done. Head back to a station and land on the pad to get paid. Tab for the map; C to cruise",
     "base": "{station} · go back to get paid"
   },
@@ -146,14 +146,13 @@
   "cancel": {
     "brought": "The Canteen brought you {station}.",
     "approach": "{status} · landing cancels the mission",
-    "moor": "{station} · {how} to moor: this cancels the mission",
     "done": "You left “{mission}” unfinished. You'll find it again on the board {station}.",
     "doneAct": "You left “{mission}” unfinished. You'll find it again on the board {station}, and it resumes at {act}."
   },
   "mooring": {
-    "brake": "{station} · brake to moor (below 15)",
-    "moor": "{station} · {how} to moor and go to the hangar",
-    "deliver": "{station} · {how} to moor and deliver the cargo"
+    "place": "{station} · mooring",
+    "face": "face the ring of lights",
+    "outside": "{station} · big ships moor outside, at the ring of lights ({m} m)"
   },
   "landing": {
     "landing": "Landing…",

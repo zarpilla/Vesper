@@ -8,7 +8,7 @@
  */
 import { PostProces } from './postproces';
 import { boxes, cargoLoad, cargoOf, COMERC, holdOf, loadCargo, returnLent, takeTithe, unloadCargo } from './comerc';
-import { setTollsOff } from './fira';
+import { buildBerth, setTollsOff } from './fira';
 import { addNotoriety, notorietyOf, RUTES, Rutes, titheOf, tollGuards, weeksNow, type Corridor } from './rutes';
 import './style.css';
 // Primer de tot: el formulari d'informe ha de veure les tecles abans que el joc (i els errors des del principi).
@@ -1010,7 +1010,7 @@ class Game {
     const act = activeShip(season);
     const rider = act.cls === CARRIER ? riderOf(season.fleet) : null;
     if (rider) {
-      if (p.speed > 3) return null;
+      if (p.speed > 3 || this.stationAround(1200)) return null;
       if (!active) return t('ui.game.carrier.out', { how: this.how, ship: shipName(rider.cls) });
       const look = p.pos.clone().add(p.forward());
       season.mothership = { pos: [p.pos.x, p.pos.y, p.pos.z], look: [look.x, look.y, look.z] };
@@ -1297,7 +1297,7 @@ class Game {
   private exit: { cap: THREE.Vector3; t: number } | null = null;
 
   private takeOff() {
-    const a = this.landed, p = this.player;
+    const a = this.landed, p = this.player, from = season.station;
     season.station = null;
     saveSeasonFlag();
     // A la superfície (l'hangar de la vila): la nau puja de la plataforma, i una feina de la vila comença tot seguit.
@@ -1310,14 +1310,17 @@ class Game {
       }
       return;
     }
+    // (amarrada a fora: ja hi és; l'amarratge no la torna a agafar fins que se n'ha allunyat)
+    if (!a && this.cls.size === 'large' && from && STATIONS[from]) this.leavingFrom = STATIONS[from]!.near;
     if (!a) return;
     const pl = this.world.pads[a.id];
     this.landed = null;
     this.leavingFrom = a.id;
     if (!pl) return;
     // Una nau grossa no cap al moll: surt d'on s'amarra, a fora, mirant enfora (tasca 1205).
-    const big = this.cls.size === 'large' ? stationOfPad(a.id) : null, near = big ? this.world.places[STATIONS[big]!.near] : undefined;
+    const big = this.cls.size === 'large' ? stationOfPad(a.id) : null, near = big ? this.berthOf(big) : null;
     if (near) {
+      this.leavingFrom = STATIONS[big!]!.near;
       const out = near.pos.clone().sub(this.world.places[STATIONS[big!]!.place]?.pos ?? pl.pos).normalize();
       p.place(near.pos.clone(), near.pos.clone().addScaledVector(out, 100));
       p.vel.set(0, 0, 0);
@@ -2181,7 +2184,7 @@ class Game {
     for (const [id, e] of this.stationsNow()) {
       if (e.surface) continue;
       const pad = e.pads[0];
-      const pos = this.cls.size === 'large' ? this.world.places[e.near]?.pos : pad ? this.world.pads[pad]?.pos : undefined;
+      const pos = this.cls.size === 'large' ? this.berthOf(id)?.pos : pad ? this.world.pads[pad]?.pos : undefined;
       const d = pos ? pos.distanceTo(this.player.pos) : Infinity;
       if (pos && d < bd) {
         bd = d;
@@ -2513,7 +2516,6 @@ class Game {
       mover: (id) => g.movers.get(id)?.ship ?? null,
       get rayLock() { return g.ray.held && g.ray.phase === 'lock'; },
       get landed() { return !!g.landed; },
-      get large() { return g.cls.size === 'large'; },
       get choosing() { return g.state === 'choice'; },
       destination: () => g.currentDestination(),
       siphonInReach: () => !!g.siphonInReach(),
@@ -3603,7 +3605,7 @@ class Game {
     }
     const at = findCond(fq, 'land');
     const atl = at ? this.world.places[at.land] : undefined;
-    const moor = this.ride ? this.rideWarning(f.interact) : approachWarning ? null : (this.mooring(f.interact) ?? this.carrierPrompt(f.interact) ?? this.cometWarning(dt, f.interact) ?? this.orbitWarning(dt));
+    const moor = this.ride ? this.rideWarning(f.interact) : approachWarning ? null : (this.mooring() ?? this.carrierPrompt(f.interact) ?? this.cometWarning(dt, f.interact) ?? this.orbitWarning(dt));
     // (aterrada al costat d'una feina, p. ex. la vàlvula mestra des de la plataforma de l'hangar: mana la feina)
     if (approachWarning && !(work && this.landed)) warning = approachWarning;
     else if (work) warning = work;
@@ -3848,6 +3850,8 @@ class Game {
   // ─── Aterrar: el raig d'aproximació i la plataforma ────────────────────────────
 
   static readonly APPROACH = 260;
+  /** I el de l'amarratge de fora, per a les naus grosses. */
+  static readonly BERTH_REACH = 420;
   /** Amb la plataforma darrere la paret del moll (o de l'hangar): on és la boca, per a la marca (vegeu `updateApproach`). */
   private entranceMark: THREE.Vector3 | null = null;
 
@@ -3864,10 +3868,13 @@ class Game {
     const asked = findCond(this.fq, 'land');
     const askedPad = asked && this.world.pads[asked.land];
     const other = asked && (!askedPad || askedPad.pos.distanceTo(p.pos) > Game.APPROACH) ? this.padStation() : null;
-    const at = asked ? (other ?? asked) : this.padStation();
-    const est = at && at !== asked ? stationOfPad(at.land) : null;
+    const at: { land: string; speed?: number; berth?: string } | null = asked ? (other ?? asked) : this.padStation();
+    const est = at && at !== asked ? (at.berth ?? stationOfPad(at.land)) : null;
     const cancels = !!est && this.cancelsAt(est);
-    const pl = at ? this.world.pads[at.land] : undefined;
+    // (una nau grossa: l'amarratge de fora, que és més gros i agafa de més lluny)
+    const berth = at?.berth ?? null, range = berth ? Game.BERTH_REACH : Game.APPROACH;
+    const pl = berth ? this.berthOf(berth) : at ? this.world.pads[at.land] : undefined;
+    this.showBerths();
     this.beam.visible = !!pl && p.alive;
     this.approachHeading = Infinity;
     this.entranceMark = null;
@@ -3883,13 +3890,13 @@ class Game {
       while (alt > 12 && !this.world.sees(pl.pos, pl.pos.clone().addScaledVector(pl.up, alt))) alt -= 6;
       this.beamHigh.set(at.land, alt);
     }
-    this.beam.scale.y = alt + 3;
+    this.beam.scale.set(berth ? 6.5 : 1, alt + 3, berth ? 6.5 : 1);
     const mat = this.beam.material as THREE.MeshBasicMaterial;
     const rel = pl.pos.clone().sub(p.pos), d = rel.length(), dir = rel.divideScalar(Math.max(d, 1e-3));
     if (this.leavingFrom === at.land) {
       // Enlairant-se: el raig no l'agafa mentre se'n va. Només si hi torna (de cara, passats els primers 60 m) o si
       // surt de l'abast del raig.
-      if (d < 60 || (d < Game.APPROACH && p.forward().dot(dir) < 0.6)) {
+      if (d < (berth ? 120 : 60) || (d < range && p.forward().dot(dir) < 0.6)) {
         this.approach = false;
         mat.opacity = 0.1;
         return null;
@@ -3898,8 +3905,8 @@ class Game {
     }
     // Sense missió que demani aterrar, el raig de la plataforma de l'estació (per anar a l'hangar) només t'agafa si
     // l'encares: passar a prop d'una estació no t'ha de frenar ni omplir la pantalla d'indicacions.
-    const wanted = this.approach || at === asked || d < 40 || p.forward().dot(dir) > 0.5;
-    if (d > Game.APPROACH || !wanted) {
+    const wanted = this.approach || at === asked || d < (berth ? 70 : 40) || p.forward().dot(dir) > 0.5;
+    if (d > range || !wanted) {
       this.approach = false;
       mat.opacity = 0.1;
       return null;
@@ -3911,16 +3918,16 @@ class Game {
       this.hud.banner(t('ui.game.approach.banner'));
       this.bannerFins = this.now + 1.8;
     }
-    const vmax = at.speed ?? 8, radius = this.world.places[at.land]?.radius ?? 6;
+    const vmax = at.speed ?? 8, radius = berth ? 30 : (this.world.places[at.land]?.radius ?? 6);
     const align = p.forward().dot(dir);
     const free = this.world.sees(p.pos, pl.pos);
     mat.opacity = align > 0.6 && free ? 0.26 : 0.16;
     // La velocitat màxima baixa a mesura que t'hi acostes (si te n'allunyes, no: per sortir-ne).
-    const k = THREE.MathUtils.clamp((d - radius) / (Game.APPROACH - radius), 0, 1);
+    const k = THREE.MathUtils.clamp((d - radius) / (range - radius), 0, 1);
     // (la nau mateixa hi frena: el raig li baixa la velocitat màxima abans del pas següent)
     if (align > -0.2) this.approachHeading = vmax * 0.8 + (90 - vmax * 0.8) * k;
     // Encarada i sense res entremig, el raig l'estira cap a la plataforma; als últims metres, encara que no la miri.
-    const near = d < 20;
+    const near = d < (berth ? 60 : 20);
     if ((align > 0.6 || near) && free && this.flightMode === 'assist') {
       const pull = near ? 3 : (3 + 9 * (1 - k)) * ((align - 0.6) / 0.4);
       p.obj.position.addScaledVector(dir, Math.min(d, pull * dt));
@@ -3934,16 +3941,20 @@ class Game {
       const seesMouth = this.world.sees(p.pos, ent.mouth) && p.pos.distanceTo(ent.front) < p.pos.distanceTo(ent.mouth) + 30;
       this.entranceMark = seesMouth || p.pos.distanceTo(ent.front) < 25 ? ent.mouth : ent.front;
     }
-    const what = t(ent ? 'ui.game.approach.blockedDock' : align > 0.6 || near ? (!free ? 'ui.game.approach.blocked' : this.flightMode === 'free' ? 'ui.game.approach.manual' : 'ui.game.approach.pulling') : 'ui.game.approach.face');
+    const what = t(ent ? 'ui.game.approach.blockedDock' : align > 0.6 || near ? (!free ? 'ui.game.approach.blocked' : this.flightMode === 'free' ? 'ui.game.approach.manual' : 'ui.game.approach.pulling') : berth ? 'ui.game.mooring.face' : 'ui.game.approach.face');
     // Sense missió: en tocar la plataforma a poc a poc, s'aterra (i s'obre l'hangar).
     if ((!this.mission || this.returning || cancels || (est && est === this.berthWanted)) && d < radius && p.speed < vmax) {
+      if (berth) {
+        this.moorAt(berth, cancels);
+        return null;
+      }
       this.landed = { id: at.land, t: 0, gas0: null, cancel: cancels };
       this.so.land();
       p.speed = 0;
       this.input.throttle = 0;
       this.effects.spawn(p.pos, '#7ef0d0', 30, 0.8, 2);
     }
-    const status = t('ui.game.approach.status', { place: t(`places.${at.land}`), m: Math.max(0, Math.round(d - radius)), v: Math.round(p.speed), vmax, what });
+    const status = t('ui.game.approach.status', { place: berth ? t('ui.game.mooring.place', { station: stationName(berth) }) : t(`places.${at.land}`), m: Math.max(0, Math.round(d - radius)), v: Math.round(p.speed), vmax, what });
     return cancels ? t('ui.game.cancel.approach', { status }) : status;
   }
 
@@ -3956,51 +3967,102 @@ class Game {
   private berthPlace(station: string): THREE.Vector3 | null {
     const e = STATIONS[station], p = this.player.pos;
     if (!e) return null;
-    if (this.cls.size === 'large') return this.world.places[e.near]?.pos ?? null;
+    if (this.cls.size === 'large') return this.berthOf(station)?.pos ?? null;
     return e.pads.map((id) => this.world.pads[id]?.pos).filter((x) => !!x).sort((a, b) => a.distanceTo(p) - b.distanceTo(p))[0] ?? null;
   }
 
   /**
-   * Les naus grosses (la Tortuga) no caben a les plataformes: s'amarren a fora de l'estació, aturades a les rodalies, i
-   * l'hangar s'obre igual. Torna l'avís.
+   * L'amarratge d'una estació: les naus grosses (la Tortuga, la Cantimplora) no caben a les plataformes i s'amarren a
+   * fora, a les rodalies (`near`), on el raig les agafa com a les petites. Si les rodalies són l'estació mateixa (el
+   * far), a un costat, a l'alçada de la plataforma.
    */
-  private mooring(active: boolean): string | null {
-    const p = this.player;
-    // (la fase demana entregar a una estació: allà no s'anul·la res)
-    const wanted = this.berthWanted;
-    if ((TEST && !this.returning && !wanted) || this.cls.size !== 'large' || !p.alive || this.state !== 'game' || this.completedAt !== null) return null;
-    for (const [id, e] of this.stationsNow()) {
-      const l = e.surface ? undefined : this.world.places[e.near];
-      if (!l || p.pos.distanceTo(l.pos) > l.radius) continue;
-      const deliver = id === wanted;
-      const cancels = !!this.mission && !this.returning && !deliver;
-      if (cancels && !this.cancelsAt(id)) continue;
-      if (p.speed > 15) return t('ui.game.mooring.brake', { station: stationName(id) });
-      if (active) {
-        p.speed = 0;
-        p.vel.set(0, 0, 0);
-        this.input.throttle = 0;
-        this.so.land();
-        if (deliver) this.mooredAt = id;
-        else if (this.returning) {
-          this.mooredAt = id;
-          this.finishMission();
-        } else if (cancels) this.cancelMission(id);
-        else this.openHangar(id);
-        return null;
+  private berthOf(id: string): { pos: THREE.Vector3; up: THREE.Vector3 } | null {
+    const done = this.berths.get(id);
+    if (done) return done;
+    const e = STATIONS[id], l = e && !e.surface ? this.world.places[e.near] : undefined;
+    if (!e || !l) return null;
+    const pos = l.pos.clone(), pad = this.world.pads[e.pads[0] ?? '']?.pos;
+    if (e.near === e.place) {
+      if (!pad) return null;
+      const out = pad.clone().sub(pos).setY(0);
+      pos.addScaledVector(out.lengthSq() > 1 ? out.normalize() : new THREE.Vector3(1, 0, 0), 170).setY(pad.y);
+    }
+    const b = { pos, up: new THREE.Vector3(0, 1, 0) };
+    this.berths.set(id, b);
+    return b;
+  }
+  private readonly berths = new Map<string, { pos: THREE.Vector3; up: THREE.Vector3 }>();
+  private readonly berthRings = new Map<string, THREE.Group>();
+
+  /** Els anells de llums dels amarratges: només es veuen quan portes una nau grossa. */
+  private showBerths() {
+    const large = this.cls.size === 'large' && !this.sim;
+    if (large)
+      for (const [id] of this.stationsNow()) {
+        const b = this.berthRings.has(id) ? null : this.berthOf(id);
+        if (!b) continue;
+        const g = buildBerth();
+        g.position.copy(b.pos).y -= 22;
+        this.world.scene.add(g);
+        this.berthRings.set(id, g);
       }
-      return t(cancels ? 'ui.game.cancel.moor' : deliver ? 'ui.game.mooring.deliver' : 'ui.game.mooring.moor', { station: stationName(id), how: this.how });
+    for (const g of this.berthRings.values()) g.visible = large;
+  }
+
+  /** Si hi ha una estació (que no sigui a la superfície) a menys de `m` metres. */
+  private stationAround(m: number): boolean {
+    return this.stationsNow().some(([, e]) => {
+      const l = e.surface ? undefined : this.world.places[e.place];
+      return !!l && l.pos.distanceTo(this.player.pos) < m;
+    });
+  }
+
+  /** Amarrada a fora de l'estació: s'entrega, es cobra, s'anul·la la missió o s'obre l'hangar. */
+  private moorAt(id: string, cancels: boolean) {
+    const p = this.player;
+    p.speed = 0;
+    p.vel.set(0, 0, 0);
+    this.input.throttle = 0;
+    this.approach = false;
+    this.so.land();
+    this.effects.spawn(p.pos, '#7ef0d0', 30, 0.8, 2);
+    if (id === this.berthWanted) this.mooredAt = id;
+    else if (this.returning) {
+      this.mooredAt = id;
+      this.finishMission();
+    } else if (cancels) this.cancelMission(id);
+    else this.openHangar(id);
+  }
+
+  /** Amb una nau grossa, dins de l'estació però lluny de l'amarratge: on és. */
+  private mooring(): string | null {
+    const p = this.player;
+    if (TEST && !this.returning && !this.berthWanted) return null;
+    if (this.cls.size !== 'large' || !p.alive || this.state !== 'game' || this.completedAt !== null) return null;
+    for (const [id, e] of this.stationsNow()) {
+      const l = e.surface ? undefined : this.world.places[e.place], b = l && this.berthOf(id);
+      if (!l || !b || p.pos.distanceTo(l.pos) > l.radius || this.leavingFrom === e.near) continue;
+      if (this.mission && !this.returning && id !== this.berthWanted) continue;
+      return t('ui.game.mooring.outside', { station: stationName(id), m: Math.round(p.pos.distanceTo(b.pos)) });
     }
     return null;
   }
 
   /** Sense missió en marxa: la plataforma d'estació més propera (a l'abast del raig), per aterrar-hi i anar a l'hangar. */
-  private padStation(): { land: string; speed: number } | null {
+  private padStation(): { land: string; speed: number; berth?: string } | null {
     const wanted = this.berthWanted;
-    if ((TEST && !this.returning && !wanted) || this.cls.size === 'large' || !this.player.alive) return null;
+    if ((TEST && !this.returning && !wanted) || !this.player.alive || this.completedAt !== null) return null;
     let best: string | null = null, bd = Game.APPROACH;
     // (i les dels fars apagats: s'hi atraca per encendre'ls)
     const cancels = !!this.mission && !this.returning;
+    if (this.cls.size === 'large') {
+      if (this.state !== 'game' || this.atm.inside) return null;
+      const near = this.stationsNow()
+        .filter(([id]) => !cancels || id === wanted || this.cancelsAt(id))
+        .map(([id, e]) => ({ id, e, d: this.berthOf(id)?.pos.distanceTo(this.player.pos) ?? Infinity }))
+        .sort((x, y) => x.d - y.d)[0];
+      return near && near.d < Game.BERTH_REACH ? { land: near.e.near, speed: 12, berth: near.id } : null;
+    }
     const lights = this.mission ? [] : this.lighthouses.filter((l) => !l.lit).map((l) => l.padId);
     const stations = this.stationsNow().filter(([id]) => !cancels || id === wanted || this.cancelsAt(id)).map(([, e]) => e);
     for (const e of [...stations, { pads: lights }])
@@ -4082,8 +4144,8 @@ class Game {
   /** L'estació on la nau és aterrada (una plataforma de l'espai, o la de la vila a la superfície), o null. */
   /** L'estació on s'ha amarrat per acabar la missió, si encara hi és a les rodalies. */
   private mooredStation(): string | null {
-    const l = this.mooredAt ? this.world.places[STATIONS[this.mooredAt]?.near ?? ''] : undefined;
-    return l && this.player.alive && this.player.pos.distanceTo(l.pos) < l.radius ? this.mooredAt : null;
+    const b = this.mooredAt && this.berthOf(this.mooredAt);
+    return b && this.player.alive && this.player.pos.distanceTo(b.pos) < 150 ? this.mooredAt : null;
   }
 
   private landedStation(): string | null {

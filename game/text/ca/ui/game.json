@@ -66,7 +66,7 @@
   },
   "return": {
     "banner": "Feina feta: torna a una estació",
-    "large": "Feina feta. Torna a una estació i amarra-t'hi (frena a les rodalies i {how}) per cobrar. Tab, el mapa",
+    "large": "Feina feta. Torna a una estació i amarra't a l'anell de llums de fora per cobrar. Tab, el mapa",
     "small": "Feina feta. Torna a una estació i aterra a la plataforma per cobrar. Tab, el mapa; C, el creuer",
     "base": "{station} · torna-hi per cobrar"
   },
@@ -146,14 +146,13 @@
   "cancel": {
     "brought": "La Cantimplora t'ha portat {station}.",
     "approach": "{status} · si aterres, s'anul·la la missió",
-    "moor": "{station} · {how} per amarrar-te: s'anul·la la missió",
     "done": "Has deixat «{mission}» a mitges. La tornaràs a trobar al tauler {station}.",
     "doneAct": "Has deixat «{mission}» a mitges. La tornaràs a trobar al tauler {station}, i es reprèn a l'{act}."
   },
   "mooring": {
-    "brake": "{station} · frena per amarrar-te (menys de 15)",
-    "moor": "{station} · {how} per amarrar-te i anar a l'hangar",
-    "deliver": "{station} · {how} per amarrar-te i entregar la càrrega"
+    "place": "{station} · amarratge",
+    "face": "encara l'anell de llums",
+    "outside": "{station} · les naus grosses s'amarren a fora, a l'anell de llums ({m} m)"
   },
   "landing": {
     "landing": "Aterrant…",
