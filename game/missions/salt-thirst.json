@@ -1,0 +1,161 @@
+{
+  "id": "salt-thirst",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "aqua-port",
+  "requires": {
+    "missions": [
+      "salt"
+    ]
+  },
+  "family": "people",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 3,
+  "meet": "aqua-orbit",
+  "call": [
+    "port-st-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "aqua-orbit",
+    "facing": "aqua",
+    "radio": [
+      "port-st-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "aqua-orbit",
+  "surface": {
+    "planet": "aqua",
+    "weather": "dry",
+    "arrive": {
+      "from": [2300, 2000, 600],
+      "look": "aqua-shelter"
+    }
+  },
+  "phases": [
+    {
+      "id": "descend",
+      "doneWhen": {
+        "surface": "aqua"
+      }
+    },
+    {
+      "id": "shelter",
+      "action": "unload",
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "port-st-domes"
+          ],
+          "once": true
+        },
+        {
+          "at": 75,
+          "radio": [
+            "port-st-75"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "landSurface": "aqua-shelter",
+            "seconds": 1
+          },
+          "radio": [
+            "vet-st-water"
+          ],
+          "once": true
+        }
+      ],
+      "limit": {
+        "seconds": 120,
+        "radio": [
+          "port-st-late"
+        ]
+      },
+      "doneWhen": {
+        "landSurface": "aqua-shelter",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "port-st-missing",
+            "vet-st-brine"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brine",
+      "action": "board",
+      "during": [
+        {
+          "at": 18,
+          "radio": [
+            "port-st-tonet"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "aqua-brine",
+        "seconds": 6
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-st-found"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "during": [
+        {
+          "at": 14,
+          "radio": [
+            "vet-st-talk"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "village"
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "port-st-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2,
+        "module": "layered-shield"
+      }
+    }
+  ]
+}

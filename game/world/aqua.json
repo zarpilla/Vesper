@@ -38,7 +38,11 @@
     "draga-slow": {"pos": [-41342, -444, 36887], "radius": 1450},
     "draga-wide": {"pos": [-41342, -444, 36887], "radius": 900},
     "draga-aqua-far": {"pos": [-41400, 0, 36300], "radius": 2600},
-    "ice-transfer": {"pos": [-38500, 1800, 33500], "radius": 200}
+    "ice-transfer": {"pos": [-38500, 1800, 33500], "radius": 200},
+    "barge-side": {"pos": [-41196, 33, 36512], "radius": 26},
+    "barge-side2": {"pos": [-41242, -50, 36054], "radius": 26},
+    "barge-guards2": {"pos": [-41650, -100, 35850], "radius": 250},
+    "barge-far": {"pos": [-41400, 0, 36300], "radius": 1000}
   },
   "_finds": "El trasbord del glaç (temporada 2, des de «L'ombra»): lluny de les rutes, per sobre d'Aqua, on algunes gavarres passen el glaç a cargues de la Kessel. Hi patrulla un control mentre hi ha peatges (`controls`, `locks`), i hi ha el registre d'una gavarra, la primera prova del fil «On va el glaç» (game/threads/where-ice.json).",
   "recordings": [
@@ -54,8 +58,11 @@
   "rocks": [
     {"type": "cluster", "count": 34, "place": "shadow-rocks", "flatten": 0.6, "seed": 6161, "avoid": [{"place": "shadow-hide", "r": 70}], "big": {"chance": 0.4, "min": 16, "range": 22}, "small": {"min": 6, "range": 10}}
   ],
-  "_routes": "La ruta de les gavarres de glaç: de la Draga (a Aqua des de «La gola») a la boca del corredor de la Kessel, cap a Terra-2 («L'ombra»).",
+  "_routes": "La ruta de les gavarres de glaç: de la Draga (a Aqua des de «La gola») a la boca del corredor de la Kessel, cap a Terra-2 («L'ombra»). `barge-park`, `barge-park2` i `barge-out`: les gavarres que surten de la Draga, s'aturen a carregar i se'n van (l'encàrrec «Una balisa al glaç»).",
   "routes": [
+    {"id": "barge-park", "points": [[-41342, 7, 36339], [-41236, 20, 36412], [-41129, 33, 36485]]},
+    {"id": "barge-park2", "points": [[-41330, -30, 36115], [-41307, -40, 36055], [-41284, -50, 35995]]},
+    {"id": "barge-out", "points": [[-41006, 48, 36569], [-40500, 250, 36900], [-39700, 150, 37000], [-39000, -300, 36600], [-38400, -700, 36150], [-37850, -1000, 35800]]},
     {"id": "barge-run", "points": [[-41150, 40, 36420], [-40500, 250, 36900], [-39700, 150, 37000], [-39000, -300, 36600], [-38400, -700, 36150], [-37850, -1000, 35800]]}
   ],
   "locks": [

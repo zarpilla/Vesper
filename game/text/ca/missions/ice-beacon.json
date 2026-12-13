@@ -1,0 +1,35 @@
+{
+  "title": "Una balisa al glaç",
+  "tagline": "Quantes tones del nostre mar se'n van, cada dia?",
+  "summary": "Les gavarres de la Draga s'emporten el glaç del fons d'Aqua, i el port vol saber quantes vegades van i venen. Amaga't a les roques de prop de la Draga, espera que en surti una, arrima't al seu flanc sense que et vegin i enganxa-hi una balisa.",
+  "objectives": {
+    "climb": "Puja a l'òrbita d'Aqua",
+    "lookout": "Amaga't a les roques de prop de la Draga",
+    "plant": "Arrima't al flanc de la gavarra i queda-t'hi 12 segons, sense que et vegin les llanternes ni la gavarra (que mira endavant i, de tant en tant, enrere)",
+    "second": "Arrima't al flanc de la segona gavarra, a l'altra banda de la Draga, i queda-t'hi 12 segons sense que et vegi ningú",
+    "away": "Torna a les roques de prop de la Draga sense que et vegi ningú, i espera-hi 6 segons sense que cap llanterna et vegi"
+  },
+  "actions": {
+    "plant": "Enganxes la balisa",
+    "second": "Enganxes la segona balisa"
+  },
+  "radio": {
+    "port-ib-call": "{callsign}, les gavarres de la Draga carreguen el glaç del nostre mar. Volem saber quantes vegades van i venen. Puja a l'òrbita.",
+    "port-ib-hello": "La Kessel va comprar l'aire, no l'aigua. I el glaç és aigua. Posa una balisa a una gavarra, i comptarem cada tona que ens prenen.",
+    "vet-ib-plan": "La balisa és magnètica: cal arrimar-s'hi de flanc. Pel davant o pel darrere, la llanterna ens veuria.",
+    "vet-ib-rocks": "Les roques de prop de la Draga, les de l'altra vegada. Allà no ens veurà ningú.",
+    "vet-ib-barge": "Mira: en surt una a poc a poc. S'aturarà a tocar de la Draga, a acabar de carregar.",
+    "vet-ib-flank": "Dues llanternes fan voltes a la Draga. Passa quan no mirin i arrima't al flanc de la gavarra.",
+    "vet-ib-magnet": "Hi som. Quieta, que la balisa ha d'agafar bé: dotze segons.",
+    "vet-ib-seen": "Ens han vist. Fora d'aquí! Ho tornarem a provar amb la gavarra següent.",
+    "vet-ib-stuck": "Enganxada. Ara, que se'n vagi tranquil·la.",
+    "port-ib-another": "Amb una no en farem prou: una gavarra va a un lloc i la següent, potser a un altre. Per l'altra banda de la Draga en surt una altra. Una balisa més!",
+    "vet-ib-other-side": "La segona s'atura a l'altra banda de la Draga. Hi ha una llanterna més, i la primera gavarra encara mira enrere. Volta per on no et vegin.",
+    "vet-ib-seen2": "Ens han vist. Enrere, i esperem la gavarra següent.",
+    "vet-ib-away": "Dues balises, dues gavarres. Ara, cap a les roques sense que ens vegi ningú.",
+    "vet-ib-rocks-patrol": "Ara hi ha una patrulla fent voltes a les roques. Entra-hi quan miri cap a l'altra banda.",
+    "vet-ib-hide": "Ens han vist. Surt de les roques, perd-los i torna-hi: les balises ja hi són.",
+    "vet-ib-signal": "Les dues balises xiulen. Cada xiulet, una gavarra que se'n va.",
+    "port-ib-done": "Ja les sentim des del port. Ara comptarem cada tona, i un dia la Kessel les pagarà. Les balises duien una pila de reserva: queda-te-la."
+  }
+}

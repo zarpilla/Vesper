@@ -47,7 +47,14 @@
     "rovell-plug-near": {"pos": [-1080, -90, -760], "radius": 60},
     "pass-beacon1": {"pos": [-1180, -100, -1010], "radius": 30},
     "pass-beacon2": {"pos": [-1390, -60, -860], "radius": 30},
-    "pass-beacon3": {"pos": [-1350, -230, -1060], "radius": 30}
+    "pass-beacon3": {"pos": [-1350, -230, -1060], "radius": 30},
+    "mines-high": {"pos": [-331, -1125, -1675], "radius": 300},
+    "mines-scan1": {"pos": [-376, -1454, -3139], "radius": 30},
+    "mines-scan2": {"pos": [-648, -2056, -2446], "radius": 30},
+    "mines-scan3": {"pos": [-1199, -1385, -1956], "radius": 30},
+    "mines-scan4": {"pos": [-1743, -1879, -1464], "radius": 30},
+    "mines-scan-guards": {"pos": [-990, -1690, -2250], "radius": 800},
+    "mines-scan-far": {"pos": [-990, -1690, -2250], "radius": 2000}
   },
   "models": [
     {

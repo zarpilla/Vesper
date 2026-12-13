@@ -1,0 +1,31 @@
+{
+  "title": "Antenes sobre les mines",
+  "tagline": "Des del Tresorer, la Kessel ho vol comptar tot. Fins i tot el ferro.",
+  "summary": "Des que ens vam endur el Tresorer, la Kessel ha posat quatre antenes d'escàner sobre les mines de Ferrum: compten cada nau que en surt i el ferro que porta, i cada dia envien el recompte. Amb una nau armada, destrueix les quatre antenes en 120 segons, abans que l'enviïn, i allunya't de les guardes fins que et perdin.",
+  "objectives": {
+    "climb": "Puja a l'espai, sobre les mines",
+    "approach": "Ves a sobre de les mines: el rellotge comença a comptar quan hi arribes",
+    "antennas": "Destrueix les quatre antenes de la Kessel abans de 120 segons. Hi ha patrulles, i quan en caigui una vindran guardes a caçar-te",
+    "escape": "Allunya't de les antenes i perd les guardes (8 segons sense que et vegin)"
+  },
+  "targets": {
+    "scan1": "Antena 1",
+    "scan2": "Antena 2",
+    "scan3": "Antena 3",
+    "scan4": "Antena 4"
+  },
+  "radio": {
+    "miner-ma-call": "Càpsula 3 a {callsign}. Sobre les mines hi han crescut quatre antenes. Porta una nau armada.",
+    "miner-ma-hello": "Des que el Tresorer va canviar d'amo, la Kessel ho vol comptar tot: cada nau que surt de les mines i cada tona de ferro. Després vindrà el delme.",
+    "vet-ma-plan": "Són màquines: pal, plat i un llum vermell. Tenim 120 segons, abans que enviïn el recompte.",
+    "vet-ma-three": "Quatre plats, a un quilòmetre l'un de l'altre, mirant cap a les mines. Tres patrulles fan la ronda entre ells.",
+    "kessel-ma-one": "Escàner u de Ferrum, fora de servei. Unitats ràpides, a les antenes.",
+    "vet-ma-chasers": "Ja venen, i aquestes corren. No et quedis quieta.",
+    "miner-ma-two": "Dues! Des de les mines es veu el fum.",
+    "miner-ma-three": "Només en queda una. Va, que el rellotge corre!",
+    "miner-ma-late": "Massa tard: les antenes ja han enviat el recompte a la Kessel. Aquesta no te la puc pagar.",
+    "miner-ma-blind": "Ni una! Ara, fuig, i que no et segueixin fins a casa.",
+    "vet-ma-run": "Més caçadores. Turbo, i fes-los perdre la pista.",
+    "miner-ma-done": "Les mines tornen a ser nostres: el ferro surt sense que ningú el compti, com sempre. La teva part, a la reserva."
+  }
+}

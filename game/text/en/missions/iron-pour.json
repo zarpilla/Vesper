@@ -1,0 +1,24 @@
+{
+  "title": "The Pour",
+  "tagline": "The furnace is lit and the ore is at the bottom of the pit.",
+  "summary": "The belt that brings ore up out of the pit has broken, and the foundry has its furnace lit and waiting. Go down to Ferrum, land at the bottom of the pit, let them fill your hold with ore and take it to the foundry within 150 seconds, before the furnace cools. Loaded, the ship is heavy and hard to lift.",
+  "objectives": {
+    "descend": "Go down to Ferrum's surface",
+    "pit": "Land at the bottom of the pit and wait while they load the ore (10 seconds)",
+    "haul": "Take the ore to the foundry and land there within 150 seconds. Loaded, she's hard to lift"
+  },
+  "actions": {
+    "pit": "Loading the ore"
+  },
+  "radio": {
+    "miner-ip-call": "Pod 3 to {callsign}. I'm digging at the mines today, and I've a problem only flying can fix. Come down, if you can.",
+    "miner-ip-hello": "The belt's broken halfway, and the foundry has the furnace lit for a pour. If the furnace cools, we lose a day's coal.",
+    "miner-ip-belt": "The pit's the big hole, to the east. The trucks and the ore are at the bottom. Go down along the terraces: the walls make the air swirl.",
+    "vet-ip-heavy": "We're down. Goodness, they're loading a lot. That's not a hold, that's a quarry.",
+    "miner-ip-go": "Full! The foundry's to the south-west, the one with the chimneys. You've 150 seconds before the furnace changes colour.",
+    "vet-ip-climb": "Climb slowly and at full throttle: if she sinks, it's not your fault, it's the iron's.",
+    "miner-ip-oven": "The foundry says the furnace is still orange. Orange is good. Dark red, less so.",
+    "miner-ip-late": "The furnace is dark red now: no pour today. The ore isn't wasted, but I can't pay you for this one.",
+    "miner-ip-done": "A pour! You can see the glow from the mines. I'm leaving you some rock plating we had spare from the belt, it'll do you good among the rocks. Your share's in the reserve."
+  }
+}

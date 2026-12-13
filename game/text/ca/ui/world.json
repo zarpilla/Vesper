@@ -60,7 +60,9 @@
       "terra2-farms": "Les granges",
       "terra2-greenhouses": "Els hivernacles",
       "terra2-well": "La Bassa",
-      "aqua-dredge": "La draga de sal"
+      "aqua-dredge": "La draga de sal",
+      "aqua-shelter": "Les cúpules dels salers",
+      "aqua-brine": "La bomba de salmorra"
     }
   },
   "map": {

@@ -1,0 +1,249 @@
+{
+  "id": "mine-antennas",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "ferrum-mines",
+  "requires": {
+    "missions": [
+      "belly"
+    ],
+    "before": [
+      "free-route"
+    ]
+  },
+  "family": "guns",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 5,
+  "meet": "mines-high",
+  "call": [
+    "miner-ma-call"
+  ],
+  "presentation": {
+    "place": "mines-scan2",
+    "size": 700
+  },
+  "start": {
+    "place": "mines-high",
+    "facing": "mines-scan2",
+    "radio": [
+      "miner-ma-hello",
+      "vet-ma-plan"
+    ]
+  },
+  "ship": {
+    "level": 3,
+    "needs": [
+      "cannons"
+    ]
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "weapons": true,
+  "targets": [
+    {
+      "id": "scan1",
+      "place": "mines-scan1",
+      "hp": 300,
+      "radius": 14,
+      "model": "antenna",
+      "facing": "ferrum"
+    },
+    {
+      "id": "scan2",
+      "place": "mines-scan2",
+      "hp": 300,
+      "radius": 14,
+      "model": "antenna",
+      "facing": "ferrum"
+    },
+    {
+      "id": "scan3",
+      "place": "mines-scan3",
+      "hp": 300,
+      "radius": 14,
+      "model": "antenna",
+      "facing": "ferrum"
+    },
+    {
+      "id": "scan4",
+      "place": "mines-scan4",
+      "hp": 300,
+      "radius": 14,
+      "model": "antenna",
+      "facing": "ferrum"
+    }
+  ],
+  "respawn": "mines-high",
+  "phases": [
+    {
+      "id": "climb",
+      "doneWhen": {
+        "not": {
+          "surface": "ferrum"
+        }
+      }
+    },
+    {
+      "id": "approach",
+      "doneWhen": {
+        "zone": "mines-high",
+        "who": "player"
+      }
+    },
+    {
+      "id": "antennas",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 3
+          },
+          "from": "mines-scan-guards",
+          "attitude": "patrol"
+        },
+        {
+          "at": 0,
+          "ships": {
+            "guard-chaser": 2
+          },
+          "from": "mines-scan-guards",
+          "attitude": "attack",
+          "when": {
+            "destroyed": "scan",
+            "atLeast": 1
+          }
+        }
+      ],
+      "during": [
+        {
+          "at": 16,
+          "radio": [
+            "vet-ma-three"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "destroyed": "scan",
+            "atLeast": 1
+          },
+          "radio": [
+            "kessel-ma-one",
+            "vet-ma-chasers"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "destroyed": "scan",
+            "atLeast": 2
+          },
+          "radio": [
+            "miner-ma-two"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "destroyed": "scan",
+            "atLeast": 3
+          },
+          "radio": [
+            "miner-ma-three"
+          ],
+          "once": true
+        }
+      ],
+      "limit": {
+        "seconds": 120,
+        "radio": [
+          "miner-ma-late"
+        ]
+      },
+      "doneWhen": {
+        "destroyed": "scan"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "miner-ma-blind"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escape",
+      "waves": [
+        {
+          "at": 3,
+          "ships": {
+            "guard-chaser": 2
+          },
+          "from": "mines-scan-guards",
+          "attitude": "attack"
+        }
+      ],
+      "during": [
+        {
+          "at": 6,
+          "radio": [
+            "vet-ma-run"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "any": [
+          {
+            "all": [
+              {
+                "hidden": 8
+              },
+              {
+                "not": {
+                  "zone": "mines-scan-far",
+                  "who": "player"
+                }
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "wavesDone": true
+              },
+              {
+                "not": {
+                  "zone": "mines-scan-far",
+                  "who": "player"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "miner-ma-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3
+      }
+    }
+  ]
+}

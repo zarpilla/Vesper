@@ -1,0 +1,29 @@
+{
+  "title": "Set a la sal",
+  "tagline": "Una eruga de les salines no ha tornat, i ja fa dos dies.",
+  "summary": "Una eruga de les salines es va espatllar enmig de la sal, i els salers s'han refugiat a les cúpules velles, sense aigua. Baixa a Aqua, aterra a les cúpules i passa'ls aigua abans que sigui tard: el port et dona 120 segons des que ets a la superfície. Després, torna al port.",
+  "objectives": {
+    "descend": "Baixa a la superfície d'Aqua",
+    "shelter": "Aterra a les cúpules dels salers, al mig de la sal, i passa'ls aigua (10 segons). Tens 120 segons",
+    "brine": "Ves a la bomba de salmorra vella, aterra-hi i espera que en Tonet pugi a bord",
+    "home": "Torna al port d'Aqua i aterra-hi"
+  },
+  "actions": {
+    "shelter": "Passes aigua als salers",
+    "brine": "En Tonet puja a bord"
+  },
+  "radio": {
+    "port-st-call": "{callsign}, l'eruga de les salines no ha tornat. Quatre salers, i van sortir amb aigua per a un dia. Fa dos dies.",
+    "port-st-hello": "La ràdio de l'eruga encara xiula: són a les cúpules velles, enmig de la sal. Porta'ls aigua, i de pressa.",
+    "port-st-domes": "A les cúpules hi vivien els salers quan la sal era a tocar de l'aigua. Ara no hi viu ningú. Bé: avui, sí.",
+    "port-st-75": "Fa una estona que la ràdio de l'eruga no xiula. No vol dir res. Però afanya't.",
+    "vet-st-water": "Aterrada. Obro la mànega petita. Beveu a poc a poc, que la set enganya.",
+    "port-st-late": "Massa tard: l'eruga de recanvi de les salines hi ha arribat abans que tu. Són vius, que és el que compta, però aquesta feina no es paga.",
+    "port-st-missing": "Diuen que aquí només en són tres. En Tonet va sortir a peu ahir, cap a la bomba de salmorra vella, a buscar aigua.",
+    "vet-st-brine": "La bomba vella és a uns dos quilòmetres, cap a les salines. Te la marco.",
+    "port-st-tonet": "Aquella bomba fa vint anys que no bomba res. Però fa ombra, i si en Tonet té seny, és a l'ombra.",
+    "vet-st-found": "És aquí, assegut a l'ombra amb la gorra a la cara. Diu que només descansava. Puja, Tonet.",
+    "vet-st-talk": "En Tonet diu que al fons de la bomba encara hi ha aigua, salada i amb gust de rovell, i que n'ha begut. No ho diguis al metge.",
+    "port-st-done": "Quatre de quatre. L'eruga la remolcarem demà. Els salers et deixen l'escut de capes de l'eruga: diuen que la sal pela les naus. La teva part, a la reserva."
+  }
+}

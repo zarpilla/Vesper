@@ -1,0 +1,29 @@
+{
+  "title": "Thirst on the Salt",
+  "tagline": "A saltworks crawler hasn't come back, and it's been two days.",
+  "summary": "A saltworks crawler broke down out on the salt, and the salters have taken shelter in the old domes, with no water. Go down to Aqua, land at the domes and pass them water before it's too late: the port gives you 120 seconds from the moment you reach the surface. Then go back to port.",
+  "objectives": {
+    "descend": "Go down to Aqua's surface",
+    "shelter": "Land at the salters' domes, out on the salt, and pass them water (10 seconds). You have 120 seconds",
+    "brine": "Go to the old brine pump, land there and wait for Tonet to come aboard",
+    "home": "Go back to Aqua port and land"
+  },
+  "actions": {
+    "shelter": "Passing water to the salters",
+    "brine": "Tonet comes aboard"
+  },
+  "radio": {
+    "port-st-call": "{callsign}, the saltworks crawler hasn't come back. Four salters, and they went out with water for one day. That was two days ago.",
+    "port-st-hello": "The crawler's radio is still whistling: they're at the old domes, out on the salt. Take them water, and be quick.",
+    "port-st-domes": "The salters lived in those domes when the salt was right by the water. Nobody lives there now. Well: today, somebody does.",
+    "port-st-75": "The crawler's radio hasn't whistled for a while. It doesn't mean anything. But hurry.",
+    "vet-st-water": "Down. I'm opening the small hose. Drink slowly, thirst plays tricks.",
+    "port-st-late": "Too late: the saltworks' spare crawler got there before you. They're alive, which is what counts, but this job doesn't pay.",
+    "port-st-missing": "They say there are only three of them here. Tonet set off on foot yesterday, towards the old brine pump, to look for water.",
+    "vet-st-brine": "The old pump's about two kilometres off, towards the saltworks. I'll mark it for you.",
+    "port-st-tonet": "That pump hasn't pumped a thing in twenty years. But it gives shade, and if Tonet has any sense, he's in it.",
+    "vet-st-found": "He's here, sitting in the shade with his cap over his face. Says he was only resting. Get in, Tonet.",
+    "vet-st-talk": "Tonet says there's still water at the bottom of the pump, salty and tasting of rust, and that he drank it. Don't tell the doctor.",
+    "port-st-done": "Four out of four. We'll tow the crawler tomorrow. The salters are giving you the crawler's layered shield: they say the salt strips ships bare. Your share's in the reserve."
+  }
+}

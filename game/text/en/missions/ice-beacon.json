@@ -1,0 +1,35 @@
+{
+  "title": "A Beacon on the Ice",
+  "tagline": "How many tonnes of our sea leave every day?",
+  "summary": "The Dredge's barges are carrying off the ice from the bottom of Aqua, and the port wants to know how often they come and go. Hide in the rocks near the Dredge, wait for one to come out, slip up to its flank without being seen and stick a beacon on it.",
+  "objectives": {
+    "climb": "Climb up to Aqua orbit",
+    "lookout": "Hide in the rocks near the Dredge",
+    "plant": "Slip up to the barge's flank and stay there 12 seconds, without being seen by the searchlights or by the barge (it looks ahead and, now and then, behind)",
+    "second": "Slip up to the flank of the second barge, on the other side of the Dredge, and stay there 12 seconds without anyone seeing you",
+    "away": "Go back to the rocks near the Dredge without anyone seeing you, and wait there 6 seconds with no searchlight on you"
+  },
+  "actions": {
+    "plant": "Sticking the beacon on",
+    "second": "Sticking the second beacon on"
+  },
+  "radio": {
+    "port-ib-call": "{callsign}, the Dredge's barges are loading the ice from our sea. We want to know how often they come and go. Come up to orbit.",
+    "port-ib-hello": "Kessel bought the air, not the water. And ice is water. Put a beacon on a barge, and we'll count every tonne they take from us.",
+    "vet-ib-plan": "The beacon's magnetic: we have to come alongside, on the flank. From the front or from behind, the searchlight would see us.",
+    "vet-ib-rocks": "The rocks near the Dredge, the ones from last time. Nobody will see us there.",
+    "vet-ib-barge": "Look: one's coming out, slowly. It'll stop right by the Dredge to finish loading.",
+    "vet-ib-flank": "Two searchlights are circling the Dredge. Go when they're not looking and get in close to the barge's flank.",
+    "vet-ib-magnet": "We're there. Hold still, the beacon has to grip properly: twelve seconds.",
+    "vet-ib-seen": "They've seen us. Get out of here! We'll try again with the next barge.",
+    "vet-ib-stuck": "It's on. Now let her leave in peace.",
+    "port-ib-another": "One won't be enough: one barge goes to one place and the next, maybe, somewhere else. Another one's coming out on the other side of the Dredge. One more beacon!",
+    "vet-ib-other-side": "The second one stops on the other side of the Dredge. There's one more searchlight, and the first barge still looks back. Go round where they can't see you.",
+    "vet-ib-seen2": "They've seen us. Back off, and we'll wait for the next barge.",
+    "vet-ib-away": "Two beacons, two barges. Now, back to the rocks without anyone seeing us.",
+    "vet-ib-rocks-patrol": "There's a patrol circling the rocks now. Go in when it's looking the other way.",
+    "vet-ib-hide": "They've seen us. Get out of the rocks, lose them and come back: the beacons are already on.",
+    "vet-ib-signal": "Both beacons are whistling. Every whistle, a barge leaving.",
+    "port-ib-done": "We can hear them from the port. Now we'll count every tonne, and one day Kessel will pay for them. The beacons came with a spare cell: keep it."
+  }
+}

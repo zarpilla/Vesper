@@ -1,0 +1,24 @@
+{
+  "title": "La colada",
+  "tagline": "El forn és encès i el mineral, al fons de la fossa.",
+  "summary": "La cinta que puja el mineral de la fossa s'ha trencat, i la foneria té el forn encès esperant-lo. Baixa a Ferrum, aterra al fons de la fossa, deixa que t'omplin la bodega de mineral i porta'l a la foneria en 150 segons, abans que el forn es refredi. Carregada, la nau pesa i costa de fer pujar.",
+  "objectives": {
+    "descend": "Baixa a la superfície de Ferrum",
+    "pit": "Aterra al fons de la fossa i espera que et carreguin el mineral (10 segons)",
+    "haul": "Porta el mineral a la foneria i aterra-hi abans de 150 segons. Carregada, costa de pujar"
+  },
+  "actions": {
+    "pit": "Et carreguen el mineral"
+  },
+  "radio": {
+    "miner-ip-call": "Càpsula 3 a {callsign}. Avui pico a les mines, i tinc un problema que només es resol volant. Baixa, si pots.",
+    "miner-ip-hello": "La cinta s'ha trencat a mig camí, i la foneria té el forn encès per a una colada. Si el forn es refreda, perdem un dia de carbó.",
+    "miner-ip-belt": "La fossa és el forat gros, a l'est. Al fons hi ha els camions i el mineral. Baixa pels graons, que les parets fan remolí.",
+    "vet-ip-heavy": "Ja hi som. Ostres, com carreguen. Això no és una bodega, és una pedrera.",
+    "miner-ip-go": "Plena! La foneria és al sud-oest, la de les xemeneies. Tens 150 segons abans que el forn baixi de color.",
+    "vet-ip-climb": "Puja a poc a poc i amb tot el gas: si la nau s'enfonsa, no és culpa teva, és del ferro.",
+    "miner-ip-oven": "La foneria diu que el forn encara és taronja. Taronja és bo. Vermell fosc, no tant.",
+    "miner-ip-late": "El forn ja és vermell fosc: avui no hi ha colada. El mineral no es perd, però aquesta no te la puc pagar.",
+    "miner-ip-done": "Colada! Des de les mines es veu la llum. Et deixo unes planxes de roca que ens sobren de la cinta, que t'aniran bé entre roques. La teva part, a la reserva."
+  }
+}

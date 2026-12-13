@@ -1,0 +1,31 @@
+{
+  "title": "Antennas Over the Mines",
+  "tagline": "Since the Treasurer, Kessel wants to count everything. Even the iron.",
+  "summary": "Ever since we took the Treasurer, Kessel has put up four scanner antennas over the Ferrum mines: they count every ship that comes up and the iron it carries, and every day they send off the tally. With an armed ship, destroy the four antennas within 120 seconds, before they send it, and get away from the guards until they lose you.",
+  "objectives": {
+    "climb": "Climb up to space, above the mines",
+    "approach": "Go to the spot above the mines: the clock starts when you get there",
+    "antennas": "Destroy the four Kessel antennas within 120 seconds. There are patrols, and once one falls, guards will come hunting you",
+    "escape": "Get away from the antennas and lose the guards (8 seconds without being seen)"
+  },
+  "targets": {
+    "scan1": "Antenna 1",
+    "scan2": "Antenna 2",
+    "scan3": "Antenna 3",
+    "scan4": "Antenna 4"
+  },
+  "radio": {
+    "miner-ma-call": "Pod 3 to {callsign}. Four antennas have sprouted over the mines. Bring an armed ship.",
+    "miner-ma-hello": "Since the Treasurer changed hands, Kessel wants to count everything: every ship that leaves the mines and every tonne of iron. The tithe will come next.",
+    "vet-ma-plan": "They're machines: a mast, a dish and a red light. We have 120 seconds before they send the tally.",
+    "vet-ma-three": "Four dishes, a kilometre apart, facing the mines. Three patrols are doing the rounds between them.",
+    "kessel-ma-one": "Ferrum scanner one, out of service. Fast units, to the antennas.",
+    "vet-ma-chasers": "Here they come, and these ones are fast. Don't sit still.",
+    "miner-ma-two": "Two! You can see the smoke from the mines.",
+    "miner-ma-three": "Only one left. Come on, the clock's running!",
+    "miner-ma-late": "Too late: the antennas have already sent the tally to Kessel. I can't pay you for this one.",
+    "miner-ma-blind": "Not one left! Now run, and don't let them follow you home.",
+    "vet-ma-run": "More hunters. Boost, and make them lose your trail.",
+    "miner-ma-done": "The mines are ours again: the iron goes out with nobody counting it, as always. Your share's in the reserve."
+  }
+}

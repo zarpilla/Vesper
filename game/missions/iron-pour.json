@@ -1,0 +1,138 @@
+{
+  "id": "iron-pour",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "ferrum-mines",
+  "requires": {
+    "missions": [
+      "graveyard-light"
+    ]
+  },
+  "family": "courier",
+  "length": "medium",
+  "minutes": [
+    3,
+    5
+  ],
+  "difficulty": 2,
+  "meet": "mines-high",
+  "call": [
+    "miner-ip-call"
+  ],
+  "presentation": {
+    "place": "player"
+  },
+  "start": {
+    "place": "mines-high",
+    "facing": "ferrum",
+    "radio": [
+      "miner-ip-hello"
+    ]
+  },
+  "ship": {
+    "level": 1,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "mines-high",
+  "surface": {
+    "planet": "ferrum",
+    "weather": "dry",
+    "arrive": {
+      "from": [-800, 1800, 900],
+      "look": "ferrum-pit"
+    }
+  },
+  "phases": [
+    {
+      "id": "descend",
+      "doneWhen": {
+        "surface": "ferrum"
+      }
+    },
+    {
+      "id": "pit",
+      "action": "load",
+      "during": [
+        {
+          "at": 14,
+          "radio": [
+            "miner-ip-belt"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "landSurface": "ferrum-pit",
+            "seconds": 1
+          },
+          "radio": [
+            "vet-ip-heavy"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "landSurface": "ferrum-pit",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "miner-ip-go"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "haul",
+      "load": 1.45,
+      "during": [
+        {
+          "at": 10,
+          "radio": [
+            "vet-ip-climb"
+          ],
+          "once": true
+        },
+        {
+          "at": 70,
+          "radio": [
+            "miner-ip-oven"
+          ],
+          "once": true
+        }
+      ],
+      "limit": {
+        "seconds": 150,
+        "radio": [
+          "miner-ip-late"
+        ]
+      },
+      "doneWhen": {
+        "landSurface": "ferrum-foundry",
+        "seconds": 4
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "miner-ip-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 2,
+        "module": "rock-plating"
+      }
+    }
+  ]
+}

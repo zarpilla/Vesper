@@ -60,7 +60,9 @@
       "terra2-farms": "The farms",
       "terra2-greenhouses": "The greenhouses",
       "terra2-well": "The Reservoir",
-      "aqua-dredge": "The salt dredge"
+      "aqua-dredge": "The salt dredge",
+      "aqua-shelter": "The salters' domes",
+      "aqua-brine": "The brine pump"
     }
   },
   "map": {

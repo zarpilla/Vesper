@@ -1,0 +1,329 @@
+{
+  "id": "ice-beacon",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "station": "aqua-port",
+  "requires": {
+    "missions": [
+      "shadow"
+    ],
+    "before": [
+      "free-route"
+    ]
+  },
+  "family": "stealth",
+  "length": "medium",
+  "minutes": [
+    2,
+    4
+  ],
+  "difficulty": 4,
+  "meet": "aqua-orbit",
+  "call": [
+    "port-ib-call"
+  ],
+  "presentation": {
+    "place": "draga-aqua",
+    "size": 1200
+  },
+  "start": {
+    "place": "aqua-orbit",
+    "facing": "draga-aqua",
+    "radio": [
+      "port-ib-hello",
+      "vet-ib-plan"
+    ]
+  },
+  "ship": {
+    "level": 2,
+    "maxSize": "medium"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "shadow-hide",
+  "phases": [
+    {
+      "id": "climb",
+      "doneWhen": {
+        "not": {
+          "surface": "aqua"
+        }
+      }
+    },
+    {
+      "id": "lookout",
+      "during": [
+        {
+          "at": 20,
+          "radio": [
+            "vet-ib-rocks"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "shadow-hide",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-ib-barge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plant",
+      "action": "beacon",
+      "movers": [
+        {
+          "id": "barge",
+          "ship": "siphon",
+          "team": "draga",
+          "route": "barge-park",
+          "throttle": 0.3,
+          "watch": 2
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "draga-aqua-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "vet-ib-flank"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "barge-side",
+            "seconds": 1
+          },
+          "radio": [
+            "vet-ib-magnet"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "spotted": "barge"
+          },
+          {
+            "alarm": true
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "vet-ib-seen"
+        ],
+        "backTo": "plant",
+        "leave": "barge-far"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "arrived": "barge"
+          },
+          {
+            "measure": "barge-side",
+            "seconds": 12
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-ib-stuck",
+            "port-ib-another"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "action": "beacon",
+      "movers": [
+        {
+          "id": "barge",
+          "ship": "siphon",
+          "team": "draga",
+          "route": "barge-out",
+          "throttle": 0.6,
+          "watch": 2,
+          "keep": true
+        },
+        {
+          "id": "barge2",
+          "ship": "siphon",
+          "team": "draga",
+          "route": "barge-park2",
+          "throttle": 0.3,
+          "watch": 2
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 1
+          },
+          "from": "barge-guards2",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 18,
+          "radio": [
+            "vet-ib-other-side"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "measure": "barge-side2",
+            "seconds": 1
+          },
+          "radio": [
+            "vet-ib-magnet"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "any": [
+          {
+            "spotted": "barge"
+          },
+          {
+            "spotted": "barge2"
+          },
+          {
+            "alarm": true
+          }
+        ]
+      },
+      "onFail": {
+        "radio": [
+          "vet-ib-seen2"
+        ],
+        "backTo": "second",
+        "leave": "barge-far"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "arrived": "barge2"
+          },
+          {
+            "measure": "barge-side2",
+            "seconds": 12
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-ib-away"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "away",
+      "movers": [
+        {
+          "id": "barge",
+          "ship": "siphon",
+          "team": "draga",
+          "route": "barge-out",
+          "throttle": 0.6,
+          "watch": 2,
+          "keep": true
+        },
+        {
+          "id": "barge2",
+          "ship": "siphon",
+          "team": "draga",
+          "route": "barge-park2",
+          "throttle": 0.3,
+          "watch": 2,
+          "keep": true
+        }
+      ],
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "shadow-rocks",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 8,
+          "radio": [
+            "vet-ib-rocks-patrol"
+          ],
+          "once": true
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "vet-ib-hide"
+        ],
+        "backTo": "away",
+        "leave": "shadow-rocks"
+      },
+      "doneWhen": {
+        "all": [
+          {
+            "zone": "shadow-hide",
+            "who": "player"
+          },
+          {
+            "hidden": 6
+          }
+        ]
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "radio": [
+        "vet-ib-signal",
+        "port-ib-done"
+      ]
+    },
+    {
+      "give": {
+        "merit": 3,
+        "module": "spare-cell"
+      }
+    }
+  ]
+}
