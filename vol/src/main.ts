@@ -5976,6 +5976,8 @@ class Game {
   /** La nau amagada perquè la vista és des de la cabina (per tornar-la a ensenyar). */
   private hiddenByCockpit = false;
   private readonly eye = new THREE.Vector3();
+  /** L'angle de visió de la vista d'ara, sense el que hi afegeix la velocitat (vegeu `updateCamera`). */
+  private baseFov = 68;
   /** La cabina en 3D de la vista de dins (cabina.ts): es fa la primera vegada que es fa servir. */
   private cabin: Cockpit | null = null;
   private cabinOn = false;
@@ -5988,7 +5990,7 @@ class Game {
 
   private updateCamera(dt: number) {
     const cam = this.camera, p = this.player;
-    // Les vistes de dins (V): la càmera als ulls de la pilot (la marca `cabina` del model, o el davant de la nau) i la
+    // Les vistes de dins (V): la càmera als ulls de la pilot (`seat`, o el davant de la nau) i la
     // nau amagada. A la de la cabina, la cabina de la seva classe per sobre (cabina.ts); a la del casc, res: l'espai
     // net, i l'escut i el buc en dos arcs al voltant de la mira (hud.ts).
     const view = p.alive ? this.input.view : 'outside';
@@ -6006,8 +6008,7 @@ class Game {
       this.hiddenByCockpit = inside;
     }
     if (inside) {
-      const m = p.obj.getObjectByName('cabina');
-      if (m) m.getWorldPosition(this.eye);
+      if (p.seat) p.seat.getWorldPosition(this.eye);
       else this.eye.copy(p.pos).addScaledVector(p.forward(), p.spec.radius * 0.5).add(new THREE.Vector3(0, p.spec.radius * 0.3, 0).applyQuaternion(p.obj.quaternion));
       if (cockpit) {
         // (el cap es queda una mica enrere quan acceleres i gires: la cabina es mou davant dels ulls)
@@ -6066,7 +6067,12 @@ class Game {
         pitch: c.pitch, yaw: c.yaw, roll: c.roll,
       }, dt);
     }
-    const fov = 68 + (p.boosting ? 12 : 0) + (p.cruising ? 18 : Math.min(1, p.speed / p.spec.maxSpeed) * 4);
+    // (el casc, una mica més obert: com que no es veu res de la nau, les roques que passen pels costats donen la velocitat;
+    // en canviar de vista, l'angle salta amb la càmera, que si no semblaria un zoom)
+    const base = view === 'helmet' ? 75 : 68;
+    cam.fov += base - this.baseFov;
+    this.baseFov = base;
+    const fov = base + (p.boosting ? 12 : 0) + (p.cruising ? 18 : Math.min(1, p.speed / p.spec.maxSpeed) * 4);
     cam.fov += (fov - cam.fov) * (1 - Math.exp(-dt * 4));
     cam.updateProjectionMatrix();
   }

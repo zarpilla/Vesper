@@ -135,7 +135,28 @@ export interface Model {
   muzzles?: THREE.Object3D[];
   /** D'on surt el raig de la xucladora. */
   mouth?: THREE.Object3D;
+  /** On té els ulls la pilot (les vistes de dins). */
+  seat?: THREE.Object3D;
 }
+
+/**
+ * On té els ulls la pilot, darrere del vidre del davant, en les mides del model (x, amunt, i endavant en negatiu). Només
+ * les naus que no porten la marca `cabina` feta des de Blender (vegeu `shipModel`).
+ */
+const SEATS: Partial<Record<ModelName, [number, number, number]>> = {
+  swift: [0, 0.6, -3.4],
+  seed: [0, 0.28, -2],
+  owl: [0, 1.1, -2.7],
+  wasp: [0, 1.45, -0.1],
+  stork: [0, 1.25, -5.6],
+  mule: [0, 0.72, -7.3],
+  beetle: [0, 2.32, -4.3],
+  guardLeader: [0, 0.6, -3.2],
+  tortoise: [0, 1, -14.4],
+  cantimplora: [0, 3.1, -15.8],
+  rorqual: [0, 2.95, -8.3],
+  tresorer: [0, 15.4, -22],
+};
 
 /** Color de corall de la Bessona per a cada pilot. */
 const PILOT_COLOR: Partial<Record<Kind, string>> = { player: '#ff8e6e', iri: '#7ef0d0', vet: '#a99cff', juana: '#ffd166' };
@@ -166,6 +187,14 @@ export function shipModel(model: ModelName, scale: number, flame: number, module
   // (les de la Kessel, sense pintura, es queden granat: només es pinten si n'has triat una)
   const recolor = paint || paintMat === 'coral' ? { [paintMat]: paint ?? PILOT_COLOR.player! } : {};
   const m = modelBlender(model, scale, '#ffb27a', flame, recolor) ?? hunterModel('#d9d3ee', paint ?? PILOT_COLOR.player!);
+  // (moltes naus tenen una peça que també es diu `cabina`, al centre del model: la marca és l'objecte buit, i `markers` només torna aquests)
+  const seat = SEATS[model];
+  m.seat = markers(m.group, 'cabina')[0];
+  if (!m.seat && seat && m.group.children[0]) {
+    m.seat = new THREE.Object3D();
+    m.seat.position.set(...seat);
+    m.group.children[0].add(m.seat);
+  }
   decorateModules(m, modules);
   decoratePatches(m, patches);
   return m;
@@ -548,6 +577,8 @@ export class Ship {
   private freeSpeed = 0;
   /** El creuer: per viatjar lluny, molt de pressa i girant poc. */
   cruising = false;
+  /** On té els ulls la pilot (només la nau de la jugadora). */
+  seat?: THREE.Object3D;
   /** Una xucladora tapada (missió del far): ja no xucla, i se'n va. */
   capped = false;
   /** Una guarda de patrulla, amb la llanterna (el con de la vista). */
@@ -582,6 +613,7 @@ export class Ship {
     for (const c of [...model.group.children]) this.obj.add(c);
     this.engines = model.engines;
     this.muzzles = model.muzzles ?? [];
+    this.seat = model.seat;
     this.spec = spec;
     this.shield = spec.shield;
     this.hull = spec.hull;
