@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import type { Ship } from './ships';
 import { t } from './text';
+import { tactil } from './pantalla';
 import type { World } from './world';
 
 export interface MapPoint {
@@ -239,7 +240,7 @@ export function drawSurfaceMap(cv: HTMLCanvasElement, v: SurfaceMapView) {
   // (els noms, amb una ombra fosca: el terra pot ser molt clar, com la sal d'Aqua)
   g.shadowColor = 'rgba(10, 8, 20, 0.9)';
   g.shadowBlur = 4;
-  const lines = legendLines(g, v.legend, W - 32);
+  const lines = legendLines(g, v.legend, W - (tactil ? 110 : 32));
   placeLabels(g, labels, W, H, [], lines);
   g.fillStyle = 'rgba(236, 232, 246, 0.95)';
   g.textAlign = 'left';
@@ -637,7 +638,7 @@ export function drawSystemMap(cv: HTMLCanvasElement, v: MapView) {
   }
 
   g.font = FONT;
-  const lines = legendLines(g, legend, W - 32);
+  const lines = legendLines(g, legend, W - (tactil ? 110 : 32));
   placeLabels(g, labels, W, H, marks, lines);
   g.fillStyle = 'rgba(236, 232, 246, 0.9)';
   g.textAlign = 'left';

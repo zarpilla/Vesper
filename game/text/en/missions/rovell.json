@@ -28,6 +28,7 @@
     "vet-r-dock": "We're outside, circling. Come and refuel: today we do it in flight.",
     "iri-r-hint2": "Watch the relative speed on the label. When it's small, you're there.",
     "vet-r-full": "Coupled in flight! Not even the Guild's old hands can do that.",
-    "iri-r-lets-go": "Good work. Now rest. The Grey Moon is a long way off, and we'll think about it later."
+    "iri-r-lets-go": "Good work. Now rest. The Grey Moon is a long way off, and we'll think about it later.",
+    "iri-r-call~touch": "Rust is a long way. Use cruise. And open the map, so you don't get lost."
   }
 }

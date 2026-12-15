@@ -73,6 +73,7 @@
   },
   "map": {
     "legend": "Seen from above · each square, 2 km · ? signal · ○ nook · ▲ lighthouse (light it and the fog lifts) · padlock: closed place (the notebook says what you need) · Tab closes the map",
+    "legend~touch": "Seen from above · each square, 2 km · ? signal · ○ nook · ▲ lighthouse (light it and the fog lifts) · padlock: closed place (the notebook says what you need)",
     "fog": "Fog",
     "dry": "Dry · where the Dredge has been, it no longer rains",
     "storm": "Dust storm",
@@ -88,7 +89,8 @@
     "lock": "Closed: {name}",
     "lockOpen": "{name}",
     "surfaceTitle": "{planet}, from above",
-    "surfaceLegend": "Each square, 2 km · ● where you can land · the triangle is you · Tab closes the map"
+    "surfaceLegend": "Each square, 2 km · ● where you can land · the triangle is you · Tab closes the map",
+    "surfaceLegend~touch": "Each square, 2 km · ● where you can land · the triangle is you"
   },
   "hud": {
     "markerDistance": "{label} · {dist} m"

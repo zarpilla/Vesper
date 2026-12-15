@@ -565,7 +565,7 @@ class Game {
     };
     this.weapons = new Weapons(this.world.scene);
     this.effects = new Effects(this.world.scene, (pos, size) => this.post.shock(pos, size));
-    this.input = new Input($('game'), { base: $('tbase'), knob: $('tknob'), boost: $('tboost'), act: $('tact'), cruise: $('tcruise'), map: $('tmap'), sting: $('tsting'), strafe: $('tstrafe'), strafeKnob: $('tsknob'), flight: $('tflight'), gas: $('tgas'), gasFill: $('tgasfill') });
+    this.input = new Input($('game'), { base: $('tbase'), knob: $('tknob'), boost: $('tboost'), act: $('tact'), cruise: $('tcruise'), map: $('tmap'), sting: $('tsting'), strafe: $('tstrafe'), strafeKnob: $('tsknob'), view: $('tview'), roll: $('troll'), rollKnob: $('trknob'), gas: $('tgas'), gasFill: $('tgasfill') });
 
     this.world.scene.add(this.rutes.group);
     for (const lh of this.lighthouses) {
@@ -612,7 +612,7 @@ class Game {
       padShown: (q) => game.surfacePadShown(q),
       towerFallen: () => state['kesselTower'] === 'down',
       get how() {
-        return game.how;
+        return game.offer('enter');
       },
       follow: (dt) => this.updateCamera(dt),
       shakeIt: (k) => (this.shake = Math.min(1.2, Math.max(this.shake, k))),
@@ -1024,7 +1024,7 @@ class Game {
     const rider = act.cls === CARRIER ? riderOf(season.fleet) : null;
     if (rider) {
       if (p.speed > 3 || this.stationAround(1200)) return null;
-      if (!active) return t('ui.game.carrier.out', { how: this.how, ship: shipName(rider.cls) });
+      if (!active) return t('ui.game.carrier.out', { how: this.offer('fly'), ship: shipName(rider.cls) });
       const look = p.pos.clone().add(p.forward());
       season.mothership = { pos: [p.pos.x, p.pos.y, p.pos.z], look: [look.x, look.y, look.z] };
       act.at = ADRIFT;
@@ -1053,7 +1053,7 @@ class Game {
     const d = p.pos.distanceTo(m.pos);
     if (d > 90) return null;
     if (p.speed > 10) return t('ui.game.carrier.backBrake');
-    if (!active) return t('ui.game.carrier.back', { how: this.how, ship: shipName(act.cls) });
+    if (!active) return t('ui.game.carrier.back', { how: this.offer('board'), ship: shipName(act.cls) });
     const carrier = season.fleet.find((n) => n.at === ADRIFT)!;
     act.at = ABOARD;
     carrier.at = null;
@@ -1228,7 +1228,7 @@ class Game {
       this.leaveRide(t('ui.game.corridor.left'));
       return null;
     }
-    return t(near ? 'ui.game.corridor.ridingGate' : 'ui.game.corridor.riding', { v: Math.round(r.v), how: this.how });
+    return t(near ? 'ui.game.corridor.ridingGate' : 'ui.game.corridor.riding', { v: Math.round(r.v), how: near ? '' : this.offer('leave') });
   }
 
   /** Quant ets dins de la Boira (0..1): el radar no hi veu, i les guardes tampoc no et veuen de lluny. */
@@ -2731,6 +2731,15 @@ class Game {
       location.reload();
     });
     $('continua').addEventListener('click', () => this.togglePause());
+    $('obj').addEventListener('click', () => this.hud.openObjective());
+    $('optsound').addEventListener('click', () => {
+      this.so.toggleMute();
+      this.paintOptions();
+    });
+    $('optinvert').addEventListener('click', () => {
+      this.input.toggleInvert();
+      this.paintOptions();
+    });
     $('fullscreen').addEventListener('click', () => {
       pantallaCompleta();
       $('fullscreen').classList.add('hidden');
@@ -3096,6 +3105,7 @@ class Game {
       this.so.pause(true);
       $('pause').classList.remove('hidden');
       this.paintRadioLog();
+      this.paintOptions();
       $('exitsim').classList.toggle('hidden', !this.sim);
       $('fullscreen').classList.toggle('hidden', !disponible() || dins());
       $('restartmission').classList.toggle('hidden', !this.missionDef || !this.mission || this.completedAt !== null);
@@ -3157,6 +3167,16 @@ class Game {
       b.setAttribute('aria-pressed', String(l === LANG));
       b.addEventListener('click', () => setLang(l));
       box.append(b);
+    }
+  }
+
+  /** El so i l'eix vertical, a la pausa (al teclat també són N i Y; a la pantalla tàctil, només aquí). */
+  private paintOptions() {
+    for (const [id, on] of [['sound', !this.so.muted], ['invert', this.input.invert]] as const) {
+      const b = $(`opt${id}`);
+      b.textContent = t(`ui.page.pause.${id}.${on ? 'on' : 'off'}`);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
     }
   }
 
@@ -3270,7 +3290,8 @@ class Game {
         this.bannerFins = 0;
         this.hud.banner(null);
       }
-      return this.atm.step(dt, f, now, this.draw ? this.post : null);
+      this.atm.step(dt, f, now, this.draw ? this.post : null);
+      return this.touchStep();
     }
 
     if (p.alive) Object.assign(p.controls, { pitch: f.pitch, yaw: f.yaw, roll: f.roll, throttle: f.throttle, boost: f.boost, fire: false, strafeX: f.strafeX, strafeY: f.strafeY, steady: f.steady });
@@ -3581,7 +3602,7 @@ class Game {
     for (const wi of this.mission?.waitingInteractions ?? []) {
       const zone = this.world.places[wi];
       if (!zone || !p.alive || p.pos.distanceTo(zone.pos) >= zone.radius) continue;
-      warning = work = t('ui.game.prompt.work', { how: this.how, action: t(this.mission?.current?.actionText ?? 'actions.beacon') });
+      warning = work = t('ui.game.prompt.work', { how: this.offer('use'), action: t(this.mission?.current?.actionText ?? 'actions.beacon') });
       if (f.interact) {
         this.mission!.interact(wi);
         if (wi === 'ferrum-beacon-ring') this.so.far();
@@ -3600,7 +3621,7 @@ class Game {
     const cap = this.siphonInReach();
     if (cap) {
       // Tapar no és instantani: cal apuntar-la i aguantar el clic (o E) uns segons, mentre l'escuma surt.
-      const how = t(`ui.game.howCap.${this.input.device}`);
+      const how = this.offer('cap', 'howCap');
       const mouth = cap.mouth ? cap.mouth.getWorldPosition(new THREE.Vector3()) : cap.pos;
       const aimed = mouth.clone().sub(p.pos).normalize().dot(p.forward()) > CAP_AIM_DOT || cap.pos.clone().sub(p.pos).normalize().dot(p.forward()) > CAP_AIM_DOT;
       if (this.capping?.ship !== cap) this.capping = { ship: cap, k: 0 };
@@ -3680,6 +3701,7 @@ class Game {
     else if (p.cruising) warning = t('ui.game.prompt.cruise', { key: t(`ui.game.keys.cruise.${this.input.device}`) });
     warning ??= this.lessonText(dt);
     this.hud.prompt(warning);
+    this.touchStep();
     $('prompt').classList.toggle('warn', red);
 
     // Aterrada en un moll: els motors al ralentí, i els drons de càrrega hi van i vénen.
@@ -4178,7 +4200,8 @@ class Game {
       return null;
     }
     const gasK = t(`ui.game.keys.gas.${this.input.device}`);
-    if (est) return t('ui.game.landing.station', { station: stationName(est), key: t(`ui.game.keys.act.${this.input.device}`), gas: gasK });
+    if (est) return t('ui.game.landing.station', { station: stationName(est), key: this.offer('hangar', 'keys.act'), gas: gasK });
+    if (this.completedAt === null && !this.mission?.waitingInteractions.length) this.offer('takeOff');
     return this.mission?.done ? t('ui.game.landing.onPad') : t('ui.game.landing.takeOff', { gas: gasK });
   }
 
@@ -4223,7 +4246,7 @@ class Game {
       this.openHangar(est);
       return null;
     }
-    return t('ui.game.landing.station', { station: stationName(est), key: t(`ui.game.keys.act.${this.input.device}`), gas: t(`ui.game.keys.gas.${this.input.device}`) });
+    return t('ui.game.landing.station', { station: stationName(est), key: this.offer('hangar', 'keys.act'), gas: t(`ui.game.keys.gas.${this.input.device}`) });
   }
 
   // ─── Les naus avariades (tasca 1113) ──────────────────────────────────────────
@@ -4261,13 +4284,12 @@ class Game {
     cable.visible = false;
     const cls = CLASSES[activeShip(season).cls];
     const canTow = !!cls?.abilities.some((a) => a === 'tow' || a === 'strong-tow');
-    const key = t(`ui.game.keys.act.${this.input.device}`);
     let warning: string | null = null;
     for (const w of wrecks) {
       w.obj.visible = free && !season.wrecks?.includes(w.id);
       if (!w.obj.visible || tw || !p.alive || landed || p.pos.distanceTo(w.obj.position) > 55) continue;
       const ship = shipClassName(w.ship);
-      warning = canTow ? t('ui.notebook.wreckPrompt', { key, ship }) : t('ui.notebook.wreckNoTow', { ship });
+      warning = canTow ? t('ui.notebook.wreckPrompt', { key: this.offer('tow', 'keys.act'), ship }) : t('ui.notebook.wreckNoTow', { ship });
       if (!canTow || !interact) continue;
       this.towedWreck = tw = w;
       this.so.piece();
@@ -4363,7 +4385,7 @@ class Game {
       const title = t(`recordings.${r.id}.title`);
       if (lit) out.marks.push({ pos: g.group.position, label: title, cls: 'ally' });
       if (!p.alive || p.pos.distanceTo(g.group.position) > 40) continue;
-      out.warning = t('ui.notebook.recordingPrompt', { key: t(`ui.game.keys.act.${this.input.device}`), title });
+      out.warning = t('ui.notebook.recordingPrompt', { key: this.offer('listen', 'keys.act'), title });
       if (!active) continue;
       (season.recordings ??= []).push(r.id);
       this.radio.say(r.radio, true);
@@ -4782,9 +4804,6 @@ class Game {
       const el = $('flightmode');
       el.textContent = t(shown === 'free' ? 'ui.game.flight.hudFree' : 'ui.game.flight.hudAssist');
       el.classList.toggle('free', shown === 'free');
-      const tb = $('tflight');
-      tb.textContent = t(`ui.page.flight.${this.flightMode}`);
-      tb.classList.toggle('free', this.flightMode === 'free');
       // (a la pausa, els controls del mode d'ara: el de la lliçó, si en força un)
       showControlsFor(this.flightMode);
     }
@@ -4794,6 +4813,7 @@ class Game {
     if (pad !== this.padShown) {
       this.padShown = pad;
       $('tstrafe').classList.toggle('hidden', !pad);
+      document.body.classList.toggle('tpad', pad);
       if (!pad) this.input.releaseStrafe();
     }
     let m = 1;
@@ -4976,7 +4996,7 @@ class Game {
           this.scanPing = THREE.MathUtils.lerp(1.6, 0.18, k * k);
         }
         if (d < l.radius && p.alive && !this.landed) {
-          warning = t('ui.notebook.pickUp', { key: t(`ui.game.keys.act.${this.input.device}`), what: t(`objectives.${o.id}.needs.${n.id}.title`) });
+          warning = t('ui.notebook.pickUp', { key: this.offer('pickUp', 'keys.act'), what: t(`objectives.${o.id}.needs.${n.id}.title`) });
           if (interact) this.objectiveNews(gotNeed(season, o, n), l.pos);
         }
       } else if (n.kind === 'listen') {
@@ -5032,7 +5052,6 @@ class Game {
       for (const x of [...f.drops.values(), ...f.recs.values(), ...f.corners.values(), ...f.sights.values()]) this.world.scene.add(x.group);
     }
     const free = !this.mission && !TEST && !this.sim && !this.capsule;
-    const key = t(`ui.game.keys.act.${this.input.device}`);
     let warning: string | null = null;
     for (const [id, f] of this.found.drops) {
       f.group.visible = free && !season.drops?.includes(id);
@@ -5055,7 +5074,7 @@ class Game {
       f.update(dt, this.now);
       if (!p.alive || this.landed || p.pos.distanceTo(f.group.position) > 30) continue;
       const title = t(`recordings.${r.id}.title`);
-      warning = t('ui.notebook.recordingPrompt', { key, title });
+      warning = t('ui.notebook.recordingPrompt', { key: this.offer('listen', 'keys.act'), title });
       if (!interact) continue;
       (season.recordings ??= []).push(r.id);
       this.radio.say(r.radio, true);
@@ -5122,7 +5141,7 @@ class Game {
         warning = no;
         continue;
       }
-      warning = best ? t('ui.notebook.cornerPromptBest', { key, title, time: mmss(best.time) }) : t('ui.notebook.cornerPrompt', { key, title });
+      warning = best ? t('ui.notebook.cornerPromptBest', { key: this.offer('corner', 'keys.act'), title, time: mmss(best.time) }) : t('ui.notebook.cornerPrompt', { key: this.offer('corner', 'keys.act'), title });
       if (interact) {
         this.radio.clear();
         this.startMission(c.mission, true);
@@ -5449,8 +5468,44 @@ class Game {
     return t(`ui.game.hose.turn.${key}`);
   }
 
-  private get how() {
-    return t(`ui.game.how.${this.input.device}`);
+  /** El que faria ara el botó d'acció de la pantalla tàctil (null: res, i no hi surt). */
+  private offered: string | null = null;
+
+  /**
+   * La tecla d'activar per dir-la en un avís («Prem G», «Toca «Hangar»»). Tot el que es pot activar ho demana aquí, i
+   * així el botó de la pantalla tàctil surt només quan serveix, amb el nom del que fa (`ui.game.touch.do`).
+   */
+  private offer(what: string, form: 'how' | 'howCap' | 'keys.act' = 'how'): string {
+    this.offered ??= what;
+    return t(`ui.game.${form}.${this.input.device}`, { act: t(`ui.game.touch.do.${what}`) });
+  }
+
+  private actShown: string | null = null;
+  private actUntil = 0;
+  private cruiseLook = 0;
+
+  /** Els botons de la pantalla tàctil que serveixen ara (al final de cada pas, quan ja s'han fet els avisos). */
+  private touchStep() {
+    const now = this.now, p = this.player, what = this.offered;
+    this.offered = null;
+    if (this.input.device !== 'touch') return;
+    if (what) this.actUntil = now + 0.35; // (que no parpellegi a la vora del lloc)
+    const act = what ?? (now < this.actUntil || this.input.holdingAct ? this.actShown : null);
+    if (act !== this.actShown) {
+      this.actShown = act;
+      $('tact').classList.toggle('hidden', !act);
+      if (act) $('tact').textContent = t(`ui.game.touch.do.${act}`);
+    }
+    const down = !p.alive || !!this.landed;
+    $('tboost').classList.toggle('hidden', down || p.cruising);
+    $('troll').classList.toggle('hidden', down);
+    if (now < this.cruiseLook && now > this.cruiseLook - 1) return;
+    this.cruiseLook = now + 0.25;
+    // El creuer: on no n'hi pot haver, no hi surt; si només ara no es pot (una roca, guardes), apagat, i en tocar-lo es diu per què.
+    const never = down || this.atm.inside || this.approach || !!this.exit || !!this.ride || !!this.mission?.current?.breakdown;
+    $('tcruise').classList.toggle('hidden', never && !p.cruising);
+    $('tcruise').classList.toggle('on', p.cruising);
+    $('tcruise').classList.toggle('no', !never && !p.cruising && this.noCruise() !== null);
   }
 
   /** Les missions que parlen de cada plataforma secreta (es mira a cada fotograma: es calcula un sol cop). */
@@ -5469,7 +5524,7 @@ class Game {
 
   /** El mateix, enmig d'una frase («frena i prem G»). */
   private get howMid() {
-    const h = this.how;
+    const h = t(`ui.game.how.${this.input.device}`, { act: t('ui.game.touch.do.tow') });
     return h.charAt(0).toLowerCase() + h.slice(1);
   }
 
@@ -5557,7 +5612,7 @@ class Game {
     const size = (o.obj.userData.r ??= new THREE.Box3().setFromObject(o.obj).getBoundingSphere(new THREE.Sphere()).radius) as number;
     if (!r.attached) {
       if (p.pos.distanceTo(o.obj.position) < Math.max(45, p.spec.radius + size + 20)) {
-        this.towWarning = t('ui.game.tow.attach', { how: this.how, thing: o.phrase });
+        this.towWarning = t('ui.game.tow.attach', { how: this.offer('tow'), thing: o.phrase });
         if (interact) r.attached = true;
       } else this.towWarning = t('ui.game.tow.near', { thing: o.phrase });
       return;

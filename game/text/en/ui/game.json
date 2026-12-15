@@ -16,7 +16,7 @@
     "helper": "Helper",
     "measure": "Measuring"
   },
-  "controls": "\n  <div><h3>Mouse and keyboard</h3>The mouse aims: the further from the centre, the harder you turn. The arrow keys work too.<br>\n  <kbd>W</kbd> <kbd>S</kbd> throttle · <kbd>A</kbd> <kbd>D</kbd> sideways · <kbd>R</kbd> <kbd>F</kbd> up and down<span class=\"fl-assist\"> (for fine-tuning at pads)</span> · <kbd>Q</kbd> <kbd>E</kbd> roll<br><span class=\"fl-free\"><kbd>X</kbd> (hold) stop the drift · the orange circle by the crosshair is where you're really going<br></span><kbd>L</kbd> assisted or free flight<br>\n  Right click or <kbd>Shift</kbd> boost · <kbd>G</kbd> use<br>Hold click or <kbd>Space</kbd>: the ray locks a guard, and letting go freezes it (only if you're fired on); the Wasp stings<br><kbd>C</kbd> cruise · <kbd>Tab</kbd> map · <kbd>Esc</kbd> pause<br>\n  <kbd>M</kbd> mouse on/off · <kbd>Y</kbd> invert · <kbd>N</kbd> sound · <kbd>V</kbd> view<br><kbd>Backspace</kbd> skips the radio (in simulator replays)</div>\n  <div><h3>Controller</h3>Left stick aims<br>Right stick rolls<br>\n  <kbd>RT</kbd> boost<span class=\"fl-free\"> · <kbd>LT</kbd> stop the drift</span> · <kbd>LB</kbd> <kbd>RB</kbd> throttle<br><kbd>A</kbd> use · <kbd>X</kbd> fire · <kbd>Y</kbd> cruise · <kbd>Back</kbd> map · <kbd>Start</kbd> pause · <kbd>R3</kbd> view<br>D-pad sideways and up/down · <kbd>L3</kbd> assisted or free flight<br><kbd>B</kbd> skips the radio (in simulator replays)</div>\n  <div><h3>Touch screen</h3>One finger on the left aims<br>The lever on the right is the throttle: up to speed up, down to slow down (all the way to a stop)<br>Buttons on the right: turbo, use, cruise and map (and “Ray” when you're fired on or on weapons missions; in the Beetle, “Fire”; in the Wasp, “Sting”, always). In free flight, and near pads and the hose, a cross for the side thrusters<span class=\"fl-free\"> (press its centre to stop the drift)</span>; top right, the flight mode</div>",
+  "controls": "\n  <div><h3>Mouse and keyboard</h3>The mouse aims: the further from the centre, the harder you turn. The arrow keys work too.<br>\n  <kbd>W</kbd> <kbd>S</kbd> throttle · <kbd>A</kbd> <kbd>D</kbd> sideways · <kbd>R</kbd> <kbd>F</kbd> up and down<span class=\"fl-assist\"> (for fine-tuning at pads)</span> · <kbd>Q</kbd> <kbd>E</kbd> roll<br><span class=\"fl-free\"><kbd>X</kbd> (hold) stop the drift · the orange circle by the crosshair is where you're really going<br></span><kbd>L</kbd> assisted or free flight<br>\n  Right click or <kbd>Shift</kbd> boost · <kbd>G</kbd> use<br>Hold click or <kbd>Space</kbd>: the ray locks a guard, and letting go freezes it (only if you're fired on); the Wasp stings<br><kbd>C</kbd> cruise · <kbd>Tab</kbd> map · <kbd>Esc</kbd> pause<br>\n  <kbd>M</kbd> mouse on/off · <kbd>Y</kbd> invert · <kbd>N</kbd> sound · <kbd>V</kbd> view<br><kbd>Backspace</kbd> skips the radio (in simulator replays)</div>\n  <div><h3>Controller</h3>Left stick aims<br>Right stick rolls<br>\n  <kbd>RT</kbd> boost<span class=\"fl-free\"> · <kbd>LT</kbd> stop the drift</span> · <kbd>LB</kbd> <kbd>RB</kbd> throttle<br><kbd>A</kbd> use · <kbd>X</kbd> fire · <kbd>Y</kbd> cruise · <kbd>Back</kbd> map · <kbd>Start</kbd> pause · <kbd>R3</kbd> view<br>D-pad sideways and up/down · <kbd>L3</kbd> assisted or free flight<br><kbd>B</kbd> skips the radio (in simulator replays)</div>\n  <div><h3>Touch screen</h3>One finger on the left aims<br>The lever on the right is the throttle: up to speed up, down to slow down (all the way to a stop)<br>Small lever with arrows: roll<br>Buttons on the right: turbo and cruise, and the action button, which appears when there's something to do and says what (Hangar, Hook, Cap...). “Ray” when you're fired on or on weapons missions; in the Beetle, “Fire”; in the Wasp, “Sting”, always<br>In free flight, and near pads and the hose, a cross for the side thrusters<span class=\"fl-free\"> (press its centre to stop the drift)</span><br>Top right: view, pause and map. Flight mode, sound and the vertical axis are in the pause menu</div>",
   "sound": {
     "off": "Sound off (N)",
     "on": "Sound on (N)"
@@ -24,18 +24,18 @@
   "how": {
     "keyboard": "Press G",
     "gamepad": "Press A",
-    "touch": "Tap “Use”"
+    "touch": "Tap “{act}”"
   },
   "howCap": {
     "keyboard": "click (or G)",
     "gamepad": "X (or A)",
-    "touch": "“Use”"
+    "touch": "“{act}”"
   },
   "keys": {
     "act": {
       "keyboard": "G",
       "gamepad": "A",
-      "touch": "Tap “Use”"
+      "touch": "Tap “{act}”"
     },
     "fire": {
       "keyboard": "click or Space",
@@ -50,24 +50,30 @@
     "gas": {
       "keyboard": "W",
       "gamepad": "RB",
-      "touch": "Use"
+      "touch": "raise the throttle"
     }
   },
   "trip": {
     "title": "Heading for: {mission}",
     "objective": "Go to: {place}. Open the map with Tab; for long trips, cruise (C).",
+    "objective~touch": "Go to: {place}. Open the map with “Map”; for long trips, “Cruise”.",
     "free": "Travelling"
   },
   "free": {
     "story": "The story continues on the board {station}: land there (Tab for the map; C to cruise).",
+    "story~touch": "The story continues on the board {station}: land there (use the “Map” and “Cruise” buttons).",
     "oneJob": "There's {n} mission on the station boards: land at one and take a look (Tab for the map).",
+    "oneJob~touch": "There's {n} mission on the station boards: land at one and take a look (the map shows you where).",
     "manyJobs": "There are {n} missions on the station boards: land at one and take a look (Tab for the map).",
+    "manyJobs~touch": "There are {n} missions on the station boards: land at one and take a look (the map shows you where).",
     "allDone": "You've done every mission there is. Fly free: more are coming soon."
   },
   "return": {
     "banner": "Job done: head back to a station",
     "large": "Job done. Head back to a station and moor at the ring of lights outside to get paid. Tab for the map",
+    "large~touch": "Job done. Head back to a station and moor at the ring of lights outside to get paid. You'll find it on the map",
     "small": "Job done. Head back to a station and land on the pad to get paid. Tab for the map; C to cruise",
+    "small~touch": "Job done. Head back to a station and land on the pad to get paid. Use the “Map” and “Cruise” buttons",
     "base": "{station} · go back to get paid"
   },
   "menu": {
@@ -161,7 +167,8 @@
     "landing": "Landing…",
     "onPad": "On the pad",
     "station": "{station} · {key} for the hangar · {gas} to take off",
-    "takeOff": "On the pad · {gas} to take off"
+    "takeOff": "On the pad · {gas} to take off",
+    "station~touch": "{station} · {key}, or {gas} to take off"
   },
   "storm": "Dust storm",
   "control": {
@@ -239,7 +246,21 @@
   "touch": {
     "sting": "Sting",
     "fire": "Fire",
-    "ray": "Ray"
+    "ray": "Ray",
+    "do": {
+      "use": "Use",
+      "enter": "Enter",
+      "fly": "Launch",
+      "board": "Board",
+      "leave": "Leave",
+      "cap": "Cap",
+      "tow": "Hook",
+      "hangar": "Hangar",
+      "takeOff": "Take off",
+      "listen": "Listen",
+      "pickUp": "Pick up",
+      "corner": "Nook"
+    }
   },
   "map": {
     "trip": "Travelling: {mission}",
@@ -292,6 +313,7 @@
     "storyNote": "The story continues with “{mission}”, on the board {station}. {more}",
     "moreAtBoard": "There's more work on the board.",
     "flyToStation": "Fly to a station (Tab for the map).",
+    "flyToStation~touch": "Fly to a station (the map shows you where).",
     "allDone": "You've done every story mission there is, for now. The station boards have jobs.",
     "notebookNote": "In the notebook, “{title}”: {step}."
   },
@@ -324,7 +346,10 @@
     "cockpit": "Cockpit view (V)",
     "outside": "Outside view (V)",
     "helmet": "Helmet view (V)",
-    "speed": "{speed} m/s"
+    "speed": "{speed} m/s",
+    "outside~touch": "Outside view",
+    "cockpit~touch": "Cockpit view",
+    "helmet~touch": "Helmet view"
   },
   "act": {
     "title": "{mission} · Act {n} of {total}",
@@ -344,7 +369,8 @@
     "story": "Mission {n}",
     "jobAt": "Job · {station}",
     "sim": "Simulator",
-    "skip": "Click or press a key to skip"
+    "skip": "Click or press a key to skip",
+    "skip~touch": "Tap to skip"
   },
   "scan": {
     "signal": "Scanner · {trend}",

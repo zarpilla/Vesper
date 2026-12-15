@@ -73,6 +73,7 @@
   },
   "map": {
     "legend": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far (encén-lo i s'aixeca la boira) · cadenat: lloc tancat (el quadern diu què cal) · Tab tanca el mapa",
+    "legend~touch": "Vist des de dalt · cada quadre, 2 km · ? senyal · ○ racó · ▲ far (encén-lo i s'aixeca la boira) · cadenat: lloc tancat (el quadern diu què cal)",
     "fog": "Boira",
     "dry": "Sec · per on ha passat la Draga, ja no plou",
     "storm": "Tempesta de pols",
@@ -88,7 +89,8 @@
     "lock": "Tancat: {name}",
     "lockOpen": "{name}",
     "surfaceTitle": "{planet}, des de dalt",
-    "surfaceLegend": "Cada quadre, 2 km · ● on es pot aterrar · el triangle ets tu · Tab tanca el mapa"
+    "surfaceLegend": "Cada quadre, 2 km · ● on es pot aterrar · el triangle ets tu · Tab tanca el mapa",
+    "surfaceLegend~touch": "Cada quadre, 2 km · ● on es pot aterrar · el triangle ets tu"
   },
   "hud": {
     "markerDistance": "{label} · {dist} m"

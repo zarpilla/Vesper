@@ -57,9 +57,22 @@ export class Hud {
     this.clockLegRow.classList.toggle('idle', !leg.running && leg.time === 0);
   }
 
+  private objTimer = 0;
+
+  /** L'objectiu, sencer uns segons; després, al mòbil, es queda en una línia (`.min`, a style.css). Un toc el torna a obrir. */
+  openObjective() {
+    this.obj.classList.remove('min');
+    clearTimeout(this.objTimer);
+    this.objTimer = window.setTimeout(() => {
+      this.obj.classList.add('min');
+      this.placePrompt();
+    }, 6000);
+  }
+
   objective(text: string | null) {
     this.obj.classList.toggle('hidden', !text);
     if (text) {
+      if (this.objText.textContent !== text || this.obj.classList.contains('hidden')) this.openObjective();
       this.objText.textContent = text;
       this.obj.classList.remove('flash');
       void this.obj.offsetWidth;
@@ -76,6 +89,8 @@ export class Hud {
     this.radioBox.style.borderColor = color;
     this.radioBox.style.setProperty('--who', color);
     this.rtext.textContent = text;
+    // (al mòbil, l'avís es posa just a sobre de la ràdio, faci les línies que faci)
+    this.radioBox.parentElement!.style.setProperty('--radio-h', `${this.radioBox.offsetHeight}px`);
   }
 
   /** L'ona de dalt a la dreta es mou mentre la línia «sona» (com a la ràdio de l'hangar). */

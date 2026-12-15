@@ -16,7 +16,7 @@
     "helper": "Ajuda",
     "measure": "Mesura"
   },
-  "controls": "\n  <div><h3>Ratolí i teclat</h3>El ratolí apunta: com més lluny del centre, més gira. Les fletxes també.<br>\n  <kbd>W</kbd> <kbd>S</kbd> gas · <kbd>A</kbd> <kbd>D</kbd> de costat · <kbd>R</kbd> <kbd>F</kbd> amunt i avall<span class=\"fl-assist\"> (per afinar a les plataformes)</span> · <kbd>Q</kbd> <kbd>E</kbd> rodolar<br><span class=\"fl-free\"><kbd>X</kbd> (mantén) frena la deriva · el cercle taronja de la mira és on vas de debò<br></span><kbd>L</kbd> vol assistit o lliure<br>\n  Clic dret o <kbd>Maj</kbd> turbo · <kbd>G</kbd> activa<br>Mantén clic o <kbd>Espai</kbd>: el raig fixa una guarda, i en deixar-lo anar la congela (només si et disparen); la Vespa pica<br><kbd>C</kbd> creuer · <kbd>Tab</kbd> mapa · <kbd>Esc</kbd> pausa<br>\n  <kbd>M</kbd> ratolí sí/no · <kbd>Y</kbd> inverteix · <kbd>N</kbd> so · <kbd>V</kbd> vista<br><kbd>Retrocés</kbd> salta la ràdio (a les repeticions del simulador)</div>\n  <div><h3>Comandament</h3>Palanca esquerra apunta<br>Palanca dreta rodola<br>\n  <kbd>RT</kbd> turbo<span class=\"fl-free\"> · <kbd>LT</kbd> frena la deriva</span> · <kbd>LB</kbd> <kbd>RB</kbd> gas<br><kbd>A</kbd> activa · <kbd>X</kbd> dispara · <kbd>Y</kbd> creuer · <kbd>Back</kbd> mapa · <kbd>Start</kbd> pausa · <kbd>R3</kbd> vista<br>la creu, de costat i amunt i avall · <kbd>L3</kbd> vol assistit o lliure<br><kbd>B</kbd> salta la ràdio (a les repeticions del simulador)</div>\n  <div><h3>Pantalla tàctil</h3>Un dit a l'esquerra apunta<br>La palanca de la dreta és el gas: amunt acceleres, avall frenes (fins a aturar-te)<br>Botons a la dreta: turbo, activa, creuer i mapa (i «Raig» quan et disparen o a les missions amb armes; amb l'Escarabat, «Dispara»; amb la Vespa, «Fibló» sempre). En vol lliure, i a prop de les plataformes i de la mànega, una creu per moure't de costat<span class=\"fl-free\"> (prement-ne el centre, frenes la deriva)</span>; a dalt a la dreta, el mode de vol</div>",
+  "controls": "\n  <div><h3>Ratolí i teclat</h3>El ratolí apunta: com més lluny del centre, més gira. Les fletxes també.<br>\n  <kbd>W</kbd> <kbd>S</kbd> gas · <kbd>A</kbd> <kbd>D</kbd> de costat · <kbd>R</kbd> <kbd>F</kbd> amunt i avall<span class=\"fl-assist\"> (per afinar a les plataformes)</span> · <kbd>Q</kbd> <kbd>E</kbd> rodolar<br><span class=\"fl-free\"><kbd>X</kbd> (mantén) frena la deriva · el cercle taronja de la mira és on vas de debò<br></span><kbd>L</kbd> vol assistit o lliure<br>\n  Clic dret o <kbd>Maj</kbd> turbo · <kbd>G</kbd> activa<br>Mantén clic o <kbd>Espai</kbd>: el raig fixa una guarda, i en deixar-lo anar la congela (només si et disparen); la Vespa pica<br><kbd>C</kbd> creuer · <kbd>Tab</kbd> mapa · <kbd>Esc</kbd> pausa<br>\n  <kbd>M</kbd> ratolí sí/no · <kbd>Y</kbd> inverteix · <kbd>N</kbd> so · <kbd>V</kbd> vista<br><kbd>Retrocés</kbd> salta la ràdio (a les repeticions del simulador)</div>\n  <div><h3>Comandament</h3>Palanca esquerra apunta<br>Palanca dreta rodola<br>\n  <kbd>RT</kbd> turbo<span class=\"fl-free\"> · <kbd>LT</kbd> frena la deriva</span> · <kbd>LB</kbd> <kbd>RB</kbd> gas<br><kbd>A</kbd> activa · <kbd>X</kbd> dispara · <kbd>Y</kbd> creuer · <kbd>Back</kbd> mapa · <kbd>Start</kbd> pausa · <kbd>R3</kbd> vista<br>la creu, de costat i amunt i avall · <kbd>L3</kbd> vol assistit o lliure<br><kbd>B</kbd> salta la ràdio (a les repeticions del simulador)</div>\n  <div><h3>Pantalla tàctil</h3>Un dit a l'esquerra apunta<br>La palanca de la dreta és el gas: amunt acceleres, avall frenes (fins a aturar-te)<br>Palanqueta amb fletxes: rodola<br>Botons a la dreta: turbo i creuer, i el d'acció, que surt quan hi ha alguna cosa a fer i diu quina (Hangar, Enganxa, Tapa...). «Raig» quan et disparen o a les missions amb armes; amb l'Escarabat, «Dispara»; amb la Vespa, «Fibló» sempre<br>En vol lliure, i a prop de les plataformes i de la mànega, una creu per moure't de costat<span class=\"fl-free\"> (prement-ne el centre, frenes la deriva)</span><br>A dalt a la dreta: vista, pausa i mapa. El mode de vol, el so i l'eix vertical, a la pausa</div>",
   "sound": {
     "off": "So apagat (N)",
     "on": "So encès (N)"
@@ -24,18 +24,18 @@
   "how": {
     "keyboard": "Prem G",
     "gamepad": "Prem A",
-    "touch": "Toca «Activa»"
+    "touch": "Toca «{act}»"
   },
   "howCap": {
     "keyboard": "el clic (o G)",
     "gamepad": "X (o A)",
-    "touch": "«Activa»"
+    "touch": "«{act}»"
   },
   "keys": {
     "act": {
       "keyboard": "G",
       "gamepad": "A",
-      "touch": "Toca «Activa»"
+      "touch": "Toca «{act}»"
     },
     "fire": {
       "keyboard": "clic o Espai",
@@ -50,24 +50,30 @@
     "gas": {
       "keyboard": "W",
       "gamepad": "RB",
-      "touch": "Activa"
+      "touch": "apuja el gas"
     }
   },
   "trip": {
     "title": "Cap a: {mission}",
     "objective": "Ves a: {place}. Obre el mapa amb Tab; per anar lluny, el creuer (C).",
+    "objective~touch": "Ves a: {place}. Obre el mapa amb «Mapa»; per anar lluny, «Creuer».",
     "free": "De viatge"
   },
   "free": {
     "story": "La història continua al tauler {station}: aterra-hi (Tab per al mapa; C, el creuer).",
+    "story~touch": "La història continua al tauler {station}: aterra-hi (tens els botons «Mapa» i «Creuer»).",
     "oneJob": "Hi ha {n} missió als taulers de les estacions: aterra en una i mira-la (Tab per al mapa).",
+    "oneJob~touch": "Hi ha {n} missió als taulers de les estacions: aterra en una i mira-la (al mapa veuràs on són).",
     "manyJobs": "Hi ha {n} missions als taulers de les estacions: aterra en una i mira-la (Tab per al mapa).",
+    "manyJobs~touch": "Hi ha {n} missions als taulers de les estacions: aterra en una i mira-la (al mapa veuràs on són).",
     "allDone": "Ja has fet totes les missions que hi ha. Vola lliure: les que venen, aviat."
   },
   "return": {
     "banner": "Feina feta: torna a una estació",
     "large": "Feina feta. Torna a una estació i amarra't a l'anell de llums de fora per cobrar. Tab, el mapa",
+    "large~touch": "Feina feta. Torna a una estació i amarra't a l'anell de llums de fora per cobrar. La trobaràs al mapa",
     "small": "Feina feta. Torna a una estació i aterra a la plataforma per cobrar. Tab, el mapa; C, el creuer",
+    "small~touch": "Feina feta. Torna a una estació i aterra a la plataforma per cobrar. Tens els botons «Mapa» i «Creuer»",
     "base": "{station} · torna-hi per cobrar"
   },
   "menu": {
@@ -161,7 +167,8 @@
     "landing": "Aterrant…",
     "onPad": "A la plataforma",
     "station": "{station} · {key} per a l'hangar · {gas} per enlairar-te",
-    "takeOff": "A la plataforma · {gas} per enlairar-te"
+    "takeOff": "A la plataforma · {gas} per enlairar-te",
+    "station~touch": "{station} · {key}, o {gas} per enlairar-te"
   },
   "storm": "Tempesta de pols",
   "control": {
@@ -239,7 +246,21 @@
   "touch": {
     "sting": "Fibló",
     "fire": "Dispara",
-    "ray": "Raig"
+    "ray": "Raig",
+    "do": {
+      "use": "Activa",
+      "enter": "Entra",
+      "fly": "Surt",
+      "board": "A bord",
+      "leave": "Surt",
+      "cap": "Tapa",
+      "tow": "Enganxa",
+      "hangar": "Hangar",
+      "takeOff": "Enlaira't",
+      "listen": "Escolta",
+      "pickUp": "Recull",
+      "corner": "Racó"
+    }
   },
   "map": {
     "trip": "De viatge: {mission}",
@@ -292,6 +313,7 @@
     "storyNote": "La història continua amb «{mission}», al tauler {station}. {more}",
     "moreAtBoard": "Hi ha més feina al tauler.",
     "flyToStation": "Vola fins a una estació (Tab, el mapa).",
+    "flyToStation~touch": "Vola fins a una estació (obre el mapa).",
     "allDone": "Has fet totes les missions de la història que hi ha, de moment. Als taulers de les estacions hi ha encàrrecs.",
     "notebookNote": "Al quadern, «{title}»: {step}."
   },
@@ -324,7 +346,10 @@
     "cockpit": "Vista des de la cabina (V)",
     "outside": "Vista de fora (V)",
     "helmet": "Vista des del casc (V)",
-    "speed": "{speed} m/s"
+    "speed": "{speed} m/s",
+    "outside~touch": "Vista de fora",
+    "cockpit~touch": "Vista des de la cabina",
+    "helmet~touch": "Vista des del casc"
   },
   "act": {
     "title": "{mission} · Acte {n} de {total}",
@@ -344,7 +369,8 @@
     "story": "Missió {n}",
     "jobAt": "Encàrrec · {station}",
     "sim": "Simulador",
-    "skip": "Clica o prem una tecla per saltar"
+    "skip": "Clica o prem una tecla per saltar",
+    "skip~touch": "Toca per saltar"
   },
   "scan": {
     "signal": "Escàner · {trend}",

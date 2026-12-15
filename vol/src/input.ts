@@ -5,8 +5,9 @@
  *    C creuer, Tab mapa, L vol assistit o lliure;
  *  - comandament: palanca esquerra apunta, palanca dreta (horitzontal) rodola, RT turbo, LB/RB gas, A interactua,
  *    Y creuer, Back mapa, la creu de costat i amunt i avall, LT frena la deriva, L3 vol assistit o lliure;
- *  - pantalla tàctil: un dit a la meitat esquerra fa de palanca; botons a la dreta, i la creu dels propulsors de
- *    costat quan serveix (vegeu `Game.flightStep`).
+ *  - pantalla tàctil: un dit a la meitat esquerra fa de palanca; a la dreta, el gas, una palanqueta per rodolar i els
+ *    botons que serveixen en cada moment (vegeu `Game.touchStep`), i la creu dels propulsors de costat quan cal afinar
+ *    (vegeu `Game.flightStep`).
  */
 import type { Controls } from './ships';
 
@@ -41,7 +42,13 @@ export class Input {
    * a la dreta), i la nau giraria sola. Gira quan el ratolí passa a prop del centre.
    */
   mouseHeld = false;
-  invert = false;
+  /** L'eix vertical, a l'inrevés (Y, o a la pausa). Es guarda a `vesper.invert`. */
+  invert = localStorage.getItem('vesper.invert') === '1';
+
+  toggleInvert() {
+    this.invert = !this.invert;
+    localStorage.setItem('vesper.invert', this.invert ? '1' : '0');
+  }
 
   holdMouse() {
     this.mouseHeld = true;
@@ -72,13 +79,15 @@ export class Input {
   /** La creu dels propulsors de costat (tàctil): el dit que l'arrossega i on és (-1..1). */
   private readonly strafePad = { id: -1, x: 0, y: 0 };
   private strafeKnob: HTMLElement | null = null;
+  /** La palanqueta de rodolar (tàctil): -1..1. */
+  private touchRoll = 0;
   private padPrev: boolean[] = [];
   /** La palanca del gas (tàctil) i el que s'hi omple. */
   private gasEl: HTMLElement | null = null;
   private gasFill: HTMLElement | null = null;
   private gasShown = -1;
 
-  constructor(el: HTMLElement, touch: { base: HTMLElement; knob: HTMLElement; boost: HTMLElement; act: HTMLElement; cruise: HTMLElement; map: HTMLElement; sting?: HTMLElement; strafe?: HTMLElement; strafeKnob?: HTMLElement; flight?: HTMLElement; gas?: HTMLElement; gasFill?: HTMLElement }) {
+  constructor(el: HTMLElement, touch: { base: HTMLElement; knob: HTMLElement; boost: HTMLElement; act: HTMLElement; cruise: HTMLElement; map: HTMLElement; sting?: HTMLElement; strafe?: HTMLElement; strafeKnob?: HTMLElement; view?: HTMLElement; roll?: HTMLElement; rollKnob?: HTMLElement; gas?: HTMLElement; gasFill?: HTMLElement }) {
     if (this.device === 'touch') {
       document.body.classList.add('touch');
       this.throttle = 0.75; // (el que hi havia quan el gas tàctil anava sol)
@@ -89,7 +98,7 @@ export class Input {
       this.keys.add(e.code);
       this.device = 'keyboard';
       if (e.code === 'KeyM' && !e.repeat) this.mouseSteer = !this.mouseSteer;
-      if (e.code === 'KeyY' && !e.repeat) this.invert = !this.invert;
+      if (e.code === 'KeyY' && !e.repeat) this.toggleInvert();
       if (e.code === 'KeyV' && !e.repeat) this.toggleView();
     });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
@@ -156,7 +165,45 @@ export class Input {
         this.edges.add(edge);
       });
     tap(touch.cruise, 'touch-creuer');
-    if (touch.flight) tap(touch.flight, 'touch-flight');
+    touch.view?.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      this.toggleView();
+    });
+    const roll = touch.roll;
+    if (roll) {
+      let id = -1;
+      const set = (v: number) => {
+        this.touchRoll = dead(v, 0.12);
+        if (touch.rollKnob) touch.rollKnob.style.transform = v ? `translateX(${v * 39}px)` : '';
+        roll.setAttribute('aria-valuenow', String(Math.round(v * 100)));
+      };
+      const at = (e: PointerEvent) => {
+        const r = roll.getBoundingClientRect();
+        set(clamp((e.clientX - r.left - r.width / 2) / (r.width * 0.34)));
+      };
+      roll.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        id = e.pointerId;
+        roll.classList.add('on');
+        at(e);
+        try {
+          roll.setPointerCapture(e.pointerId);
+        } catch {
+          /* res */
+        }
+      });
+      roll.addEventListener('pointermove', (e) => {
+        if (e.pointerId === id) at(e);
+      });
+      const off = (e: PointerEvent) => {
+        if (e.pointerId !== id) return;
+        id = -1;
+        roll.classList.remove('on');
+        set(0);
+      };
+      // (lostpointercapture: també si s'amaga amb el dit a sobre)
+      for (const k of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) roll.addEventListener(k, off);
+    }
     const pad = touch.strafe;
     this.strafeKnob = touch.strafeKnob ?? null;
     if (pad) {
@@ -251,6 +298,11 @@ export class Input {
     if (this.strafeKnob) this.strafeKnob.style.transform = '';
   }
 
+  /** Si hi ha un dit al botó d'acció (mentre hi és, no s'amaga). */
+  get holdingAct() {
+    return this.touchBtn.interact;
+  }
+
   /** Esborra els tocs pendents (en sortir del menú, que el clic de «Vola» no compti). */
   reset() {
     this.edges.clear();
@@ -323,6 +375,7 @@ export class Input {
 
     if (this.device === 'touch') {
       f.yaw += this.stick.x;
+      f.roll += this.touchRoll;
       f.pitch -= this.stick.y;
       f.boost ||= this.touchBtn.boost;
       sx += this.strafePad.x;
@@ -346,7 +399,7 @@ export class Input {
     f.strafeY = clamp(sy);
     const e = this.edges;
     if (e.has('KeyG') || e.has('Enter') || e.has('touch-act')) f.interact = true;
-    if (e.has('KeyL') || e.has('touch-flight')) f.flight = true;
+    if (e.has('KeyL')) f.flight = true;
     if (e.has('Escape') || e.has('KeyP')) f.pause = true;
     if (e.has('KeyC') || e.has('touch-creuer')) f.cruise = true;
     if (e.has('Tab') || e.has('touch-mapa')) f.map = true;

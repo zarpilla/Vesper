@@ -19,9 +19,10 @@
     "sting": "Sting",
     "pause": "Pause",
     "strafe": "Side thrusters",
-    "flight": "Flight mode (assisted or free)",
     "gas": "Throttle: drag up to speed up, down to slow down",
-    "gasShort": "Gas"
+    "gasShort": "Gas",
+    "view": "View",
+    "roll": "Roll: drag to one side"
   },
   "rotate": {
     "title": "Turn your phone",
@@ -49,7 +50,8 @@
   },
   "choice": {
     "sub": "Your call",
-    "note": "Choose with the mouse, the <kbd>1</kbd> <kbd>2</kbd> keys, or the stick and <kbd>A</kbd>."
+    "note": "Choose with the mouse, the <kbd>1</kbd> <kbd>2</kbd> keys, or the stick and <kbd>A</kbd>.",
+    "note~touch": "Tap an option."
   },
   "hangar": {
     "sub": "Hangar",
@@ -76,7 +78,16 @@
       "high": "High"
     },
     "qualityNow": "Now: {level} (depending on your computer).",
-    "qualityReload": "Antialiasing and textures change when you reopen the game."
+    "qualityReload": "Antialiasing and textures change when you reopen the game.",
+    "options": "Options",
+    "sound": {
+      "on": "Sound on",
+      "off": "Sound off"
+    },
+    "invert": {
+      "on": "Vertical axis inverted",
+      "off": "Vertical axis normal"
+    }
   },
   "end": {
     "sub": "Mission complete",
@@ -106,7 +117,8 @@
     "free": "Free",
     "note": {
       "assist": "The ship goes where you point it, feeling the weight of what you carry, and the pad beams help you over the last few metres.",
-      "free": "No assist: the ship keeps its momentum, and the small circle by the crosshair shows where you're really going. You stop the drift with the side thrusters (A D R F, or the D-pad) or by holding X (LT on a controller), and you have to reach the pads slowly on your own. Uses less water."
+      "free": "No assist: the ship keeps its momentum, and the small circle by the crosshair shows where you're really going. You stop the drift with the side thrusters (A D R F, or the D-pad) or by holding X (LT on a controller), and you have to reach the pads slowly on your own. Uses less water.",
+      "free~touch": "No assist: the ship keeps its momentum, and the small circle by the crosshair shows where you're really going. You stop the drift with the cross (or by pressing its centre), and you have to reach the pads slowly on your own. Uses less water."
     }
   },
   "radioSkip": "Skip ⌫",
@@ -178,5 +190,6 @@
       "paying": "Cancel your Verba subscription first.",
       "signedOut": "Your session has ended. Sign in again."
     }
-  }
+  },
+  "radioSkip~touch": "Skip"
 }

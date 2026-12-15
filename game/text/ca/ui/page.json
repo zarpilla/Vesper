@@ -19,9 +19,10 @@
     "sting": "Fibló",
     "pause": "Pausa",
     "strafe": "Propulsors de costat",
-    "flight": "Mode de vol (assistit o lliure)",
     "gas": "Gas: arrossega amunt per accelerar i avall per frenar",
-    "gasShort": "Gas"
+    "gasShort": "Gas",
+    "view": "Vista",
+    "roll": "Rodola: arrossega a un costat"
   },
   "rotate": {
     "title": "Gira el mòbil",
@@ -49,7 +50,8 @@
   },
   "choice": {
     "sub": "Decideixes tu",
-    "note": "Tria amb el ratolí, amb les tecles <kbd>1</kbd> <kbd>2</kbd>, o amb la palanca i <kbd>A</kbd>."
+    "note": "Tria amb el ratolí, amb les tecles <kbd>1</kbd> <kbd>2</kbd>, o amb la palanca i <kbd>A</kbd>.",
+    "note~touch": "Toca una opció."
   },
   "hangar": {
     "sub": "Hangar",
@@ -76,7 +78,16 @@
       "high": "Alts"
     },
     "qualityNow": "Ara: {level} (segons com va l'ordinador).",
-    "qualityReload": "L'antialiàsing i les textures canvien en tornar a obrir el joc."
+    "qualityReload": "L'antialiàsing i les textures canvien en tornar a obrir el joc.",
+    "options": "Opcions",
+    "sound": {
+      "on": "So encès",
+      "off": "So apagat"
+    },
+    "invert": {
+      "on": "Eix vertical invertit",
+      "off": "Eix vertical normal"
+    }
   },
   "end": {
     "sub": "Missió completada",
@@ -106,7 +117,8 @@
     "free": "Lliure",
     "note": {
       "assist": "La nau va on apuntes, amb el pes del que portes, i el raig de les plataformes t'ajuda als últims metres.",
-      "free": "Sense assistència: la nau conserva l'impuls, i el cercle petit de la mira et diu cap on vas de debò. La deriva la frenes amb els propulsors de costat (A D R F, o la creu) o mantenint X (LT al comandament), i a les plataformes hi has d'arribar a poc a poc tu. Gasta menys aigua."
+      "free": "Sense assistència: la nau conserva l'impuls, i el cercle petit de la mira et diu cap on vas de debò. La deriva la frenes amb els propulsors de costat (A D R F, o la creu) o mantenint X (LT al comandament), i a les plataformes hi has d'arribar a poc a poc tu. Gasta menys aigua.",
+      "free~touch": "Sense assistència: la nau conserva l'impuls, i el cercle petit de la mira et diu cap on vas de debò. La deriva la frenes amb la creu (o prement-ne el centre), i a les plataformes hi has d'arribar a poc a poc tu. Gasta menys aigua."
     }
   },
   "radioSkip": "Salta ⌫",
@@ -178,5 +190,6 @@
       "paying": "Primer cancel·la la subscripció de Verba.",
       "signedOut": "La sessió s'ha acabat. Torna a entrar."
     }
-  }
+  },
+  "radioSkip~touch": "Salta"
 }

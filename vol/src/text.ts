@@ -13,8 +13,11 @@
  * L'idioma: `?lang=` o `?language=` a l'adreça, o el que s'hagi triat al menú (localStorage `vesper.lang`), o el primer
  * dels del navegador que tingui textos; si no n'hi ha cap, l'anglès (el català, si el navegador és en castellà). Si a un
  * idioma li falta una clau, es fa servir la del català (i s'avisa a la consola).
+ *
+ * Al mòbil i a la tauleta, si hi ha `<clau>~touch`, és el text que val (el que parla de tecles no hi serveix).
  */
 import charactersJson from '../../game/characters.json';
+import { tactil } from './pantalla';
 
 const FILES = import.meta.glob('../../game/text/*/**/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
 const AUDIO = import.meta.glob('../../game/audio/*/radio/*.{mp3,ogg}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
@@ -112,7 +115,7 @@ export const has = (k: string) => TABLE.has(k) || FALLBACK.has(k);
 
 /** El text d'una clau. Si no n'hi ha, avisa (un cop) i torna la clau, perquè es vegi. */
 export function t(k: string, vars?: Record<string, string | number>): string {
-  let s = TABLE.get(k);
+  let s = (tactil ? TABLE.get(`${k}~touch`) : undefined) ?? TABLE.get(k);
   if (s === undefined) {
     s = FALLBACK.get(k);
     if (!warned.has(k)) {
