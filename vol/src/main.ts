@@ -38,7 +38,7 @@ import { SystemMap, Radar, drawSystemMap } from './mapa';
 import type { MapStation, MapPoint, MapFog, MapFind } from './mapa';
 import { MissionRunner, findCond } from './mission';
 import type { Target, Phase, MissionHost, Mission, Mover, Choice, Slot } from './mission';
-import { loadModels, release } from './models';
+import { loadModels, planetTextures, release } from './models';
 import { Pilot } from './pilot';
 import { gridable, segmentHit } from './camgrid';
 import { MISSIONS, storyNumber, DAILY, missionText, MEDAL_NAME, SIMS, CORNERS, toStation, theStation, fromStation, loadSeason, saveSeason, isJob, medal, activeShip, newShip, stationName, missionName, nextStory, boardOf, hasLicense, licenseDone, licenseBlocks, LICENSE_MEDALS, actOf, actName, ROMAN, giftClass, bestTimes } from './partida';
@@ -542,6 +542,9 @@ class Game {
   private last = performance.now();
   private menuT = 0;
   private draw = true;
+  /** Les textures que encara s'han de pujar a la GPU, i si ja s'han compilat els shaders del món (vegeu `warmUp`). */
+  private warmTex: THREE.Texture[] = [];
+  private warmState: 'menu' | null = null;
   private cruiseWarning: { text: string; until: number } | null = null;
   private lastThrottle = 0.6;
 
@@ -550,6 +553,8 @@ class Game {
     // La qualitat gràfica (quality.ts): l'antialiàsing és el de quan s'obre el joc; la resolució canvia en marxa.
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.startSpec.antialias, powerPreference: 'high-performance' });
     quality.firstGuess(this.renderer);
+    // (sense els missatges d'error dels shaders, que en llegir-los fan esperar la GPU: només en desenvolupament)
+    this.renderer.debug.checkShaderErrors = import.meta.env.DEV;
     this.world.scene.environment = spaceEnvironment(this.renderer);
     this.world.scene.environmentIntensity = 0.6;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality.spec.pixelRatio));
@@ -745,7 +750,22 @@ class Game {
     addEventListener('orientationchange', () => setTimeout(() => this.resize(), 300));
     visualViewport?.addEventListener('resize', () => this.resize());
     this.resize();
+    this.warmTex = planetTextures();
     requestAnimationFrame(() => this.frame());
+  }
+
+  /**
+   * Prepara la GPU al menú perquè després el vol no s'encalli (al mòbil, sobretot): les textures dels planetes es
+   * pugen d'una en una (si no, es pugen el primer cop que es veuen, fins a mig segon cadascuna, i sovint unes quantes
+   * alhora; si se surt del menú abans d'hora, les que falten es pugen a la pausa o amb l'hangar obert), i es compilen
+   * en paral·lel els shaders de tot el món, també del que no es veu des del menú (si no, es compilen quan surt el que
+   * els fa servir). Volant no: compilar-ho tot de cop encallaria més que anar-ho fent.
+   */
+  private warmUp() {
+    if (this.warmTex.length && (this.state === 'menu' || this.state === 'pause' || this.hangar.isOpen)) this.renderer.initTexture(this.warmTex.shift()!);
+    if (this.state !== 'menu' || this.warmState === 'menu') return;
+    this.warmState = 'menu';
+    void this.renderer.compileAsync(this.world.scene, this.camera).catch(() => {});
   }
 
   /** Els fars del món lliure, al món (les roques on xocar-hi, la plataforma). */
@@ -773,6 +793,8 @@ class Game {
     if (!this.rest) return;
     this.rest = null;
     this.world.complete();
+    this.warmTex = planetTextures();
+    this.warmState = null;
     this.putLighthouses();
     this.equipShip();
     syncJobs(season, this.world.places);
@@ -3223,6 +3245,7 @@ class Game {
   step(dt: number, draw = true) {
     this.draw = draw;
     this.dtFrame = dt;
+    if (draw) this.warmUp();
     if (this.state === 'menu') {
       this.menuT += dt;
       const a = this.menuT * 0.06;

@@ -21,6 +21,7 @@
  */
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
+import { farCull } from './retall';
 
 /** El que sap pintar una escena: el renderer, o el postprocés que hi ha al davant. */
 export interface Painter {
@@ -446,16 +447,17 @@ export class PostProces implements Painter {
 
   render(scene: THREE.Scene, camera: THREE.Camera, over?: (r: THREE.WebGLRenderer) => void) {
     const r = this.renderer;
+    // (el que queda tan lluny que faria menys d'un píxel no es dibuixa: vegeu retall.ts)
     if (!this.active) {
       this.heat.length = 0;
-      r.render(scene, camera);
+      farCull(camera, r.domElement.height, () => r.render(scene, camera));
       over?.(r);
       return;
     }
     this.resize();
     const cam = camera as THREE.PerspectiveCamera;
     r.setRenderTarget(this.scene);
-    r.render(scene, camera);
+    farCull(camera, this.scene.height, () => r.render(scene, camera));
     const auto = r.autoClear;
     r.autoClear = false;
     const sun = this.sunOnScreen(scene, cam);

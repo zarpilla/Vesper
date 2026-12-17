@@ -45,6 +45,11 @@ const loaded = new Map<ModelName, THREE.Object3D>();
 const TEX_URLS = import.meta.glob('../../models/planetes/*.{jpg,png}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const textures = new Map<string, THREE.Texture>();
 
+/** Totes les textures dels planetes carregades (per pujar-les a la GPU abans de volar). */
+export function planetTextures(): THREE.Texture[] {
+  return [...textures.values()];
+}
+
 /** Una textura de planeta pel nom del fitxer (sense extensió: «ferrum», «ferrum-relleu»), o null. */
 export function planetTex(name: string): THREE.Texture | null {
   return textures.get(name) ?? null;
