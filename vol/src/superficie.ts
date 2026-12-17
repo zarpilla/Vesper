@@ -23,6 +23,7 @@ import { instance, materialsNamed, planetTex } from './models';
 import type { Ship } from './ships';
 import { t } from './text';
 import { sharedFinds } from './troballes';
+import { lazyMatrices } from './matrius';
 import { fadeNearBeam } from './world';
 import { S, SIZE, SEG, PLAYABLE, CEILING, G, CLOUD_LOW, CLOUD_HIGH, WATER, VILLAGE, TOWER, TOWER_HP, TOWER_H, TOWER_R, WET, DRY, PADS, useSurface, hash, smooth, baseHeight, buildTerrain, paintTerrain } from './terreny';
 import type { Pad, Weather } from './terreny';
@@ -227,6 +228,7 @@ export class Surface {
     const s = this.scene;
     this.fog = new THREE.Fog('#c8c0dc', 500, 7500);
     s.fog = this.fog;
+    lazyMatrices(s);
     const sunDirection = new THREE.Vector3(-0.62, 0.3, 0.72).normalize();
     this.sun = new THREE.DirectionalLight('#ffe2c8', 2.6);
     this.sun.position.copy(sunDirection).multiplyScalar(100);

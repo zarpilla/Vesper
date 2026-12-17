@@ -739,6 +739,9 @@ function drawFog(g: CanvasRenderingContext2D, x: number, y: number, r: number, t
 /** El radar: un cercle al voltant de la nau, amb el morro amunt. La distància va amb arrel quadrada: el que és a prop
  * ocupa més lloc (s'hi veuen bé les guardes i les roques del costat), i el que és lluny queda a la vora. */
 export class Radar {
+  /** Es redibuixa unes 15 vegades per segon, no a cada fotograma (al mòbil pesa): quan es va dibuixar (ms). */
+  private drawn = -Infinity;
+  private static readonly EVERY = 60;
   private readonly cv = document.getElementById('radar') as HTMLCanvasElement;
   static readonly REACH = 1400;
   private readonly inv = new THREE.Quaternion();
@@ -746,6 +749,9 @@ export class Radar {
 
   /** `blind`: dins de la Boira, el radar no hi veu res (només soroll). */
   draw(world: World, player: Ship, points: MapPoint[], destination: THREE.Vector3 | null, blind = false) {
+    const now = performance.now();
+    if (now - this.drawn < Radar.EVERY) return;
+    this.drawn = now;
     const cv = this.cv;
     const dpr = Math.min(devicePixelRatio, 2);
     const S = cv.clientWidth;

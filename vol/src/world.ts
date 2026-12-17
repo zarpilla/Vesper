@@ -15,6 +15,7 @@ import { quality } from './quality';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { instance, markers, materialsNamed, modelMesh, planetTex, release } from './models';
 import { compact, detailOf, Lamp, LampPool, showDetail } from './compacta';
+import { alwaysFresh, lazyMatrices } from './matrius';
 import { t } from './text';
 import systemJson from '../../game/world/system.json';
 import { forgetPlaces, buildCounting, buildFira, buildGraveyard, buildTank, buildToll, graveyardStep, tollStep } from './fira';
@@ -193,6 +194,7 @@ export class Solid {
   radius = 0;
 
   constructor(readonly id: string, readonly obj: THREE.Object3D) {
+    alwaysFresh(obj);
     obj.updateMatrixWorld(true);
     obj.traverse((o) => {
       if ((o as THREE.Mesh).isMesh) return;
@@ -1328,6 +1330,7 @@ export class World {
     else worldSeed = seed;
     const s = this.scene;
     s.background = new THREE.Color('#07051a');
+    lazyMatrices(s);
     // (la resta de la claror la fa el mapa d'entorn, spaceEnvironment)
     s.add(new THREE.HemisphereLight('#6b5fa8', '#1a1030', 0.7));
     const sunDir = SUN_DIR;
