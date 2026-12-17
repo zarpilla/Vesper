@@ -240,6 +240,30 @@ function icebox(): THREE.Group {
 
 const MODELS: Record<string, () => THREE.Group> = { valve, drop, blackbox, radio, beacon, yacht, drones, mast, icebox };
 
+/**
+ * Cada model es fa un sol cop, i les troballes en són còpies que comparteixen geometries i materials. S'apunten a
+ * `sharedFinds`, perquè en desfer una superfície no s'alliberin: les altres encara els fan servir.
+ */
+export const sharedFinds = new WeakSet<object>();
+const made = new Map<string, THREE.Group>();
+function model(kind: string): THREE.Object3D {
+  const k = MODELS[kind] ? kind : 'valve';
+  let g = made.get(k);
+  if (!g) {
+    made.set(k, (g = MODELS[k]!()));
+    g.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      sharedFinds.add(m.geometry);
+      for (const x of Array.isArray(m.material) ? m.material : [m.material]) sharedFinds.add(x);
+    });
+  }
+  return g.clone(true);
+}
+const LIGHT = new THREE.SphereGeometry(0.35, 8, 6);
+sharedFinds.add(LIGHT);
+const ARCS = [0, 1, 2].map((k) => new THREE.TorusGeometry(10 + k * 4, 0.35, 6, 40, Math.PI * 1.2));
+
 /** Un objecte per trobar: el model, inclinat i girant a poc a poc, amb una llumeta que parpelleja. */
 export class Find {
   readonly group = new THREE.Group();
@@ -250,11 +274,11 @@ export class Find {
   lit = false;
 
   constructor(kind: string, pos: THREE.Vector3, lightColor = '#ffd166') {
-    const m = (MODELS[kind] ?? valve)();
+    const m = model(kind);
     this.standing = kind === 'mast';
     if (!this.standing) m.rotation.set(0.5, 0, 0.35);
     this.group.add(m);
-    this.light = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), new THREE.MeshBasicMaterial({ color: lightColor }));
+    this.light = new THREE.Mesh(LIGHT, new THREE.MeshBasicMaterial({ color: lightColor }));
     const at: Record<string, [number, number, number]> = { drop: [0, 1.1, 0.75], yacht: [0, -0.5, -4.8], mast: [0, 16.6, 0] };
     this.light.position.set(...(at[kind] ?? [0, 2.2, 1.7]));
     if (kind === 'yacht') this.light.scale.setScalar(2.5);
@@ -285,7 +309,7 @@ export class CornerMark {
     this.group.add(glow);
     const mat = new THREE.MeshBasicMaterial({ color: '#7ef0d0', transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false });
     for (let k = 0; k < 3; k++) {
-      const a = new THREE.Mesh(new THREE.TorusGeometry(10 + k * 4, 0.35, 6, 40, Math.PI * 1.2), mat);
+      const a = new THREE.Mesh(ARCS[k]!, mat);
       a.rotation.set(k * 0.9, k * 1.3, 0);
       this.arcs.push(a);
       this.group.add(a);

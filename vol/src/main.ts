@@ -766,6 +766,8 @@ class Game {
     if (this.warmTex.length && (this.state === 'menu' || this.state === 'pause' || this.hangar.isOpen)) this.renderer.initTexture(this.warmTex.shift()!);
     if (this.state !== 'menu' || this.warmState === 'menu') return;
     this.warmState = 'menu';
+    // (amb tots els models: si encara es carreguen, ho fa `completeWorld`)
+    if (!this.rest) this.makeFound();
     void this.renderer.compileAsync(this.world.scene, this.camera).catch(() => {});
   }
 
@@ -794,6 +796,7 @@ class Game {
     if (!this.rest) return;
     this.rest = null;
     this.world.complete();
+    this.makeFound();
     this.warmTex = planetTextures();
     this.warmState = null;
     this.putLighthouses();
@@ -5058,26 +5061,38 @@ class Game {
   }
 
   /**
+   * Les troballes del món (les gotes, les gravacions, les coses vistes, els racons i les naus avariades): es fan totes
+   * un sol cop, al menú (`warmUp`), perquè el vol no s'encalli. Amagades, fins que `updateDiscoveries` digui quines hi són.
+   */
+  private makeFound() {
+    if (this.found) return this.found;
+    const f = (this.found = { drops: new Map<string, Find>(), recs: new Map<string, Find>(), corners: new Map<string, CornerMark>(), sights: new Map<string, Find>(), wrecks: [] as WreckObj[] });
+    for (const w of WRECKS) f.wrecks.push(this.makeWreck(w.id, w.ship, new THREE.Vector3(...w.pos), w.rot, this.world.scene));
+    for (const x of SIGHTS) f.sights.set(x.id, new Find(x.model, new THREE.Vector3(...x.pos), '#ffb27a'));
+    for (const d of DROPS) f.drops.set(d.id, new Find('drop', new THREE.Vector3(...d.pos), '#9fd8ff'));
+    for (const r of RECORDINGS) f.recs.set(r.id, new Find(r.model, new THREE.Vector3(...r.pos), '#ff8e6e'));
+    for (const c of CORNER_SPOTS) {
+      const l = this.world.places[c.place];
+      if (l) f.corners.set(c.id, new CornerMark(l.pos, glowSprite('#7ef0d0', 70, 0.8)));
+    }
+    for (const x of [...f.drops.values(), ...f.recs.values(), ...f.corners.values(), ...f.sights.values()]) {
+      x.group.visible = false;
+      this.world.scene.add(x.group);
+    }
+    for (const w of f.wrecks) w.obj.visible = false;
+    return f;
+  }
+
+  /**
    * El que es troba volant, sense missió: les gotes (passant-hi a tocar), les gravacions (E, i la ràdio les diu) i els
    * racons (una llum que es veu de lluny; a prop, E, i comença el repte). Torna l'avís de la part de baix, si n'hi ha.
    */
   private updateDiscoveries(dt: number, interact: boolean): string | null {
     const p = this.player;
-    if (!this.found) {
-      const f = (this.found = { drops: new Map<string, Find>(), recs: new Map<string, Find>(), corners: new Map<string, CornerMark>(), sights: new Map<string, Find>(), wrecks: [] as WreckObj[] });
-      for (const w of WRECKS) f.wrecks.push(this.makeWreck(w.id, w.ship, new THREE.Vector3(...w.pos), w.rot, this.world.scene));
-      for (const x of SIGHTS) f.sights.set(x.id, new Find(x.model, new THREE.Vector3(...x.pos), '#ffb27a'));
-      for (const d of DROPS) f.drops.set(d.id, new Find('drop', new THREE.Vector3(...d.pos), '#9fd8ff'));
-      for (const r of RECORDINGS) f.recs.set(r.id, new Find(r.model, new THREE.Vector3(...r.pos), '#ff8e6e'));
-      for (const c of CORNER_SPOTS) {
-        const l = this.world.places[c.place];
-        if (l) f.corners.set(c.id, new CornerMark(l.pos, glowSprite('#7ef0d0', 70, 0.8)));
-      }
-      for (const x of [...f.drops.values(), ...f.recs.values(), ...f.corners.values(), ...f.sights.values()]) this.world.scene.add(x.group);
-    }
+    const found = this.makeFound();
     const free = !this.mission && !TEST && !this.sim && !this.capsule;
     let warning: string | null = null;
-    for (const [id, f] of this.found.drops) {
+    for (const [id, f] of found.drops) {
       f.group.visible = free && !season.drops?.includes(id);
       if (!f.group.visible) continue;
       f.update(dt, this.now);
@@ -5092,7 +5107,7 @@ class Game {
       }
     }
     for (const r of RECORDINGS) {
-      const f = this.found.recs.get(r.id)!;
+      const f = found.recs.get(r.id)!;
       f.group.visible = free && shown(r) && reached(r, season) && !season.recordings?.includes(r.id);
       if (!f.group.visible) continue;
       f.update(dt, this.now);
@@ -5110,7 +5125,7 @@ class Game {
     }
     // Les coses vistes: n'hi ha prou d'acostar-s'hi (es queden al món: són restes).
     for (const x of SIGHTS) {
-      const f = this.found.sights.get(x.id)!;
+      const f = found.sights.get(x.id)!;
       f.group.visible = shown(x) && reached(x, season);
       if (!f.group.visible) continue;
       f.update(dt, this.now);
@@ -5121,7 +5136,7 @@ class Game {
       this.threadNews();
       saveSeasonFlag();
     }
-    warning = this.stepWrecks(dt, interact, this.found.wrecks, this.world.scene, !!this.landed, null) ?? warning;
+    warning = this.stepWrecks(dt, interact, found.wrecks, this.world.scene, !!this.landed, null) ?? warning;
     // L'escàner, de passada: el que és a prop i encara no saps què és queda al mapa com a «?».
     if (free && p.alive && !this.storm) {
       const sense = (id: string, pos: THREE.Vector3 | [number, number, number], range: number) => {
@@ -5144,7 +5159,7 @@ class Game {
         }
     }
     for (const c of CORNER_SPOTS) {
-      const mk = this.found.corners.get(c.id);
+      const mk = found.corners.get(c.id);
       if (!mk) continue;
       mk.group.visible = free && reached(c, season);
       if (!mk.group.visible) continue;

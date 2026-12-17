@@ -22,6 +22,7 @@ import type { Frame } from './input';
 import { instance, materialsNamed, planetTex } from './models';
 import type { Ship } from './ships';
 import { t } from './text';
+import { sharedFinds } from './troballes';
 import { fadeNearBeam } from './world';
 import { S, SIZE, SEG, PLAYABLE, CEILING, G, CLOUD_LOW, CLOUD_HIGH, WATER, VILLAGE, TOWER, TOWER_HP, TOWER_H, TOWER_R, WET, DRY, PADS, useSurface, hash, smooth, baseHeight, buildTerrain, paintTerrain } from './terreny';
 import type { Pad, Weather } from './terreny';
@@ -1248,9 +1249,11 @@ export class Surface {
   dispose() {
     this.scene.traverse((o) => {
       const m = o as THREE.Mesh;
-      m.geometry?.dispose();
+      // (el que comparteixen les troballes d'aquí i les de l'espai, no: vegeu troballes.ts)
+      if (m.geometry && !sharedFinds.has(m.geometry)) m.geometry.dispose();
       const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
       for (const x of mats) {
+        if (sharedFinds.has(x)) continue;
         (x as THREE.MeshStandardMaterial).map?.dispose();
         x.dispose();
       }
