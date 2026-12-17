@@ -637,6 +637,7 @@ class Game {
           pads: sup.pads.filter((q) => this.surfacePadShown(q)).map((q) => ({ pos: q.pos, label: t(`ui.world.surface.pads.${q.id}`), here: sup.landedPad === q.id })),
           marks,
         }),
+      compile: (scene) => this.renderer.compileAsync(scene, this.camera),
     });
     this.locks = new Locks(
       {

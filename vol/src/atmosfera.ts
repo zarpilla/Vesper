@@ -18,7 +18,7 @@ import { steer } from './ships';
 import { t } from './text';
 import type { So } from './so';
 import { Effects, Weapons } from './combat';
-import { Surface, SURFACE_PLANETS, type Pad } from './superficie';
+import { Surface, SURFACE_PLANETS, TerrainPrep, type Pad } from './superficie';
 import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
 import type { World } from './world';
 import { glowSprite } from './world';
@@ -30,6 +30,10 @@ const CLOUDS = PARAMS.get('clouds') !== '0';
 /** On es baixa per defecte (i amb `?surface=` sense un planeta que en tingui: `lluna-tebia`, d'abans). */
 const FIRST = TEST_SURFACE && SURFACE_PLANETS.includes(TEST_SURFACE) ? TEST_SURFACE : 'tebia';
 const ENTRY_S = 2.6;
+/** Si el terreny de la superfície (`TerrainPrep`) encara no és fet en acabar l'entrada, com a molt quants segons més s'espera. */
+const TERRAIN_WAIT_S = 6;
+/** Com a molt, quant s'espera amb la pantalla blanca que els shaders de la superfície estiguin compilats. */
+const COMPILE_MAX_MS = 4000;
 const EXIT_S = 1.2;
 
 export interface AtmosphereHost {
@@ -80,6 +84,8 @@ export interface AtmosphereHost {
   closed(tried: boolean): string | null;
   /** El mapa de la superfície (Tab), si és obert: el dibuixa amb les marques del visor. */
   surfaceMap(sup: Surface, marks: { pos: THREE.Vector3; label: string; cls: string }[]): void;
+  /** Compila en paral·lel els shaders d'una escena; es resol quan ja es poden fer servir sense esperar. */
+  compile(scene: THREE.Scene): Promise<unknown>;
 }
 
 export class Atmosphere {
@@ -100,6 +106,13 @@ export class Atmosphere {
   private readonly plasma: THREE.Sprite;
   /** El planeta d'on s'és més a prop (dels que tenen superfície): on es baixa. */
   private current = FIRST;
+  /** El terreny que el worker fa per endavant, des que surt l'avís per entrar (vegeu `TerrainPrep`). */
+  private prep: TerrainPrep | null = null;
+  /**
+   * Acabat d'arribar, es compilen els shaders de la superfície (amb la nau, que a l'escena nova en fa servir d'altres):
+   * mentrestant la pantalla es queda blanca i no passa res. Si no, s'encallaria en començar a veure-s'hi.
+   */
+  private compiling = false;
 
   constructor(private readonly h: AtmosphereHost) {
     // El vel: el plasma a la vora i el blanc dels núvols (entre el 3D i el HUD).
@@ -194,6 +207,7 @@ export class Atmosphere {
         this.warning = closed;
         return false;
       }
+      this.prepare();
       if (active) {
         this.state = 'entering';
         this.t = 0;
@@ -207,6 +221,7 @@ export class Atmosphere {
     }
     if (this.state !== 'entering') return false;
     const pl = this.moon;
+    this.prepare();
     this.t += dt;
     const k = this.t / ENTRY_S;
     steer(p, pl.pos);
@@ -226,8 +241,18 @@ export class Atmosphere {
     this.plasma.scale.setScalar(8 + 30 * plasma);
     this.h.shakeIt(0.25 * plasma);
     this.warning = t('ui.world.atmosphere.entering');
-    if (this.t >= ENTRY_S) this.enter();
+    // (amb el blanc ja posat, s'espera el terreny, si no és fet: vegeu `prepare`)
+    if (this.t >= ENTRY_S && (!this.prep || this.prep.done || this.t >= ENTRY_S + TERRAIN_WAIT_S)) this.enter();
     return true;
+  }
+
+  /**
+   * El terreny de la superfície on es pot baixar, fet per endavant en un altre fil (si no és la que ja hi ha): des que
+   * surt l'avís per entrar, perquè hi hagi temps. Si se'n va sense entrar, no passa res (el de l'altra lluna es llença).
+   */
+  private prepare() {
+    if (this.sup?.planet === this.current || this.prep?.planet === this.current) return;
+    this.prep = new TerrainPrep(this.current, this.h.weather() ?? CLOUDS);
   }
 
   /** A la superfície: es canvia d'escena (la nau hi passa) i s'arriba per sobre dels núvols. */
@@ -242,6 +267,8 @@ export class Atmosphere {
       this.sup = null;
       this.weapons = this.fx = null;
     }
+    // (el terreny és el del worker, si ja l'ha fet: vegeu `prepare`)
+    this.prep = null;
     this.sup ??= new Surface(this.current, clouds);
     if (this.sup.clouds !== clouds) this.sup.setWeather(clouds);
     if (this.h.towerFallen() && !this.sup.towerDown) this.sup.knockDown();
@@ -252,6 +279,9 @@ export class Atmosphere {
     this.sup.scene.add(p.obj);
     this.sup.arrival = this.h.arrival();
     this.sup.enter(p);
+    this.compiling = true;
+    const ready = () => (this.compiling = false);
+    void Promise.race([this.h.compile(this.sup.scene), new Promise((r) => setTimeout(r, COMPILE_MAX_MS))]).then(ready, ready);
     this.plasma.visible = false;
     this.state = 'inside';
     this.t = 0;
@@ -270,6 +300,8 @@ export class Atmosphere {
     const p = this.h.player;
     this.current = planet;
     this.enter();
+    // (l'hangar ja ho tapa: els shaders es compilen quan es pinta, a sota)
+    this.compiling = false;
     this.sup!.placeOnPad(p);
     this.targetOutside = 0;
     this.t = 2;
@@ -302,6 +334,10 @@ export class Atmosphere {
 
   /** Un pas a la superfície, sencer (també el dibuix). */
   step(dt: number, f: Frame, now: number, renderer: Painter | null) {
+    if (this.compiling) {
+      this.paint(0, 1);
+      return;
+    }
     const sup = this.sup!, p = this.h.player, cam = this.h.camera;
     this.t += dt;
     if (p.alive) Object.assign(p.controls, { pitch: f.pitch, yaw: f.yaw, roll: f.roll, throttle: f.throttle, boost: f.boost, fire: false });
