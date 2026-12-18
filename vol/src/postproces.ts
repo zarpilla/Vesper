@@ -306,6 +306,8 @@ export class PostProces implements Painter {
   );
 
   private readonly dirt = dirtTexture();
+  /** Ja s'han fet un cop els passos del Sol (vegeu `render`). */
+  private sunReady = false;
 
   private readonly final = pass(
     `uniform sampler2D tex; uniform sampler2D ao; uniform sampler2D glow; uniform float uAo; uniform float uGlow; uniform float uGlowCap; uniform float uContrast; uniform float uVignette; uniform float uOverlay; varying vec2 vUv; ${LIN}
@@ -461,6 +463,13 @@ export class PostProces implements Painter {
     const auto = r.autoClear;
     r.autoClear = false;
     const sun = this.sunOnScreen(scene, cam);
+    // (el primer cop, al menú, els passos del Sol es fan encara que no es vegi: si no, es compilarien en ple vol)
+    if (!this.sunReady && !this.overlay) {
+      this.sunReady = true;
+      this.paintMask(this.mask);
+      this.paintMask(this.maskMul);
+      this.paintRays();
+    }
     // (el cel abans de la cabina, que neteja la profunditat: amb la del món s'hi veuen les llunes i les estacions)
     if (sun) this.paintMask(this.mask);
     // (la cabina es pinta a sobre, amb la profunditat neta: els racons que es veuen després són els seus)

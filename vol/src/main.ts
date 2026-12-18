@@ -55,6 +55,7 @@ import { RAY_MACHINE_DMG, RayScanner, type RayCand } from './raig';
 import { addTexts, applyStaticText, character, has, setStoryOver, keepLang, LANG, LANGS, langName, missionKey, radioLine, radioWho, setLang, t } from './text';
 import { CRUISE, CutterBrain, EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, showCargo, objectModel, wreckModel, GUARD_CLASSES } from './ships';
 import type { BrainCtx, GuardClass, Kind, Ship } from './ships';
+import { drawUnseen, onePerShader } from './primer-dibuix';
 import { World, fadeNearBeam, glowSprite, spaceEnvironment, sphereSeg, SUN_DIR, type Solid } from './world';
 import { Cockpit } from './cabina';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
@@ -545,6 +546,8 @@ class Game {
   /** Les textures que encara s'han de pujar a la GPU, i si ja s'han compilat els shaders del món (vegeu `warmUp`). */
   private warmTex: THREE.Texture[] = [];
   private warmState: 'menu' | null = null;
+  /** Les peces que s'han de dibuixar un cop al menú, una per shader. */
+  private warmDraw: THREE.Object3D[] = [];
   private cruiseWarning: { text: string; until: number } | null = null;
   private lastThrottle = 0.6;
 
@@ -761,6 +764,7 @@ class Game {
    * alhora; si se surt del menú abans d'hora, les que falten es pugen a la pausa o amb l'hangar obert), i es compilen
    * en paral·lel els shaders de tot el món, també del que no es veu des del menú (si no, es compilen quan surt el que
    * els fa servir). Volant no: compilar-ho tot de cop encallaria més que anar-ho fent.
+   * Un cop compilats, al menú se'n dibuixa un per fotograma (vegeu primer-dibuix.ts).
    */
   private warmUp() {
     if (this.warmTex.length && (this.state === 'menu' || this.state === 'pause' || this.hangar.isOpen)) this.renderer.initTexture(this.warmTex.shift()!);
@@ -768,7 +772,10 @@ class Game {
     this.warmState = 'menu';
     // (amb tots els models: si encara es carreguen, ho fa `completeWorld`)
     if (!this.rest) this.makeFound();
-    void this.renderer.compileAsync(this.world.scene, this.camera).catch(() => {});
+    void this.renderer
+      .compileAsync(this.world.scene, this.camera)
+      .then(() => (this.warmDraw = onePerShader(this.renderer, this.world.scene)))
+      .catch(() => {});
   }
 
   /** Els fars del món lliure, al món (les roques on xocar-hi, la plataforma). */
@@ -3257,7 +3264,11 @@ class Game {
       this.camera.lookAt(0, 20, 0);
       this.world.update(dt, this.menuT, this.camera);
       this.post.mood = {};
-      if (this.draw) this.post.render(this.world.scene, this.camera);
+      if (this.draw) {
+        const first = this.warmDraw.shift(), undo = first && drawUnseen(this.world.scene, first);
+        this.post.render(this.world.scene, this.camera);
+        undo?.();
+      }
       return;
     }
     if (this.state === 'presentation' && this.pres) {
