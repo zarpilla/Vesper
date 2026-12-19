@@ -47,6 +47,7 @@ import type { Conversation, State } from './converses';
 import type { Medal } from './partida';
 import { draft } from './esborranys';
 import { mmss } from './hangar';
+import { nomHistoria, obreHistoria } from './historia';
 import { flight, paintFlight, showControlsFor } from './vol-mode';
 import type { FlightMode } from './vol-mode';
 import { Atmosphere, TEST_SURFACE } from './atmosfera';
@@ -2731,6 +2732,9 @@ class Game {
       pantallaCompleta();
       this.start();
     });
+    // «Història»: el món de Vesper, joc per joc.
+    $('historiamenu').textContent = nomHistoria(LANG);
+    $('historiamenu').addEventListener('click', () => obreHistoria(LANG, () => $('historiamenu').focus({ preventScroll: true })));
     // Tornar a mirar la intro, des del menú (i en acabar, al menú).
     $('introvoice').addEventListener('click', () => {
       $('menu').classList.add('hidden');

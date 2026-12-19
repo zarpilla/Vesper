@@ -755,3 +755,21 @@ body.presenting #hud, body.presenting #radio { visibility: hidden; }
 .hgtraderow .hgbtn.small { padding: 2px 10px; font-size: 14px; }
 .hgmission p.hgbalance { font-weight: 700; color: var(--light); }
 .hgmission p.hgbalance.pay { color: var(--warm); }
+/* «Història», al menú (historia.ts): una columna per llegir, amb el botó de tornar sempre a la vista. */
+#historia { position: fixed; inset: 0; z-index: 70; background: rgba(7, 5, 26, 0.97); overflow-y: auto; touch-action: pan-y;
+  padding: 0 max(6vw, env(safe-area-inset-right)) 12vh max(6vw, env(safe-area-inset-left)); font-size: clamp(16px, 2.3vh, 21px); line-height: 1.55; }
+#historia header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 1em;
+  padding: max(3vh, 12px) 0 max(3vh, 18px); background: linear-gradient(#07051a 75%, rgba(7, 5, 26, 0)); }
+#historia h2 { margin: 0; font: 700 clamp(28px, 5.5vh, 50px)/1.1 var(--display); color: var(--ink); }
+#historia button { background: none; color: var(--light); border: 1px solid var(--line); border-radius: 8px; padding: 6px 18px; min-height: 40px; font: 700 18px var(--display); cursor: pointer; }
+#historia > div { max-width: 64ch; }
+#historia h3 { margin: 1.7em 0 0.3em; font: 700 1.4em/1.2 var(--display); color: var(--light); }
+#historia h3 small { margin-left: 0.4em; font-size: 0.7em; font-weight: 600; color: var(--muted); }
+#historia p { margin: 0 0 0.7em; text-wrap: pretty; }
+#historia a { color: var(--warm); font-weight: 600; }
+#historia button:is(:hover, :focus-visible) { background: var(--light); color: #0d0a1d; outline: none; }
+#historia a:is(:hover, :focus-visible) { color: #fff; outline: none; }
+/* (a la portada neta, «Comença» sol en una fila, els enllaços a sota i «Història», l'última) */
+#menu.fresh #menubuttons .go { order: -1; }
+#menu.fresh #menubuttons::before { content: ''; flex-basis: 100%; }
+#menu.fresh #historiamenu { order: 1; }
