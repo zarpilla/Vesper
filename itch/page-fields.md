@@ -12,7 +12,7 @@ Fes-lo sempre des de `main`, que és el que hi ha publicat a la web: el ZIP es f
 | Short description | The air belongs to Kessel. The rain is next. A free 3D space game where you never shoot first. |
 | Classification | Games |
 | Kind of project | HTML |
-| Release status | Released (Season 1 is complete; more seasons will follow) |
+| Release status | Released (Seasons 1 and 2 are complete; more seasons will follow) |
 | Pricing | $0 or donate |
 | Suggested donation | $3 |
 | Uploads | `vesper-itch.zip`, ticked "This file will be played in the browser" |
@@ -37,6 +37,10 @@ Donation message: It's free. The air should be too.
 Launch post title: Vesper is out: the air belongs to Kessel, the rain is next
 
 Launch post: devlog-launch.html, with devlog-cover.png.
+
+Season 2 post title: Season 2 is here: the road belongs to Kessel too
+
+Season 2 post: devlog-season-2.html, with devlog-cover.png.
 
 ## Abans de publicar
 
