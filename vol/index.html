@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<script>
+/* Dins d'un marc d'un altre web (itch.io), si el navegador bloqueja les galetes de tercers, només llegir localStorage ja fa petar el joc. Llavors es desa a la memòria: es juga igual, però la partida es perd en tancar. */
+for (const k of ['localStorage', 'sessionStorage']) try { window[k].length; } catch { const m = new Map(); Object.defineProperty(window, k, { configurable: true, value: { getItem: (c) => m.get(c) ?? null, setItem: (c, v) => void m.set(c, String(v)), removeItem: (c) => void m.delete(c) } }); }
+</script>
   <title data-t="ui.page.title">Vesper · malaherbasoft.cat</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
