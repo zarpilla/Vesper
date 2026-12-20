@@ -6,7 +6,7 @@ import textos from '../../game/mon.json';
 
 type Part = { titol: string; joc?: string; text: string[] };
 /** Els jocs que ja es poden jugar des de la web. (L'Orbital Aqua, quan s'hi enllaci: vegeu jocs.ts del web.) */
-const OBERTS = ['aigua-verne', 'resclosa-90', 'vesper'];
+const OBERTS = ['aigua-verne', 'cota-90', 'vesper'];
 const JOC = 'vesper';
 
 /** El nom del botó del menú. */

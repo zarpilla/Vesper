@@ -1,6 +1,6 @@
 # El cànon de mides de l'univers Vesper
 
-Les mides de les persones, les naus i les estacions, perquè tots els jocs de l'univers (Aigua Verne, Vesper, Resclosa 90,
+Les mides de les persones, les naus i les estacions, perquè tots els jocs de l'univers (Aigua Verne, Vesper, Cota 90,
 Orbital Aqua, Tèbia) diguin el mateix quan un objecte surt a més d'un joc.
 
 **La referència és Vesper**, en metres. Vesper ha de seguir l'aerodinàmica i les proporcions de les naus espacials de debò:
@@ -16,7 +16,7 @@ d'1,7 m al costat. Les mides surten dels models tal com es veuen al joc.
 |---|---|---|---|
 | **Vesper** | metre | 1,7 m | la referència |
 | Tèbia | metre | 1,62 m (la Bruna) | igual que Vesper |
-| Resclosa 90 | casella | 0,93 caselles | 1 casella ≈ 1,83 m |
+| Cota 90 | casella | 0,93 caselles | 1 casella ≈ 1,83 m |
 | Orbital Aqua | casella | 0,93 caselles (la mateixa persona que la 90) | 1 casella ≈ 1,83 m |
 | Aigua Verne | píxel del fons HD | 83 px | 1 m ≈ 49 px, però vegeu «L'excepció» |
 
@@ -105,7 +105,7 @@ La Cantimplora, a l'esquerra, fa de referència: aquí, una persona no es veuria
   sobre (la Bessona, de 9,7 m, hi cap bé). Per dins té lloc de sobres per als dos pisos que es veuen a Aigua Verne.
 - **A Aigua Verne** fa 5,6 persones de llarg (≈ 9,5 m) i 2,2 persones de panxa. Per dins té un pont, una bodega i
   passadissos en dos pisos: és impossible, i és la gràcia.
-- **A Resclosa 90** (la portada) fa servir el model de Vesper, però amb la mida d'Aigua Verne: 9,5 m, 5,6 persones.
+- **A Cota 90** (la portada) fa servir el model de Vesper, però amb la mida d'Aigua Verne: 9,5 m, 5,6 persones.
 
 ### L'excepció d'Aigua Verne
 
@@ -135,11 +135,11 @@ dins d'un vaixell. Les mides d'Aigua Verne no compten per al cànon, ni quan un 
 | Joc | Què | Mida al joc | Mida al cànon | Per què |
 |---|---|---|---|---|
 | Aigua Verne | La Cantimplora | ≈ 9,5 m | 40 m | Humor: petita per fora, enorme per dins |
-| Resclosa 90 | La Cantimplora (portada) | 9,5 m (5,6 persones) | 40 m (≈ 22 caselles) | Per ara, com Aigua Verne; per decidir |
+| Cota 90 | La Cantimplora (portada) | 9,5 m (5,6 persones) | 40 m (≈ 22 caselles) | Per ara, com Aigua Verne; per decidir |
 
 ## Per decidir
 
-- **La Cantimplora a Resclosa 90:** a mida de cànon faria unes 22 caselles de llarg i 10 d'alt, més ampla que el moll de
+- **La Cantimplora a Cota 90:** a mida de cànon faria unes 22 caselles de llarg i 10 d'alt, més ampla que el moll de
   la portada. Es deixa com Aigua Verne o es fa a escala (i es mou la càmera)?
 - **La Draga:** el model fa 529 m, però l'script diu «480 d'eslora» (`models/blender/draga.py`). Quina és la bona?
 - **Les naus de Vesper que no quadren amb les regles:** de moment, cap canvi als models. Si n'hi ha cap, apuntar-la en
