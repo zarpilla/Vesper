@@ -13,12 +13,12 @@
         "Durant quaranta anys, Verne S.A. ha comprat drets d'aigua amb lletra petita: un pou a canvi d'un tractor, un port a canvi d'un deute. Ara puja l'aigua a uns dipòsits en òrbita i la torna a vendre gota a gota. Tota no, que el preu baixaria.",
         "L'Iri és pilot i la Vet, enginyera. Són germanes i no volen salvar ningú: volen el pou de la granja del pare."
       ] },
-      { "joc": "cota-90", "titol": "Cota 90", "text": [
-        "Kessel S.A. ha après l'ofici. Té una presa amb un poble sencer a sota i jura que l'embassament és buit: com menys aigua sembla que hi ha, més cara es ven. L'Iri i la Vet hi entren a endur-se uns plànols, una per cada costat."
-      ] },
       { "joc": "vesper", "titol": "Vesper", "text": [
         "Quatre anys després d'Aigua Verne. «L'aigua ja és el passat», diu la Kessel. «L'aire és el futur.» La Draga, una nau de mig quilòmetre, xucla l'aire de les llunes, se'n queda l'aigua i llença la resta. Allà ja no plou.",
         "Després de l'aire, la Kessel vol el camí: compra les rutes entre planetes i hi posa peatges. L'Iri i la Vet ara volen amb la Confraria dels Fars, que arregla naus amb el que pot."
+      ] },
+      { "joc": "cota-90", "titol": "Cota 90", "text": [
+        "Kessel S.A. ha après l'ofici. Té una presa amb un poble sencer a sota i jura que l'embassament és buit: com menys aigua sembla que hi ha, més cara es ven. L'Iri i la Vet hi entren a endur-se uns plànols, una per cada costat."
       ] },
       { "joc": "orbital-aqua", "titol": "Orbital Aqua", "text": [
         "Del mar d'Aqua en queda la sal. En òrbita hi ha una estació de la Kessel, vella i buida, segons la Kessel. L'Iri i la Vet hi pugen a comprovar-ho."
@@ -47,12 +47,12 @@
         "For forty years, Verne Corp. has been buying up water rights in small print: a well in exchange for a tractor, a port in exchange for a debt. Now it pumps the water up to tanks in orbit and sells it back drop by drop. Not all of it, or the price would fall.",
         "Iri is a pilot and Vet an engineer. They're sisters, and they don't want to save anyone: they want the well on their dad's farm."
       ] },
-      { "joc": "cota-90", "titol": "Cota 90", "text": [
-        "Kessel Corp. has learned the trade. They own a dam with a whole village underneath, and swear the reservoir is empty: the less water there seems to be, the more it sells for. Iri and Vet go in to take some plans, one from each side."
-      ] },
       { "joc": "vesper", "titol": "Vesper", "text": [
         "Four years after Verne Water. “Water is the past,” says Kessel. “Air is the future.” The Dredge, a ship half a kilometre long, sucks the air off the moons, keeps the water and throws away the rest. It doesn't rain there any more.",
         "After the air, Kessel wants the road: they buy the routes between planets and set up tolls. Iri and Vet now fly with the Lighthouse Guild, which fixes ships with whatever it can find."
+      ] },
+      { "joc": "cota-90", "titol": "Cota 90", "text": [
+        "Kessel Corp. has learned the trade. They own a dam with a whole village underneath, and swear the reservoir is empty: the less water there seems to be, the more it sells for. Iri and Vet go in to take some plans, one from each side."
       ] },
       { "joc": "orbital-aqua", "titol": "Orbital Aqua", "text": [
         "All that's left of Aqua's sea is the salt. In orbit there's a Kessel station, old and empty, according to Kessel. Iri and Vet go up to check."
