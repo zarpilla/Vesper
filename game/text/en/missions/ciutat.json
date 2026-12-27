@@ -1,0 +1,63 @@
+{
+  "title": "From Further Down",
+  "tagline": "Someone said “come”. Here we are.",
+  "summary": "The signal from Helix is coming from a Kessel city in orbit, with pools on the rooftops and, under the deck, whole neighbourhoods in the dark. Go in along the avenue, follow the water down and find out who shut it off.",
+  "objectives": {
+    "arrive": "Approach the city, towards the avenue",
+    "avenue": "Fly in along the avenue, under the bridges, to the pool",
+    "pool": "Stop above the pool while Vet reads the meter",
+    "pipe": "Follow the pipe: down the Well and along the streets below",
+    "search": "Find the stopcock with the scanner, in the streets below. Don't be seen",
+    "decide": "Decide how much water you let through",
+    "open-all": "Open the stopcock all the way (stay close)",
+    "open-half": "Open the stopcock half a turn, slowly (stay close)",
+    "out-all": "Lose the guards in the streets and land on the lower dock, at the far end of the avenue",
+    "out-half": "Land on the lower dock, at the far end of the avenue",
+    "talk-all": "Listen to the people below",
+    "talk-half": "Listen to the people below"
+  },
+  "actions": {
+    "pool": "Vet is reading the meter",
+    "open-all": "Vet is opening the stopcock",
+    "open-half": "Vet is opening the stopcock, slowly"
+  },
+  "choices": {
+    "decide": {
+      "question": "How much water do you let through?",
+      "options": [
+        "All of it: let the pools up there run dry",
+        "Half a turn: let a little through, so they don't notice"
+      ]
+    }
+  },
+  "radio": {
+    "iri-ci-call": "{callsign}, the voice is back. Always at the same time, always from the same place: Helix orbit. Let's go and see who it is.",
+    "iri-ci-hello": "This is where the voice came from. “Come,” it said. It didn't say it was this big.",
+    "vet-ci-hello": "Look at all those lights, {callsign}. Now I know where Tèbia's rain ends up.",
+    "helix-ci-enter": "…this is Helix. We can see you. Come in along the avenue, as if you were going up top. Nobody there looks twice at a passing ship.",
+    "iri-ci-rich": "Every window lit. And not one person looking out.",
+    "vet-ci-pool": "A pool on a rooftop. Not for drinking, not for watering: for show. Stop above it and I'll read the meter.",
+    "vet-ci-meter": "Ten times more water goes in than they use. The rest should be going down that pipe.",
+    "iri-ci-down": "Should be. Follow it. Down the Well.",
+    "iri-ci-below": "Count the windows now. Up top, all of them. Down here, the ones you can count.",
+    "helix-ci-hours": "We get water two hours a day. And the light comes with the water: the turbines are in the pipe.",
+    "vet-ci-cut": "It's already empty here. That's no breakdown: there's a stopcock shut, in one of these streets. Look for it with the scanner.",
+    "vet-ci-scan": "Go between the houses, not around the outside. The lanterns pass underneath everything, and the walls block the light.",
+    "helix-ci-hint": "It's on the other side of the avenue, on the corner where the oldest modules meet.",
+    "vet-ci-valve": "There it is. A stopcock, with Kessel's seal on it. Eight turns to open.",
+    "helix-ci-ask": "If you open it all the way, they'll notice up top straight away. If it's only half a turn, maybe not. But it won't reach everyone.",
+    "vet-ci-all": "All the way open! Look at the windows: they're lighting up, floor by floor, all the way down.",
+    "kessel-ci-alarm": "Pressure loss on the rooftops. Repeat: the pools are draining. Patrols to the lower valve.",
+    "iri-ci-run": "They're coming up behind. Lose them in the streets and get to the lower dock, at the far end.",
+    "vet-ci-half": "Half a turn, and not a sound. The first floors have light already.",
+    "kessel-ci-calm": "Rooftops: pressure's down a little. Within limits. No need to send anyone.",
+    "helix-ci-all-1": "There's water coming out of every tap. Everyone's out on the landings with buckets and pots. Some of them have never seen it before.",
+    "iri-ci-all": "Kessel will come and shut it.",
+    "helix-ci-all-2": "Let them come. Until today we didn't know where the stopcock was. Now everyone does.",
+    "helix-ci-half-1": "The water's reaching the first floors. Not the ones further down, not yet.",
+    "vet-ci-half-end": "To keep things quiet, there's always someone who has to wait.",
+    "helix-ci-half-2": "The people higher up are already carrying buckets down. We know how to wait. We know how to share, too.",
+    "iri-ci-seen": "They've seen you! Get in between the houses until they leave, then try again.",
+    "helix-ci-fill": "Don't go yet: we'll fill your tank. It's the first time we've had any to give."
+  }
+}

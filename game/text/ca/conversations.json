@@ -447,5 +447,17 @@
         ]
       }
     ]
+  },
+  "city-all": {
+    "lines": [
+      "La Kessel ha posat una clau nova, allà baix. Amb dos segells.",
+      "I ja l'han tornada a obrir. Diuen que els segells fan de bon arrencar."
+    ]
+  },
+  "city-half": {
+    "lines": [
+      "Mitja volta, i a dalt ningú no se n'ha queixat.",
+      "A sota, cada nit algú surt al carrer i la gira un dit més. Diuen que no tenen pressa."
+    ]
   }
 }

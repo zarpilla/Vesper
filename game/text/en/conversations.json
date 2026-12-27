@@ -447,5 +447,17 @@
         ]
       }
     ]
+  },
+  "city-all": {
+    "lines": [
+      "Kessel's fitted a new stopcock down there. With two seals.",
+      "And they've already opened it again. They say the seals come off easily."
+    ]
+  },
+  "city-half": {
+    "lines": [
+      "Half a turn, and nobody up top has complained.",
+      "Down below, every night someone goes out and turns it another finger's width. They say they're in no hurry."
+    ]
   }
 }

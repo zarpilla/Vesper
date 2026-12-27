@@ -1,0 +1,359 @@
+{
+  "id": "ciutat",
+  "season": "toll",
+  "number": 24,
+  "type": "story",
+  "station": "fira",
+  "family": "people",
+  "meet": "ciutat-far",
+  "call": [
+    "iri-ci-call"
+  ],
+  "difficulty": 3,
+  "endsHere": true,
+  "presentation": {
+    "place": "ciutat",
+    "size": 2200
+  },
+  "start": {
+    "place": "ciutat-far",
+    "facing": "ciutat",
+    "radio": [
+      "iri-ci-hello",
+      "vet-ci-hello"
+    ],
+    "effects": [
+      {
+        "setState": {
+          "cityWater": "dry"
+        }
+      }
+    ]
+  },
+  "key": [
+    "vet-ci-pool",
+    "iri-ci-down",
+    "vet-ci-cut",
+    "vet-ci-scan",
+    "vet-ci-valve",
+    "helix-ci-ask",
+    "iri-ci-run"
+  ],
+  "ship": {
+    "level": 1,
+    "maxSize": "small"
+  },
+  "slots": [
+    {
+      "role": "pilot",
+      "bot": null
+    }
+  ],
+  "respawn": "ciutat-near",
+  "phases": [
+    {
+      "id": "arrive",
+      "doneWhen": {
+        "zone": "ciutat-near",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "helix-ci-enter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avenue",
+      "rings": "ciutat-run",
+      "during": [
+        {
+          "when": {
+            "rings": "ciutat-run",
+            "atLeast": 3
+          },
+          "radio": [
+            "iri-ci-rich"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "rings": "ciutat-run"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-ci-pool"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pool",
+      "action": "meter",
+      "respawn": "ciutat-near",
+      "doneWhen": {
+        "measure": "ciutat-pool",
+        "seconds": 6
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-ci-meter",
+            "iri-ci-down"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pipe",
+      "rings": "ciutat-pipe",
+      "respawn": "ciutat-near",
+      "during": [
+        {
+          "when": {
+            "rings": "ciutat-pipe",
+            "atLeast": 4
+          },
+          "radio": [
+            "iri-ci-below"
+          ],
+          "once": true
+        },
+        {
+          "when": {
+            "rings": "ciutat-pipe",
+            "atLeast": 6
+          },
+          "radio": [
+            "helix-ci-hours"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "rings": "ciutat-pipe"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-ci-cut"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "scan": "ciutat-valve",
+      "respawn": "ciutat-near",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "ciutat-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "during": [
+        {
+          "at": 12,
+          "radio": [
+            "vet-ci-scan"
+          ],
+          "once": true
+        },
+        {
+          "at": 45,
+          "radio": [
+            "helix-ci-hint"
+          ],
+          "once": true
+        }
+      ],
+      "doneWhen": {
+        "zone": "ciutat-valve",
+        "who": "player"
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "vet-ci-valve",
+            "helix-ci-ask"
+          ]
+        }
+      ],
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "iri-ci-seen"
+        ],
+        "backTo": "search"
+      }
+    },
+    {
+      "id": "decide",
+      "respawn": "ciutat-near",
+      "choice": {
+        "options": [
+          {
+            "goTo": "open-all"
+          },
+          {
+            "goTo": "open-half"
+          }
+        ]
+      }
+    },
+    {
+      "id": "open-all",
+      "action": "valve",
+      "respawn": "ciutat-near",
+      "doneWhen": {
+        "measure": "ciutat-valve",
+        "seconds": 5
+      },
+      "onEnd": [
+        {
+          "setState": {
+            "cityWater": "all"
+          }
+        },
+        {
+          "radio": [
+            "vet-ci-all",
+            "kessel-ci-alarm",
+            "iri-ci-run"
+          ]
+        }
+      ],
+      "next": "out-all"
+    },
+    {
+      "id": "open-half",
+      "action": "valve",
+      "respawn": "ciutat-near",
+      "waves": [
+        {
+          "at": 0,
+          "ships": {
+            "guard": 2
+          },
+          "from": "ciutat-guards",
+          "attitude": "patrol"
+        }
+      ],
+      "doneWhen": {
+        "measure": "ciutat-valve",
+        "seconds": 10
+      },
+      "onEnd": [
+        {
+          "setState": {
+            "cityWater": "half"
+          }
+        },
+        {
+          "radio": [
+            "vet-ci-half",
+            "kessel-ci-calm"
+          ]
+        }
+      ],
+      "next": "out-half",
+      "failWhen": {
+        "alarm": true
+      },
+      "onFail": {
+        "radio": [
+          "iri-ci-seen"
+        ],
+        "backTo": "open-half"
+      }
+    },
+    {
+      "id": "out-all",
+      "respawn": "ciutat-near",
+      "waves": [
+        {
+          "at": 6,
+          "ships": {
+            "guard": 2
+          },
+          "from": "ciutat-gate",
+          "attitude": "attack"
+        }
+      ],
+      "doneWhen": {
+        "all": [
+          {
+            "land": "ciutat-pad1",
+            "speed": 6
+          },
+          {
+            "hidden": 4
+          }
+        ]
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "helix-ci-all-1",
+            "iri-ci-all",
+            "helix-ci-all-2",
+            "helix-ci-fill"
+          ]
+        }
+      ],
+      "next": "talk-all"
+    },
+    {
+      "id": "talk-all",
+      "respawn": "ciutat-near",
+      "doneWhen": {
+        "radioQuiet": true
+      },
+      "end": true
+    },
+    {
+      "id": "out-half",
+      "respawn": "ciutat-near",
+      "doneWhen": {
+        "land": "ciutat-pad1",
+        "speed": 6
+      },
+      "onEnd": [
+        {
+          "radio": [
+            "helix-ci-half-1",
+            "vet-ci-half-end",
+            "helix-ci-half-2",
+            "helix-ci-fill"
+          ]
+        }
+      ],
+      "next": "talk-half"
+    },
+    {
+      "id": "talk-half",
+      "respawn": "ciutat-near",
+      "doneWhen": {
+        "radioQuiet": true
+      },
+      "end": true
+    }
+  ],
+  "onEnd": [
+    {
+      "give": {
+        "merit": 8
+      }
+    }
+  ]
+}

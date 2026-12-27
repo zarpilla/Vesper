@@ -76,8 +76,6 @@ interface ModelJ {
   places?: Record<string, { along: number; up?: number; radius: number }>;
   /** No hi és fins que s'ha fet aquesta missió (els llocs de la temporada 2, a la 1): vegeu `World.openPlaces`. */
   after?: string;
-  /** Només hi és si es prova aquesta missió (`?mission=<id>`): els llocs que encara no són del joc. */
-  test?: string;
 }
 
 /**
@@ -1548,7 +1546,6 @@ export class World {
 
   /** Un model del JSON: el far, una estació, la Draga o la drassana (cadascun posa els seus llocs). */
   private model(mj: ModelJ) {
-    if (mj.test && mj.test !== new URLSearchParams(location.search).get('mission')) return;
     const pos = this.resolve(mj);
     if (mj.type === 'beacon') {
       const far = new Far(mj.id, pos, mj.size ?? 70);
@@ -1586,7 +1583,7 @@ export class World {
       Object.assign(this.pads, b.pads);
       this.bigPlace(mj, new Solid(mj.type === 'toll' ? 'toll' : mj.id, b.group), b.group, 450);
     } else if (mj.type === 'city') {
-      // (la prova de l'estació-ciutat, en caixes grises: vegeu ciutat.ts)
+      // (l'estació-ciutat d'Hèlix: vegeu ciutat.ts)
       const b = buildCity(mj.id, pos);
       this.scene.add(b.group);
       Object.assign(this.places, b.places);
@@ -1596,9 +1593,13 @@ export class World {
         this.scene.add(route.group);
         this.routes[id] = route;
       }
-      const solid = new Solid(mj.id, b.group);
-      solid.settle();
-      this.bigPlace(mj, solid, b.group, 2200);
+      // (la malla, quan hi hagi de ser: vegeu `openPlaces`)
+      this.cities.push({ after: mj.after, pads: b.pads, make: () => {
+        b.fill();
+        const solid = new Solid(mj.id, b.group);
+        solid.settle();
+        this.bigPlace({ ...mj, after: undefined }, solid, b.group, 2200);
+      } });
     } else if (mj.type === 'graveyard') {
       const avoid = (mj.avoid ?? []).map((a) => ({ pos: this.places[a.place]!.pos, r: a.r }));
       const b = buildGraveyard(mj.id, pos, mj.count ?? 30, mj.spread ?? 900, avoid);
@@ -1611,6 +1612,8 @@ export class World {
   /** Els llocs grossos de la temporada 2: la part de prop, i des de quina missió hi són. */
   private readonly details: { group: THREE.Object3D; centre: THREE.Vector3; radius: number }[] = [];
   private readonly later: { after: string; group: THREE.Object3D; solid: Solid }[] = [];
+  /** La ciutat que encara no s'ha fet: `make` en fa la malla i els xocs. */
+  private readonly cities: { after?: string; pads: World['pads']; make: () => void }[] = [];
   private readonly lampPool: LampPool;
 
   /** Un lloc fet de moltes peces: es fonen (vegeu compacta.ts), i les llumetes i la gent només es dibuixen de prop. */
@@ -1626,6 +1629,14 @@ export class World {
 
   /** Els llocs que encara no hi són (`ModelJ.after`) no es veuen ni s'hi xoca. `done` null: hi són tots (les proves). */
   openPlaces(done: string[] | null) {
+    for (const x of [...this.cities]) {
+      const open = !done || !x.after || done.includes(x.after);
+      // (mentre no hi és, tampoc s'hi aterra)
+      for (const id of Object.keys(x.pads)) if (open) this.pads[id] = x.pads[id]!; else delete this.pads[id];
+      if (!open) continue;
+      this.cities.splice(this.cities.indexOf(x), 1);
+      x.make();
+    }
     for (const x of this.later) {
       const open = !done || done.includes(x.after);
       x.group.visible = open;

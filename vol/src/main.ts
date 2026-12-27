@@ -30,7 +30,7 @@ import { Input } from './input';
 import { Intro, INTRO2, FINAL, FINAL2 } from './intro';
 import { Presentation, type Shot } from './presentacio';
 import { statsFase, statsJuga, statsMissio } from './estadistiques';
-import { burn, burns, capacity, earn, empty, ECONOMY, homeTopUp, hoseFill, orbitFill, paintColor, payOf, refillTo, tankOf, tones, waterOf } from './aigua';
+import { burn, burns, capacity, earn, empty, ECONOMY, fillFree, homeTopUp, hoseFill, orbitFill, paintColor, payOf, refillTo, tankOf, tones, waterOf } from './aigua';
 import { delivered, JOBS, loseJob, syncJobs, today } from './encarrecs';
 import { Hose } from './manega';
 import { Train } from './tren';
@@ -561,6 +561,8 @@ class Game {
     this.renderer.debug.checkShaderErrors = import.meta.env.DEV;
     this.world.scene.environment = spaceEnvironment(this.renderer);
     this.world.scene.environmentIntensity = 0.6;
+    // (els llocs que ja s'han obert, ara que es carrega, i no quan es comença a volar)
+    this.world.openPlaces(TEST ? null : season.done);
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality.spec.pixelRatio));
     this.post = new PostProces(this.renderer);
     this.post.enabled = quality.spec.post;
@@ -1592,6 +1594,8 @@ class Game {
     this.world.setStage(stageDone());
     this.rutes.group.visible = !TEST && season.done.includes(RUTES.from);
     this.world.openPlaces(TEST ? null : season.done);
+    // (quanta aigua has deixat baixar als barris de sota de la ciutat d'Hèlix)
+    this.world.setCityWater(state.cityWater);
     // (els peatges que ja no cobren, a les fosques, i el seu corredor, de color de menta)
     const free = TEST ? [] : this.rutes.corridors.filter((c) => this.tollOff(c));
     setTollsOff(free.map((c) => c.def.toll));
@@ -6649,6 +6653,8 @@ class Game {
       for (const n of season.fleet) delete n.own;
       if (!late && season.progress) delete season.progress[m.id];
       if (!isJob(m)) season.next = m.number + 1;
+      // (una missió que s'acaba lluny de tot: t'hi omplen el dipòsit, que has de poder tornar)
+      if (m.endsHere) fillFree(season, activeShip(season));
       // Les naus que tenia la Kessel tornen (la Confraria les ha recuperat): al Moll 7.
       for (const n of season.fleet.filter((x) => x.at === 'draga')) {
         n.at = 'moll7';

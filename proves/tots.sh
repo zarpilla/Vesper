@@ -8,7 +8,7 @@
 # s'ha perdut a la cua (no la fa fallar; les que ja se sap que passen, amb el motiu, són a avisos-coneguts.json). Una missió que no s'acaba es torna a jugar un cop.
 cd "$(dirname "$0")"
 source ./neteja.sh; neteja
-MISSIONS=${*:-four-years just-in-case canisters sis rovell ferrum-beacon pass draga shipyard maw boxed-air antennas courier tank sting respirators tortoise-air reef-eyes kessel-tower kessel-vault village-water house salt salt-iron graveyard-light convoy shadow big-hull false-bottom barrier clouds belly rorqual free-route}
+MISSIONS=${*:-four-years just-in-case canisters sis rovell ferrum-beacon pass draga shipyard maw boxed-air antennas courier tank sting respirators tortoise-air reef-eyes kessel-tower kessel-vault village-water house salt salt-iron graveyard-light convoy shadow big-hull false-bottom barrier clouds belly rorqual free-route ciutat}
 LOG=${TMPDIR:-/tmp}/vesper-partida${PORT_JOC:+-$PORT_JOC}.log
 if ! curl -s -o /dev/null http://localhost:${PORT_JOC:-5199}/; then
   (cd ../vol && exec npx vite --port ${PORT_JOC:-5199} --strictPort > "${TMPDIR:-/tmp}/vesper-vite.log" 2>&1) &

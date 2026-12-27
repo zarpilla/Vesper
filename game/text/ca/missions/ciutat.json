@@ -1,0 +1,63 @@
+{
+  "title": "Venia de més avall",
+  "tagline": "Algú va dir «veniu». Ja hi som.",
+  "summary": "El senyal d'Hèlix surt d'una ciutat de la Kessel, en òrbita, amb basses als terrats i, sota la planxa, barris sencers a les fosques. Entra per l'avinguda, segueix l'aigua cap avall i troba qui l'ha tancada.",
+  "objectives": {
+    "arrive": "Acosta't a la ciutat, cap a l'avinguda",
+    "avenue": "Entra per l'avinguda, sota els ponts, fins a la bassa",
+    "pool": "Atura't sobre la bassa mentre la Vet mira el comptador",
+    "pipe": "Segueix la canonada: pel Pou, avall, i pels carrers de sota",
+    "search": "Troba la clau de pas amb l'escàner, pels carrers de sota. Que no et vegin",
+    "decide": "Decideix quanta aigua deixes baixar",
+    "open-all": "Obre la clau del tot (queda't a prop)",
+    "open-half": "Obre la clau a mitja volta, a poc a poc (queda't a prop)",
+    "out-all": "Perd les guardes pels carrers i aterra al moll de sota, a l'altra punta de l'avinguda",
+    "out-half": "Aterra al moll de sota, a l'altra punta de l'avinguda",
+    "talk-all": "Escolta què diuen els de sota",
+    "talk-half": "Escolta què diuen els de sota"
+  },
+  "actions": {
+    "pool": "La Vet mira el comptador",
+    "open-all": "La Vet obre la clau",
+    "open-half": "La Vet obre la clau, a poc a poc"
+  },
+  "choices": {
+    "decide": {
+      "question": "Quanta aigua deixes baixar?",
+      "options": [
+        "Tota: que les basses de dalt es buidin",
+        "Mitja volta: que n'arribi una mica i no ho notin"
+      ]
+    }
+  },
+  "radio": {
+    "iri-ci-call": "{callsign}, la veu torna a sonar. Sempre la mateixa hora, sempre des del mateix lloc: a l'òrbita d'Hèlix. Anem a veure qui és.",
+    "iri-ci-hello": "D'aquí venia la veu. «Veniu», deia. No deia que fos tan gran.",
+    "vet-ci-hello": "Mira quantes llums, {callsign}. Ja sé on va a parar la pluja de la Tèbia.",
+    "helix-ci-enter": "…aquí Hèlix. Us veiem. Entreu per l'avinguda, com si anéssiu a dalt. Allà, qui passa volant no el mira ningú.",
+    "iri-ci-rich": "Totes les finestres enceses. I ni una persona que tregui el cap.",
+    "vet-ci-pool": "Una bassa al terrat. Ni per beure ni per regar: per fer bonic. Atura-t'hi a sobre, que miro el comptador.",
+    "vet-ci-meter": "Hi entra deu vegades més aigua de la que gasten. La que sobra hauria de baixar per aquella canonada.",
+    "iri-ci-down": "Hauria. Segueix-la. Pel Pou, avall.",
+    "iri-ci-below": "Compta les finestres, ara. A dalt, totes. A sota, les que pots comptar.",
+    "helix-ci-hours": "Tenim aigua dues hores al dia. I la llum va amb l'aigua: les turbines són a la canonada.",
+    "vet-ci-cut": "Aquí ja va buida. No és cap avaria: hi ha una clau tancada, en algun carrer. Busca-la amb l'escàner.",
+    "vet-ci-scan": "Ves entre les cases, no per fora. Les llanternes passen per sota de tot, i les parets tapen la llum.",
+    "helix-ci-hint": "És a l'altra banda de l'avinguda, on fan cantonada els mòduls més vells.",
+    "vet-ci-valve": "Aquí la tens. Una clau de pas, amb el segell de la Kessel. Fa vuit voltes.",
+    "helix-ci-ask": "Si l'obriu tota, a dalt ho notaran de seguida. Si només és mitja volta, potser no. Però no arribarà a tothom.",
+    "vet-ci-all": "Oberta del tot! Mira les finestres: s'encenen cap avall, pis per pis.",
+    "kessel-ci-alarm": "Pèrdua de pressió als terrats. Repeteixo: les basses es buiden. Patrulles al registre de sota.",
+    "iri-ci-run": "Venen per darrere. Perd-los pels carrers i ves al moll de sota, a l'altra punta.",
+    "vet-ci-half": "Mitja volta, i ni un soroll. Els primers pisos ja tenen llum.",
+    "kessel-ci-calm": "Terrats: la pressió ha baixat una mica. Dins del marge. No cal enviar ningú.",
+    "helix-ci-all-1": "Surt aigua de totes les aixetes. La gent és als replans, amb galledes i olles. N'hi ha que no ho havien vist mai.",
+    "iri-ci-all": "La Kessel vindrà a tancar-la.",
+    "helix-ci-all-2": "Que vingui. Fins avui no sabíem on era la clau. Ara ho sap tothom.",
+    "helix-ci-half-1": "L'aigua arriba als primers pisos. Als de més avall, encara no.",
+    "vet-ci-half-end": "Per no fer soroll, sempre hi ha algú que s'espera.",
+    "helix-ci-half-2": "Els de dalt ja baixen galledes. D'esperar, en sabem. De repartir, també.",
+    "iri-ci-seen": "T'han vist! Fica't entre les cases fins que marxin, i torna-hi.",
+    "helix-ci-fill": "No marxeu encara: us omplim el dipòsit. És el primer cop que en tenim per donar."
+  }
+}

@@ -1,5 +1,5 @@
 /**
- * PROVA: una estació-ciutat de la Kessel. Aquí hi ha on va cada cosa i amb què es xoca; l'acabat és a
+ * L'estació-ciutat de la Kessel, en òrbita d'Hèlix (la missió `ciutat`). Aquí hi ha on va cada cosa i amb què es xoca; l'acabat és a
  * ciutat-art.ts.
  *
  * Un barri sencer (48 illes de cases en una planxa de 950 × 1.280 m) i dos més de lluny, simples, lligats per un eix. El
@@ -40,6 +40,8 @@ const PIPE: [number, number, number][] = [[-240, 54, -16], [-240, 20, -16], [-44
 const VALVE = v(-187, -150, 320);
 /** Els ponts de l'avinguda (y, z i gruix). */
 const BRIDGES = [[165, -500, 14], [150, -330, 20], [205, -330, 9], [170, -170, 14], [120, 190, 16], [190, 330, 12], [150, 540, 20]].map(([y, z, h]) => ({ y: y!, z: z!, h: h! }));
+/** Els molls: el de sota i el de dalt. */
+const LOW = v(78, -120, -400), HIGH = v(78, 96, 400);
 /** La bassa gran, al terrat de l'illa baixa. */
 const POOL = v(-264, 56, -80);
 
@@ -207,21 +209,45 @@ function dock(g: THREE.Group, at: THREE.Vector3, hit: (at: THREE.Vector3, size: 
  * va de -z a +z, i les caixes continuen dretes, com vol `Solid.settle`). Crea els llocs `<id>`, `<id>-far`
  * (on comença la prova), `<id>-near` (davant de l'avinguda), `<id>-pad1` (el moll de sota) i `<id>-pad2` (el de dalt), `<id>-pool`,
  * `<id>-valve`, `<id>-guards` (les patrulles, per sota de tot) i `<id>-gate` (per on entren les que et busquen), i les
- * rutes `<id>-run` i `<id>-pipe`.
+ * rutes `<id>-run` i `<id>-pipe`. La malla i les caixes de xoc es fan a part, amb `fill` (costa prop d'un segon en un mòbil):
+ * només quan la ciutat ja surt a la partida.
  */
-export function buildCity(id: string, pos: THREE.Vector3): Built & { routes: Record<string, THREE.Vector3[]> } {
+export function buildCity(id: string, pos: THREE.Vector3): Built & { routes: Record<string, THREE.Vector3[]>; fill: () => void } {
   const g = new THREE.Group();
   g.position.copy(pos);
   g.rotation.y = Math.PI;
+  g.updateMatrixWorld(true);
+  const w = (p: THREE.Vector3) => p.clone().applyMatrix4(g.matrixWorld);
+  const up = v(0, 1, 0);
+  return {
+    group: g,
+    fill: () => fillCity(g),
+    places: {
+      [id]: { pos: pos.clone(), radius: 700 },
+      [`${id}-far`]: { pos: w(v(400, 350, -2700)), radius: 100 },
+      [`${id}-near`]: { pos: w(v(0, 210, -1050)), radius: 150 },
+      [`${id}-pool`]: { pos: w(POOL.clone().add(v(0, 30, 0))), radius: 36 },
+      [`${id}-valve`]: { pos: w(VALVE), radius: 30 },
+      [`${id}-guards`]: { pos: w(v(0, -470, 0)), radius: 420 },
+      [`${id}-gate`]: { pos: w(v(0, -170, 900)), radius: 60 },
+      [`${id}-pad1`]: { pos: w(LOW).add(v(0, 3.5, 0)), radius: 8 },
+      [`${id}-pad2`]: { pos: w(HIGH).add(v(0, 3.5, 0)), radius: 8 },
+    },
+    pads: { [`${id}-pad1`]: { pos: w(LOW).add(v(0, 3.5, 0)), up }, [`${id}-pad2`]: { pos: w(HIGH).add(v(0, 3.5, 0)), up: up.clone() } },
+    routes: { [`${id}-run`]: RUN.map((p) => w(v(...p))), [`${id}-pipe`]: PIPE_RUN.map((p) => w(v(...p))) },
+  };
+}
+
+/** Les peces de la ciutat, dins del seu grup. */
+function fillCity(g: THREE.Group) {
   const { boxes, solid, towers, neons, pods } = plan();
   const mat = cityMaterial(), poolTop = POOL.clone().add(v(0, 1.5, 0));
   g.add(meshOf(boxes, mat));
-  const low = v(78, -120, -400), high = v(78, 96, 400);
   // (nets: el camí de la canonada, la clau i el moll de sota amb la seva entrada)
-  const keep = [PIPE_RUN.map((p) => v(...p)), [VALVE], [low, v(0, -100, -400), v(0, -110, 0)], [low.clone().add(v(0, 22, 0))]];
-  const below = dressBelow(pods, DECK, WELL, PIPE, keep, low);
+  const keep = [PIPE_RUN.map((p) => v(...p)), [VALVE], [LOW, v(0, -100, -400), v(0, -110, 0)], [LOW.clone().add(v(0, 22, 0))]];
+  const below = dressBelow(pods, DECK, WELL, PIPE, keep, LOW);
   const ads = signs(neons, towers, poolTop, below.sheets, VALVE);
-  near = { group: new THREE.Group(), at: pos.clone() };
+  near = { group: new THREE.Group(), at: g.position };
   near.group.userData.live = true;
   near.group.add(dress(towers, BRIDGES, poolTop, DECK, WELL).build(mat), below.m.build(mat), ads.backs.build(mat), ads.mesh, traffic());
   g.add(near.group);
@@ -234,8 +260,8 @@ export function buildCity(id: string, pos: THREE.Vector3): Built & { routes: Rec
     g.add(o);
   };
   for (const b of solid) hit(b.at, b.size);
-  dock(g, low, hit);
-  dock(g, high, hit);
+  dock(g, LOW, hit);
+  dock(g, HIGH, hit);
   // La roda de la clau de pas, amb el llum vermell del segell de la Kessel.
   const wheel = new THREE.Mesh(new THREE.TorusGeometry(8, 1.2, 6, 20), new THREE.MeshBasicMaterial({ color: '#ff5a4a' }));
   wheel.position.copy(VALVE).add(v(16, 0, 9));
@@ -251,23 +277,4 @@ export function buildCity(id: string, pos: THREE.Vector3): Built & { routes: Rec
     l.position.set(x, y, z);
     g.add(l);
   }
-  g.updateMatrixWorld(true);
-  const w = (p: THREE.Vector3) => p.clone().applyMatrix4(g.matrixWorld);
-  const up = v(0, 1, 0);
-  return {
-    group: g,
-    places: {
-      [id]: { pos: pos.clone(), radius: 700 },
-      [`${id}-far`]: { pos: w(v(400, 350, -2700)), radius: 100 },
-      [`${id}-near`]: { pos: w(v(0, 210, -1050)), radius: 150 },
-      [`${id}-pool`]: { pos: w(POOL.clone().add(v(0, 30, 0))), radius: 36 },
-      [`${id}-valve`]: { pos: w(VALVE), radius: 30 },
-      [`${id}-guards`]: { pos: w(v(0, -470, 0)), radius: 420 },
-      [`${id}-gate`]: { pos: w(v(0, -170, 900)), radius: 60 },
-      [`${id}-pad1`]: { pos: w(low).add(v(0, 3.5, 0)), radius: 8 },
-      [`${id}-pad2`]: { pos: w(high).add(v(0, 3.5, 0)), radius: 8 },
-    },
-    pads: { [`${id}-pad1`]: { pos: w(low).add(v(0, 3.5, 0)), up }, [`${id}-pad2`]: { pos: w(high).add(v(0, 3.5, 0)), up: up.clone() } },
-    routes: { [`${id}-run`]: RUN.map((p) => w(v(...p))), [`${id}-pipe`]: PIPE_RUN.map((p) => w(v(...p))) },
-  };
 }

@@ -324,9 +324,32 @@
       "id": "helix-talk",
       "at": "fira",
       "when": {
-        "done": "free-route"
+        "done": "free-route",
+        "before": "ciutat"
       },
       "node": "helix-talk"
+    },
+    {
+      "id": "city-all",
+      "at": "fira",
+      "when": {
+        "done": "ciutat",
+        "state": {
+          "cityWater": "all"
+        }
+      },
+      "node": "city-all"
+    },
+    {
+      "id": "city-half",
+      "at": "fira",
+      "when": {
+        "done": "ciutat",
+        "state": {
+          "cityWater": "half"
+        }
+      },
+      "node": "city-half"
     }
   ],
   "nodes": {
@@ -827,6 +850,18 @@
             "vet"
           ]
         }
+      ]
+    },
+    "city-all": {
+      "lines": [
+        "iri",
+        "vet"
+      ]
+    },
+    "city-half": {
+      "lines": [
+        "iri",
+        "vet"
       ]
     }
   }
