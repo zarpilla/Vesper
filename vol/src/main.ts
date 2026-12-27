@@ -57,7 +57,7 @@ import { addTexts, applyStaticText, character, has, setStoryOver, keepLang, LANG
 import { CRUISE, CutterBrain, EscortBrain, GuideBrain, HunterBrain, leadPoint, MoverBrain, PatrolBrain, PhaseGuideBrain, RetreatBrain, steer, WatchBrain, SiphonBrain, makeShip, shipModel, showCargo, objectModel, wreckModel, GUARD_CLASSES } from './ships';
 import type { BrainCtx, GuardClass, Kind, Ship } from './ships';
 import { drawUnseen, onePerShader } from './primer-dibuix';
-import { World, fadeNearBeam, glowSprite, spaceEnvironment, sphereSeg, SUN_DIR, type Solid } from './world';
+import { World, fadeNearBeam, glowSprite, spaceEnvironment, sphereSeg, SUN_DIR, Solid } from './world';
 import { Cockpit } from './cabina';
 import { followed, got as gotNeed, objectiveStep, objectiveTitle, progress, stateOf, worldNeeds } from './objectius';
 import type { Step } from './objectius';
@@ -6200,8 +6200,16 @@ class Game {
     const dir = cam.clone().sub(ship).divideScalar(len);
     let near = len;
     const close: THREE.Mesh[] = [];
+    const boxes: ReturnType<Solid['near']> = [];
     for (const so of this.world.solids) {
       if (!sphereSeg(ship, cam, so.centre, so.radius + 50)) continue;
+      if (so.still) {
+        const around = so.near(ship, cam, 3);
+        const hit = Solid.boxHit(around, ship, dir, len);
+        if (hit !== null) near = Math.min(near, hit);
+        boxes.push(...around);
+        continue;
+      }
       let meshes = this.camMeshes.get(so);
       if (!meshes) {
         meshes = [];
@@ -6231,10 +6239,10 @@ class Game {
     // I que cap paret no quedi enganxada a la càmera (el pla proper la talla: mitja pantalla negra o de color pla):
     // se n'aparta, i si tot i així en té una a tocar, el pla proper s'acosta.
     let min = Infinity;
-    if (close.length)
+    if (close.length || boxes.length)
       for (let pass = 0; pass < 2; pass++)
         for (const d of Game.CAM_DIRS) {
-          let hit: number | null = null;
+          let hit = boxes.length ? Solid.boxHit(boxes, cam, d, Game.CAM_CLEAR) : null;
           for (const m of close) {
             const h = this.camHit(m, cam, d, Game.CAM_CLEAR);
             if (h !== null && (hit === null || h < hit)) hit = h;

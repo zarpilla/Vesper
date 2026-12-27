@@ -186,16 +186,25 @@ export function sphereSeg(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, 
 
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _s = new THREE.Vector3(), _q = new THREE.Quaternion();
 
+/** Una caixa de xoc: la marca del model i on és al món (el centre, el gir i la meitat de la mida). */
+interface SolidBox {
+  o: THREE.Object3D;
+  c: THREE.Vector3;
+  q: THREE.Quaternion;
+  qi: THREE.Quaternion;
+  half: THREE.Vector3;
+}
+
 /**
  * Una cosa grossa que no es pot travessar (l'estació, la Draga): les caixes i esferes de xoc del model de Blender.
  * Les caixes poden moure's amb el model (l'anell de l'estació gira): `update` en torna a llegir el lloc.
  */
 export class Solid {
-  private readonly boxes: { o: THREE.Object3D; c: THREE.Vector3; q: THREE.Quaternion; qi: THREE.Quaternion; half: THREE.Vector3 }[] = [];
+  private readonly boxes: SolidBox[] = [];
   private readonly spheres: { o: THREE.Object3D; c: THREE.Vector3; r: number }[] = [];
   /** Un radi que ho tanca tot (per saltar-se els xocs de lluny). */
   radius = 0;
-  /** No es mou mai: no cal tornar a llegir on són les caixes a cada fotograma. */
+  /** No es mou mai i tot són caixes dretes (la ciutat): vegeu `settle`. */
   still = false;
 
   constructor(readonly id: string, readonly obj: THREE.Object3D) {
@@ -280,6 +289,44 @@ export class Solid {
       normal = n;
     }
     return normal;
+  }
+
+  /**
+   * Per a un sòlid quiet i fet de caixes sense girar, amb centenars de peces: les marques surten de l'escena (no cal
+   * recórrer-les a cada fotograma), i la càmera es mira les caixes (`near`, `boxHit`) i no la malla. Amb la malla, la
+   * graella de camgrid.ts d'una ciutat de 4 km es feia de cop en acostar-s'hi, i el joc s'aturava mig segon o més.
+   */
+  settle() {
+    this.still = true;
+    for (const x of [...this.boxes, ...this.spheres]) x.o.removeFromParent();
+  }
+
+  /** Les caixes que toquen la capsa que va de `a` a `b`, amb `pad` metres de marge. */
+  near(a: THREE.Vector3, b: THREE.Vector3, pad: number): SolidBox[] {
+    return this.boxes.filter(({ c, half }) => {
+      for (const k of ['x', 'y', 'z'] as const) if (Math.min(a[k], b[k]) - pad > c[k] + half[k] || Math.max(a[k], b[k]) + pad < c[k] - half[k]) return false;
+      return true;
+    });
+  }
+
+  /** On entra el raig a la primera de les caixes (sense girar), a menys de `far`, o null. Des de dins d'una, no compta. */
+  static boxHit(boxes: SolidBox[], from: THREE.Vector3, dir: THREE.Vector3, far: number): number | null {
+    let best: number | null = null;
+    for (const { c, half } of boxes) {
+      let t0 = -Infinity, t1 = Infinity;
+      for (const k of ['x', 'y', 'z'] as const) {
+        const p = from[k] - c[k], h = half[k], d = dir[k];
+        if (Math.abs(d) < 1e-9) {
+          if (Math.abs(p) > h) t1 = -Infinity;
+          continue;
+        }
+        const u = (-h - p) / d, w = (h - p) / d;
+        t0 = Math.max(t0, Math.min(u, w));
+        t1 = Math.min(t1, Math.max(u, w));
+      }
+      if (t0 >= 0 && t0 <= t1 && t0 <= far && (best === null || t0 < best)) best = t0;
+    }
+    return best;
   }
 
   /** Si el segment a→b passa per dins del sòlid (per a la vista: el sòlid tapa). */
@@ -1548,7 +1595,7 @@ export class World {
       this.scene.add(route.group);
       this.routes[route.id] = route;
       const solid = new Solid(mj.id, b.group);
-      solid.still = true;
+      solid.settle();
       this.bigPlace(mj, solid, b.group, 2200);
     } else if (mj.type === 'graveyard') {
       const avoid = (mj.avoid ?? []).map((a) => ({ pos: this.places[a.place]!.pos, r: a.r }));
