@@ -69,6 +69,10 @@ export function loadWorld(fail = () => {}) {
       add(places, m.id, where);
     } else if (m.type === 'toll') {
       for (const s of ['', '-before', '-after', '-guards']) add(places, m.id + s, where);
+    } else if (m.type === 'city') {
+      for (const s of ['', '-far', '-near', '-pad1', '-pad2']) add(places, m.id + s, where);
+      for (const k of [1, 2]) add(pads, `${m.id}-pad${k}`, where);
+      add(routes, `${m.id}-run`, where);
     } else if (m.type === 'counting') {
       for (const s of ['', '-far', '-mouth', '-out', '-inside', '-tresorer', '-pad', '-guards']) add(places, m.id + s, where);
       add(pads, `${m.id}-pad`, where);

@@ -18,6 +18,7 @@ import { compact, detailOf, Lamp, LampPool, showDetail } from './compacta';
 import { alwaysFresh, lazyMatrices } from './matrius';
 import { t } from './text';
 import systemJson from '../../game/world/system.json';
+import { buildCity } from './ciutat';
 import { forgetPlaces, buildCounting, buildFira, buildGraveyard, buildTank, buildToll, graveyardStep, tollStep } from './fira';
 
 /** Un vector dels JSON del món: [x, y, z]. */
@@ -54,7 +55,7 @@ interface PlaceJ {
 
 /** Un model d'una zona (far, estació, Draga, drassana). Cadascun posa els seus llocs (vegeu `World.model`). */
 interface ModelJ {
-  type: 'beacon' | 'station' | 'draga' | 'shipyard' | 'fira' | 'toll' | 'graveyard' | 'counting' | 'tank';
+  type: 'beacon' | 'station' | 'draga' | 'shipyard' | 'fira' | 'toll' | 'graveyard' | 'counting' | 'tank' | 'city';
   /** El Cementiri (vegeu fira.ts): quants bucs, a quina distància del centre, i on no n'hi ha d'haver. */
   count?: number;
   spread?: number;
@@ -75,6 +76,8 @@ interface ModelJ {
   places?: Record<string, { along: number; up?: number; radius: number }>;
   /** No hi és fins que s'ha fet aquesta missió (els llocs de la temporada 2, a la 1): vegeu `World.openPlaces`. */
   after?: string;
+  /** Només hi és si es prova aquesta missió (`?mission=<id>`): els llocs que encara no són del joc. */
+  test?: string;
 }
 
 /**
@@ -192,6 +195,8 @@ export class Solid {
   private readonly spheres: { o: THREE.Object3D; c: THREE.Vector3; r: number }[] = [];
   /** Un radi que ho tanca tot (per saltar-se els xocs de lluny). */
   radius = 0;
+  /** No es mou mai: no cal tornar a llegir on són les caixes a cada fotograma. */
+  still = false;
 
   constructor(readonly id: string, readonly obj: THREE.Object3D) {
     alwaysFresh(obj);
@@ -1496,6 +1501,7 @@ export class World {
 
   /** Un model del JSON: el far, una estació, la Draga o la drassana (cadascun posa els seus llocs). */
   private model(mj: ModelJ) {
+    if (mj.test && mj.test !== new URLSearchParams(location.search).get('mission')) return;
     const pos = this.resolve(mj);
     if (mj.type === 'beacon') {
       const far = new Far(mj.id, pos, mj.size ?? 70);
@@ -1532,6 +1538,18 @@ export class World {
       Object.assign(this.places, b.places);
       Object.assign(this.pads, b.pads);
       this.bigPlace(mj, new Solid(mj.type === 'toll' ? 'toll' : mj.id, b.group), b.group, 450);
+    } else if (mj.type === 'city') {
+      // (la prova de l'estació-ciutat, en caixes grises: vegeu ciutat.ts)
+      const b = buildCity(mj.id, pos);
+      this.scene.add(b.group);
+      Object.assign(this.places, b.places);
+      Object.assign(this.pads, b.pads);
+      const route = new Route(`${mj.id}-run`, b.run, 16);
+      this.scene.add(route.group);
+      this.routes[route.id] = route;
+      const solid = new Solid(mj.id, b.group);
+      solid.still = true;
+      this.bigPlace(mj, solid, b.group, 2200);
     } else if (mj.type === 'graveyard') {
       const avoid = (mj.avoid ?? []).map((a) => ({ pos: this.places[a.place]!.pos, r: a.r }));
       const b = buildGraveyard(mj.id, pos, mj.count ?? 30, mj.spread ?? 900, avoid);
@@ -2167,7 +2185,7 @@ export class World {
       d.g.position.y += Math.sin(t * 2.3 + d.k * 2) * 0.01;
       if (d.box) d.box.visible = carrying;
     }
-    for (const so of this.solids) if (so.id !== 'draga' && so.id !== 'beacon' && so.id !== 'shipyard') so.update();
+    for (const so of this.solids) if (so.id !== 'draga' && so.id !== 'beacon' && so.id !== 'shipyard' && !so.still) so.update();
     if (this.dragaMouth) (this.dragaMouth.material as THREE.MeshBasicMaterial).opacity = 0.12 + Math.sin(t * 3) * 0.04;
     for (const [o, w] of this.turning) o.rotation.y += dt * w;
     sunView.value.copy(SUN_DIR).transformDirection(camera.matrixWorldInverse);

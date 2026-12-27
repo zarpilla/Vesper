@@ -1,0 +1,143 @@
+{
+ "request": "Prova de l'estació-ciutat en caixes grises (demanada el 2026-12-27).",
+ "mission": {
+  "id": "ciutat",
+  "season": "toll",
+  "number": 0,
+  "type": "job",
+  "requires": {
+   "missions": [
+    "maw"
+   ]
+  },
+  "length": "short",
+  "minutes": [
+   4,
+   8
+  ],
+  "meet": "ciutat-far",
+  "start": {
+   "place": "ciutat-far",
+   "facing": "ciutat",
+   "radio": [
+    "vet-ci-hello",
+    "iri-ci-look"
+   ]
+  },
+  "ship": {
+   "level": 1,
+   "maxSize": "small"
+  },
+  "slots": [
+   {
+    "role": "pilot",
+    "bot": null
+   }
+  ],
+  "respawn": "ciutat-near",
+  "phases": [
+   {
+    "id": "arrive",
+    "doneWhen": {
+     "zone": "ciutat-near",
+     "who": "player"
+    },
+    "onEnd": [
+     {
+      "radio": [
+       "vet-ci-avenue"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "run",
+    "rings": "ciutat-run",
+    "during": [
+     {
+      "when": {
+       "rings": "ciutat-run",
+       "atLeast": 4
+      },
+      "radio": [
+       "vet-ci-well"
+      ],
+      "once": true
+     },
+     {
+      "when": {
+       "rings": "ciutat-run",
+       "atLeast": 6
+      },
+      "radio": [
+       "iri-ci-below"
+      ],
+      "once": true
+     }
+    ],
+    "doneWhen": {
+     "rings": "ciutat-run"
+    },
+    "onEnd": [
+     {
+      "radio": [
+       "vet-ci-land"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "low",
+    "respawn": "ciutat-near",
+    "doneWhen": {
+     "land": "ciutat-pad1",
+     "speed": 6
+    },
+    "onEnd": [
+     {
+      "radio": [
+       "iri-ci-free"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "high",
+    "respawn": "ciutat-near",
+    "doneWhen": {
+     "land": "ciutat-pad2",
+     "speed": 6
+    },
+    "end": true
+   }
+  ],
+  "onEnd": [],
+  "presentation": {
+   "place": "ciutat",
+   "size": 3200
+  },
+  "difficulty": 2
+ },
+ "text": {
+  "ca": {
+   "title": "La ciutat (prova)",
+   "tagline": "Caixes grises, per veure si s'hi vola bé.",
+   "summary": "Arriba a la ciutat, passa per l'avinguda, baixa pel Pou i surt pels carrers de sota. Després, volta tant com vulguis i aterra al moll de dalt per acabar.",
+   "objectives": {
+    "arrive": "Acosta't a l'avinguda de la ciutat",
+    "run": "Segueix els anells: l'avinguda, el Pou i els carrers de sota",
+    "low": "Aterra al moll de sota la planxa",
+    "high": "Volta per on vulguis. Per acabar, aterra al moll de dalt"
+   },
+   "radio": {
+    "vet-ci-hello": "Mira quantes llums. Totes aquestes finestres beuen, i cap no sap d'on ve l'aigua.",
+    "iri-ci-look": "A dalt sí que beuen. A sota, ja ho veurem.",
+    "vet-ci-avenue": "Entra per l'avinguda, sota els ponts. A poc a poc, que aquí hi viu gent.",
+    "vet-ci-well": "Ara, avall. D'això en diuen el Pou.",
+    "iri-ci-below": "La meitat de les finestres, a les fosques. És la mateixa ciutat.",
+    "vet-ci-land": "Torna a baixar i busca el moll de sota, a l'avinguda.",
+    "iri-ci-free": "Fes una volta, si vols. El moll de dalt és just a l'altra cara de la planxa."
+   }
+  }
+ }
+}

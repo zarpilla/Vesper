@@ -12,10 +12,16 @@ interface Draft {
   text: Record<string, unknown>;
 }
 
-/** Els esborranys, per id (al build, cap). */
+/**
+ * Les proves obertes: esborranys que sí que van al build, per ensenyar-los amb l'adreça (`?mission=<id>`) i prou. Al joc no
+ * hi surten enlloc. Ara, la de l'estació-ciutat en caixes grises (ciutat.ts).
+ */
+const OPEN = import.meta.glob('../../game/drafts/ciutat.json', { eager: true, import: 'default' }) as Record<string, Draft>;
+
+/** Els esborranys, per id (al build, només les proves obertes). */
 const FILES: Record<string, Draft> = import.meta.env.DEV
   ? Object.fromEntries(Object.entries(import.meta.glob('../../game/drafts/*.json', { eager: true, import: 'default' })).map(([p, d]) => [p.replace(/^.*\/|\.json$/g, ''), d as Draft]))
-  : {};
+  : Object.fromEntries(Object.entries(OPEN).map(([p, d]) => [p.replace(/^.*\/|\.json$/g, ''), d]));
 
 /** Aplana els textos d'una missió sota `missions.<id>.` (com els de game/text). */
 function flat(prefix: string, v: unknown, out: Record<string, string>) {
