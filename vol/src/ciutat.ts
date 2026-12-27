@@ -1,6 +1,6 @@
 /**
- * PROVA: una estació-ciutat de la Kessel. Aquí hi ha on va cada cosa i amb què es xoca; l'acabat (de moment, l'avinguda i les
- * basses de dalt; a sota de la planxa, encara caixes grises) és a ciutat-art.ts.
+ * PROVA: una estació-ciutat de la Kessel. Aquí hi ha on va cada cosa i amb què es xoca; l'acabat és a
+ * ciutat-art.ts.
  *
  * Un barri sencer (48 illes de cases en una planxa de 950 × 1.280 m) i dos més de lluny, simples, lligats per un eix. El
  * barri té dues cares: a dalt, torres altes amb les finestres enceses i basses al terrat; a sota de la planxa, mòduls
@@ -11,7 +11,7 @@
  * Aquí no es fa servir `rnd` de world.ts: canviaria on queden les roques de tot el món.
  */
 import * as THREE from 'three';
-import { cityMaterial, dress, Mesher, nearRange, signs, traffic, uDepth, uPool, uTime, type Box, type Sign, type Tower } from './ciutat-art';
+import { cityMaterial, dress, dressBelow, Mesher, nearRange, signs, traffic, uDepth, uPool, uTime, type Box, type Pod, type Sign, type Tower } from './ciutat-art';
 import { Lamp } from './compacta';
 import type { Built } from './fira';
 import { glowSprite } from './world';
@@ -70,11 +70,11 @@ export function cityStep(dt: number, camera: THREE.Vector3) {
 }
 
 /** La ciutat (sempre la mateixa): les caixes, i si s'hi xoca. `lit`: quantes finestres enceses (0 cap; -1, un neó; -2, una bassa). */
-function plan(): { boxes: Box[]; solid: Box[]; towers: Tower[]; neons: Sign[] } {
+function plan(): { boxes: Box[]; solid: Box[]; towers: Tower[]; neons: Sign[]; pods: Pod[] } {
   let seed = 90210;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const range = (a: number, b: number) => a + rnd() * (b - a);
-  const boxes: Box[] = [], solid: Box[] = [], towers: Tower[] = [], neons: Sign[] = [];
+  const boxes: Box[] = [], solid: Box[] = [], towers: Tower[] = [], neons: Sign[] = [], pods: Pod[] = [];
   const tower = (x: number, y0: number, h: number, z: number, w: number, d: number, roof: boolean) => towers.push({ x, y0, y1: y0 + h, z, w, d, roof });
   const box = (x: number, y: number, z: number, sx: number, sy: number, sz: number, color: string, lit = 0, hit = true) => {
     const b = { at: v(x, y, z), size: v(sx, sy, sz), color, lit };
@@ -131,7 +131,9 @@ function plan(): { boxes: Box[]; solid: Box[]; towers: Tower[]; neons: Sign[] } 
     const n = 2 + Math.floor(rnd() * 3);
     for (let k = 0; k < n; k++) {
       const h = range(38, 100), out = k ? 9 : 0, w = range(62, BLOCK_W), d = range(66, BLOCK_D);
-      box(x + range(-out, out), y - h / 2, z + range(-out, out) * 0.4, w, h, d, pick(DOWN), rnd() < 0.3 ? 0.04 : range(0.1, 0.32));
+      const px = x + range(-out, out), pz = z + range(-out, out) * 0.4;
+      pods.push({ x: px, y0: y - h, y1: y, z: pz, w, d, col: i });
+      box(px, y - h / 2, pz, w, h, d, pick(DOWN), rnd() < 0.3 ? 0.04 : range(0.1, 0.32));
       y -= h;
     }
     if (rnd() < 0.5) box(x, y - 22, z, 5, 44, 5, '#5a5058');
@@ -173,7 +175,7 @@ function plan(): { boxes: Box[]; solid: Box[]; towers: Tower[]; neons: Sign[] } 
       box(x, -top0 - d / 2, z, range(70, 112), d, range(70, 116), pick(DOWN), range(0.08, 0.28));
     }
   }
-  return { boxes, solid, towers, neons };
+  return { boxes, solid, towers, neons, pods };
 }
 const top0 = DECK.y;
 
@@ -211,13 +213,17 @@ export function buildCity(id: string, pos: THREE.Vector3): Built & { routes: Rec
   const g = new THREE.Group();
   g.position.copy(pos);
   g.rotation.y = Math.PI;
-  const { boxes, solid, towers, neons } = plan();
+  const { boxes, solid, towers, neons, pods } = plan();
   const mat = cityMaterial(), poolTop = POOL.clone().add(v(0, 1.5, 0));
   g.add(meshOf(boxes, mat));
-  const ads = signs(neons, towers, poolTop);
+  const low = v(78, -120, -400), high = v(78, 96, 400);
+  // (nets: el camí de la canonada, la clau i el moll de sota amb la seva entrada)
+  const keep = [PIPE_RUN.map((p) => v(...p)), [VALVE], [low, v(0, -100, -400), v(0, -110, 0)], [low.clone().add(v(0, 22, 0))]];
+  const below = dressBelow(pods, DECK, WELL, PIPE, keep, low);
+  const ads = signs(neons, towers, poolTop, below.sheets, VALVE);
   near = { group: new THREE.Group(), at: pos.clone() };
   near.group.userData.live = true;
-  near.group.add(dress(towers, BRIDGES, poolTop, DECK, WELL).build(mat), ads.backs.build(mat), ads.mesh, traffic());
+  near.group.add(dress(towers, BRIDGES, poolTop, DECK, WELL).build(mat), below.m.build(mat), ads.backs.build(mat), ads.mesh, traffic());
   g.add(near.group);
   let k = 0;
   const hit = (at: THREE.Vector3, size: THREE.Vector3) => {
@@ -228,7 +234,6 @@ export function buildCity(id: string, pos: THREE.Vector3): Built & { routes: Rec
     g.add(o);
   };
   for (const b of solid) hit(b.at, b.size);
-  const low = v(78, -120, -400), high = v(78, 96, 400);
   dock(g, low, hit);
   dock(g, high, hit);
   // La roda de la clau de pas, amb el llum vermell del segell de la Kessel.
@@ -241,8 +246,8 @@ export function buildCity(id: string, pos: THREE.Vector3): Built & { routes: Rec
   poolLamp.position.copy(POOL).add(v(0, 30, 0));
   g.add(poolLamp);
   // Llums de color a l'avinguda i a sota (les finestres no il·luminen res).
-  for (const [c, x, y, z] of [['#ff9a5a', 0, 60, -520], ['#ff9a5a', 0, 60, -300], ['#5a8aff', 0, 60, 60], ['#ff9a5a', 0, -90, 0], ['#ff6a4a', 187, -100, 160], ['#ff9a5a', 0, -100, -330]] as const) {
-    const l = new Lamp(c, y > 0 ? 1700 : 3000, 320, 1.4);
+  for (const [c, x, y, z] of [['#ff9a5a', 0, 60, -520], ['#ff9a5a', 0, 60, -300], ['#5a8aff', 0, 60, 60], ['#ff9a5a', 0, -90, 0], ['#ffb27a', 187, -100, 160], ['#ff9a5a', 0, -100, -330], ['#ffb27a', -187, -110, 270], ['#8ab0c8', 341, -100, 300]] as const) {
+    const l = new Lamp(c, y > 0 ? 1700 : 800, y > 0 ? 320 : 240, 1.4);
     l.position.set(x, y, z);
     g.add(l);
   }

@@ -12,6 +12,8 @@ import { quality } from './quality';
 export type Box = { at: THREE.Vector3; size: THREE.Vector3; color: string; lit: number };
 /** Una torre (o un sòcol) de dalt: d'aquí surten els nervis, les baranes i el que hi ha al terrat. */
 export type Tower = { x: number; y0: number; y1: number; z: number; w: number; d: number; roof: boolean };
+/** Un mòdul penjat de sota la planxa. */
+export type Pod = { x: number; y0: number; y1: number; z: number; w: number; d: number; col: number };
 export type Sign = { x: number; y: number; z: number };
 
 /** Fins on arriba l'aigua (metres sota la planxa), com brillen les basses, i el temps. Els mou `cityStep`. */
@@ -23,7 +25,8 @@ const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), EU = new THREE.Euler(
 
 /**
  * Va posant peces en una sola malla. `lit`: quantes finestres enceses (0 a 1); -1, un neó; -2, aigua; -3, verd o tela, que
- * es veu una mica encara que no hi toqui cap llum.
+ * es veu una mica encara que no hi toqui cap llum; -4, un raig que només hi és on arriba l'aigua; -5, una bombeta dels de
+ * sota, que fa figa fins que hi arriba.
  */
 export class Mesher {
   private readonly pos: number[] = [];
@@ -102,6 +105,8 @@ float cGlass(vec2 f) {
   vec4 r = vInfo.z < 0.5 ? vec4(0.16, 0.84, 0.3, 0.74) : vInfo.z < 1.5 ? vec4(0.03, 0.97, 0.32, 0.78) : vec4(0.24, 0.76, 0.12, 0.86);
   return step(r.x, f.x) * step(f.x, r.y) * step(r.z, f.y) * step(f.y, r.w);
 }
+bool cDown() { return vP.y < -14.0; }
+float cWet() { return smoothstep(-22.0 - uDepth, -14.0 - uDepth, vP.y) * step(1.0, uDepth); }
 float cBlind(float floorId) { return step(0.5, mod(floorId + floor(vInfo.y), 5.0)); }
 float cOn(vec2 id, float lit) {
   float run = cHash(vec2(floor(id.x / 4.0), id.y) + vInfo.y);
@@ -149,6 +154,19 @@ if (vInfo.x > 0.0) {
   float recess = cGlass(f - vec2(0.0, 0.05)) * (1.0 - cGlass(f)); // (l'ampit, que agafa llum)
   vec3 c = diffuseColor.rgb * tone * (1.0 + 0.9 * slab + 0.5 * pier + 0.8 * recess);
   c = mix(c, vec3(0.012, 0.018, 0.03), glass);
+  if (cDown()) {
+    // A sota: xapa ondulada, apedaçada amb el que hi havia, i rovell que regala.
+    vec2 q = floor(vMetres / vec2(7.0, 5.0) + vec2(0.5 * mod(floor(vMetres.y / 5.0), 2.0), 0.0));
+    float h = cHash(q + vInfo.y * 2.3), rust = smoothstep(0.42, 0.75, cNoise(vMetres * vec2(0.5, 0.11) + vInfo.y) * 0.7 + cNoise(vMetres * 0.9) * 0.4);
+    vec3 sheet = h < 0.4 ? vec3(0.09, 0.075, 0.07) : h < 0.62 ? vec3(0.05, 0.085, 0.09) : h < 0.8 ? vec3(0.13, 0.1, 0.06) : vec3(0.12, 0.115, 0.11);
+    sheet = mix(sheet, vec3(0.1, 0.045, 0.024), rust) * (0.6 + 0.6 * drip);
+    sheet *= 1.0 - 0.28 * (1.0 - smoothstep(0.08, 0.3, cPx)) * (0.5 + 0.5 * sin((h > 0.5 ? vMetres.x : vMetres.y) * 9.0));
+    vec2 e = abs(fract(vMetres / vec2(7.0, 5.0) + vec2(0.5 * mod(floor(vMetres.y / 5.0), 2.0), 0.0)) - 0.5);
+    sheet *= 1.0 - 0.5 * step(0.485, max(e.x, e.y));
+    // (una finestra de cada tres, tapiada)
+    glass *= step(0.34, cHash(floor(cell) + 11.0));
+    c = mix(sheet, vec3(0.012, 0.014, 0.018), glass);
+  }
   diffuseColor.rgb = mix(diffuseColor.rgb, c, close);
   cShine = glass * close;
 } else if (vInfo.x == 0.0) {
@@ -166,7 +184,17 @@ if (vInfo.x > 0.0) {
 }`;
 
 const LIGHT = /* glsl */ `#include <emissivemap_fragment>
-if (vInfo.x < -2.5) totalEmissiveRadiance += vColor.rgb * 0.2;
+if (vInfo.x < -4.5) {
+  float id = floor(vP.x * 0.5) + floor(vP.z * 0.5) * 7.0;
+  float weak = 0.3 * (0.6 + 0.4 * step(0.35, cNoise(vec2(id, uTime * 6.0)))) * step(0.3, cHash(vec2(id, 3.0)));
+  totalEmissiveRadiance += vColor.rgb * mix(weak, 1.9, cWet());
+}
+else if (vInfo.x < -3.5) {
+  float run = cNoise(vec2(vMetres.x * 3.0, vP.y * 0.5 + uTime * 9.0));
+  if (cWet() < 0.5 || run < 0.36) discard;
+  totalEmissiveRadiance += vec3(0.09, 0.34, 0.4) * (0.3 + run);
+}
+else if (vInfo.x < -2.5) totalEmissiveRadiance += vColor.rgb * (cDown() ? mix(0.09, 0.2, cWet()) : 0.2);
 else if (vInfo.x < -1.5) {
   float close = 1.0 - smoothstep(0.25, 1.2, cPx);
   float wave = close > 0.0 ? clamp(cCaustic(mod(vMetres * 0.42, 6.2832) - 250.0) * 0.05, 0.0, 1.0) : 0.0;
@@ -190,6 +218,11 @@ else if (vInfo.x > 0.0) {
   float tint = cHash(floor(cell / s0) * 1.3 + 7.0);
   vec3 warm = mix(vec3(1.0, 0.66, 0.34), vec3(0.95, 0.9, 0.8), tint);
   if (tint > 0.93) warm = vec3(0.5, 0.85, 1.0);
+  // (a sota, llums d'oli i bombetes velles: més vermells, i alguns que fan figa)
+  if (cDown()) {
+    warm = mix(vec3(1.0, 0.45, 0.16), vec3(1.0, 0.68, 0.36), max(tint, cWet()));
+    if (tint < 0.2 && cWet() < 0.5) panes *= 0.35 + 0.65 * step(0.4, cNoise(vec2(tint * 90.0, uTime * 5.0)));
+  }
   // De prop, l'habitació de dins, i alguna persiana a mig baixar.
   float inside = 1.0 - smoothstep(0.05, 0.16, max(w.x, w.y));
   if (inside > 0.0 && panes > 0.0) {
@@ -347,11 +380,158 @@ export function dress(towers: Tower[], bridges: { y: number; z: number; h: numbe
   return m;
 }
 
+const RUST = ['#5a3826', '#6a4a34', '#4a3430', '#3f4448'], CLOTH = ['#7a4a42', '#8a7a5a', '#4a606a', '#9a948a', '#5c566a', '#8f8a80', '#55604e'], BULB = '#ffb060';
+
+/**
+ * El que vesteix la part de sota: el Pou, els mòduls penjats i els carrers. `keep`: el recorregut i els llocs on s'ha de
+ * poder volar, que queden nets. Torna també on hi ha llençols pintats (els dibuixa `signs`).
+ */
+export function dressBelow(pods: Pod[], deck: THREE.Vector3, well: THREE.Vector3, pipe: [number, number, number][], keep: THREE.Vector3[][], dock: THREE.Vector3): { m: Mesher; sheets: Sign[] } {
+  const m = new Mesher(), sheets: Sign[] = [];
+  let seed = 7171;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const range = (a: number, b: number) => a + rnd() * (b - a);
+  const pick = <T>(a: T[]) => a[Math.floor(rnd() * a.length)]!;
+  const drum = new THREE.CylinderGeometry(1, 1, 1, 10);
+  const segs = keep.flatMap((r) => (r.length === 1 ? [new THREE.Line3(r[0]!, r[0]!)] : r.slice(1).map((b, i) => new THREE.Line3(r[i]!, b))));
+  const p = new THREE.Vector3(), q = new THREE.Vector3();
+  const free = (x: number, y: number, z: number, far: number) => p.set(x, y, z) && segs.every((s) => s.closestPointToPoint(p, true, q).distanceTo(p) > far);
+  const under = -deck.y;
+
+  // La panxa de la planxa: bigues i conductes.
+  for (let z = -620; z <= 620; z += 40) for (const s of [-1, 1]) {
+    const hole = Math.abs(z) < well.z + 4, x0 = hole ? well.x : 0;
+    m.box(s * (x0 + deck.x) / 2, under - 1.6, z, deck.x - x0, 3.2, 2.4, RUST[2]!, 0, 0.7);
+  }
+  for (const x of [-341, -187, 187, 341]) for (const o of [-9, 0, 8]) m.box(x + o, under - 4.5 - Math.abs(o) * 0.2, 0, 2.6, 2.6, deck.z * 2 - 10, pick(RUST), 0, 0.8);
+
+  // El Pou: a dalt encara és net; per dins, ratlles d'avís, escales i tubs.
+  for (const s of [-1, 1]) {
+    for (let z = -95; z <= 95; z += 10) m.box(s * (well.x - 0.3), deck.y - 2, z, 0.8, 3, 5, '#c89a2a', 0, 0.8);
+    for (let x = -45; x <= 45; x += 10) m.box(x, deck.y - 2, s * (well.z - 0.3), 5, 3, 0.8, '#c89a2a', 0, 0.8);
+    for (const z of [-70, -28, 34, 76]) {
+      m.box(s * (well.x - 1), 0, z, 1.6, deck.y * 2, 1.6, pick(RUST));
+      m.box(s * (well.x - 1), 0, z + 3, 1.2, deck.y * 2, 1.2, pick(RUST));
+      for (const e of [-1, 1]) m.box(s * (well.x - 0.8), 0, z + 11 + e, 0.3, deck.y * 2, 0.3, STONE, 0, 0.6);
+      for (let y = -13; y < 13; y += 1.6) m.box(s * (well.x - 0.8), y, z + 11, 0.25, 0.25, 2, STONE, 0, 0.6);
+    }
+    for (let z = -90; z <= 90; z += 15) m.box(s * (well.x - 1.4), under + 3, z, 0.9, 0.9, 0.9, BULB, -5);
+  }
+
+  // La canonada: abraçadores, i els tirants que la pengen de la planxa.
+  for (let k = 1; k < pipe.length; k++) {
+    const a = pipe[k - 1]!, b = pipe[k]!, len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    if (a[1] !== b[1] || a[1] > -20) continue;
+    for (let t = 14; t < len - 8; t += 32) {
+      const x = a[0] + (b[0] - a[0]) * t / len, z = a[2] + (b[2] - a[2]) * t / len;
+      for (const e of [-1, 1]) m.box(x + (a[0] === b[0] ? e * 5.4 : 0), (a[1] + under) / 2, z + (a[2] === b[2] ? e * 5.4 : 0), 0.6, under - a[1], 0.6, DARK, 0, 1.6);
+      // (amb pressió, les juntes velles degoten)
+      m.box(x + (a[0] === b[0] ? 4 : 0), a[1] - 21, z + (a[2] === b[2] ? 4 : 0), 0.8, 32, 0.8, '#5ac8d0', -4);
+      m.box(x, a[1] - 5.2, z, a[0] === b[0] ? 12 : 2, 1, a[2] === b[2] ? 12 : 2, RUST[2]!);
+    }
+  }
+
+  // Els mòduls: barraques afegides, dipòsits, tubs, balcons amb roba i tendals, a les quatre cares.
+  for (const t of pods) {
+    const h = t.y1 - t.y0;
+    for (const e of [-1, 1]) for (const y of [t.y0, t.y1]) {
+      m.box(t.x, y, t.z + e * t.d / 2, t.w + 1.5, 1.6, 1.5, RUST[2]!, 0, 0.8);
+      m.box(t.x + e * t.w / 2, y, t.z, 1.5, 1.6, t.d + 1.5, RUST[2]!, 0, 0.8);
+    }
+    for (let k = 0; k < 30; k++) {
+      const alongX = rnd() < 0.35, s = rnd() < 0.5 ? -1 : 1, half = (alongX ? t.w : t.d) / 2, u = range(-0.82, 0.82) * half, y = range(t.y0 + 6, t.y1 - 6), kind = rnd();
+      // (una peça a `out` metres de la paret, de `w` d'ample, `hh` d'alt i `o` de fons)
+      const cx = alongX ? t.x + u : t.x + s * t.w / 2, cz = alongX ? t.z + s * t.d / 2 : t.z + u;
+      if (!free(cx, y, cz, 15)) continue;
+      const put = (out: number, dy: number, w: number, hh: number, o: number, color: string, lit = 0, dim = 1, du = 0) =>
+        alongX ? m.box(cx + du, y + dy, cz + s * out, w, hh, o, color, lit, dim) : m.box(cx + s * out, y + dy, cz + du, o, hh, w, color, lit, dim);
+      if (kind < 0.24) {
+        const w = range(6, 12), hh = range(4, 7);
+        put(2.4, 0, w, hh, 4.8, pick(RUST), 0.3, 0.6);
+        put(2.8, hh / 2 + 0.3, w + 1.4, 0.4, 6.4, pick(RUST), 0, 1.2);
+        put(1, -hh / 2 - 1.6, 0.5, 3.4, 0.5, DARK, 0, 1, w * 0.35);
+        put(1, -hh / 2 - 1.6, 0.5, 3.4, 0.5, DARK, 0, 1, -w * 0.35);
+        put(5.4, hh / 2 - 0.3, 0.7, 0.7, 0.7, BULB, -5);
+      } else if (kind < 0.42) {
+        const r = range(1.6, 2.6), o = 0.6 + r;
+        m.shape(drum, cx + (alongX ? 0 : s * o), y, cz + (alongX ? s * o : 0), pick(['#3f5a64', '#6a4a34', '#5c5550']), 0, new THREE.Vector3(r, r * 2.4, r));
+        put(o, -r * 1.2 - 0.3, r * 2.4, 0.5, r * 2.4, DARK, 0, 1.4);
+        put(0.5, -r * 1.2 - 5, 0.5, 10, 0.5, pick(RUST));
+      } else if (kind < 0.62) {
+        put(0.9, (t.y0 + t.y1) / 2 - y, 1.2, h, 1.2, pick(RUST), 0, 0.9);
+        put(0.9, 0, 2, 1.2, 2, STONE, 0, 0.5);
+        // (d'on raja quan torna l'aigua)
+        if (rnd() < 0.8) {
+          put(2, 0, 0.9, 0.9, 3, pick(RUST));
+          const fall = range(16, 34);
+          put(3.4, -fall / 2, 1, fall, 0.5, '#5ac8d0', -4);
+        }
+      } else if (kind < 0.86) {
+        const w = range(7, 14);
+        put(1.6, 0, w, 0.4, 3.2, pick(RUST), 0, 0.9);
+        put(3.1, 1.2, w, 0.2, 0.2, STONE, 0, 0.6);
+        for (let c = -w / 2 + 0.9; c < w / 2 - 0.6; c += 1.7) if (rnd() < 0.7) { const l = range(1, 1.9); put(3.25, 1.2 - l / 2, 1.2, l, 0.08, pick(CLOTH), -3, 0.9, c); }
+        if (rnd() < 0.5) put(1.6, 3.6, w + 0.6, 0.25, 4, pick(CLOTH), -3, 0.6);
+      } else {
+        put(1.1, 0, 2.8, 2, 2.2, STONE, 0, 0.5);
+        put(0.4, -7, 0.25, 14, 0.25, DARK);
+      }
+    }
+  }
+  // Antenes i cadenes que pengen dels de més avall de tot.
+  for (const t of pods) if (rnd() < 0.55 && !pods.some((o) => o !== t && o.col === t.col && Math.abs(o.z - t.z) < 40 && o.y1 <= t.y0 + 1)) {
+    const l = range(14, 34), x = t.x + range(-0.3, 0.3) * t.w, z = t.z + range(-0.3, 0.3) * t.d;
+    m.box(x, t.y0 - l / 2, z, 0.6, l, 0.6, DARK, 0, 1.6);
+    m.box(x, t.y0 - l, z, 1.2, 1.2, 1.2, '#ff4a3a', -5);
+  }
+
+  // Cordes d'una banda a l'altra dels carrers: roba estesa, bombetes i algun llençol amb la gota.
+  const across = (y: number, z: number, col: number): [number, number] | null => {
+    const at = (c: number, s: number) => {
+      const o = pods.filter((t) => t.col === c && y > t.y0 + 2 && y < t.y1 - 2 && Math.abs(z - t.z) < t.d / 2 - 3).map((t) => t.x + s * t.w / 2);
+      return o.length ? (s > 0 ? Math.max(...o) : Math.min(...o)) : null;
+    };
+    const a = at(col, 1), b = at(col + 1, -1);
+    return a === null || b === null || b - a < 8 ? null : [a, b];
+  };
+  for (let k = 0; k < 330; k++) {
+    const col = Math.floor(rnd() * 5), z = range(-610, 610), y = range(-165, -26), kind = rnd(), e = across(y, z, col);
+    if (!e) continue;
+    const [a, b] = e, len = b - a, mid = (a + b) / 2;
+    let clear = true;
+    for (let x = a; x <= b; x += 4) clear &&= free(x, y, z, 22);
+    if (!clear) continue;
+    m.box(mid, y, z, len, 0.16, 0.16, DARK, 0, 2);
+    // (la roba, a grapats, i mai d'una punta a l'altra)
+    if (kind < 0.5) for (let x = a + range(2, len * 0.4); x < b - 2; x += rnd() < 0.18 ? range(5, 12) : range(1.7, 2.3)) {
+      const l = range(1.2, 3.2);
+      m.box(x, y - l / 2, z, range(1.1, 1.9), l, 0.08, pick(CLOTH), -3, 0.9);
+    } else if (kind < 0.86) for (let x = a + 3; x < b - 2; x += 5) {
+      m.box(x, y - 0.7, z, 0.75, 0.9, 0.75, BULB, -5);
+    } else if (len > 16) {
+      sheets.push({ x: mid, y: y - 4.8, z });
+    }
+  }
+
+  // El moll de sota: caixes, bidons i una filera de bombetes.
+  const { x, y, z } = dock;
+  for (let k = 0; k < 9; k++) {
+    const a = 0.7 + k * 0.42, r = 17.5, c = range(1.6, 3);
+    if (k % 3 === 2) m.shape(drum, x + Math.sin(a) * r, y + 4.4, z + Math.cos(a) * r, '#3f5a64', 0, new THREE.Vector3(1.1, 2.8, 1.1));
+    else m.box(x + Math.sin(a) * r, y + 3 + c / 2, z + Math.cos(a) * r, c * 1.3, c, c, pick(RUST));
+  }
+  m.box(x + 12, (y + under) / 2, z, 2, under - y, 2, RUST[2]!);
+  for (let yy = y + 12; yy < under - 6; yy += 7) m.box(x + 10.6, yy, z, 0.8, 0.8, 0.8, BULB, -5);
+  return { m, sheets };
+}
+
 /** On és cada dibuix dins de la textura dels rètols (en píxels, de 1024). */
 const ATLAS = 1024;
 const WORDS: [string, string][] = [['KESSEL', '#5a8aff'], ['HÈLIX', '#ff9a3a'], ['HOTEL', '#ff3d6a'], ['AQUA', '#35d6c0'], ['CLUB', '#c86aff'], ['SPA', '#7ef0d0']];
 type Rect = [number, number, number, number];
 const wordAt = (i: number): Rect => [i * 128, 0, 128, 640];
+/** Una gota ratllada (el segell de la Kessel) i un llençol amb una gota pintada (els de sota). */
+const SHUT: Rect = [768, 256, 256, 192], SHEET: Rect = [768, 448, 256, 192];
 const AD = (i: number): Rect => [i * 341, 656, 340, 256];
 const DIAL: Rect = [768, 0, 256, 256];
 
@@ -423,6 +603,30 @@ function atlas(): THREE.CanvasTexture {
     g.font = '800 84px "Barlow Condensed", "Arial Narrow", sans-serif';
     g.fillText('SPA', x + 170, y + 78);
   });
+  g.fillStyle = '#5a1410';
+  g.fillRect(...SHUT);
+  g.fillStyle = '#f0d8d0';
+  drop(896, 362, 42);
+  g.strokeStyle = '#ff5a4a';
+  g.lineWidth = 16;
+  g.beginPath();
+  g.arc(896, 352, 78, 0, 7);
+  g.moveTo(841, 297);
+  g.lineTo(951, 407);
+  g.stroke();
+  g.fillStyle = '#8f8778';
+  g.fillRect(...SHEET);
+  g.fillStyle = '#1d4a78';
+  drop(896, 540, 40);
+  g.strokeStyle = '#1d4a78';
+  g.lineWidth = 13;
+  g.beginPath();
+  g.moveTo(896, 590);
+  g.lineTo(896, 632);
+  g.moveTo(874, 612);
+  g.lineTo(896, 634);
+  g.lineTo(918, 612);
+  g.stroke();
   // El comptador: ple fins dalt.
   const cx = DIAL[0] + 128, cy = DIAL[1] + 128;
   g.fillStyle = '#e8f4f0';
@@ -449,7 +653,7 @@ function atlas(): THREE.CanvasTexture {
 }
 
 /** Els rètols (de cantó, que es llegeixen venint per l'avinguda), les pantalles de les torres i el comptador. */
-export function signs(list: Sign[], towers: Tower[], pool: THREE.Vector3): { mesh: THREE.Mesh; backs: Mesher } {
+export function signs(list: Sign[], towers: Tower[], pool: THREE.Vector3, sheets: Sign[], valve: THREE.Vector3): { mesh: THREE.Mesh; backs: Mesher } {
   const pos: number[] = [], uv: number[] = [], index: number[] = [];
   const backs = new Mesher();
   const quad = (at: THREE.Vector3, w: number, h: number, [x, y, rw, rh]: Rect, ry: number, rx = 0) => {
@@ -474,6 +678,10 @@ export function signs(list: Sign[], towers: Tower[], pool: THREE.Vector3): { mes
     backs.box(x, y, t.z, 2, 32, 42, DARK);
     quad(new THREE.Vector3(x - s * 1.15, y, t.z), 40, 30, AD(i % 3), -s * Math.PI / 2);
   });
+  // Els llençols pintats dels carrers de sota, i el segell de la clau de pas.
+  for (const s of sheets) for (const e of [-1, 1]) quad(new THREE.Vector3(s.x, s.y, s.z + e * 0.06), 12, 9, SHEET, e > 0 ? 0 : Math.PI);
+  backs.box(valve.x + 16, valve.y + 17, valve.z + 10.8, 13, 10, 0.6, DARK);
+  quad(new THREE.Vector3(valve.x + 16, valve.y + 17, valve.z + 10.3), 12, 9, SHUT, Math.PI);
   // (el comptador, inclinat cap amunt, de cara a la nau que s'atura sobre la bassa)
   quad(new THREE.Vector3(pool.x + 24, pool.y + 11.4, pool.z + 50), 9, 9, DIAL, Math.PI, -0.7);
   backs.box(pool.x + 24, pool.y + 9.2, pool.z + 53, 3, 3, 3, DARK);
