@@ -1,6 +1,6 @@
 {
   "title": "Vuit vàlvules",
-  "summary": "La Draga és a la Lluna Gris, amb vuit dipòsits plens de l'aire de la Lluna Tèbia. Arriba-hi d'amagat per l'escull, obre les vàlvules sense que les patrulles et vegin, entra a l'hangar per la vàlvula mestra, i fuig entre les roques fins a la Cantimplora.",
+  "summary": "La Draga és a la Lluna Grisa, amb vuit dipòsits plens de l'aire de la Lluna Tèbia. Arriba-hi d'amagat per l'escull, obre les vàlvules sense que les patrulles et vegin, entra a l'hangar per la vàlvula mestra, i fuig entre les roques fins a la Cantimplora.",
   "tagline": "Vuit dipòsits plens d'aire robat.",
   "objectives": {
     "reef": "Travessa l'escull fins a la Draga. Les patrulles porten llanterna: no t'hi posis davant",
@@ -11,9 +11,9 @@
     "dock": "La Cantimplora t'espera darrere l'escull: acobla't a la mànega"
   },
   "radio": {
-    "juana-d-call": "{callsign}, la Draga és a la Lluna Gris. Davant té un escull de roques: és el camí per arribar-hi sense que et vegin.",
+    "juana-d-call": "{callsign}, la Draga és a la Lluna Grisa. Davant té un escull de roques: és el camí per arribar-hi sense que et vegin.",
     "vet-d-call": "Nosaltres t'esperarem amb la Cantimplora darrere l'escull. Porta la clau anglesa. És broma: ja la porto jo.",
-    "iri-d-hello": "Aquí és. La Draga. Des de baix, a la Gris, només se'n veia el raig. De prop, mira quina boca.",
+    "iri-d-hello": "Aquí és. La Draga. Des de baix, a la Grisa, només se'n veia el raig. De prop, mira quina boca.",
     "vet-d-lanterns": "Les patrulles porten llanterna. On no hi arriba la llum, no et veuen. I les roques, i la mateixa Draga, també tapen.",
     "iri-d-plan": "No volem fer mal a ningú: només obrir aixetes. Que l'aire torni on era.",
     "vet-d-rocks": "Ves de roca en roca. Mira el radar: el con groc és on mira cada patrulla.",

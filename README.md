@@ -102,7 +102,7 @@ ruta de l'aigua* (far, llarga, per actes: trobar una cisterna, remolcar-la i esc
   descarregar, sortir i acoblar-se a la Cantimplora, que vola en òrbita. *Atracar de debò.*
 - **6 · El far de Ferrum** (`far-ferrum`): les xucladores es beuen la llum del far. Sense trets: t'hi acostes i els
   tapes l'embut (`E`), i les guardes et busquen. *Sabotatge i esquivar.*
-- **7 · El pas** (`pas`, amb la Vespa): la Kessel ha posat una patrulla amb llanternes a l'escull de la Gris. Agafar
+- **7 · El pas** (`pas`, amb la Vespa): la Kessel ha posat una patrulla amb llanternes a l'escull de la Grisa. Agafar
   la Vespa al Moll 7, apagar els motors de les tres guardes amb el fibló per l'esquena, travessar fins al mirador i
   tornar a la Cantimplora quan us descobreixen. *Presenta la Vespa i el fibló.*
 - **8 · Vuit vàlvules** (`draga`): entrar per l'escull, esquivant les llanternes de les patrulles, obrir les vuit
@@ -174,7 +174,7 @@ vidres i la consola per sobre (`#cabina`, a index.html) i el so més apagat; es 
   ràdio, les vàlvules, aterrar i acoblar-se.
 - **La ràdio**: l'Iri, la Vet, en Tomàs i la Kessel, amb text (encara sense veus).
 - **El món** ([world.ts](vol/src/world.ts)): Ferrum (amb les llums de les mines a la banda de nit), la Lluna Tèbia amb
-  l'aire que se n'escapa cap a una xucladora mare, Hèlix amb els anells i la Lluna Gris, Terra-2 molt lluny, el far i el
+  l'aire que se n'escapa cap a una xucladora mare, Hèlix amb els anells i la Lluna Grisa, Terra-2 molt lluny, el far i el
   cinturó de roques (sis formes fetes amb soroll, que giren; fan mal si hi xoques). Les textures dels planetes les fa
   [models/planetes.py](models/planetes.py) (`npm run planetes -w vesper`, uns 20 segons): soroll 3D sobre l'esfera,
   cràters, bandes de gas i la tempesta d'Hèlix.
@@ -355,7 +355,7 @@ sol per la porta), l'Iri i la Vet esperant, la pilot que arriba, i la Bessona qu
 En acabar «La gola», en continuar, surt el vídeo del final de la temporada 1 (uns 23 s, i el títol), fet de la mateixa
 manera, i després ets a l'hangar del Moll 7, amb l'epíleg de la ràdio (la caixa de la Vet). Un sol cop (`finalSeen` a la
 partida); després, des del menú («Mira el final de la temporada»). Tres plans: la xucladora mare quieta, a
-tocar de la Tèbia, i les cries que hi tornen, i els núvols de la Lluna Gris ([final.py](intro/blender/final.py): `mare`,
+tocar de la Tèbia, i les cries que hi tornen, i els núvols de la Lluna Grisa ([final.py](intro/blender/final.py): `mare`,
 `pluja`), i al Moll 7 ([moll.py](intro/blender/moll.py)): la Cantimplora i la Bessona que
 entren, amb dues pilots del moll que les miren de lluny (`arriba`; `pilot2` i `pilot3` de Rocketbox, a
 [persones/prepara.py](intro/blender/persones/prepara.py)).
@@ -439,7 +439,7 @@ claus (`{callsign}`); si en falta un, la línia no es diu.
 Els llocs (`ferrum-beacon`, `cantimplora`, `ferrum-belt`, `lluna-tebia`, `station-near`, `station-pad2`,
 `reef-entrance`, `draga-pad`, `draga-valve1`, `shipyard-door1`, `draga-bomb1`, `kessel-antenna1`...), les rutes
 d'anells (`ferrum-corridor`, `shipyard`, amb anells petits) i els grups de peces (`ferrum-belt`) els defineix el món,
-a [world.ts](vol/src/world.ts). Els noms propis (Cantimplora, Draga, Rovell, Ferrum, Moll 7, la Lluna Tèbia, la Gris,
+a [world.ts](vol/src/world.ts). Els noms propis (Cantimplora, Draga, Rovell, Ferrum, Moll 7, la Lluna Tèbia, la Grisa,
 les persones) es queden en català als ids; la resta és en anglès. Els noms de dins dels models de Blender (`boca`,
 `cano`, `blanc_*`...) i els fitxers dels models (`models/bessona.glb`) són en català.
 

@@ -41,8 +41,8 @@ Painted signs on 3D models stay as they are: never quote a painted word as if it
 | l'Estació Rovell / Rovell | **Rust Station / Rust** (Control de Rovell → **Rust Control**) |
 | Alena / el port d'Alena | **Alena / Alena port** |
 | la Lluna Tèbia / la Tèbia | **the Tepid Moon / Tepid** |
-| la Lluna Gris / la Gris | **the Grey Moon / Grey** |
-| l'escull de la Gris / l'escull | **the Grey reef / the reef** |
+| la Lluna Grisa / la Grisa | **the Grey Moon / Grey** |
+| l'escull de la Grisa / l'escull | **the Grey reef / the reef** |
 | Hèlix | **Helix** |
 | el cinturó (de Ferrum) | **the (Ferrum) belt** |
 | la Draga | **the Dredge** |

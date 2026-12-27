@@ -17,14 +17,14 @@
       "hint": "Al cinturó de Ferrum, a l'est. Queda't a uns centenars de metres del control, a poc a poc, 25 segons, sense que et vegin."
     },
     "gris": {
-      "title": "Escolta el control del camí de la Gris",
-      "hint": "Al camí de l'escull de la Gris. De lluny, a poc a poc, 25 segons, sense que et vegin."
+      "title": "Escolta el control del camí de la Grisa",
+      "hint": "Al camí de l'escull de la Grisa. De lluny, a poc a poc, 25 segons, sense que et vegin."
     }
   },
   "talks": {
     "open": [
       "La Kessel diu que se'n va. Però els controls encara hi són, i algú hi para les naus.",
-      "Vull saber qui són. Escolta'ls per ràdio: el de l'est de Ferrum i el del camí de la Gris.",
+      "Vull saber qui són. Escolta'ls per ràdio: el de l'est de Ferrum i el del camí de la Grisa.",
       "De lluny, eh? Que no et vegin."
     ],
     "wait": [
