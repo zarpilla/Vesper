@@ -2201,7 +2201,7 @@ export class World {
   }
 
   update(dt: number, t: number, camera: THREE.Camera) {
-    cityStep(dt);
+    cityStep(dt, camera.position);
     this.stars.position.copy(camera.position);
     this.lampPool.update(camera.position, dt);
     for (const d of this.details) showDetail(d, camera.position);
