@@ -18,7 +18,7 @@ import { compact, detailOf, Lamp, LampPool, showDetail } from './compacta';
 import { alwaysFresh, lazyMatrices } from './matrius';
 import { t } from './text';
 import systemJson from '../../game/world/system.json';
-import { buildCity } from './ciutat';
+import { buildCity, cityStep, setCityWater } from './ciutat';
 import { forgetPlaces, buildCounting, buildFira, buildGraveyard, buildTank, buildToll, graveyardStep, tollStep } from './fira';
 
 /** Un vector dels JSON del món: [x, y, z]. */
@@ -1591,9 +1591,11 @@ export class World {
       this.scene.add(b.group);
       Object.assign(this.places, b.places);
       Object.assign(this.pads, b.pads);
-      const route = new Route(`${mj.id}-run`, b.run, 16);
-      this.scene.add(route.group);
-      this.routes[route.id] = route;
+      for (const [id, points] of Object.entries(b.routes)) {
+        const route = new Route(id, points, 16);
+        this.scene.add(route.group);
+        this.routes[id] = route;
+      }
       const solid = new Solid(mj.id, b.group);
       solid.settle();
       this.bigPlace(mj, solid, b.group, 2200);
@@ -1618,6 +1620,9 @@ export class World {
     this.details.push({ group: detailOf(group), centre: group.position.clone(), radius });
     if (mj.after) this.later.push({ after: mj.after, group, solid });
   }
+
+  /** L'aigua que arriba als barris de sota de la ciutat (l'estat `cityWater`): vegeu ciutat.ts. */
+  setCityWater = setCityWater;
 
   /** Els llocs que encara no hi són (`ModelJ.after`) no es veuen ni s'hi xoca. `done` null: hi són tots (les proves). */
   openPlaces(done: string[] | null) {
@@ -2196,6 +2201,7 @@ export class World {
   }
 
   update(dt: number, t: number, camera: THREE.Camera) {
+    cityStep(dt);
     this.stars.position.copy(camera.position);
     this.lampPool.update(camera.position, dt);
     for (const d of this.details) showDetail(d, camera.position);

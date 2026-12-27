@@ -176,6 +176,7 @@ export const MissionSchema = o({
   callOwn: ids.optional(),
   start: o({ place: id, facing: id, radio: ids.optional(), effects: effects.optional() }),
   key: ids.optional(),
+  endsHere: z.boolean().optional(),
   presentation: o({ place: id.optional(), size: z.number().positive().optional() }).optional(),
   ship: o({ level: z.number().int().min(1), classes: ids.optional(), needs: z.array(z.enum(ABILITIES)).optional(), maxSize: z.enum(SIZES).optional() }),
   slots: z.array(Slot).min(1),

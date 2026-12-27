@@ -400,6 +400,8 @@ export interface Mission {
   objects?: MissionObject[];
   phases: Phase[];
   onEnd: Effect[];
+  /** S'acaba on s'acaba, sense haver de tornar a cap estació a cobrar (molt lluny de totes: la ciutat d'Hèlix). */
+  endsHere?: boolean;
   /** On tornes si et destrueixen (per defecte, al costat del far de Ferrum); hi tornes mirant cap a `inici.mirant`. */
   respawn?: string;
   /**

@@ -70,9 +70,9 @@ export function loadWorld(fail = () => {}) {
     } else if (m.type === 'toll') {
       for (const s of ['', '-before', '-after', '-guards']) add(places, m.id + s, where);
     } else if (m.type === 'city') {
-      for (const s of ['', '-far', '-near', '-pad1', '-pad2']) add(places, m.id + s, where);
+      for (const s of ['', '-far', '-near', '-pool', '-valve', '-guards', '-gate', '-pad1', '-pad2']) add(places, m.id + s, where);
       for (const k of [1, 2]) add(pads, `${m.id}-pad${k}`, where);
-      add(routes, `${m.id}-run`, where);
+      for (const s of ['run', 'pipe']) add(routes, `${m.id}-${s}`, where);
     } else if (m.type === 'counting') {
       for (const s of ['', '-far', '-mouth', '-out', '-inside', '-tresorer', '-pad', '-guards']) add(places, m.id + s, where);
       add(pads, `${m.id}-pad`, where);
@@ -127,11 +127,16 @@ function resolvePos(w, o) {
 /** Els llocs d'una estació, des del centre: metres cap enfora (cap on mira la boca); tots són 71 m més avall o 87 (les plataformes). */
 const STATION_ALONG = { mouth: 122, near: 542, outside: 362, pad1: 63, pad2: 63, pad3: 63 };
 
+/** Els llocs de la ciutat (vol/src/ciutat.ts, `buildCity`), des del seu centre i amb la mitja volta del grup ja feta. */
+const CITY = { far: [-400, 350, 2700], near: [0, 210, 1050], pool: [264, 86, 80], valve: [187, -150, -320], guards: [0, -470, 0], gate: [0, -170, -900], pad1: [-78, -116, 400], pad2: [-78, 100, -400] };
+
 /**
  * On és un lloc ([x, y, z]), si se sap sense el joc: els de les zones, i els que posa un model (els d'una estació, cap
  * enfora des de la boca; els del far..., on és el model). null si no.
  */
 export function placePos(w, id) {
+  const city = /^ciutat-(\w+)$/.exec(id), o = city && CITY[city[1]];
+  if (o) return w.zoneFiles.get('ciutat').models[0].pos.map((v, k) => v + o[k]);
   for (const z of w.zoneFiles.values()) {
     const p = z.places?.[id];
     if (p) return resolvePos(w, p);

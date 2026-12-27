@@ -2313,7 +2313,7 @@ class Game {
         // Cantimplora): s'acaba ara i es cobra aquí. Si no, cal tornar-hi (tasca 1105).
         const done = this.mission?.current?.doneWhen;
         // (tornant-hi des del diari, tampoc: s'acaba aquí, i el temps també)
-        const toBase = this.landedStation() || this.mooredAt || findCond(done, 'dock') || this.missionDef?.simulator || this.missionDef?.corner || this.sim?.replay;
+        const toBase = this.landedStation() || this.mooredAt || findCond(done, 'dock') || this.missionDef?.simulator || this.missionDef?.corner || this.missionDef?.endsHere || this.sim?.replay;
         if (toBase) return this.finishMission();
         this.returning = true;
         // (si just t'havies enlairat d'una estació, la plataforma et torna a agafar de seguida: ara hi has de tornar)
@@ -2376,6 +2376,7 @@ class Game {
       state: (k) => state[k],
       setState: (e) => {
         Object.assign(state, e);
+        if ('cityWater' in e) this.world.setCityWater(e.cityWater);
         // (tornant-hi des del diari, només per a la prova: en sortir, l'estat torna a ser el d'abans; vegeu `simulate`)
         if (!this.sim?.replay) saveState();
       },

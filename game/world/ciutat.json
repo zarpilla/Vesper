@@ -1,4 +1,4 @@
 {
-  "_": "PROVA, en caixes grises: l'estació-ciutat (temporada 2), més enllà de la Fira. Vegeu vol/src/ciutat.ts. Només hi és amb ?mission=ciutat (game/drafts/ciutat.json, una prova oberta: vegeu vol/src/esborranys.ts); a la partida, no.",
-  "models": [{"type": "city", "id": "ciutat", "test": "ciutat", "pos": [-22000, 3800, 41000]}]
+  "_": "PROVA, en caixes grises: l'estació-ciutat, en òrbita d'Hèlix (d'on ve el senyal del final de la temporada 2). Vegeu vol/src/ciutat.ts. Només hi és amb ?mission=ciutat (game/drafts/ciutat.json, una prova oberta: vegeu vol/src/esborranys.ts); a la partida, no.",
+  "models": [{"type": "city", "id": "ciutat", "test": "ciutat", "pos": [9800, -1500, -6800]}]
 }
